@@ -35,7 +35,7 @@
 | G0-2 | **AWS 权限：CDK bootstrap**（v3.0 复核漏查项，受限账号最常见拒点） | `agentcore deploy --dry-run` 或 CDK bootstrap 状态检查 | 无 AccessDenied；失败当天升级账号管理员 | ⬜ |
 | G0-3 | **网络连通性 + RTT** | 现场网络（家庭/会场模拟）ping + API 调用到 ap-southeast-1 | RTT ≤150ms 且稳定 | ⬜ |
 | G0-4 | **Windows CLI 坑清理** | `pip uninstall bedrock-agentcore-starter-toolkit` → `npm i -g @aws/agentcore`（Node 20+） | `agentcore --version` 正常响应 | ⬜ |
-| G0-5 | **Repo 审计 + 建 git 基线** | 本工作区（`D:\Desktop\NBA AWS`）当前无 git；确认 `CharlesLiuZC/NBA-AWS-CV-Agent`（GitHub）是私有还是未建；建立 git 基线 + 推私有仓库 + Portal 绑定 | HEAD/分支/锁文件就绪 | ⬜ |
+| G0-5 | **Repo 审计 + 建 git 基线** | 本工作区（`D:\Desktop\NBA AWS`）当前无 git；确认 `CharlesLiuZC/NBA-AWS-CV-Agent`（GitHub）是私有还是未建；建立 git 基线 + 推私有仓库 + Portal 绑定 | HEAD/分支/锁文件就绪 | ✅ 基线已推送（2026-10-02，commit ad49ab4，main 分支；.gitignore 已排除数据/权重/会话日志/逆向产物；Portal 绑定待 AWS 账号） |
 | G0-6 | **本工作区证据归档** | `_annot/work/tracks.jsonl`（2Hz 抽稀、conf 0.27–0.87）、`_annot/work/identity.json`（6 人 HITL：Amen Thompson/Clint Capela/Naji Marshall/Klay Thompson 等）、`_annot/batch_state.json`（117 窗口）、`_annot/batch/features_all.csv`（全场特征矩阵）、`_annot/out/yolo_export/labels/`（57 txt）、`runs/pose_finetune/weights/best.pt`（Box mAP50 0.847/Pose 0.837）→ 复制/登记到 `artifacts/audits/gate0/` | 证据清单可复查 | ⬜ |
 | G0-7 | **benchmark 框架** | 搭 640/960 双档 benchmark 脚本；观测重心 = state age p50/p95 + 队列行为（**不是裸 mAP/FPS**） | 脚本可跑出首份报告 | ✅ 框架就绪 + 首份报告已归档（2026-10-02，`artifacts/benchmarks/bench-20261002-145908.json`：640@10Hz 零丢帧 age p50=32ms；逐帧档 29.8fps > 25fps 源） |
 | G0-8 | **schema v0.1 定稿** | 本目录 DATA_CONTRACT.md 即定稿；落 `schemas/annotation.schema.json` | 校验器对样例 JSON 通过 | ⬜ |
