@@ -1,0 +1,24 @@
+{
+  "description": "NBA 解说知识库 数据源清单（v1，2026-10-02）",
+  "principles": "只抓公开/开放获取来源；每篇文档带 source/url/license 元数据；抓取限速礼貌化",
+  "sources": [
+    {"id": "wikipedia_zh", "domain": "A/B/C/D 全覆盖", "endpoint": "hf-mirror.com/datasets/wikimedia/wikipedia (20231101.zh parquet)", "license": "CC BY-SA 4.0", "notes": "全量 6 分片 1.72GB 本地过滤，标题宽口径+精选词表", "status": "done"},
+    {"id": "arxiv", "domain": "A_literature", "endpoint": "export.arxiv.org/api/query", "license": "arXiv 开放获取摘要", "notes": "basketball/sports analytics 相关论文摘要", "status": "done"},
+    {"id": "openalex", "domain": "A_literature", "endpoint": "api.openalex.org/works", "license": "开放获取（逐篇见链接）", "notes": "摘要倒排索引重组；OA 优先", "status": "done"},
+    {"id": "doaj", "domain": "A_literature", "endpoint": "doaj.org/api/search/articles", "license": "CC (DOAJ 目录)", "notes": "开放期刊篮球相关文章", "status": "done"},
+    {"id": "gutenberg", "domain": "A_literature", "endpoint": "gutenberg.org", "license": "Public domain", "notes": "早期篮球著作（'basket ball' 老拼写）", "status": "done"},
+    {"id": "nba_cn", "domain": "B/C 官方数据", "endpoint": "api.nba.cn/nba-web/api/web/inside/{game,leader,shot} (免签)", "license": "官方公开数据（研究用）", "notes": "30队/赛程抽样/官方深度榜单/投篮质量", "status": "done"},
+    {"id": "espn", "domain": "B/C 结构化+图谱", "endpoint": "site.api.espn.com / sports.core.api.espn.com (公开JSON)", "license": "ESPN 公开接口数据事实(内部研究用)", "notes": "25-26 全赛季 1330 场比分+单场最佳+赛前战绩语境+30队名单605人+教练; 排名由比赛结果计算", "status": "done"},
+    {"id": "kg", "domain": "知识图谱", "endpoint": "scripts/build_kg.py -> kg/{nodes,edges}.jsonl + graph.graphml", "license": "-", "notes": "2057节点(team30/coach30/player647/game1330/tactic13/position5/conf2), 18083边(has_player/plays_position/runs_tactic/wins_game/led_by/ranked/赛前form)", "status": "done"},
+    {"id": "seed", "domain": "A/D 骨架页", "endpoint": "项目自研 + docs/ANNOTATION_GUIDE.md", "license": "本项目原创/内部", "notes": "位置职责/战术术语表/解说风格谱系/30队风格画像(教练经ESPN校准)", "status": "done"},
+    {"id": "user_repo", "domain": "别名/治理", "endpoint": "github.com/CharlesLiuZC/AWS-NBA-Draft-Hackathon (cn_en_aliases.csv)", "license": "本项目自有", "notes": "中英球员别名映射进 KG 节点", "status": "done"},
+    {"id": "qiuwen", "domain": "备用 zh wiki", "endpoint": "qiuwenbaike.cn/w/api.php (CC BY-SA)", "license": "CC BY-SA 4.0", "notes": "国内可达镜像，备用于 hf-mirror 不可用时", "status": "reserved"},
+    {"id": "bilibili_asr", "domain": "D_commentary", "endpoint": "本地 videos/_corpus 音轨待转写", "license": "自有语料", "notes": "5 条 16kHz 音轨 ASR 后入域D（用户暂停中）", "status": "pending"},
+    {"id": "youtube/ESPN articles", "domain": "D_commentary 扩展", "endpoint": "被网络边界阻断，暂不可用", "license": "-", "notes": "如网络恢复可加公共解说文字稿", "status": "blocked"}
+  ],
+  "engines": {
+    "vector": {"impl": "scripts/index_vector.py", "model": "BAAI/bge-m3 (hf-mirror, CUDA)", "coverage": "全量 processed", "output": "vectors.npy + chunks.jsonl"},
+    "graph": {"impl": "scripts/index_lightrag.py", "framework": "LightRAG (lightrag-hku)", "llm": "glm-4-flash (open.bigmodel.cn, OpenAI 兼容)", "coverage": "精选 500 篇（种子+官方+维基精选+学术）", "output": "lightrag_data/ (KV+图+向量, 断点续跑)"},
+    "reserved": ["youtu-graphrag (腾讯, ICLR26, 多模态图schema)", "graphrag (微软)", "SAG/Zleap (应用层)", "llmwiki (AI自维护wiki展示层)", "Awesome-GraphRAG (扩展阅读)"]
+  }
+}
