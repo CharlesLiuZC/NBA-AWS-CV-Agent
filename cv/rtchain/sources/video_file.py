@@ -22,7 +22,7 @@ FrameItem = Tuple[int, float, float, np.ndarray]
 
 
 class VideoFileSource:
-    def __init__(self, path: str):
+    def __init__(self, path: str, start_seconds: float = 0.0):
         self.path = os.path.abspath(path)
         if not os.path.isfile(self.path):
             raise FileNotFoundError(self.path)
@@ -35,6 +35,11 @@ class VideoFileSource:
         self.fps = float(raw_fps)
         self.n_frames = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
         self.duration = (self.n_frames / self.fps) if self.fps else 0.0
+        # 起始偏移：seek 到指定时刻（源时间轴仍为全视频绝对时间——
+        # 时间线扫描/比分牌/事件检测都依赖绝对 t，不做局部归零）
+        self.start_seconds = max(0.0, float(start_seconds))
+        if self.start_seconds > 0:
+            self.cap.set(cv2.CAP_PROP_POS_MSEC, self.start_seconds * 1000.0)
         self.video_id = self._video_id()
 
     def _video_id(self) -> str:
@@ -44,14 +49,15 @@ class VideoFileSource:
 
     def frames(self, pacing: str = "asap",
                max_seconds: Optional[float] = None) -> Iterator[FrameItem]:
-        idx = 0
+        idx = int(self.start_seconds * self.fps)
+        end = None if max_seconds is None else idx + int(max_seconds * self.fps)
         next_release = time.monotonic()
         while True:
             ok, frame = self.cap.read()
             if not ok:
                 break
             t = idx / self.fps
-            if max_seconds is not None and t > max_seconds:
+            if end is not None and idx >= end:
                 break
             if pacing == "realtime":
                 next_release += 1.0 / self.fps

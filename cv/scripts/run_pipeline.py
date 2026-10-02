@@ -41,12 +41,17 @@ def pick_default_model(root: Path) -> str:
 
 
 def pick_default_video(root: Path) -> Optional[str]:
+    """优选目标域 1080P 对阵视频（与 benchmark.pick_benchmark_video 同口径）。"""
     vdir = root / "videos"
-    if vdir.exists():
-        mp4s = sorted(vdir.glob("*.mp4"))
-        if mp4s:
-            return str(mp4s[0])
-    return None
+    if not vdir.exists():
+        return None
+    mp4s = sorted(vdir.glob("*.mp4"))
+    for p in mp4s:
+        name = p.name
+        if ("1080" in name or "1080P" in name.upper()) and \
+                (("独行侠" in name and "火箭" in name) or "vs" in name):
+            return str(p)
+    return str(mp4s[0]) if mp4s else None
 
 
 def build_argparser() -> argparse.ArgumentParser:
@@ -62,6 +67,8 @@ def build_argparser() -> argparse.ArgumentParser:
     ap.add_argument("--pacing", default=None, choices=[None, "asap", "realtime"])
     ap.add_argument("--no-drop", action="store_true",
                     help="覆盖 profile：改用背压（零丢帧）")
+    ap.add_argument("--start", type=float, default=0.0,
+                    help="起始秒（源时间轴绝对时间）")
     ap.add_argument("--max-seconds", type=float, default=None)
     ap.add_argument("--queue-size", type=int, default=8)
     ap.add_argument("--stale-ms", type=float, default=500.0)
@@ -99,6 +106,7 @@ def resolve_profile(args) -> dict:
 def run_once(root: Path, video: str, model: Optional[str] = None,
              profile: str = "bench", imgsz: int = 640, stride: Optional[int] = None,
              pacing: Optional[str] = None, drop_frames: Optional[bool] = None,
+             start_seconds: float = 0.0,
              max_seconds: Optional[float] = None, queue_size: int = 8,
              stale_ms: float = 500.0, conf: float = 0.25, iou: float = 0.5,
              device: Optional[str] = None, tracker: str = "bytetrack.yaml",
@@ -110,7 +118,7 @@ def run_once(root: Path, video: str, model: Optional[str] = None,
             "drop_frames": True if drop_frames is None else drop_frames,
             "stride": stride if stride is not None else (1 if profile == "holdout" else 3)}
 
-    source = VideoFileSource(video)
+    source = VideoFileSource(video, start_seconds=start_seconds)
     trk = UltralyticsPoseTracker(model or pick_default_model(root), imgsz=imgsz,
                                   device=device, conf=conf, iou=iou, tracker=tracker)
     scene_cut = SceneCutDetector(threshold=scene_threshold, force=scene_impl)
@@ -157,7 +165,8 @@ def main() -> None:
     res = run_once(
         ROOT, video=video, model=args.model, profile=args.profile,
         imgsz=args.imgsz, stride=prof["stride"], pacing=prof["pacing"],
-        drop_frames=prof["drop_frames"], max_seconds=args.max_seconds,
+        drop_frames=prof["drop_frames"], start_seconds=args.start,
+        max_seconds=args.max_seconds,
         queue_size=args.queue_size, stale_ms=args.stale_ms,
         conf=args.conf, iou=args.iou, device=args.device, tracker=args.tracker,
         scene_impl=args.scene_impl, scene_threshold=args.scene_threshold,
