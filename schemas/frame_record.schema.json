@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nba-aws/frame_record.schema.json",
+  "title": "FrameRecord（tracks.jsonl 单行契约 v0.1）",
+  "description": "对齐 docs/DATA_CONTRACT.md §12：兼容既有 _annot/work/tracks.jsonl (frame/t/players[id,bbox,conf,kpts17])，扩展 seg_id/wall_ms/state_age_ms/stale/queue_dropped/cut。",
+  "type": "object",
+  "required": ["frame", "t", "seg_id", "players"],
+  "additionalProperties": false,
+  "properties": {
+    "frame": {"type": "integer", "minimum": 0},
+    "t": {"type": "number", "minimum": 0},
+    "seg_id": {"type": "integer", "minimum": 0},
+    "wall_ms": {"type": "number"},
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "bbox", "conf"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "integer"},
+          "bbox": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "conf": {"type": "number", "minimum": 0, "maximum": 1},
+          "kpts17": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "array",
+              "items": {"type": "number"},
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 17,
+            "maxItems": 17
+          },
+          "state_age_ms": {"type": ["integer", "null"], "minimum": 0},
+          "stale": {"type": ["boolean", "null"]}
+        }
+      }
+    },
+    "queue_dropped": {"type": "integer", "minimum": 0},
+    "cut": {"type": "boolean"}
+  }
+}

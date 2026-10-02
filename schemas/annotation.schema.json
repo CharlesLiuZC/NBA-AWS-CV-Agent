@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nba-aws/annotation.schema.json",
+  "title": "Annotation JSON 总线（顶层结构 v0.1）",
+  "description": "对齐 docs/DATA_CONTRACT.md。静态可表达的契约不变量在此编码（枚举/置空）；I-1 空中球、I-3 stale 过滤等动态不变量由管线运行时保证。",
+  "type": "object",
+  "required": ["meta", "provenance"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["video_id", "fps", "run"],
+      "properties": {
+        "video_id": {"type": "string"},
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "src_duration": {"type": "number"},
+        "out_duration": {"type": ["number", "null"]},
+        "analysis_hz": {"type": "number"},
+        "time_map": {"type": "array"},
+        "run": {
+          "type": "object",
+          "required": ["id", "badge"],
+          "properties": {
+            "id": {"type": "string"},
+            "badge": {"enum": ["REHEARSAL", "FINAL_ACCEPTANCE"]},
+            "cache_bypass_reason": {"type": ["string", "null"]},
+            "online_first_pass": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seg_id", "t"],
+        "properties": {
+          "seg_id": {"type": "integer", "minimum": 0},
+          "t": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+          "angle": {"type": "string"},
+          "H": {},
+          "reproj_err_px": {"type": ["number", "null"]},
+          "conf": {"type": ["number", "null"]},
+          "calib_origin": {"enum": ["auto_motion", "manual", null]},
+          "offense_direction": {"enum": ["left", "right", null]},
+          "offense_direction_src": {"enum": ["manual_anchor", "rule", null]},
+          "valid": {"type": ["boolean", "null"]}
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seg_id", "track_id"],
+        "properties": {
+          "seg_id": {"type": "integer"},
+          "track_id": {"type": "integer"},
+          "team": {"enum": ["HOU", "DAL", "REF", null]},
+          "team_src": {"enum": ["jersey_palette", "siglip_kmeans", "manual", null]},
+          "jersey": {"type": ["integer", "null"]},
+          "name": {"type": ["string", "null"]},
+          "identity_conf": {"type": ["number", "null"]},
+          "identity_src": {"type": ["string", "null"]},
+          "k": {"type": "array"}
+        }
+      }
+    },
+    "ball": {
+      "type": "object",
+      "description": "契约不变量 I-1：空中球 z_state 恒为 unknown，禁止映射地面坐标。",
+      "properties": {
+        "k": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "t": {"type": "number"},
+              "ball_image_xy": {"type": ["array", "null"]},
+              "z_state": {"enum": ["unknown"]},
+              "vis": {"type": ["number", "null"]}
+            }
+          }
+        },
+        "conf": {"type": ["number", "null"]}
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "t"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["shot", "make", "miss", "possession_change",
+                            "on_ball_screen", "off_ball_screen", "handoff",
+                            "cut", "post_up", "crowd_peak"]},
+          "t": {},
+          "actors": {"type": "array"},
+          "zone": {"type": "string"},
+          "conf": {"type": ["number", "null"]},
+          "verify": {"type": "string"},
+          "narrate": {"type": "boolean"}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "xFG": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "src": {"enum": ["official", "official_cn_api", "computed", "heuristic", null]}
+            }
+          }
+        },
+        "gravity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "src": {"enum": ["official", "official_cn_api", "computed_proxy", null]},
+              "proxy": {"enum": ["gravity_proxy_eq_defenders", null]},
+              "lambda_m": {"type": ["number", "null"]},
+              "scope": {"enum": ["frontcourt_set", null]},
+              "split": {"enum": ["interior", "perimeter", null]}
+            }
+          }
+        },
+        "leverage_timeline": {"type": "array"},
+        "defensive_pressure": {"type": "array"}
+      }
+    },
+    "game_state": {
+      "type": "object",
+      "properties": {
+        "home": {"type": "string"},
+        "away": {"type": "string"},
+        "score": {"type": ["array", "null"], "minItems": 2, "maxItems": 2},
+        "q": {"type": ["integer", "null"]},
+        "clock": {"type": ["string", "null"]},
+        "src": {"type": "string"},
+        "conf": {"type": ["number", "null"]}
+      }
+    },
+    "narration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "text"],
+        "properties": {
+          "event": {"type": "string"},
+          "text": {"type": "string"},
+          "chars": {"type": "integer", "maximum": 25},
+          "dur_s": {"type": "number"},
+          "voice": {"enum": ["cosyvoice3", "polly_zhiyu"]},
+          "style": {"enum": ["tactical", "popular", "caption"]},
+          "fact_check": {"enum": ["passed", "failed_and_rewritten"]}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["schema_version"],
+      "properties": {
+        "official_data": {"type": "string"},
+        "pipeline_version": {"type": "string"},
+        "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+$"},
+        "weights": {"type": "object"},
+        "ultralytics_ver": {"type": "string"},
+        "tracker": {"type": "string"}
+      }
+    }
+  }
+}
