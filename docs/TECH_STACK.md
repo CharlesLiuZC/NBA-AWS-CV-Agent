@@ -91,6 +91,13 @@ M7 有效性门控（coverage≥90% / 重投影≤8px 可用、≤15px 边缘 / 
 | Owner | 轨道A（映射表 HITL 补全）+ 轨道B（管线工程） |
 | 证据 | 【本工作区实测】`_annot/spatial/`：`H_wld2px.npy`（世界→像素单应）、`spatial.jsonl`（182KB，含 `court_xy_ft`/`zone`/`is_three_candidate`）、`minimap/` 8 帧、`court_kpt.pt`；关键点模型已下载 |
 
+#### L2 实测结论（2026-10-02，cv/spatial/ 首轮实现 + 40s 目标域验证）
+
+1. **M5 ECC 实测不可靠，已停用**：相邻帧相关性 cc≈0.19（未对齐）、1s 间隔直接不收敛（观众闪烁+大位移破坏灰度 ECC 假设）；GSR 冠军方案同样逐帧跑关键点。代码保留（`use_ecc=True` 实验开关），比赛日配置不启用。
+2. **RANSAC 阈值单位教训**：`cv2.findHomography` 的 RANSAC 阈值作用于 **dst（世界英尺）空间**——误设 5.0 等于 5 英尺宽松阈值，错配点全成内点、误差虚高 21-41px；修正为 1.0ft 后首个 valid 段出现（reproj p50 7.9px ≤ 8px 门限）。
+3. **尺度敏感**：court 模型 640 CPU=124ms/帧；960 在部分帧零检出而 640 检出 6 点——比赛日双档实测选优。
+4. **映射表 v1-beta**（`cv/spatial/keypoint_map.py`）：8 个 high 点（禁区 4 角+FT 线 3 点+双 wing+弧顶）+ 6 个 mid 点经 RANSAC 兜底；数据驱动推导（Roboflow GT + flip_idx 对称结构 + v4 手动标定反推）。**D3 未整体达标**：阵地战段 coverage 0.5-1.0 ✓，但全段平均不足 0.90（碎镜头段检出<4 点属预期，切镜本该静默）；下一步补 mid/low 点位语义与检出增强（960/640 并集、kpt_conf 调优）。
+
 ---
 
 ## 3. L3 身份层（分队 / 号码 / ReID / HITL）— P0
