@@ -146,6 +146,15 @@ Owner：轨道A（规则与词检）+ 轨道B（投票器工程）。
 **呈现纪律**：永远带来源徽标（"NBA官方"/"自算代理"）——诚实度本身就是严谨性信号（PRD 评分工程引用）。
 **校准集**：2015-16 SportVU（631 场 25fps，含火箭/独行侠真实回合）+ `nba_api` shotdetail（含 closest defender）。
 
+#### L5 官方适配器实测（2026-10-02，`cv/metrics/official_adapter.py`）
+
+api.nba.cn inside API 结构已探测（全部【本工作区实测】，真网冒烟通过：火箭 gameId=0022500540，fga=88/96）：
+- `shot?gameId=` → **逐投 xFG 序列**（`shots[]: {success, shotQuality}`，88-96 条/队）**但无时间/球员锚点** → 适配器内置**序列对齐**（CV 检出 make/miss 模式 + 估距 ↔ 官方序列滑窗匹配，评分 0.6×命中位 + 0.4×xFG 一致性）；
+- `leader` → 四榜（sdl/mds/le/dpg）×5 条带 playerId/gameId；
+- `def?gameId=` → 当前恒空（data=None，多 gameId 验证），不依赖；
+- `config` → topShot 高光（带球员与 eventId）+ 使用指南新闻。
+输出契约：`metrics.xFG[].src="official_cn_api"`（与 DATA_CONTRACT §7.2 枚举一致，永不冒充 Portal 的 `official` 档）。
+
 Owner：轨道A（指标与校准，比赛日人工校对官）。
 
 ---

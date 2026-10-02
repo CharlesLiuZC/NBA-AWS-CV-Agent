@@ -36,10 +36,10 @@
 | G0-3 | **网络连通性 + RTT** | 现场网络（家庭/会场模拟）ping + API 调用到 ap-southeast-1 | RTT ≤150ms 且稳定 | ⬜ |
 | G0-4 | **Windows CLI 坑清理** | `pip uninstall bedrock-agentcore-starter-toolkit` → `npm i -g @aws/agentcore`（Node 20+） | `agentcore --version` 正常响应 | ⬜ |
 | G0-5 | **Repo 审计 + 建 git 基线** | 本工作区（`D:\Desktop\NBA AWS`）当前无 git；确认 `CharlesLiuZC/NBA-AWS-CV-Agent`（GitHub）是私有还是未建；建立 git 基线 + 推私有仓库 + Portal 绑定 | HEAD/分支/锁文件就绪 | ✅ 基线已推送（2026-10-02，commit ad49ab4，main 分支；.gitignore 已排除数据/权重/会话日志/逆向产物；Portal 绑定待 AWS 账号） |
-| G0-6 | **本工作区证据归档** | `_annot/work/tracks.jsonl`（2Hz 抽稀、conf 0.27–0.87）、`_annot/work/identity.json`（6 人 HITL：Amen Thompson/Clint Capela/Naji Marshall/Klay Thompson 等）、`_annot/batch_state.json`（117 窗口）、`_annot/batch/features_all.csv`（全场特征矩阵）、`_annot/out/yolo_export/labels/`（57 txt）、`runs/pose_finetune/weights/best.pt`（Box mAP50 0.847/Pose 0.837）→ 复制/登记到 `artifacts/audits/gate0/` | 证据清单可复查 | ⬜ |
+| G0-6 | **本工作区证据归档** | `_annot/work/tracks.jsonl`（2Hz 抽稀、conf 0.27–0.87）、`_annot/work/identity.json`（6 人 HITL：Amen Thompson/Clint Capela/Naji Marshall/Klay Thompson 等）、`_annot/batch_state.json`（117 窗口）、`_annot/batch/features_all.csv`（全场特征矩阵）、`_annot/out/yolo_export/labels/`（57 txt）、`runs/pose_finetune/weights/best.pt`（Box mAP50 0.847/Pose 0.837）→ 复制/登记到 `artifacts/audits/gate0/` | 证据清单可复查 | ✅ 落档 `artifacts/audits/gate0/DATA_ASSETS_AUDIT.md`（2026-10-02） |
 | G0-7 | **benchmark 框架** | 搭 640/960 双档 benchmark 脚本；观测重心 = state age p50/p95 + 队列行为（**不是裸 mAP/FPS**） | 脚本可跑出首份报告 | ✅ 框架就绪 + 首份报告已归档（2026-10-02，`artifacts/benchmarks/bench-20261002-145908.json`：640@10Hz 零丢帧 age p50=32ms；逐帧档 29.8fps > 25fps 源） |
 | G0-8 | **schema v0.1 定稿** | 本目录 DATA_CONTRACT.md 即定稿；落 `schemas/annotation.schema.json` | 校验器对样例 JSON 通过 | ⬜ |
-| G0-9 | **素材授权与域偏移核查**（v3.0 §15 口径【待取证-v3.0原文】） | 盘点 `videos/` 51 段 CCTV 源与腾讯转播的域差；确认 2 训练段+1 holdout 段权威划分 | 划分表落档 | ⬜ |
+| G0-9 | **素材授权与域偏移核查**（v3.0 §15 口径【待取证-v3.0原文】） | 盘点 `videos/` 51 段 CCTV 源与腾讯转播的域差；确认 2 训练段+1 holdout 段权威划分 | 划分表落档 | ✅ 完成（2026-10-02）：域偏移实证（480p 腾讯域 players/frame≈0.1 vs 1080P CCTV 域 2.9）；权威划分 TRAIN-A/B + HOLDOUT(t=6000–6100 冻结) 见 `artifacts/audits/gate0/DATA_ASSETS_AUDIT.md` |
 | G0-10 | **P0 模型下载启动** | TECH_STACK §13 六项（faster-whisper large-v3 空壳必补） | 下载任务后台启动 | ⬜ |
 
 **红线提醒**：10/2 必须发出 AWS 账号申请（若未发）；**10/5 仍无 AgentCore 真实调用 → 升级高危**（HANDOFF 口径）。
