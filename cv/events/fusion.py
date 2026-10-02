@@ -67,7 +67,7 @@ class EventFusionVoter:
                 "type": etype,
                 "t": [round(pe.t, 3), round(pe.t + 0.3, 3)],
                 "actors": [[pe.player_seg, pe.player_id]],
-                "zone": "",                       # 由标定层回填（court 坐标→zone）
+                "zone": getattr(pe, "zone", "") or "",   # L2 回填（court_model 词表）
                 "conf": round(conf, 2),
                 "verify": "+".join(verify),
                 "narrate": bool(conf >= NARRATE_MIN_CONF and len(verify) >= 2),

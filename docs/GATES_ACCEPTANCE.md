@@ -39,7 +39,7 @@
 | G0-6 | **本工作区证据归档** | `_annot/work/tracks.jsonl`（2Hz 抽稀、conf 0.27–0.87）、`_annot/work/identity.json`（6 人 HITL：Amen Thompson/Clint Capela/Naji Marshall/Klay Thompson 等）、`_annot/batch_state.json`（117 窗口）、`_annot/batch/features_all.csv`（全场特征矩阵）、`_annot/out/yolo_export/labels/`（57 txt）、`runs/pose_finetune/weights/best.pt`（Box mAP50 0.847/Pose 0.837）→ 复制/登记到 `artifacts/audits/gate0/` | 证据清单可复查 | ✅ 落档 `artifacts/audits/gate0/DATA_ASSETS_AUDIT.md`（2026-10-02） |
 | G0-7 | **benchmark 框架** | 搭 640/960 双档 benchmark 脚本；观测重心 = state age p50/p95 + 队列行为（**不是裸 mAP/FPS**） | 脚本可跑出首份报告 | ✅ 框架就绪 + 首份报告已归档（2026-10-02，`artifacts/benchmarks/bench-20261002-145908.json`：640@10Hz 零丢帧 age p50=32ms；逐帧档 29.8fps > 25fps 源） |
 | G0-8 | **schema v0.1 定稿** | 本目录 DATA_CONTRACT.md 即定稿；落 `schemas/annotation.schema.json` | 校验器对样例 JSON 通过 | ⬜ |
-| G0-9 | **素材授权与域偏移核查**（v3.0 §15 口径【待取证-v3.0原文】） | 盘点 `videos/` 51 段 CCTV 源与腾讯转播的域差；确认 2 训练段+1 holdout 段权威划分 | 划分表落档 | ✅ 完成（2026-10-02）：域偏移实证（480p 腾讯域 players/frame≈0.1 vs 1080P CCTV 域 2.9）；权威划分 TRAIN-A/B + HOLDOUT(t=6000–6100 冻结) 见 `artifacts/audits/gate0/DATA_ASSETS_AUDIT.md` |
+| G0-9 | **素材授权与域偏移核查**（v3.0 §15 口径【待取证-v3.0原文】） | 盘点 `videos/` 51 段 CCTV 源与腾讯转播的域差；确认 2 训练段+1 holdout 段权威划分 | 划分表落档 | ✅ 完成（2026-10-02）：域偏移实证（480p 腾讯域 players/frame≈0.1 vs 1080P CCTV 域 2.9）；权威划分 v2：TRAIN-A/B + HOLDOUT(t=9600–9700 冻结) 见 `artifacts/audits/gate0/DATA_ASSETS_AUDIT.md` |
 | G0-10 | **P0 模型下载启动** | TECH_STACK §13 六项（faster-whisper large-v3 空壳必补） | 下载任务后台启动 | ⬜ |
 
 **红线提醒**：10/2 必须发出 AWS 账号申请（若未发）；**10/5 仍无 AgentCore 真实调用 → 升级高危**（HANDOFF 口径）。
@@ -52,7 +52,7 @@
 |---|---|---|---|---|---|---|---|
 | D1 | AgentCore+CDK 双路径可部署 | `agentcore deploy` 跑通 hello-agent（CodeZip 免 Docker）；alpha L2 `cdk synth` 无错 | 双路径至少一条稳 | 主线切稳的那条；双败=架构级事故，立即上报 | 轨道B | 10/3 | ⬜ |
 | D2 | 检测+跟踪真实转播够用 | 两队各 10 段 48s 片段，测 ID switch 率/帧率；ByteTrack vs Deep-EIoU 对比 | 主轨迹段 ID switch ≤2 次/段 | 换 tracker 重测；仍败→L2 半自动 | 轨道A | 10/3–10/4 | ⬜ |
-| D3 | 标定精度够（自动主路径） | 自动运动标定 vs 手动单应对比：重投影误差+战术板目视；门控 coverage/脚点误差 | 重投影 ≤8px；coverage ≥90%；脚点 ≤0.60m【待取证-v3.0原文：数值出处】 | 人工 fallback 标注 `origin=manual`（**不得为唯一主路径**） | 轨道A | 10/4 | 🔶 首轮实现+验证完成（2026-10-02）：管线全通（keypoints 模式，ECC 实测停用）；首个 valid 段 reproj p50=7.9px≤8 ✓；阵地战段 coverage 0.5-1.0；**未整体达标**——映射表需再精化（mid/low 点位语义）+检出增强，见 TECH_STACK §2 L2 实测结论 |
+| D3 | 标定精度够（自动主路径） | 自动运动标定 vs 手动单应对比：重投影误差+战术板目视；门控 coverage/脚点误差 | 重投影 ≤8px；coverage ≥90%；脚点 ≤0.60m【待取证-v3.0原文：数值出处】 | 人工 fallback 标注 `origin=manual`（**不得为唯一主路径**） | 轨道A | 10/4 | 🔶 首轮实现+验证完成（2026-10-02）：管线全通（keypoints 模式，ECC 实测停用）；首个 valid 段 reproj p50=7.9px≤8 ✓；阵地战段 coverage 0.5-1.0；**未整体达标**——映射表需再精化（mid/low 点位语义）+检出增强，见 TECH_STACK §2 L2 实测结论。**L2↔L4 集成完成（2026-10-02 晚）**：`detect_events.py` 单命令内联标定（`spatial/alignment.py` 切镜分段索引）→ 姿态事件 foot（踝点优先）投影三带过滤（场外 2-60ft 丢 / >60ft 单应外推爆炸=无证据保留 / 场内 dist≤35ft）+ 同段 1.5s 庆祝连发抑制 → 150s 实战段姿态候选 22→11（估误报 2-4 个 <5 ✓），3 个 conf=1.00 双源 make 全保留（2 个带 zone），zone 覆盖 9/14（其余按 I-2 诚实置空）；证据 `artifacts/runs/20261002-164143-0362da728ad6/events-l2l4.json` |
 | D4 | 号码 OCR 投票后可用 | 1080p 裁剪测试集 | 投票后准确率 ≥95% | 降级为"名单先验+HITL 专岗" | 轨道A | 10/4–10/5 | ⬜ |
 | D5 | Remotion 48s 渲染 <5min 且网页同步 | 渲染+前端联调；**云端实渲中文+数字+粗体样片**（arm64 Lambda） | 达标且音画无漂移、无方块字 | 切 OpenCV 渲染为主线 | 轨道B | 10/5 | ⬜ |
 | D6 | 事实校验 pass 拦得住数字错误 | 20 条含错文案金标集 | 拦截率 ≥90% | 校验规则加严；仍败→解说词人工终审 | 轨道B | 10/6 | ⬜ |

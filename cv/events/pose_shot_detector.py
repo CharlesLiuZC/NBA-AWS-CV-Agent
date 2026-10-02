@@ -19,6 +19,7 @@ from typing import List, Optional
 # COCO-17 索引
 NOSE, L_SHO, R_SHO, L_ELB, R_ELB, L_WRI, R_WRI = 0, 5, 6, 7, 8, 9, 10
 L_HIP, R_HIP = 11, 12
+L_ANK, R_ANK = 15, 16
 
 UP_HOLD_S = 0.15      # 上举需保持时长（防挥手误报）
 JUMP_LOOKBACK_S = 0.6  # 起跳迹象回看窗
@@ -33,6 +34,8 @@ class PoseShotEvent:
     conf: float
     jump_boost: bool = False  # 前窗内检测到起跳
     est_xfg_hint: Optional[float] = None  # 预留：由标定距离换算（本模块不填）
+    foot_px: Optional[tuple] = None  # bbox 底中点 (x, y)——L2 投影/court 过滤用
+    zone: str = ""            # 由标定层回填（court_model.zone_of 词表；无标定留空）
 
 
 @dataclass
@@ -66,6 +69,19 @@ class PoseShotDetector:
         self._fired: set = set()       # (seg,id,round(t,1)) 防重
 
     # ------------------------------------------------------------- helpers
+    @staticmethod
+    def _foot_px(p: dict) -> Optional[tuple]:
+        """脚部像素：踝点中点优先（遮挡时 bbox 底边过高，会落在场地平面
+        消失线上方 → 投影 w≤0 退化）；踝点缺失回退 bbox 底中点。"""
+        k = p.get("kpts17")
+        if k and len(k) == 17 and k[L_ANK][2] > 0.3 and k[R_ANK][2] > 0.3:
+            return (round((k[L_ANK][0] + k[R_ANK][0]) / 2.0, 1),
+                    round((k[L_ANK][1] + k[R_ANK][1]) / 2.0, 1))
+        bbox = p.get("bbox")
+        if bbox:
+            return (round((bbox[0] + bbox[2]) / 2.0, 1), round(bbox[3], 1))
+        return None
+
     @staticmethod
     def _arm_up(k: list) -> bool:
         """任一侧：腕高于肘 且 腕高于鼻（头顶方向）。关键点低置信按缺失。"""
@@ -125,8 +141,10 @@ class PoseShotDetector:
                 if fire_key not in self._fired and (t - trk.last_up_edge_t) > 1.0:
                     jump = self._jump_seen(trk, t)
                     conf = 0.62 + (0.13 if jump else 0.0)
+                    foot = self._foot_px(p)
                     ev = PoseShotEvent(t=t, player_seg=seg_id, player_id=p["id"],
-                                       conf=round(conf, 2), jump_boost=jump)
+                                       conf=round(conf, 2), jump_boost=jump,
+                                       foot_px=foot)
                     out.append(ev)
                     self._events.append(ev)
                     self._fired.add(fire_key)
