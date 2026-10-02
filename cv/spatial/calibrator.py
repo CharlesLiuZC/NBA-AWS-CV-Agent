@@ -57,11 +57,11 @@ class CalibrationResult:
     def quality(self) -> str:
         """M7 分级：ok / edge / invalid。
         关键帧按重投影误差 + 内点数冗余（防 4 点假完美拟合）；
-        ECC 传播帧按帧龄（漂移随帧龄增长）。"""
+        carry/ecc 传播帧按帧龄（漂移随帧龄增长）。"""
         if not self.ok:
             return "invalid"
-        if self.method == "ecc":
-            if self.ecc_age < 15:
+        if self.method in ("ecc", "carry"):
+            if self.ecc_age < 5:
                 return "ok"
             if self.ecc_age < self._ecc_age_edge():
                 return "edge"
@@ -87,14 +87,21 @@ class CourtCalibrator:
     尺度敏感（部分帧 960 零检出而 640 检出 6 点），比赛日应双档实测选优。
     """
 
-    def __init__(self, model_path: str, imgsz: int = 960, device: str = "cpu",
-                 kpt_conf: float = 0.20, keyframe_interval: int = 30,
-                 map_threshold: str = "mid"):
+    def __init__(self, model_path: str, imgsz: int = 640, device: str = "cpu",
+                 kpt_conf: float = 0.15, keyframe_interval: int = 30,
+                 map_threshold: str = "mid", fallback_imgsz: int = 960,
+                 fallback_min_mapped: int = 6):
         """map_threshold 默认 mid：RANSAC(1.0ft) 已能剔除 mid 点错配
-        （实测 high-only 检出不足 → coverage 崩；mid+严格 RANSAC 达标 seg12）。"""
+        （实测 high-only 检出不足 → coverage 崩；mid+严格 RANSAC 达标 seg12）。
+
+        多尺度回退：主尺度检出映射点 < fallback_min_mapped 时，用
+        fallback_imgsz 重试一次（实测 court 模型尺度敏感：部分帧 960 零检出
+        而 640 检出 6 点，反之亦然——并集显著提升 coverage）。"""
         from ultralytics import YOLO
         self.model = YOLO(model_path)
         self.imgsz = imgsz
+        self.fallback_imgsz = fallback_imgsz
+        self.fallback_min_mapped = fallback_min_mapped
         self.device = device
         self.kpt_conf = kpt_conf
         self.keyframe_interval = int(keyframe_interval)
@@ -105,15 +112,35 @@ class CourtCalibrator:
         self._h_prev: Optional[np.ndarray] = None
         self._frame_idx = 0
         self._since_keyframe = 10 ** 9   # 开局强制关键帧
+        # 时序前向填充（carry）：零星检出失败帧复用最近有效 H
+        self._h_carry: Optional[np.ndarray] = None
+        self._carry_age = 10 ** 9
+        self.carry_max_frames = 10       # 10Hz 网格下 ≈1.0s 相机近似静止窗
 
     # ------------------------------------------------------- M2+M3+M4+M6
     def calibrate_keypoints(self, frame_bgr: np.ndarray) -> CalibrationResult:
-        """关键帧标定：检测 48 点 → 映射世界坐标 → RANSAC 单应 → 残差门控。"""
+        """关键帧标定：检测 48 点 → 映射世界坐标 → RANSAC 单应 → 残差门控。
+        重试链：主尺度 → 备尺度 → 低置信第三档（仅失败帧，RANSAC 兜底噪声）。"""
         t0 = time.perf_counter()
-        res = CalibrationResult(ok=False, h=None, reproj_err_px=None, conf=None)
-        pred = self.model.predict(frame_bgr, imgsz=self.imgsz, conf=self.kpt_conf,
-                                  verbose=False, device=self.device)[0]
+        res = self._detect_and_fit(frame_bgr, self.imgsz, self.kpt_conf)
+        if res.n_mapped < self.fallback_min_mapped and self.fallback_imgsz != self.imgsz:
+            retry = self._detect_and_fit(frame_bgr, self.fallback_imgsz, self.kpt_conf)
+            if retry.n_mapped > res.n_mapped or (retry.ok and not res.ok):
+                res = retry
+        if res.n_mapped < MIN_POINTS_H:   # 仍不足 → 低 conf 最后一次
+            retry = self._detect_and_fit(frame_bgr, self.imgsz,
+                                         round(self.kpt_conf * 0.66, 3))
+            if retry.n_mapped > res.n_mapped or (retry.ok and not res.ok):
+                res = retry
         res.detect_ms = (time.perf_counter() - t0) * 1000
+        return res
+
+    def _detect_and_fit(self, frame_bgr: np.ndarray, imgsz: int,
+                        kpt_conf: float) -> CalibrationResult:
+        """单尺度：检测 → 映射 → RANSAC 拟合 → 残差。"""
+        res = CalibrationResult(ok=False, h=None, reproj_err_px=None, conf=None)
+        pred = self.model.predict(frame_bgr, imgsz=imgsz, conf=kpt_conf,
+                                  verbose=False, device=self.device)[0]
         if pred.keypoints is None or pred.boxes is None or len(pred.boxes) == 0:
             return res
         kpts = pred.keypoints.data.cpu().numpy()          # [N,48,3]
@@ -125,7 +152,7 @@ class CourtCalibrator:
         src, dst, used = [], [], []
         per_pt = {}
         for i, (x, y, c) in enumerate(k):
-            if c < self.kpt_conf:
+            if c < kpt_conf:
                 continue
             res.n_detected += 1
             world = self.kmap.get(i, (None, "low", ""))[0]
@@ -215,31 +242,39 @@ class CourtCalibrator:
                       use_ecc: bool = False) -> CalibrationResult:
         """逐帧标定主入口。
 
-        默认 keypoints-only（每帧检测）：2026-10-02 实测 ECC 在转播帧间不可靠
-        （相邻帧相关性 cc≈0.19=未对齐、1s 间隔直接不收敛——观众闪烁+大位移破坏
-        灰度 ECC 假设；GSR 冠军方案同样逐帧跑关键点）。ECC 代码保留，
-        use_ecc=True 仅供实验对比，比赛日配置不启用。
+        默认 keypoints-only（每帧检测）+ 时序前向填充（carry）：
+        - 2026-10-02 实测 ECC 不可靠（cc≈0.19/1s 不收敛）已停用，代码保留；
+        - 检出失败帧复用最近有效 H（≤carry_max_frames 帧，≈0.8s 相机近似静止窗），
+          method="carry" + ecc_age 标记帧龄；切镜必须调 reset_carry() 使填充失效
+          （防跨段污染——契约不变量 I-4 的标定层对应物）。
 
         离线批处理口径（比赛日 18:00-20:00）：640 CPU ≈124ms/帧 → 48s 视频全帧
         检测约 93s，端到端 30min 预算内完全可行。"""
         self._frame_idx += 1
-        if use_ecc and not (self._since_keyframe >= self.keyframe_interval
-                            or self._h_prev is None):
-            res = self.propagate_ecc(frame_bgr)
-            if res.ok:
-                self._since_keyframe += 1
-                return res
         res = self.calibrate_keypoints(frame_bgr)
-        if res.method == "-":
-            res.method = "failed"
-        res.origin = "auto_motion" if res.ok else res.origin
-        if res.ok and res.quality == "ok" and use_ecc:
-            self._prev_gray = self._prep_gray(frame_bgr)
-            self._h_prev = res.h
-            self._since_keyframe = 0
+        if res.ok:
+            res.origin = "auto_motion"
+            self._h_carry = res.h
+            self._carry_age = 0
         else:
-            self._since_keyframe += 1
+            # carry 前向填充（零星失败帧）
+            if self._h_carry is not None and self._carry_age < self.carry_max_frames:
+                res = CalibrationResult(ok=True, h=self._h_carry,
+                                         reproj_err_px=None, conf=None,
+                                         method="carry", origin="auto_motion",
+                                         ecc_age=self._carry_age + 1,
+                                         n_detected=0, n_mapped=0, n_inliers=0)
+                self._carry_age += 1
+            else:
+                res.method = "failed"
+                self._carry_age = 10 ** 9
+                self._h_carry = None
         return res
+
+    def reset_carry(self) -> None:
+        """切镜时调用：清空 carry 状态（防跨段污染）。"""
+        self._h_carry = None
+        self._carry_age = 10 ** 9
 
     # --------------------------------------------------- manual fallback
     @staticmethod

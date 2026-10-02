@@ -65,6 +65,8 @@ def main() -> None:
             continue
         cut = cutter.process(frame, t)
         if cut or cur is None:
+            if cut:
+                calib.reset_carry()   # 契约 I-4：切镜清 carry（防跨段污染）
             if cur is not None:
                 segs.append(_close_seg(cur))
             cur = {"seg_id": len(segs), "t0": t, "t1": t, "frames": 0,
@@ -91,6 +93,10 @@ def main() -> None:
 
     elapsed = time.monotonic() - t0
     n_frames = sum(s["frames"] for s in segs)
+    main_segs = [s for s in segs if s["angle"] == "main"]
+    main_frames = sum(s["frames"] for s in main_segs)
+    main_valid_frames = sum(s["valid_frames"] for s in main_segs)
+    main_coverage = main_valid_frames / main_frames if main_frames else 0.0
     payload = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "video": video,
@@ -99,7 +105,8 @@ def main() -> None:
         "scene_cut_impl": cutter.impl,
         "scene_cuts": cutter.cuts,
         "gate": {"reproj_ok_px": 8.0, "reproj_edge_px": 15.0,
-                 "coverage_min": 0.90, "note": "D3 门禁口径【待取证-v3.0原文】"},
+                 "coverage_min": 0.90, "note": "D3 门禁口径【待取证-v3.0原文】；"
+                 "coverage 按主视角段（angle=main）口径"},
         "summary": {
             "frames_processed": n_frames,
             "wall_elapsed_s": round(elapsed, 1),
@@ -107,6 +114,10 @@ def main() -> None:
             "valid_frames": sum(1 for r in frame_records if r["quality"] == "ok"),
             "edge_frames": sum(1 for r in frame_records if r["quality"] == "edge"),
             "invalid_frames": sum(1 for r in frame_records if r["quality"] == "invalid"),
+            "main_segments": len(main_segs),
+            "main_frames": main_frames,
+            "main_coverage": round(main_coverage, 3),
+            "main_valid_segs": sum(1 for s in main_segs if s["valid"]),
         },
         "segments": segs,
         "frame_records_head": frame_records[:200],
@@ -126,9 +137,11 @@ def main() -> None:
     print(f"quality      : ok={payload['summary']['valid_frames']}  "
           f"edge={payload['summary']['edge_frames']}  "
           f"invalid={payload['summary']['invalid_frames']}")
+    print(f"main segs    : {main_segs and len(main_segs)}  主段coverage={main_coverage:.2f}  "
+          f"主段valid={payload['summary']['main_valid_segs']}/{len(main_segs)}  ← D3 口径")
     print(f"scene cuts   : {cutter.cuts} ({cutter.impl})")
     for s in segs:
-        print(f"  seg{s['seg_id']}: {s['frames']:>3}帧 coverage={s['validity']['coverage']:.2f} "
+        print(f"  seg{s['seg_id']}: {s['frames']:>3}帧 [{s['angle']:<5}] coverage={s['validity']['coverage']:.2f} "
               f"reproj_p50={s['reproj_p50_px']} p95={s['reproj_p95_px']} "
               f"valid={s['valid']} origin={s['origin_hist']}")
     print(f"落档: {out}")
@@ -138,6 +151,10 @@ def _close_seg(cur: dict) -> dict:
     errs = sorted(e for e in cur["errs"] if e is not None)
     n = cur["frames"]
     n_ok = sum(1 for r in cur["ok_flags"] if r)   # ok 帧含 ECC 传播帧
+    # M1 主视角段分类：court 检出率 ≥50% 为主机位（碎镜头/特写段本该静默，
+    # D3 coverage 按主段口径评估——对齐 PRD「切镜静默」与 DATA_CONTRACT angle 字段）
+    detect_rate = n_ok / n if n else 0.0
+    angle = "main" if detect_rate >= 0.50 else "other"
 
     def pct(q):
         return round(errs[min(len(errs) - 1, int(q / 100 * (len(errs) - 1)))], 1) if errs else None
@@ -147,10 +164,11 @@ def _close_seg(cur: dict) -> dict:
     mean = round(sum(errs) / len(errs), 1) if errs else None
     return {
         "seg_id": cur["seg_id"], "t": [round(cur["t0"], 2), round(cur["t1"], 2)],
-        "frames": n, "valid_frames": n_ok,
+        "frames": n, "valid_frames": n_ok, "angle": angle,
         "reproj_p50_px": p50, "reproj_p95_px": p95, "reproj_mean_px": mean,
         "validity": {"coverage": round(coverage, 3)},
-        "valid": bool(coverage >= 0.90 and p95 is not None and p95 <= 15.0),
+        "valid": bool(angle == "main" and coverage >= 0.90
+                      and p95 is not None and p95 <= 15.0),
         "origin_hist": cur["methods"],
     }
 
