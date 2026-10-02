@@ -13,6 +13,7 @@
 | ② | [TECH_STACK.md](./TECH_STACK.md) | **怎么建** | 九层技术栈逐项定稿：选型/版本锁定/许可证/降级路径/Owner |
 | ③ | [PRD.md](./PRD.md) | **建什么** | O1-O4 四层交付物的功能与非功能需求 + 评分工程 |
 | ④ | [GATES_ACCEPTANCE.md](./GATES_ACCEPTANCE.md) | **怎么验收** | Gate 0 + D1-D8 门禁 + 赛日 Runbook + Owner 分工 + 验收表 |
+| ⑤ | [DATA_AND_FEATURE_ANALYSIS.md](./DATA_AND_FEATURE_ANALYSIS.md) | **为什么这么选** | 对标官方 Gravity/Hawk-Eye 29点的数据选型论证 + F0-F4 特征金字塔 + 标注策略（2026-10-02 增补） |
 
 **阅读规则**：
 - 新成员：README → PRD → TECH_STACK → DATA_CONTRACT → GATES_ACCEPTANCE；
