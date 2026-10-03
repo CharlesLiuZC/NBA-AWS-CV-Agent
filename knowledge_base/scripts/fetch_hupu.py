@@ -32,7 +32,7 @@ def extract_post(html):
 def main():
     seen = set(SEEN_F.read_text(encoding="utf-8").split()) if SEEN_F.exists() else set()
     n = len(seen)
-    for page in range(1, 13):
+    for page in range(1, 51):
         u = f"https://bbs.hupu.com/nba-p{page}" if page > 1 else "https://bbs.hupu.com/nba"
         html = get(u)
         if not html:
