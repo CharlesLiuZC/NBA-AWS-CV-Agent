@@ -25,7 +25,8 @@ def load_env():
     return env
 
 def http_get(url, timeout=30, retries=3, backoff=2.0, headers=None):
-    """带重试的 GET，返回 response 对象（未抛异常）。"""
+    """带重试的 GET，返回 response 对象（未抛异常）。
+    requests 被 TLS 指纹墙掐断/重试全败后，用 curl_cffi chrome 指纹兜底。"""
     import requests
     h = {"User-Agent": UA}
     if headers:
@@ -39,7 +40,18 @@ def http_get(url, timeout=30, retries=3, backoff=2.0, headers=None):
             last = f"status {r.status_code}"
         except Exception as e:
             last = repr(e)
+            if "SSL" in last:  # TLS 指纹墙，requests 重试无意义
+                break
         time.sleep(backoff * (i + 1))
+    try:
+        from curl_cffi import requests as cr
+        r = cr.get(url, timeout=timeout, impersonate="chrome", headers=h)
+        if r.status_code == 200:
+            log(f"[http_get] requests 失败({last[:60]}), curl_cffi 兜底成功")
+            return r
+        last = f"curl_cffi status {r.status_code}"
+    except Exception as e:
+        last = f"curl_cffi {e!r}"
     log(f"[http_get FAIL] {url} -> {last}")
     return None
 

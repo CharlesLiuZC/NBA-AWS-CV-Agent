@@ -436,3 +436,20 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **B站采集验收**：+13 视频/1.8GB 两队内容。ASR 4665 段+副语言 4665 段全部完工。
 **4090 利用率**：omni 训练中；FTv4 正式版等数据到位接力。
+
+---
+
+## 17. 密钥全量修复完成（2026-10-04 05:0x，审计Agent续）
+
+**已完成的修复（不动训练与业务）：**
+1. **工作区脱敏**（commit 6b4417e，14文件）：`autodl_tunnel.py`/`sub_to_mihomo.py`/`cvat_*×4` 改读 `tools/{autodl,clash,cloud}_env.local`（均已 gitignore）；Handoff/ANNOTATION_GUIDE×2/PLAYBOOK/AGENTS.md 共14处明文凭据→指针。
+2. **历史抹除+force push**：git-filter-repo 替换7类密钥串（OSS AK/SK、AutoDL密码、CVAT云/本地密码、标注token、Clash订阅token）→ 全历史10种模式复扫 0 命中 → `beda30f...6b4417e forced update` 推上 GitHub。旧 commit 在 GitHub GC 前可能仍可按 SHA 直访——**根治靠轮换（见下）**。
+3. **防再犯**：`tools/check_secrets.py`（generic 模式扫 staged）+ `.git/hooks/pre-commit` 已装（SKIP_SECRET_SCAN=1 可越权）。
+4. **并发无损**：其他会话在途修改先 stash 后还原，3个未落上文件从 Desktop patch 备份补投递（`game_commentary_map.csv`/`common.py`/`wbi_bili_search.py` 已 staged）；备份镜像 `D:/Desktop/nba-aws-git-backup-pre-purge-20261004.git`（**含旧密钥，轮换完成后可删**）。
+
+**⚠️ 必须由用户在控制台完成的轮换（代码修复不能替代）：**
+- **阿里云 OSS AccessKey**（已泄公网，最高优先）：RAM 控制台→禁用删除旧AK→发新AK→只更新本地 `tools/oss_env.local`（gitignored，零 git 影响）。若 AutoDL 侧脚本内置旧AK需同步换。
+- **AutoDL root 密码**（已泄）：训练正在跑请勿改；训练间隙在 AutoDL 控制台重置密码→更新 `tools/autodl_env.local`。
+- **建议**：云CVAT admin 密码与标注token已随公开仓泄露（token在队友链接里，轮换会断队友链接，择低峰期换）；GitHub 仓库建议转私有（historical SHA 仍可直访）。
+
+**注意**：本文件 §15 出现三个（审计/督导/训练打通）——各会话追加前请 grep 取最大章号+1。
