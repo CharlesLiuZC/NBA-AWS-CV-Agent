@@ -34,17 +34,24 @@ def espn_news(cap=60):
         time.sleep(0.5)
     log(f"[DONE] espn_news={n}")
 
-def sina_news(pages=5, cap=200):
-    n = 0
+def sina_news(pages=50, cap=2000):
+    n0 = 0
+    import pathlib
+    seen_f = pathlib.Path(__file__).parent.parent / "logs" / "sina_seen.txt"
+    seen = set(seen_f.read_text(encoding="utf-8").split()) if seen_f.exists() else set()
+    n = len(seen)
     for pg in range(1, pages + 1):
         u = f"https://feed.mix.sina.com.cn/api/roll/get?pageid=155&lid=1686&num=50&page={pg}"
         r = http_get(u, timeout=30)
         items = ((r.json() if r else {}).get("result") or {}).get("data") or []
+        if not items:
+            break
         for it in items:
             title = it.get("title", "")
             url = it.get("url", "")
-            if not title or not url or n >= cap:
+            if not title or not url or url in seen or n >= cap:
                 continue
+            seen.add(url)
             hr = http_get(url, timeout=30, retries=1)
             body_txt = ""
             if hr is not None:
@@ -61,10 +68,17 @@ def sina_news(pages=5, cap=200):
                     {"domain": "D_commentary", "source": "新浪体育 NBA(roll API)",
                      "url": url, "license": "内部研究引用", "title": title}, text)
             n += 1
+            if n % 50 == 0:
+                seen_f.write_text("\n".join(seen), encoding="utf-8")
             time.sleep(0.4)
         log(f"[sina] page{pg} total={n}")
-    log(f"[DONE] sina_news={n}")
+    seen_f.write_text("\n".join(seen), encoding="utf-8")
+    log(f"[DONE] sina_news total={n} new={n - n0}")
 
 if __name__ == "__main__":
-    espn_news()
-    sina_news()
+    import sys as _s
+    if "--sina" in _s.argv:
+        sina_news()
+    else:
+        espn_news()
+        sina_news(pages=5, cap=200)
