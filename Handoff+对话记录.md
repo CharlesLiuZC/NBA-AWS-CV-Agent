@@ -1,8 +1,9 @@
 # Handoff + 对话记录（云标注平台部署会话 · 2026-10-03 晚）
 
-> ✅ **全部完成（~23:00）**：云标注器 + OSS 直链 + 黄金链路三件套 + ⚡队列 + **CVAT 上云(8443)已上线可登录**，双平台齐活。拦流事故已解封（§6 存档）；Hermes 新服务器方案见 §8。
+> 🎯 **2026-10-04 最高优先级·赛题范围收窄（用户裁定）**：只分析 **10.10 休斯顿火箭 VS 达拉斯独行侠**。标注/知识库/向量库/CV 评测全部聚焦这两队。全局指令已写入 **`AGENTS.md`**（所有 agent 必读），赛题全文 `docs/COMPETITION_BRIEF.md`（BROADCAST CODE 12）。**主素材已确认**：`videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4`（11750s；b1 批次 3300-3600s 即此视频，fastprep_extract.py 硬编码指向它）。注意 10.10 现场抽签才发正式素材，管线须"换视频即可跑"。
+>
+> ✅ **部署态（10-03 ~23:00）**：云标注器 + OSS 直链 + 黄金链路三件套 + ⚡队列 + **CVAT 上云(8443)可登录**（9 容器含 chunks worker），3 任务已迁云、19 job 已分工、教学手册 /annot/guide 上线。拦流事故存档 §6；Hermes 方案 §8。
 > 本文件按用户指示维护：接近上下文 50% 时写入详细对话记录与恢复记录，保证任何新会话可无损续跑。
-> 上一份全景交接见 `HANDOFF-ZCODE.md`（CV 管线 L2-L5 会话）；本文件覆盖**标注平台云部署 + OSS 迁移 + 黄金链路 + CVAT 上云**会话。
 
 ---
 
@@ -171,6 +172,12 @@ sudo docker run -d --name nba-annotator --network buge_default --restart unless-
 
 闭环命令（tools/ 下）：`python golden_harvest.py b1` → `D:/anaconda3/python.exe golden_retrain.py golden_data/b1` → `D:/anaconda3/python.exe golden_queue.py b1 --deploy` → 标注器刷新出现 ⚡队列。
 
+### 标注教学指引（2026-10-04 上线）
+- **https://buge.charlesliuzc.cloud/annot/guide**（免 token 公开，1.2MB 单文件 HTML，6 张真实界面截图，只教三类任务的最小操作集）；源文件 `docs/CVAT标注教学指引.html`，截图 `docs/cvat_guide_shots/`
+- fast_annotator 新增 `/guide` 路由（鉴权之前，公开）；API 无 token 仍 401；更新手册=scp HTML → `docker cp .../app/guide.html` → restart
+- CVAT 2.77 的 task description **不可经 API 修改**（per-field scope 映射无此字段，报"unknown field"）——所以指引挂标注器域名而非任务描述
+- 简化原则（用户裁定）：只围绕三类任务教学——S3 骨骼=看/拖/删/翻四件事；court48=N 绘制+按模板序点击+看不清标 Outside；投篮卡=拖框+右侧属性表；统一 Ctrl+S、Menu→Finish
+
 ## 8. 腾讯 Hermes 服务器会话（2026-10-03 深夜续）
 
 **新资产**：腾讯轻量「Hermes Agent」203.195.197.190（广州，2C2G+1.9G swap，50G 剩 36G，4Mbps/300GB月，到期 2026-11-03）。
@@ -246,3 +253,40 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - .gitignore 已加 aws_kb 的 pdf//raw//vectors.npy（重爬可重建）；chunks.jsonl + vector_meta.json 留库
 - 全链路终验：本地 offline tests 全绿；Hermes eval timer 正常（下次 03:30）、latest.json avg=10.0、learning/ + personality/ 四风格包就位
 - 未提交 git 的完整清单：agent/（整包新）、knowledge_base/{fetch_aws_docs,build_aws_kb,extract_aws_pdf,query_aws_kb}.py、aws_kb 索引两件、docs/HERMES_CLOUD_PLAN.md、Handoff、.gitignore
+
+---
+
+## 11. GitHub 推送 + fixtures 换血 + 全双工语音调研会话（2026-10-04 凌晨）
+
+**已推送 GitHub（3 笔提交，push 需 `-c http.proxy=socks5://127.0.0.1:7897`，https 直推被 TLS 重置）**：
+- `0fa2d01` agent v2 架构包 / `e28cceb` AWS KB 索引 / `65e9b78` fixtures 换血+语音调研
+
+**fixtures 换血（learning 闭环首跑成功）**：
+- 真实源：`artifacts/runs/20261002-164143-0362da728ad6/`（events.json 25 事件 + tracks.jsonl 742 帧，150s 窗口）
+- 转换器：`agent/eval/make_fixture_from_run.py`（t 区间→起点、actors [tid,frame]→tid、narrate 策略放大 make+近 make shot、game_state/metrics 留空注明禁编造）——比赛日可复跑同一条路
+- 新用例：c4（真实序列，actors 只有 track id）首跑 **4.0 分 FAIL——编造队名+把 id 当号码**；c5（比分缺失诚实声明）10.0
+- 补丁：SOUL.md 加「身份泛称纪律（禁把 track id 当球衣号/禁猜队名）」+「similar_plays 是历史背景不是本场事实」→ c4 回归 **10.0**；`learning/proposals/` 产出提案存档
+
+**全双工语音调研（docs/VOICE_FULLDUPLEX_RESEARCH.md，为 AutoDL 训练前置）**：
+- 三路线：级联 / 半双工端到端（GLM-4-Voice）/ 真全双工（Moshi 双流、Qwen3-Omni vLLM-Omni duplex）
+- **基座推荐**：Qwen2.5-Omni-7B LoRA 起步（2×4090）→ Qwen3-Omni-30B-A3B（MoE 激活3B，QLoRA 4×A100-80G）；盯 Qwen3.8-Omni（2026-09，1 亿小时音视频）权重；GLM-4-Voice-9B int4 做 4090 单卡兜底（平台方=智谱，路演叙事加分）
+- **数据测算**：T1 演示级=50-200h 域内语音+1-5万事件-解说对（LoRA 2-4 天）；T2 产品级=500-2000h+10-50万对+200-500h 多流合成对话（2-3 周）；T3 从零=千万小时级**不可行**
+- 自有护城河：26 场/19GB 英文解说 mp4（f3ad312）+47 场转写+900 场 PBP+b1 批次事件真值（对齐锚点）；中文文本可 CosyVoice 合成扩增
+- 架构接口：voice/bridge.py 预留 LocalOmniBridge 后端位
+
+**并行会话动态**：另一会话在归档英文解说 MP4 + 新增 `knowledge_base/scripts/asr_zh.py`（中文 ASR 管线起步）——语音训练数据链在合流。
+
+---
+
+## 12. AutoDL 训练环境会话（2026-10-04 上午，等用户给 SSH）
+
+**用户裁定**：10-10 比赛（独行侠vs火箭 48s）；AutoDL 承接全部训练与数据存储；SSH/持久化监控。
+
+**AGENTS.md 关键裁定（用户 10-04 写入，最高优先级）**：范围收窄只做火箭vs独行侠（锁定场 = `videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4` 2.25GB/11750s HEVC，DAL 110-104 HOU；b1 批次=其 3300-3600s）；KB/CV 微调都只围绕两队；10-10 现场才发正式视频，**管线必须换视频即可跑**。评审四环节 input/analyze/visualize/narrate。CVAT 已上云（8443，9 容器含 chunks worker），annotator01-05 分工 19 job。
+
+**产出（已推 GitHub d0a671f）**：
+- `docs/AUTODL_TRAINING_ENV.md`：四轨道倒排（T-A 中文解说 ASR 数据生产 P0 / T-B FTv4 P0 / T-C Omni-7B QLoRA P1 / T-D 球场kpt P2）+ 实例选型三方案（推荐双实例接力：4090×36h → A100-80G×90h，~¥600-700）+ 磁盘布局 + 数据上传（锁定场 scp 直传，19GB 英文归档走 OSS 中转第二批）+ 三层监控（tmux 心跳 status.json / Hermes cron 30min 巡检+微信推送 / ZCode 会话决策）+ D0-D5 runbook
+- `tools/deploy/autodl/`：requirements-{asr,yolo,omni}.txt + scripts/{setup_env,asr_run,ftv4_run,omni_lora_run,monitor_hermes}.sh
+
+**待用户提供 SSH 后立即执行 runbook D0**：公钥注入（本机+Hermes）→ setup_env.sh → scp 锁定场 mp4/FTv3 权重/golden 数据 → ASR 当天出活 → Hermes 建 cron 监控。
+**风险已写明**：AutoDL 释放即清盘（runs 每日 git+OSS 双备份）；Omni-7B 24G 必须 QLoRA+限帧；训练/评测按场次切分防泄漏；比赛日推理不依赖 AutoDL（权重 D5 前落本地 4070+AWS）。
