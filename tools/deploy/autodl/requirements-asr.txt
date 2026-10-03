@@ -1,6 +1,9 @@
 # T-A 轨道：中文解说 ASR 数据生产（AutoDL venv: asr）
 # 镜像基座: AutoDL PyTorch 2.3.0 / Python 3.11 / CUDA 12.1 (torch 已含, 勿重装)
-faster-whisper>=1.0.0
+faster-whisper>=1.2.1
+# av 必须钉 14.x: 19.x 删除了 metadata_errors 参数(faster-whisper 仍依赖), 安装时
+# 必须 --only-binary :all: 否则 pip 选 sdist 构建失败并回滚整个事务 (2026-10-04 D0 实测)
+av==14.2.0
 funasr>=1.1.0
 modelscope>=1.17.0
 torchvision          # 随镜像; 显式列出以保证 venv 继承

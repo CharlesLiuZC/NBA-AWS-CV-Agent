@@ -290,3 +290,39 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **待用户提供 SSH 后立即执行 runbook D0**：公钥注入（本机+Hermes）→ setup_env.sh → scp 锁定场 mp4/FTv3 权重/golden 数据 → ASR 当天出活 → Hermes 建 cron 监控。
 **风险已写明**：AutoDL 释放即清盘（runs 每日 git+OSS 双备份）；Omni-7B 24G 必须 QLoRA+限帧；训练/评测按场次切分防泄漏；比赛日推理不依赖 AutoDL（权重 D5 前落本地 4070+AWS）。
+
+## 11. b2 批次上线（2026-10-04 01:5x，标注模块）
+
+- **b2 已可用**：7501 帧 / 0-300s（第一节开局），标注器 `?batch=b2` 即开；pose 38/38 全绿；OSS 上传后台补齐（~44min，脚本 `~/nba-deploy/upload_b2.log`）
+- 一键流水线 `tools/run_batch.sh <batch> <t0> <t1>`（playbook §10 有段位建议）
+- **坑**：scp 目标路径写 `\_` 会产生**字面反斜杠文件名**（`/tmp/nba_b2\_img`），与远端脚本 `${B}_img` 不匹配 → 落盘失败但 scp 退出码 0（静默）。已修：统一 `${B}_img` 并预建 pose 目标目录
+
+## 12. 教学手册 v2 + 自然语言标注接口（2026-10-04 02:3x）
+
+- **fast_annotator 新增解说备注（NL 标注接口）**：顶栏输入框，回车随帧保存到 `labels.frames[file].note`（服务端 data 透传零改动）；翻帧自动带出；键盘快捷键已加 INPUT guard（输入时不触发 D/X/J/Space）。写法协议（引力场景）：`【引力】球员(球衣号) 位置/动作 吸引N名防守 → 受益人 获得空位 → 结果`——四要素缺一不写
+- **手册 v2 上线**：https://buge.charlesliuzc.cloud/annot/guide（2MB，10 张实操截图）。新增 A 大节=快速标注器完整教学（状态栏解读/边界三态判定原则"标注员不画边界"/D 删轨迹/X 补人/J 非比赛帧/A6 引力备注协议）；原 CVAT 三任务保留为 B 节
+- 教学截图新增 4 张（docs/cvat_guide_shots/10-13），演示均为零污染操作（选中态/模式态/输入态，未真实写入）
+- 坑：PAGE 里 hint.textContent 赋值出现两处（render + X 按钮回调），批量替换 note 预载时误入无 f 变量的回调 → ReferenceError；已修（只留 render 处）
+
+## 13. 教学前置到登录第一屏（2026-10-04 03:0x）
+
+- **快速标注器首次进入引导层**：onboard 覆盖卡（localStorage seen_guide 控制，仅首次自动弹）——30 秒五步上手（看/删D/补X/备注回车/翻帧）+ 引力协议示例 + 边界三态一行 + [📖完整手册][✅开始标注] 双按钮；顶栏新增 ❓指引 按钮随时唤起。截图 docs/cvat_guide_shots/14
+- **CVAT 任务名加手册前缀**：三个任务 PATCH name=200 成功（name 在可改 scope 内，description 不可改）——Jobs 列表每行任务名首屏即见 "📖先看手册→buge.charlesliuzc.cloud/annot/guide｜..."
+- 教学触点现在是三级：登录即弹引导层(速览) → 任务名/手册按钮(入口常驻) → /annot/guide(完整图文)
+
+---
+
+## 13. AutoDL D0 执行会话（2026-10-04 凌晨，实例已开通）
+
+**连接**：`ssh -p 33115 root@connect.westc.seetacloud.com`（本机与 Hermes 双公钥已注入，免密；密码登录已不需要）。实例：RTX 4090 24G + 数据盘 100G + torch 2.3.0+cu121。
+
+**D0 完成清单**：
+- 部署包 /root/autodl-tmp/deploy/（tools/deploy/autodl 整包）；磁盘布局 data/datasets/models/runs/logs 就绪
+- **setup_env.sh 全绿**：ffmpeg+tmux、venv_asr/yolo/omni 三环境；**Qwen2.5-Omni-7B 权重已下完（20G，~5MB/s）**
+- **锁定场 mp4 上传完成**（2.25GB → /root/autodl-tmp/data/cctv_dal_hou.mp4，家宽 ~18 分钟）；FTv3 best.pt + golden b1_smoke 就位
+- **T-A ASR 已在跑**（tmux 会话 asr）：faster-whisper medium fp16，GPU 84%，~5.8x realtime，预计 ~35min 出 `datasets/pairs/cctv_dal_hou_asr.jsonl`（心跳 logs/asr_status.json）
+- **Hermes 监控在线**：`~/.hermes/scripts/monitor_autodl.sh` + cron `autodl-train-monitor`（30min，hermes cron list 可查）；不可达/完成微信推送；状态落 ~/nba-agent/autodl_status/latest.json
+
+**坑（已回灌 requirements-asr.txt）**：PyAV 版本地狱——av 19 删除 `metadata_errors`（fw 仍依赖），av<14 无 cp312 wheel 会 sdist 构建失败**并回滚整个 pip 事务**（fw 也装不上）。解法：`pip install --only-binary :all: av==14.2.0`。tmux 会话 asr；脚本 tee 到 logs/asr_run.log。
+
+**下一步（D1）**：① ASR 产出回传仓库+入 KB ② 事件-解说对齐构建 pairs/ ③ b1 审阅进度查 golden_harvest 时机 → FTv4 ④ Omni LoRA 训练脚本补 collator（D2 前就绪）。
