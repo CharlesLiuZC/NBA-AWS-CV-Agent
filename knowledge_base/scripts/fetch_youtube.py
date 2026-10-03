@@ -14,9 +14,16 @@ QUERIES = [
     "NBA playoff full game broadcast",
     "NBA classic full game commentary",
     "NBA Christmas game full broadcast",
+    "NBA Eastern Conference Finals full game",
+    "NBA Western Conference Finals full game",
+    "MLK day NBA full broadcast",
+    "NBA Finals Game 7 full broadcast",
+    "NBA play-in tournament full game",
+    "NBA opening night full game broadcast",
+    "NBA All-Star Game full broadcast",
 ]
-MAX_PER_QUERY = 6
-MAX_DOCS = 40
+MAX_PER_QUERY = 8
+MAX_DOCS = 100
 MIN_CAP_LINES = 400  # 少于400行字幕的大概率不是整场解说
 
 def ydl():
