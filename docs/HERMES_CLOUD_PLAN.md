@@ -83,3 +83,4 @@ Hermes 本身就是 Nous Research 的 Hermes Agent 运行时（tool-calling、sk
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-10-03 | v1.0 | 初版：赛事倒排 + 六角色 + P0-P3 + 红线；同日老服务器解封、queue 版标注器部署验证通过 |
+| 2026-10-03 | v1.1 | **用户转向**：Hermes 主任务=Agent 架构迭代（§2 R1 提到最优先），KB 向量库上云暂缓（R2 冻结，待用户重启）；新增 AutoDL 为训练算力轨（FTv4 等），OSS=数据湖。已落地：~/nba-agent/ Strands 解说员 Agent + 夜间 eval timer，详见 Handoff §9 与仓库 agent/ |
