@@ -419,3 +419,20 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **任务栈 P0 摘要**:①omni 冒烟→正式 ②pairs 全量组装 ③ftv4 等 b1 审阅 ④visualize 首帧 ⑤eval 分桶 ⑥**密钥轮换(审计 P0:Handoff 历史 commit 含 OSS AccessKey、autodl_tunnel.py 含 AutoDL root 密码——需轮换 OSS Key+改密码+清史,转用户)**
 
 **硬边界**:主 Agent 不 commit/push、不碰密钥、单台远程每轮≤2次SSH、破坏性操作只提案、活跃修改中的文件只观察。
+
+---
+
+## 15. 训练打通会话（2026-10-04 凌晨三段）
+
+**❗用户强压指令：想尽办法把训练跑通。已达成——两条训练线全部在跑/验收：**
+
+**Omni-LoRA 正式训练（tmux omni，跑中）**：
+- 排雷记录（共 5 雷全排）：①av号/bnb-torch 三角依赖→卸 bnb 走 bf16 ②LoRA 正则 `model.layers.N.self_attn.*`（Thinker 直连无 thinker 前缀）③data.yaml Windows 路径→改云端 ④heredoc 引号污染 jsonl→python 重写 ⑤tokenizer 行被 sed 误伤→恢复
+- 冒烟：5 步 loss 2.31→1.79，显存 17.1GB（4090-24G bf16 无量化可跑 7B，比 QLoRA 还省事质量更好）
+- **正式训练**：4431 训练对（para.jsonl 4665 段→95/5 切分，副语言条件标签进 instruction+output），3 epochs ≈ 6648 步，~53 步/min ≈ 2h 跑完；step 1061 时 loss ~1.0-1.5 区间；GPU 51%/19GB
+- 数据格式：instruction=比赛时间+前文语境+[emotion/rate/pause]条件，output=条件标签+解说词
+
+**FTv4 smoke 验收通过**：2 epochs，box 0.829/pose 0.962，best.pt+last.pt 落盘 `runs/pose_ftv4_smoke/weights/`——正式 FTv4 只等 b1 审阅数据（golden_harvest）。
+
+**B站采集验收**：+13 视频/1.8GB 两队内容。ASR 4665 段+副语言 4665 段全部完工。
+**4090 利用率**：omni 训练中；FTv4 正式版等数据到位接力。
