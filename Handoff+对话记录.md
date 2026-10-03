@@ -326,3 +326,20 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **坑（已回灌 requirements-asr.txt）**：PyAV 版本地狱——av 19 删除 `metadata_errors`（fw 仍依赖），av<14 无 cp312 wheel 会 sdist 构建失败**并回滚整个 pip 事务**（fw 也装不上）。解法：`pip install --only-binary :all: av==14.2.0`。tmux 会话 asr；脚本 tee 到 logs/asr_run.log。
 
 **下一步（D1）**：① ASR 产出回传仓库+入 KB ② 事件-解说对齐构建 pairs/ ③ b1 审阅进度查 golden_harvest 时机 → FTv4 ④ Omni LoRA 训练脚本补 collator（D2 前就绪）。
+
+---
+
+## 14. AutoDL 采集+副语言会话（2026-10-04 凌晨二段）
+
+**用户新裁定**：① 逐字稿之外，音频原始数据（情绪/停顿/节奏/语气）必须共同训练 ② 两队内容全部在 AutoDL 上爬取（环境复刻，工具全网搜）③ 不再本地上传 mp4 ④ 用户已在 `/root/Github项目/` 装了 19 个项目（4 平台逆向包+YoutubeDownloader+mmpose/COCO-WholeBody/CVAT/GraphRAG 全家桶等），已全部解压。
+
+**连通性判决**：YouTube（含学术加速）不通 → YouTube 采集留本地 Clash；B站/抖音/快手直连 200 → AutoDL 采集。
+
+**跑通的东西**：
+- T-A ASR **完成**：4665 段全场中文解说转写 → `datasets/pairs/cctv_dal_hou_asr.jsonl`
+- B站定向采集器 `crawl_zips/bili_crawl.py`（tmux bili）：8 组两队查询、时长过滤、480P+最佳音质；**三坑修复**：bilisearch 返回 av 纯数字号→URL 加 av 前缀；`--no-part` 非 `--no-parts`；产物名是 BV 号
+- 副语言管线 `crawl_zips/para_extract.py`（tmux para）：SenseVoice-Small 情绪标签 + librosa F0/RMS + 段间隙停顿 + 字/秒语速 → `pairs/cctv_dal_hou_para.jsonl`（Omni-LoRA 条件标签来源；MiniMax 情绪训练不公开，借鉴其"自然语言标签控制"思路）；**坑**：HEVC mp4 soundfile 读不了 → ffmpeg 预抽 16k wav（376MB）
+
+**运维**：tmux asr(完)/bili/para；Hermes cron 监控照常（status.json 心跳+微信推送）。详细文档 `docs/AUTODL_DATA_CRAWL.md`（已入库）。
+
+**下一步**：① para 产出验收 → 训练对组装（事件×副语言条件标签）② bili 采集量验收 → 清洗入训练池 ③ Omni-LoRA collator（D2）④ FTv4 等 b1 审阅数据
