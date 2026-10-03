@@ -470,3 +470,59 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **训练状态**：v1 曾死于 step 48（未到 50 步首存档点）；04:48 tmux 重启，本会话末 step 400+ / loss 1.7x / mem 17.1G 稳定。
 - **新坑三条**：① ESPN API 对裸 requests 全面 SSLEOFError → `common.py` http_get 已加 curl_cffi chrome 指纹兜底（SSL 异常立即跳出无意义重试）；② `fetch_espn_search.py` 本会话内遭外部还原一次（QUERIES 回旧版），改完即跑勿依赖文件状态；③ ASR 节次关键词/比分模式（"X比X"多为惯用语噪声）都不可靠，跨模态对齐需人工校定边界。
 - **下一步建议**：① 用 kb_train_v2 重启训练（更多源+均衡）；② LightRAG 图层 ~200/300 断点续跑 + 新语料增补索引；③ vector 重建（85,730 chunks → 含新语料）；④ Udoka/Kidd/rivalry ESPN 查询补跑；⑤ 用 style_pair 样本调 48s 解说提示词（README 结构已设计）。
+
+## 15. P1 执行记录（2026-10-04 05:4x）
+
+**P1-1 L3 球衣分队 ✅**：`cv/identity/team_assign.py`——kpts 肩髋躯干 ROI+bbox 回退、逐 track 跨帧中位聚合、kmeans 3 簇（白/灰/深）→ run 目录 `team_map.json`（202 轨迹→HOU69/DAL50/REF83，中心 V=0.70/0.43/0.18 梯度清晰）。overlay 已消费：队色轨迹/标记+#id·HOU 标签，双队色像素验证通过（红11334/蓝3551）。命名错跑 `--flip`。
+- **坑：HEVC 长视频逐帧 seek 不可承受**（17min 未跑完）→ 改顺序解码（一次 seek 段首后只进不退，秒级）；OpenCV kmeans labels 是列向量要 ravel
+
+**P1-2 解说直连+数字守门 ✅**：make_demo `--narrate` = events→fixture(make_fixture_from_run)→LLM→守门→overlay 字幕卡。实测 7 条全部 t 锚定正确+内容忠实+诚实降级（"具体球员信息暂不可用"）。
+- **坑1（重大）：strands+长 SOUL system 下 glm-4-flash 注意力塌缩**——prompt 里明明有事件流，输出却雷同罐头"开场热身"（带不带 tools 都塌）。直连 openai 客户端同 payload 完全正常。修法：`commentate()` 批量路径走**直连快车道**（同 SOUL 文本+direct_client，models.py 新增），失败回退 strands；strands/工具留给交互 chat
+- **坑2：守门数字规范化**——"3258秒"是对 t=3258.145 的合法取整引用，初版 allowed 无整数形式误杀 7/7；修：allowed 并入 int()/round() 形式
+- 凭证：智谱 glm-4-flash（knowledge_base/.env 借道 env 映射 DEEPSEEK_*）；glm-4.6 该 key 无余额(429)；strands-agents 已装入 anaconda（官方源，国内镜像无此包）
+- agent.py prompt 加了 4 条硬规则（t 原样/条数对应/禁虚构场景/不可用须明说）
+
+**P1-3 物理弹道定格 MVP（方案就绪未编码）**：出手者 bbox 中心→L2 单应→篮筐世界坐标(5.25,25) 投影回画面→N 条蒙特卡洛抛物线扇形+xFG 概率条+定格揭晓（世界模型创意的物理引擎落地；见 docs/research/02）。注意该 run 的逐帧 H 在 detect_events 产出的 segments 元数据里，接 CalibrationTimeline。
+
+**当前成片**：artifacts/demos/demo_..._t3348.mp4 = 队色轨迹+标记+双 make 定格回放+GLM 解说字幕卡（P0+P1 全量叠加）
+
+---
+
+## 17. 三模态对齐实跑 + 战术UP主 skill(2026-10-04 05:40,主Agent轮)
+
+**分段元数据洞察(用户令入库)**:GLM 画面标签自动区分演播室段 vs 比赛段≈2:1(前2400s)——比赛段切片重转写可省一半算力,bili 清洗可用同法分桶;mm_tags.jsonl 即分段元数据源。
+
+**三模态对齐实跑结果**:mm_pairs 首版 4658 条(画面挂载24%=受标注进度限制,标注 203/372 跑中);修复 events.json pretty-JSON 加载、win-scene 2s→35s;发现并修复:ASR 繁体(opencc t2s 内置)+ 音画不同源反例(3258s CV make×演播室访谈)→ consistency 字段(low=演播室×事件,训练剔除;high=比赛镜头×事件;mid)。tmux mmjoin 自动接力:标注完→全量对齐→check_mm。
+
+**深度定制 skill:bili-tactics-align(已装 ~/.agents/skills/,源头 skills/bili-tactics-align/)**:
+- 底座=sess_b9a60f79 会话已有资产:5 战术UP主/100支/五件套在 OSS(安徒生织梦无球跑位/破联防/间隙理论等)
+- align_tactics.py:frames_index 场景帧(键名自适应)→GLM 战术标注(战术板/落位/箭头/战术元素术语表)→逐字稿×战术帧对齐→战术知识单元萃取(tactics_units.jsonl 入KB)
+- 验收:3支冒烟(标注正确率>80%/挂载率>60%/单元≥15条)→全量100支
+
+**§17 补充(05:55,战术skill双模型升级+边界判定)**:
+- **模型分工实测定型**:glm-4.6v-flash(官方免费档)做标注体力活——图片理解实测通过(正确识别腾讯体育转播源);glm-4.6v 做复核/萃取;5.3-flash/flashx 均 429 无额度;长程/编程/质检由 GLM5.3 主力会话承担(用户裁定)
+- **bili-tactics-align 升级**:`--tagger/--reviewer` 双模型参数;`--fps 60 --dense-dir` 高密度抽帧(60帧/秒,珍贵案例);可视化标注与 overlay-DSL 同源(arrows→arrow/formation→polygon),不引外部新轮子(调研实证:GitHub 无篮球战术板强命中,supervision+mplbasketball+自研 DSL 是正解)
+- **新 skill:boundary-behavior**(已装 ~/.agents/skills/):连续帧滑窗(stride=6,≈0.1s 粒度)→flash 逐窗行为标注(8 行为本体)→候选边界→主力复核(is_boundary/confidence/cue 证据)→boundaries.jsonl;经济学:flash 免费跑全窗,主力只复核<10% 候选;心跳 mm_boundary 轨道
+- 用途:行为边界=叙事节奏切换信号,喂 Omni-LoRA 学"何时转变讲解方式";边界处切段,不在行为中途截断
+
+**§17 补充二(06:15,额度判定终版+pre-annotate skill)**:
+- **5.3 系列额度终判**:glm-5.3/5.3-flash 均 1113 余额不足(此前 400 是 thinking 参数校验先行,不带 thinking 才暴露 429;它们是强制思考模型,disabled 报 1210,需充值+low/high/max 档)。**可用组合=4.6v-flash(免费,文本图像均可)+4.6v(有额度)**
+- **新 skill:pre-annotate**(已装 ~/.agents/skills/,源头 skills/pre-annotate/):围绕赛题三环节的文本预标注器——①fix-asr(narrate:繁简+roster人名纠错+上下文幻觉判定,4并发)②cross-check(narrate:文字×画面 L2 交叉审查,consistent/weak/contradict,替代启发式)③event-cand(analyze:画面标签序列→事件段落,game_action 段缩 CV 检测范围 3-5 倍)
+- 冒烟实证:flash 修复「杀手了→杀死了」语义级纠错;全量链已挂 tmux preannot(等 mm_tag done→fix-asr 4665段→event-cand→cross-check)
+
+---
+
+## 16. 训练完成验收 + OSS 轻量层拉取会话（2026-10-04 清晨）
+
+**Omni-LoRA v1 训练完成并通过验证**：
+- 6648 步跑满（3 epochs × 4431 训练对，副语言条件标签版），产物 runs/omni_lora_v1/（133 ckpt + final，5.1G）
+- **验证集评估（40 样本盲抽）：base loss 2.0839 → LoRA 1.0989，↓47.3%**——域内解说风格+副语言条件确实学进去了
+- final 适配器（40MB）已回传本地 `_annot/runs/omni_lora_v1_final/`（双备份纪律：云端+本地）
+- eval 脚本：/root/autodl-tmp/eval_lora.py（基线 vs LoRA 对照法，可复跑）
+
+**OSS 三模态对齐资产（另一会话交付，AutoDL 已实测拉取）**：
+- 结构：oss://nba-aws/kb/bili_tactics/<bvid>/ 五件套（mp4+audio16k.wav+frames.zip+frames_index.json+transcript.jsonl），同轴 0 基媒体秒，任意 t 三模态=查表+切片
+- 拉取器：/root/autodl-tmp/nba_dl/pull_bili_oss.py（幂等增量）；**已拉轻量层 89MB**：3 支五件套轻量版（audio+帧索引+逐字稿）+ 3 支音频；OSS 侧流水线 100 支队列持续增量中，重跑即补差量
+- gameday_1010/（CCTV 全场+交锋视频）在 OSS kb/ 下待用
+
+**下一步**：① LoRA 本地 4070 试推理（生成对比 base）② v2 训练对升级：接入 bili_tactics 三模态（视频帧+音频切片进 collator，目标 Talker 侧）③ 流水线通知终同步后 --pull-all 补大件 + 语料/向量重建 ④ FTv4 正式版等 b1 审阅数据
