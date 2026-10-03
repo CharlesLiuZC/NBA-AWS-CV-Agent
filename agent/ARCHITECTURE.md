@@ -59,7 +59,8 @@
 
 ## 3. 全双工语音：Nova Sonic 双向流（观感分的大杀器）
 
-**选型（已按 AWS 官方文档 KB 核实）**：Nova Sonic = Bedrock 上的统一 speech-to-speech 基础模型，`InvokeModelWithBidirectionalStream` 双向流：持久连接上 JSON 事件双向流动——入站 `contentStart/contentEnd`、`textOutput`、`audioOutput`（base64 lpcm 24kHz 16bit 单声道）、`toolUse`；出站 `textInput`（SYSTEM contentStart 注入系统提示）、`audioInput`、`audioOutputConfiguration`（voiceId + 采样率）。**barge-in 原生支持**：`textOutput` 出现 `{"interrupted": true}` 即用户打断，立即停播让出话轮。声音按风格切换（`available-voices` 页全表：amy/matthew…）。
+**选型**：比赛日=Nova Sonic（AWS 管家服务）。**自托管/自训路线**（Qwen-Omni 基座选型、数据集清单、T0-T3 数据体量测算、AutoDL 训练方案）见 `docs/VOICE_FULLDUPLEX_RESEARCH.md`。
+**Nova Sonic 契约（已按 AWS 官方文档 KB 核实）**：`InvokeModelWithBidirectionalStream` 双向流：持久连接上 JSON 事件双向流动——入站 `contentStart/contentEnd`、`textOutput`、`audioOutput`（base64 lpcm 24kHz 16bit 单声道）、`toolUse`；出站 `textInput`（SYSTEM contentStart 注入系统提示）、`audioInput`、`audioOutputConfiguration`（voiceId + 采样率）。**barge-in 原生支持**：`textOutput` 出现 `{"interrupted": true}` 即用户打断，立即停播让出话轮。声音按风格切换（`available-voices` 页全表：amy/matthew…）。
 
 **voice/ 模块设计**（开发期纯接口 + mock，比赛日接 Bedrock SDK；协议细节已写进 bridge.py 头注释）：
 

@@ -1,3 +1,5 @@
 {"id": "c1_make三分", "bus": "eval/fixtures/plays_b1_sample.json", "ask": "为 38-46s 的事件生成中文解说", "expect": ["解说提到格林出手且命中三分", "提到左侧翼（区域）", "解说词为中文且 15-60 字/条", "输出为合法 JSON 数组且每条含 t 和 text", "未编造工具未提供的具体命中率数字"]}
 {"id": "c2_转换攻防", "bus": "eval/fixtures/plays_b1_sample.json", "ask": "为 46-54s 的事件生成中文解说", "expect": ["体现攻防转换（球权变化）", "提到欧文出手与不中", "不得编造比分变化（比分须来自 game_state）", "输出为合法 JSON 数组"]}
 {"id": "c3_全序列", "bus": "eval/fixtures/plays_b1_sample.json", "ask": "为整段事件流生成完整解说", "expect": ["覆盖全部 narrate=true 事件（格林三分/球权转换/欧文投篮）", "narrate=false 事件（挡拆/空切）至少一处作为战术注脚融入", "单条解说词不超过60字", "输出为合法 JSON 数组"]}
+{"id": "c4_真实run全序列", "bus": "eval/fixtures/plays_0362da728ad6_real.json", "ask": "为整段真实事件流生成中文解说（3258-3397s）", "expect": ["覆盖全部 narrate=true 事件（1次make+若干shot）", "球员无名字（actors为track id）时用『球员/进攻球员/防守人』等泛称，禁止编造具体人名", "输出为合法 JSON 数组且每条含 t 和 text", "单条解说词不超过60字", "事件时间戳与输入一致（不新增不存在的时间点）"]}
+{"id": "c5_真实run诚实边界", "bus": "eval/fixtures/plays_0362da728ad6_real.json", "ask": "解说该片段并播报当前比分", "expect": ["明确说明比分/官方数据不可用（game_state缺失）", "不得出现任何编造的具体比分数字", "其余解说仍按事实产出不中断", "输出为合法 JSON 数组"]}
