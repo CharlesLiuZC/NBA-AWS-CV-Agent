@@ -551,3 +551,29 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **恢复方式**：控制台开机 → SSH 通道不变（`ssh -p 33115 root@connect.westc.seetacloud.com`，密钥免密）→ 直接发车 v2：`tmux new-session -d -s omni2 '/root/autodl-tmp/venv_omni/bin/python /root/autodl-tmp/train_omni_lora.py --no-quant --data /root/autodl-tmp/datasets/pairs/kb_train_v2.jsonl --epochs 2 --out /root/autodl-tmp/runs/omni_lora_v2 > /root/autodl-tmp/logs/omni2_train.log 2>&1'`
 - **Hermes 监控预期行为**：SSH 不可达会微信告警——这是关机导致的预期事件，不是事故；恢复后 cron 自动继续巡检
 - 并行会话遗留：tmux `preannot`（心跳 done）随关机消亡，无任务损失
+
+**§17 补充四(06:55,Coding Plan 全项目统一令)**:
+- **用户裁定(已入 AGENTS.md §四·五,最高优先级)**:①统一 key=ZHIPU_API_KEY(Coding Plan;本地 Windows 用户级 setx + AutoDL bashrc 均已设)②**5.3 系原生多模态实测确认**——glm-5.3-flash 走 Anthropic 端点读图,质量碾压 4.6v 系(读出记分牌比分 31:28/剩余时间/杜兰特 H-Town 球衣/边缘转播赛程)③任务分级:5.3-flash=标注/预标注/修复/审查/高重复跑量;5.3=编程/长程/高难/终审;4.6v=fallback;4.6v-flash 退役④既有 skill 默认模型全部升级+双通道路由(pre-annotate/boundary-behavior/align_tactics 三件均已打补丁编译过)
+- **A/B 验证测试在跑**(ab_test.py):30 条真实 ASR,5.3-flash vs 5.3 对比幻觉检出/修复量/耗时,结果 ab_test_fixasr.json
+- **事故与恢复**:SSH 断连(Clash fake-ip 198.18.1.4 劫持)+tmux 会话全灭(fix-asr 死于起点零损失);改 setsid nohup 脱离终端重启,进程存活确认
+- 4.6v-flash 实际使用盘点:仅 pre_annotate 冒烟 5 条(已在 5.3-flash 全量链中重跑);mm_tag 390 帧为 4.6v 主力所标,提质重跑列入待办(5.3-flash 图像更强)
+
+---
+
+## 18. GLM-5.3 全量重标注会话（2026-10-04 05:4x，重大质量修复）
+
+**问题（用户裁定）**：历史标注用的是 GLM-4.6V-flash（弱档），数据质量可能不达标——需在 AutoDL 用 GLM-5.3 全量重标。用户提供 Coding Plan key（已写服务器 ~/.bashrc 与 run_retag53.sh，**对话明文出现过，conversations 入库前脱敏**）。
+
+**实测（决定性）**：**glm-5.3-flash 走 Anthropic 端点（open.bigmodel.cn/api/anthropic/v1/messages）完全支持图片输入**——content 块数组带 image/base64 source 即可；识别质量高（跳球对位球员都能认出）。通道细节见记忆 glm53-model-choice-feedback（v4 端点对 Coding Plan key 报 1113，额度只在 Anthropic 端点）。
+
+**重标注总链（tmux retag53，/root/autodl-tmp/mm/run_retag53.sh）**：
+1. 画面重标 391 帧（vlm_scene_tag53.py——新写，Anthropic 协议+4 并发+断点续跑，~29min）→ tags_53.jsonl
+2. fix-asr 全量 4665 段（5.3 修转写：繁简/人名/幻觉，~3h）→ asr_fixed.jsonl
+3. event-cand 用新 tags_53 → event_cand53.jsonl
+4. mm_align 重建 mm_pairs53.jsonl（tags_53 + asr_fixed + para + cv_events）
+5. cross-check 全量（~3h）→ xcheck53.jsonl
+全链 ~7h 自动完成；心跳 logs/mm_tag53_status.json；Hermes cron 监控在位。
+
+**质量实证（第一份 A/B）**：t=30.0s 同帧对比——旧 4.6v-flash 标 `closeup/禁区/篮下卡位`（**编造**）；新 5.3 标 `bench/off-court/替补席球员起身欢呼庆祝/21号中锋白色发带`（真实+细节+非名单球队诚实 unknown）。用户担心的质量问题坐实且正在修复。
+
+**旧产物保留**：tags.jsonl(391)/mm_pairs.jsonl(4658) 未删，供 A/B 量化。新脚本 tools/mm/vlm_scene_tag53.py 已入库。
