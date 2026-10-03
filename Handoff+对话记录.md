@@ -526,3 +526,28 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - gameday_1010/（CCTV 全场+交锋视频）在 OSS kb/ 下待用
 
 **下一步**：① LoRA 本地 4070 试推理（生成对比 base）② v2 训练对升级：接入 bili_tactics 三模态（视频帧+音频切片进 collator，目标 Talker 侧）③ 流水线通知终同步后 --pull-all 补大件 + 语料/向量重建 ④ FTv4 正式版等 b1 审阅数据
+
+## 16. P1-3 物理弹道定格 MVP ✅（2026-10-04 06:1x，世界模型创意落地）
+
+- **overlay.py 新增 `fan_geometry`/`draw_shot_fan`**：定格帧现场标定（CourtCalibrator imgsz=**1280**，640/960 在特写帧全失败）→ 近端篮筐(25,5.25)逆投影 → 出手者 bbox 手部高度为起点 → 16 条蒙特卡洛二次贝塞尔弹道扇形 + 篮筐金圈 + 距离/联盟基线命中率条（诚实标签"物理示意/联盟基线"，非本场 xFG）。质量门：n_mapped≥6 + 篮筐须在画面内 + 距离 3-36ft，任一不过静默不画（无证据不画）
+- **坑1：4 点 RANSAC 假完美外推崩**——3351.4 帧 4 点拟合 err=0.0 但篮筐外推到画面外 -7714px（出手者位置却合理）。教训：n<6 的 H 只信近端。坑2：**RANSAC 随机性**让边缘帧（mapped≈5-6）两次标定一过一败 → 预检结果按 t 缓存（`_fan_cache`），预检即权威，渲染复用（freeze+slow 全段命中同几何，还省一半推理）
+- **冻结事件选择器升级**：窗口内 conf 降序逐个几何预检，不过者自动让位次优（两个 conf=1.0 事件恰是标定盲区特写，自动换 3345.2）；全灭时按 conf 兜底（扇形不画）
+- **验收**：demo_t3320.mp4 定格/慢放段（输出 23.8-24.6s）金条 392-680px+暗卡 2865px；恢复正常段条消失 ✓
+- 后续增强（P2）：真球检测（YOLO 微调）+ 卡尔曼 → 轨迹扇形从示意升级为真实初条件系综；L5 xFG 接入换掉联盟基线
+
+**§17 补充三(06:45,Coding Plan 端点解锁+终版对齐)**:
+- **重大解锁**:该 key 是 GLM 个人 Coding Plan——**套餐额度走 Anthropic 兼容端点** `https://open.bigmodel.cn/api/anthropic/v1/messages`(x-api-key 头+anthropic-version),v4 按量端点只认 4.6v 额度。glm-5.3-flash 在该端点全通(必带 thinking 块,content 取 text 块;coding 通道 /api/coding/paas/v4 也 200 但 content 空,弃用)
+- **pre_annotate.py 已适配**:model 以 glm-5.3 开头自动切 Anthropic 通道;冒烟实证 5.3-flash 质量碾压 4.6v-flash——「准备了一个打击→夹击」(篮球术语级)、「克勒克森→克拉克森」(人名)
+- **mm_pairs 终版**:tags 372/372 齐,画面挂载 **4658/4658=100%**,繁→简启用,一致性 mid 4607/high 51/low 0(模型级 cross-check 由链补)
+- **全量链跑中**(tmux preannot):fix-asr 4665 段@5.3-flash×4并发(~3h)→event-cand→cross-check;心跳 preannot_*_status.json
+- 坑:mmjoin tmux 里 $(...) 转义失效死等,已 kill 并手动跑对齐兜底;5.3 带思考单条 ~10s,4 并发是速度/限流平衡点
+
+---
+
+## 17. 用户裁定：AutoDL 关机暂停（2026-10-04 05:5x）
+
+- **状态快照（关机前）**：GPU 空闲无训练；Omni-LoRA v1 完成且验收（val ↓47.3%，final 已回传本地 `_annot/runs/omni_lora_v1_final/`）；v2（kb_train_v2.jsonl 13,776 对）验证完好但**未发车**；全部数据/产物在 /root/autodl-tmp（数据盘关机保留）
+- **用户操作**： AutoDL 控制台关机（GPU 停止计费，数据盘/环境保留）
+- **恢复方式**：控制台开机 → SSH 通道不变（`ssh -p 33115 root@connect.westc.seetacloud.com`，密钥免密）→ 直接发车 v2：`tmux new-session -d -s omni2 '/root/autodl-tmp/venv_omni/bin/python /root/autodl-tmp/train_omni_lora.py --no-quant --data /root/autodl-tmp/datasets/pairs/kb_train_v2.jsonl --epochs 2 --out /root/autodl-tmp/runs/omni_lora_v2 > /root/autodl-tmp/logs/omni2_train.log 2>&1'`
+- **Hermes 监控预期行为**：SSH 不可达会微信告警——这是关机导致的预期事件，不是事故；恢复后 cron 自动继续巡检
+- 并行会话遗留：tmux `preannot`（心跳 done）随关机消亡，无任务损失
