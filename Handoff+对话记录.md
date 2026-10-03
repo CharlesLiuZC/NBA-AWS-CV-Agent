@@ -453,3 +453,20 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **建议**：云CVAT admin 密码与标注token已随公开仓泄露（token在队友链接里，轮换会断队友链接，择低峰期换）；GitHub 仓库建议转私有（historical SHA 仍可直访）。
 
 **注意**：本文件 §15 出现三个（审计/督导/训练打通）——各会话追加前请 grep 取最大章号+1。
+
+## 2026-10-04 凌晨 B站 UP 主收割计划执行（conv-20261004-0407-bili爬取prompt）
+- **A 阶段枚举完成**：5 个战术 UP 共 **100 视频**入档 `knowledge_base/processed/bili_catalog/up_<mid>.json`（安徒生织梦 15 / UP2 4 / UP3 15 / 训练科学UP全量 50 / UP5 16），汇总见 `bili_catalog/UP_HARVEST_CATALOG.md`。
+- **管线**：`scripts/bili_up_pipeline.py`（yt-dlp 1080P→ffmpeg 帧+16k音频→faster-whisper medium int8_float16 分片 ASR→对齐三验→文档 `processed/bili_tactics/`→OSS `kb/bili_tactics/<bvid>/`→`bili_manifest.jsonl`→删本地）。断点续跑：`python scripts/bili_up_pipeline.py`；备份 `tools/bili_up_pipeline.backup.py`。
+- **新坑**：playurl 端点当日触发 **v_voucher 软风控**（code=0 但无 dash，wbi/SESSDATA 都救不了）→ **换 yt-dlp 完全解决**（Netscape cookie 文件 `tools/bili_cookie_netscape.txt` 已 gitignore）。脚本曾遭外部回滚一次（原因未明），长任务启动前先 grep 校验。
+- **冒烟全绿**：BV1abqtBoEtR《成为无球跑位得分大师》1080P/597.5s/239 段逐字稿/三验全 pass/三件套上 OSS/本地清零。全量 99 支后台跑（磁盘守卫 3GB），完成后：build_corpus→index_vector→推送 GitHub。
+
+## 18. HOU/DAL 知识库二期收口（2026-10-04 04:38-05:2x，conv-20261004-0438-houdal-kb-phase2）
+- **语料 6,592 → 7,213 篇 / 4,741 万字符**，commit `896e914`+`c91ce7e` 已推 GitHub。
+- **交锋历史扩季** ✅：`fetch_houdal_history.py` 抓 2020-21~2024-25 五季全部 **19 场** HOU-DAL 常规赛 ESPN summary → `processed/houdal_history/`（README 含各季战绩：20-21 HOU2-1 / 21-22 0-4 / 22-23 1-3 / 23-24 1-3 / 24-25 3-1）。
+- **ESPN 文章 +35 篇**（弗拉格 5/申京 6/KD 8/Amen 11…）；**修复 seen 烧链接坑**：原脚本在正文抓取前就写 seen，TLS 失败的链接永久丢失——已把 seen.add 挪到保存成功后并回收 131 链接。Udoka/Kidd/rivalry 三查询 TLS 抖动未收，重跑收敛。
+- **B站专搜 87 篇 + 剪枝**：两队 10 查询；"火箭"歧义混入航天/足球/股票 → `prune_bili_harvest.py` 按 NBA 信号词剪 107 篇到 `raw/bili_harvest_off/`（注意：隔离区必须放 raw/，processed/ 会被 build_corpus rglob 扫入）。
+- **风格配对样本** ✅：`make_style_pairing.py` → `processed/pairing/style_pair_0022500491.md`（01/04 场 CCTV 中文 ASR × ESPN 英文 PBP，5 个高密度窗口+同节 PBP 对照+槽位标签：Breen 克制爆点/Harlan 拟声/徐静雨 人物叙事）；节次边界人工校定硬编码（关键词首现不可靠——"第二节"首现于中场复盘）。**修正 map 错配**：CCTV 视频行 0022500160→0022500491（ASR 内容证实），map 现含 cctv_asr_zh/style_pair 行。
+- **kb_to_train.py** ✅：SSH 只读确认 AutoDL 训练格式 `{"instruction": 比赛解说任务。比赛时间m:ss，前文:X。按副语言条件[emotion][rate][pause]生成下一句(中/英)文篮球解说(输出以条件标签开头):, "output": [标签] 文本}` → 产出 **kb_train_v2.jsonl 13,776 + val 724**（英文 47 场 6,000 / 中文 ASR 派生标签 8,496 / 风格槽位 14）已 SFTP 上传 `datasets/pairs/`。**注意：训练重启决策留给用户**——当前 tmux omni 跑的是 v1（4,431 行），换 v2 需 kill 重启。
+- **训练状态**：v1 曾死于 step 48（未到 50 步首存档点）；04:48 tmux 重启，本会话末 step 400+ / loss 1.7x / mem 17.1G 稳定。
+- **新坑三条**：① ESPN API 对裸 requests 全面 SSLEOFError → `common.py` http_get 已加 curl_cffi chrome 指纹兜底（SSL 异常立即跳出无意义重试）；② `fetch_espn_search.py` 本会话内遭外部还原一次（QUERIES 回旧版），改完即跑勿依赖文件状态；③ ASR 节次关键词/比分模式（"X比X"多为惯用语噪声）都不可靠，跨模态对齐需人工校定边界。
+- **下一步建议**：① 用 kb_train_v2 重启训练（更多源+均衡）；② LightRAG 图层 ~200/300 断点续跑 + 新语料增补索引；③ vector 重建（85,730 chunks → 含新语料）；④ Udoka/Kidd/rivalry ESPN 查询补跑；⑤ 用 style_pair 样本调 48s 解说提示词（README 结构已设计）。
