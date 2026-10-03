@@ -32,7 +32,7 @@ def edge(src, rel, dst, **props):
     edges.append({"src": src, "rel": rel, "dst": dst, **props})
 
 def main():
-    # 0) 别名表(用户 repo, 中英映射)
+    # 0) 别名表(用户 repo + legacy_stats 项目产出)
     alias = {}
     alias_f = ROOT.parent / "tools" / "aws-nba-hackathon" / "draft_oracle" / "data" / "manual" / "cn_en_aliases.csv"
     if alias_f.exists():
@@ -42,6 +42,15 @@ def main():
                 if len(vals) >= 2:
                     alias[vals[0].lower()] = vals[1]
         log(f"aliases={len(alias)}")
+    alias_cn_f = ROOT / "kg" / "player_aliases.csv"
+    alias_cn = {}
+    if alias_cn_f.exists():
+        with alias_cn_f.open(encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                en, cn = (row.get("name_en") or "").strip(), (row.get("name_cn") or "").strip()
+                if en and cn:
+                    alias_cn[en.lower()] = cn
+        log(f"alias_cn={len(alias_cn)}")
 
     # 1) 球队节点(ESPN teams.json + 种子风格画像)
     teams = json.loads((RAW_E / "teams.json").read_text(encoding="utf-8")) if (RAW_E / "teams.json").exists() else {}
@@ -102,7 +111,8 @@ def main():
             pid = f"player:{nm}"
             node(pid, "player", name=nm, pos=p.get("pos"), num=p.get("num"),
                  ht=p.get("ht"), age=p.get("age"), team_abbr=ab,
-                 alias_en=alias.get(nm.lower(), ""))
+                 alias_en=alias.get(nm.lower(), ""),
+                 alias_cn=alias_cn.get(nm.lower(), ""))
             n_players += 1
             edge(f"team:{ab}", "has_player", pid)
             if p.get("pos") in POS:
