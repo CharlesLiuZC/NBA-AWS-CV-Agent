@@ -2,10 +2,14 @@
 """查询 AWS 知识库: Python312 query_aws_kb.py "AgentCore Runtime invoke 契约" [-k 6]"""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KB = HERE.parent / "aws_kb"
+RAG_PKGS = "D:/Tools/py_pkgs/rag_pkgs"
+if RAG_PKGS not in sys.path:
+    sys.path.insert(0, RAG_PKGS)
 
 
 def main():
