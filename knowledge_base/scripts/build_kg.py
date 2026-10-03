@@ -217,6 +217,8 @@ def main():
 
     # 7) 球队画像 md (进向量语料) —— 结构化数据 + 风格画像融合
     out_d = PROC / "teams_profile"
+    import shutil
+    shutil.rmtree(out_d, ignore_errors=True)
     out_d.mkdir(exist_ok=True)
     # 聚合: 每队单场得分别次数
     pts_led = {}
