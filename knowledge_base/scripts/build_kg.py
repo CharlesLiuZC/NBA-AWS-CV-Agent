@@ -4,6 +4,7 @@
 节点类型: team/player/position/game/coach/tactic/conf
 """
 import sys, json, csv, pathlib, datetime, re
+from collections import Counter
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import ROOT, RAW, PROC, log, save_md
 
@@ -152,6 +153,28 @@ def main():
                             if cat == "points":
                                 edge(f"player:{nm}", "scored_in", gid, val=x.get("displayValue"))
 
+    # 4.5 场馆节点(来自赛程 venue 字段) + 球队主场关系
+    vmap, team_home = {}, {}
+    for line in (RAW_E / "scoreboard_cache.jsonl").open(encoding="utf-8"):
+        for ev in json.loads(line).get("events", []):
+            comp = (ev.get("competitions") or [{}])[0]
+            v = comp.get("venue") or {}
+            if not v.get("fullName"):
+                continue
+            vid = f"arena:{v.get('id')}"
+            if vid not in vmap:
+                vmap[vid] = True
+                node(vid, "arena", name=v["fullName"],
+                     city=(v.get("address") or {}).get("city", ""),
+                     state=(v.get("address") or {}).get("state", ""))
+            cs = comp.get("competitors") or []
+            if len(cs) == 2 and not comp.get("neutralSite"):
+                ab = ABBR_FIX.get(cs[1]["team"].get("abbreviation"), cs[1]["team"].get("abbreviation"))
+                team_home.setdefault(ab, Counter())[vid] += 1
+    for ab, cnt in team_home.items():
+        if cnt:
+            edge(f"team:{ab}", "home_venue", cnt.most_common(1)[0][0], games=cnt.most_common(1)[0][1])
+
     # 5) 由比赛结果计算排名(25-26 常规赛语境)
     for ab, w in wl.items():
         if f"team:{ab}" in nodes:
@@ -186,7 +209,6 @@ def main():
         gstat = f"graphml nodes={G.number_of_nodes()} edges={G.number_of_edges()}"
     except Exception as ex:
         gstat = f"graphml skip: {ex}"
-    from collections import Counter
     tc = Counter(n["type"] for n in nodes.values())
     stats = (f"# KG 统计\n\n- nodes: {dict(tc)} (total {len(nodes)})\n- edges: {len(edges)}\n- games: {games}\n"
              f"- players(from rosters): {n_players}\n- {gstat}\n- season: 2025-26 (ESPN 公开 API)\n")
