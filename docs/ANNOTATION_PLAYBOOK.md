@@ -229,3 +229,23 @@ T3 导出 ──► YOLO11-pose 域内微调 ──► F5 出手几何精确回�
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-10-03 | v1.0 | 初版：B0/T1/T2/T3 四作业总方案（含边界点选线段协议） |
+
+## 10. 黄金数据链路（2026-10-03 v2 上线）
+
+```
+云端审阅(fast_annotator) ──reviewed帧──▶ golden_harvest ──数据集──▶ golden_retrain(FTv3→FTv4, 本地GPU)
+      ▲                                                        │
+      └────────── ⚡队列(queue.json 低置信优先) ◀── golden_queue ◀┘
+```
+
+### 命令（全部在 tools/ 下，训练/打分用 anaconda python）
+| 步骤 | 命令 | 说明 |
+|---|---|---|
+| ① 收割 | `python golden_harvest.py b1` | 拉云端 labels→YOLO-pose 数据集 tools/golden_data/b1/（≥50帧才值得训） |
+| ② 重训 | `D:/anaconda3/python.exe golden_retrain.py golden_data/b1` | FTv3热启动，默认30epoch，产物写 golden_data/LAST_MODEL.txt |
+| ③ 队列 | `D:/anaconda3/python.exe golden_queue.py b1 --deploy` | FTv4给未审帧打分：漏检帧>低置信帧>其余；queue.json 直传云端 |
+| ④ 生效 | 标注器刷新 | 状态栏出现 `⚡队列N` = 帧序已按优先级重排 |
+
+- 冒烟验证已通过（2026-10-03）：`--smoke` 链路 19帧/175人/2epoch/queue.json 全绿
+- Python312 缺 matplotlib 依赖链 → **训练/推理一律用 `D:/anaconda3/python.exe`**（ultralytics 8.4.165 + cu128）
+- 团队分工：云端 fast_annotator=量产审阅；云 CVAT(:8443)=球场点/投篮卡精标；两者共用 COCO-17 点表
