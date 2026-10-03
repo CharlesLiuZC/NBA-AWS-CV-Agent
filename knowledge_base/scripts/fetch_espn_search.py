@@ -4,10 +4,14 @@ import sys, time, re, urllib.parse, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import log, http_get, save_md
 
-QUERIES = ["NBA pick and roll coverage", "NBA offense breakdown", "NBA defense scheme",
-           "NBA switching defense", "NBA zone defense", "NBA coaching strategies",
-           "NBA drop coverage", "NBA late game strategy", "NBA rotation depth chart",
-           "NBA offense system breakdown"]
+QUERIES = ["Houston Rockets analysis", "Dallas Mavericks analysis",
+           "Houston Rockets season preview", "Dallas Mavericks season preview",
+           "Houston Rockets defense", "Mavericks Cooper Flagg",
+           "Alperen Sengun Rockets", "Kevin Durant Rockets",
+           "Amen Thompson Rockets", "Kyrie Irving Mavericks",
+           "Ime Udoka Rockets coach", "Jason Kidd Mavericks coach",
+           "Rockets Mavericks rivalry", "NBA pick and roll coverage",
+           "NBA switching defense"]
 
 def clean(t):
     return re.sub(r"\n{3,}", "\n\n", re.sub(r"<[^>]+>", "", t or "")).strip()
@@ -30,7 +34,6 @@ def main():
             link = (a.get("link") or {}).get("web", "")
             if not link or "/nba/" not in link or link in seen:
                 continue
-            seen.add(link)
             body = ""
             try:
                 from curl_cffi import requests as cr
@@ -47,7 +50,8 @@ def main():
             desc = a.get("description", "")
             text = f"# {title}\n\n{desc}\n\n{body}".strip()
             if len(text) < 400:
-                continue
+                continue  # 正文没抓到: 不烧链接, 下轮重试
+            seen.add(link)
             save_md("espn_tactics", f"espntac_{a.get('id')}",
                     {"domain": "A_tactics", "source": "ESPN 站内搜索(技战术分析)",
                      "url": link, "license": "内部研究引用", "title": title}, text)

@@ -26,6 +26,7 @@ from oss_upload import get_bucket
 KBASE = pathlib.Path(r"D:\Desktop\NBA AWS\knowledge_base")
 TMP = pathlib.Path(r"D:\Desktop\NBA AWS\videos\bili_up_tmp")
 COOKIE_F = pathlib.Path(r"D:\Desktop\NBA AWS\tools\bili_cookie.txt")
+NETSCAPE_F = pathlib.Path(r"D:\Desktop\NBA AWS\tools\bili_cookie_netscape.txt")
 OUT_D = PROC / "bili_tactics"
 CATALOG_D = PROC / "bili_catalog"
 MANIFEST = OUT_D / "bili_manifest.jsonl"
@@ -72,29 +73,27 @@ def view_meta(s, hdr, bvid):
             "reply": (d.get("stat") or {}).get("reply"), "pubdate": d.get("pubdate"),
             "up_name": (d.get("owner") or {}).get("name", ""), "up_mid": (d.get("owner") or {}).get("mid")}
 
-def playurl(s, hdr, bvid, cid):
-    for att in range(4):
-        j = api_json(s, hdr, "https://api.bilibili.com/x/player/wbi/playurl",
-                     {"bvid": bvid, "cid": cid, "qn": 112, "fnval": 16, "fnver": 0}, tries=1, cooldown=45)
-        if j and (j.get("data") or {}).get("dash"):
-            return j["data"]["dash"]
-        log(f"  [playurl retry {att+1}/4]")
-        time.sleep(45)
-    return None
-
-def dl_m4s(s, hdr, url, referer, out):
-    for att in range(3):
-        try:
-            with s.get(url, timeout=60, stream=True, headers={**hdr, "Referer": referer}) as r:
-                r.raise_for_status()
-                with open(out, "wb") as f:
-                    for chunk in r.iter_content(1 << 20):
-                        f.write(chunk)
-            return True
-        except Exception as e:
-            log(f"  [m4s retry {att}] {repr(e)[:70]}")
-            time.sleep(5)
-    return False
+def ytdlp_dl(bvid):
+    """yt-dlp 下载(内部处理 B站风控/v_voucher), 返回 (ok, height)"""
+    import yt_dlp
+    opts = {"cookiefile": str(NETSCAPE_F),
+            "format": "bv*[height<=1080]+ba/bv*+ba/b",
+            "outtmpl": str(TMP / f"{bvid}.%(ext)s"),
+            "merge_output_format": "mp4", "noplaylist": True,
+            "quiet": True, "no_warnings": True, "noprogress": True,
+            "retries": 3, "fragment_retries": 3, "socket_timeout": 30,
+            "concurrent_fragment_downloads": 4, "max_filesize": 4e9}
+    try:
+        with yt_dlp.YoutubeDL(opts) as y:
+            info = y.extract_info(f"https://www.bilibili.com/video/{bvid}", download=True)
+        h = 0
+        for f in (info or {}).get("requested_formats") or []:
+            h = max(h, f.get("height") or 0)
+        h = h or (info or {}).get("height") or 0
+        return pathlib.Path(TMP / f"{bvid}.mp4").exists(), h
+    except Exception as e:
+        log(f"[ytdlp fail] {repr(e)[:110]}")
+        return False, 0
 
 # ---------- 帧提取(showinfo pts_time 精确时间戳) ----------
 def extract_frames(mp4, fdir, duration):
@@ -160,26 +159,12 @@ def process(bvid, coll, bucket, s, hdr, manifest_done):
     if v["duration"] < 60:
         log(f"[skip short] {bvid} {v['duration']}s")
         return {"bvid": bvid, "status": "skip_short"}
-    dash = playurl(s, hdr, bvid, v["cid"])
-    if not dash:
-        return {"bvid": bvid, "status": "playurl_fail", "title": v["title"]}
-    vv, av = (dash.get("video") or [{}])[0], (dash.get("audio") or [{}])[0]
-    if not vv.get("baseUrl") or not av.get("baseUrl"):
-        return {"bvid": bvid, "status": "no_dash", "title": v["title"]}
-    q = vv.get("id")
-    log(f"[dl] {bvid} q={q} {v['title'][:36]}")
-    vf, af = TMP / f"{bvid}_v.m4s", TMP / f"{bvid}_a.m4s"
-    if not dl_m4s(s, hdr, vv["baseUrl"], f"https://www.bilibili.com/video/{bvid}", vf):
-        return {"bvid": bvid, "status": "dl_fail", "title": v["title"]}
-    if not dl_m4s(s, hdr, av["baseUrl"], f"https://www.bilibili.com/video/{bvid}", af):
-        vf.unlink(missing_ok=True)
-        return {"bvid": bvid, "status": "dl_fail", "title": v["title"]}
     mp4 = TMP / f"{bvid}.mp4"
-    r = subprocess.run(["ffmpeg", "-y", "-i", str(vf), "-i", str(af), "-c", "copy",
-                        "-movflags", "+faststart", str(mp4)], capture_output=True)
-    vf.unlink(missing_ok=True); af.unlink(missing_ok=True)
-    if r.returncode != 0 or not mp4.exists():
-        return {"bvid": bvid, "status": "merge_fail", "title": v["title"]}
+    mp4.unlink(missing_ok=True)
+    ok, q = ytdlp_dl(bvid)
+    if not ok or not mp4.exists():
+        return {"bvid": bvid, "status": "dl_fail", "title": v["title"]}
+    log(f"[dl] {bvid} h={q} {v['title'][:36]} ({mp4.stat().st_size/1e6:.0f}MB)")
     # C: 音频+帧
     wav = TMP / f"{bvid}_a16k.wav"
     subprocess.run(["ffmpeg", "-y", "-i", str(mp4), "-vn", "-ac", "1", "-ar", "16000", str(wav)],
@@ -222,7 +207,7 @@ def process(bvid, coll, bucket, s, hdr, manifest_done):
     sha = h.hexdigest()
     ok_oss = {"video": False, "audio": False, "frames": False}
     if align == "pass":
-        ok_oss["video"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/bili_{bvid}_q{q}.mp4", str(mp4)).status == 200
+        ok_oss["video"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/bili_{bvid}_{q}p.mp4", str(mp4)).status == 200
         if wav.exists():
             ok_oss["audio"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/audio16k.wav", str(wav)).status == 200
         if fdir.exists() and any(fdir.iterdir()):
@@ -237,7 +222,7 @@ def process(bvid, coll, bucket, s, hdr, manifest_done):
            "pages": v["pages"], "play": v["play"], "danmaku": v["danmaku"], "reply": v["reply"],
            "quality": q, "sha256": sha, "asr_status": asr_status, "segs": len(segs),
            "align_status": align, "checks": checks, "oss": ok_oss,
-           "oss_video": f"{OSS_PRE}/{bvid}/bili_{bvid}_q{q}.mp4",
+           "oss_video": f"{OSS_PRE}/{bvid}/bili_{bvid}_{q}p.mp4",
            "oss_audio": f"{OSS_PRE}/{bvid}/audio16k.wav",
            "oss_frames": f"{OSS_PRE}/{bvid}/frames.zip",
            "doc": f"processed/bili_tactics/bili_{bvid}.md",
@@ -255,7 +240,7 @@ def build_doc(v, coll, q, u_ts, s_ts, interval, segs, asr_status):
     up = datetime.datetime.fromtimestamp(v["pubdate"]).strftime("%Y-%m-%d") if v.get("pubdate") else ""
     L = [f"# {v['title']}", "",
          f"- B站: https://www.bilibili.com/video/{v['bvid']} | UP: {v['up_name']}({v['up_mid']}) | 发布: {up}",
-         f"- 时长: {fmt(v['duration'])} | 画质: q{q} | 播放 {v['play']} | 弹幕 {v['danmaku']} | 评论 {v['reply']}",
+         f"- 时长: {fmt(v['duration'])} | 画质: {q}p | 播放 {v['play']} | 弹幕 {v['danmaku']} | 评论 {v['reply']}",
          f"- 所属合集: {coll} | 帧采样: 均匀每{interval}s({len(u_ts)}张) + 场景切换({len(s_ts)}张)",
          f"- 帧包(含文件名↔时间戳): oss://{OSS_PRE}/{v['bvid']}/frames.zip", ""]
     if s_ts:
