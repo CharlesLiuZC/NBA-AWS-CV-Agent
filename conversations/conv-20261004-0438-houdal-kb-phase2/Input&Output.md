@@ -96,3 +96,13 @@ B站战术专搜：wbi_bili_search.py QUERIES 换 "火箭 战术 复盘"/"独行
 - ASR 节次关键词首现不可靠（"第二节"首次出现在中场休息复盘里）→ 人工校定边界硬编码
 - B站"火箭"搜索词歧义 → 剪枝脚本兜底
 - fetch_espn_search.py 曾被外部还原（QUERIES 回旧版）——改完就跑，别依赖文件状态
+
+---
+
+## Round 1 收尾（05:2x）
+
+### 最终成果
+- **语料 6,592 → 7,213 篇 / 4,741 万字符**；提交 `896e914` + `c91ce7e` + `c44970e`(Handoff §18) 全部推上 GitHub
+- 二期四大任务全部落地：交锋史五季 19 场 / ESPN +35 篇 / B站 87 篇(剪 107 离题) / 风格配对样本 / kb_train_v2 13,776 对已上传 AutoDL
+- 项目记忆已更新（nba-commentary-knowledge-base.md / autodl-training-node.md）
+- 遗留给下会话：Udoka/Kidd/rivalry ESPN 查询补跑（seen 已不烧链接，直接重跑收敛）、vector 重建、LightRAG 续跑、用 v2 重启训练的决策（留给用户）
