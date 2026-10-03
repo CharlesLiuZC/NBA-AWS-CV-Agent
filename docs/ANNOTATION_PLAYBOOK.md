@@ -220,7 +220,7 @@ T3 导出 ──► YOLO11-pose 域内微调 ──► F5 出手几何精确回�
 |---|---|
 | 点选工具启动 | `cd tools && D:/anaconda3/python.exe boundary_annotator.py` → :8124 |
 | CVAT 启动 | `cd tools/cvat-develop && CVAT_VERSION=v2.77.0 docker compose -f docker-compose.yml up -d cvat_db cvat_redis_inmem cvat_redis_ondisk cvat_server cvat_worker_utils cvat_worker_import cvat_worker_export cvat_worker_annotation cvat_worker_webhooks cvat_worker_quality_reports cvat_worker_chunks cvat_worker_consensus cvat_ui traefik cvat_opa` |
-| CVAT 账号 | charles / {CVAT本地密码已抹除-见tools/cloud_env.local} |
+| CVAT 账号 | charles / <CVAT本地密码见tools/cloud_env.local> |
 | 数据备份 | 每完成一个 job：CVAT 任务页 Export → CVAT for images 1.1 → zip 存 tools/cvat_export/ |
 | 数据落盘 | clicks.json / pred_pose17/ / boundary_annot/（机器重启不丢；CVAT 在 docker volume，导出防丢） |
 
@@ -249,3 +249,10 @@ T3 导出 ──► YOLO11-pose 域内微调 ──► F5 出手几何精确回�
 - 冒烟验证已通过（2026-10-03）：`--smoke` 链路 19帧/175人/2epoch/queue.json 全绿
 - Python312 缺 matplotlib 依赖链 → **训练/推理一律用 `D:/anaconda3/python.exe`**（ultralytics 8.4.165 + cu128）
 - 团队分工：云端 fast_annotator=量产审阅；云 CVAT(:8443)=球场点/投篮卡精标；两者共用 COCO-17 点表
+
+### 批次扩产一键流水线（2026-10-04）
+```
+bash tools/run_batch.sh b2 0 300        # 抽帧→pose→scp→OSS→清理→验证 全自动(约2-3h)
+```
+- 源视频硬编码于 fastprep_extract.py：**独行侠vs火箭全场回放**(11750s)，与赛题聚焦一致
+- 段位建议：开局 0-300(阵容齐)/3600-3900(接 b1)/末节决胜段——按需改 t0 t1

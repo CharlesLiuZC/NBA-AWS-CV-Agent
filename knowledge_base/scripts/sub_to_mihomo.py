@@ -1,12 +1,27 @@
 # -*- coding: utf-8 -*-
 """AutoDL: base64 订阅 -> mihomo 配置; 下载解码在服务器执行。"""
-import base64, re, sys, urllib.parse
+import base64, os, pathlib, re, sys, urllib.parse
 
-SUB = "https://c7a91e3b-84d2-4c6f-9b71-2e8d4a6f3c11.com/sabusuku?token={Clash订阅token已抹除-见tools/clash_env.local}"
 OUT = "/root/autodl-tmp/nba_dl/config.yaml"
 
+def _load_sub():
+    """订阅URL只从环境变量 CLASH_SUB_URL 或 tools/clash_env.local 读，严禁硬编码（2026-10-04 密钥修复）。"""
+    sub = os.environ.get("CLASH_SUB_URL")
+    if sub:
+        return sub
+    env_file = pathlib.Path(__file__).resolve().parents[2] / "tools" / "clash_env.local"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            if line.startswith("CLASH_SUB_URL="):
+                return line.split("=", 1)[1].strip()
+    sys.exit("CLASH_SUB_URL 未配置: 设环境变量或写 tools/clash_env.local")
+
+SUB = None  # main() 里经 _load_sub() 注入
+
 def main():
+    global SUB
     import requests
+    SUB = _load_sub()
     raw = requests.get(SUB, timeout=30).text.strip()
     dec = base64.b64decode(raw + "=" * (-len(raw) % 4)).decode("utf-8", "replace")
     nodes = []

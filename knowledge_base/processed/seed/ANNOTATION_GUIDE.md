@@ -19,7 +19,7 @@ title: ANNOTATION_GUIDE.md
 | 项 | 值 |
 |---|---|
 | 标注平台 | **CVAT**（本地 Docker）：http://localhost:8080 |
-| 登录 | `charles` / `{CVAT本地密码已抹除-见tools/cloud_env.local}`（首次登录后建议改密码） |
+| 登录 | `charles` / `<CVAT本地密码见tools/cloud_env.local>`（首次登录后建议改密码） |
 | 就绪任务 | **task 1 `court-kpt48-137frames`**：137 帧 1080P，已带 48 点 skeleton 预标注（2315 个可见点） |
 | 本轮要标什么 | **只标 15 个高价值球场点**（8 high + 7 mid），其余 33 点一律不管 |
 | 预计耗时 | **约 1.5–2.5 小时**（137 帧 × 平均 15 点拖拽修正） |
@@ -216,7 +216,7 @@ CVAT 导出 zip (CVAT for images 1.1)
 - **部署形态**：`tools/cvat-develop/` + Docker（mirror 走 daocloud/1ms/dockerproxy 拉取后 retag），核心 15 容器（analytics 的 vector/grafana 未启，不影响标注）。镜像=CVAT 2.77.0（2026-09-29 build，含前端修复）。
 - **现役任务**：task 2 `court-kpt48-137frames`（Job 8-14）。旧 task 1 因建任务时 skeleton label 缺 SVG 模板已删除重建——**坑记录：skeleton label 创建必须带 48 节点 svg 模板（`data-label-name` 引用子标签），否则前端 addSkeleton 报 `Cannot read properties of undefined (reading 'attr')` + "Could not receive image data"；label 存在后 svg 只读，只能删任务重建**。
 - **启动**（重启后）：`cd tools/cvat-develop && CVAT_VERSION=latest docker compose -f docker-compose.yml up -d cvat_db cvat_redis_inmem cvat_redis_ondisk cvat_server cvat_worker_utils cvat_worker_import cvat_worker_export cvat_worker_annotation cvat_worker_webhooks cvat_worker_quality_reports cvat_worker_chunks cvat_worker_consensus cvat_ui traefik cvat_opa`
-- **账号**：charles / {CVAT本地密码已抹除-见tools/cloud_env.local}（superuser）。
+- **账号**：charles / <CVAT本地密码见tools/cloud_env.local>（superuser）。
 - **任务管理脚本**：`tools/cvat_setup_task.py`（create / upload_annot；API 登录-建任务-传数据-传标注全流程，版本坑：新版 API 无 /v1 前缀、annotation PUT 只收 LabeledData JSON、labels 是 url 引用需二次拉取）。
 - **资源**：约 3.5GB 内存常驻；标注时建议关掉其他 Docker 负载。
 - **数据安全**：标注库在 docker volume（cvat_db/cvat_data）；每完成一个 job 导出一次 zip 做备份（防容器状态丢失）。

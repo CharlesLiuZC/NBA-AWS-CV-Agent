@@ -10,7 +10,7 @@
 ## 0. 一分钟恢复（新会话从这里开始）
 
 **已完成 ✅（拦流前全部验证通过）**：
-- 云标注器上线：https://buge.charlesliuzc.cloud/annot/?batch=b1&token={标注token已抹除-见tools/deploy_token.txt}（JS 10 处括号修复；镜像 nba-annotator:oss）
+- 云标注器上线：https://buge.charlesliuzc.cloud/annot/?batch=b1&token=<标注token见tools/deploy_token.txt>（JS 10 处括号修复；镜像 nba-annotator:oss）
 - OSS 迁移：`oss://nba-aws/b1/img/` 7500/7500；/img/* → 302 预签名直链；服务器本地 img 已删
 - pose 38/38 chunks 服务器全量
 - **黄金链路三件套（本轮新增，冒烟全绿）**：`tools/golden_harvest.py`（云端已审帧→YOLO-pose 数据集）、`tools/golden_retrain.py`（FTv3→FTv4 热启动微调）、`tools/golden_queue.py`（置信度分层→queue.json→--deploy 上云）；fast_annotator 已支持 queue.json（⚡队列N 置顶低置信帧，本地已验证未部署）
@@ -65,7 +65,7 @@ D:/anaconda3/python.exe golden_queue.py b1 --deploy         # ③ 队列上云 �
 - 验证：本地 py_compile + node --check ✓ → scp + docker cp + restart → curl 服务端 node --check ✓ → 浏览器 api=function、cvW=995、nFrames=7500、prog 完整 ✓
 
 ### 1.2 用户中途消息（原文要点）
-> 阿里OSS AccessKey ID：{OSS_AK已抹除-轮换后见tools/oss_env.local} Secret：{OSS_SK已抹除-轮换后见tools/oss_env.local}
+> 阿里OSS AccessKey ID：<OSS-AK见tools/oss_env.local> Secret：<OSS-SK见tools/oss_env.local>
 > 禁止动云服务器的其他内容，仅针对本任务进行部署。每次快到上下文50时候，提前将详细的对话记录、恢复记录写入Handoff+对话记录.md之中。
 
 ### 1.3 OSS 预签名直链（新增代码，tools/fast_annotator.py）
@@ -87,7 +87,7 @@ sudo docker rm -f nba-annotator
 sudo docker run -d --name nba-annotator --network buge_default --restart unless-stopped \
   -v /opt/nba/fast_data:/data \
   -e FAST_DATA=/data -e FTV3_WEIGHTS=/app/weights/best.pt \
-  -e ANNOT_AUTH_TOKEN={标注token已抹除-见tools/deploy_token.txt} -e BASE_PATH=/annot \
+  -e ANNOT_AUTH_TOKEN=<标注token见tools/deploy_token.txt> -e BASE_PATH=/annot \
   -e OSS_BASE=https://nba-aws.oss-cn-beijing.aliyuncs.com \
   -e OSS_AK=*** -e OSS_SK=*** \
   nba-annotator:oss
@@ -151,7 +151,7 @@ sudo docker run -d --name nba-annotator --network buge_default --restart unless-
 
 ## 9. CVAT 上云完成记录（2026-10-03 ~23:00）
 
-- **入口**：https://buge.charlesliuzc.cloud:8443/ ｜ 管理员 `nba_admin / {CVAT云密码已抹除-见tools/cloud_env.local}`（实测登录进 /tasks 控制台；队友账号：管理员 UI 右上角创建，加 business/annotator 组）
+- **入口**：https://buge.charlesliuzc.cloud:8443/ ｜ 管理员 `nba_admin / <CVAT云密码见tools/cloud_env.local>`（实测登录进 /tasks 控制台；队友账号：管理员 UI 右上角创建，加 business/annotator 组）
 - **9 容器**（最终态）：cvat_server(command: **init run server nginx**)、cvat_ui(**监听 8000**)、cvat_db(postgres:16-alpine retag 替身)、cvat_redis_inmem(redis:7-alpine)、cvat_redis_ondisk(**apache/kvrocks:2.15.0**，不能 plain redis)、cvat_opa(openpolicyagent/opa:1.12.2，网络别名 **opa**)、cvat_worker_import / cvat_worker_export / **cvat_worker_chunks**（复用 server 镜像；**chunks 不部署=标注图片全挂**）
 - **🔴 图片 429"假限流"坑（深夜排查 2 小时）**：队员电脑图片加载不出 = `/api/jobs/{id}/data?type=chunk` 挂 50s 后 429+Retry-After:10。**429 不是限流**，是 CVAT cache.py 的 `TimeoutError→429`：chunk 首次请求入 RQ 队列预备，无 worker 消费则永远超时。解法=部署 `cvat_worker_chunks`（`run worker chunks`，挂 data/keys/logs 卷）。修后 compressed chunk 8.5MB/15.7s（≈4.4Mbps 带宽顶格），同 chunk 二次访问走缓存秒开；单帧 `type=frame` 不走 RQ 一直正常（这就是"个别画面能出、整体转圈"的原因）。诊断要点：**chunk 请求由浏览器 Web Worker 发出，performance 面板看不到**，要看 cvat_server 日志（429 + Chrome UA 即真人流量）
 - **别名关键**：cvat_server 加了网络别名 **cvat-server**（连字符）——下划线容器名作 Host 头会被 Django 400；OPA 与 Caddy 上游都指 cvat-server
@@ -167,8 +167,8 @@ sudo docker run -d --name nba-annotator --network buge_default --restart unless-
 
 | 平台 | 地址 | 用途 |
 |---|---|---|
-| 云端标注器 | https://buge.charlesliuzc.cloud/annot/?batch=b1&token={标注token已抹除-见tools/deploy_token.txt} | 量产审阅：D 删整轨迹、X 框补漏人、J 标非比赛帧 |
-| 云端 CVAT | https://buge.charlesliuzc.cloud:8443/（nba_admin/{CVAT云密码已抹除-见tools/cloud_env.local}） | 精标：球场 15 点、镜头/战术标签、投篮卡 |
+| 云端标注器 | https://buge.charlesliuzc.cloud/annot/?batch=b1&token=<标注token见tools/deploy_token.txt> | 量产审阅：D 删整轨迹、X 框补漏人、J 标非比赛帧 |
+| 云端 CVAT | https://buge.charlesliuzc.cloud:8443/（nba_admin/<CVAT云密码见tools/cloud_env.local>） | 精标：球场 15 点、镜头/战术标签、投篮卡 |
 
 闭环命令（tools/ 下）：`python golden_harvest.py b1` → `D:/anaconda3/python.exe golden_retrain.py golden_data/b1` → `D:/anaconda3/python.exe golden_queue.py b1 --deploy` → 标注器刷新出现 ⚡队列。
 
@@ -343,3 +343,79 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **运维**：tmux asr(完)/bili/para；Hermes cron 监控照常（status.json 心跳+微信推送）。详细文档 `docs/AUTODL_DATA_CRAWL.md`（已入库）。
 
 **下一步**：① para 产出验收 → 训练对组装（事件×副语言条件标签）② bili 采集量验收 → 清洗入训练池 ③ Omni-LoRA collator（D2）④ FTv4 等 b1 审阅数据
+
+---
+
+## 14. 对话日志与交接纪律体系（2026-10-04 03:12 用户裁定）
+
+- **全局日志目录 conversations/ 已建**：每对话一个 conv-<YYYYMMDD>-<HHMM>-<slug>/ 子目录，内含 Input&Output.md，逐轮记录用户输入原文 + 助手输出原文 + 关键工具动作；约定全文见 conversations/README.md 与 AGENTS.md §五
+- **五条纪律**：当轮落盘不攒批 / 上下文 50% 前确认同步并提请 compact / compact 或恢复后先重读本对话日志再继续 / 重要信息上浮本 Handoff（"Handoff.md" 统一指本文件，根目录 HANDOFF.md 为大小写撞名历史档，冻结勿写）/ 对话间隔离（只写自己 conv-*/ 目录，他人日志只读）+ memory 专属化（跨会话事实才入库，会话内细节留日志）
+- **首个会话日志**：conversations/conv-20261004-0312-log-system/Input&Output.md（本裁定对话，Round 1 已落盘）
+- **auto-memory** 已写 conversation-logging-discipline（feedback 类），新会话开局自动可见；.gitignore 未排除 conversations/，日志可入库（暂未 commit）
+
+## 14. Visualize×Narrate×世界模型 调研 + P0 落地（2026-10-04 04:3x）
+
+**调研产出（docs/RESEARCH_20261004_综合决策报告.md + docs/research/01-04 分报告）**：
+- **叠加渲染定案**：OpenCV 逐帧 + supervision(MIT) + PIL 中文（cv2.putText 中文乱码坑）+ overlay-DSL 数据驱动；叙事对标 TNT Kenny Smith Big Screen；sn-gamestate GPL 只借鉴
+- **世界模型判定（用户创意）**：观众多视角 3D 还原=6天不可行（Marble 是生成式非精确重建且被 AMD 收购）；**"定格→预测→揭晓"叙事成立**（KDD'16 出手后0.3s可高置信预测 + CVPRW'25 Where Is The Ball 物理弹道路线）——预测引擎=2D球检测+物理拟合+蒙特卡洛扇形+xFG条，世界模型(Cosmos 3-Edge 4B 开源)只作"AI想象"并排彩蛋；V-JEPA 2("JEV")真用=表征检索+anticipation触发定格，噱头=预测轨迹像素（无解码器）。降级 MVP=深度伪3D推镜+多角度画中画
+- **解说定案**：CosyVoice 3(0.5B Apache 离线)+cn2an 数字预转+ffmpeg adelay 摆放+sidechaincompress ducking+WhisperX→ASS 卡拉OK；数字守门={{slot}}+regex 校验（c4 用例背书）；不克隆真人解说员
+- B站五案例→九层叠加设计语言（研究/04）；数据集：SportVU 15-16(最后公开)/MultiSports/BASKET-Multiview
+- embodiedterms.zip 拆解：2926 条具身术语库，世界模型相关命中 90 条（World Labs/Genie3/V-JEPA2/Cosmos 全谱）——已作交叉验证源，仓库在 D:\下载\_embodiedterms
+
+**P0 已执行**：
+1. `cv/render/overlay.py`（DSL 驱动 L8 渲染器）：轨迹尾迹+速度箭头/球员标记/事件金框脉冲/中文事件卡(PIL)/定格回放节奏（常速→定格0.9s→0.5x步进）；像素级验证通过（定格帧金像素2.5×/高饱和5.8×/暗卡19077px）
+2. `tools/make_demo.py`（端到端编排器）：--video 全流程 / --run-dir 复用渲；实测复用路径 131s 出 12s 成片
+3. 首批成片：artifacts/demos/demo_..._t3255.mp4(30s) 与 _t3348.mp4(12s 含两个 conf=1.0 make 定格)
+
+**P1/P2 待做**（见综合报告 §二）：L3 分队 HSV/agent 直连/b2 泛化 → CosyVoice 部署/ducking/物理弹道定格 MVP/换视频演练
+
+---
+
+## 15. 首次全量轨迹审计（2026-10-04 04:15–04:45，审计Agent）
+
+> 审计Agent开局：宪章 `docs/audit/AUDIT_AGENT_CHARTER.md`，报告 `docs/audit/AUDIT_REPORT_20261004.md`。通读了 `~/.zcode/cli/db/db.sqlite` 全部33个本项目会话（427条真人指令全量+四路子Agent深读巨型会话），轨迹导出在 `conversations/conv-20261004-0415-审计/`（含密钥明文，conversations/ 已被 .gitignore 保护，**严禁 git add -f**）。
+
+**总评**：方向没有偏——六天主线始终锚定 10.10 火箭VS独行侠可视化深度分析，四环节全部有实质推进（input最强/analyze~80%/visualize 0→1/narrate~50%）。但三个 P0：
+
+1. 🔴 **密钥泄入公网 GitHub**：OSS AccessKey 对明文在本文件 §7（约68行，≥5个commit已推送 NBA-AWS-CV-Agent）；AutoDL root 密码硬编码在已跟踪的 `knowledge_base/scripts/autodl_tunnel.py:10`。**行动：立即轮换 OSS AK/SK + AutoDL 密码，两处改为读 tools/oss_env.local 式 env；评估仓库转私有/清历史**。
+2. 🔴 **人工标注量为零**：b1/b2 15,001 帧 + 云CVAT 19 job 无人开工，黄金闭环空转、FTv4 真实重训触发不了。距初赛 6 天，今天起排班。
+3. 🔴 **AutoDL 空转烧钱**：Qwen-Omni LoRA 四次启动全败（PEFT thinker.* 正则匹配0层等），训练 0 步；FTv4 smoke 重跑未验收、GPU 0%。2小时内修不好就关机止损；依赖修复后回灌 requirements。
+
+**P1**：陌生视频48s全链路演练（"换视频即可跑"仅150s段级验证过）；训练/评测按场次切分需独立核验；L3球衣分队收尾（actors 仍是 track id）；narrate 直连 detect_events；磁盘红线（D盘曾5.4GB满）。**审计与督察分工**：30min督察做实时快照，审计Agent做全量轨迹深读；下次审计触发=密钥轮换完成后或24h后复查 R2/R3。另：本文件历史章节号有重复（§11/12/13×2、§14×3），后续新增章节请先 grep 取最大号+1。
+
+---
+
+## 15. Hermes 训练督导 Agent 上线(2026-10-04 04:40,supervisor 会话)
+
+**起因**:FTv4 冒烟确认成功(04:20 best.pt);Omni 04:02 崩 PEFT 层名后被并行会话救活(load_data→train RUNNING);用户拍板「建」推进训练的督导 Agent。
+
+**产出(源头本仓库 agent/supervisor/,已部署 Hermes ~/nba-agent/supervisor/)**:
+- supervisor.py stdlib-only:10min 巡检(单次 SSH 快照:4状态json+GPU/tmux/proc/磁盘/boot/shutdown+5日志尾)→状态机(IDLE/RUNNING/DONE/CRASHED/STALE)→故障手册 4 类(PEFT层名/CUDA OOM/pip回滚/磁盘满)→采集线(bili)会话丢失自动重启(日上限3)→训练线只诊断+pending 提案(微信批准,`approve <id>` 执行,2h 过期)→成本守门(开机时长×¥2/h 估算,预算¥60 告警)+空转守门(连续2轮全闲→提案关机)
+- config.json 可调阈值;deploy.sh 一键推送+远端自测;README.md 操作手册
+- cron:`autodl-supervisor`(10m,no-agent)已注册;**旧 autodl-train-monitor 已 pause**(其 failure_streak=3 半失效,exit code 问题;新脚本永远 exit 0)
+- 自测 8/8 PASS(本地 Python312 与 Hermes 双过),真实巡检验证:asr/para/bili=DONE 通报已推微信,omni=RUNNING 识别正确
+
+**三个坑(已修,回归用例锁定)**:①快照标记解析丢 `ST:`/`LOG:` 前缀(key 命名不一致)②状态 json 写入无结尾换行→下一标记粘同一行,parse 改 re.search 行中切分③restarts 计数器 dict 别名失效(setdefault 直改)
+
+**边界约定**:训练脚本正被并行会话活跃迭代,督导 v1 对训练线不自动重跑只提案;自动重启仅限采集线。预算/单价是估算值,AutoDL 官方账单为准。
+
+**待办**:①明早看 supervisor.log 首个夜间值守表现(空转提案应已触发)②训练线自动重跑待并行开发稳定后开放③asr_zh/golden 链路的督导扩展按 D1 进度加 track
+
+---
+
+## 16. 主 Agent(L2)体系上线(2026-10-04 04:50,supervisor 会话续)
+
+**用户需求**:学 LegoFlow-SWE 架构思想 + 统领全局/协助推进/快速排障/协调各方的主 Agent。
+
+**LegoFlow 三机制落法(轻量版,已写进 MAST.md §3)**:
+- Block 契约:六轨道(asr/para/bili/pairs/omni/ftv4)登记成表——产出/上游依赖/status 文件/启动方式;产出只经声明路径流转,活状态不进 config;新增轨道先登记再动工
+- Agent-native:主 Agent 与人共用同一 CLI/状态入口(supervisor 消费 status.json 同源)
+- 可验证奖励+分桶评测:任务栈 P0-5,eval 按 make/miss/引力/诚实边界四桶出弱项表→learning 闭环
+
+**指挥体系(三层)**:L3 用户(拍板/密钥/破坏性批准)→ L2 主 Agent(ZCode cron 30min,automation-2035ab0c 已从"只读督察"升级:可修冒烟级故障/代批低危提案/推进任务栈/亲自做中小任务)→ L1 Hermes supervisor(10min 自动守门,已上线)。
+
+**新增文件**:agent/MAST.md(作战手册:边界/契约/任务栈/运行循环/排障知识库)、agent/MAST-log.md(跨轮决策日志,主 Agent 的记忆主载体)。主 Agent 每轮先读 MAST.md+log 尾部恢复状态。
+
+**任务栈 P0 摘要**:①omni 冒烟→正式 ②pairs 全量组装 ③ftv4 等 b1 审阅 ④visualize 首帧 ⑤eval 分桶 ⑥**密钥轮换(审计 P0:Handoff 历史 commit 含 OSS AccessKey、autodl_tunnel.py 含 AutoDL root 密码——需轮换 OSS Key+改密码+清史,转用户)**
+
+**硬边界**:主 Agent 不 commit/push、不碰密钥、单台远程每轮≤2次SSH、破坏性操作只提案、活跃修改中的文件只观察。
