@@ -1,0 +1,66 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1ao15B6EMN",
+  "frame": "s_00022.jpg",
+  "t": "21",
+  "game": {
+    "quarter": "1",
+    "game_clock": "5:21",
+    "shot_clock": "20",
+    "score": "DAL 6 - GS 7",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_1（左翼白衫持球人）",
+    "side": "frontcourt（半场落位，本视角可见球篮位于画面右上）"
+  },
+  "formation": {
+    "offense": "unknown",
+    "defense": "unknown"
+  },
+  "players": [
+    {"id": "out_1", "team": "DAL", "zone": "left_wing", "action": "持球单打", "pressure": "unknown", "visible": true, "note": "左翼白衫DAL球员双手持球于胸前观察（号码不可读），为该回合发起人"},
+    {"id": "DAL_25", "team": "DAL", "zone": "elbow_high", "action": "unknown", "pressure": "open", "visible": true, "note": "中Elbow区白衫球员背部25号可读（P.J.华盛顿），背对镜头面向球篮"},
+    {"id": "out_2", "team": "DAL", "zone": "top", "action": "unknown", "pressure": "open", "visible": true, "note": "弧顶白衫DAL球员（号码似5/3/40不可确认）"},
+    {"id": "out_3", "team": "DAL", "zone": "right_corner", "action": "unknown", "pressure": "open", "visible": true, "note": "右底角区域白衫DAL球员拉开"},
+    {"id": "GS_21", "team": "GSW", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true, "note": "弧顶偏右黑衫GSW球员背部21号可读（波斯特），防守落位"},
+    {"id": "GS_1", "team": "GSW", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "中部黑衫GSW球员1号（库明加），对位盯人"},
+    {"id": "out_4", "team": "GSW", "zone": "paint", "action": "退防", "pressure": "unknown", "visible": true, "note": "中下黑衫GSW球员（号码不可读）落油漆区"},
+    {"id": "out_5", "team": "GSW", "zone": "right_wing", "action": "unknown", "pressure": "unknown", "visible": true, "note": "右上黑衫GSW球员（与21号相邻落位）"},
+    {"id": "out_6", "team": "official", "zone": "backcourt", "action": "unknown", "pressure": "unknown", "visible": true, "note": "左下白衫裁判13号，举臂手势"}
+  ],
+  "ball": {
+    "zone": "left_wing",
+    "with_player": "out_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "DAL五外拉开：左翼持球点+弧顶+右底角+中路肘区接应；GSW黑衫五人已退定半场对位",
+      "gravity_hint": "持球人在左翼持球未启动，尚未形成引力；中路25号为潜在掩护/接应点",
+      "contest": "unknown（无投篮）"
+    },
+    "F3_hint": {
+      "phase": "halfcourt_initiation",
+      "transition": "no（阵地落位，进攻表20秒）"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown（无投篮画面）"
+    }
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_1 DAL left-wing handler", "DAL_25 Washington", "GS_1 Kuminga", "GS_21 Post"],
+    "space_creator": ["out_1", "out_3"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "DAL阵地战发起：左翼持球人双手持球观察，DAL 25号华盛顿在中路肘区背筐落位、弧顶与右底角各有白衫拉开；GSW 21号波斯特与1号库明加等五人已退定半场对位；比分条 DAL 6 - GS 7 第一节5:21 进攻表20秒，画面右下'MAVERICKS'字样滚动条；与s_00019（5:58）相比双方各得3分/5分",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.3},
+      {"option": "isolation", "probability": 0.2}
+    ],
+    "why": "记分牌逐字可读（DAL 6/GS 7/5:21/1/20）；持球人、25号/21号/1号为画面实读；此帧为2K低机位视角，与前一帧机位不同，zone按画面内相对位置标注；素材为独行侠vs勇士2K模拟，非火箭vs独行侠",
+    "counterfactual": "若持球人呼叫华盛顿上提做墙，左翼PnR将迫使GSW换防/夹击，右底角是第一出球点；若直接单打，库明加对位人将收缩协防"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

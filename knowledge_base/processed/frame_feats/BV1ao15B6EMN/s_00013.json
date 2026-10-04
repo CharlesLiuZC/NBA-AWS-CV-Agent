@@ -1,0 +1,64 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1ao15B6EMN",
+  "frame": "s_00013.jpg",
+  "t": "12",
+  "game": {
+    "quarter": "1",
+    "game_clock": "6:53",
+    "shot_clock": "2.6",
+    "score": "DAL 3 - GS 2",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "GSW",
+    "handler": "out_1（右翼黑衫出手球员）",
+    "side": "frontcourt（进攻画面右侧篮筐）"
+  },
+  "formation": {
+    "offense": "unknown",
+    "defense": "unknown"
+  },
+  "players": [
+    {"id": "out_1", "team": "GSW", "zone": "right_wing", "action": "外弹", "pressure": "tight", "visible": true, "note": "画面右边缘黑衫GSW球员双臂上举，球已离手悬于其上方，似进攻时间将尽时的右翼出手，身后白衫防守者贴近"},
+    {"id": "DAL_11", "team": "DAL", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true, "note": "白色DAL球衣背部11号可读（欧文），位于弧顶区域面向持球侧"},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "罚球线区域白衫DAL球员"},
+    {"id": "out_3", "team": "DAL", "zone": "right_corner", "action": "协同防守", "pressure": "tight", "visible": true, "note": "右路白衫DAL球员，正对出手者形成贴近干扰"},
+    {"id": "out_4", "team": "GSW", "zone": "elbow_high", "action": "unknown", "pressure": "unknown", "visible": true, "note": "左侧肘区黑衫GSW球员（号码似0或30尾部，与库里/无0号存疑）"},
+    {"id": "out_5", "team": "GSW", "zone": "paint", "action": "卡位", "pressure": "unknown", "visible": true, "note": "左侧低位黑衫GSW球员背身卡位抢篮板位"},
+    {"id": "out_6", "team": "official", "zone": "backcourt", "action": "unknown", "pressure": "unknown", "visible": true, "note": "底线白衫裁判13号，背对镜头"}
+  ],
+  "ball": {
+    "zone": "right_wing",
+    "with_player": "out_1（球已出手在空中）"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "右翼出手点外清空，弱侧左侧有GSW两人落位；DAL协防收缩中路",
+      "gravity_hint": "出手者吸引一名贴近防守，油漆区有DAL护筐者",
+      "contest": "tight（进攻时间2.6秒红表，防守者近身干扰）"
+    },
+    "F3_hint": {
+      "phase": "shot_release_late_clock",
+      "transition": "no（半场落位后的压哨强攻）"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "low-medium：右翼远距离强投，有贴身干扰且进攻时间将尽，命中率预期偏低"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1 GSW right-wing shooter", "DAL_11 Irving"],
+    "space_creator": ["out_1"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "GSW半场进攻压时间：右翼黑衫球员在进攻时间剩2.6秒时出手（球已在空中），一名DAL白衫球员近身干扰，弧顶DAL 11号欧文协同站位，左侧低位GSW球员卡位备抢篮板；比分条 DAL 3 - GS 2，第一节6:53，进攻表2.6红色",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.2},
+      {"option": "transition", "probability": 0.15}
+    ],
+    "why": "记分牌逐字可读（DAL 3/GS 2/6:53/1/2.6红）；球与出手者位置、白衫贴防关系按画面实读；11号白衫为逐字确认，其余号码受距离/角度限制不可靠，标out_N。素材为独行侠vs勇士2K模拟，非火箭vs独行侠",
+    "counterfactual": "若此强投命中GSW 5-3反超；若打铁，左侧低位已卡位的GSW球员与DAL护筐者将争抢长篮板，DAL抢到即可推转换"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

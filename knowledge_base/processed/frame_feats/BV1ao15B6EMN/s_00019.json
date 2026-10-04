@@ -1,0 +1,64 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1ao15B6EMN",
+  "frame": "s_00019.jpg",
+  "t": "18",
+  "game": {
+    "quarter": "1",
+    "game_clock": "5:58",
+    "shot_clock": "8",
+    "score": "DAL 3 - GS 2",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_1（白衫出手球员，球在空中）",
+    "side": "frontcourt（进攻画面左侧篮筐）"
+  },
+  "formation": {
+    "offense": "unknown",
+    "defense": "unknown"
+  },
+  "players": [
+    {"id": "out_1", "team": "DAL", "zone": "paint", "action": "持球单打", "pressure": "tight", "visible": true, "note": "篮下附近白衫DAL球员出手后手臂保持随球姿态（号码不可读），对抗中完成短两分出手"},
+    {"id": "out_2", "team": "GSW", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true, "note": "黑衫GSW球员起跳封盖/干扰出手"},
+    {"id": "GS_21", "team": "GSW", "zone": "left_wing", "action": "外弹", "pressure": "open", "visible": true, "note": "左侧45度黑衫GSW球员背部21号可读（波斯特），弱侧落位"},
+    {"id": "out_3", "team": "DAL", "zone": "left_wing", "action": "unknown", "pressure": "unknown", "visible": true, "note": "左侧白衫DAL球员（号码似11/40，不可确认）站在弧顶外"},
+    {"id": "out_4", "team": "GSW", "zone": "top", "action": "unknown", "pressure": "unknown", "visible": true, "note": "中下部黑衫GSW球员（号码似0或30尾部，疑库里但不可确认）正向篮筐回移动"},
+    {"id": "out_5", "team": "DAL", "zone": "elbow_high", "action": "unknown", "pressure": "unknown", "visible": true, "note": "中左白衫DAL球员（随球移动准备冲抢/退防）"},
+    {"id": "out_6", "team": "official", "zone": "backcourt", "action": "unknown", "pressure": "unknown", "visible": true, "note": "右下白衫裁判13号，背对镜头"}
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "out_1（出手后球飞行于左侧篮筐上空）"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "进攻集中于左侧篮筐-罚球线区域，左45度有GSW 21号与DAL球员对位落位，右侧清空",
+      "gravity_hint": "出手点在篮下吸引GSW护筐者起跳，弱侧无GSW协防轮转迹象",
+      "contest": "tight（黑衫球员升空正面干扰）"
+    },
+    "F3_hint": {
+      "phase": "shot_in_air",
+      "transition": "no（半场阵地进攻末段，进攻表8秒红表）"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "medium：近距离出手但受正面封盖干扰，属对抗下的两分机会"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1 DAL shooter", "out_2 GSW rim contest", "GS_21 Post"],
+    "space_creator": ["out_1"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "DAL半场阵地攻筐：白衫球员在左侧篮筐附近出手短两分（球在空中飞向篮筐），GSW黑衫球员起跳封盖，DAL 3 - GS 2 第一节5:58 进攻表8秒红表；GSW 21号波斯特在左45度弱侧落位，另一黑衫（0/30尾部，疑库里）自弧顶回移",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.25},
+      {"option": "offensive_rebound", "probability": 0.15}
+    ],
+    "why": "记分牌逐字可读（DAL 3/GS 2/5:58/1/8红）；球在左侧篮筐上空+出手者随球手势为画面实读；21号黑衫逐字确认，出手者与0/30号黑衫号码不可靠标out_N。素材为独行侠vs勇士2K模拟，非火箭vs独行侠",
+    "counterfactual": "若命中DAL 5-2反超；若被盖/打铁，黑衫升空后身后将漏出冲抢路线，DAL顺下球员有二次进攻机会，GSW抢断可立即推快攻"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}
