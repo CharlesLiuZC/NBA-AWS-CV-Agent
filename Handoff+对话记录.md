@@ -948,3 +948,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **Gate1 达成**:742 帧 run 产物→worldstate.jsonl(FrameState 流,team_map 分队/pose 子集/速度/±2s 事件窗口),v0 诚实边界(orientation/cone/pressure/space 待 v1 回填)
 - 关键决策:①Qwen3.8-Max 只当 Teacher 不训练(2.4T 不可调优)②Student 双轨=Qwen3-VL-8B(战术解释,新)+Omni-v3(语音解说,已验收)并行③Teacher 实现可插拔(GLM-5.3 已实战=现成 Teacher 等价物)④仓库落地现有仓 `world_model/` 顶层包,不推倒
 - 后续节奏按手册:10/6 Graph+Cone+GravityProxy → 10/7 PlayerAgent+反事实(冠军核心)→ 10/8 Teacher-Student+2.5D → 10/9 冻结
+
+**§21 终笔（10-05 03:3x）**：4090 二次开机全链收官并**自动关机**（guard 03:03 OSS 备份 26 件 → shutdown，零空转）。战果：①LR 扫描表（5e-5 最优 2.3758；2e-5~5e-5 平原区，v4 用 5e-5）②8 份英文转写（含 DAL-HOU 交锋 42min/511 行）已入本地 yt_commentary（55 md）+OSS kb/train_backup/ ③4 档扫描适配器 OSS 存档。**遗漏**：OC_uQytg8fA 上传晚于 ASR glob，下次开机补转（脚本幂等）。英文 47 场转写就此全齐。下次开机=v4 满配（5e-5+英文扩量+cosine，等 b1 审阅）。
