@@ -980,3 +980,11 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - auto-optimizer 自选 AdamW lr=0.002 效果好于手调。
 
 **下一步**（未执行）：①solver 接 court_v2（27 点表）重算 b1 2500 帧→task10 预放全面换代（保人工帧）；②队员每拖一帧→每日 04→05→AB 追加 3ep 飞轮；③AB 模型 b1 全量推理 0.1s/帧仅 4 分钟（GPU 活已排）。
+
+## 30. court_v2 全面换代 task10 + H800 关机（2026-10-05 晨，"发车"令）
+
+**执行链**：本地 court_v2.pt 推理 2500 帧（0.27s/帧/10.5min）→ solver v2 求解（COURT_MODEL=v2 开关：WMAP27/court_v2_table/task10_v2 输出隔离；upload 参考值改读上轮 task10_quads.json 识别人工帧）→ **精化率 9%→51%**（refine 1267+win 981，零默认兜底）→ 目验"各边 10-20px、优于旧版 10-40px"→ 上传 **替换 2450 / 保留人工 50 帧**（队员今晚人工帧 12→50）→ API 抽验 3/4 一致+1 人工保留=行为正确。
+
+**H800 已关机**（用户令，实例内 shutdown，无在跑任务；runs 历史与 44k SportCenter 数据保留在数据盘，明日飞轮开机即用）。
+
+**v2 solver 用法**：`COURT_MODEL=v2 python court_quad_solver.py solve|upload`；旧模型路径不动（默认 ALS 表）。

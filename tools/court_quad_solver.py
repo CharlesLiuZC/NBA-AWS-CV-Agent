@@ -48,12 +48,22 @@ W48 = {
 # 点出现在远端等系统矛盾，fastprep 41.7% 退化根源）；且点集含界外固定结构
 # （篮架/记录台，如 p16=(61.8,78.2) 出界但跨帧自洽<1ft）。相对几何可靠，绝对
 # 标定 ~5-10ft（受人工 poly 初始化质量限制），队员拖正结果可反哺精化。
-_KPT_MAP = TOOLS / "pred_court" / "kpt_world_map.json"
-if _KPT_MAP.exists():
-    _d = json.loads(_KPT_MAP.read_text(encoding="utf-8"))
-    WMAP = {int(i): tuple(v) for i, v in _d["world"].items()}
+# COURT_MODEL=v2 → court_v2.pt（27 语义点，A 预训练+B 微调，GOLD p50=52.6px）
+import os as _os
+if _os.environ.get("COURT_MODEL") == "v2":
+    COURT_KPT = ROOT / "_annot" / "spatial" / "court_v2.pt"
+    CSV = OUT_DIR / "task10_v2.csv"
+    QUADS = OUT_DIR / "task10_quads_v2.json"
+    _t = json.loads((ROOT / "_annot" / "spatial" / "court_v2_table.json")
+                    .read_text(encoding="utf-8"))
+    WMAP = {i: tuple(v) for i, v in enumerate(_t["world_nba_ft"])}
 else:
-    WMAP = dict(W48)
+    _KPT_MAP = TOOLS / "pred_court" / "kpt_world_map.json"
+    if _KPT_MAP.exists():
+        _d = json.loads(_KPT_MAP.read_text(encoding="utf-8"))
+        WMAP = {int(i): tuple(v) for i, v in _d["world"].items()}
+    else:
+        WMAP = dict(W48)
 COURT_RECT = np.array([[(0, 0), (50, 0), (50, 94), (0, 94)]], np.float32)
 SIG_PTS = (27, 29, 31, 32)
 DEFAULT_QUAD = [[153.6, 972.0], [1766.4, 972.0], [1766.4, 259.2], [153.6, 259.2]]  # 近角在下(cNL,cNR)，语义正序
@@ -371,22 +381,28 @@ def solve_all():
 
 
 def cmd_upload():
-    """更新 task10 预标注：仅替换未被人工改动的帧（与原预放值比对）。"""
+    """更新 task10 预标注：仅替换未被人工改动的帧。
+    「已部署值」参考 = 上一轮 solve 产物 task10_quads.json（若存在），
+    否则回退到最初预放逻辑（pose 健康/默认）——与远端实际内容一致才能识别人工帧。"""
     import requests
     quads = json.load(open(QUADS, encoding="utf-8"))
-    # 原预放值（cvat_quad_task.load_boundaries 同逻辑重建）
-    bmap0 = {}
-    for f in sorted((TOOLS / "fast_data" / "b1" / "pose").glob("chunk_*.json")):
-        for k, v in json.load(open(f, encoding="utf-8")).items():
-            b = v.get("boundary")
-            if b:
-                xs = [p[0] for p in b]
-                ys = [p[1] for p in b]
-                if ((max(xs) - min(xs)) * (max(ys) - min(ys)) >= 0.05 * 1920 * 1080
-                        and max(xs) - min(xs) >= 80 and max(ys) - min(ys) >= 80):
-                    bmap0[k] = [[round(p[0], 1), round(p[1], 1)] for p in b]
-                    continue
-            bmap0[k] = DEFAULT_QUAD
+    prev_file = OUT_DIR / "task10_quads.json"
+    if prev_file.exists():
+        bmap0 = {k: v["pts"] for k, v in
+                 json.load(open(prev_file, encoding="utf-8")).items()}
+    else:
+        bmap0 = {}
+        for f in sorted((TOOLS / "fast_data" / "b1" / "pose").glob("chunk_*.json")):
+            for k, v in json.load(open(f, encoding="utf-8")).items():
+                b = v.get("boundary")
+                if b:
+                    xs = [p[0] for p in b]
+                    ys = [p[1] for p in b]
+                    if ((max(xs) - min(xs)) * (max(ys) - min(ys)) >= 0.05 * 1920 * 1080
+                            and max(xs) - min(xs) >= 80 and max(ys) - min(ys) >= 80):
+                        bmap0[k] = [[round(p[0], 1), round(p[1], 1)] for p in b]
+                        continue
+                bmap0[k] = DEFAULT_QUAD
 
     BASE = "https://buge.charlesliuzc.cloud:8443/api"
     pw = json.loads((TOOLS / "cloud" / "cvat_pw.json").read_text("utf-8"))["nba_admin"]
