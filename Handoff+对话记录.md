@@ -577,3 +577,91 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **质量实证（第一份 A/B）**：t=30.0s 同帧对比——旧 4.6v-flash 标 `closeup/禁区/篮下卡位`（**编造**）；新 5.3 标 `bench/off-court/替补席球员起身欢呼庆祝/21号中锋白色发带`（真实+细节+非名单球队诚实 unknown）。用户担心的质量问题坐实且正在修复。
 
 **旧产物保留**：tags.jsonl(391)/mm_pairs.jsonl(4658) 未删，供 A/B 量化。新脚本 tools/mm/vlm_scene_tag53.py 已入库。
+
+**A/B 验证结论(2026-10-04 07:10,fix-asr 预标注任务,30条真实ASR)**:
+- 幻觉检出:**5/30 双方持平**;字面修复:5.3 主力 11 vs flash 6;耗时 5.3s/条 vs 15s/条(flash 被 fix-asr 链挤占并发,非模型本身慢)
+- 质量取向:5.3 有上下文级修复(「足球是防守→最重要是防守」「打击→单打」);flash 人名修复强但有过度自信(「克勒克森→克拉克斯顿」——Claxton 非两队球员,违反"无对应保留"规则)
+- **429 铁律(重要)**:个人 Coding Plan 并发上限≈5 路;fix-asr 链 4 并发 + 任何附加调用(A/B/探测)即打满 429
+- **判定**:预标注类 → flash 跑量 + 5.3 抽检 10% 混合策略最优;编程/终审/复杂 → 5.3。已入 AGENTS.md §四·五
+- fix-asr 全量链(4665段@5.3-flash×4并发)独占并发后在跑,~75min;注意 pre_annotate 的 fix-asr 实现为"跑完才落盘",中途杀=重来
+
+## 19. v1 数据质量疑云·分析结论（2026-10-04 05:5x，conv-20261004-0552，待用户裁定后执行）
+
+**用户问题**：①4.6v-flash 弱模型标注是否已污染 Omni-LoRA v1、导致模型能力大幅下降、要不要重新拉权重重训 ②基座用 Qwen-Omni 还是 Qwen-Audio 系。
+
+**数据血缘核实结论（证据：`_annot/runs/omni_lora_v1_final/adapter_config.json`、`knowledge_base/scripts/kb_to_train.py`、`tools/mm/vlm_scene_tag.py`、本文件 §15 训练打通段）**：
+1. **v1 的 4431 对是纯文本对，不含任何 GLM 标注**：para.jsonl 4665 段→95/5 切分；instruction=比赛时间+前文+副语言条件（SenseVoice+librosa 所标，非 GLM），output=whisper-medium ASR 原文（繁体、未过 fix-asr）。**4.6v 系画面标注（mm_tags 391 帧）只进 mm_pairs.jsonl（v2 三模态底座/KB/事件候选），从未进过任何训练**。v1 的真实噪声源=whisper ASR 文本当 target，不是 GLM。
+2. **无需重新拉权重**：LoRA（r16/alpha32，Thinker 注意力）不写基座；关机保留数据盘，Qwen2.5-Omni-7B（20G）+v1 产物俱在；存档的 v2 发车命令本就从 base 新训 adapter（不 resume v1）。只有实例被"释放"（释放即清盘）才需重下权重。
+3. **v1 定位=baseline，勿删勿续训**：val loss 2.08→1.10 是对同源 whisper 噪声标签的拟合（val=同一 para.jsonl 的 5% 切分），不等于真实解说质量；v1 副作用上限=繁体字形+ASR 幻觉句式，拔掉 adapter 即完全消除。
+4. **v2 发车前置（建议序）**：①验收 retag53（tags_53/asr_fixed 心跳）②fix-asr 完成后用 asr_fixed+简体化重建 kb_train_v2 的中文 8496 条（现版本是未修复 ASR 派生）→ kb_train_v2b ③从 base 发车 v2（存档命令改 --data/--out 即可）④retag53 全链完成后跑 tags vs tags_53 diff 量化旧标注编造率（决赛"数据准确性"叙事素材）⑤xcheck53 后 mm_pairs53 一致性过滤→三模态 v3（帧进视觉塔+音频切片进音频塔）⑥评测改 50-100 条人审 gold + base/v1/v2 三方对比（eval_lora.py 可复跑），不再拿同源切分当质量证据。
+5. **基座维持 Qwen2.5-Omni-7B，不换 Qwen-Audio 系**：赛题 narrate 要求"与画面准确同步"，三模态资产（帧+音+文）为此而建；Qwen-Audio 系（Qwen3-Audio，2025-09，19B/4B）无视觉通道=放弃画面条件化卖点+丢 mm 资产+重爬环境坑。4090-24G 实测 Omni-7B bf16 LoRA 17-19G 可跑。决赛若上 A100 可升 Qwen3-Omni-30B-A3B（视频理解+流式语音，docs/VOICE_FULLDUPLEX_RESEARCH.md 已排此路线）。
+6. **台账口径待统一**：mm_tag 391 帧标注者两说（§17补充四=4.6v 主力 / §18 与 commit 289c8e5=4.6v-flash；vlm_scene_tag.py:23 默认 glm-4.6v）。不影响上述结论（均不在训练对内），但 A/B 量化时须先核实。
+
+**§17 补充五(07:20,并发上限实测+清理)**:
+- **并发探测终值**(tools/mm/probe_concurrency.py,干净环境阶梯: 2/4/6/8/10/14/18/24):2-6 路无 429,8 路首现(2/8),14 路 6/14 击穿 → **并发上限 ≈8-10,安全持续 6-7**;解释此前"额外1路都429"=链占满管道时 RPM 叠加,非纯并发限制
+- **链重启**:fix-asr 4665 段以并发 7 重启(增量落盘补丁——原实现跑完才写,曾因杀进程零丢失复盘;现每 100 段 flush,中断可续);实测速度 ~2 倍于并发 4
+- **测试进程清理完毕**:probe_concurrency/ab_test 均自然退出,pkill 兜底清零,生产链独占 API 配额
+- **并行会话发现**:vlm_scene_tag53.py 在跑(5.3-flash 重标 390 帧的提质重跑,待办项已被认领)——注意 fix-asr(7路)+它叠加约 8 路,正处 429 边缘,主 Agent 巡检时若见 429 率升高即是原因
+- 冒烟质量数据(前100段):字面修复 69%、废段检出 10%(5.3-flash)
+
+## 20. 广播令落地 + 画面标注 A/B 终版结论 + cvat-rescue skill 上线（2026-10-04 06:2x-06:4x，conv-20261004-0552）
+
+**广播令（用户指令，已入 AGENTS.md §四·五顶部广播块）**：①一切 GLM 调用只读 `ZHIPU_API_KEY` 环境变量（软编码铁律；本地 shell 未继承时 PowerShell 从用户级注入不回显）②fix-asr A/B 终版入档 ③画面标注 A/B 结论（见下）④cvat-rescue 上线。skills/pre-annotate SKILL 旧"4.6v-flash 免费档"额度表已刷新作废。**软编码盘点：仓库全部 GLM 脚本本就只读 ZHIPU_API_KEY，零硬编码**（ab_test.py/probe_concurrency.py 读 AutoDL ~/.bashrc 属远端专用）。
+
+**画面标注 A/B 终版（tools/mm/ab_scene.py；b1 均匀抽 10 帧、同 prompt 七键场景标注、glm-5.3 盲评+每帧随机甲乙序；9/10 帧完成时结论已定）**：
+- **结论：9/9 盲评 glm-5.3-flash 全胜**。glm-5.3 主力 6/9 帧"七键全 unknown"退化（盲评理由一致"全unknown未读画面/零信息量"）；flash 稳定读出比分/号码/球衣/战术区域。
+- **路由终局：画面标注一律 glm-5.3-flash**（与"文本修复偏主力(11v6)"互补——两级经济学各归其位）。⚠保留项：主力全 unknown 疑与未带显式 thinking 块相关，如需主力看图先做"thinking budget 显式"控制实验。
+- 延迟：flash 7.6-318.7s（含 429 退避，与 AutoDL fix-asr(7路)+retag53 挤占，正处并发 8 路边缘）；主力 4-14s（输出极短）。报告 `tools/mm/ab_scene_report.md`。
+
+**cvat-rescue skill（skills/cvat-rescue/ 六件套，编译通过）**——CV 检测低置信/漏检 → GLM 二次辅助识别 → 人工复核 → CVAT 预标注：
+- `rescue_scan.py`：pose chunks（person_low 均分<0.35 或 ≥6点<0.3；frame_miss n_raw>0且kept=0；drop_miss 骤降≥2）+ pred_court.csv（conf<0.3 或 <6点）→ **候选 4526 条（skeleton 4394 + court 132）**+邻帧先验。person_low 会捞进下半身遮挡常景，属候选池非紧急度。
+- `vlm_rescue.py`：默认 glm-5.3-flash；球场 15 已定语义点+边界多边形+COCO17 骨骼；0-1000 归一化、null 铁律、motion_blur+先验辅助高速球员；**坑已修：5.3 系思考吃满 max_tokens 回空文本 → call() 三档变体（默认→thinking 2048→6144）自动升档**；断点续跑+心跳。
+- `overlay_review.py`：复核图（conf 绿/黄/红、球场连线+边界、COCO17、BLUR 标记）+ review_index.md 人工结论留空列——**最后一道关永远是人**。
+- `export_cvat.py`：court_48.xml（CVAT for images 1.1，p0..p47 对齐 court-kpt48-137frames）+ persons_coco17.xml（⚠导入前核对 POSE_LABEL/子标签名）+ queue_entries.json（⚡队列风格）。
+- `court48.py`：48 点语义单一事实源（keypoint_map.py v1 的 15 已定点+世界坐标；schemas/court_keypoints.json 落档后以其为权威）。
+- 冒烟：首跑两帧空文本（坑），修复后重跑中。
+
+**Qwen-Audio-3.1 核实（06:5x，网络限流恢复后搜到）**：确有其物——2026-09-23 阿里 Qwen 团队发布 **Qwen-Audio-3.1 五件套**（ASR / TTS / **Realtime 全双工语音交互(可工具调用,262K ctx)** / TTS-Next 音频创作 / ASR-Next 音频理解），语音 API 降价最高 95%。**定位判定：纯语音套件、无视觉输入——不能替代 Qwen2.5-Omni-7B 当解说基座（narrate 要画面同步），但 Realtime 正好接 VOICE_FULLDUPLEX_RESEARCH 的全双工语音轨（原计划 GLM-4-Voice/Qwen3-Omni duplex），ASR 可替代 whisper-medium 上游，TTS 可比选 CosyVoice。与 Omni 互补不互斥。**
+
+## 2026-10-04 多平台扩采（YouTube/抖音/TikTok）— conv-20261004-0407 续
+- **YouTube 战术频道管线建成并全量跑**：`scripts/fetch_yt_tactics.py`（10 组战术查询→54 支队列→1080P→帧+音频→中英 ASR→对齐三验→五件套 OSS `kb/tactics_yt/<id>/`）。冒烟过（How NBA Players make decisions, 1080P/86段）。**ASR_FORCE_CPU=1** 环境变量让 YouTube 走 CPU ASR，GPU 让给 B站管线（显存 8GB 三任务挤爆教训）。
+- **抖音**：AutoDL 上 DouYin_Spider 依赖装通（坑：blackboxprotobuf 钉 protobuf3.10 与项目要 protobuf>=5.27 冲突 → 分步装 + --no-deps）；匿名搜索=**status 2483 需登录 Cookie**。采集脚本已部署 `/root/autodl-tmp/nba_dl/dy_tactics_crawl.py`，**用户把抖音 Cookie 存 `/root/autodl-tmp/nba_dl/douyin_cookie.txt` 即跑**。TikTok 国际版同需 cookie，优先级降（YouTube 覆盖）。
+- **B站管线**：21 支上云 2.4GB；`bili_oss_map.py` 给早期视频回补 frames_index.json/transcript.jsonl（现全部五件套）。OSS 指南（processed/bili_tactics/OSS_PULL_GUIDE.md）已含全部 kb/ 目录映射 + AutoDL 拉取命令。
+
+## 2026-10-04 云端 YouTube ASR 并行（本地倒序会师）— conv-20261004-0407 续
+- **AutoDL 云端 YouTube ASR 管线上线**：`/root/autodl-tmp/nba_dl/yt_asr_server.py` + `venv_ytasr`（faster-whisper/oss2/yt-dlp）。队列 `yt_queue.json`（本地导出 54 支）**倒序处理**，与本地队头→队尾会师；防撞三保险=本地 done 清单 + OSS transcript 存在性幂等检查 + done 文件断点。下载走 mihomo 7890，ASR 4090 GPU，五件套直传 OSS `kb/tactics_yt/<id>/`。
+- **坑两连**：①服务器 av19 删 metadata_errors → sed 补丁 faster_whisper/audio.py（同本地修法）②`pkill -f yt_asr_server.py` 自杀（匹配到本次 SSH 包装 shell 自身）→ 方括号 `yt_asr_serve[r]` 技巧或 setsid 直启。
+- **实证**：3 支全 pass（Split Action 111 段/全队进攻 47 段/5-Out 111 段），云端单支 ~2 分钟，远快于本地 CPU ASR。本地+云端合并收尾时把 `yt_server_manifest.jsonl` 并回本地 `yt_manifest.jsonl`（按 id 去重取 pass）。
+
+## 20-续. ZCode Subagent 标注模式（2026-10-04 06:5x 用户裁定 + 三路冒烟对照，conv-0552）
+
+- **裁定**：ZCode 内可完成的标注优先 **Subagent**（Read 读图+会话模型+可并行派发），不占 GLM API 配额；已入 AGENTS.md §四·五 广播令⑤，cvat-rescue SKILL 增设双执行模式（**B=ZCode Subagent 优先 / A=API 直连留无人值守链**）。
+- **三路对照（同 2 帧）**：API glm-5.3-flash **两帧全败**（court 读超时 1778s / skeleton 三档 thinking 变体全空文本——配额被 fix-asr(7路)+retag53 挤占）；**ZCode Subagent 两帧全成**：court 14/15 点（8准5偏1错——p37 弧顶错位 260-300px 须重标、洋红边界下沿包进裁判）、skeleton 9 人（YOLO 先验坐标级对齐+补全腿脚+BLUR 标记；问题=P1 队名错(白球衣标DAL)/P4P6P8 误检框/漏 1 裁判+≥1 球员）。
+- **复核裁决"需修"**（复核 Subagent 对渲染图三轮视觉交叉验证，含一次裁判级强制二选一重测）= 闭环有效的证明：conf 颜色分级与图像真实模糊/遮挡状态一一对应，复核图让人工一眼看到问题。产物 `cvat_rescue/rescue_zcode.jsonl` + `review_zcode/`（review_index.md 待人工填结论）。
+- A/B 第 10 帧仍被 429 卡（9/9 结论已锁，不受影响）。
+
+## 2026-10-04 抖音管线全通（Cookie 接入）— conv-20261004-0407 续
+- **抖音 Cookie 已接入**（tools/douyin_cookie.txt 本地+服务器 /root/autodl-tmp/nba_dl/douyin_cookie.txt，已 gitignore/600 权限）：搜索打通（'篮球战术' +14），全量采集 **12 支完成**（钻石战术/牛角战术/野球万金油/康大绝杀战术等，30-73MB/支）。
+- **坑**：get_work_info 返回原始 JSON，视频在 `aweme_detail` 里（顶层 .get('video') 拿不到 → [no url]×14）。
+- **对齐 daemon**：`dy_asr_server.py`（douyin_raw→帧+16k音频+CPU ASR→三验→五件套 OSS `kb/tactics_dy/<id>/`→douyin_manifest.jsonl，120s 轮询增量）。GPU 被训练+YouTube ASR 占满 → **ASR_FORCE_CPU=1**（yt_asr_server.get_model 已加该开关）。
+- **pkill/pgrep 坑二次变体**：命令行引用 `dy_asr_server.log` 也会被 `-f` 正则匹配 → 自杀+计数虚高。**精确模式=`ytasr/bin/python dy_asr_serve[r]`**。
+- 遗留：抖音搜索每轮 pool 只有 12-14（相关词返回同批热门）→ 下轮扩量走 publish_time/sort 变化或 UP 主主页收割。
+
+**§21 主Agent接管总链通告(08:20)**:retag53 总链在重标完成后停滞~50min(会话静默),主 Agent 依 MAST 权限矩阵(冒烟级修复+重启留痕)接管发车 chain2(setsid,顺序 event-cand→fix-asr 4665→mm_pairs 重建→xcheck,单GLM消费者)。旧产出均有 .bak 存档。retag53 会话请勿重复发车;异常登记:event-cand 首块 0 行产出待排察。omni2 已完训(steps 13778)。
+
+---
+
+## 19. V2 训练验收 + 关机（2026-10-04 08:2x）
+
+**V2 完成**（13,776 对 × 2 epochs = 13,776 步，~72 分钟，4090 bf16 LoRA 17.9GB）。
+**评估矩阵（40 盲抽 × 基线对照法）**：
+| 适配器 | 验证集 | base | LoRA | Δ |
+|---|---|---|---|---|
+| v1（4.4k 锁定场对） | 锁定场留出 234 | 2.0839 | 1.0989 | ↓47.3% |
+| v2（13.8k 混合对） | kb_val_v2 724（EN47场+ZH+14风格） | 2.1808 | 1.5226 | ↓30.2% |
+| **v2 跨域测 v1 验证集** | 锁定场 234 | 2.0839 | 1.3693 | **↓34.3%** |
+解读：v1 的高分含单域记忆成分；v2 用一点锁定场锐度（47.3→34.3）换跨域泛化（混合集上仍 ↓30.2%），**v3 方向=混合数据+锁定场退火（mixed→anneal）**。
+
+**关机前救回本地的件**（全在 `_annot/runs/omni_lora_v2_final/` + `tools/mm/cloud_pairs/`）：v2 final 适配器(40MB)、cctv_dal_hou_asr.jsonl(4665)、cctv_dal_hou_para.jsonl(4665)、asr_fixed.jsonl(436 部分断点)。**AutoDL 已关机**（用户裁定，GPU 停计费，数据盘保留）。
+
+**本地 V3 原料就绪度**：干净画面标签✅(tags_53_local 391) + 副语言✅(para 4665 本地已有) + asr✅(4665 本地已有) + 英文 8 场 ASR 补齐中(4070) + fix-asr 剩余 4,229 段待本地 5.3 补跑。
