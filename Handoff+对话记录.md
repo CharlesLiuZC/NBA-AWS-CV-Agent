@@ -665,3 +665,12 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **关机前救回本地的件**（全在 `_annot/runs/omni_lora_v2_final/` + `tools/mm/cloud_pairs/`）：v2 final 适配器(40MB)、cctv_dal_hou_asr.jsonl(4665)、cctv_dal_hou_para.jsonl(4665)、asr_fixed.jsonl(436 部分断点)。**AutoDL 已关机**（用户裁定，GPU 停计费，数据盘保留）。
 
 **本地 V3 原料就绪度**：干净画面标签✅(tags_53_local 391) + 副语言✅(para 4665 本地已有) + asr✅(4665 本地已有) + 英文 8 场 ASR 补齐中(4070) + fix-asr 剩余 4,229 段待本地 5.3 补跑。
+
+## 20. V3 原料本地推进（2026-10-04 08:4x，AutoDL 已关机状态下）
+
+**探索结论（三线全在本地跑，勿重复启动）**：
+- fix-asr 续跑：`chain_local_rest.sh`（并行会话产物）= 完整 v3 链：fix_asr_resume(436→4665, 心跳[900/4229], ~110min) → mm_align(tags_53_local+cv_events → mm_pairs_v53.jsonl) → cross-check(xcheck_v53)——全自动接力
+- 英文 ASR 8 场：4070 在跑（stdout 缓冲看不到日志但 wav 已抽 2 个、whisper 进程 920MB 在转写），~2-3h；输出 yt_<id>.md + yt_asr_done.json
+- V2 已验收关机（见 §19）
+
+**新增**：`tools/mm/build_v3_train.py` — mm_pairs_v53 → v3 训练对转换器（条件标签+画面语境进 instruction，frame/audio_t0/t1 多模态挂点，10 分钟时间块切分防泄漏，一致性 high/mid 采纳+废段剔除）。链 ALL-DONE 后跑它即出 v3_train/val。
