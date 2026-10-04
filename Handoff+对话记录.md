@@ -734,3 +734,9 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **CVAT 缩放指引**：guide 已含 "Ctrl+滚轮缩放"（task8 自带）
 - **自研 ORDER_UP 引导**：选中球员 → 按 踝→膝→髋→腕→肘→肩→眼→耳 顺序自动高亮**分数最低的"建议检查点"**（青色虚线圈+「▼建议检查:左踝」浮标）
 - guide 重复挂载返回 500=IntegrityError（一任务一 guide，backup 已带）——非故障
+
+### §21 补：CVAT UI 汉化层（15:4x）
+- **结论**：CVAT 2.77 UI 无 i18n 机制（容器 assets 56 个无 locale 文件）→ 自建**运行时汉化层**：`tools/cloud/cvat_i18n_patch.js`（词表 60+条/MutationObserver 120ms 防抖+前30s 每2s 重扫兜底 React 深层重渲染）注入 index.html（`cvat_i18n_install.sh`，root 绕 nginx 只读）
+- **验证**：/tasks 页（任务/项目/作业，英文零残留）+ 标注器页（保存/菜单/全屏全中文）+ 截图 18
+- **坑**：初次 observer 时序竞态（React 挂载覆盖首屏）→ setTimeout 120ms + 定期重扫；guide 重复挂载 500=一任务一 guide 约束（backup 已带）
+- **维护**：改词表 → scp patch.js → docker cp → 浏览器刷新（容器重建后重跑 install.sh）
