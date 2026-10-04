@@ -800,3 +800,22 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **坑**：① 本地图片 Read 走 CDN 缓存不可直视，用 analyze_image 对 CDN URL 间接解读；② 浏览器缓存旧 HTML，加 &v=2 参数绕过（用户端若见旧版让其强刷）；③ 部署密钥在 /d/下载/yuexiu.pem、容器名 nba-annotator（带连字符）。
 
 **队员操作口径（已写入指引 §6）**：每帧看绿框——贴合→按 → 跳下一未审帧；不贴合→拖四角贴边线（松手自动存、变青）。
+
+## 25. CVAT 绿色四边形边界任务上线（2026-10-04 17:xx，用户指令：CVAT 才是关键）
+
+**用户指令**：CVAT 球场边界标注按参考图绿色方形区域；后补令"之前已经有这个全帧预放四边形，读历史"。
+
+**机制出处**：历史 S3 任务（现 task8）的 `cvat_s3_filter.py cmd_upload()`——court_poly polygon 标签（#00ff88）+ 逐 job PUT 预标注；用户参考图即 task8 截图。
+
+**已上线（task 10）**：`[⭐当前唯一任务]球场边界·绿色四边形`，b1 每 3 帧 1 张 = 2500 帧，segment 250 → 10 job（55-64）已分配 annotator01-05 各 2；每帧预放绿色四边形（健康自动边界 2229 帧直用；退化 3129/缺失 2142 帧用默认 [153.6,259.2]-[1766.4,972]）；旧 task2 已改名 ⏸已暂停降级。工具：`tools/cvat_quad_task.py`（build/resume/status，可复用于 b2）。
+
+**坑（重要）**：
+- CVAT 2.77 上传只认**单个 zip**（"Only one ... or many image ... 5 zip(s) found"），拆分 zip 必失败且 rq job 30ms failed 无 exc_info；
+- 排障路径：rq job HGETALL `rq:job:action=create&target=task&target_id=N` → import worker 日志找 ValueError；
+- 免公网重传救援法：zip 落在 cvat_data 卷 data/{tid}/raw/ → 容器内合并单 zip 挪 /tmp → 删任务 → 容器内 python 走 localhost:8080 重建+multipart（500MB 10 秒）；
+- /api/requests 无 /retry 端点（404）；data/meta 可能返回裸 list（照 cvat_setup_task.py 做兼容解析）；
+- IAB 合成拖拽事件拖不动 CVAT canvas 顶点（验证拖拽需真人或 API）。
+
+**b1 边界质量实测**：pose 边界健康 2229 / 退化（四点重合病态单应）3129 / 缺失 2142 → 预放策略=健康直用+默认兜底。
+
+**队员口径（指引 v6 §4 已上线 /annot/guide）**：每帧绿框贴合→直接 →；不贴合→拖四角贴住球场边线；特写/回放帧绿框不动直接过；Ctrl+S 每 10 帧。

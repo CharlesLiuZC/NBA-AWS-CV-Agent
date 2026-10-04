@@ -82,16 +82,19 @@
 <img src="__IMG04__">
 <div class="cap">▲ 快捷键速查面板（F1 随时打开）</div>
 
-<h2>4. ⭐模块 B：球场锚点标注（CVAT 任务 2——<b>当前全队唯一 CVAT 任务</b>，多边形）</h2>
+<h2>4. ⭐模块 B：球场边界标注（CVAT 任务 9——<b>当前全队唯一 CVAT 任务</b>，绿色四边形）</h2>
 
-<div class="tip">📌 <b>2026-10-04 裁定</b>：CVAT 只做本任务（骨骼/投篮卡已暂停）。边界质量达标 → YOLO 进场识别场内球员。</div>
-<p>给球场的固定地标描点（底线角/罚球区角/罚球点/三分线交点…），给相机标定用。<b>宁缺毋滥：看不清就跳过这个点，不要猜。</b></p>
-<div class="step"><b class="n">1</b>左侧 <span class="ui">图形</span> → 选 <span class="ui">多边形</span> → 按 <kbd>N</kbd> 开始绘制（或直接在空处 Shift+左键开始）。</div>
-<div class="step"><b class="n">2</b><b>按左侧「标签」面板列出的地标顺序</b>，在画面上依次点击对应位置（每点一下出现一个节点，节点可以后续拖动微调）。</div>
-<div class="step"><b class="n">3</b>被遮挡/出画面的地标：<b>跳过不点</b>（闭合时少点几个没关系，不要猜位置）。</div>
-<div class="step"><b class="n">4</b>回到第一个点点击闭合 → <kbd>Ctrl</kbd>+<kbd>S</kbd> → 下一帧。参考《SCENARIO_ANNOTATION_SPEC §2.6 锚点对照表》。</div>
+<div class="tip">📌 <b>2026-10-04 裁定</b>：CVAT 只做本任务（骨骼/投篮卡/48 点锚点已暂停）。每一帧<b>已预放一个绿色四边形</b>，你只需把它拖到贴住球场边线。边界质量达标 → YOLO 进场识别场内球员。</div>
+<p><b>这不是从零画，是拖正预放好的绿框</b>——每帧 10 秒左右的活。</p>
+<div class="step"><b class="n">1</b>打开作业 → 每帧画面上都有一个<b>绿色半透明四边形</b>罩着球场，四个角各有一个圆点手柄。</div>
+<div class="step"><b class="n">2</b>绿框<b>已经贴合</b>球场边线 → 什么都不用动，直接 <kbd>→</kbd> 下一帧。</div>
+<div class="step"><b class="n">3</b>绿框<b>不贴合</b>（预放的框是默认位置或自动算的，常见偏移）→ <b>鼠标拖住四个角的圆点</b>，让四条边分别贴住球场的两条边线和两条底线。<kbd>Ctrl</kbd>+滚轮放大后再拖更准。</div>
+<div class="step"><b class="n">4</b>摄像机切换镜头后绿框会明显跑偏——<b>每帧都要看一眼再翻页</b>，别连按 → 糊弄过去。</div>
+<div class="step"><b class="n">5</b><kbd>Ctrl</kbd>+<kbd>S</kbd> 保存（每 10 帧一次！）→ <kbd>→</kbd> 下一帧。做完 <span class="ui">菜单</span> → <span class="ui">完成此作业</span>。</div>
+<div class="warn">⚠ 特写/回放/暂停画面（整帧看不到球场）→ 绿框保持不动直接过，<b>不要硬拖到人脸上</b>。</div>
+<div class="warn">⚠ 判断标准就一条：<b>四条边贴住球场边线</b>（左右两条边线 + 上下两条底线）。贴线优先，面积大小无所谓。</div>
 <img src="__IMG07__">
-<div class="cap">▲ 球场锚点任务界面</div>
+<div class="cap">▲ 球场边界四边形任务：拖绿色四角贴住边线</div>
 
 <h2>5. 模块 C：投篮卡标注（CVAT 任务 3，框+属性）</h2>
 <div class="step"><b class="n">1</b>左侧 <span class="ui">图形</span> → 选 <span class="ui">矩形</span> → 按 <kbd>N</kbd> → 在<b>出手球员</b>身上拖一个框。</div>
