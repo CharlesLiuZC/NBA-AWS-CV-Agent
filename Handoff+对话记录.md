@@ -774,3 +774,29 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **houdal B站（本地）**：服务器 bilisearch 412（DC IP 被风控）、本地 bilisearch 带 cookie 也 412 → **换 HTML SSR 提 BV 号（已验证绕法）pool 300+**；view API 过滤标题/时长 → yt-dlp 下载 → CPU ASR → `kb/houdal_bili/` + 文档 `processed/houdal_bili/`。
 - **坑新增**：①一行多命令 `cmd1 & cmd2 & cmd3 & exit 0` 经 SSH 只活第一个（必须逐条独立 exec）②yt-dlp bilisearch 带 SESSDATA cookie 反而 412（cookie+客户端指纹不匹配触发），不带 cookie 的 HTML 页绕法最稳。
 - OSS houdal 三域：`kb/houdal_yt|houdal_dy|houdal_bili/`，manifest 各自隔离（yt_houdal_manifest/douyin_houdal_manifest/houdal_bili_manifest）。
+
+### §23 CVAT 一键免密登录（16:4x，用户令"删除登录页直接进入"）
+- **原理**：CVAT 开源版无免登开关 → fast_annotator 加 `GET /annot/cvlogin?u=<用户名>`：服务端持密码表（/app/cvat_pw.json，**gitignored**，部署 docker cp）代登 8443 → 把 sessionid/csrftoken **Set-Cookie 种给浏览器**（Cookie 不分端口，443 种的会话 8443 直接认）→ 302 直跳 8443/jobs
+- **实测**：浏览器访问链接 → 最终 URL=8443/jobs、/api/users/self=annotator01、中文界面渲染——全程零输入
+- 会话 14 天有效；密码表含 annotator01-05+nba_admin
+- 手册 §1.1 改为"点专属链接直接进"；提交 e3a2451
+- **直达链接**（发队友）：
+  annotator01: https://buge.charlesliuzc.cloud/annot/cvlogin?u=annotator01
+  annotator02: https://buge.charlesliuzc.cloud/annot/cvlogin?u=annotator02
+  annotator03: https://buge.charlesliuzc.cloud/annot/cvlogin?u=annotator03
+  annotator04: https://buge.charlesliuzc.cloud/annot/cvlogin?u=annotator04
+  annotator05: https://buge.charlesliuzc.cloud/annot/cvlogin?u=annotator05
+
+## 24. 绿色边界标注区上线（2026-10-04 16:1x，用户参考图指令）
+
+**用户指令**：场地标注按附件图（result-image-1.jpg）绿色区域样式——预放绿色标注区让队员自行拖正。
+
+**已上线**（fast_annotator.py 已部署 nba-annotator 容器）：
+- R 模式边界渲染 = 绿色半透明四边形（rgba(0,200,80,0.18) 填充 + #00e070 实线，已修=青色）+ 四角 9px 圆点手柄；
+- **每帧必有绿框**：effBoundary() 三级兜底 fix→自动→默认四边形（[0.08W,0.24H,0.92W,0.90H]）；无边界帧状态栏显示「无边界·请拖绿框」；
+- 拖角→松手自动存 boundary_fix+breview=fixed；已浏览器全链路验证（含服务端持久化），测试脏数据已清；
+- 教学指引 md+html 同步重部署 /annot/guide。
+
+**坑**：① 本地图片 Read 走 CDN 缓存不可直视，用 analyze_image 对 CDN URL 间接解读；② 浏览器缓存旧 HTML，加 &v=2 参数绕过（用户端若见旧版让其强刷）；③ 部署密钥在 /d/下载/yuexiu.pem、容器名 nba-annotator（带连字符）。
+
+**队员操作口径（已写入指引 §6）**：每帧看绿框——贴合→按 → 跳下一未审帧；不贴合→拖四角贴边线（松手自动存、变青）。

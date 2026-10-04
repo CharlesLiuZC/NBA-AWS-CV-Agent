@@ -260,7 +260,7 @@ async function render(){
   sel=new Set();
   const rev=Object.values(labels.frames).filter(v=>v.status==='reviewed').length;
   const binfo=st.info||{}; curInfo=binfo;
-  const bsrc={frame:'逐帧单应',borrowed:'借位边界',none:'无边界'}[binfo.boundary_src||'none'];
+  const bsrc={frame:'逐帧单应',borrowed:'借位边界',none:'无边界·请拖绿框'}[binfo.boundary_src||'none'];
   const brvS=(labels.breview||{})[f.file];
   const brvTxt=brvS===undefined?'':(brvS==='ok'?' ｜ 本帧✓':brvS==='bad'?' ｜ 本帧✗':' ｜ 本帧已修');
   document.getElementById('prog').textContent=
@@ -268,7 +268,7 @@ async function render(){
   if(reviewMode){
     fetch(api('/api/breview_stats?batch='+batch)).then(r=>r.json()).then(s=>{
       document.getElementById('hint').textContent=
-        `【🔍审边界·全场攻坚】全局进度 ${s.done}/${s.total}（✓${s.ok} ✗${s.bad} 已修${s.fixed}）｜ →=✓跳未审帧 F=✗ 拖顶点=修正 [ ]=步长${rStep} Esc退出`;}).catch(()=>{});
+        `【🔍审边界·全场攻坚】全局进度 ${s.done}/${s.total}（✓${s.ok} ✗${s.bad} 已修${s.fixed}）｜ →=✓跳未审帧 F=✗ 拖绿框四角=对齐球场 [ ]=步长${rStep} Esc退出`;}).catch(()=>{});
   }
   document.getElementById('hint').textContent=anchorMode?'【⚓锚点】对照右上参考图, 左键放点 右键跳过':(addMode?'【补人模式】框住漏检的球员':'拖拽=框选  单击=选中  D删除  X补人  A锚点  Space下一帧');
   document.getElementById('note').value=(labels.frames[f.file]||{}).note||'';
@@ -292,16 +292,19 @@ function draw(){
   const eb=effBoundary();
   if(eb&&eb.length>2){
     const isFix=(labels.boundary_fix||{})[cur().file];
-    ctx.strokeStyle=isFix?'#40c4ff':(binfo&&binfo.boundary_src==='frame'?'#00ff88':'#7f7');
-    ctx.setLineDash((isFix||(binfo&&binfo.boundary_src==='frame'))?[]:[8,5]);
-    ctx.lineWidth=2;ctx.beginPath();
+    // 参考图样式：绿色半透明填充四边形罩住球场（用户裁定 2026-10-04）
+    ctx.beginPath();
     eb.forEach((pt,i)=>i?ctx.lineTo(pt[0]*scale,pt[1]*scale):ctx.moveTo(pt[0]*scale,pt[1]*scale));
-    ctx.closePath();ctx.stroke();ctx.setLineDash([]);
-    if(reviewMode){  // 审边界模式：顶点画成可拖圆点（已修=青 自动=绿）
+    ctx.closePath();
+    ctx.fillStyle='rgba(0,200,80,0.18)';ctx.fill();
+    ctx.strokeStyle=isFix?'#40c4ff':'#00e070';
+    ctx.setLineDash((isFix||(binfo&&binfo.boundary_src==='frame'))?[]:[8,5]);
+    ctx.lineWidth=2.5;ctx.stroke();ctx.setLineDash([]);
+    if(reviewMode){  // 审边界模式：顶点画成可拖大圆点（已修=青 自动=绿）
       eb.forEach(pt=>{
-        ctx.fillStyle=isFix?'#40c4ff':'#00ff88';
-        ctx.beginPath();ctx.arc(pt[0]*scale,pt[1]*scale,6,0,7);ctx.fill();
-        ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+        ctx.fillStyle=isFix?'#40c4ff':'#00e070';
+        ctx.beginPath();ctx.arc(pt[0]*scale,pt[1]*scale,9,0,7);ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
       });
     }
   }
@@ -562,7 +565,12 @@ function effBoundary(){
   const f=cur().file;
   const fix=(labels.boundary_fix||{})[f];
   if(fix) return fix;                       // 人工修正优先（原始像素坐标）
-  return (curInfo&&curInfo.boundary)||null; // 自动边界兜底
+  if(curInfo&&curInfo.boundary) return curInfo.boundary; // 自动边界兜底
+  // 无任何边界 → 合成默认绿色四边形（参考图样式），队员拖四角对齐球场（用户令 2026-10-04）
+  if(!img.width) return null;
+  const W=img.width,H=img.height;
+  return [[Math.round(W*0.08),Math.round(H*0.24)],[Math.round(W*0.92),Math.round(H*0.24)],
+          [Math.round(W*0.92),Math.round(H*0.90)],[Math.round(W*0.08),Math.round(H*0.90)]];
 }
 // —— R 审边界模式：→=✓跳step帧 F=✗ 顶点可直接拖修正（松手即存 boundary_fix）——
 // 步长默认3 ≈ 每秒8.3帧审阅密度（用户令：边界优先，骨骼暂缓，每秒约10帧）
