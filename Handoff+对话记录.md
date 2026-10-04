@@ -710,3 +710,27 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **已完成**：686MB 包 SFTP 上传（1.4MB/s，md5 双端一致）→ 解压（pose_v4 1899 train 帧）→ miniconda pip 装 ultralytics 8.4.172（torch 2.3.0+cu121 自带）→ `run_ftv4.sh` 就绪
 - **坑**：Windows tar 多 `-C` 打包丢第二个文件（best.pt 没进包）——单独 SFTP 补传 6MB 权重 ✓；AutoDL 的 pip 在 /root/miniconda3/bin（PATH 无 pip）
 - **待用户切 GPU 模式后**：`tmux new -s ftv4 'bash /root/autodl-tmp/run_ftv4.sh'`（50 epoch/1899 帧 GPU 约 30 分钟）→ 验收 Box mAP50≥0.85 且 referee mAP50≥0.70 → 回传 `_annot/runs/pose_ftv4_cls/weights/best.pt` → 本地 fastprep FTV3 路径切换即全链生效（三类+3D 投影+插值）
+
+## 20. 六点裁定执行：数据保存+标注体系四改造（2026-10-04 14:4x）
+
+**① 双平台数据保存**：自研 labels 备份 tools/backups/1010/（16帧+4轨迹）；CVAT 3 任务 backup 导出 125MB（含全部标注+图片，恢复力最强——注意 2.77 纯标注导出端点已废，backup/export 可用）；git 收拢提交 114f39d（127 项归零）
+
+**②-⑥ 四大改造（fast_annotator 已部署）**：
+- **🔍R 审边界模式**：R 进入，→=边界✓跳 step 帧 / F=边界✗ / [ ]调步长（源 25fps，step=抽帧密度，"每秒60帧"不可达——源上限即全帧 25fps）。labels.breview 落盘（/api/save_flag）。已验证 handler+落盘+服务端回读全通
+- **中文骨骼提示+自底向上顺序**：KPT_ZH 17 点中文表（悬停骨骼点→红圈+「左踝·#轨迹号」浮标）；ORDER_UP=用户裁定顺序（踝→膝→髋→腕→肘→肩→眼→耳）。英文弹窗问题在 CVAT 侧（skeleton 元素名任务级只读）——主战场已移自研平台，CVAT 仅投篮卡
+- **画布缩放**：滚轮 0.5×-8× 缩放（围绕鼠标点）/ Alt+拖拽平移 / Z 复位；坐标双轨（dragScreen 平移、toImg 框选/锚点/命中）+屏幕层提示不受缩放
+- **✏T 战术图形模式（解说标注接口预留）**：T 进入，拖拽=箭头（传球/跑动/进攻路线，配色黄/青/红）、Shift+拖拽=色块（空间阴影紫/高光金），标签下拉；labels.graphics[frame] 落盘——渲染层(cv/render)与解说(narrate)的直接数据源
+- 服务端新增 /api/save_flag 通用帧级标记端点（breview/graphics/可扩展）
+
+**冒烟全绿**：四元素加载/KPT_ZH[15]=左踝/R 判定 dispatchEvent 跳帧+落盘+回读/缩放变量就绪；冒烟数据已清
+
+### §20 补：手册 v4 + 引导卡四模式版（14:5x）
+- 手册 v4 上线（/annot/guide 2.3MB，17 张实截图）：新增 A0 通用（滚轮缩放/Alt平移/Z复位/悬停中文名+自底向上顺序）、A5b 🔍审边界（三键判定+步长=抽帧密度说明+节奏参考 1秒/帧）、A5c ✏战术图形（五标签配色+拖箭头/Shift色块+「解说可视化原始素材」定位）
+- 首屏引导卡同步改四模式版（R 优先→删/补→锚点→战术→备注）；CVAT 侧 guides 链接指向同一手册自动生效
+- 新截图 16/17（R 模式、T 模式带演示箭头色块——演示图形已清理未落库）
+
+### §21 双平台调整（2026-10-04 15:1x）
+- **CVAT 骨骼元素中文化**：改 backup 三处（task.json sublabels+svg data-node-id/data-label-name+annotations 的 shapes **和 tracks** elements label——第一版漏 tracks 68 元素致导入器 KeyError:'personnose'，因导入器拼接键=父名+元素名）→ 新任务 **id=8**（137帧+全部标注+guide 随 backup 迁移）→ 旧 task1 已删（增量核对：最后标注 07:23 < backup 14:27 ✓ 零丢失）→ job 48-54 已轮询指派
+- **CVAT 缩放指引**：guide 已含 "Ctrl+滚轮缩放"（task8 自带）
+- **自研 ORDER_UP 引导**：选中球员 → 按 踝→膝→髋→腕→肘→肩→眼→耳 顺序自动高亮**分数最低的"建议检查点"**（青色虚线圈+「▼建议检查:左踝」浮标）
+- guide 重复挂载返回 500=IntegrityError（一任务一 guide，backup 已带）——非故障

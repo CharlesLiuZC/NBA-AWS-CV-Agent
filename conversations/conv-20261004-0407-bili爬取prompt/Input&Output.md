@@ -159,3 +159,16 @@
 - 产出总结文档：`docs/MULTI_PLATFORM_HARVEST_STATUS_20261004.md`（任务与五件套标准/实时进度表/三平台管线架构/OSS 布局与拉取/踩坑 7 条/遗留与下一步/运维命令速查）
 
 **助手输出摘要：** （见本轮回复——总结文档交付）
+
+---
+
+## 第 10 轮（后台通知触发）
+
+**用户输入原文：**（无——后台任务通知：YouTube 本地全量管线完成 exit 0）
+
+**关键工具动作：**
+- YouTube 本地收官：54 支全处理，**39 pass / 16 fail**（尾部失败为 Clash 断连超时，非视频问题）
+- 刷新 yt_local_done.txt（39 pass）推 AutoDL → 云端 yt_asr_server 重启做 **mop-up**（queue=12 reversed；OSS 幂等自动跳过云端已过的；GPU 缺位 → ASR_FORCE_CPU=1）
+- 当前总况：B站 25+/100 跑动；YT 本地 ✓；YT mop-up 云端跑；抖音 daemon 9+ pass
+
+**助手输出摘要：** （简报——YouTube 收官与 mop-up 启动）

@@ -188,14 +188,14 @@ canvas{display:block;cursor:crosshair}
 #onboard .bd{border-top:1px dashed #37474f;margin-top:10px;padding-top:8px;font-size:13px;color:#9fb3c8}
 </style></head><body>
 <div id="onboard"><div class="card">
-  <h2>🏀 欢迎使用快速骨骼标注器 — 30 秒上手</h2>
-  ① <b>看</b>：状态栏显示帧号/骨骼数/边界。骨骼数 &gt;10 → 大概率混了观众，删掉即可<br>
-  ② <b>删</b>：单击骨骼（变红+轨迹号）→ <kbd>D</kbd> 整条轨迹消失（观众/裁判一次清干净）<br>
-  ③ <b>补</b>：<kbd>X</kbd> 补人模式 → 框住漏检球员 → AI 自动出骨骼<br>
-  ④ <b>备注</b>：看到"引力时刻"（某人没拿球却改变了防守）→ 顶栏输入框写一句，<kbd>回车</kbd> 保存<br>
+  <h2>🏀 欢迎使用快速骨骼标注器 — 30 秒上手（四模式）</h2>
+  ① <b>🔍审边界 R</b>（全队第一优先）：→=边界正确 F=边界错误 [ ]调步长<br>
+  ② <b>删/补</b>：单击骨骼→<kbd>D</kbd> 删整条轨迹；<kbd>X</kbd> 补人模式框住漏检球员<br>
+  ③ <b>⚓锚点 A</b>：对照右上参考图左键放点（右键跳过）<br>
+  ④ <b>✏战术 T</b>：拖拽=箭头(传球/跑动/进攻) Shift+拖拽=色块(阴影/高光)<br>
+  ⑤ <b>备注</b>：引力时刻顶栏写一句回车存
   <div class="proto">【引力】申京(15) 低位吸3人收缩 → 右底角格林(4) 空位三分 → 命中</div>
-  ⑤ <b>翻帧</b>：<kbd>Space</kbd> 下一帧（自动保存）；回放/特写按 <kbd>J</kbd> 跳过
-  <div class="bd">边界三态：逐帧单应=可信 ｜ 借位边界=留意远端 ｜ 无边界=按 J 跳过。标注员不画边界。</div>
+  <div class="bd">通用：滚轮缩放(0.5-8×) Alt拖拽平移 Z复位 Space翻帧 J跳过 ｜ 悬停骨骼点看中文名 ｜ 完整手册见下方按钮</div>
   <div class="btns">
     <button class="man" onclick="window.open((document.body.dataset.base||'')+'/guide','_blank')">📖 完整图文手册</button>
     <button class="go" onclick="localStorage.setItem('seen_guide','1');document.getElementById('onboard').style.display='none'">✅ 开始标注</button>
@@ -207,6 +207,13 @@ canvas{display:block;cursor:crosshair}
   <button id="del">删除所选 (D)</button>
   <button id="add">补人模式 (X)</button>
   <button id="anchor">⚓锚点 (A)</button>
+  <button id="review">🔍审边界 (R)</button>
+  <button id="tactic">✏战术 (T)</button>
+  <select id="gtag" style="display:none;padding:3px;font-size:13px">
+    <option value="传球路线">传球路线</option><option value="跑动路线">跑动路线</option>
+    <option value="进攻路线">进攻路线</option><option value="空间阴影">空间阴影</option>
+    <option value="高光">高光</option>
+  </select>
   <button id="reset">恢复自动 (U)</button>
   <button id="bad">非比赛帧 (J)</button>
   <button id="prev">上一帧 (B)</button>
@@ -225,7 +232,12 @@ const BASE=document.body.dataset.base||'';
 const TOKEN=new URLSearchParams(location.search).get('token')||'';
 function api(u){u=BASE+u;return u+(u.includes('?')?'&':'?')+(TOKEN?'token='+encodeURIComponent(TOKEN):'');}
 let batch='',frames=[],pose={},labels={},idx=0,kept=[],sel=new Set(),addMode=false,queueN=0,anchorMode=false,anchorNext=0,curInfo={};
-let img=new Image(),scale=1,drag=null;
+// COCO17 中文表 + 用户裁定的自底向上标注顺序（踝→膝→髋→腕→肘→肩→眼→耳）
+const KPT_ZH=['鼻','左眼','右眼','左耳','右耳','左肩','右肩','左肘','右肘','左腕','右腕','左髋','右髋','左膝','右膝','左踝','右踝'];
+const ORDER_UP=[15,16,13,14,11,12,9,10,7,8,5,6,1,2,3,4,0];
+let hoverPt=null, hoverPer=-1;   // [personIdx, kptIdx]
+let zoom=1, panX=0, panY=0;      // 画布视图变换（滚轮缩放 / Alt拖拽平移 / Z 复位）
+let img=new Image(),scale=1,drag=null,dragScreen=null;
 async function boot(){
   const q=new URLSearchParams(location.search);
   const bs=await (await fetch(api('/api/batches'))).json();
@@ -266,7 +278,9 @@ async function render(){
 }
 function draw(){
   const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.setTransform(zoom,0,0,zoom,panX,panY);   // 视图变换：滚轮缩放/Alt平移/Z复位
   const binfo=curInfo;
   if(binfo&&binfo.boundary){
     ctx.strokeStyle=binfo.boundary_src==='frame'?'#00ff88':'#7f7';
@@ -305,6 +319,66 @@ function draw(){
     ctx.fillStyle='#ffce00';ctx.font='bold 16px monospace';
     ctx.fillText('⚓ 放置 P'+anchorNext+'（左键放 右键跳过 Esc 退出）',14,26);
   }
+  // ✏战术图形层：箭头（路线）/ 色块（阴影/高光），tag 配色
+  const gfx=((labels.graphics||{})[cur().file]||[]);
+  for(const g of gfx){
+    const [gx1,gy1,gx2,gy2]=g.pts;
+    const col=GTAG_COLOR[g.tag]||'#fff';
+    if(g.type==='arrow'){
+      ctx.strokeStyle=col;ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(gx1*scale,gy1*scale);ctx.lineTo(gx2*scale,gy2*scale);ctx.stroke();
+      const a=Math.atan2(gy2-gy1,gx2-gx1);
+      ctx.beginPath();ctx.moveTo(gx2*scale,gy2*scale);
+      ctx.lineTo(gx2*scale-14*Math.cos(a-0.4),gy2*scale-14*Math.sin(a-0.4));
+      ctx.lineTo(gx2*scale-14*Math.cos(a+0.4),gy2*scale-14*Math.sin(a+0.4));
+      ctx.closePath();ctx.fillStyle=col;ctx.fill();
+      ctx.font='bold 13px sans-serif';ctx.fillText(g.tag,gx1*scale+6,gy1*scale-6);
+    }else{
+      ctx.fillStyle=g.tag==='高光'?col+'55':col+'33';
+      ctx.fillRect(gx1*scale,gy1*scale,(gx2-gx1)*scale,(gy2-gy1)*scale);
+      ctx.strokeStyle=col;ctx.lineWidth=1;ctx.strokeRect(gx1*scale,gy1*scale,(gx2-gx1)*scale,(gy2-gy1)*scale);
+      ctx.font='bold 13px sans-serif';ctx.fillText(g.tag,gx1*scale+4,gy1*scale+16);
+    }
+  }
+  // —— 屏幕层（不受缩放影响）：悬停骨骼点中文名 + 缩放指示 ——
+  ctx.setTransform(1,0,0,1,0,0);
+  if(hoverPt){
+    const k=kept[hoverPt[0]].kpts[hoverPt[1]];
+    const sx=k[0]*scale*zoom+panX, sy=k[1]*scale*zoom+panY;
+    ctx.strokeStyle='#ff5252';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(sx,sy,8,0,7);ctx.stroke();
+    const zh=KPT_ZH[hoverPt[1]]+' · #'+kept[hoverPt[0]].tid;
+    ctx.font='bold 15px sans-serif';
+    const tw=ctx.measureText(zh).width+14;
+    ctx.fillStyle='rgba(10,10,10,.85)';ctx.fillRect(sx+12,sy-24,tw,24);
+    ctx.fillStyle='#ffd54f';ctx.fillText(zh,sx+19,sy-7);
+  }
+  // 自底向上建议：选中球员后，按 踝→膝→髋→腕→肘→肩→眼→耳 顺序高亮最该检查的点（分数最低优先）
+  if(sel.size===1){
+    const pi=[...sel][0], p=kept[pi];
+    if(p&&p.kpts){
+      let worst=ORDER_UP[0], ws=2;
+      for(const j of ORDER_UP){
+        const s=(p.scores&&p.scores[j]!=null)?p.scores[j]:0.5;
+        if(s<ws){ws=s;worst=j;}
+      }
+      const k=p.kpts[worst];
+      if(k){
+        const sx=k[0]*scale*zoom+panX, sy=k[1]*scale*zoom+panY;
+        ctx.strokeStyle='#00e5ff';ctx.lineWidth=2;ctx.setLineDash([5,4]);
+        ctx.beginPath();ctx.arc(sx,sy,11,0,7);ctx.stroke();ctx.setLineDash([]);
+        ctx.font='bold 14px sans-serif';
+        const zh='▼ 建议检查: '+KPT_ZH[worst];
+        const tw=ctx.measureText(zh).width+12;
+        ctx.fillStyle='rgba(0,60,80,.85)';ctx.fillRect(sx+14,sy+4,tw,22);
+        ctx.fillStyle='#80d8ff';ctx.fillText(zh,sx+20,sy+20);
+      }
+    }
+  }
+  if(zoom!==1){
+    ctx.font='13px monospace';ctx.fillStyle='rgba(255,255,255,.8)';
+    ctx.fillText('×'+zoom.toFixed(1)+'  滚轮缩放 Alt拖拽 Z复位',cv.width-190,cv.height-8);
+  }
 }
 function hit(x,y){
   for(let i=kept.length-1;i>=0;i--)
@@ -322,21 +396,52 @@ function boxHit(x1,y1,x2,y2){
 }
 const cv=document.getElementById('cv');
 function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
-cv.addEventListener('mousedown',e=>{drag=pos(e);});
+function toImg(e){const [sx,sy]=pos(e);return [(sx-panX)/zoom,(sy-panY)/zoom];}
+cv.addEventListener('wheel',e=>{e.preventDefault();
+  const [sx,sy]=pos(e);const k=e.deltaY<0?1.25:0.8;const nz=Math.max(0.5,Math.min(8,zoom*k));
+  panX=sx-(sx-panX)*nz/zoom;panY=sy-(sy-panY)*nz/zoom;zoom=nz;draw();
+},{passive:false});
+cv.addEventListener('mousedown',e=>{drag=toImg(e);dragScreen=pos(e);});
 cv.addEventListener('mousemove',e=>{
+  // Alt/中键拖拽 = 画布平移（屏幕系增量）
+  if(drag&&e.altKey){
+    const [sx,sy]=pos(e);
+    panX+=sx-dragScreen[0];panY+=sy-dragScreen[1];dragScreen=[sx,sy];draw();return;
+  }
+  // 悬停骨骼点中文提示（非拖拽时）
+  if(!drag){
+    const [x,y]=toImg(e);
+    hoverPt=null;hoverPer=-1;
+    outer:for(let i=kept.length-1;i>=0;i--)
+      for(let j=0;j<kept[i].kpts.length;j++){
+        const k=kept[i].kpts[j];
+        if(k&&Math.hypot(k[0]*scale-x,k[1]*scale-y)<12){hoverPt=[i,j];hoverPer=i;break outer;}
+      }
+    draw();
+  }
   if(!drag)return;
-  const [x,y]=pos(e);
+  const [x,y]=toImg(e);
   const sb=document.getElementById('selbox');
   sb.style.display='block';
-  sb.style.left=Math.min(drag[0],x)+'px';sb.style.top=Math.min(drag[1],y)+'px';
-  sb.style.width=Math.abs(x-drag[0])+'px';sb.style.height=Math.abs(y-drag[1])+'px';
+  sb.style.left=(Math.min(drag[0],x)*zoom+panX)+'px';sb.style.top=(Math.min(drag[1],y)*zoom+panY)+'px';
+  sb.style.width=(Math.abs(x-drag[0])*zoom)+'px';sb.style.height=(Math.abs(y-drag[1])*zoom)+'px';
 });
 cv.addEventListener('mouseup',async e=>{
   const sb=document.getElementById('selbox');sb.style.display='none';
   if(!drag)return;
-  const [x,y]=pos(e);
-  const x1=Math.min(drag[0],x),y1=Math.min(drag[1],y),x2=Math.max(drag[0],x),y2=Math.max(drag[1],y);
+  if(e.altKey){drag=null;return;}   // Alt 拖拽=平移，不触发框选
+  const [x,y]=toImg(e);
+  const [dx,dy]=drag;
+  const x1=Math.min(dx,x),y1=Math.min(dy,y),x2=Math.max(dx,x),y2=Math.max(dy,y);
   drag=null;
+  if(tacticMode&&x2-x1>10&&y2-y1>10){  // ✏战术图形：拖拽=箭头 Shift+拖拽=色块
+    const tag=document.getElementById('gtag').value;
+    const g={type:e.shiftKey?'zone':'arrow',tag,pts:[x1/scale,y1/scale,x2/scale,y2/scale]};
+    (labels.graphics=labels.graphics||{});(labels.graphics[cur().file]=labels.graphics[cur().file]||[]).push(g);
+    fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({batch,frame:cur().file,kind:'graphics',value:g})});
+    draw();return;
+  }
   if(anchorMode&&x2-x1<8&&y2-y1<8){  // ⚓单击放锚点（原始像素坐标=点击/scale）
     const f=cur().file;
     fetch(api('/api/save_anchor'),{method:'POST',headers:{'Content-Type':'application/json'},
@@ -408,6 +513,48 @@ function toggleAnchor(){
   draw();
 }
 document.getElementById('anchor').onclick=toggleAnchor;
+// —— R 审边界模式：→=边界✓并跳step帧 F=边界✗ [ ]调step（源25fps，step即抽帧密度）——
+let reviewMode=false, rStep=1;
+document.getElementById('review').onclick=()=>{
+  reviewMode=!reviewMode;
+  if(reviewMode){addMode=false;anchorMode=false;document.getElementById('refimg').style.display='none';}
+  document.getElementById('review').style.outline=reviewMode?'2px solid #00e5ff':'none';
+  document.getElementById('hint').textContent=reviewMode
+    ?`【🔍审边界】→=边界正确(跳${rStep}帧) F=边界错误 [ ]=调步长(当前每${rStep}帧) Esc退出`
+    :'拖拽=框选 D删除 X补人 A锚点 R审边界 T战术 Space下一帧';
+  draw();
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+  if(!reviewMode)return;
+  const f=cur().file;
+  (labels.breview=labels.breview||{});
+  if(e.key==='ArrowRight'||e.key===' '){
+    labels.breview[f]='ok';
+    fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({batch,frame:f,kind:'breview',value:'ok'})});
+    idx=Math.min(frames.length-1,idx+rStep);render();
+  }else if(e.key.toLowerCase()==='f'){
+    labels.breview[f]='bad';
+    fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({batch,frame:f,kind:'breview',value:'bad'})});
+    idx=Math.min(frames.length-1,idx+1);render();
+  }else if(e.key==='['){rStep=Math.max(1,rStep-1);document.getElementById('hint').textContent=`【🔍审边界】→=✓跳${rStep}帧 F=✗ [ ]=步长`;e.preventDefault();}
+  else if(e.key===']'){rStep=Math.min(25,rStep+1);document.getElementById('hint').textContent=`【🔍审边界】→=✓跳${rStep}帧 F=✗ [ ]=步长`;e.preventDefault();}
+});
+// —— T 战术图形模式：拖拽=箭头 Shift拖拽=色块 标签下拉（传球/跑动/进攻/阴影/高光）——
+let tacticMode=false;
+const GTAG_COLOR={'传球路线':'#ffd54f','跑动路线':'#40c4ff','进攻路线':'#ff5252','空间阴影':'#7e57c2','高光':'#ffc107'};
+document.getElementById('tactic').onclick=()=>{
+  tacticMode=!tacticMode;
+  if(tacticMode){addMode=false;anchorMode=false;reviewMode=false;document.getElementById('refimg').style.display='none';}
+  document.getElementById('tactic').style.outline=tacticMode?'2px solid #ff4081':'none';
+  document.getElementById('gtag').style.display=tacticMode?'inline-block':'none';
+  document.getElementById('hint').textContent=tacticMode
+    ?'【✏战术】拖拽=箭头(传球/跑动/进攻路线) Shift+拖拽=色块(空间阴影/高光) T退出'
+    :'拖拽=框选 D删除 X补人 A锚点 R审边界 T战术 Space下一帧';
+  draw();
+};
 if(localStorage.getItem('seen_guide'))document.getElementById('onboard').style.display='none';
 document.getElementById('helpb').onclick=()=>{document.getElementById('onboard').style.display='flex';};
 document.addEventListener('keydown',e=>{
@@ -418,6 +565,9 @@ document.addEventListener('keydown',e=>{
   if(k==='d')delSel();
   if(k==='x')document.getElementById('add').click();
   if(k==='a')document.getElementById('anchor').click();
+  if(k==='r')document.getElementById('review').click();
+  if(k==='t')document.getElementById('tactic').click();
+  if(k==='z'){zoom=1;panX=0;panY=0;draw();}
   if(k==='u')document.getElementById('reset').click();
   if(k==='j')document.getElementById('bad').click();
 });
@@ -517,6 +667,16 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/save_frame":
             labels = load_labels(batch)
             labels["frames"][payload["frame"]] = payload["data"]
+            save_labels(batch, labels)
+            self._send(200, '{"ok":true}')
+        elif u.path == "/api/save_flag":
+            # 通用帧级标记：kind=breview(边界审阅 str) / graphics(战术图形 list 追加) / 未来扩展
+            labels = load_labels(batch)
+            kind, val, fr = payload["kind"], payload["value"], payload["frame"]
+            if kind == "graphics":
+                labels.setdefault("graphics", {}).setdefault(fr, []).append(val)
+            else:
+                labels.setdefault(kind, {})[fr] = val
             save_labels(batch, labels)
             self._send(200, '{"ok":true}')
         elif u.path == "/api/save_anchor":
