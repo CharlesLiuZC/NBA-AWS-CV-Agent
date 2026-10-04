@@ -926,3 +926,25 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **下次训练（v4）弹药**：英文 47 场全转写（云端跑）+ 交锋视频 + OSS 五件套三模态 + FTv4（等 b1 审阅）。
 
 **§21 补充（10-05 02:5x）**：LR 扫描在跑（5e-5/2e-5/1e-5/5e-6 四档退火，v2 热启动，eval_sweep.py 单次载模批量评估）。**自动关机守卫已装**（`tools/deploy/autodl/autoshutdown_guard.sh`，tmux guard）：管线 ALL DONE 或 4h 超时 → 产物备 OSS（kb/train_backup/：扫描表+4 档适配器+英文转写）→ shutdown。**实例自动关机是预期事件，勿当事故**；并行会话告警的"27552 步 accum8 HF-Trainer"非本会话管线（无 trainer_state.json 足迹，疑读串共享心跳文件）。
+
+## 31. 四视频抽帧+GLM-5.3-flash理解 → X可视化拆解与标注指南（2026-10-05 凌晨，conv-20261005-0040）
+
+- **任务**：附件1/2（X上AI+官方数据+可视化视频，实为同一条7.02s视频的720p/4K两版）30fps全量抽帧→GLM-5.3-flash倒推实现；附件3/4（视频会议1/2.mp4↔桌面两份逐字稿）按纪要时间戳+重点窗口抽帧→GLM-5.3-flash细节分析→标注指南。
+- **产出**：`tools/viz_ref/ANALYSIS_①_X视频AI可视化实现拆解.md`（时间轴/8图层/数据依赖/9步管线/单机位复刻三表/GLM正确定位/48秒MVP顺序）；`tools/viz_ref/ANALYSIS_②_会议战术讲解与标注指南.md`（两会议内容地图/14战术概念卡/让VLM看懂画面的七条红线/统一色板v1.0/7场景标注配方/统一JSON Schema v1.0/给段老师的标注执行包）。
+- **抽帧资产**：`tools/viz_ref/{attach_x_frames 209帧30fps, conf1_frames/win 795, conf2_frames/win 510+ts 49}`+frames_manifest.json；GLM逐窗口原始产出57份全成功：`tools/viz_ref/glm_out/`（C盘镜像 Temp/viz_glm_out）。
+- **核心结论**：X视频护城河不在渲染而在「事件识别→角色白名单→身份解析」语义链；几何/事件层(标签/圆环/CONTACT计时/GAP虚线/17FT)单机位100%可复刻(court_v2单应+FTv4骨骼)，分类层=规则+GLM复核轨迹JSON，xFG用est.降级，实时性走10-30s延迟或录播增强。GLM-5.3-flash定位=分类复核/伪标签蒸馏/号码VLM识别(比OCR抗形变)/解说文案。
+- **坑**：①glm-5.3-flash走Anthropic端点时 max_tokens=4096 会被thinking块吃满→空文本，须显式 thinking.budget_tokens+max_tokens 16000+空文本重试；②D盘两度写满(Errno28)，GLM产出已改落C盘Temp再镜像回项目；③另一会话pre_annotate cross-check链共享GLM配额致429退避变慢（未杀，按让路纪律）。
+- **新坑登记**：磁盘满时并发写会静默产0字节文件（write被截断），批处理落盘须try/except+事后体积巡检。
+
+---
+
+## 22. 冠军路线令:核心地图落定 + WorldState Gate1 当夜达成(2026-10-05 03:3x,主Agent)
+
+**用户令**:两附件(逐字稿 995 行+作战手册 2875 行)逐字消化后列为 GitHub 核心地图,基于此推进。
+
+**产出**:
+- `docs/CHAMPION_ROADMAP.md`(**核心地图**):总架构(共享 WorldState+10 局部 Agent+反事实引擎)/24 项资产映射表(P0 已 65%,P1 四件套=本周期主战场)/五日作战表(按手册调整我方先发)/十条纪律/20 步冠军画面/分工映射(A=Charles+主Agent,B=CV线,C=语义解说线)
+- `docs/WORLD_STATE_SCHEMA.md` + `world_model/{schema.py,state_builder.py}`
+- **Gate1 达成**:742 帧 run 产物→worldstate.jsonl(FrameState 流,team_map 分队/pose 子集/速度/±2s 事件窗口),v0 诚实边界(orientation/cone/pressure/space 待 v1 回填)
+- 关键决策:①Qwen3.8-Max 只当 Teacher 不训练(2.4T 不可调优)②Student 双轨=Qwen3-VL-8B(战术解释,新)+Omni-v3(语音解说,已验收)并行③Teacher 实现可插拔(GLM-5.3 已实战=现成 Teacher 等价物)④仓库落地现有仓 `world_model/` 顶层包,不推倒
+- 后续节奏按手册:10/6 Graph+Cone+GravityProxy → 10/7 PlayerAgent+反事实(冠军核心)→ 10/8 Teacher-Student+2.5D → 10/9 冻结
