@@ -261,8 +261,15 @@ async function render(){
   const rev=Object.values(labels.frames).filter(v=>v.status==='reviewed').length;
   const binfo=st.info||{}; curInfo=binfo;
   const bsrc={frame:'逐帧单应',borrowed:'借位边界',none:'无边界'}[binfo.boundary_src||'none'];
+  const brvS=(labels.breview||{})[f.file];
+  const brvTxt=brvS===undefined?'':(brvS==='ok'?' ｜ 本帧✓':brvS==='bad'?' ｜ 本帧✗':' ｜ 本帧已修');
   document.getElementById('prog').textContent=
-    `帧 ${idx+1}/${frames.length}${queueN?' ｜ ⚡队列'+queueN:''} ｜ t=${f.t}s ｜ 骨骼 ${kept.length} ｜ 边界:${bsrc} ｜ 已审 ${rev}/${frames.length}`;
+    `帧 ${idx+1}/${frames.length}${queueN?' ｜ ⚡队列'+queueN:''} ｜ t=${f.t}s ｜ 骨骼 ${kept.length} ｜ 边界:${bsrc} ｜ 已审 ${rev}/${frames.length}${brvTxt}`;
+  if(reviewMode){
+    fetch(api('/api/breview_stats?batch='+batch)).then(r=>r.json()).then(s=>{
+      document.getElementById('hint').textContent=
+        `【🔍审边界·全场攻坚】全局进度 ${s.done}/${s.total}（✓${s.ok} ✗${s.bad} 已修${s.fixed}）｜ →=✓跳未审帧 F=✗ 拖顶点=修正 [ ]=步长${rStep} Esc退出`;}).catch(()=>{});
+  }
   document.getElementById('hint').textContent=anchorMode?'【⚓锚点】对照右上参考图, 左键放点 右键跳过':(addMode?'【补人模式】框住漏检的球员':'拖拽=框选  单击=选中  D删除  X补人  A锚点  Space下一帧');
   document.getElementById('note').value=(labels.frames[f.file]||{}).note||'';
   document.getElementById('add').style.outline=addMode?'2px solid #fff':'none';
@@ -282,12 +289,21 @@ function draw(){
   ctx.clearRect(0,0,cv.width,cv.height);
   ctx.setTransform(zoom,0,0,zoom,panX,panY);   // 视图变换：滚轮缩放/Alt平移/Z复位
   const binfo=curInfo;
-  if(binfo&&binfo.boundary){
-    ctx.strokeStyle=binfo.boundary_src==='frame'?'#00ff88':'#7f7';
-    ctx.setLineDash(binfo.boundary_src==='frame'?[]:[8,5]);
+  const eb=effBoundary();
+  if(eb&&eb.length>2){
+    const isFix=(labels.boundary_fix||{})[cur().file];
+    ctx.strokeStyle=isFix?'#40c4ff':(binfo&&binfo.boundary_src==='frame'?'#00ff88':'#7f7');
+    ctx.setLineDash((isFix||(binfo&&binfo.boundary_src==='frame'))?[]:[8,5]);
     ctx.lineWidth=2;ctx.beginPath();
-    binfo.boundary.forEach((pt,i)=>i?ctx.lineTo(pt[0]*scale,pt[1]*scale):ctx.moveTo(pt[0]*scale,pt[1]*scale));
+    eb.forEach((pt,i)=>i?ctx.lineTo(pt[0]*scale,pt[1]*scale):ctx.moveTo(pt[0]*scale,pt[1]*scale));
     ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+    if(reviewMode){  // 审边界模式：顶点画成可拖圆点（已修=青 自动=绿）
+      eb.forEach(pt=>{
+        ctx.fillStyle=isFix?'#40c4ff':'#00ff88';
+        ctx.beginPath();ctx.arc(pt[0]*scale,pt[1]*scale,6,0,7);ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+      });
+    }
   }
   kept.forEach((per,i)=>{
     const on=sel.has(i);
@@ -401,8 +417,26 @@ cv.addEventListener('wheel',e=>{e.preventDefault();
   const [sx,sy]=pos(e);const k=e.deltaY<0?1.25:0.8;const nz=Math.max(0.5,Math.min(8,zoom*k));
   panX=sx-(sx-panX)*nz/zoom;panY=sy-(sy-panY)*nz/zoom;zoom=nz;draw();
 },{passive:false});
-cv.addEventListener('mousedown',e=>{drag=toImg(e);dragScreen=pos(e);});
+cv.addEventListener('mousedown',e=>{
+  // R 模式：命中边界顶点 → 拖动修正（bfix 为当前帧生效边界=fix 优先/自动兜底）
+  if(reviewMode){
+    const [x,y]=toImg(e);
+    const b=effBoundary();
+    for(let i=0;i<(b?b.length:0);i++){
+      if(Math.hypot(b[i][0]*scale-x,b[i][1]*scale-y)<14/scale*40){dragVtx=i;break;}
+    }
+    if(dragVtx>=0){drag=null;return;}
+  }
+  drag=toImg(e);dragScreen=pos(e);
+});
 cv.addEventListener('mousemove',e=>{
+  // R 模式：拖边界顶点实时更新
+  if(dragVtx>=0){
+    const [x,y]=toImg(e);
+    const b=effBoundary();
+    if(b){b[dragVtx]=[x/scale,y/scale];draw();}
+    return;
+  }
   // Alt/中键拖拽 = 画布平移（屏幕系增量）
   if(drag&&e.altKey){
     const [sx,sy]=pos(e);
@@ -428,6 +462,17 @@ cv.addEventListener('mousemove',e=>{
 });
 cv.addEventListener('mouseup',async e=>{
   const sb=document.getElementById('selbox');sb.style.display='none';
+  if(dragVtx>=0){  // 顶点拖完 → 修正边界落盘（boundary_fix 全量多边形）
+    const f=cur().file;
+    const b=effBoundary().map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]);
+    (labels.boundary_fix=labels.boundary_fix||{})[f]=b;
+    fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({batch,frame:f,kind:'boundary_fix',value:b})});
+    (labels.breview=labels.breview||{})[f]='fixed';
+    fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({batch,frame:f,kind:'breview',value:'fixed'})});
+    dragVtx=-1;draw();return;
+  }
   if(!drag)return;
   if(e.altKey){drag=null;return;}   // Alt 拖拽=平移，不触发框选
   const [x,y]=toImg(e);
@@ -513,8 +558,15 @@ function toggleAnchor(){
   draw();
 }
 document.getElementById('anchor').onclick=toggleAnchor;
-// —— R 审边界模式：→=边界✓并跳step帧 F=边界✗ [ ]调step（源25fps，step即抽帧密度）——
-let reviewMode=false, rStep=1;
+function effBoundary(){
+  const f=cur().file;
+  const fix=(labels.boundary_fix||{})[f];
+  if(fix) return fix;                       // 人工修正优先（原始像素坐标）
+  return (curInfo&&curInfo.boundary)||null; // 自动边界兜底
+}
+// —— R 审边界模式：→=✓跳step帧 F=✗ 顶点可直接拖修正（松手即存 boundary_fix）——
+// 步长默认3 ≈ 每秒8.3帧审阅密度（用户令：边界优先，骨骼暂缓，每秒约10帧）
+let reviewMode=false, rStep=3, dragVtx=-1;   // dragVtx: 正在拖的边界顶点序号
 document.getElementById('review').onclick=()=>{
   reviewMode=!reviewMode;
   if(reviewMode){addMode=false;anchorMode=false;document.getElementById('refimg').style.display='none';}
@@ -533,7 +585,13 @@ document.addEventListener('keydown',e=>{
     labels.breview[f]='ok';
     fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({batch,frame:f,kind:'breview',value:'ok'})});
-    idx=Math.min(frames.length-1,idx+rStep);render();
+    // 跳到下一个未审帧（rStep 步进内最多扫 200 帧找空洞）
+    let n=idx+rStep;
+    for(let k=0;k<200&&n<frames.length;k++){
+      if(labels.breview[frames[n].file]===undefined) break;
+      n+=1;
+    }
+    idx=Math.min(frames.length-1,n);render();
   }else if(e.key.toLowerCase()==='f'){
     labels.breview[f]='bad';
     fetch(api('/api/save_flag'),{method:'POST',headers:{'Content-Type':'application/json'},
@@ -643,6 +701,15 @@ class H(BaseHTTPRequestHandler):
             self._send(200, json.dumps(
                 {"kept": effective_kept(b, f),
                  "info": load_pose(b).get(f) or {}}))
+        elif u.path == "/api/breview_stats":
+            b = q["batch"][0]
+            labels = load_labels(b)
+            br = labels.get("breview", {})
+            from collections import Counter
+            c = Counter(br.values())
+            self._send(200, json.dumps({
+                "total": len(load_manifest(b)["frames"]), "done": len(br),
+                "ok": c.get("ok", 0), "bad": c.get("bad", 0), "fixed": c.get("fixed", 0)}))
         elif u.path.startswith("/img/"):
             parts = unquote(u.path[5:]).split("/")
             if OSS_BASE:  # OSS 直连：302 到预签名 URL（图片带宽不过本服务器）

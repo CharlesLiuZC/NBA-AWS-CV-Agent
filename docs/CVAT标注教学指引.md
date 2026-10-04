@@ -101,7 +101,7 @@
 <p>量产审阅 7500 帧：https://buge.charlesliuzc.cloud/annot/?batch=b1&amp;token=h_9bQAaXm0k88dOffuzcI6u2px3_q-yx</p>
 <table>
 <tr><th>模式</th><th>进入</th><th>操作</th></tr>
-<tr><td>🔍审边界（第一优先）</td><td><kbd>R</kbd></td><td>看边界是否贴合球场：<kbd>→</kbd>=正确 <kbd>F</kbd>=错误 <kbd>[</kbd><kbd>]</kbd>=调步长</td></tr>
+<tr><td><b>🔍审边界（<b>当前全队唯一优先任务</b>）</b></td><td><kbd>R</kbd></td><td>看边界是否贴合球场：<kbd>→</kbd>=正确并自动跳到下一个未审帧 <kbd>F</kbd>=错误；<b>拖动边界顶点=当场修正</b>（顶点变青色，松手自动保存）；<kbd>[</kbd><kbd>]</kbd>=调步长（默认3≈每秒8帧）。顶部实时显示全局进度（✓/✗/已修）</td></tr>
 <tr><td>骨骼修正</td><td>默认</td><td>单击选中 → <kbd>D</kbd> 删整条轨迹（观众）；<kbd>X</kbd> 补人</td></tr>
 <tr><td>⚓锚点</td><td><kbd>A</kbd></td><td>对照右上参考图，左键放点、右键跳过</td></tr>
 <tr><td>✏战术</td><td><kbd>T</kbd></td><td>拖拽=箭头（传球/跑动/进攻）、Shift+拖拽=色块（阴影/高光）</td></tr>
