@@ -1,0 +1,65 @@
+# NBA×AWS 黑客松 · 全局指令（所有 Agent 必读）
+
+> 2026-10-04 用户裁定（最高优先级）：**比赛范围收窄——只分析 2026.10.10 休斯顿火箭 VS 达拉斯独行侠**
+> 赛题全文名：`docs/COMPETITION_BRIEF.md`（BROADCAST CODE 12，珠海初赛 10.10 / 澳门决赛 10.11）
+
+## 一、范围聚焦令（覆盖一切旧口径）
+
+1. **数据标注**：只标火箭 vs 独行侠的比赛素材。主素材已锁定：
+   `videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4`（11750s，当前 b1 批次 3300-3600s 就是它）
+2. **知识库/向量库/RAG**：只围绕这两支队伍构建——球队技战术特点、球员风格、球员数据、两队交锋史。泛 NBA 语料降级为背景层，不再扩采。
+3. **CV 管线（骨骼/球场/事件）**：模型微调与评测集同样以两队比赛为主。
+
+## 二、赛题四环节（评审就看这四点）
+
+| 环节 | 要求 | 本项目对应模块 |
+|---|---|---|
+| input | 比赛视频 + 投篮难度/球员引力/关键度数据流 | videos/ + 官方API适配器 + 标注平台 |
+| analyze | 自动识别关键回合，读出跑位/空档/防守变化 | cv/events/* 战术事件层 |
+| visualize | 箭头/色块/球员标注叠加回原视频 | 标注数据 → telestrator 渲染 |
+| narrate | 与画面准确同步的解说 | knowledge_base/ 双层RAG + 解说生成 |
+
+初赛评审：技术完成度/数据运用/可视化/解说。决赛加：实现深度、数据准确性、篮球叙事、作品质感。
+**注意：10.10 现场抽签才发正式比赛视频与数据——当前全场回放是预演素材，管线必须做到"换视频即可跑"。**
+
+## 三、关键路径速查
+
+- 云端标注器：https://buge.charlesliuzc.cloud/annot/?batch=b1&token=<标注token见tools/deploy_token.txt> ｜ 教学手册 /annot/guide
+- 云端 CVAT：https://buge.charlesliuzc.cloud:8443/ ｜ nba_admin/<CVAT云密码见tools/cloud_env.local> ｜ annotator01-05 已分工 19 个 job
+- 黄金链路：golden_harvest → golden_retrain(FTv4) → golden_queue(⚡低置信队列)
+- 服务器：ubuntu@1.14.209.83（yuexiu.pem；只动 nba-*/cvat_* 资源，buge-*/yueyou-* 勿碰；控制连接频率防风控）
+- 完整交接：`Handoff+对话记录.md`（每会话接近上下文 50% 必须更新；用户口中的 "Handoff.md" 统一指此文件，根目录 HANDOFF.md/HANDOFF-ZCODE.md 为历史存档勿再写入）
+- 对话日志：`conversations/<conv-ID>/Input&Output.md`（逐轮原文落盘，规则见下"五"）
+
+## 四、纪律
+
+- 密钥文件（tools/deploy_token.txt、tools/oss_env.local）已 gitignore，严禁入库
+- 改 fast_annotator.py 后：scp → docker cp → restart；CVAT 容器编排 `~/nba-deploy/cvat/cvat-compose.yml`（9 容器含 chunks worker，缺则图片 429）
+- 训练/推理用 `D:/anaconda3/python.exe`（Python312 缺依赖链）
+
+## 四·五、GLM 模型路由规则（2026-10-04 用户裁定,最高优先级,全项目统一）
+
+> 📢 **广播令（2026-10-04 06:2x 用户指令,所有 Agent/会话/脚本立即生效,画面标注任务必读）**
+> ① **Key 软编码铁律**：一切 GLM 调用只读环境变量 `ZHIPU_API_KEY`（即用户提供的 Coding Plan key）；严禁硬编码进任何脚本/文档/对话日志；本地 shell 未继承时用 PowerShell 从用户级注入,不得回显明文。
+> ② **fix-asr A/B 终版（30 条真实 ASR,tools/mm/ab_test.py）**：幻觉检出 5/30 平手;字面修复 glm-5.3 主力 11 vs 5.3-flash 6（主力含上下文级/术语级高级修复,flash 人名强但过度自信「克勒克森→克拉克斯顿」违反无对应保留）;单条 5.3s vs 15s（flash 被链挤占,非真实速度）。→ 文本修复/终审优先主力,或"flash 跑量+5.3 抽检 10%"混合。
+> ③ **画面标注 A/B 终版（glm-5.3 vs glm-5.3-flash,tools/mm/ab_scene.py,10 帧同 prompt+glm-5.3 盲评随机序）**：**9/9 盲评 glm-5.3-flash 全胜**——glm-5.3 主力(未带 thinking 块)6/9 帧七键全 unknown 退化,flash 稳定读出比分/号码/球衣/区域。**画面标注选型一律 glm-5.3-flash**;详 `tools/mm/ab_scene_report.md` 与 Handoff §20(主力看图需先过"显式 thinking budget"控制实验)。
+> ④ 新 skill **cvat-rescue**（CVAT 骨骼/球场48点低置信漏检 → GLM 二次辅助识别 → 渲染复核图 → 人工审核 → 导出 CVAT 预标注）上线,同样只读 ZHIPU_API_KEY;各 skill 内旧的"4.6v-flash 免费档"额度表全部作废,以本节为准。
+> ⑤ **标注执行路由（2026-10-04 06:5x 用户裁定）**：能在 ZCode 内完成的标注优先用 **Subagent**（Read 读图+产出同 schema JSON,走会话模型不占 GLM API 配额,支持并行派发）;API 直连(vlm_rescue.py 类)只留给无人值守长链(AutoDL tmux)。实测:API 配额被 fix-asr/retag53 占满时复杂图任务超时/空文本,同帧 Subagent 全成——cvat-rescue 已内置双执行模式,详见其 SKILL.md。
+
+1. **统一 API Key**：`ZHIPU_API_KEY`（GLM 个人 Coding Plan 套餐,本地 Windows 用户级与 AutoDL ~/.bashrc 已设,所有会话/脚本/云环境一律读此环境变量,严禁明文写进任何入库文件或对话日志）
+2. **端点铁律**：Coding Plan 套餐额度**只走 Anthropic 兼容端点** `https://open.bigmodel.cn/api/anthropic/v1/messages`（头 x-api-key + anthropic-version,5.3 系必带 thinking 块,答案取 content 数组 text 块）;v4 按量端点 `/api/paas/v4` 只认 glm-4.6v 额度,5.3 系走它必报 1113
+3. **任务分级**：
+   - **glm-5.3-flash**（跑量档,图像+文本均支持且质量强）:数据标注/预标注、ASR 修复、一致性审查、高重复性批量任务、图像理解粗标
+   - **glm-5.3**（主力档）:编程、长程任务、高难度复杂推理、质量终审、架构决策
+   - glm-4.6v（按量端点）:套餐并发耗尽时的 fallback;glm-4.6v-flash（免费档）:已退役,仅脚本兜底保留
+4. **升级令**：既有脚本中 glm-4.6v-flash 默认值一律升为 glm-5.3-flash（适配层参考 `skills/pre-annotate/pre_annotate.py` 的 `call()` 双通道路由:模型名以 glm-5.3 开头自动切 Anthropic 端点）
+5. **用户优先让路令(2026-10-04 13:50)**:链式任务占 API 配额时,用户窗口请求优先——发现用户在线用模型,正在跑的 GLM 批处理链应立即让路(断点续跑设计即为此),排至用户不活跃时段
+6. **并发上限（2026-10-04 实测,tools/mm/probe_concurrency.py）**：干净环境阶梯探测=6 路全绿、8 路首现 429、14 路 6/14 拒绝 → **安全并发 6-7 路**,瞬时峰值 ≤10;链占满管道时附加调用必 429（RPM 叠加效应）,排任务时预留余量;5.3 系带思考单条 ~5-10s,长任务脚本必须带 429 退避重试
+
+## 五、对话日志与交接纪律（2026-10-04 用户裁定，所有会话强制）
+
+1. **专属日志**：每个对话开局即建 `conversations/conv-<YYYYMMDD>-<HHMM>-<主题slug>/Input&Output.md`；此后**每轮**把用户输入原文（一字不差）+ 助手输出原文 + 关键工具动作摘要**当轮写入**，不攒批。
+2. **50% 预警**：上下文接近 50% 前，确认日志已同步，主动提请 compact（系统自动压缩亦可，日志在盘上不丢）。
+3. **compact 后重读**：compact / 会话恢复后的第一件事：重读本对话的 Input&Output.md 恢复状态，再继续任务。
+4. **交接上浮**：重要信息（决策、裁定、坑、下一步）当轮或收尾写入 `Handoff+对话记录.md`；该文件即用户所说 "Handoff.md"。
+5. **隔离与权限**：对话只写自己的 `conv-*/` 目录，其他对话日志一律只读；只有跨会话仍成立的事实/偏好才写 memory（项目级专属），会话内细节不进 memory。会话收尾或 compact 前检查 memory 是否需更新。

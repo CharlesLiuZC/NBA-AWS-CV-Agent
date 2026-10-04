@@ -674,3 +674,39 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - V2 已验收关机（见 §19）
 
 **新增**：`tools/mm/build_v3_train.py` — mm_pairs_v53 → v3 训练对转换器（条件标签+画面语境进 instruction，frame/audio_t0/t1 多模态挂点，10 分钟时间块切分防泄漏，一致性 high/mid 采纳+废段剔除）。链 ALL-DONE 后跑它即出 v3_train/val。
+
+## 17. 标注平台诊断+双模块重构（2026-10-04 上午，用户裁定方向）
+
+**定位结论**（"两平台都有问题"排查）：
+- 自研平台真 bug ①：**labels.json 并发写竞争**——多标签页/多人同时保存时"读改写"竞争，12h 内 22 条异常（实测两段 JSON 拼接"Extra data"+半写"Expecting value"），已致丢更新风险（队友已标 16 帧+4 轨迹删除在库）
+- 自研平台真 bug ②：**pose 全量 JSON 31MB 首载 ~20s**（gzip 后仍 11MB，数字 JSON 压缩比仅 2.8×）——被用户当"平台坏了"。真相：UI 只用当前帧 boundary，而 /api/frame 每帧本来就返回它 → 全量拉取纯冗余
+- CVAT：服务端 12h 零 5xx/429，job 页实测正常；问题是**手册不可见+操作复杂**（用户裁定）
+
+**修复（全部部署+验证）**：
+1. labels 写锁+**原子写**（tmp+os.replace）+读侧自愈（坏档 raw_decode 第一段+.bad 备份）；**并发压测 20/20 全绿**，压测污染帧已精确清理（保留队友 16 帧）
+2. **pose 全量拉取删除**——首载 20s→**1.4s（14×）**；_send 加 gzip（对其他大 JSON 兜底）
+3. **⚓锚点模块上线**（用户要的"两大模块"）：A 键进入→右上自动弹 48 点参考图（/annot/ref/kpts.jpg 公开路由）→左键放点（P 序号十字即时落盘 /api/save_anchor）→右键跳过→断点续放（接最大序号+1）；数据入 labels.anchors[frame].pts{idx:xy}——喂 L2 标定真值管线
+4. **CVAT 手册可见性**：2.77 `/api/guides` 三个任务各挂图文指引（骨骼四件事/锚点三步/投篮卡三步+手册链接）——API 201 成功；任务名前缀链接保底
+5. 手册 v3 上线（/annot/guide，2.1MB）：A5 锚点节+双模块速记；教学截图 15 张
+
+**两大模块终态**：⚓锚点(A)=固定地标（标定用）｜骨骼(D/X)=球员（追踪审阅）——都在自研平台，一屏切换；CVAT 降级为投篮卡精标辅助
+
+## 18. FTv4 三层训练架构落地（2026-10-04 上午，用户裁定"精准识别场内 10 人"目标）
+
+**三层设计**（呼应用户"3D 空间映射/Z 轴纵深边界/裁判忽略/快速运动补全"四点）：
+1. **模型层（AutoDL）**：FTv3 单类→**二类 pose（0=player 1=referee）**——裁判由 YOLO 原生输出不再靠后过滤猜。audience(cls2) 留位待新版 fastprep 界外样本积累（yaml 已注释）
+   - 数据集 `_annot/dataset/pose_v4/`：**player 17782 + referee 1741 实例**（1899/362 帧）——裁判样本来自 team_map 灰衣聚类 83 轨迹（零新增标注成本）
+   - `tools/build_ftv4_dataset.py`：FTv3 全量重标 + rtchain run 顺序解码三类采样；**坑：每行只 read 1 帧跟不上 rows 步进(200ms) 全 continue——须内层 while 消费帧对齐**
+2. **几何层（fastprep 升级）**：**3D 脚点世界投影判定**——边界=竖直平面语义（脚点(踝)经当帧 H 投到世界域 [−6,56]×[−6,100]ft 判定；头部越线不误杀=探身救球保留；看台双侧/纵深全排出）；无 H 帧回退 2D poly。同时输出 `cls: referee?/player` + torso_score（灰衣候选多保留 4 个供负类采样）
+3. **时序层**：`interp_tracks`——同 tid 漏检间隙 ≤8 帧(0.32s) 线性插补 kpts/scores（`interp:true` 标记）——快速运动/低帧率丢帧的补全。单测：gap3 补 2 帧/gap9 不补/坐标线性精确
+
+**AutoDL 一键包**：`_pack/ftv4_cls.tar.gz`（686MB：数据集+FTv3 权重+RUNBOOK）。机器当前离线（Connection refused），开机后 5 条命令出权重（runbook 亦在包内与 tools/cloud/FTV4_RUNBOOK.md）。验收门槛：Box mAP50≥0.85 且 referee mAP50≥0.70
+
+**单测**：插值 3 例 + 世界域判定 4 例全绿；fastprep py_compile 过。注意 fastprep 新逻辑尚未在真实 chunk 上全量回归（下一批次 b3 跑时自动生效验证）
+
+## 19. AutoDL FTv4 就绪（2026-10-04 上午，无卡模式部署完成）
+
+- **AutoDL 现址**：`connect.westc.seetacloud.com:33115` root（密码 tools/autodl_env.local 的 AUTODL_PW；本地 ~/.ssh/config 的 gpushare 条目已过期勿用）。paramiko 登录（sshpass 不可用）
+- **已完成**：686MB 包 SFTP 上传（1.4MB/s，md5 双端一致）→ 解压（pose_v4 1899 train 帧）→ miniconda pip 装 ultralytics 8.4.172（torch 2.3.0+cu121 自带）→ `run_ftv4.sh` 就绪
+- **坑**：Windows tar 多 `-C` 打包丢第二个文件（best.pt 没进包）——单独 SFTP 补传 6MB 权重 ✓；AutoDL 的 pip 在 /root/miniconda3/bin（PATH 无 pip）
+- **待用户切 GPU 模式后**：`tmux new -s ftv4 'bash /root/autodl-tmp/run_ftv4.sh'`（50 epoch/1899 帧 GPU 约 30 分钟）→ 验收 Box mAP50≥0.85 且 referee mAP50≥0.70 → 回传 `_annot/runs/pose_ftv4_cls/weights/best.pt` → 本地 fastprep FTV3 路径切换即全链生效（三类+3D 投影+插值）

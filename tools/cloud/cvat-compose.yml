@@ -1,0 +1,139 @@
+services:
+  cvat_db:
+    container_name: cvat_db
+    image: cvat/db:v2.77.0
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_DB: cvat
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - cvat_db_data:/var/lib/postgresql/data
+
+  cvat_redis_inmem:
+    container_name: cvat_redis_inmem
+    image: redis:7-alpine
+    restart: always
+
+  cvat_redis_ondisk:
+    container_name: cvat_redis_ondisk
+    image: apache/kvrocks:2.15.0
+    restart: always
+    init: true
+    volumes:
+      - cvat_ondisk_db:/var/lib/kvrocks
+
+  cvat_opa:
+    container_name: cvat_opa
+    image: openpolicyagent/opa:1.12.2
+    restart: always
+    networks:
+      default:
+        aliases: [opa]
+    command:
+      - run
+      - --server
+      - --addr=:8181
+      - --log-level=error
+      - --set=services.cvat.url=http://cvat-server:8080
+      - --set=bundles.cvat.service=cvat
+      - --set=bundles.cvat.resource=/api/auth/rules
+      - --set=bundles.cvat.polling.min_delay_seconds=5
+      - --set=bundles.cvat.polling.max_delay_seconds=15
+
+  cvat_server:
+    container_name: cvat_server
+    image: cvat/server:v2.77.0
+    restart: always
+    command: ["init", "run", "server", "nginx"]
+    environment:
+      CVAT_POSTGRES_HOST: cvat_db
+      CVAT_REDIS_INMEM_HOST: cvat_redis_inmem
+      CVAT_REDIS_ONDISK_HOST: cvat_redis_ondisk
+      CVAT_HOST: buge.charlesliuzc.cloud:8443
+      CSRF_TRUSTED_ORIGINS: https://buge.charlesliuzc.cloud:8443
+      ALLOWED_HOSTS: '*'
+      SMOKESCREEN_OPTS: ""
+      DJANGO_SUPERUSER_USERNAME: nba_admin
+      DJANGO_SUPERUSER_EMAIL: admin@charlesliuzc.cloud
+      DJANGO_SUPERUSER_PASSWORD: NbaCvat2026!
+    depends_on: [cvat_db, cvat_redis_inmem, cvat_redis_ondisk]
+    networks:
+      default:
+        aliases: [cvat-server]
+    volumes:
+      - cvat_data:/home/django/data
+      - cvat_keys:/home/django/keys
+      - cvat_logs:/home/django/logs
+
+  cvat_ui:
+    container_name: cvat_ui
+    image: cvat/ui:v2.77.0
+    restart: always
+    depends_on: [cvat_server]
+
+  cvat_worker_import:
+    container_name: cvat_worker_import
+    image: cvat/server:v2.77.0
+    restart: always
+    command: ["run", "worker", "import", "--with-scheduler"]
+    environment:
+      CVAT_POSTGRES_HOST: cvat_db
+      CVAT_REDIS_INMEM_HOST: cvat_redis_inmem
+      CVAT_REDIS_ONDISK_HOST: cvat_redis_ondisk
+      CVAT_HOST: buge.charlesliuzc.cloud:8443
+      ALLOWED_HOSTS: '*'
+      SMOKESCREEN_OPTS: ""
+    depends_on: [cvat_db, cvat_redis_inmem, cvat_redis_ondisk]
+    volumes:
+      - cvat_data:/home/django/data
+      - cvat_keys:/home/django/keys
+      - cvat_logs:/home/django/logs
+
+  cvat_worker_chunks:
+    container_name: cvat_worker_chunks
+    image: cvat/server:v2.77.0
+    restart: always
+    command: ["run", "worker", "chunks"]
+    environment:
+      CVAT_POSTGRES_HOST: cvat_db
+      CVAT_REDIS_INMEM_HOST: cvat_redis_inmem
+      CVAT_REDIS_ONDISK_HOST: cvat_redis_ondisk
+      CVAT_HOST: buge.charlesliuzc.cloud:8443
+      ALLOWED_HOSTS: '*'
+      SMOKESCREEN_OPTS: ""
+    depends_on: [cvat_db, cvat_redis_inmem, cvat_redis_ondisk]
+    volumes:
+      - cvat_data:/home/django/data
+      - cvat_keys:/home/django/keys
+      - cvat_logs:/home/django/logs
+
+  cvat_worker_export:
+    container_name: cvat_worker_export
+    image: cvat/server:v2.77.0
+    restart: always
+    command: ["run", "worker", "export", "--with-scheduler"]
+    environment:
+      CVAT_POSTGRES_HOST: cvat_db
+      CVAT_REDIS_INMEM_HOST: cvat_redis_inmem
+      CVAT_REDIS_ONDISK_HOST: cvat_redis_ondisk
+      CVAT_HOST: buge.charlesliuzc.cloud:8443
+      ALLOWED_HOSTS: '*'
+      SMOKESCREEN_OPTS: ""
+    depends_on: [cvat_db, cvat_redis_inmem, cvat_redis_ondisk]
+    volumes:
+      - cvat_data:/home/django/data
+      - cvat_keys:/home/django/keys
+      - cvat_logs:/home/django/logs
+
+volumes:
+  cvat_db_data:
+  cvat_data:
+  cvat_keys:
+  cvat_logs:
+  cvat_ondisk_db:
+
+networks:
+  default:
+    name: buge_default
+    external: true

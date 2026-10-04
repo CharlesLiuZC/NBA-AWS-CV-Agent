@@ -1,0 +1,11 @@
+# CVAT 上云（8443 端口站点）— 追加到 /opt/buge/deploy/caddy/Caddyfile.prod 末尾
+# 后端 API 路径 → cvat_server:8080，其余 → cvat_ui:80（静态 SPA）
+https://buge.charlesliuzc.cloud:8443 {
+	@backend path /api/* /func/* /git/* /opencv/* /analytics/* /static/* /admin/* /documentation/* /django-rq/*
+	handle @backend {
+		reverse_proxy cvat-server:8080
+	}
+	handle {
+		reverse_proxy cvat_ui:8000
+	}
+}

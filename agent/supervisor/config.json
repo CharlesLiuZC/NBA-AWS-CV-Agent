@@ -1,0 +1,20 @@
+{
+  "autodl_ssh": "autodl",
+  "paths": { "logs": "/root/autodl-tmp/logs" },
+  "tracks": {
+    "asr":   { "kind": "oneshot",   "status": "asr_status.json" },
+    "para":  { "kind": "oneshot",   "status": "para_status.json" },
+    "bili":  { "kind": "collector", "status": "bili_status.json", "tmux": "bili",
+               "restart": "tmux new -d -s bili 'bash -c \"cd /root/autodl-tmp && ./venv_crawl/bin/python crawl_zips/bili_crawl.py >> logs/bili_run.log 2>&1\"'" },
+    "omni":  { "kind": "train", "status": "omni_status.json", "tmux": "omni",
+               "fix_cmd": "bash -lc 'cd /root/autodl-tmp && ./venv_omni/bin/python train_omni_lora.py --smoke --no-quant >> logs/omni_train.log 2>&1'" },
+    "yolo":  { "kind": "train", "status": null, "tmux": "ftv4" }
+  },
+  "fresh_sec": 1200,
+  "idle_patrols": 2,
+  "rate_yuan_hour": 2.0,
+  "daily_budget_yuan": 60,
+  "restart_cap_per_day": 3,
+  "notify_dedup_sec": 1800,
+  "pending_expire_sec": 7200
+}

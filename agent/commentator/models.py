@@ -3,6 +3,14 @@
 from . import settings
 
 
+def direct_client():
+    """直连 openai 兼容客户端（批量解说快车道；bedrock 部署时由调用方回退 strands）。"""
+    from openai import OpenAI
+    if not settings.DEEPSEEK_API_KEY:
+        raise RuntimeError("DEEPSEEK_API_KEY 未设置")
+    return OpenAI(api_key=settings.DEEPSEEK_API_KEY, base_url=settings.DEEPSEEK_BASE_URL)
+
+
 def get_model():
     if settings.MODEL_PROVIDER == "bedrock":
         from strands.models.bedrock import BedrockModel

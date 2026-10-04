@@ -1,0 +1,52 @@
+=== LOCAL CHAIN START Sun Oct  4 10:50:09     2026 KEY=13a5f617... ===
+--- [1/4] event-cand (tags_53_local, ~5min) ---
+事件候选段落 → cloud_pairs/event_cand.jsonl(game_action 段交 CV 管线精检)
+--- [2/4] fix-asr 断点续跑 (436→4665, ~60min) ---
+Traceback (most recent call last):
+  File "D:\Desktop\NBA AWS\tools\mm\fix_asr_resume.py", line 69, in <module>
+    main()
+  File "D:\Desktop\NBA AWS\tools\mm\fix_asr_resume.py", line 26, in main
+    done_rows = [json.loads(l) for l in open(a.partial, encoding="utf-8") if l.strip()]
+                 ^^^^^^^^^^^^^
+  File "C:\Users\Charles\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Charles\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Charles\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+--- [3/4] mm_pairs 重建 (纯本地) ---
+Traceback (most recent call last):
+  File "D:\Desktop\NBA AWS\tools\mm\mm_align.py", line 169, in <module>
+    main()
+  File "D:\Desktop\NBA AWS\tools\mm\mm_align.py", line 112, in main
+    asr = load_jsonl(a.asr)
+          ^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\NBA AWS\tools\mm\mm_align.py", line 25, in load_jsonl
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+            ^^^^^^^^^^^^^
+  File "C:\Users\Charles\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Charles\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Charles\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+--- [4/4] xcheck 一致性审查 (~30min) ---
+Traceback (most recent call last):
+  File "D:\Desktop\NBA AWS\tools\mm\pre_annotate.py", line 208, in <module>
+    main()
+  File "D:\Desktop\NBA AWS\tools\mm\pre_annotate.py", line 204, in main
+    a.fn(a)
+  File "D:\Desktop\NBA AWS\tools\mm\pre_annotate.py", line 151, in cmd_cross_check
+    rows = [r for r in load_jsonl(a.pairs) if r.get("scene")]
+                       ^^^^^^^^^^^^^^^^^^^
+  File "D:\Desktop\NBA AWS\tools\mm\pre_annotate.py", line 110, in load_jsonl
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'cloud_pairs/mm_pairs_v53.jsonl'
+=== LOCAL CHAIN ALL-DONE Sun Oct  4 12:01:37     2026 ===
