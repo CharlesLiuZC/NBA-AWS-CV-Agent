@@ -85,6 +85,7 @@ def process(item, b, s, hdr):
     if dur and dur < 60:
         mp4.unlink(missing_ok=True)
         return {"id": vid, "status": "skip_short"}
+    meta.setdefault("title", v["title"])
     log(f"[dl] {vid} h={meta.get('height')} {meta.get('title','')[:36]} ({mp4.stat().st_size/1e6:.0f}MB)")
     wav = TMP / f"{vid}_a16k.wav"
     subprocess.run(["ffmpeg", "-y", "-i", str(mp4), "-vn", "-ac", "1", "-ar", "16000", str(wav)],
@@ -169,6 +170,7 @@ def main():
     TMP.mkdir(parents=True, exist_ok=True)
     OUT_D.mkdir(parents=True, exist_ok=True)
     b = get_bucket()
+    s, hdr = mk_session()
     pool = search_pool()
     log(f"[queue] {len(pool)} max={a.max or 'ALL'}")
     n = 0
@@ -179,7 +181,7 @@ def main():
             log("[DISK GUARD] stop")
             break
         try:
-            rec = process(item, b)
+            rec = process(item, b, s, hdr)
         except Exception as e:
             log(f"[FAIL] {item['id']}: {repr(e)[:120]}")
             time.sleep(8)
