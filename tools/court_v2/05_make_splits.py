@@ -33,7 +33,7 @@ def collect(src_dir, exts=(".txt",)):
     for lp in labs:
         base = (src_dir / "images" / lp.relative_to(src_dir / "labels")).with_suffix("")
         img = None
-        for e in (".jpg", ".png", ".jpeg"):
+        for e in (".jpg", ".JPG", ".png", ".PNG", ".jpeg", ".JPEG"):
             c = base.with_suffix(base.suffix + e) if base.suffix else base.with_suffix(e)
             if c.exists():
                 img = c

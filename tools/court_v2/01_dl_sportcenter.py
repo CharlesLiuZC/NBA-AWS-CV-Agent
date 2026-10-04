@@ -16,7 +16,7 @@ from pathlib import Path
 
 EPFL_PAGE = "https://www.epfl.ch/labs/cvlab/data/sportcenter-dataset/"
 DATA = Path(os.environ.get("COURT_V2_DATA",
-                           str(Path(__file__).resolve().parents[2] / "court_v2_data")))
+                           str(Path(__file__).resolve().parent / "court_v2_data")))
 DEST = DATA / "sportcenter"
 
 

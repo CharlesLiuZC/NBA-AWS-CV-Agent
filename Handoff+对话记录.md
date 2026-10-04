@@ -950,3 +950,33 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - 后续节奏按手册:10/6 Graph+Cone+GravityProxy → 10/7 PlayerAgent+反事实(冠军核心)→ 10/8 Teacher-Student+2.5D → 10/9 冻结
 
 **§21 终笔（10-05 03:3x）**：4090 二次开机全链收官并**自动关机**（guard 03:03 OSS 备份 26 件 → shutdown，零空转）。战果：①LR 扫描表（5e-5 最优 2.3758；2e-5~5e-5 平原区，v4 用 5e-5）②8 份英文转写（含 DAL-HOU 交锋 42min/511 行）已入本地 yt_commentary（55 md）+OSS kb/train_backup/ ③4 档扫描适配器 OSS 存档。**遗漏**：OC_uQytg8fA 上传晚于 ASR glob，下次开机补转（脚本幂等）。英文 47 场转写就此全齐。下次开机=v4 满配（5e-5+英文扩量+cosine，等 b1 审阅）。
+
+**§23 锁定场视频本地丢失事件(2026-10-05 05:5x,主Agent)**:videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4 在 MVP 渲染(13:02)后至 05:30 间消失(git 不跟踪视频,无本地副本)。**OSS 备份在**(kb/gameday_1010/houdal_20260104_cctv_full_1080p.mp4,2363MB)——已启动拉回原路径。疑似某会话"上传 OSS 后删本地"管线(B站管线模式)波及;涉删除确认禁令,原因待查,**请各会话自查近期是否动过 videos/ 下此文件并上报**;用户裁定后再定责/加固(.gitignore 外加只读保护/上传清单校验)。
+
+## 32. 冠军路线缺口与完整技术实施方案（2026-10-05）
+
+- 用户要求锚定两份核心方案，系统分析当前缺口，并给出接口/数据/标准对齐的完整实施路径。本轮只交付分析设计与契约提案；未改生产代码，未训练、部署、调用模型/API/云服务或删除文件。
+- 交付目录：`docs/champion_gap_analysis/2026-10-05/`。核心为 00 总方案、01 契约审计、02 Gate 证据矩阵、03 分阶段任务/验收、04 权威资料核验/勘误、05 交付校验、README、主 schema、11 examples 和必要证据清单。
+- 核心合同：生产 v1 ft 不改；拟议 `WorldState 2.0.0` canonical 唯一枚举 `court_m_fullcourt`（米制全场、x 宽/y 长）；派生 DTO 各自 `1.0.0` 并回指 WS2。未知端线/轴/H 时 canonical 为 null；raw/native ft 留 provenance/compat。
+- Gate 边界：三份既有 WorldState JSONL 各 742/742 可解析，但 `court_xy=0/4468`、ball xy `0/742`、official none `742/742`，Graph/Cone 是离线后处理。用户 Gate1 裁定保留为结构层，强事实层和下游同源闭环未证实。
+- 契约校验：Schema Draft 2020-12 通过；合法 examples 11/11；结构负例 6/6 被拒；语义负例 2/2 被拒；13/13 JSON 可解析；最终 7 份 Markdown、23 个相对链接、缺失 0；高信号敏感值 0 命中。
+- 当前主源测试证据是原观察窗口 `44 passed in 3.79s`；旧隔离修复副本 69 不相加。共享工作树交付时 HEAD 为 `0d7ea20fc91f25d874e92d5b999213cff0e773cf`。晚出现 `world_model/player_agent.py` 与 `ball_possession.py` 仅做有界只读复核，未执行/验收，不据文件存在改判 Gate；`agents/player/`、根 `counterfactual/` 仍不存在。
+- 交付 ZIP：`docs/champion_gap_analysis/2026-10-05/冠军路线技术实施方案-20261005.zip`，20 个 `.md/.json` 条目，102,770 bytes，CRC/testzip 通过、条目白名单/名称/内容逐项匹配，无重复；SHA-256 `EFC40A2B972F0E3AADEBC93946A6F1DAE4591FDBE393CCCF32867DCDDAAE000F`。
+- 后续实施以 03 的 P0 18 项为合同，逐项复算 90–150 人时；P0-Core 先保证可信状态、RulePolicy/actual-only 降级、证据解说、TimelineSegment 和本地 RunBundle。未校准 DV/GravityProxy、Student、TTS、AWS 不阻断基础交付。
+
+## 29. court_v2 训练战役（2026-10-04 夜→05 晨，AutoDL H800）
+
+**战果**：`court_v2.pt`（YOLO11s-pose，27 语义点）——GOLD-15 上四角误差 **p50=52.6px / p90=148.8px**（旧 court_kpt+ALS 表 117.4/942.5 → 改善 55%/84%；未达 30/80 验收线，剩余靠金标准池增长）。曲线：B'(98)→B60 崩(lr1e-3 发散)→B60v2(84)→B150(78)→**AB(52.6)**——A 公开预训练增益 -22% 坐实，多轮次增益坐实。
+
+**课程**：A=SportCenter 44,198 帧（官方 poses.json 每帧 Hr 直投 27 点，FIBA 中心系；目检 8 轮一致通过）4ep/19min → B 接力（自有 53 金标准×3 过采样+2312 伪标签+公开留存）150ep/50min，batch48。
+
+**H800 实操坑（重要经验）**：
+- Google Drive 拒机房 IP（gdown SSLEOF，换 3 节点无用）→ 家宽下载 6.84GB 唯一通路；
+- mihomo 部署可用（订阅 YAML 直接吃），学术加速可拉 GitHub；yolo CLI 会往 runs/pose/ 前缀；
+- **tar 打包符号链接=死链**（指向本地路径）→ 必须 sftp put 或 copytree(symlinks=False) 物化；
+- tar 流式直灌 85 分钟会压垮 sshd（TCP 通无 banner）→ 用户控制台恢复；缺口用"服务器清单×本地 tar 差集"分片补传（3,992 文件 10 分钟）；
+- 05 的 yaml 写绝对路径→上传必被覆盖回 Windows 路径（sed 修一次被 tar 覆盖一次，第三次学乖）；
+- collect 大小写（.JPG≠.jpg）；ultralytics 校验拒负坐标（出画点 clamp+vis=0，corrupt 561→2）；
+- auto-optimizer 自选 AdamW lr=0.002 效果好于手调。
+
+**下一步**（未执行）：①solver 接 court_v2（27 点表）重算 b1 2500 帧→task10 预放全面换代（保人工帧）；②队员每拖一帧→每日 04→05→AB 追加 3ep 飞轮；③AB 模型 b1 全量推理 0.1s/帧仅 4 分钟（GPU 活已排）。

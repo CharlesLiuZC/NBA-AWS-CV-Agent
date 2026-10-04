@@ -74,6 +74,14 @@ def world_table(template="nba"):
     return np.array(NBA_W if template == "nba" else FIBA_W, np.float32)
 
 
+def world_centered(template="fiba"):
+    """FIBA/NBA 表(角原点) → 球场中心系米/英尺（SportCenter world 原点=球场中心）。"""
+    w = world_table(template).astype(np.float64)
+    if template == "fiba":
+        return np.stack([w[:, 0] - 7.5, w[:, 1] - 14.0], 1)
+    return np.stack([w[:, 0] - 25.0, w[:, 1] - 47.0], 1)
+
+
 def norm_world(template="nba"):
     """世界坐标归一化到 [0,1]²，供单应与四角使用（保持长宽比语义在 H 内自然处理）。"""
     w = world_table(template).astype(np.float64)
@@ -123,8 +131,11 @@ def solve_H_from_kpts(px, template="nba", thresh=4.0):
 
 def write_yolo_pose_txt(path, img_w, img_h, px, vis, pad_frac=0.02):
     """27 点 → YOLO-pose 标签行。px=(27,2) 原始像素, vis=(27,) 0/1。
-    bbox=可见点外扩 pad；全不可见返回 False 不落盘。"""
-    ok = vis.astype(bool)
+    bbox=可见点外扩 pad；全不可见返回 False 不落盘。
+    YOLO-pose 校验拒绝负/超界坐标（实测 23.5% 帧被标 corrupt 丢弃）→
+    出画点一律 vis=0，坐标钳到 [0,1]（画外几何交给模型外推，不监督）。"""
+    ok = vis.astype(bool) & (px[:, 0] >= 0) & (px[:, 0] <= img_w) & \
+         (px[:, 1] >= 0) & (px[:, 1] <= img_h)
     if not ok.any():
         return False
     xs, ys = px[ok, 0], px[ok, 1]
@@ -135,8 +146,9 @@ def write_yolo_pose_txt(path, img_w, img_h, px, vis, pad_frac=0.02):
         return False
     kpts = []
     for i in range(N_KPT):
-        if vis[i]:
-            kpts += [px[i, 0] / img_w, px[i, 1] / img_h, 2]
+        if ok[i]:
+            kpts += [min(max(px[i, 0] / img_w, 0), 1),
+                     min(max(px[i, 1] / img_h, 0), 1), 2]
         else:
             kpts += [0, 0, 0]
     line = "0 %.6f %.6f %.6f %.6f %s" % (
