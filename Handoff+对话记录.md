@@ -835,3 +835,92 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **上传**：替换 2495/保留人工 5（annotator01 已在 job55 干活，保护逻辑生效）；API 抽验逐位一致。
 
 **下一步**：队员拖正结果反哺 ALS 表迭代（预期绝对精度 <2ft）；b2 复用同管线；自研标注器 R 模式同步用 kpt_world_map 表。
+
+## 27. 球场边界模型 v2 训练方案（2026-10-04 夜，用户令：公开资产迁移重训，AutoDL H800）
+
+**用户指令**：自标同时借公开资产按性价比序重训，强化篮球迁移；先写清技术实现；可租 H800。
+
+**已交付**：`docs/TRAIN_PLAN_球场边界模型v2.md`（commit 13921f8 后）。三轨道：
+- **T1 主线** YOLO11s-pose 25 点（语义=官方 W48 表 25 个有明确坐标的点）——SportCenter 5 万帧合成 GT 预训练（H→点投影，可见性=画面内+32px 边距）→ 自有金标准（task10 拖角+B0+task2）微调 → 即插即用替换 court_kpt.pt（solver 零改动）。**flip_idx 左右对称显式映射**是球场 kpt 训练与人体最大差异，写错=精度天花板。
+- **T2 强化** KpSFR(MIT) 改篮球 1ft 网格模板（密集对应→RANSAC 单应，抗遮挡出画），与 T1 双模型互检投票。
+- **T3 辅助** DeepSportradar DeepLabv3 20 线分割权重直接推理（质量门/切镜辅助/预筛）。
+- 验收：GOLD-200（task10 人工帧抽 200）四角误差 p50≤30px p90≤80px（现 ALS 版约 40-120px）；预算 T1≤¥100/1.5 天。
+- 脚本清单 tools/court_v2/01-08 已规划（下一步实写），AutoDL 纪律（tmux/断点续跑/三件回传 OSS）。
+
+## 28. court_v2 训练脚本套件落地（2026-10-04 深夜，commit 331140e）
+
+`tools/court_v2/` 9 件套（README 含 AutoDL Day0/Day1 执行序）：kpt_spec（27 语义点 NBA/FIBA 双表+flip 对，自测过）/01 下载/02 SportCenter GT（probe 自适应未知格式+viz 必检）/03 DeepSportradar GT/04 自有 GT/05 splits+GOLD/06 训练/07 验收/08 打包。
+
+**本地实跑验证**（非纸面脚本）：04 出 27 金标准+2337 伪标签；05 出 B 集 train2155/val233；07 旧模型基线 **p50=112.7px p90=254.3px**（验收线 30/80 → 训练价值空间明确量化）。
+
+**实跑揪出两坑（均已修）**：
+1. **人工四角角序置换**：队员把多边形当形状拖，顶点-语义可能互换 → GT 前用求解器四角做 8 置换对齐规范化（`_canon`）；基线从 523px 降到 148px。
+2. **默认四边形朝向反了**：初版 DEFAULT_QUAD 近角在画面上方（cNL=y259），语义装反 → 已改近角在下（两文件同步）；未来预放不再带此坑。
+另：ALS 已知 4 个坏 B0 簇（偏差>30ft）从金标准剔除。
+
+**GOLD 池现状**：27 金标准（B0 15 + task10 人工 12），评测 10/训练 17；队员每拖一帧池子就涨，05 重跑即自动扩池（≥267 时 GOLD-200 全额）。
+
+## 2026-10-04 磁盘满事故与双线重启 — conv-20261004-0407 续
+- **事故链**：houdal B站本地线①asr_wav 漏 import（NameError×26 全 ASR fail）②失败件不删 → 16GB 临时件把 D 盘顶到 100%（0 字节）→ **B站 UP 管线被磁盘守卫打死** + **tools/bili_cookie_netscape.txt 疑似磁盘满期间被写截断为 0 字节** → 重启的管线全量 dl_fail 空转。
+- **处置**：清 16GB 临时件；修 import（asr_wav 从 yt_asr_server 导入）；从 tools/bili_cookie.txt 原始串重建 netscape（16 条/1549B）；双线重启（UP 线 queue=79 续跑 done=21；houdal B站 pool=507 进入 view 过滤）。
+- **教训**：①失败路径必须清临时件（现在 fail 也留 mp4 → 应改 fail 清理或定额清理）②磁盘 0 字节会静默截断既有文件——**恢复磁盘后必须校验关键小文件（cookie/凭据）非空**③finger/spi SSL 瞬时错要有 init 重试。
+
+## ⚠️ 2026-10-04 删除禁令（用户暴怒裁定，全局生效）
+- 用户裁定：**任何 agent 未经逐次确认严禁删除/清理本地文件**。已写入 AGENTS.md「六、删除禁令」+ memory(deletion-confirmation-policy)。
+- 事故：conv-20261004-0407 会话 `rm -rf videos/houdal_bili_tmp` 删除 16GB（本会话 houdal 线自产下载件：27 支 align-fail 视频≈11GB+帧/音频，含 火箭vs独行侠G4/哈登61分回放/05火箭vs小牛 等难再得素材）。用户视为训练数据损失。
+- 补救：27 支 bvid 全部在 `processed/houdal_bili/houdal_bili_manifest.jsonl` 留档 → houdal_bili_local 已补 manifest-fail 重下合并，重下后用修好的 ASR 正式对齐入库。
+
+## 29. 赛题重析 + 附件借用资产盘点（2026-10-04 深夜，conv-20261004-2358-赛前借用分析）
+
+> 全文见 `conversations/conv-20261004-2358-赛前借用分析/Input&Output.md`；附件解压在 `D:/下载/_borrow_extract/`（含 wideopenspaces.txt 论文全文抽取）。
+
+**赛题重析（培训逐字稿精读后的关键口径）**：
+- 训练素材=两段进攻回合合计 **48s**（火箭+独行侠各一段），考试=早 8:00 抽签二选一，**18:00 发放→2h 调优→20:00 硬截止**，普通直播画面。
+- 100 分 = 机器 35（**三硬性：CloudFront URL / AWS CDK / Agent 部署到 AWS Agent 服务** + 托管服务多样性越多分越高——我们当前最大空白，交付面全在腾讯云/本地/AutoDL，仅 agent/ 已按 AgentCore 契约对齐）+ 人工 55（标注准确度/内容/观感 UX-UI——准确度是我们的强项，作品页是空白）+ 真球迷问答 4 + 24s 投篮 6（这 10 分近乎白送，记得准备 NBA 常识清单+练投篮）。
+- 官方"深度赛场"三件套（xFG%/Gravity/Leverage）是鹰眼 29 点+AWS 模型的**赛季聚合指标**（NBA 中国官网专题口径，见 D:/下载/NBA中国官方网站-数据说明.md），非逐回合格点数据流 → 逐回合的空档/引力/防守收缩必须**用自己的 CV 单应追踪现场计算**（我们数据已齐），官方数据做球员档案背景层。王乐明确警告：数据堆砌=喧宾夺主。
+
+**借用裁定（按价值序）**：
+1. **sportmuse-analysis-platform（MIT，中文全栈 FastAPI+React）**：TTS(edge-tts)+timeline_planner+audio_mixer+video_composer(观众版/技术版)+SRT 整链**函数级即用**（对冲 CosyVoice 未落地）；professional/hype/funny × 六动作类的中文解说模板库纯文本可抄；作品交互页骨架（人工 55 的观感分载体）。⚠️ 其 .env.example 含作者泄漏的真实 DeepSeek key——**严禁使用**。
+2. **Wide Open Spaces（Fernandez & Bornn 2018，足球）**：球员影响场（双变量正态：速度方向拉伸+离球距离调形）→ 两队累加 logistic → 逐点控制度 → SOG/SGG 空间增益=引力的运动学定义。~50 行 numpy，输入（单应脚点世界坐标+team_map 分队+轨迹速度）我们全齐；输出即赛题示例 SHOT_Q/OPEN_ZONE/GRAVITY 标签的科学版。决赛"数据准确性/实现深度"差异化武器（官方引力是赛季值，我们能给本回合实测值）。
+3. **AI-ML-CV-NBA（教程项目）**：球检测+球轨迹插值+控球判定(bbox 交叠>80%)+传球/抢断事件链+2D 战术小地图（28×15m+homography）——补我们 P2"真球检测"空白与传球链。⚠️ **zip 内 models/*.pt 全是 134 字节 LFS 指针（真身 172MB），需到原 repo `git lfs pull`**；无 LICENSE 文件=默认保留权利，只借权重+逻辑薄封装、路演注明来源。
+4. **project_kick（GPL-3.0）**：只借结构与图式——kick_tokens"单一设计真源"组织法（→court_tokens，与 overlay-DSL 同构）、pitch-control 等高线+速度箭头图式、pitch_deck 路演骨架。**不抄代码文本（GPL 传染）**。
+5. **footballanalysis**：无实借价值（我方 CV 栈全面更优）；仅 Keywords Spotting（解说音→事件概率融合）概念可作 eval 分桶参考。
+
+**行动优先级（分性价比）**：① AWS 35 分工程缺口=当前最大失分项（CDK 工程+CloudFront 页面+AgentCore 实部署，sportmuse 页面骨架可加速）② narrate 成片链用 sportmuse TTS/混音链兜底 ③ analyze 升维（论文配方+球检测传球链）④ 一切借用件先在陌生 48s clip 全链彩排（"换视频即可跑"仅 150s 段级验证过）。
+
+## 30. AWS 35 分工程落地：aws/ CDK 全栈（2026-10-05 凌晨，conv-20261004-2358 续，`cdk synth` 三栈全绿）
+
+**查证结论（培训逐字稿+本地 aws_kb+官方 samples 三方交叉）**：
+- "AWS 的 agent 服务"= **Amazon Bedrock AgentCore**（aws_kb 全量文档在手；us-east-1 在支持区域表）
+- **aws-cdk-lib≥2.220 已内置 `aws_bedrockagentcore` 模块**（含 L2 Runtime/Gateway/Memory/Identity/Tools；Python CDK 可用，无需 alpha 包）——官方 awslabs/agentcore-samples 04-infrastructure-as-code/cdk 范例确认（其用 CfnRuntime L1+ECR+CodeBuild 云端构建模式，角色策略全文已抄入 nbaws/roles.py）
+- AgentCore CLI（`agentcore deploy`）底层也是 CDK（@aws/agentcore-cdk）——但我们的选择是**自建单 app 三栈**（更符合"CDK 一键部署全栈"的评审口径）
+- `AgentRuntimeArtifact.fromCode_asset` 不支持 pip 依赖→Agent 必须走容器；`fromEcrRepository` + CodeBuild 云端构建（比赛机零 Docker）
+
+**工程产物（`aws/`，28 文件，全部 py_compile 通过）**：
+- `cdk/`：app.py（Backend→Frontend→Agent 顺序消除循环依赖）+ nbaws/{frontend,agent,backend}_stack.py + infra.py（ECR+CodeBuild+CustomResource 触发器）+ roles.py（官方 AgentCoreRole 策略+Secrets/S3 扩展）
+- 三栈资源（synth 实测）：**NbawsAgent**=BedrockAgentCore Runtime(L2, 容器来自 CodeBuild→ECR)+Gateway(托管 MCP, 4 Lambda 工具同名同参)+Memory+SecretsManager+SSM（ARN 解耦给 chat）；**NbawsFrontend**=S3+CloudFront(OAC)+/api/* 反代 API GW+SSM 桶名+EventBridge 通知；**NbawsBackend**=API GW(4 路由)+Lambda×4+DynamoDB+StepFunctions(EcsRunTask WAIT_FOR_TASK_TOKEN→finalize)+ECS Fargate(4vCPU/16G)+EventBridge(/raw/* 即触发)——**17 类托管服务**
+- 容器：`agent-runtime/`（=agent/commentator+personality 镜像复制，sync-code.ps1 同步；bedrock-agentcore SDK :8080 契约不变）；`pipeline-worker/`（cloud-demo=ffmpeg 云渲染，真实事件才烧字幕；full=FTv4 全链 P2 集成位）
+- `web/index.html`：单文件作品页（上传/管线/时间轴/聊天四区，中文暗色 NBA 风）
+- `README.md`：部署 runbook+验收清单+比赛日 18:00-20:00 时刻表+P2 清单+风险（区域/CloudFront 域名口径/CodeBuild 预烘焙/费用）
+
+**踩坑（CDK 新版 API 变更，synth 迭代 10 轮）**：ECR empty_on_delete 须配 RemovalPolicy.DESTROY；CodeBuild 枚举名（x86=AMAZON_LINUX_2023_5）；FargateTaskDefinition cpu 变数值(vCPU)；EcsFargateLaunchTarget 要 FargatePlatformVersion 枚举；ContainerOverride 用 container_definition 非字符串名；S3 CorsRule max_age 变数值；OriginRequestPolicy 名=ALL_VIEWER_EXCEPT_HOST_HEADER；Gateway/target 名禁下划线；ToolSchema.from_inline 吃列表且 "type" 字段须 SchemaDefinitionType 枚举（写了 _typed() 递归转换）；cdk.json app 路径 Windows 下须反斜杠。
+
+**下一步（账号到手/全真模拟日）**：README §四 部署序 → §五 验收清单全绿 → Portal sample 核对 Bedrock 模型 ID 回填 models.py。P2=worker full 模式（本地产线产物云端搬运+回调）。仓库根有本会话下载的官方范例参考件 `_tmp_basic_runtime_stack.py`（待用户确认后可删）。
+
+---
+
+## 21. V3 退火训练验收（2026-10-05 凌晨，4090 二次开机）
+
+**配方落地**：v2 final 适配器热启动（新 --init-adapter 参数，set_peft_model_state_dict）+ v3_train 4,382 对（mm_pairs_v53=干净5.3标签×副语言×事件，10min 时间块切分）退火 1 epoch lr=2e-5，~12 分钟跑完。
+
+**完整评估矩阵（40 盲抽基线对照法）**：
+| 适配器 | 锁定场 val | 混合 val | v3 干净 val |
+|---|---|---|---|
+| v1 | ↓47.3% | — | — |
+| v2 | ↓34.3% | ↓30.2% | — |
+| **v3=v2+退火** | **↓41.2%** | 继承 v2 底座 | ↓42.2% |
+结论：退火按设计收回锁定场锐度（+6.9pt）且保留混合泛化——**v3 为当前全能最优**，已回传本地 `_annot/runs/omni_lora_v3_anneal/`。
+
+**夜间自动链验收（本地）**：fix-asr 4,665 全量 ✅ → mm_pairs_v53 4,658 ✅ → xcheck 在跑；英文 ASR 本地 4070 夜间挂掉（日志全缓冲+进程消失）→ **改判云端**：8 mp4 上传中（~3.2GB），asr_en_cloud.py 已部署，tmux enasr 挂起等上传完自动开跑（优先含 gameday 交锋视频 hLOR44j2-Po 1.1GB=DAL-HOU 英文转播，v4 好料）。
+
+**下次训练（v4）弹药**：英文 47 场全转写（云端跑）+ 交锋视频 + OSS 五件套三模态 + FTv4（等 b1 审阅）。
