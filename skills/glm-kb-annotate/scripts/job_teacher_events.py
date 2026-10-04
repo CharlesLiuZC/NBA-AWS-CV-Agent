@@ -7,16 +7,17 @@
 import sys, json, time, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from glm_client import chat, extract_json
+sys.path.insert(0, r'D:/Desktop/NBA AWS/knowledge_base/scripts')
 from common import ROOT, log
 
 MODEL = "glm-5.3-flash"
 OUT = ROOT / "processed" / "teacher_events"
 SYSTEM = ("你是 NBA 战术 Teacher。只依据帧内可见事实(球衣号码/球队颜色/站位/球位置), 不臆测帧外信息。"
-          "输出严格 JSON, 八字段: event(发生的战术事件,如 pick_and_roll/isolation/transition/zone_defense/"), "
-          "key_players(参与球员,用'主队#号/客队#号'或特征描述), space_creator(创造空间的球员[]), "
-          "gravity_creator(吸引防守重力的球员[]), actual_action(实际选择), "
-          "alternatives(可行替代选项[{option,probability}] 2-3个), why(为什么这样打,战术因果一句话), "
-          "counterfactual(如果走替代选项会怎样,一句话)。")
+          "输出严格 JSON, 八字段: event(战术事件, 如 pick_and_roll/isolation/transition/zone_defense), "
+          "key_players(参与球员, 用 主队#号/客队#号 或特征描述), space_creator(创造空间的球员数组), "
+          "gravity_creator(吸引防守重力的球员数组), actual_action(实际选择), "
+          "alternatives(可行替代选项数组[{option,probability}], 2-3 个), why(战术因果一句话), "
+          "counterfactual(如果走替代选项会怎样, 一句话)。")
 
 def annotate_window(frames, context=""):
     prompt = (f"以下是同一战术回合的 {len(frames)} 帧按时间顺序排列(进攻方向通常从左向右)。"

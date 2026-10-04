@@ -7,7 +7,9 @@
 """
 import sys, json, time, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+sys.path.insert(0, r'D:/Desktop/NBA AWS/knowledge_base/scripts')
 from glm_client import chat, extract_json
+from common import log
 from common import ROOT, log
 
 MODEL = "glm-5.3-flash"
