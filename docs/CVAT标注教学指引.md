@@ -32,8 +32,9 @@
 
 <h2>1. 开工前的三件事（所有人）</h2>
 
-<h3>1.1 登录</h3>
-<div class="step"><b class="n">1</b>浏览器打开 <b>https://buge.charlesliuzc.cloud:8443/</b>，输入管理员分配的账号密码。</div>
+<h3>1.1 登录（点链接直接进，免输密码）</h3>
+<div class="step"><b class="n">1</b>点你的专属链接（找管理员拿，形如 <b>https://buge.charlesliuzc.cloud/annot/cvlogin?u=annotator01</b>）→ <b>自动登录并直接进入作业列表</b>，全程无需输密码。</div>
+<div class="step"><b class="n">2</b>若手动打开 8443 首页出现登录框，回到上面的专属链接点一次即可（会话两周内有效）。</div>
 <div class="step"><b class="n">2</b>登录后点顶部 <span class="ui">作业</span>（Jobs）——<b>你的活全在这里</b>；「任务」页看不到东西是正常的（那是管理员视角）。</div>
 
 <h3>1.2 进入作业并等画面出来</h3>

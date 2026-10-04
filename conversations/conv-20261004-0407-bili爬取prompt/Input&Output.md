@@ -172,3 +172,21 @@
 - 当前总况：B站 25+/100 跑动；YT 本地 ✓；YT mop-up 云端跑；抖音 daemon 9+ pass
 
 **助手输出摘要：** （简报——YouTube 收官与 mop-up 启动）
+
+---
+
+## 第 11 轮
+
+**用户输入原文：**
+
+> 继续为AutoDL获取相关的知识，专注"休斯顿火箭VS独行侠"的内容
+> 继续
+
+**关键工具动作：**
+- **houdal YT（云端）**：本地生成 70 支队列（film breakdown/KD 首秀/弗拉格，时长上限 3h 收全场）→ wrapper 复用 yt_asr_server（产物隔离 kb/houdal_yt + yt_houdal_manifest）→ 启动（首支 403 瞬时自愈）
+- **houdal 抖音（云端）**：wrapper 复用 dy 爬虫/对齐（queries=火箭独行侠/KD/弗拉格）→ **14 支全部下载完**，align daemon 处理中（kb/houdal_dy）
+- **houdal B站**：服务器 bilisearch 412（DC IP）→ 本地 bilisearch 带 cookie 也 412（cookie+指纹不匹配触发，新坑）→ **换 HTML SSR 提 BV 号**：pool 300+，view API 过滤标题/时长 → 下载 → CPU ASR → kb/houdal_bili + processed/houdal_bili 文档
+- **坑新增**：①SSH 一行多 `&` 只活第一个进程（逐条独立 exec 解决）②bilisearch 带 SESSDATA 反触发 412
+- Handoff/memory/日志已更新
+
+**助手输出摘要：** （见本轮回复——houdal 三线启动汇报）

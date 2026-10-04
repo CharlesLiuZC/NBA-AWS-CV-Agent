@@ -664,6 +664,31 @@ class H(BaseHTTPRequestHandler):
         u0 = urlparse(self.path)
         if BASE_PATH and u0.path.startswith(BASE_PATH + "/"):
             u0 = urlparse(u0.path[len(BASE_PATH):] + ("?" + u0.query if u0.query else ""))
+        if u0.path == "/cvlogin":  # CVAT 一键登录：服务端代登→种 Cookie→跳 8443（Cookie 不分端口，同域直接生效）
+            user = (parse_qs(u0.query).get("u") or [""])[0]
+            pwmap_p = Path(__file__).parent / "cvat_pw.json"
+            pwmap = json.loads(pwmap_p.read_text(encoding="utf-8")) if pwmap_p.exists() else {}
+            if user not in pwmap:
+                self._send(403, '{"error":"未知用户，找管理员开通"}')
+                return
+            import urllib.request
+            req = urllib.request.Request(
+                "https://buge.charlesliuzc.cloud:8443/api/auth/login",
+                data=json.dumps({"username": user, "password": pwmap[user]}).encode(),
+                headers={"Content-Type": "application/json",
+                         "Referer": "https://buge.charlesliuzc.cloud:8443/"}, method="POST")
+            try:
+                resp = urllib.request.urlopen(req, timeout=15)
+                setc = resp.headers.get_all("Set-Cookie") or []
+            except Exception as ex:
+                self._send(502, f'{{"error":"CVAT 登录失败: {str(ex)[:60]}"}}')
+                return
+            self.send_response(302)
+            for c in setc:
+                self.send_header("Set-Cookie", c)
+            self.send_header("Location", "https://buge.charlesliuzc.cloud:8443/jobs")
+            self.end_headers()
+            return
         if u0.path == "/ref/kpts.jpg":  # 48 点锚点参考图公开（无敏感数据）
             rp = Path(__file__).parent / "kpts_indexed.jpg"
             if rp.exists():

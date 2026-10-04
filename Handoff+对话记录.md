@@ -760,3 +760,17 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - 状态栏新增 本帧✓/✗/已修 标记
 - 手册 §6 R 行更新为详教+配图
 - 验证：判定落盘/看板 stats/effBoundary 优先级/boundary_fix 持久化 全通；冒烟数据已清（队友 frames 已 31——使用中）
+
+### §22 补：CVAT 同步收口（16:2x，用户裁定"暂停其他所有任务，专注球场边界"）
+- **task2 改名** "[⭐当前唯一任务]球场48点边界锚点｜手册→…]"（PATCH name 200）；**task8(骨骼)/task3(投篮卡) 改名 "[⏸已暂停·先做边界]…"** 并**撤回全部 12 个 job 指派**（assignee=null，job48-54+15-19 全 200，防误做）
+- **task2 的 7 个 job（8-14）全员均衡**：annotator01-05 各 1-2 个
+- **guide2 更新**（PATCH /api/guides/2 可用）：唯一任务声明+三步+质量标准（地标像素±10、宁缺毋滥）
+- 手册 §4 提为"当前全队唯一 CVAT 任务"+裁定说明；提交 ea171c6
+- **注意**：CVAT task2（48 点锚点真值）与自研 R 模式（逐帧边界审/修）互补：前者喂标定训练、后者保逐帧质量；质量达标后 YOLO 进场（FTv4 包已在 AutoDL 待 GPU）
+
+## 2026-10-04 houdal(火箭vs独行侠)专项三线启动 — conv-20261004-0407 续
+- **houdal YT（云端）**：本地生成 70 支队列（Mavs/Rockets film breakdown + KD 火箭/弗拉格独行侠主线，时长上限放宽 3h 收全场）→ `yt_queue_houdal.json` + `houdal_yt_server_wrapper.py`（复用 yt_asr_server，产物隔离：`kb/houdal_yt/` + `yt_houdal_manifest.jsonl`）。
+- **houdal 抖音（云端）**：wrapper 复用 dy_tactics_crawl/dy_asr_server（queries=火箭独行侠/KD/弗拉格），**14 支全部下载完**，align daemon 处理中 → `kb/houdal_dy/`。
+- **houdal B站（本地）**：服务器 bilisearch 412（DC IP 被风控）、本地 bilisearch 带 cookie 也 412 → **换 HTML SSR 提 BV 号（已验证绕法）pool 300+**；view API 过滤标题/时长 → yt-dlp 下载 → CPU ASR → `kb/houdal_bili/` + 文档 `processed/houdal_bili/`。
+- **坑新增**：①一行多命令 `cmd1 & cmd2 & cmd3 & exit 0` 经 SSH 只活第一个（必须逐条独立 exec）②yt-dlp bilisearch 带 SESSDATA cookie 反而 412（cookie+客户端指纹不匹配触发），不带 cookie 的 HTML 页绕法最稳。
+- OSS houdal 三域：`kb/houdal_yt|houdal_dy|houdal_bili/`，manifest 各自隔离（yt_houdal_manifest/douyin_houdal_manifest/houdal_bili_manifest）。
