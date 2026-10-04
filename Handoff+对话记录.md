@@ -924,3 +924,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **夜间自动链验收（本地）**：fix-asr 4,665 全量 ✅ → mm_pairs_v53 4,658 ✅ → xcheck 在跑；英文 ASR 本地 4070 夜间挂掉（日志全缓冲+进程消失）→ **改判云端**：8 mp4 上传中（~3.2GB），asr_en_cloud.py 已部署，tmux enasr 挂起等上传完自动开跑（优先含 gameday 交锋视频 hLOR44j2-Po 1.1GB=DAL-HOU 英文转播，v4 好料）。
 
 **下次训练（v4）弹药**：英文 47 场全转写（云端跑）+ 交锋视频 + OSS 五件套三模态 + FTv4（等 b1 审阅）。
+
+**§21 补充（10-05 02:5x）**：LR 扫描在跑（5e-5/2e-5/1e-5/5e-6 四档退火，v2 热启动，eval_sweep.py 单次载模批量评估）。**自动关机守卫已装**（`tools/deploy/autodl/autoshutdown_guard.sh`，tmux guard）：管线 ALL DONE 或 4h 超时 → 产物备 OSS（kb/train_backup/：扫描表+4 档适配器+英文转写）→ shutdown。**实例自动关机是预期事件，勿当事故**；并行会话告警的"27552 步 accum8 HF-Trainer"非本会话管线（无 trainer_state.json 足迹，疑读串共享心跳文件）。
