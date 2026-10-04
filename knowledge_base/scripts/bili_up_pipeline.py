@@ -116,7 +116,9 @@ def get_model():
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
-        for dev, ct in (("cuda", "int8_float16"), ("cuda", "int8"), ("cpu", "int8")):
+        chain = (("cpu", "int8"),) if os.environ.get("ASR_FORCE_CPU") else \
+                (("cuda", "int8_float16"), ("cuda", "int8"), ("cpu", "int8"))
+        for dev, ct in chain:
             try:
                 _model = WhisperModel("medium", device=dev, compute_type=ct, local_files_only=True)
                 log(f"[asr] model on {dev}/{ct}")
@@ -205,11 +207,22 @@ def process(bvid, coll, bucket, s, hdr, manifest_done):
         for blk in iter(lambda: fh.read(8 << 20), b""):
             h.update(blk)
     sha = h.hexdigest()
-    ok_oss = {"video": False, "audio": False, "frames": False}
+    # 机读对齐文件: 帧索引(文件↔精确pts_time) + 逐字稿jsonl —— 三模态(图/音/文)同轴
+    idx = {"bvid": bvid, "duration": v["duration"], "uniform_interval": interval,
+           "uniform": [[f"u_{i+1:05d}.jpg", round(t, 3)] for i, t in enumerate(u_ts)],
+           "scene": [[f"s_{i+1:05d}.jpg", round(t, 3)] for i, t in enumerate(s_ts)]}
+    idx_f = TMP / f"{bvid}_frames_index.json"
+    idx_f.write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+    tr_f = TMP / f"{bvid}_transcript.jsonl"
+    tr_f.write_text("\n".join(json.dumps({"start": round(a, 2), "end": round(b, 2), "text": t},
+                                          ensure_ascii=False) for a, b, t in segs), encoding="utf-8")
+    ok_oss = {"video": False, "audio": False, "frames": False, "index": False, "transcript": False}
     if align == "pass":
         ok_oss["video"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/bili_{bvid}_{q}p.mp4", str(mp4)).status == 200
         if wav.exists():
             ok_oss["audio"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/audio16k.wav", str(wav)).status == 200
+        ok_oss["index"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/frames_index.json", str(idx_f)).status == 200
+        ok_oss["transcript"] = bucket.put_object_from_file(f"{OSS_PRE}/{bvid}/transcript.jsonl", str(tr_f)).status == 200
         if fdir.exists() and any(fdir.iterdir()):
             zpath = TMP / f"{bvid}_frames.zip"
             with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED) as z:
@@ -230,6 +243,7 @@ def process(bvid, coll, bucket, s, hdr, manifest_done):
            "crawl_time": datetime.datetime.now().isoformat(), "url": f"https://www.bilibili.com/video/{bvid}"}
     if align == "pass":  # 上云成功才清本地
         mp4.unlink(missing_ok=True); wav.unlink(missing_ok=True)
+        idx_f.unlink(missing_ok=True); tr_f.unlink(missing_ok=True)
         shutil.rmtree(fdir, ignore_errors=True)
     with open(MANIFEST, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")

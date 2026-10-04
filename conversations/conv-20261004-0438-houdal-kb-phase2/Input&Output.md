@@ -106,3 +106,23 @@ B站战术专搜：wbi_bili_search.py QUERIES 换 "火箭 战术 复盘"/"独行
 - 二期四大任务全部落地：交锋史五季 19 场 / ESPN +35 篇 / B站 87 篇(剪 107 离题) / 风格配对样本 / kb_train_v2 13,776 对已上传 AutoDL
 - 项目记忆已更新（nba-commentary-knowledge-base.md / autodl-training-node.md）
 - 遗留给下会话：Udoka/Kidd/rivalry ESPN 查询补跑（seen 已不烧链接，直接重跑收敛）、vector 重建、LightRAG 续跑、用 v2 重启训练的决策（留给用户）
+
+---
+
+## Round 2 · 2026-10-04 05:3x-05:5x
+
+### 用户输入（原文）
+
+分析目前的进度和该任务情况，总结为.md
+
+继续
+
+### 助手动作摘要
+- 实时状态采集：本地（corpus 6,686 行/chunks 85,730/LightRAG 180/300/31 源组）+ AutoDL SSH 三连（前两次 banner 超时，第三次成功见 TRAIN DONE）
+- 初稿曾把 `ckpt-950+final` 误读为"训练截断存疑"——**重读 Handoff 尾部后修正**：ls 字母序假象，实为 133 ckpt 跑满 6,648 步（§16 v1 验收 ↓47.3%）；并行会话在此期间完成 v2 训练验收（用本会话上传的 kb_train_v2，↓30.2%/跨域 ↓34.3%）、AutoDL 用户关机、v3 备料本地推进（§15-§21）
+- 13:09 本地核验：`omni_lora_v1_final`/`omni_lora_v2_final` 双适配器 + cloud_pairs 救回原料均在位
+- 产出并修订 `docs/PROGRESS_20261004_HOU-DAL知识库任务进度报告.md` v2 版（任务定义/资产总览/就绪度评分/风险 7 条/D-6 倒排/结论——全部按 13:10 真实状态改写）
+- 拟补 Handoff 的"训练存疑"条目因 Edit 先读后写纪律失败——**幸未落盘**（避免了一条错误信息），本条即更正记录
+
+### 助手输出
+见 `docs/PROGRESS_20261004_HOU-DAL知识库任务进度报告.md`（v2 修订版）。核心结论：任务已从数据建设期进入集成验收期——知识库与 v1/v2 训练双验收就绪、GLM 备胎字幕卡 7/7 兜底；剩三件事：向量重建（纯算力）→ Omni 主通道 48s 彩排（最大流程风险，10-05 必须首跑）→ v3 发车/冻结 v2 取舍（用户裁定）。

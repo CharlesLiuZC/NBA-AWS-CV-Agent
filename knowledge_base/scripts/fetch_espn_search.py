@@ -4,14 +4,11 @@ import sys, time, re, urllib.parse, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import log, http_get, save_md
 
-QUERIES = ["Houston Rockets analysis", "Dallas Mavericks analysis",
-           "Houston Rockets season preview", "Dallas Mavericks season preview",
-           "Houston Rockets defense", "Mavericks Cooper Flagg",
-           "Alperen Sengun Rockets", "Kevin Durant Rockets",
-           "Amen Thompson Rockets", "Kyrie Irving Mavericks",
-           "Ime Udoka Rockets coach", "Jason Kidd Mavericks coach",
-           "Rockets Mavericks rivalry", "NBA pick and roll coverage",
-           "NBA switching defense"]
+QUERIES = QUERIES = ["Houston Rockets defense analysis", "Houston Rockets offense breakdown",
+           "Dallas Mavericks analysis", "Cooper Flagg Dallas Mavericks",
+           "Rockets Alperen Sengun offense", "Mavericks Anthony Davis frontcourt",
+           "Rockets Kevin Durant fit", "Mavericks coaching Jason Kidd scheme",
+           "Rockets Mavericks preview", "Ime Udoka Rockets system"]
 
 def clean(t):
     return re.sub(r"\n{3,}", "\n\n", re.sub(r"<[^>]+>", "", t or "")).strip()
