@@ -73,21 +73,36 @@ def get_model():
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
+        root = os.environ.get("HF_YT_ASR_ROOT") or str(BASE / "models" / "hf")
         chain = (("cpu", "int8"),) if os.environ.get("ASR_FORCE_CPU") else \
                 (("cuda", "float16"), ("cuda", "int8_float16"), ("cpu", "int8"))
-        for dev, ct in chain:
+        # 本地缓存布局尝试: HF_HOME(hub/) 布局 -> download_root 平铺布局 -> 在线(hf-mirror)
+        for attempt in ("hf_home", "dl_root", "online"):
             try:
-                _model = WhisperModel("medium", device=dev, compute_type=ct,
-                                      download_root=str(BASE / "models" / "hf"))
-                log(f"[asr] model on {dev}/{ct}")
-                return _model
+                for dev, ct in chain:
+                    try:
+                        if attempt == "hf_home":
+                            os.environ["HF_HOME"] = root
+                            m = WhisperModel("medium", device=dev, compute_type=ct, local_files_only=True)
+                        elif attempt == "dl_root":
+                            m = WhisperModel("medium", device=dev, compute_type=ct,
+                                             download_root=root, local_files_only=True)
+                        else:
+                            m = WhisperModel("medium", device=dev, compute_type=ct, download_root=root)
+                        _model = m
+                        log(f"[asr] model on {dev}/{ct} ({attempt})")
+                        return _model
+                    except Exception as e:
+                        log(f"[asr] {attempt}/{dev}/{ct}: {repr(e)[:70]}")
             except Exception as e:
-                log(f"[asr] {dev}/{ct} fail: {repr(e)[:60]}")
+                log(f"[asr] {attempt} outer fail: {repr(e)[:70]}")
         raise RuntimeError("no ASR backend")
     return _model
 
 def asr_wav(wav, lang):
     m = get_model()
+    seg_dir = pathlib.Path(os.environ.get("ASR_SEG_DIR") or str(TMP))
+    seg_dir.mkdir(parents=True, exist_ok=True)
     with wave.open(str(wav), "rb") as w:
         total_s = w.getnframes() / w.getframerate()
     CHUNK, lines = 600, []
@@ -97,7 +112,7 @@ def asr_wav(wav, lang):
         else "Basketball tactics film session: pick and roll, coverages, zone defense, spacing, sets, rotations."
     for ci in range(n):
         off = ci * CHUNK
-        seg = TMP / f"seg_{os.getpid()}.wav"
+        seg = seg_dir / f"seg_{os.getpid()}_{ci}.wav"
         subprocess.run(["ffmpeg", "-y", "-ss", str(max(0, off - (1 if ci else 0))), "-t", str(CHUNK + 2),
                         "-i", str(wav), "-ac", "1", "-ar", "16000", str(seg)], capture_output=True)
         segs, _ = m.transcribe(str(seg), language=("zh" if zh else ("en" if lang else None)),

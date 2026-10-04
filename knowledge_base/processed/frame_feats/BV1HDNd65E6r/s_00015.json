@@ -1,0 +1,62 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1HDNd65E6r",
+  "frame": "s_00015.jpg",
+  "t": "190.56s",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "unknown",
+    "game_clock": "unknown(记分牌右侧黑框'25'疑似剩余25秒,低置信)",
+    "score": "unknown(CLEMSON与Pitt队名可见,比分被字幕遮挡)",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "PITT",
+    "handler": "out_1",
+    "side": "left_wing"
+  },
+  "formation": {
+    "offense": "unknown(左翼持球+弱侧跑动)",
+    "defense": "man(对位contain)"
+  },
+  "players": [
+    {"id": "out_1", "team": "PITT", "zone": "left_wing", "action": "持球单打", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "CLEM", "zone": "left_wing", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "CLEM_5", "team": "CLEM", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "PITT", "zone": "paint", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "CLEM", "zone": "elbow_low", "action": "卡位", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "PITT", "zone": "right_corner", "action": "外弹", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "zone": "left_wing",
+    "with_player": "out_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "持球人左翼对位,Clemson防守人采取contain后撤站位,中路与右侧存在轮转空当",
+      "gravity_hint": "持球人牵制一名防守人,油漆区防守基本保位未收缩",
+      "contest": "tight"
+    },
+    "F3_hint": {
+      "phase": "half_offense",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown"
+    }
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_2"],
+    "space_creator": ["out_1"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "Pitt(白)左翼持球面对Clemson(橙)对位防守人,防守人保持'contain'站位:护住球-篮连线后撤防突破,队友保位不协防;白方一人正穿越禁区跑动,字幕'被选择最多的防守策略是我称之为contain的coverage'",
+    "alternatives": [
+      {"option": "isolation", "probability": 0.35}
+    ],
+    "why": "contain以保护篮筐为先,用站位引导持球人向侧翼运球,避免协防带来的轮转风险",
+    "counterfactual": "若对位人改为激进上抢,左翼突破线打开,弱侧底角与油漆区将出现协防后轮转不到的空位"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

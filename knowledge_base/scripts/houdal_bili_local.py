@@ -7,6 +7,9 @@ OSS: kb/houdal_bili/<bvid>/ ; manifest: processed/houdal_bili/houdal_bili_manife
 import os, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from bili_up_pipeline import extract_frames, get_model, mk_session, view_meta  # 含 torch lib PATH 环境
+os.environ.setdefault("ASR_SEG_DIR", r"D:\Desktop\NBA AWS\videos\houdal_bili_tmp")
+os.environ.setdefault("HF_YT_ASR_ROOT", r"D:\Desktop\NBA AWS\knowledge_base\models\hf")
+from yt_asr_server import asr_wav  # (wav, lang) 签名; seg/模型目录已按本地环境变量落位
 
 import json, time, shutil, subprocess, zipfile, argparse, datetime, wave
 from common import ROOT, PROC, log, save_md
@@ -28,7 +31,17 @@ def search_pool():
     """搜索结果页 SSR HTML 提 BV 号(bilisearch API 412 时的已验证绕法)"""
     seen = set(SEEN_F.read_text(encoding="utf-8").split()) if SEEN_F.exists() else set()
     from wbi_bili_search import Bili, search_videos
-    b = Bili()
+    b = None
+    for att in range(4):
+        try:
+            b = Bili()
+            break
+        except Exception as e:
+            log(f"[bili init retry {att+1}/4] {repr(e)[:60]}")
+            time.sleep(15)
+    if b is None:
+        log("[search] Bili init failed, exit")
+        return []
     pool = {}
     for q in QUERIES:
         items = search_videos(b, q, pages=2)
@@ -172,6 +185,19 @@ def main():
     b = get_bucket()
     s, hdr = mk_session()
     pool = search_pool()
+    # 丢失件补救: manifest 里 align-fail(已下载后被删)的 bvid 强制并回队列
+    if MANIFEST.exists():
+        in_pool = {x["id"] for x in pool}
+        n_retry = 0
+        for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if r.get("align_status") == "fail" and not r.get("status") and r["id"] not in in_pool:
+                pool.append({"id": r["id"], "title": r.get("title", ""), "duration": 0, "query": "manifest_retry"})
+                n_retry += 1
+        log(f"[manifest-retry] +{n_retry}")
     log(f"[queue] {len(pool)} max={a.max or 'ALL'}")
     n = 0
     for item in pool:

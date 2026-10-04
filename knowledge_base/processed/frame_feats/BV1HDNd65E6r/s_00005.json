@@ -1,0 +1,63 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1HDNd65E6r",
+  "frame": "s_00005.jpg",
+  "t": "70.72s",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "1st Half",
+    "game_clock": "16:27(低置信,记分牌部分被字幕遮挡)",
+    "score": "TEN 4 - GON ?(GON分数被字幕遮挡)",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "TEN",
+    "handler": "out_1",
+    "side": "left_wing"
+  },
+  "formation": {
+    "offense": "unknown(左翼持球+多点落位)",
+    "defense": "man(白方收缩油漆区协防)"
+  },
+  "players": [
+    {"id": "out_1", "team": "TEN", "zone": "left_wing", "action": "持球单打", "pressure": "tight", "visible": true},
+    {"id": "GON_3", "team": "GON", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "GON", "zone": "elbow_low", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "GON", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "TEN", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "TEN", "zone": "right_corner", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_6", "team": "GON", "zone": "left_corner", "action": "协同防守", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "zone": "left_wing",
+    "with_player": "out_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "白色防线收缩油漆区,左翼持球人与右底角之间形成大片横向联动空间",
+      "gravity_hint": "白方内线多人聚集禁区,协防引力明显偏向油漆区",
+      "contest": "unknown"
+    },
+    "F3_hint": {
+      "phase": "half_offense",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown"
+    }
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_1", "GON_3"],
+    "space_creator": ["out_1"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "Tennessee(橙)左翼持球,Gonzaga(白)内线球员(3号)离开对位上提协防、抬手做出'cupping'姿态封堵持球人,字幕原话'他可以过来帮忙防守持球人,这个动作叫做cupping'",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.25}
+    ],
+    "why": "协防者以cupping姿态短暂放弃对位,既压缩持球人空间又保留回位距离,是帮助防守的入门动作",
+    "counterfactual": "若Tennessee在协防合拢前横传右底角,被放弃的对位人将留下底角空位出手机会"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

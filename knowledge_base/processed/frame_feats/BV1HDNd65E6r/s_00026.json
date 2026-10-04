@@ -1,0 +1,63 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1HDNd65E6r",
+  "frame": "s_00026.jpg",
+  "t": "401.12s",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "unknown",
+    "game_clock": "unknown(记分牌黑框'17'疑似剩余17秒;篮架LED疑似1:35,均低置信)",
+    "score": "unknown(CLEMSON与Pitt队名可见,比分被字幕遮挡,CLEM分数尾部疑似6)",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "CLEM",
+    "handler": "CLEM_17",
+    "side": "elbow_high"
+  },
+  "formation": {
+    "offense": "elbow_post(肘区持球+左低位要位)",
+    "defense": "man(保守保位,不激进协防)"
+  },
+  "players": [
+    {"id": "CLEM_17", "team": "CLEM", "zone": "elbow_high", "action": "持球单打", "pressure": "tight", "visible": true},
+    {"id": "out_1", "team": "CLEM", "zone": "elbow_low", "action": "卡位", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "PITT", "zone": "elbow_low", "action": "卡位", "pressure": "tight", "visible": true},
+    {"id": "out_3", "team": "PITT", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "PITT", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "CLEM", "zone": "right_wing", "action": "外弹", "pressure": "open", "visible": true},
+    {"id": "out_6", "team": "PITT", "zone": "right_wing", "action": "协同防守", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "zone": "elbow_high",
+    "with_player": "CLEM_17"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "肘区持球+左低位要位,右侧两人在位;Pitt白色防线整体保位未收缩,禁区附近有协防人蹲守",
+      "gravity_hint": "左低位卡位吸引绕前注意力,肘区持球人可直塞或摆渡转移",
+      "contest": "tight"
+    },
+    "F3_hint": {
+      "phase": "half_offense",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown"
+    }
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_2", "out_3"],
+    "space_creator": ["out_1"],
+    "gravity_creator": ["CLEM_17"],
+    "actual_action": "FOX体育转播Pitt(白)主场对Clemson(橙):CLEM 17号肘区持球,左低位队友向篮下要位,Pitt按'更保守的方式'(字幕原话this is the more conservative route)人盯人保位,未采取激进协防或上抢",
+    "alternatives": [
+      {"option": "isolation", "probability": 0.3}
+    ],
+    "why": "保守route强调守住球-篮连线与保位,宁可放低位接球也不暴露协防后的轮转漏洞",
+    "counterfactual": "若Pitt改为激进绕前抢断,肘区高吊与底线后门空切将同时打开"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

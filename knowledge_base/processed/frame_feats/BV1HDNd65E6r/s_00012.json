@@ -1,0 +1,63 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "BV1HDNd65E6r",
+  "frame": "s_00012.jpg",
+  "t": "151.0s",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "unknown",
+    "game_clock": "13:4x(低置信,被字幕部分遮挡)",
+    "score": "IOWA ST 4 - UCON ?(UCON分数被字幕遮挡)",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "ISU",
+    "handler": "ISU_3",
+    "side": "paint"
+  },
+  "formation": {
+    "offense": "unknown(ISU左路持球突入)",
+    "defense": "man+help(UCON包夹收缩)"
+  },
+  "players": [
+    {"id": "ISU_3", "team": "ISU", "zone": "paint", "action": "持球单打", "pressure": "double", "visible": true},
+    {"id": "UCON_35", "team": "UCON", "zone": "paint", "action": "协同防守", "pressure": "double", "visible": true},
+    {"id": "out_1", "team": "UCON", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "UCON", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "ISU_11", "team": "ISU", "zone": "right_wing", "action": "外弹", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "UCON", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "ISU", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "ISU_3"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "ISU持球人被逼向左侧禁区,双人合围中;右侧翼ISU 11号外线存在接应空位",
+      "gravity_hint": "UCON双人包夹持球人,防守引力集中于左禁区",
+      "contest": "double"
+    },
+    "F3_hint": {
+      "phase": "half_offense",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "low(被包夹状态下出手质量低,需出球)"
+    }
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["ISU_3", "UCON_35"],
+    "space_creator": [],
+    "gravity_creator": ["ISU_3"],
+    "actual_action": "Phil Knight邀请赛决赛,Iowa State(白)3号左路持球突破进入禁区,UConn(深)35号贴身+另一人收缩形成双人包夹,白方11号右翼拉开待接;字幕'防守回合中需要做的最后一件事,也可以说是最重要的'",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.3}
+    ],
+    "why": "持球人深入禁区吸引协防后,包夹迫使其出球,是防守回合收尾(完成抢断/逼失误)的关键环节",
+    "counterfactual": "若ISU 3号在包夹合拢前横传右翼,ISU 11号将获得大空位出手,包夹反成漏人"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}
