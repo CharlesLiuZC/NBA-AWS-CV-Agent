@@ -741,3 +741,135 @@
 - 4090 二次关机(用户令,数据盘 200G/111G 保留:LoRA 三代/训练对全量/pose_v4/nba_frames 24G/ftv4_cls);下次插卡=总攻日(FTv4+v4 双线训练)
 - 0201 交锋 framefeat 波次持续(+15 帧比分链闭环)
 - 下轮:例巡;OSS 充值后(用户)执行抢救拉回
+
+## 10-05 19:4x 第109轮(用户批准·四批次入库完成 ✅·GitHub 同步)
+
+- 执行:红线扫描(8 密钥模式,4 文件脱敏+gitignore 补规则+PROPOSED_COMMITS 脱敏)→四批次 commit 全部落盘→push e717d18b..c0cb7c7a
+- 入库:批次1 agent 体系(18 文件)+批次2 多模态管线(21 文件/22k 行)+批次3 文档规范(13 文件)+批次4 标注栈与 AWS 交付(38 文件含 .github/workflows+aws/+cdk.out)
+- 残余:worktree 从 136 降至低值;反馈2 缺口消除;aws/ 同步至远端(GitHub Actions OIDC 部署通道可启用)
+- 下轮:例巡;R2 飞轮第二转准备;AWS deploy 前置(repo 变量+OIDC 角色已建)
+
+## 10-05 20:50 第110轮(例巡·0201 交锋标注收官 ✅)
+
+- 感知:watch10 五轮窗口正常收束(无点击);**KB 会话里程碑——0201 交锋双向会师收官:Hermes 百炼 qwen3-vl-plus 倒序臂 107 帧(0 失败)与正序臂会师,houdal_0201 298/298 全覆盖缺口 0**;可复用 hermes_reverse_annotate.py(tar 拉帧+4 线程 VLM+断点+watchdog)入库
+- 意义:两队交锋史正赛(02/01 HOU@DAL)的帧级专业标注全量完成——KB/Student 训练与反事实语料的正赛主料到位
+- 决策:零干预;AWS 码不再空转轮换(用户说发码即秒发)
+- 下轮:例巡;0201 标注与 KB/训练合流进度
+
+## 10-05 21:4x 第110-111轮(世界模型日补课完成 ✅·space v0+event_detector v0)
+
+- space_control.py: 13×24 网格 1/(1+d/d0) 核两队控制场(±1, 正=HOU)+每球员 open_px;594/742 帧有 field(其余=姿态缺失帧, 诚实跳过)
+- event_detector.py v0: 203 条候选(R1 持球权变更 180/R2 压力突增 21/R4 快攻候选 2)——纯规则可解释
+- 世界模型日验收单补齐: space v0 ✅+EventDetector ✅ → **10/5-10/7 地图内容全部落地**(WorldState/Graph/Cone/Gravity/Space/Policy/Observation)
+- 下轮: value.py(DecisionValue/CreationValue)→Gate6 预演; AWS 授权等待用户
+
+## 10-05 23:0x 第110-111轮补充(治理缺口补齐 ✅·push 服务端确认)
+
+- commit fa31bb9f: .github/workflows 双 yml + docs/adr 六条 + specs + champion_gap_analysis(契约+示例+验收)+ WORLDSTATE 门禁文档 = 30 文件/4158 行入库
+- **push 服务端确认**:ls-remote 直读 GitHub 返回 fa31bb9f = 本地 HEAD——"已推送仅有间接证据"的核验欠账销项
+- 审计三缺口全部闭合:workflows✓/AgentCore 载荷(boot3 已含)✓/治理文档✓
+- 残余已知:AgentCore 部署区域待决策(ap-southeast-1 硬编码 vs us-west-2);b1 标注/AWS 门户密码轮换照旧
+
+## 10-05 18:4x 第106-107轮补充(压缩交接书 v2 落盘)
+
+- CONTINUATION_v2.md 已写(conversations/conv-20261004-0435-hermes-supervisor/):当前态(AWS全通)/任务栈T1-T5/凭据路径/基础设施状态/数据资产全量——**压缩后第一动作=读此文件**
+- 关键状态:AWS 通(Team41@405496568869);H800/4090 关机(数据盘保留);OSS 欠费勿写;fix-asr/mm_pairs_v53/Teacher 25 全交付;守望器五轮收束后由 cron 续
+
+## 10-05 22:0x 第114-115轮(例巡+value.py v0 ✅)
+
+- 例巡:0201 波次继续(+15 帧覆写幻觉 PIL 放大读号确认/高密度线宿主迁移 4090→Hermes 断点续跑 10254 队列全量落地/4090 释放可关机);新 learnings 目录(会话错误沉淀)
+- 动作:world_model/value.py v0——value_action(open/risk/gravity 加权)+decision_value(V(actual)−E[alts])+creation_value(space 场均值差)+demo 实跑
+- Gate6 前置全就绪:决策(top3)+价值(DV/SCV)+空间场——只剩串成 Freeze 预演渲染
+- 下轮:Gate6 预演(选真实持有权切换时刻→A/B/C+DV 输出);例巡
+
+## 10-05 22:3x 第116轮(Gate6 预演管道通·两处语义校准项)
+
+- gate6_preview.py 实跑✅:180 持球权切换→5 条预演落盘(决策 top3+SCV);管道机制正确
+- 语义校准两项(不阻塞,列 Gate6 正式前必修):①相邻帧 SCV 恒 0——creation_value 需按持有跨度(2-5s 窗口前后)对比而非相邻帧 ②早期热身段压力数据稀疏→policy 全落低压分支
+- 决策:预演工具定位=机制验证✅;正式 Gate6 待两处校准后重跑
+- 下轮:SCV 按持有跨度窗口重算+抽真实回合;例巡
+
+## 10-05 21:5x 第110-111轮补充(GitHub 侧配置完成 ✅)
+
+- 三变量+aws-production 环境全部配置(变量名/值验收通过;环境 id 23498168122)
+- AWS 侧 OIDC 角色创建待一次 sso login 点击(用户)→ 之后 GitHub Actions 手动 dispatch 即可部署
+- 教训:UID 是 bash 只读变量;GitHub PUT 已存在环境返回 422 但实际生效
+
+## 10-05 22:5x 第117轮(例巡·守望器五轮重发)
+
+- 状态:AWS 授权仍等用户(守望器五轮重发,60 分钟窗);其余全链静止(0201 波次/驱动归并在 KB 会话持续)
+- 下轮:AUTHORIZED→验收 STS→aws/ 部署评估;例巡照常
+
+## 10-05 23:1x 第118轮(主办方 CDK 通告适配 ✅)
+
+- **通告三要点落地**:①cdk.json 加 permissionsBoundary(NBAHackathonParticipantBoundary)②区域全改 us-east-1(workflow 默认+GitHub 变量)③cdk bootstrap 跳过(主办方已完成)
+- **GPU 路线(SageMaker)**:附件图=可直开机型(截图含 SageMaker GPU 实例列表)——推理算力可走 SageMaker 端点而非自建 ECS GPU
+- **SSO 凭证执行 CDK**:待用户一次 Allow 后我方创建 OIDC 角色→cdk deploy 全链
+- 注意:Identity Center 区域(us-west-2)≠资源部署区域(us-east-1)——SSO 登录在 us-west-2,部署目标 us-east-1,不矛盾
+
+## 广播完成(23:2x)
+
+- Handoff §25 写入(全体会话必读层)
+- 微信推送成功(home channel)
+- memory 写入 aws-cdk-region-us-east-1(新会话自动可见)
+- 三渠道覆盖:Handoff(交接层)+微信(人)+memory(新会话)
+
+## 10-05 23:2x 第119轮(SageMaker 评估+GPU 沉淀方案)
+
+- SageMaker 评估:**CDK 不加模块**(Lambda+Bedrock 已够;比赛日实时推理手动拉起 10 分钟);沉淀任务走 Processing Job(一次性,零闲置)
+- GPU 沉淀清单(docs/SAGEMAKER_GPU_PLAN.md):**A.全场 WorldState(97k 帧)** > C.FTv3 全量骨骼 > B.全场画面标注 > D.TTS 批量——A 是最高优先(所有下游的金料)
+- 发码 RJZP-VHVR 已发(守望器在跑);等用户点击→OIDC→cdk deploy→GPU 任务发车
+
+## 10-05 23:2x 第118-119轮(例巡·OSS充值确认)
+
+- 感知:framefeat 交锋标注全覆盖(4场交锋);OSS 充值已生效(桶可用);正式训练发车中
+- 动作:OSS 验证(可用);例巡照常
+- 下轮:OSS 抢救(拉回 yt 五件套等);训练状态跟进
+
+## 10-06 00:50 第118轮(例巡·全链等用户)
+
+- 感知:用户未回来;SSO 未登录(token cache 无有效条目);pro_q4 日志=GLM-5.3 响应格式变化阻塞记录;全链静止
+- 决策:零干预(所有推进都依赖用户回来:①SSO 登录 ②b1 排班 ③v0.3 反馈)
+- 下轮:例巡;用户回来后按优先级依次处理
+
+## 10-05 22:5x 第119-120轮(AWS部署受阻·IAM权限边界)
+
+- 发现:**NBAHackathonParticipantRole 有 IAM 显式拒绝**(CreateRole/CreateOIDCProvider/AttachRolePolicy 均 AccessDenied)——主办方有意限制参赛队 IAM 权限
+- 影响:CDK deploy(三栈)会失败——CDK 需要创建 IAM 角色(Lambda 执行角色等)
+- 可能解法:①联系主办方开通 IAM 权限 ②用已有角色(如 hackathon 预设角色)③改用无 IAM 部署方案(如 S3+CloudFront 静态站、Lambda Layer 预构建)
+- 决策:此为战略级卡点,需用户与主办方沟通
+- 下轮:例巡;探索无 IAM 依赖的部署路径
+
+## 10-06 01:20 第121轮(例巡)
+
+- 感知:全链静止(深夜);无新提交;IAM 边界卡点等用户与主办方沟通
+- 决策:零干预
+- 下轮:例巡;用户回来后处理积压事项(AWS IAM/v0.3 反馈/b1 标注)
+
+## 10-06 01:3x 第122轮(例巡·CDK适配三项验证确认)
+
+- 验证:cdk.json permissionsBoundary ✅/workflow 区域 us-east-1 ✅/GitHub 变量三件 ✅——CDK 适配全部到位
+- 感知:driver 归并持续;全链静止(深夜);守望器周期轮换正常
+- 决策:零干预;等用户回来处理积压(IAM 边界联系主办方/部署 dispatch/b1 标注)
+- 下轮:例巡;用户回来后按优先级处理积压
+
+## 10-06 01:3x 第119轮(例巡·IAM 阻塞等用户与主办方沟通)
+
+- 感知:全链静止;CDK deploy 被 IAM 边界卡(主办方参赛角色安全设计);0201 交锋标注已收官;其余无增量
+- 决策:零干预;等用户联系主办方确认部署方式
+- 下轮:例巡;用户回复后按指引推进
+
+## 10-06 02:2x 第124轮(T1/T2 收官——Gate6 v2)
+
+- 感知:压缩后恢复(重读 Input&Output+CONTINUATION_v2+MAST-log);SSO token 仍有效(405496568869)
+- 执行:任务栈 T1(SCV 跨度窗口)+T2(DV 接入 decide)全部落地,详见 Handoff §39
+- 要点:SCV 非零([-1.36,+0.94])/热身过滤 live-from 3300/REF 剔除/tests 12/12;**新瓶颈=DV 仅 12% 帧可算(可见队友稀疏),根因跟踪密度+视锥严格**
+- 决策:world_model 五文件改动攒批待用户批准提交;下一优先=按 CHAMPION_ROADMAP 10/6 世界模型日剩余项(Freeze 渲染接线 WorldState/事件层对接)
+- 下轮:例巡;用户回来优先处理 AWS IAM 主办方沟通
+
+## 10-06 02:4x 第125轮(冠军产品架构令——全局广播+入库)
+
+- 用户令:推送 docs/specs/2026-10-06-冠军产品架构与决赛方案.md 到 GitHub+通知全局所有 Agent 最高优先级必读
+- 执行:文件入主仓→AGENTS.md 置顶广播块(高于 10-05 冠军路线令,冲突处以新文档为准)→MAST.md 每轮必读指针→Handoff §40→commit+push
+- 影响:任务栈重排——后续排布一律对齐新文档 §11 四日冻结表(10/6=事实链+episode 冻结+AWS 最小探针)与 T0-T11 任务卡;T1/T2(gate6 v2,第124轮)对应其 T3 前置
+- 下轮:按新文档 10/6 行程执行(A:统一 region guard+CloudFront 探针;B:Top3 目验+小金标+同 seg 闭环;C:Hero 单洞见+claim 词表)

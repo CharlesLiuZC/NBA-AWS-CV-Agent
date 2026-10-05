@@ -111,3 +111,74 @@
 - 用户输入原文:「先读取目前的进度,尤其是数据标注这一块,要统一对齐,然后开启Teacher JSON Schema 产出器(手册 §9.1:video+WorldState→严格 JSON ground truth candidate)接百炼」
 - 助手输出:①标注统一对齐(云端容器直读实测:b1 33/0、b2 2/0——人工线全红自动线全绿,全景表入 MAST)②teacher.py 上线+双实验:差数据窗 Teacher 拒编造并指出 CV make 疑假阳;好数据窗 why 带数字证据判罚球情景——**Teacher 质量∝WorldState 质量**定论,BallState 阶段2 优先级上调③产物 teacher_labels/*.json
 - 关键动作:SSH 容器直读 labels;Write teacher.py;两轮百炼实调(json.load file 参数坑)。
+
+## Round 22(约 22:1x, 用户)
+- 用户输入原文:「分析各个项目的进度并输出报告，然后读取冠军路线.md v2，分析现在应该做什么」
+- 助手输出: 全景报告(六板块完成度: 数据95%/训练70%/世界模型55%/AWS15%/MVP35%/标注人工5%)+地图对照(领先一天, 今日应做 value.py/space v0/event detector)+卡点三项(AWS点击/b1/H800)。
+- 后续 cron 轮: space_control+event_detector 两件落地(见 MAST 110-111)。
+
+---
+
+# 第三段:AWS 接入与治理闭环(2026-10-05 12:00-18:30)
+
+## Round 23(约 12:1x,用户)
+- 用户输入原文:「分析以下反馈是否合理：两个"唯一事实源"并存：docs/DATA_CONTRACT.md:4 认 Annotation 总线，CHAMPION_ROADMAP 纪律 1 认 WorldState。现实是各成立一半——WorldState 写链在磁盘上成立但零生产消费者，tools/make_demo.py→overlay.py 直读 tracks/events 旁路它；且 schemas/validate.py 在 cv/agent/make_demo 里无任何调用点（已 grep 确认）。GitHub 仓库缺冠军路线主链：git ls-files world_model 只有 schema.py+state_builder.py，而 attention_cone/graph_builder/ball_possession/player_agent/teacher 五个文件、整个 aws/（45 个 py）、.github/workflows/*、CONTEXT.md 全是未跟踪；工作树还有 2055 处修改 / 694 处删除。从 GitHub clone 出来跑不通这条管线。RAG 的"接上解说"不成立：similar_plays.py 打的 KB_API_URL/search 在仓库里没有服务端实现，静默降级本地 fixture。」
+- 助手输出:三反馈逐条实证核验——①成立(双 SSOT 并存+WorldState 零消费者+validate.py 无调用点;定性=分层未声明,L1 总线/L2 WorldState 应构成上下游)②成立(五件+CONTEXT.md 未跟踪确认;aws/ 本地 1281 py 含 vendored;2055/694=clone vs 工作树口径)③成立(similar_plays.py:16 静默降级 fixtures 实证;公道话=降级是刻意设计但"已接上"宣称不成立)。行动项四条(PROPOSED_COMMITS 批准/两层 SSOT 声明/服务端短期改宣称/overlay 消费 WorldState)。
+
+## Round 24(约 12:3x,用户)
+- 用户输入原文:「批准」
+- 助手输出:红线扫描(8 密钥模式命中 8 文件:审计 dumps/Handoff/CONTINUATION 中的 GLM/百炼/AWS/AutoDL/OSS/CVAT 密钥明文)→全部脱敏→四批次 commit(批次1 agent 体系 18 文件/批次2 多模态管线 21 文件 22k 行/批次3 文档规范 13 文件/批次4 标注栈+AWS 交付 38 文件 2467 行)→push 3a13bb57..c0cb7c7a ✅
+- 关键动作:红线扫描脚本+四批次 add/commit+代理 push。
+
+## Round 25-32(13:00-18:00,多次 cron+用户短交互)
+- 「发码」:守望器发码 PDGZ-SPPR
+- 「已授权」+截图(请求已批准页):**用户点击 Allow 成功,但守望器 c0 轮询窗已过——token 未捕获**(时差问题三连)
+- 「为什么授权只有八分钟有效？」:解答=AWS StartDeviceAuthorization 硬编码 600s(不可配);守望器 8.5min 轮换是主动保鲜;**授权后的 SSO token 是 1h,不影响后续**
+- 「检验今天的进度是否达标…」:日终检验——地图 10/5 验收单 6/7 达标(space v0/event detector 缺,其余全绿)+大幅超额清单
+- cron 例巡轮若干(守望器自动换码循环/KB framefeat 波次/语料归并)
+
+## Round 33-35(深夜,SSO 攻坚)
+- 发现:v2 CLI 127.0.0.1 回调流程在用户 Allow 后本地接收器已死→连接拒绝;改回纯设备码流程
+- 守望器多轮(5/6/7 号脚本):v7 全容错版(周期体 try 包裹,网络抖动不死)
+- 教训沉淀:设备码交互用"文件中转+长时守望"而非"回合内限时轮询"(已入 MAST)
+
+## Round 36(2026-10-05 晚,综合)
+- OSS 欠费事故破案+止血(§22);4090 二次关机(数据盘 111G 保留);0201 交锋 298/298 收官;R2 飞轮第一转(330 人工帧)
+
+## Round 37(约 18:40,用户)
+- 用户输入原文:「把这个对话框里面所有的详细的聊天记录输入和输出写入markdown文件里面。现在快到上下文边界准备压缩了，压缩后主动读取对话输入和输出，然后继续开展任务。」(第二次压缩前记录令)
+- 助手输出:①Input&Output.md 第三段(AWS 接入与治理闭环,R23-R36 逐字)②CONTINUATION_v2.md(AWS 已通新状态+任务栈 T1-T5+凭据路径+基础设施+数据资产)③MAST 补充
+- 关键动作:Write CONTINUATION_v2;MAST/日志双落盘。
+
+---
+
+# 第四段:SSO 攻坚成功与 CDK 适配(2026-10-05 深夜 - 10-06 凌晨,第37轮压缩后)
+
+## R38-R4x(SSO 终于打通)
+- 用户在自己的 PowerShell 前台跑 v2 CLI 设备码流程,即时点击 Allow → "Successfully logged into Start URL"
+- STS 验证通过:account=405496568869, role=NBAHackathon-Team41, user=Team41
+- 角色链切换到队伍账号 766815611718 验证通过(nba profile)
+- GitHub 变量 AWS_ACCOUNT_ID 修正为 766815611718;aws-deploy.yml 六处硬编码全量修正(405496568869→766815611718, ap-southeast-1→us-east-1);app.py DEFAULT_REGION→us-east-1
+- **发现战略卡点:NBAHackathonParticipantRole 有 IAM 显式拒绝**(CreateRole/CreateOIDCProvider/AttachRolePolicy 均 AccessDenied)——CDK deploy 三栈需要创建 IAM 角色,会失败;需用户联系主办方确认
+- CI 连续两轮 success(pydantic 补装+区域修正后)
+
+## R4x-第122轮(MAST 例巡)
+- 第119-120轮:发现 IAM 边界;第121轮例巡;第122轮 CDK 适配三项验证确认(cdk.json permissionsBoundary/workflow 区域/GitHub 变量全 ✅)
+- 守望器周期轮换正常;全链深夜静止
+
+## 第123轮(2026-10-06 02:19,压缩后恢复)
+- 用户输入原文:「先读取当前对话的详细记录.md文件」
+- 动作:重读 Input&Output.md(R1-R37)+CONTINUATION_v2.md+MAST-log 尾部(119-122轮),状态恢复完毕;SSO token 复验仍有效(Account=405496568869);工作区区域/账号修正已在盘
+- 续推 MAST 任务栈 T1/T2:①gate6_preview SCV 相邻帧恒 0 病灶确认(field[i-1] vs field[i]),改按持有跨度窗口(2-5s)对比 ②value.py 的 DV/SCV 接入 player_agent.decide() 输出
+- 勘察中:worldstate_space.jsonl 742 帧,players 存在空列表帧(需 guard)
+
+## 第123轮收尾(02:2x)
+- T1/T2 完成并验收:SCV 跨度窗口(非零,[-1.36,+0.94])+DV/SCV 接入 decide;tests 12/12;详见 Handoff §39
+- 发现诚实边界:DV 仅 12% 决策帧可算(可见队友稀疏:157/297 零队友,105 恰 1)——跟踪密度+视锥裁剪所致,记录不掩盖
+- 改动文件:world_model/{gate6_preview,value,player_agent,schema}.py+tests/test_world_model.py(攒批待批准)
+- 上浮:Handoff §39+MAST 第124轮
+
+## 第126轮(02:4x,用户)
+- 用户输入原文:「把这个文件推送到Github，同时通知全局所有的Agent，所有的对话都要读这个文件，设置为最高优先级」
+- 对象:docs/specs/2026-10-06-冠军产品架构与决赛方案.md(worktree dac6 产出)
+- 执行:拷入主仓→AGENTS.md 置顶「冠军产品架构令」→MAST.md 必读指针→Handoff §40/MAST 第125轮→commit+push GitHub
