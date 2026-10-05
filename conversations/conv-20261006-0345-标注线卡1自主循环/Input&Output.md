@@ -22,3 +22,8 @@
 **Round 3 候选目验材料包**：gate6_preview top5 → candidates.json（t/holder/scv/best_pass/窗口）+ 65 帧本地(21MB 未入 git)+README 目验操作指引；**断点=episode 冻结需 B+C 人工目验**（唤醒条件=目验完成）。
 
 **记录**：GATEREPORT.md 三节（R1 进行中/R2 双绿/R3 材料包）+ DISPATCH 卡1/卡3 状态行回写。
+
+## Round 1 验收回填（03:5x）— PASS
+- 复核臂完成: 224/224 唯一 flagged 100% 覆盖（193+31，flagged 条目数 352 含同帧多违规）
+- 应用修正 224 帧逐帧 JSON（game/possession/material_type + confidence，`_review` 标记）
+- 复跑验证器: **sample 311→83 (0.8%)、12-07 41→5 (2.0%)**——预注册验收线（≥95% 覆盖 + 显著下降）双 PASS
