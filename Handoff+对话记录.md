@@ -1161,3 +1161,11 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - 待 Owner 引用: T4(claim ledger)/T9(E2E)认领后请以本表为撤回测试规格基线。下一断点=A-5(陌生片×2)。
 
 **§47 训练/解说语音 Agent 自迭代 R3（10-06 :25 cron，轻轮询）**：4090 仍关机（P0-C 排队）。本轮价值项：**22 变体全量 TTS 真波形时长表**（`eval/results/hero_variant_durations.json`，4.0-10.4s：不足类最短/开放关闭教学版最长）+ **预算选句器 pick_by_budget()**（导演侧按剩余时长选变体，longest=信息最密/shortest=赶时间保底）→ 累计 **19/19 PASS**。与标注线 A-4 撤回规格表对齐核对：hero/withdraw.py 语义完全覆盖 M1-M6（M2/M3/M6=SEVERE 静默、M4=降级句、M1/M5=重渲 indeterminate）。坑：`from pathlib import _Path` 笔误（应为 `as _Path`）且 pipe tail 掩盖 traceback——以后崩在尾部的测试要落文件看全量。
+
+## 47. A-5 陌生片×2 manifest 冻结（2026-10-06 05:2x，automation-98be3f38 第5轮）
+- 探针 6 帧定位(4200=节间演播室/6400-6900=中场, 避开)→UNSEEN_A=[4960,4984](Q2 7:19→6:56 时钟单调无切镜, HOU 37→40 三分, **eligible** high)+UNSEEN_B=[7050,7074](Q3 初, 两处切镜判直播换机位但跨切时钟不可核, **degraded** mid)——V5 要求的 eligible/degraded 双报告路径已被覆盖, abstain 片未备不阻塞。
+- `artifacts/gold/unseen/{UNSEEN_A,UNSEEN_B}/manifest.json`(span+切镜表+SHA 与 T0 一致+未手调声明+与黄金回合不重叠+人工确认留白)+index.json; `tools/gold/validate_unseen.py` → **PASS 20 checks EXIT=0**。
+- 待人工: 两片 human_confirmation 签名; T9 Owner 换料时由 RunBundle 按 span 切片。下一断点=A-6(V7 数字守门集)。
+
+**§39 AOCI 认知索引首建完成 aligned（2026-10-06 05:5x，conv-20261006-aoci-code-install）**：**365/393 受管对象全部有正式 FRAS Entry**（26 skipped=空/超大件按设计免条目），index 26,195 tokens（预算 13%），`aoci_maintain=applied/aligned`（composite 0f146d88…），verify 结构有效。16 批次创作+11 次 observe 复核全部走 MCP 治理链。**新纪律（已由 AGENTS.md aoci 区块自动生效）**：各会话收尾时调一次 `aoci_maintain` 顺手维护漂移条目（本仓并行会话多，漂移常态）；新会话可用 `aoci_search`/面板 http://127.0.0.1:63772/ 局部消费认知。**坑**：ZCode MCP 30s 超时下 overview 全量加载不可行（需调 chunk_tokens），write_conflict=热文件被并行会话追加→重铸快照立即重提即可。二进制 `D:\tools\aoci\aoci.exe`（rc18）。
+**§43-2 审计Round7（05:4x）**：卡3两交付（Hero变体库+时长表/预算选句器）增量红线扫描零违例（零硬编码名/零构造数字/零概率官方）；hero 套件亲跑 19/19 PASS exit=0（注：agent/tests/ 为自带 runner 约定，直接 pytest 收集=0，已记台账防误读）；基线 t0 MATCH + pytest tests/ 35p+1 known skip。触发门无变化（攒批/T1冻结/T3）。台账§5已更新。

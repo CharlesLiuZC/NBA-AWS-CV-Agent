@@ -18,7 +18,7 @@
 - **标注纪律(新)**:每条标注标 O观测/D派生/S情景/F官方 四类之一;**unknown 诚实标注不猜**(身份不明=轨迹号/角色名,绝不猜球员名);球在空中/手中不标地面坐标;沿用 `tools/viz_ref/ANALYSIS_②` 七条红线+统一色板+JSON Schema v1.0。
 - **降级为支撑项**:b1/b2 骑缝审阅、task10 边界余量——让位于 T1,空闲时段再做。
 - **验收**:gold SHA 冻结、同 seg 无 replay、9 时点全覆盖;Gate=V3(身份 precision≥95%/coverage≥80%)。
-- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)。**自主协议窗口 conv-20261006-0345 进展**:validate_gold.py(nba.gold_episode.v0)正反例双验收通过✅;gate6 top5 目验材料包就位(artifacts/gold_prep/ 65帧+candidates.json)✅;复核臂 352 帧跑中;断点=episode 冻结待 B+C 人工目验(材料已备"人来即标")。03:2x conv-20261006-0328 标注自主窗口(automation-98be3f38)接续执行 P0③ 断点=gate6 top5→抽帧目验→Top3 证据卡+episode 冻结(其 ANNOTATION_STACK A-1,验收=verify_episode_manifest.py);SelfPrompt 队列#1 flagged 复核臂归原标注会话,两窗口经 ANNOTATION_STACK+本卡防双跑
+- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)。**自主协议窗口 conv-20261006-0345 进展**:validate_gold.py(nba.gold_episode.v0)正反例双验收通过✅;gate6 top5 目验材料包就位(artifacts/gold_prep/ 65帧+candidates.json)✅;复核臂 352 帧跑中;断点=episode 冻结待 B+C 人工目验(材料已备"人来即标")。03:2x conv-20261006-0328 标注自主窗口(automation-98be3f38)接续执行 P0③ 断点=gate6 top5→抽帧目验→Top3 证据卡+episode 冻结(其 ANNOTATION_STACK A-1,验收=verify_episode_manifest.py);SelfPrompt 队列#1 flagged 复核臂归原标注会话,两窗口经 ANNOTATION_STACK+本卡防双跑; **A-1 已 done(03:5x)**: episode_houdal_0201 冻结 [3294.5,3317.0] DAL被断→HOU快攻make+反例子窗, verify_episode_manifest.py PASS 10/10, 7 名独立目验跨轮一致; gate6 top5 中 cand1/cand5 实证为死球回放包(管线球权判反)——B 线 gate6 v2 攒批获批后建议重跑输出全量开关行补备选; 下一断点=A-2 小金标包
 
 ## 卡2 · 知识库/RAG Agent → T7 Official Adapter + C 线词表(A/C 线)
 
@@ -61,7 +61,7 @@
 - **交付**:①`artifacts/audits/GATE_LEDGER.md` 唯一台账(T0-T11×G0-G7×V0-V10×存在/接入/Gate三层状态词,每轮刷新)②红线扫描零容忍(calibrated_probability恒null/官方不冒名/no-bypass/future泄漏/密钥)③T2 no-bypass负例验收、T1小金标抽验、V4/V7/V8见证。
 - **纪律**:只读业务资源;产物只落 artifacts/audits/ 与 docs/audit/;🔴发现立即上浮。
 - 运行合同:`docs/specs/2026-10-06-审计线自主迭代SelfPrompt.md`(每2h自迭代循环 automation-335159ec 已挂)。
-- 状态:✅ 台账v0+Round5红线扫描(🔴xfg_est已上浮);**Round6(03:5x) T2切片1独立复核 PASS**——守卫亲跑exit0(干净5/overlay归T5/新违规0)+pytest 33/33+make_demo:126 import实证+🔴三层钉死闭环确认+±2s as-of确认,三方一致;剩余门控:v2 shadow(攒批待用户批)/overlay归T5/T1小金标抽验(等卡1冻结)/V4见证(等T3) ▢
+- 状态:✅ 台账v0+Round5红线扫描(🔴xfg_est已上浮);**Round6(03:5x) T2切片1独立复核 PASS**——守卫亲跑exit0(干净5/overlay归T5/新违规0)+pytest 33/33+make_demo:126 import实证+🔴三层钉死闭环确认+±2s as-of确认,三方一致;Round7(05:4x)卡3增量扫描零违例+hero 19/19亲跑确认;剩余门控:v2 shadow(攒批待用户批)/overlay归T5/T1小金标抽验(等卡1冻结)/V4见证(等T3) ▢
 
 ---
 
