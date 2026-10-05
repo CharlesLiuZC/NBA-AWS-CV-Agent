@@ -8,19 +8,19 @@
   "shot_clock": "unknown",
   "score": "unknown",
   "source": "vlm_read",
-  "note": "记分牌未清晰显示；画面底部横幅为球员数据（弗拉格 得分30 篮板10 助攻5），非实时比分；回放帧，非实时比赛画面"
+  "note": "低机位(底线)回放镜头, 记分牌不入画; 底部横幅为弗拉格数据条(得分30 篮板10 助攻5), 非当前比分"
  },
- "possession": "HOU（28号申京持球起跳投篮，进攻方向朝篮筐）",
- "formation": "offense: low_post_set；defense: man（28号被2名DAL球员贴身协防，12号与32号分别在左右侧伸手干扰）",
+ "possession": "HOU(白色28号申京在篮下进攻终结瞬间)",
+ "formation": "低机位仅见篮下局部: 申京禁区强攻位, 深色1-2人贴身护框; 外线站位不入画, 完整阵型unknown",
  "players": [
   {
    "id": "HOU_28",
    "team": "HOU",
    "zone": "paint",
    "action": "持球单打",
-   "pressure": "double",
+   "pressure": "tight",
    "visible": true,
-   "desc": "红白球衣#28申京，位于篮下起跳出手，右手持球上篮/抛投"
+   "desc": "白色球衣印SENGUN 28(清晰), 篮下腾空, 右臂完全伸向筐口上方的球(补篮/点篮/勾手终结瞬间), 背对低机位侧身发力"
   },
   {
    "id": "DAL_32",
@@ -29,81 +29,75 @@
    "action": "协同防守",
    "pressure": "tight",
    "visible": true,
-   "desc": "蓝深球衣#32弗拉格，左侧伸手封盖，身体前倾"
+   "desc": "深色浅棕发年轻球员在申京右侧举臂护框干扰, 号码不可见; 依发色/年龄段+横幅主题疑似#32弗拉格(中等置信, 不确认)"
   },
   {
-   "id": "DAL_12",
+   "id": "out_1",
    "team": "DAL",
-   "zone": "paint",
-   "action": "护框",
-   "pressure": "tight",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
    "visible": true,
-   "desc": "蓝深球衣#12（莱夫利），右侧高举手臂干扰，位置贴近申京右肩"
+   "desc": "深色白色头带+络腮胡球员在申京左后贴身, 背号模糊似2x, 可能为#25华盛顿/#21加福德/#13马绍尔(不确认)"
   },
   {
-   "id": "HOU_7",
+   "id": "out_2",
    "team": "HOU",
-   "zone": "left_wing",
-   "action": "无球跑动",
+   "zone": "right_wing",
+   "action": "顺下",
    "pressure": "open",
    "visible": true,
-   "desc": "红白球衣#7（杜兰特），左翼观察，未参与直接对抗"
+   "desc": "白色球员自右侧向篮下移动(冲抢位), 号码不可见"
   },
   {
-   "id": "DAL_out_1",
+   "id": "out_3",
    "team": "DAL",
-   "zone": "right_wing",
-   "action": "退防",
+   "zone": "left_wing",
+   "action": "协同防守",
    "pressure": "open",
    "visible": true,
-   "desc": "蓝深球衣无号码可见球员，右翼后撤步，面向篮筐"
+   "desc": "画面左缘深色球员(局部入画), 号码不可见"
   }
  ],
  "ball": {
-  "zone": "paint",
-  "with_player": "HOU_28"
+  "zone": "paint(筐口上方/篮板下沿)",
+  "with_player": "HOU_28",
+  "state": "in_air(出手/点篮瞬间, 球在筐口上方)"
  },
  "features": {
   "F2_qual": {
-   "space_hint": "左翼#7杜兰特处开阔，但未接应；右侧翼有空位但无人切入",
-   "gravity_hint": "HOU_28申京吸走两人防守（DAL_32与DAL_12）",
+   "space_hint": "篮下1v1+侧后协防局部; 外线空间不入画",
+   "gravity_hint": "申京低位/篮下攻击吸引贴身防守+就近协防人举臂",
    "contest": "tight"
   },
   "F3_hint": {
    "phase": "set_play",
-   "transition": "no"
+   "transition": "no",
+   "note": "低机位为回放机位, 该片段属弗拉格数据横幅叙事段(其参与护框)"
   },
   "F4_qual": {
-   "shot_quality_guess": "contested_mid"
+   "shot_quality_guess": "contested_rim"
   }
  },
  "teacher": {
-  "event": "isolation",
-  "key_players": [
-   "HOU_28",
-   "DAL_32",
-   "DAL_12"
-  ],
-  "space_creator": [
-   "HOU_7"
-  ],
-  "gravity_creator": [
-   "HOU_28"
-  ],
-  "actual_action": "申京低位背身转面框后仰中距离出手，遭弗拉格与莱夫利双人封盖干扰",
+  "event": "offensive_rebound",
+  "key_players": ["HOU_28", "DAL_32"],
+  "space_creator": [],
+  "gravity_creator": ["HOU_28"],
+  "actual_action": "申京篮下腾空单臂伸向筐口上方的球(补篮/强攻终结), 深色年轻球员(疑似弗拉格)举臂垂直护框干扰, 白头带深色球员在其左后卡位; 本帧为低机位回放, 无记分牌可读",
   "alternatives": [
    {
-    "option": "传球左翼杜兰特三分",
-    "probability": 0.3
+    "option": "低位背身强攻终结(非补篮)",
+    "probability": 0.35
    },
    {
-    "option": "假动作后分球底角",
+    "option": "挡拆顺下接球终结",
     "probability": 0.2
    }
   ],
-  "why": "申京已深入油漆区且背身启动完成，选择强投因防守收缩快、出球路线被预判封堵",
-  "counterfactual": "若申京提前1秒分球左翼杜兰特，可能形成wide_open_three"
+  "why": "单臂伸向筐上沿球+腾空姿态更像进攻篮板补/点; 但亦不能排除低位终结, 故以offensive_rebound为主判、保留替代项",
+  "counterfactual": "若深色协防人晚半拍起跳, 申京篮下终结命中率显著上升; 若申京选择点出外线, 右侧顺下队友将获得空位机会"
  },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.85
+ "annotator": "zcode-glm-5.3-flash",
+ "confidence": 0.55
 }

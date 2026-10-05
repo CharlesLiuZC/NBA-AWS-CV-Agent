@@ -5,63 +5,64 @@
  "game": {
   "quarter": "Q4",
   "game_clock": "2:37",
-  "shot_clock": "24",
+  "shot_clock": 24,
   "score": "HOU 105-99 DAL",
   "source": "vlm_read",
-  "note": "记分牌显示 HOU 105 vs DAL 99，第4节剩余2:37，进攻时间24秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+  "note": "底部ESPN记分牌：DAL 99 - HOU 105，4TH 2:37，进攻时钟24（已重置，符合死球）；与下一帧(9451)加福德罚球节点同时钟，推断为罚球前死球特写"
  },
- "possession": "unknown（画面聚焦教练席，无持球/发球/推进方向可见）",
- "formation": "offense: unknown；defense: unknown（画面为替补席/教练席特写，无场上阵型）",
+ "possession": "unknown（教练席特写，无场上持球信息；结合同钟点下一帧罚球场景，推断球权在DAL罚球线）",
+ "formation": "offense: unknown；defense: unknown（画面为替补席/教练席中近景，场上阵型不可见）",
  "players": [
   {
    "id": "out_1",
    "team": "HOU",
-   "zone": "bench",
-   "action": "sitting",
+   "zone": "backcourt",
+   "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "黑衣光头教练（乌度卡），坐中位，双手交握，面向球场"
+   "desc": "画面中央黑色教练服光头络腮胡男子坐于教练席（外观高度疑似火箭主帅乌度卡， Faces不做确定性认定），双手交握目视场内；特写画面，zone字段不适用于场上区域"
   },
   {
    "id": "out_2",
    "team": "HOU",
-   "zone": "bench",
-   "action": "sitting",
+   "zone": "backcourt",
+   "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "黑衣黑人教练（左侧），右手托腮，左手持纸卷，戴手表"
+   "desc": "画面左侧教练组成员（黑色着装），右手托腮思考，左手持纸卷，佩戴手表；非场上球员"
   },
   {
    "id": "out_3",
    "team": "HOU",
-   "zone": "bench",
-   "action": "sitting",
+   "zone": "backcourt",
+   "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "黑衣络腮胡白人教练（右侧），手持纸张与笔，注视前方"
+   "desc": "画面右侧教练组成员（络腮胡白人，黑色火箭长袖，服装带火箭标志），手持战术纸与笔注视场内；非场上球员"
   },
   {
    "id": "out_4",
-   "team": "DAL",
-   "zone": "bench",
-   "action": "sitting",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "前景左下角可见蓝白球衣球员背影（疑似DAL后卫），仅肩颈部分"
+   "desc": "背景站立人员（黑色训练服，胸前挂对讲机，衣服带火箭标志），疑似火箭工作人员/训练师；非场上球员"
   },
   {
    "id": "out_5",
-   "team": "HOU",
-   "zone": "bench",
-   "action": "sitting",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "最左侧黑衣男子，手掩口鼻，侧脸可见，非球员特征明显"
+   "desc": "画面左下角仅肩颈局部入画的深色球衣球员（深发色，疑独行侠场上球员背影），号码不可读"
   }
  ],
  "ball": {
   "zone": "unknown",
-  "with_player": "unknown"
+  "with_player": "unknown",
+  "state": "not_visible（特写画面中不可见）"
  },
  "features": {
   "F2_qual": {
@@ -71,10 +72,12 @@
   },
   "F3_hint": {
    "phase": "dead_ball",
-   "transition": "no"
+   "transition": "no",
+   "note": "进攻时钟重置24+教练席特写=死球节点；紧邻帧为罚球列位，叙事链完整"
   },
   "F4_qual": {
-   "shot_quality_guess": "null"
+   "shot_quality_guess": "null",
+   "note": "中近景浅景深特写，无任何场上战术信息，适合做叙事/情绪节点而非战术分析"
   }
  },
  "teacher": {
@@ -82,16 +85,15 @@
   "key_players": [],
   "space_creator": [],
   "gravity_creator": [],
-  "actual_action": "比赛暂停间隙，教练组在板凳席观察战况",
+  "actual_action": "转播在死球节点切入火箭教练席特写：主帅与助教神情凝重观赛（彼时火箭105-99领先6分，第四节2:37），随后进入独行侠加福德罚球回合",
   "alternatives": [
-   {
-    "option": "timeout",
-    "probability": 0.3
-   }
+   {"option": "常规罚球间隙导播切换（无战术含义）", "probability": 0.75},
+   {"option": "火箭教练组考虑挑战/换人调整", "probability": 0.25}
   ],
-  "why": "记分牌显示进攻时间重置为24秒，且画面无球员在场，符合死球/暂停后重启前状态",
-  "counterfactual": "若仍在活球阶段，应有球员在场上移动或持球"
+  "why": "进攻时钟重置24且画面无场上球员，符合死球特征；该帧价值在叙事（追分关键期教练组压力），非战术动作",
+  "counterfactual": "若此时分差为2分以内，教练组大概率叫暂停布置最后两分钟攻防；领先6分时选择观望让比赛流动"
  },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.85
+ "annotator": "zcode-glm-5.3-flash",
+ "confidence": 0.75,
+ "overwrite_note": "覆写2026-10-05 20:42旧批次文件（旧文件框架大体正确但zone使用了schema外枚举bench，本次改用合法枚举+描述补充）"
 }

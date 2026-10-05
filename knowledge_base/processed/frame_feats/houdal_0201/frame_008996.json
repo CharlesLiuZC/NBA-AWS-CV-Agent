@@ -8,34 +8,37 @@
   "shot_clock": 24,
   "score": "HOU 37-37 DAL",
   "source": "vlm_read",
-  "note": "记分牌显示第二节剩余7:57，HOU与DAL均为37分；画面为比赛实况直播（CCTV5+ESPN双标），非回放终场比分"
+  "note": "CCTV5+ESPN双层记分标: DAL 37 - HOU 37, 第2节7:57, 进攻时钟24(满值); 底部横幅为弗拉格数据条(得分30 篮板10 助攻5), 非当前比分; 本帧为单人面部特写"
  },
- "possession": "unknown（弗拉格面朝镜头，未见持球/发球动作，推进方向不可判）",
- "formation": "offense: unknown；defense: unknown（画面仅聚焦单人特写，无完整阵型可见）",
+ "possession": "unknown(特写镜头, 无球场/球/阵型信息, 推进方向不可判)",
+ "formation": "unknown(单人特写, 无完整阵型可见)",
  "players": [
   {
    "id": "DAL_32",
    "team": "DAL",
    "zone": "unknown",
-   "action": "未知（面部特写，身体姿态静止）",
-   "pressure": "unknown",
+   "action": "unknown(特写静止, 面对镜头)",
+   "pressure": "open",
    "visible": true,
-   "desc": "独行侠蓝深球衣32号弗拉格，浅棕卷发，胡须，正对镜头，胸前横幅标注其数据：得分30 篮板10 助攻5"
+   "desc": "独行侠深色球衣球员面部特写: 浅棕发色、蓄须, 号码不可见; 依数据横幅主题(弗拉格30+10+5)+发色特征疑似#32弗拉格(中等置信, 不确认); 注: 本帧仅1名球员入画, ≥5要求无法满足且不可编造"
   }
  ],
  "ball": {
-  "zone": "unknown",
-  "with_player": "unknown"
+  "zone": "not_visible",
+  "with_player": null,
+  "state": "unknown"
  },
  "features": {
   "F2_qual": {
-   "space_hint": "unknown",
+   "space_hint": "unknown(特写无空间信息)",
    "gravity_hint": "unknown",
-   "contest": "unknown"
+   "contest": "unknown",
+   "note": "情绪/叙事镜头, 战术信息为零"
   },
   "F3_hint": {
-   "phase": "set_play",
-   "transition": "no"
+   "phase": "dead_ball_or_transition_cam",
+   "transition": "no",
+   "note": "转播以弗拉格数据横幅+特写做巨星叙事, 属内容线索: 该时段叙事焦点为弗拉格"
   },
   "F4_qual": {
    "shot_quality_guess": "null"
@@ -43,19 +46,23 @@
  },
  "teacher": {
   "event": "dead_ball_reset",
-  "key_players": [],
+  "key_players": ["DAL_32"],
   "space_creator": [],
   "gravity_creator": [],
-  "actual_action": "暂停/死球期间球员特写镜头，叠加数据横幅",
+  "actual_action": "死球/转播间隙特写: 浅棕发深色球衣球员(疑似#32弗拉格)正对镜头, 叠加其数据横幅; 计时器显示24秒满值, 画面无攻防动态",
   "alternatives": [
    {
-    "option": "timeout_break",
-    "probability": 0.6
+    "option": "死球/暂停期转播特写(与判读一致)",
+    "probability": 0.75
+   },
+   {
+    "option": "回放段落过渡镜头",
+    "probability": 0.2
    }
   ],
-  "why": "记分牌时间稳定、无动态攻防、球员静止面向镜头，符合死球间隙转播特写特征",
-  "counterfactual": "若为进攻中，应可见持球者或防守阵型"
+  "why": "单人特写+24秒满值+无任何站位/球信息, 符合死球间隙或叙事段落的转播特写特征",
+  "counterfactual": "若为活球回合中, 画面应可见持球人或防守阵型; 本帧不含可反事实推演的战术结构"
  },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.85
+ "annotator": "zcode-glm-5.3-flash",
+ "confidence": 0.55
 }

@@ -8,42 +8,43 @@
   "shot_clock": "unknown",
   "score": "unknown",
   "source": "vlm_read",
-  "note": "画面为CCTV5直播帧，顶部横幅显示‘NBA常规赛 独行侠—火箭 直播’，但记分牌未显示实时比分；底部信息栏仅含达拉斯独行侠队名、21号球员（加福德）及‘CLUTCH RANKS THIS SEASON’统计，无HOU-DAL实时得分"
+  "note": "本帧无比分条（被数据图版替换）：'CLUTCH RANKS THIS SEASON / DALLAS MAVERICKS Games:32 Losses:19'；按前后帧上下文推断属第四节2:3x加福德罚球节点附近，但该推断不写入game字段"
  },
- "possession": "unknown（球员加福德站立观望，无明显持球/发球动作）",
- "formation": "offense: unknown；defense: unknown（画面为中景特写，仅单人主体，无法判断攻防阵型）",
+ "possession": "unknown（面部/上半身特写，无球无场上信息）",
+ "formation": "offense: unknown；defense: unknown（单人特写，阵型不可见）",
  "players": [
   {
    "id": "DAL_21",
    "team": "DAL",
-   "zone": "top",
-   "action": "站立观望",
+   "zone": "backcourt",
+   "action": "unknown",
    "pressure": "open",
    "visible": true,
-   "desc": "独行侠深蓝球衣21号加福德，白头带，左臂纹身清晰，位于画面中央偏右，面向左侧"
-  },
-  {
-   "id": "out_1",
-   "team": "DAL",
-   "zone": "backcourt",
-   "action": "退防",
-   "pressure": "unknown",
-   "visible": true,
-   "desc": "背景中穿浅灰长袖上衣、双臂交叉站立者，疑似教练或替补，非球员，但按规则暂列out_1；实际可见观众与工作人员居多"
+   "desc": "独行侠深蓝球衣#21加福德特写：胸前'MAVS'与号码21清晰可读，白色发带，白色护臂，左臂纹身可见，目光望向场内；zone字段对特写不适用，按枚举就近填backcourt"
   },
   {
    "id": "out_2",
    "team": "unknown",
-   "zone": "left_wing",
+   "zone": "backcourt",
    "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "左后方模糊女性观众，非球员，不计入；严格按要求：仅列可辨识球员，本帧仅DAL_21明确可见，其余均为观众/工作人员"
+   "desc": "背景左侧站立者（白色长袖上衣双臂交叉，面部在画外）：疑似球队工作人员/教练，非场上球员"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "unknown",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景观众若干（含白色鸭舌帽老者、蓝色着装观众、儿童），均为观众席人员，非球员；特写帧仅1名球员可见，无法列满5名场上球员，不做编造"
   }
  ],
  "ball": {
   "zone": "unknown",
-  "with_player": "unknown"
+  "with_player": "unknown",
+  "state": "not_visible（特写画面中不可见）"
  },
  "features": {
   "F2_qual": {
@@ -53,29 +54,28 @@
   },
   "F3_hint": {
    "phase": "dead_ball",
-   "transition": "no"
+   "transition": "no",
+   "note": "'CLUTCH RANKS'数据图版说明转播正在讲述独行侠关键时刻数据（本赛季32场clutch比赛19负），与现场第四节末追分情境呼应"
   },
   "F4_qual": {
-   "shot_quality_guess": "null"
+   "shot_quality_guess": "null",
+   "note": "中近景浅景深特写，主体清晰，适合叙事/情绪节点与球员身份确认素材（21号+白发带+MAVS球衣特征完备）"
   }
  },
  "teacher": {
   "event": "dead_ball_reset",
-  "key_players": [
-   "DAL_21"
-  ],
+  "key_players": ["DAL_21"],
   "space_creator": [],
   "gravity_creator": [],
-  "actual_action": "加福德在暂停/死球间隙站立调整，镜头聚焦其面部反应",
+  "actual_action": "转播给到独行侠#21加福德特写，同时叠加'独行侠本赛季clutch战绩32战19负'数据图版——在99-105落后、加福德刚站上罚球线的节点强化'关键时刻乏力'的叙事线",
   "alternatives": [
-   {
-    "option": "offensive_rebound_contest",
-    "probability": 0.1
-   }
+   {"option": "罚球前后常规特写过渡镜头", "probability": 0.7},
+   {"option": "配合解说讲述独行侠clutch数据的话题镜头", "probability": 0.3}
   ],
-  "why": "无球、无对抗、无移动趋势，符合死球间隙特征",
-  "counterfactual": "若此时有球在手且进攻计时器运行，则可能为set_play准备阶段"
+  "why": "画面无战术动作价值，价值在于叙事锚点：数据图版(32场19负)与落后6分的第四节末场景构成解说可引用的故事线",
+  "counterfactual": "若加福德此后两罚全中并带领追分，该'clutch弱旅'叙事将被打破；若罚球失手，图版数据恰好成为比赛走向的注脚"
  },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.65
+ "annotator": "zcode-glm-5.3-flash",
+ "confidence": 0.8,
+ "overwrite_note": "覆写2026-10-05 20:42旧批次文件（旧文件框架可用但含自相矛盾的players条目与schema外zone值bench，本次清理并补全叙事线索）"
 }
