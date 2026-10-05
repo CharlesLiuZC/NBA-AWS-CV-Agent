@@ -46,4 +46,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-06 03:2x（Round 4）：t0_manifest --verify 全项 MATCH；pytest test_t0_manifest 5/5 + test_world_model 12/12。
 - 2026-10-06 03:4x（Round 5，原误记 04:4x）：话语纪律扫描 v1 四项全量；产出 🔴 teacher.py xfg_est + 🟡 value.py 命名；确认 ±2s 未修（当时）。
 - 2026-10-06 05:4x（Round 7）：卡3增量红线扫描（variants/templates/hero_gate）零硬编码名/零构造数字/零概率官方违例；hero 套件按其约定亲跑（cd agent && python -m tests.test_hero）**19/19 PASS exit=0**。**测试双约定备忘**：tests/=pytest（35 passed+1 known skip）；agent/tests/=自带 runner 脚本（直接 pytest 收集=0，须按其文档字符串调用）——防未来审计误读。
+- 2026-10-06 07:5x（Round 8，主Agent 141轮点名复核）：①数字守门v2×标注线冻结集亲跑 **24/24=100%（V7线≥90%）exit=0**（冻结集 artifacts/gold/narration_guard/num_cases.jsonl 未改）②端到端样例 hero_demo 亲跑 exit=0，四 verdict 模板话语正确；输出审计：`role:demo_input`×2（反自证合规）、话语仅 O/D（F 关闭/S=P1，符合 packet 前诚实态）、withdraw 撤回字段在。T6 齐装判定与卡3自报一致。⚠️测试约定再次生效：test_num_guard_frozen 亦为自带 runner（cd agent && python -m tests.test_num_guard_frozen）。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
