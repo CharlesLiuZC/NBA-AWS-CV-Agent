@@ -1,108 +1,44 @@
 {
- "schema": "kb.framefeat.v1",
- "frame": "frame_008751.jpg",
- "material_type": "real_game",
- "game": {
-  "quarter": "Q1",
-  "game_clock": "unknown",
-  "shot_clock": "unknown",
-  "score": "unknown",
-  "source": "vlm_read",
-  "note": "记分牌未清晰可见；回放横幅显示‘独行侠—火箭’，但无实时比分；画面为比赛进行中实况帧"
- },
- "possession": "DAL（球员#32正低身护球推进，球在地板滚动向前，进攻方向朝右底角）",
- "formation": "offense: transition_early；defense: man（独行侠#32持球突破，火箭一名红白球衣球员贴身协防，其余防守人呈人盯人站位）",
- "players": [
-  {
-   "id": "DAL_32",
-   "team": "DAL",
-   "zone": "paint",
-   "action": "推进",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "蓝深球衣#32（弗拉格），金发，低重心运球推进，右脚前跨，左手护球，位于罚球线内一步"
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_008751.jpg",
+  "game": {
+    "quarter": "Q4",
+    "game_clock": "unknown(本帧无HUD;按35s帧距自8716帧3:40推算约3:05)",
+    "shot_clock": "unknown",
+    "score": "unknown(本帧无HUD;前一HUD帧8716为HOU 103-95 DAL)",
+    "source": "vlm_read",
+    "note": "旧版quarter标'Q1'为幻觉——本批次与8646/8716帧同属Q4 3:52→3:40连续序列"
   },
-  {
-   "id": "HOU_7",
-   "team": "HOU",
-   "zone": "paint",
-   "action": "协同防守",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "红白球衣#7（杜兰特），高个子，左臂伸展干扰，紧贴DAL_32右侧，身体前倾"
-  },
-  {
-   "id": "out_1",
-   "team": "HOU",
-   "zone": "right_wing",
-   "action": "退防",
-   "pressure": "open",
-   "visible": true,
-   "desc": "红白球衣（疑似#10贾巴里·史密斯），背对镜头，右翼后退步态，双手张开"
-  },
-  {
-   "id": "out_2",
-   "team": "DAL",
-   "zone": "top",
-   "action": "无球跑动",
-   "pressure": "open",
-   "visible": true,
-   "desc": "蓝深球衣（短发，无清晰号码），位于三分线顶弧，面向篮筐移动"
-  },
-  {
-   "id": "out_3",
-   "team": "HOU",
-   "zone": "left_corner",
-   "action": "卡位",
-   "pressure": "open",
-   "visible": true,
-   "desc": "红白球衣（坐席前排可见，号码模糊），左底角蹲姿准备抢板"
-  }
- ],
- "ball": {
-  "zone": "paint",
-  "with_player": "unknown"
- },
- "features": {
-  "F2_qual": {
-   "space_hint": "右底角开阔，无防守人覆盖|unknown",
-   "gravity_hint": "DAL_32吸引双人注意力（HOU_7+另一红衣球员部分遮挡）|unknown",
-   "contest": "tight"
-  },
-  "F3_hint": {
-   "phase": "early_offense",
-   "transition": "yes"
-  },
-  "F4_qual": {
-   "shot_quality_guess": "null"
-  }
- },
- "teacher": {
-  "event": "transition",
-  "key_players": [
-   "DAL_32",
-   "HOU_7"
+  "possession": "DAL",
+  "formation": "快攻/转换推进镜头(底线跟拍)：#32弗拉格持球在前，HOU追防者未落位，画面内无成形阵型",
+  "players": [
+    {"id": "DAL #32弗拉格", "team": "DAL", "zone": "paint", "action": "推进", "pressure": "tight", "visible": true, "note": "深蓝MAVS 32清晰，低重心运球推进攻向篮下，球在其前方地板弹起"},
+    {"id": "out_1(HOU追防球员,号码不可见;红色球鞋)", "team": "HOU", "zone": "paint", "action": "退防", "pressure": "tight", "visible": true, "note": "紧贴弗拉格身后追防；旧版标'杜兰特#7贴防'为幻觉，画面无号码证据"},
+    {"id": "out_2(右边缘白色球衣球员,部分入画,号码不可见)", "team": "HOU", "zone": "right_corner", "action": "退防", "pressure": "open", "visible": true, "note": "篮架旁站立，回防落位中"}
   ],
-  "space_creator": [
-   "out_2"
-  ],
-  "gravity_creator": [
-   "DAL_32"
-  ],
-  "actual_action": "DAL_32持球从左侧向右路突破，HOU_7贴身延误，球已脱手滚向右侧油漆区，尚未形成投篮或传球",
-  "alternatives": [
-   {
-    "option": "pick_and_roll",
-    "probability": 0.1
-   },
-   {
-    "option": "isolation",
-    "probability": 0.3
-   }
-  ],
-  "why": "无掩护者到位，且防守人未换防/夹击，属快攻转换初期单点突破",
-  "counterfactual": "若右底角队友提前落位接应，可形成空切上篮机会"
- },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.78
+  "ball": {
+    "zone": "paint",
+    "status": "dribbled(运球推进中)",
+    "with_player": "DAL #32弗拉格"
+  },
+  "features": {
+    "F2_qual": "高清跟拍近景，运动模糊轻微，主体清晰背景虚化；近景仅3名球员入画，无法列全5人(诚实原则不编造)",
+    "F3_hint": "弗拉格高速推进=进攻端唯一强引力点，HOU防线未成形，禁区即为引力汇聚区",
+    "F4_qual": "Q4中段落后8分时DAL选择推节奏抢分，转换攻框为中高关键度回合"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["DAL #32弗拉格", "out_1(HOU追防球员)"],
+    "space_creator": "DAL #32弗拉格(推进自身即撕开防守的空间创造者,前方无落位防守人)",
+    "gravity_creator": "DAL #32弗拉格",
+    "actual_action": "弗拉格持球高速推进攻框(镜头底线跟拍)，身后HOU球员贴身追防尚未形成防线",
+    "alternatives": [
+      {"option": "fast_break", "probability": 0.35},
+      {"option": "isolation", "probability": 0.2}
+    ],
+    "why": "推进者前方无任何落位防守者、身后追兵贴身，符合转换进攻特征；与8716帧(3:40,shot 18)承接，或为同一波攻势的延续推进",
+    "counterfactual": "若HOU退防者及时回收禁区收缩路线，弗拉格被迫减速转入阵地战；若放其直杀篮下大概率造成2+1或犯规"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
 }

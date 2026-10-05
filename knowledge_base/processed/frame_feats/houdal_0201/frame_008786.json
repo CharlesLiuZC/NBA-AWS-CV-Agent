@@ -1,99 +1,44 @@
 {
- "schema": "kb.framefeat.v1",
- "frame": "frame_008786.jpg",
- "material_type": "real_game",
- "game": {
-  "quarter": "unknown",
-  "game_clock": "unknown",
-  "shot_clock": "unknown",
-  "score": "unknown",
-  "source": "vlm_read",
-  "note": "画面为直播帧（CCTV5+央视网标识），非回放终场比分；记分牌仅显示Cooper Flagg个人数据及历史对比，无实时HOU-DAL比分"
- },
- "possession": "unknown（Flagg双手叉腰站立，未持球；右侧可见HOU红白球衣球员部分身体，但无法判断控球状态）",
- "formation": "offense: unknown；defense: unknown（画面为暂停/死球间隙特写，非攻防展开态）",
- "players": [
-  {
-   "id": "DAL_32",
-   "team": "DAL",
-   "zone": "top",
-   "action": "退防站位",
-   "pressure": "open",
-   "visible": true,
-   "desc": "DAL深蓝球衣#32 Cooper Flagg，浅金发，双手叉腰，面向右前方，置信度高"
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_008786.jpg",
+  "game": {
+    "quarter": "Q4",
+    "game_clock": "unknown(本帧无HUD;按35s帧距自8751帧推算约2:30)",
+    "shot_clock": "unknown",
+    "score": "unknown(本帧无HUD;本批次最近HUD帧8716为HOU 103-95 DAL)",
+    "source": "vlm_read"
   },
-  {
-   "id": "out_1",
-   "team": "HOU",
-   "zone": "right_wing",
-   "action": "无球站立",
-   "pressure": "open",
-   "visible": true,
-   "desc": "HOU红白球衣球员右侧局部，戴白色头带，仅见肩臂与侧脸轮廓，号码不可辨"
-  },
-  {
-   "id": "out_2",
-   "team": "DAL",
-   "zone": "elbow_high",
-   "action": "无球站立",
-   "pressure": "open",
-   "visible": true,
-   "desc": "DAL深蓝球衣后脑勺+胡须男性，位于Flagg身后偏左，背号不可见"
-  },
-  {
-   "id": "out_3",
-   "team": "unknown",
-   "zone": "backcourt",
-   "action": "观众席背景中模糊人影",
-   "pressure": "unknown",
-   "visible": false,
-   "desc": "背景观众席中穿红白衣者，非场上球员，不计入"
-  },
-  {
-   "id": "out_4",
-   "team": "HOU",
-   "zone": "left_wing",
-   "action": "退防",
-   "pressure": "open",
-   "visible": true,
-   "desc": "HOU红白球衣左侧边缘一人，仅见手臂与部分躯干，颜色匹配HOU，号码不可辨"
-  }
- ],
- "ball": {
-  "zone": "unknown",
-  "with_player": "unknown"
- },
- "features": {
-  "F2_qual": {
-   "space_hint": "unknown",
-   "gravity_hint": "unknown",
-   "contest": "unknown"
-  },
-  "F3_hint": {
-   "phase": "dead_ball",
-   "transition": "no"
-  },
-  "F4_qual": {
-   "shot_quality_guess": "null"
-  }
- },
- "teacher": {
-  "event": "dead_ball_reset",
-  "key_players": [
-   "DAL_32"
+  "possession": "unknown(死球/停表间隙特写,无法判断球权)",
+  "formation": "dead_ball：特写镜头，无攻防阵型可判",
+  "players": [
+    {"id": "DAL #32弗拉格", "team": "DAL", "zone": "unknown", "action": "unknown", "pressure": "open", "visible": true, "note": "特写主体，深蓝MAVS 32+姓名字幕'COOPER FLAGG 32'确凿；双手叉腰站立调整呼吸，视线望向场内；zone/action枚举外状态如实标unknown(特写无法定位)"},
+    {"id": "out_1(右边缘虚化白色球衣球员,疑似戴发带,号码不可见)", "team": "HOU", "zone": "unknown", "action": "unknown", "pressure": "unknown", "visible": true, "note": "画面右缘部分入画"},
+    {"id": "out_2(前景虚化白色球衣球员,号码不可见)", "team": "HOU", "zone": "unknown", "action": "unknown", "pressure": "unknown", "visible": true, "note": "仅肩头入画；特写仅1人清晰，无法列全5人(诚实原则不编造)"}
   ],
-  "space_creator": [],
-  "gravity_creator": [],
-  "actual_action": "比赛暂停间隙，Flagg站立调整呼吸，队友分散站位，无进攻发起迹象",
-  "alternatives": [
-   {
-    "option": "offensive_rebound_contest",
-    "probability": 0.05
-   }
-  ],
-  "why": "画面中无球、无对抗、球员静止，符合死球重置特征",
-  "counterfactual": "若球在Flagg手中且计时器运行，则可能为isolation或horns set"
- },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.78
+  "ball": {
+    "zone": "unknown(不在画面内)",
+    "status": "unknown",
+    "with_player": null
+  },
+  "features": {
+    "F2_qual": "特写浅景深画质优秀，主体面部与球衣细节清晰；转播统计浮层文字完整可读",
+    "F3_hint": "字幕数据即引力证据：弗拉格 Tonight 30 PTS(12-21 FG)、上场vs黄蜂49 PTS、两场79分创DAL新秀纪录——其持球吸引力为本场DAL最高",
+    "F4_qual": "死球间隙无实时比赛关键度；但此新星高光节点(30分之夜+纪录)为叙事/解说高价值素材"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL #32弗拉格"],
+    "space_creator": null,
+    "gravity_creator": "DAL #32弗拉格(字幕佐证其本场引力来源:30分/12-21FG/两场79分DAL新秀纪录)",
+    "actual_action": "死球间隙特写：弗拉格叉腰喘息观察场内，转播打出其今晚30分统计浮层，推断刚发生得分/停表事件(承接8751帧其推进攻框)",
+    "alternatives": [
+      {"option": "进球后回放间隙", "probability": 0.4},
+      {"option": "暂停后罚球准备", "probability": 0.3},
+      {"option": "犯规/出界死球", "probability": 0.3}
+    ],
+    "why": "画面无球、无对抗、主体静止+统计浮层弹出，符合死球特征；浮层数据说明转播方正围绕弗拉格做新星叙事",
+    "counterfactual": "若非死球此镜头不会出现；由上下文推断弗拉格刚完成推进攻框，此次死球很可能是其得分/造犯规所致——若成立则比分牌已较HOU 103-95收窄"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.85
 }
