@@ -1,0 +1,104 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003011",
+  "source_image": "D:/Desktop/NBA AWS/videos/houdal_0201_frames/frame_003011.jpg",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "8:26",
+    "shot_clock": "9",
+    "score": "HOU 37-35 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "dal_half_court_set_shot_from_left_wing",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色球衣球员在左侧 45 度跳投出手瞬间，号码不可读(投篮者身份未证实)"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "白衣球员贴身扑防举手干扰出手，号码似 1(浅色球衣红字，未证实)"
+    },
+    {
+      "id": "#10",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "史密斯(名单内#10)，白色 10 号清晰，站禁区正面/罚球线区域护框位，面对持球突破者"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "note": "禁区正面深色球衣持球者正对 #10 防守，号码不可读"
+    },
+    {
+      "id": "#25",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "华盛顿(名单内#25)，右侧翼/底角区域站位拉开空间等待篮板"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "弧顶深色球衣 9 号(白色发带，与 002941 帧同一人)站弧顶观察"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "右肘区白色球衣黄色球鞋球员，帮助站位，号码不可读"
+    }
+  ],
+  "ball": {
+    "visible": "uncertain",
+    "holder": "out_1(左翼跳投者，疑似球刚出手/仍在手上)"
+  },
+  "features": {
+    "F2_qual": "高位全场机位，出手瞬间抓拍，出手点与防守干扰关系清晰",
+    "F3_hint": "DAL 左翼 45 度单打跳投+HOU 贴身扑防；#10 史密斯收在内线护框，底角 #25 华盛顿拉开——典型一侧单打四人拉开结构",
+    "F4_qual": "1080p 可辨，10/25 号清晰，出手者与扑防者号码不可读"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1", "out_2", "#10"],
+    "space_creator": "out_1(左翼持球单打吸引协防注意力)",
+    "gravity_creator": "out_1",
+    "actual_action": "DAL 左翼 45 度单打跳投出手，HOU 防守者贴身扑防举手干扰；#10 史密斯在禁区正面护框位面对持球威胁，#25 华盛顿右侧拉开，其余球员卡位准备抢篮板",
+    "alternatives": [
+      { "option": "挡拆后续转移球到弱侧单打", "probability": 0.3 },
+      { "option": "纯单打跳投(isolation)", "probability": 0.5 },
+      { "option": "快攻落位后抢投(transition)", "probability": 0.2 }
+    ],
+    "why": "进攻时间仅剩 9 秒、出手者与防守者贴身一对一、队友已落定抢篮板位置，符合单打压哨段出手；比分自 8:43 未变，期间发生了 HOU 未得分后的球权转换",
+    "counterfactual": "若扑防慢半拍，此中距离出手为高命中率机会；若 #10 上提换防/夹击，出手者可分球弧顶 #9 或底角 #25"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

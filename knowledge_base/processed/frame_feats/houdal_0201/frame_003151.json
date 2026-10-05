@@ -1,0 +1,108 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003151",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "7:26",
+    "shot_clock": 24,
+    "score": "HOU 37-37 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "攻防转换阶段:白队(HOU)多点前场推进,深色队(DAL)仅3人回防、阵型未落位;画面内白队4人vs深色3人;注:本帧机位与003046/003116相反(场地广告位左右镜像,篮筐呈画面右侧),按同节队伍不换边判断为同一物理进攻篮筐(反向机位)",
+  "players": [
+    {
+      "id": "HOU_1_阿门",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色1号(红字)清晰可读,右侧低位/底线附近双手举球(刚收下球权/接应),无人贴身,准备推进或转移;号码'1'清晰"
+    },
+    {
+      "id": "HOU_17_伊森",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色17号清晰可读,中路向进攻方向快下跟进"
+    },
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员沿右侧向底角/前场快下,号码不可读"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色高个在右侧篮下区域落位/顺下,号码不可读,疑似中锋,不指认"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员画面左上沿边线快速退防,号码不可读"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员(浅蓝色球鞋)中路退防,号码模糊似'7'(鲍威尔?),不完全可读,不指认"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员画面左下退防,号码不可读"
+    }
+  ],
+  "ball": {
+    "state": "在白队1号手中(双手举球过头,转换推进/转移前观察)",
+    "zone": "elbow_low",
+    "holder": "HOU_1_阿门"
+  },
+  "features": {
+    "F2_qual": "无出手;转换推进中防守未落位,后续出手预期难度低(出现open look的概率高)",
+    "F3_hint": "shot clock重置24+深色队仅3人回防:白队转换人数占优;1号持球点吸住退防注意力后,中路17号伊森与右侧快下球员都是传球引力终点;深色队若收缩护框将放空弱侧",
+    "F4_qual": "Q2 7:26,37平刚被追平(7:57时37-37),转换回合价值高(转换得分可重新拉开分差),关键度中等偏上"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": [
+      "HOU_1_阿门(持球推进/接应点)",
+      "HOU_17_伊森(中路快下)",
+      "out_3/out_4/out_5(深色退防三人组)"
+    ],
+    "space_creator": "HOU_17_伊森——中路快下迫使退防者回收缩,两侧自然拉空",
+    "gravity_creator": "HOU_1_阿门——持球推进速度决定退防落位,其攻框威胁吸住最近防守人",
+    "actual_action": "白队收下球权后快速推进(画面右侧为进攻方向,本帧为反向机位),1号在右侧低位举球观察,17号中路跟进,深色队仅3人回防、阵型未成",
+    "alternatives": [
+      { "option": "transition(攻防转换推进)", "probability": 0.55 },
+      { "option": "fast_break(人数优势快攻)", "probability": 0.3 },
+      { "option": "dead_ball_reset(死球后发球推进)", "probability": 0.15 }
+    ],
+    "why": "shot clock重置24+深色队未落半场阵型+白队多点前压,符合转换/快攻特征;1号举球观察尚未起速,故转换与快攻概率接近",
+    "counterfactual": "若1号推进中吸引夹击并分球中路跟进的17号伊森,直接攻框命中率极高;若深色队3人退防到位拖住节奏,白队将回落为003116式肘区阵地战"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

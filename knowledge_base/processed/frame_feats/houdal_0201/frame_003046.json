@@ -1,0 +1,126 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003046",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "8:08",
+    "shot_clock": 11,
+    "score": "HOU 37-35 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "半场阵地进攻(白队HOU攻画面左侧篮筐);油漆区4-5人堆积,弧顶/右翼拉开;深色队多人收缩篮下围堵",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "持球单打",
+      "pressure": "double",
+      "visible": true,
+      "note": "白队球员篮下人群中举球过头(出手/强攻瞬间),红色号码不可读,形态疑似17号伊森,不强行指认"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色络腮胡高个内线贴身对位干扰,号码不可读,疑似马绍尔(#13)"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色年轻高个内线参与篮下围堵,号码不可读,疑似莱夫利(#2)/加福德(#21),不指认"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色第三内线在禁区边缘卡位抢位,号码不可读"
+    },
+    {
+      "id": "HOU_30_卡佩拉",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色30号清晰可读,禁区右侧边缘观察,随时冲抢"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣红号码似'2'或'12'(疑亚当斯#12),左翼落位上提,号码不完全可读"
+    },
+    {
+      "id": "out_6",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色高个弧顶站位观察,身高形态似杜兰特(#7),号码不可读,不指认"
+    },
+    {
+      "id": "DAL_10_威廉姆斯",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色号码似'10'(白字),右翼对位/协防站位"
+    },
+    {
+      "id": "out_7",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员向右底角移动,号码不可读"
+    }
+  ],
+  "ball": {
+    "state": "在白队出手者手中,举球过头(出手瞬间/篮下强攻)",
+    "zone": "paint",
+    "holder": "out_1"
+  },
+  "features": {
+    "F2_qual": "篮下多重包围中的强对抗出手/终结:2-3名防守人同时起跳干扰,空间被压缩到极限,出手难度高(强身体对抗级)",
+    "F3_hint": "4-5名防守人全部收缩油漆区,弧顶与右翼完全放空——若球外弹,白队弧顶高个(似杜兰特)与底角射手的引力收益极大;篮下持球者本身构成最强油漆区引力点",
+    "F4_qual": "Q2 8:08,分差3分(HOU 37-35),常规轮换时段普通回合,关键度中等偏低"
+  },
+  "teacher": {
+    "event": "offensive_rebound",
+    "key_players": [
+      "out_1(白队篮下持球终结者)",
+      "out_2(深色络腮胡贴防内线,疑似马绍尔)",
+      "HOU_30_卡佩拉(跟进冲抢位)"
+    ],
+    "space_creator": "HOU_30_卡佩拉与弧顶高个(似杜兰特)——两人把深色内线群钉在油漆区,弱侧与弧顶被拉开",
+    "gravity_creator": "out_1(篮下持球者)——全部防守收缩到他身上,构成油漆区引力核心",
+    "actual_action": "白队球员在篮下3人围堵中举球强攻/出手,深色双塔贴身起跳干扰,卡佩拉等人在禁区边缘准备冲抢",
+    "alternatives": [
+      { "option": "offensive_rebound(补篮/二次进攻终结)", "probability": 0.4 },
+      { "option": "pick_and_roll(挡拆顺下接球终结)", "probability": 0.3 },
+      { "option": "isolation(突破对抗终结)", "probability": 0.3 }
+    ],
+    "why": "油漆区4-5人堆积+球在篮下白队球员手中+多名深色球员同时起跳封堵,最符合二次进攻或顺下接球的乱战终结画面;因号码不可读无法锁定持球者,故用备选概率表达",
+    "counterfactual": "若持球者在包夹形成前分球弧顶/底角,白队将获得大空位三分机会(防守已全部沉底收缩);反之若深色队收下这球,即是其转换进攻起点"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

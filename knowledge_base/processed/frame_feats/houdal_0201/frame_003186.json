@@ -1,0 +1,99 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003186",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "7:08",
+    "shot_clock": 18,
+    "score": "HOU 40-39 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "半场阵地早期落位(shot clock 18):白队(HOU)肘区/弧顶中轴+右翼+篮下三点就位,深色队(DAL)人盯人落位完成,弗拉格弧顶偏左游弋;机位与003151相同(反向机位,进攻篮筐呈画面右侧);底部字幕:JABARI SMITH JR. 6 PTS 2-3 3-PT FG",
+  "players": [
+    {
+      "id": "DAL_32_弗拉格",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色32号+背名'FLAGG'清晰可读,弧顶偏左区域移动落位"
+    },
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员中圈/弧顶区域,红色号码似'28'(申京?)不完全可读,不强行指认"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色高个右侧篮下/限制区卡位,号码不可读,疑似中锋,不指认"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员右翼45度站位,红色号码似'10'(史密斯?)不完全可读;底部字幕正显示Jabari Smith Jr.数据,其大概率在场,不强行指认"
+    },
+    {
+      "id": "DAL_25_华盛顿",
+      "team": "DAL",
+      "zone": "right_corner",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色25号清晰可读,近侧右底角区域对位落位"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员左侧边线附近(State Farm广告牌前),号码模糊不可读,不指认"
+    }
+  ],
+  "ball": {
+    "state": "unknown(画面中未见球体,shot clock 18运行中)",
+    "zone": "unknown",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "unknown(无出手画面,落位阶段)",
+    "F3_hint": "字幕显示史密斯(Jabari Smith Jr.)本场三分2-3/6分——其若在右翼接球将拉走最强外线防守,为篮下与肘区减压;白队肘区+篮下双落位点构成内线引力;弗拉格在弧顶的位置使白队外线防守保持紧绷",
+    "F4_qual": "Q2 7:08,HOU 40-39反超1分(7:26时为37-37:期间白队+3[字幕佐证为史密斯三分]、深色队+2);比分胶着,关键度中等"
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": [
+      "DAL_32_弗拉格(弧顶落位)",
+      "out_1(白色弧顶/肘区中轴,疑似申京)",
+      "out_3(右翼射手,疑似史密斯)"
+    ],
+    "space_creator": "out_3(疑似史密斯的右翼站位)——刚命中2记三分的射手站右翼,把防守阵型横向拉宽",
+    "gravity_creator": "out_1(弧顶/肘区中轴)——若为申京,其肘区策应引力将同时牵动对方中锋与弗拉格的协防选择",
+    "actual_action": "半场落位早期(shot clock 18):白队中轴+右翼+篮下三点就位,深色队人盯人落位完成,弗拉格弧顶偏左游弋准备协防;球权判读依据白色进攻端三处就位+深色对位落位,画面中球不可见,持球点未知",
+    "alternatives": [
+      { "option": "defense_set(阵地落位/人盯人建立)", "probability": 0.4 },
+      { "option": "pick_and_roll(中轴提上做挡拆)", "probability": 0.35 },
+      { "option": "isolation(中轴肘区单打)", "probability": 0.25 }
+    ],
+    "why": "双方半场阵型已成型且无转换推进迹象,指向阵地战发起前1-2秒;持球点不可见,故以落位/挡拆/单打三档概率表达",
+    "counterfactual": "若疑似史密斯的右翼点接球,深色队必须挤过/绕防,篮下中锋将获得错位与空接空间;若弗拉格选择提前协防肘区,弱侧底角将出现大空位"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}
