@@ -18,14 +18,14 @@
 - **标注纪律(新)**:每条标注标 O观测/D派生/S情景/F官方 四类之一;**unknown 诚实标注不猜**(身份不明=轨迹号/角色名,绝不猜球员名);球在空中/手中不标地面坐标;沿用 `tools/viz_ref/ANALYSIS_②` 七条红线+统一色板+JSON Schema v1.0。
 - **降级为支撑项**:b1/b2 骑缝审阅、task10 边界余量——让位于 T1,空闲时段再做。
 - **验收**:gold SHA 冻结、同 seg 无 replay、9 时点全覆盖;Gate=V3(身份 precision≥95%/coverage≥80%)。
-- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)
+- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)。03:2x conv-20261006-0328 标注自主窗口(automation-98be3f38)接续执行 P0③ 断点=gate6 top5→抽帧目验→Top3 证据卡+episode 冻结(其 ANNOTATION_STACK A-1,验收=verify_episode_manifest.py);SelfPrompt 队列#1 flagged 复核臂归原标注会话,两窗口经 ANNOTATION_STACK+本卡防双跑
 
 ## 卡2 · 知识库/RAG Agent → T7 Official Adapter + C 线词表(A/C 线)
 
 - **重新定位**:packet 到场前 **G5=NOT_RUN,官方层显式关闭**——不做任何"已接官方数据"宣称;`api.nba.cn` 滑窗结果只能带 rehearsal 标签。
 - **P0 交付**:①packet 到场 24h 内只读落盘(path/size/SHA/接收时刻)+mapping manifest(字段/dtype/单位/grain/时间锚)+typed exact join+quarantine(歧义不选第一条,方案 §8 表);②C 线解说支撑:三 verdict 模板(robust_open/robust_closed/indeterminate)语料与 claim 词表(方案 §9.2 模板已给骨架)。
 - **纪律**:xFG/Gravity/Leverage 官方定义见配套核验文档 §5;自研 proxy 严禁冒名;范围仍 HOU/DAL。
-- 状态:待认领 ▢
+- 状态:**已认领 ✅**(kb-rag 会话 2026-10-06 05:4x, conv-20261006-0545-kb-rag-line; 分工=本卡①T7 packet 合同预置②C线 claim 词表素材(源自 houdal 五件套); 卡3 的 P0-B 变体库=下游消费者, 不重复其模板路由工作)
 
 ## 卡3 · 4090 训练标注 Agent(Hermes 倒序臂) → flagged 复核 + FTv4 支撑(B 线支撑)
 
@@ -38,14 +38,14 @@
 
 - **重新定位**:球检测(YOLO11n+Roboflow)= **Teacher 地基**(ball/pressure 覆盖决定 Teacher 质量,Handoff 前证:好数据窗 vs 差数据窗判若两模型);court_v2 支撑几何 eligibility(V2:reprojection≤8px/foot≤0.60m 三指标分报)。
 - **P0 交付**:①球检测微调(ball xy 覆盖↑→possessor 置信↑→T3 WindowRace 持球前提);②court_v2 b2 收尾。同样服从 10/8 冻结线。
-- 状态:双实例关机(数据盘保留);等开机令 ▢
+- 状态:**已认领 ✅**(2026-10-06 03:2x, court/H800 会话=conv-20261006-0329-court-v2-h800;前身已交付 court_v2.pt A→B 模型 GOLD-200 p50=54.2px/p90=124.9+task10 换代+`agent/COURT_LOOP_PROMPT.md`;BP-1 ✅(03:33: V2三指标分报①corner 57.6/171.2px@190/200②line_dist p50=0.7ft/p90=2.7ft@15簇x8点待预注册③foot N/A等卡1金标; SHA 链入 GATEREPORT_court.md); 次断点 BP-2=solver emit_observation; GPU 保持关机态——球检测微调项待开机令+ball 数据盘点后另报)
 
 ## 卡5 · world_model B 线 Agent → T2 Sole Builder(第一工程门)
 
 - **P0 交付**:`tools/make_demo.py` 旁路修复(现不 import world_model,审计 §4.1 实证)——主入口必须经唯一 `state_builder.py` 产 FrameState;versioned v2 shadow 迁移(**unknown 严禁压回 false**,审计 §4.2 硬伤清单:裸 t/`int(t*100)`/±2s 未来事件泄漏/px-ft 混单位/旧 holder 沿用/unlink 副作用)。
 - **注意**:world_model 五文件攒批改动(gate6 v2+tests 12/12,Handoff §39)在途,先 rebase 该批再动 T2,避免双写冲突。
 - **验收**:no-bypass 负例(renderer 直读 tracks=FAIL)、V0/V1(来源完整/硬不变量零)。
-- 状态:待认领 ▢
+- 状态:**已认领 ✅**(2026-10-06 03:3x, self-loop 会话=conv-20261006-0321-self-loop通用自主迭代协议;断点栈=BP1 现状取证→BP2 teacher.py xfg_est 红线修复(Handoff §43 判归本线,文件不在攒批)→BP3 state_builder ±2s 未来泄漏修复(文件干净)→BP4 make_demo 旁路切除(经唯一 builder)→BP5 v2 shadow 迁移(**动攒批五文件,挂起等用户批准 commit 后开工**);红线=不碰攒批文件/不自行 commit/不开第二 writer)
 
 ## 卡6 · AWS/CDK Agent → T8α 最小探针(A 线)
 
