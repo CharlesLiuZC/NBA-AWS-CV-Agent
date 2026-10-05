@@ -70,3 +70,26 @@
 ## 七、知识库资产总账
 
 语料 6,837+ 篇 / 向量 85,730 / KG 2,092 节点 / MP4 归档 47 场 31GB / 中文 ASR 39 篇 16.5h / style_tags 4,347+ 段 / Teacher 97 条 / framefeat 176+ 份（本轮持续+）/ kb_train_v2 18,163 条 / HOU-DAL 六季数据+enwiki 20 词条+4 场交锋档案。GitHub `13c57ffa` 之后持续推送中。
+
+
+## ⚠️ Q4 决胜段 pro-annotate 阻塞（2026-10-05 交接）
+
+**现象**：GLM-5.3-flash 视觉调用返回 200 但 content 数组中无 text 块（或 thinking 块占满），导致 `pro_run.py` 全部 FAIL。
+**根因**：glm-5.3-flash 模型响应格式变化，非网络/配额问题（glm-4-flash 文本正常）。
+**修复方向**：
+1. 在 `glm_client.py` 的 Anthropic 端点响应解析中，增加对 `thinking` 块的 text 提取（如果有 inline text）
+2. 或降级用 `glm-4.6v`/`glm-4-flash-plus`（v4 端点）做视觉标注
+3. 或增大 `max_tokens` 到 4096+（可能被 thinking 消耗完）
+**已产出**：pro_annotate/houdal_0201_frames/ 有 12 帧 × 3-4 job（Q3 段冒烟），Q4 段尚空。
+**替代方案**：Q4 决胜段的标注已由 SubAgent 通道产出 87+ 份 frame_feats/houdal_0201/ JSON（frame_004271 起），覆盖了 Q4 决胜段的 framefeat 口径。pro-annotate 的 pro 级别（含叙事/反事实深度）待模型问题修复后补跑。
+
+## 当前 pro_annotate 完成率
+
+| Job | 完成 | 目标 | 完成率 |
+|---|---|---|---|
+| identify | 12 | 298 | 4% |
+| counterfactual_pro | 4 | 298 | 1% |
+| commentary_pro | 4 | 298 | 1% |
+| space_gravity | 4 | 298 | 1% |
+
+**注意**：frame_feats（framefeat.v1 口径）对同一批帧有 122+ 份已完成标注（不含 pro 槽位），pro 槽位是增量增强。
