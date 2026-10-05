@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 env:
-  NBAWS_AWS_ACCOUNT: '405496568869'
-  NBAWS_AWS_REGION: 'ap-southeast-1'
+  NBAWS_AWS_ACCOUNT: '766815611718'
+  NBAWS_AWS_REGION: 'us-east-1'
   NBAWS_ENABLE_IMAGE_BUILDS: 'true'
 
 jobs:
@@ -32,11 +32,11 @@ jobs:
       - name: Verify reviewed repository variables
         shell: bash
         run: |
-          test "${{ vars.AWS_ACCOUNT_ID }}" = "405496568869"
-          test "${{ vars.AWS_REGION }}" = "ap-southeast-1"
+          test "${{ vars.AWS_ACCOUNT_ID }}" = "766815611718"
+          test "${{ vars.AWS_REGION }}" = "us-east-1"
       - name: Install and validate without AWS credentials
         run: |
-          python -m pip install -r aws/cdk/requirements.txt PyYAML
+          python -m pip install -r aws/cdk/requirements.txt PyYAML pydantic
           pwsh -File aws/sync-code.ps1
           pwsh -File aws/sync-code.ps1 -Check
           NBAWS_CDK_OUTDIR="$GITHUB_WORKSPACE/aws/.local-validation/deploy-cdk.out" python aws/cdk/app.py
@@ -67,13 +67,13 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
-          allowed-account-ids: '405496568869'
+          allowed-account-ids: '766815611718'
           role-session-name: gha-${{ github.run_id }}
           unset-current-credentials: true
       - name: Verify target identity
         shell: bash
         run: |
-          test "$(aws sts get-caller-identity --query Account --output text)" = "405496568869"
+          test "$(aws sts get-caller-identity --query Account --output text)" = "766815611718"
       - name: Fresh synth and deploy from main
         run: |
           python -m pip install -r aws/cdk/requirements.txt
