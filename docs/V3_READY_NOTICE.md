@@ -40,3 +40,10 @@
 - contradict 典型:回放段描述错位(球已出手仍说"防接球")、**跨对手语料混入**(快船/掘金内容混入火箭解说——B站泛 NBA 语料特征)
 
 **训练侧建议**:①strict 模式=consistent(51%,~2,375 对)直接入训 ②weak 降权 0.3 ③contradict(10.3%)剔除 ④跨对手混入提示:语料清洗需按队伍过滤(只留火箭/独行侠内容)——这条同时是 KB 语料清洗的既有裁定,建议对 B站/YT 泛语料批量执行
+
+## Teacher 标签层(2026-10-05 11:2x 批产收官)
+
+- `teacher_labels/*.json` **25/25 全量齐套**(qwen3.8-max,4 关键帧+WorldState 时间轴→严格 JSON)
+- 字段完整 25/25;why/counterfactual 数字证据引用率 ~94%;conf 均值 0.55(诚实)
+- event 分布:other 12(含罚球情景)/isolation 5/spot_up 4/transition 3 — low数据窗自动降级为 other+低conf(I-2)
+- 人审流程:只改 8 关键字段(event/key_players/space_creator/gravity_creator/actual_action/alternatives/why/counterfactual)

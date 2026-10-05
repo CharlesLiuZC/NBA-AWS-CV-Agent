@@ -30,7 +30,7 @@
 ## 红线复核(提交前必查)
 
 - [ ] 全部密钥/cookie/token 文件不在暂存区(bili_cookie*/deploy_token/oss_env/pem)
-- [ ] conversations/ 日志逐份 grep API key 模式(13a5f617 等)——已抽查,提交前再全量 grep 一遍
+- [ ] conversations/ 日志逐份 grep API key 模式(GLM-key-前缀8位(已脱敏) 等)——已抽查,提交前再全量 grep 一遍
 - [ ] videos/、数据盘大文件不进 git(.gitignore 已覆盖,提交前 git status 复核)
 
 ## 历史遗留(另行处理)

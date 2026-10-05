@@ -242,3 +242,41 @@
 - rescue 单独占 CPU（32核单ASR效率最高），完成后重启 v9；SSH 仍抖动，服务器补丁同步待恢复
 
 **助手输出摘要：** （见本轮回复——拯救分析+执行状态）
+
+---
+
+## 第 16 轮（帧资产下载+无显卡模式说明）
+
+**用户输入原文：**
+> 以下是已经上传OSS的，火箭VS独行侠的比赛，在4090显卡的AutoDL服务器中下载（nba-frames/2026-02-01_独行侠vs火箭/ 前缀 + all_signed_urls.csv 8万行签名URL）
+> 汇报当前进度
+> 无显卡模式启动的AutoDL
+
+**关键工具动作：**
+- oss2 实拉清单：80,606 对象 24.76GB（full 69887帧/21.5G + sample 10420/3.2G + annotated 299 含标注JSON）；签名URL 2h 过期不采用，服务器走 oss2 凭据
+- 服务器盘已扩 200G(114G 空闲)；新写 `pull_nba_frames.py`（16线程并发+断点）部署启动
+- **谜底：AutoDL 是无显卡模式启动**——所有 No devices found 均为预期；云端进程全部 ASR_FORCE_CPU=1 兼容
+- 云端三守护进程（houdal_yt/dy_align/houdal_dy_align）曾集体僵死 → SSH 恢复后逐条重启复活
+- mihomo 挂掉烧了 houdal YT 31 个 dl_fail → 重启 mihomo 预热后 yt=204 恢复；31 支待下轮重试补回
+- pull 进度 72,000/80,606（89%）零失败，full/ 69,887 帧已全数落盘（与 OSS 精确对账）
+
+**助手输出摘要：** （见本轮回复——帧下载+全线状态）
+
+---
+
+## 第 17 轮（本地磁盘大清理 — 用户逐项批准）
+
+**用户输入原文：**
+> 1.先删除houdal_bili_tmp 内 rescue 已上 OSS 原件 + 失败件 + 噪音 ~3GB
+> 2.CCTV 全场回放 mp4 先不动，在进行标注
+> 3.删除official_nba_cn + official_nba
+> 4.分析WSL数据是否有在使用，如果安全可以考虑删除
+> 5.CogvideoX-5b删除
+> 6.TopazLabs的AI模型缓存，也先删除
+
+**执行结果：**
+- ①houdal_bili_tmp 4.2G ✓ ③official_nba_cn+official_nba 4.9G ✓ ⑤CogVideoX-5b 5.7G ✓ ⑥Topaz Labs 模型缓存 29G ✓（②CCTV 未动）
+- **D 盘 4.8G → 48G 空闲（释放 ~44G）**
+- ④WSL/Docker 分析：**24G vhdx 是活的基础设施**——CVAT 标注平台 11 容器 Up 13h + 今日 nbaws 新镜像，不可删；保守回收 build cache 8.5G→0 + 悬空镜像（镜像 20.4→12.6G）
+- 注：vhdx 不自动收缩，宿主回收需停 Docker 压缩（会短暂停 CVAT，待用户择时）
+- 磁盘健康后重启 UP 线（GPU）+ houdal 线（重试 86 dl_fail）
