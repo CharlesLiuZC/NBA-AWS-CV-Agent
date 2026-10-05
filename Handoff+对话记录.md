@@ -1079,3 +1079,28 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **boot3 链**：tools/deploy/autodl/boot3_chain.sh + para_en_cloud.py 已入库模式。GPU 本次 ~1h≈¥2。
 **§36 迁移补笔（21:3x）**：4090 关机前 sample 线完成**宿主迁移→Hermes**——无卡模式短开抢回完整断点 166 帧；10420 帧全量 10 分钟落地 Hermes（`~/nba-annot/sample_frames/`，pull_frames_from_autodl.sh 分块断点安全）；`hermes_sample_annotate.py` tmux `annot_s3` 从 10254 队列精确续跑（4.3s/帧，ETA 明早 ~9-10 点），keepalive+watchdog 双守护；旧 pull_sample 镜像 cron 已撤。**4090 现在可随时关机/释放，帧源与产物全部在 Hermes**。帧迁移器 `tools/mm/pull_frames_from_autodl.sh` 可复用（Hermes↔AutoDL 实测 8-33MB/s）。
 **§36 并发与质量补笔（21:5x）**：百炼端点并发实测定档 **14 workers=1.7s/帧（零429）**，sample 线 ETA 明晨 ~2:30；`validate_framefeat.py` 质量验证器上线（真实硬错误 3.3%/回放豁免/zone 归一待合并层）；质量四层门=验证器→Teacher 复核 flagged→zone 归一→10% Teacher 抽检证书。pkill 自匹配第 4 踩（同命令禁真实文件名）。
+
+---
+
+## §25 主办方 CDK 通告与适配(2026-10-05 23:1x,主Agent——全体会话必读)
+
+**通告原文摘要(赛事方微信)**:
+> ①CDK bootstrap 已由主办方在 us-east-1 完成,**不要执行 cdk bootstrap**(会失败也不需要),直接 cdk deploy
+> ②cdk.json 必须加 `"@aws-cdk/core:permissionsBoundary": {"name": "NBAHackathonParticipantBoundary"}`——不加则所有创建 IAM 角色的部署都会失败(iam:CreateRole AccessDenied)
+> ③资源**只能部署在 us-east-1**
+> ④用 SSO 登录拿到的凭证执行 CDK
+> ⑤GPU 实例需要走 SageMaker(附件图=可直开机型列表)
+
+**适配已落地(commit 2af74cfc 已推 GitHub)**:
+- aws/cdk/cdk.json:context 已加 permissionsBoundary(NBAHackathonParticipantBoundary)
+- .github/workflows/aws-deploy.yml:区域默认改 us-east-1
+- GitHub repo 变量 AWS_REGION=us-east-1(已验收)
+- **⚠️ Identity Center 区域(us-west-2)≠资源部署区域(us-east-1)——SSO 登录用 us-west-2,部署目标 us-east-1,不矛盾**
+
+**各会话注意**:
+- 任何涉及 AWS 部署/区域选择的任务,一律以 us-east-1 为准(旧口径 us-west-2 作废)
+- 不要执行 cdk bootstrap(主办方已完成,重复执行会失败)
+- 任何 CDK 栈修改后,cdk.json 的 permissionsBoundary 不能被删除
+- GPU 推理需求走 SageMaker 端点(非自建 ECS GPU)
+- 部署链现状:GitHub 变量/环境/workflow 全通;差 AWS 侧 OIDC 角色创建(需一次 SSO 授权点击)
+**§37 交锋场次线发车（2026-10-05 23:1x，conv-20261005-1954 续）**：用户拍板选项2（OSS 已充值）。gameday_1010 档案甄别：**"houdal_20260104_cctv_full_1080p.mp4" 文件名日期错误——横幅实证为 02/01 场（111-107），与已标注线重复，勿当 01/04 场使用**；qX5xc2oc7Fs=HOU vs 掘金（超范围跳过）。真交锋 3 场开标：**11-04 全场 / 01-04 场 42min 浓缩 / 12-07 全场** ≈530 帧，framefeat_run.py（通用化，game-desc 参数化）接力 sample 线自动跑，ETA 明晨 ~2:45。至此 4 场交锋标注全覆盖（02/01 深度 298+10420 双线）。质量门=validate_framefeat.py+Teacher 复核（明日合并时统一执行）。

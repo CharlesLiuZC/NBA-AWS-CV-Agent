@@ -94,3 +94,17 @@
 **质量验证器落地**：`tools/mm/validate_framefeat.py`（比分/节次单调性+回放帧 note 感知豁免+schema/zone 词表+置信画像）。首跑 422 帧结论：**真实硬错误仅 3.3%**（14 帧，全是回放段记分牌误读未注记），回放豁免自动核销 39%，**zone 自创词 23.5%**（bench/sideline 等语义清晰→合并时映射归一），比分读出率 68%/节次 78%，置信诚实（high 83%/low 2.4%）。
 **质量四层门**：①验证器拦截（done）②Teacher(qwen3.8-max) 复核 flagged 队列（~350帧，约 40min）③合并时 zone 归一映射 ④完跑后 10% 随机 Teacher 一致性抽检=质量证书。
 **坑**：pkill -f 与同命令 grep 参数真实文件名自匹配（第 4 次踩！keepalive 循环也被误杀——tmux 命令行含真实文件名；铁律=杀进程的命令里不得出现真实点号文件名，一律 [.] 且拆分命令）。
+
+## Turn 9 (2026-10-05 22:0x-23:1x) — 用户拍板选项2：交锋场次线开工
+
+**用户输入原文**：
+> 2，目前OSS已经充值，无欠费记录，开始执行
+
+**执行过程**：
+- OSS 档案清点（ossutil 1.7.18, 本地 Win 版=zip 内 ossutil64.exe, CDN 的 ossutil64 实为 Linux ELF）：kb/gameday_1010/ 5 视频 10.8G。
+- Hermes 装 ossutil（config 需 [Credentials] 节头，首次漏发导致下载空跑一轮已纠）+ ffmpeg 6.1.1 现成；ossutil 下载 11G 峰值 45MB/s 全部落地。
+- 通用化标注器 `tools/mm/framefeat_run.py`（argparse: frames/work/game-desc/annotator；模板 {{}} 双括号残留 bug 已修+Hermes 侧校验）。
+- 抽帧链 gd_chain：fps=1/35 → 帧号重命名=秒数；CCTV 场 336 帧完成。
+- **冒烟立功——身份甄别**：CCTV 场两帧独立读出横幅"全场比分：独行侠107-111火箭"= **02/01 场**（文件名 20260104 是错误日期；时长 11760s 也与主素材吻合）→ 跳过防重复。qX5xc2oc7Fs 经 youtube_houdal_index.md 查实=**HOU vs 掘金 11-21**（误采集超范围）→ 跳过。
+- **v2 链只标 3 场真交锋**（gd_chain2.sh）：11-04 全场(zzBe,123min) / 01-04 场 42min 浓缩(hLOR) / 12-07 全场(ZCHH,144min) ≈ 530 帧，排 sample 线 DONE 后自动接力，预计 ~2:45am 全完。
+- 25-26 赛季 4 场交锋标注覆盖：11-04✓ 12-07✓ 01-04(浓缩)✓ 02-01(已深度标注)✓ = **全覆盖**。
