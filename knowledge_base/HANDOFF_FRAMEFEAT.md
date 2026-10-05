@@ -84,10 +84,12 @@ sample/ 还有 10420 张 1 秒帧在 OSS（高密度轮次备用，需要 oss2 �
 
 ## 新线（2026-10-05 21:00 发车）：sample/ 10420 张 1s 高密度帧倒序标注
 
+> 🔁 **21:30 宿主迁移：4090 已关机，sample 线由 Hermes 接管续跑**（断点 166 帧精确续标，帧 10420 全量已落 Hermes `~/nba-annot/sample_frames/`）。下文"4090 本机"均读作 Hermes；产物路径改为 Hermes `~/nba-annot/sample_run/{results_sample.jsonl,progress.json}`；keepalive+watchdog 双守护不变。4090 侧仅留数据盘原件，可随时关机。
+
 - **素材**：OSS nba-frames/…/sample/（1s 间隔，frame_000001→010420，3.1G，帧号≈秒）。此前仅为"高密度轮次备用"，现正式开标。
-- **运行态**：`tools/mm/autodl_sample_annotate.py` 在 **4090 本机**跑（帧就地零传输；tmux `annot_s1` keepalive 自愈，勿动 boot3/guard），倒序 10420→1 先啃 Q4 关键时刻，6 workers ~4-5s/帧，**ETA 约 10-12h**。百炼 qwen3-vl-plus，kb.framefeat.v1 同口径，annotator=`autodl-qwen3-vl-plus`。
-- **产物**：4090 `/root/autodl-tmp/nba_annot_sample/{results_sample.jsonl,progress.json}`；Hermes crontab */15 镜像到 `~/nba-annot/sample_mirror/`；跑完拆帧入库同 298 线（合并到 `frame_feats/houdal_0201_sample/` 或同名目录，避让 298 线文件名）。
-- **纪律**：①关 4090 前必看 `DONE` 标记（没跑完就关=丢尾部进度，最多丢 15 分钟镜像差）；②会师第二臂：复制脚本改队列方向为正序即可，done_frames 去重自动协作，重叠帧合并时任留其一；③**号码表缺口：HOU #2 芬尼-史密斯**（010420 帧实读实证），各臂勿把 HOU_2 改 out_N；④1s 密集帧与相邻帧内容近似，按本帧独立判读，回放/演播室帧如实降置信。
+- **运行态**：`tools/mm/hermes_sample_annotate.py`（由 `autodl_sample_annotate.py` 改路径派生）在 **Hermes** 跑（tmux `annot_s3` keepalive 自愈），倒序 10420→1 先啃 Q4 关键时刻，6 workers ~4.3s/帧，**ETA 明早 ~9-10 点**。百炼 qwen3-vl-plus，kb.framefeat.v1 同口径，annotator=`autodl-qwen3-vl-plus`（线标识不变）。
+- **产物**：Hermes `~/nba-annot/sample_run/{results_sample.jsonl,progress.json}`（原地，镜像 cron 已撤）；跑完拆帧入库与 298 线分开目录（建议 `frame_feats/houdal_0201_sample/`，避让 298 线文件名）。
+- **纪律**：①会师第二臂：复制脚本改队列方向为正序即可，done_frames 去重自动协作，重叠帧合并时任留其一；②**号码表缺口：HOU #2 芬尼-史密斯**（010420 帧实读实证），各臂勿把 HOU_2 改 out_N；③1s 密集帧与相邻帧内容近似，按本帧独立判读，回放/演播室帧如实降置信；④Hermes 2 核 2G，workers 勿再调高（API 并发与内存余量已定）。
 
 **拓扑**：
 - **正序臂**（ZCode SubAgent，glm-5.3-flash，annotator=`zcode-glm-5.3-flash`）：frame_001121 ↑ 步长 35 向推进，产出落 `knowledge_base/processed/frame_feats/houdal_0201/frame_XXXXXX.json`（20:30 实测已到 ~6336，仍活跃）。

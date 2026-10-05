@@ -57,3 +57,21 @@
 - 冒烟 2/2 → tmux `annot_s1`（不动另一 agent 的 boot3/guard）keepalive 循环发车，折合 ~4-5s/帧，**ETA ~10-12h 明晨完**；量级 10418 帧 ≈45M tokens（百炼）。
 - 质量目检：末帧 010420=场边特写，unknown 纪律正确，实读出号码表外球员 HOU_2 FINNEY-SMITH（号码表缺口已记 Handoff，勿改 out_N）。
 - 保险：Hermes crontab */15 `pull_sample.sh` 镜像拉产物（4090 意外关机最多丢 15 分钟）；**关 4090 前必看 DONE 标记**。
+
+## Turn 5 (2026-10-05 21:2x) — 4090 突然关机，sample 线迁移 Hermes
+
+**用户输入原文**：
+> 4090要关机了，要4090无显卡启动、云端标注，还是到Hermes云服务器进行标注？
+
+**状态与决策**：
+- 4090 已关机（本地+Hermes 双路 33115 拒连）。sample 线死前产出 ≈100 帧，Hermes 镜像(pull_sample.sh 21:00 那轮)已抢救：`~/nba-annot/sample_mirror/results_sample.jsonl`(100行, frontier 10345)。21:00 后尾部(≤15min)丢失=回队列重标，无污染。
+- **裁定：Hermes 接管标注**（不选无卡长跑：AutoDL 生命周期不受控+持续计费；Hermes 已付费到 11-03、key/watchdog 齐、2C2G 足够纯 API 标注）。4090 无卡模式仅**迁移帧源时短开一次**（3.1G 帧 Hermes←AutoDL 实测 ~11MB/s，5-10 分钟拉完即关，顺救尾部断点）。OSS 拉帧备选否决（出流量费+违背 OSS 收口纪律）。
+- 待办：①hermes_sample_annotate.py 部署(断点=mirror 100帧) ②4090 无卡开机后 Hermes 分块拉帧(sample_frames/) ③tmux annot_s3 续跑 ④pull_sample.sh cron 下线 ⑤迁完通告用户可关 4090。
+
+## Turn 6 (2026-10-05 21:3x) — 迁移完成，Hermes 接管，4090 释放
+
+- 用户无卡模式开机 4090 → 抢回完整断点 **166 帧**（比 21:00 镜像多 66 帧尾部）。
+- **拉帧 10420/10420 全量落地 Hermes** `~/nba-annot/sample_frames/`（实测 ~8-33MB/s，10 分钟），FRAMES_READY 置位；migr_s 会话自灭。
+- **annot_s3 接管续跑**：队列 10254（=10420−166 精确断点），4.3s/帧（2 核 CPU 略慢于 4090），ETA 明早 ~9-10 点；内存 905M/1967M 充裕；keepalive 循环+watchdog.sh 双守护（sample 线守护块已补）。
+- **通告用户：4090 现在即可关机**（无卡也不必留；帧/结果/env/脚本全部在 Hermes；数据盘持久化不受影响）。
+- 拉帧器沉淀：`tools/mm/pull_frames_from_autodl.sh`（分块+跳存在+三次重试+READY 置位，可复用）。

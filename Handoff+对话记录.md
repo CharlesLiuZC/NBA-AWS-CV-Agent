@@ -1077,3 +1077,4 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **尾巴清偿**：OC_uQytg8fA 转写完成（英文 9/9 全齐，55 md）；**英文副语言 9 视频全出**（en_para/*.jsonl 共 15,085 行，含交锋视频 511 行）→ v5 混合数据就绪（47 场文本 + 9 场副语言条件）
 **boot3 链**：tools/deploy/autodl/boot3_chain.sh + para_en_cloud.py 已入库模式。GPU 本次 ~1h≈¥2。
+**§36 迁移补笔（21:3x）**：4090 关机前 sample 线完成**宿主迁移→Hermes**——无卡模式短开抢回完整断点 166 帧；10420 帧全量 10 分钟落地 Hermes（`~/nba-annot/sample_frames/`，pull_frames_from_autodl.sh 分块断点安全）；`hermes_sample_annotate.py` tmux `annot_s3` 从 10254 队列精确续跑（4.3s/帧，ETA 明早 ~9-10 点），keepalive+watchdog 双守护；旧 pull_sample 镜像 cron 已撤。**4090 现在可随时关机/释放，帧源与产物全部在 Hermes**。帧迁移器 `tools/mm/pull_frames_from_autodl.sh` 可复用（Hermes↔AutoDL 实测 8-33MB/s）。
