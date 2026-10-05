@@ -879,3 +879,43 @@
 - 用户令:推送"这几个文件"(方案+仓库审计+赛事核验),最高优先级,所有 Agent 先读→详细分析→找到自己模块→再开发
 - 执行:两配套 SHA 校验拷入主仓(12ae509c/465e621d);AGENTS.md 广播令加配套必读+强制工作流(§4 能力矩阵/§11.2 角色/§14 任务卡/§14.2 依赖图=定位四件套,未定位先写码=违令);MAST.md 指针同步;commit+push
 - 下轮:主Agent 自身按定位四件套重排任务栈——T0/T8α(A 线)/T1-T3(B 线)/T4-T6(C 线);原 gate6 v2 攒批改动对应 T3 前置,一并纳入
+
+## 10-06 03:1x 第127轮(定位四件套落地+任务栈重排+T0 manifest)
+
+- 感知:架构令三件套已推(e8c0c78e);并行会话 framefeat 过夜线入库(10420+247+73 帧,勿碰);SSO 仍有效(405496568869);双实例关机(SSH 巡检跳过)
+- 定位(强制工作流):主Agent=任务卡 Owner 协调+Gate 监督+可代办 A 线;认领 T0(亲自)+T8α(监督,卡 IAM);T2 旁路修复归 B 线会话,T1 等人工
+- 行动:①MAST.md §4 任务栈重排(旧栈映射到 T0-T11+四日表)②T0 Input Manifest 落地:主素材 SHA256=4e805b04…c00e+ffprobe(HEVC 1080p293588帧/11750s/aac48k)→artifacts/runs/.../run_manifest.json(exam_side=unknown 待抽签,packet 未到 official 关闭)——验收"重跑可定位同一输入"✅
+- 卡点:IAM CreateRole(T8α,责任方=用户联系主办方);b1 标注排班(T1/ftv4 前置,责任方=用户);world_model 攒批(等用户批 commit)
+- 下轮:例巡;若用户回来→IAM 问询结果/b1 排班/攒批批准三件按序处理;可代办候补=T0 的 packet 占位 manifest 模板+C 线 claim 词表草案
+
+## 10-06 03:5x 第128轮(副Agent派发令+T0 第一套产物跑通)
+
+- 用户令:①以主Agent 身份向各副 Agent(本地标注/云标注/知识库/4090 训练标注/H800 训练)发布定向指令,按新架构令重定位(尤其标注 Agent)②交付 T0 Input Manifest 第一套产物,不断执行直到跑通
+- 执行①:agent/DISPATCH.md 六角色卡发布(标注→T1 小金标优先+unknown 不猜+四类话语标注;知识库→T7 packet 合同+G5 关闭态;4090→flagged 复核+FTv4=身份层解锁;H800→球检测=Teacher 地基;world_model→T2 旁路修复;AWS→T8α runbook 待命);AGENTS.md 广播块加"开工第一动作到 DISPATCH 领卡"指针
+- 执行②:T0 从手写 JSON 升级为管线能力——tools/t0_manifest.py(生成+--verify 校验双模式,ffprobe 降级诚实,packet/exam_side 参数化);实跑主素材:source sha=4e805b04…c00e+四产物(tracks/events/meta/team_map)哈希链入册;**verify 首跑抓出真 bug(相对 run_dir 套娃解析)→修复双解析→全项 MATCH ✅**;tests/test_t0_manifest.py 5/5(MATCH/源篡改/产物篡改/相对路径/行数统计)+world_model 回归 12/12=17/17 全绿(Python312)
+- 产物:artifacts/runs/20261002-164143-0362da728ad6/run_manifest.json(v1,覆盖手写 v0)
+- 攒批:tools/t0_manifest.py+tests+DISPATCH+AGENTS.md 改动待用户批准 commit
+- 下轮:例巡;各角色卡认领情况回查(DISPATCH 状态行);用户回来→IAM/b1 排班/攒批批准
+
+## 10-06 04:2x 第129轮(例巡·派发令首轮响应确认)
+
+- 感知:深凌晨全链静止;双实例关机;find 全仓扫描超时已弃用(改用 git log+定点读,下轮起感知收缩防超时)
+- **派发令响应确认**:①标注会话已认领卡1(commit 690abe09 自运行合同 SelfPrompt:六步循环+使命二=T1 小金标+V1 负例+V2 几何金标,与卡1 无漂移)②训练/解说 Agent 已认领卡3 并回写(FTv4 二类完成:player Box0.826/Pose0.799 达标+referee 0.611 欠账)+承担 T6 语音支撑;卡2/4/5/6 仍待认领
+- 行动:卡1 状态行代写回写(注明来源 commit);MAST-log 本轮
+- 卡点(不变):IAM CreateRole(T8α,用户);b1 排班(T1,用户);攒批 17 文件待批准(主Agent 不自行 commit)
+- 下轮:例巡收缩版(git log+DISPATCH 状态行+Handoff 尾节,≤5 调用);若用户回来按 IAM→b1→攒批顺序处理
+
+## 10-06 05:0x 第130轮(角色升级——A2A 主动推动型主Agent)
+
+- 用户令:主Agent 升级为主动推动者——实时推动各卡进度;A2A 方式让副 Agent 每次检测/进度即时汇报;拿到结果即时对话让其推进;全局统领,发现偏航及时介入;围绕赛事先把最核心链跑通(T2→T3)
+- 执行:①agent/REPORT_BOARD.md 建立(A2A 汇报板:一行式汇报协议+主Agent 即时回应机制)+AGENTS.md 加"05:0x A2A 汇报令" ②各卡本轮推动指令下发(卡1=T1 Episode 候选包今天必交;卡2=先回写认领+claim 词表 v0;卡3=T6 模板×TTS 实测时长表;卡4=回写认领关系+V2 金标方案;卡7=T2 切片验收标准先行登记)③**卡5(第一工程门,无人认领)直接派发子 Agent 后台开工**:T2 切片1=as-of 未来事件修复+pipeline_entry 唯一入口+make_demo 进程内调用+no-bypass 测试(含产物复跑差异统计)
+- A2A 通道:本会话子 Agent(SendMessage 可续话)+REPORT_BOARD 文件协议(跨会话);30min cron=巡检节奏,子 Agent 完成通知=即时介入点
+- 下轮:子 Agent 完成即验收(对照验收三件)→回应下一切片(renderer 消费 WorldState 或 v2 shadow);REPORT_BOARD 各卡汇报回查
+
+## 10-06 05:3x 第131轮(工程实现版分析+入库+五裁定广播)
+
+- 用户令:分析附件《可实现技术栈与架构方案》合理性→合理部分全推所有 Agent 必读
+- 分析:合理(~95%),冠军方案 AWS 落地版,与三件套同源同纪律;真增量=8 态事实标签/EventBridge landing/ 前缀防重跑/No-bypass+Replay-hash 回归/聊天异步合同
+- 裁决五点:V 编号用方案 §13/六栈=目标态不强推/Hero 用方案 §9.2/新赛事材料未核验上报/InputManifest 字段增补归卡6
+- 执行:入库(SHA16=3569b46e)→AGENTS.md 第④必读+五裁定→REPORT_BOARD 各卡对照执行令→Handoff §43→commit+push
+- 下轮:子 Agent(T2 切片1)完成通知到即验收;REPORT_BOARD 汇报回查
