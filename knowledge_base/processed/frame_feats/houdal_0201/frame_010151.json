@@ -8,44 +8,47 @@
   "shot_clock": "unknown",
   "score": "unknown",
   "source": "vlm_read",
-  "note": "画面为NBA奖杯特写+背景模糊回放影像，无可见记分牌；横幅显示‘独行侠—火箭’直播，但非实时比赛画面，属演播室过渡/回放包装帧"
+  "note": "全屏转播包装画面：PRIMETIME金属字样+中央镀铬篮球特效，无记分牌；右上角仍挂'独行侠—火箭 直播'横幅。上下文处于14.4秒决胜段之后，推断为最后攻防前/赛末的转播过渡"
  },
  "possession": "unknown",
- "formation": "unknown",
+ "formation": "broadcast_bumper_no_court（无球场画面）",
  "players": [],
+ "players_note": "全屏特效包装，无球员入画；不虚构",
  "ball": {
   "zone": "unknown",
-  "with_player": "unknown"
+  "state": "not_live_graphic",
+  "with_player": "unknown",
+  "desc": "画面中央为镀铬篮球特效（转播包装道具），非比赛用球"
  },
  "features": {
   "F2_qual": {
    "space_hint": "unknown",
    "gravity_hint": "unknown",
-   "contest": "unknown"
+   "contest": "unknown",
+   "note": "转播包装特技画面，扭曲光栅背景+金属质感PRIMETIME字样；无比赛信息"
   },
   "F3_hint": {
    "phase": "dead_ball",
    "transition": "no"
   },
   "F4_qual": {
-   "shot_quality_guess": "null"
+   "shot_quality_guess": "null",
+   "note": "全屏特效遮挡，无球场、无记分牌；可作'非比赛画面'分类负样本"
   }
  },
  "teacher": {
-  "event": "tactics_board",
+  "event": "broadcast_break",
   "key_players": [],
   "space_creator": [],
   "gravity_creator": [],
-  "actual_action": "演播室奖杯展示画面，背景为赛事回放蒙太奇，非实时攻防",
+  "actual_action": "CCTV5转播NBA PRIMETIME包装过渡画面",
   "alternatives": [
-   {
-    "option": "dead_ball_reset",
-    "probability": 0.3
-   }
+   {"option": "timeout_bumper_in_final_minutes", "probability": 0.7},
+   {"option": "pre_or_post_game_package", "probability": 0.3}
   ],
-  "why": "画面中心为拉里·奥布莱恩冠军奖杯，无球员、无球场、无实时动作",
-  "counterfactual": "若为真实比赛帧，应可见球员与记分牌"
+  "why": "画面为PRIMETIME标志与镀铬篮球特效，无记分牌无球员；位于14.4秒(111-107)与下一帧之间，推断处于最后攻防前的转播过渡",
+  "counterfactual": "n/a（非比赛动作帧）"
  },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 1.0
+ "annotator": "zcode-glm-5.3-flash",
+ "confidence": 0.85
 }
