@@ -1,0 +1,104 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  One-time, narrowly scoped GitHub Actions OIDC entry role for Team41 CDK
+  deployments. Effective deployment privilege is inherited from the existing
+  CDK bootstrap roles and must be reviewed separately before this is deployed.
+
+Parameters:
+  GithubOidcSubject:
+    Type: String
+    Default: repo:CharlesLiuZC/NBA-AWS-CV-Agent:environment:aws-production
+    AllowedPattern: '^repo:[^:*]+/[^:*]+(?::environment:[^:*]+|:ref:refs/heads/[^:*]+)(?:@[^:*]+)?$'
+    Description: Exact token.actions.githubusercontent.com sub claim; never use a wildcard.
+  ExistingOidcProviderArn:
+    Type: String
+    Default: ''
+    Description: Existing token.actions.githubusercontent.com provider ARN, if the account already has one.
+  CreateOidcProvider:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  BootstrapQualifier:
+    Type: String
+    Default: hnb659fds
+    AllowedPattern: '^[A-Za-z0-9]{1,10}$'
+  RoleName:
+    Type: String
+    Default: nbaws-team41-github-deploy
+
+Conditions:
+  ShouldCreateProvider: !Equals [!Ref CreateOidcProvider, 'true']
+  UseExistingProvider: !Not [!Equals [!Ref ExistingOidcProviderArn, '']]
+
+Rules:
+  ProviderMustExistOrBeCreated:
+    Assertions:
+      - Assert: !Or
+          - !And
+            - !Equals [!Ref CreateOidcProvider, 'true']
+            - !Equals [!Ref ExistingOidcProviderArn, '']
+          - !And
+            - !Equals [!Ref CreateOidcProvider, 'false']
+            - !Not [!Equals [!Ref ExistingOidcProviderArn, '']]
+        AssertDescription: Choose exactly one of an existing provider ARN or provider creation.
+
+Resources:
+  GithubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      Tags:
+        - Key: Project
+          Value: NBA-AWS-CV-Agent
+        - Key: Team
+          Value: Team41
+
+  GithubDeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref RoleName
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - UseExistingProvider
+                - !Ref ExistingOidcProviderArn
+                - !Ref GithubOidcProvider
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GithubOidcSubject
+      Policies:
+        - PolicyName: AssumeReviewedCdkBootstrapRoles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sts:AssumeRole
+                  - sts:TagSession
+                Resource:
+                  - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-${BootstrapQualifier}-deploy-role-${AWS::AccountId}-${AWS::Region}
+                  - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-${BootstrapQualifier}-file-publishing-role-${AWS::AccountId}-${AWS::Region}
+                  - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-${BootstrapQualifier}-image-publishing-role-${AWS::AccountId}-${AWS::Region}
+                  - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-${BootstrapQualifier}-lookup-role-${AWS::AccountId}-${AWS::Region}
+      Tags:
+        - Key: Project
+          Value: NBA-AWS-CV-Agent
+        - Key: Team
+          Value: Team41
+        - Key: ManagedBy
+          Value: CloudFormation
+
+Outputs:
+  DeployRoleArn:
+    Value: !GetAtt GithubDeployRole.Arn
+  EffectiveGithubSubject:
+    Value: !Ref GithubOidcSubject

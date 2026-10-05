@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broadcast Code 12 · 深度赛场解说 Agent</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --panel:#121a2b; --panel2:#0e1524; --line:#1f2b45;
+    --txt:#e8edf7; --sub:#8ea0bf; --acc:#ff8a3d; --acc2:#38bdf8; --ok:#34d399; --warn:#fbbf24;
+    --hou:#ce1141; --dal:#00538c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 70% -10%,#16233d 0%,var(--bg) 55%);
+       color:var(--txt);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);
+         background:rgba(11,15,26,.75);backdrop-filter:blur(8px);position:sticky;top:0;z-index:9}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+        display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#0b0f1a}
+  h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+  h1 small{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:2px}
+  .tag{margin-left:auto;font-size:11px;color:var(--sub);border:1px solid var(--line);
+       border-radius:999px;padding:4px 12px}
+  main{max-width:1180px;margin:0 auto;padding:26px 24px 60px;display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:13px;color:var(--sub);font-weight:600;letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+  video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+  .steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;font-weight:600;transition:.15s}
+  .btn-p{background:linear-gradient(135deg,var(--acc),#ff6b2c);color:#fff}
+  .btn-s{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .btn:hover{filter:brightness(1.1)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  #statusline{font-size:13px;color:var(--sub);margin-top:10px;min-height:18px}
+  #statusline b{color:var(--ok)}
+  .timeline{margin-top:14px;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .ev{display:flex;gap:10px;align-items:center;font-size:13px;padding:8px 10px;border-radius:8px;
+      background:var(--panel2);border-left:3px solid var(--acc2);cursor:pointer}
+  .ev:hover{background:#182238}
+  .ev .t{color:var(--acc);font-family:Consolas,monospace;min-width:52px}
+  .ev .k{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+  .chat{display:flex;flex-direction:column;height:430px}
+  .msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+  .m{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+  .m.u{align-self:flex-end;background:linear-gradient(135deg,#274069,#1d3050);border-bottom-right-radius:4px}
+  .m.a{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .m .src{display:block;font-size:10px;color:var(--sub);margin-top:6px}
+  .chatbar{display:flex;gap:8px;margin-top:10px}
+  .chatbar input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+                 padding:10px 12px;color:var(--txt);font-size:13.5px;outline:none}
+  .chatbar input:focus{border-color:var(--acc2)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin-top:8px}
+  .kv span:nth-child(odd){color:var(--sub)}
+  .badge{display:inline-block;font-size:10.5px;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;
+         background:#0c2a3f;color:var(--acc2);border:1px solid #14425f}
+  footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--sub);font-size:11.5px;line-height:1.8}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--sub);border-top-color:var(--acc);
+        border-radius:50%;animation:r 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">12</div>
+  <h1>深度赛场 · AI 解说 Agent<small>Broadcast Code 12 · 火箭 VS 独行侠 · AWS 全托管部署</small></h1>
+  <div class="tag" id="svcTag">CloudFront · AgentCore · Bedrock</div>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>叠加成片 · Telestrator</h2>
+      <video id="player" controls playsinline poster="">
+        <source id="vsrc" src="">
+      </video>
+      <div style="display:none">您的浏览器不支持 video。</div>
+      <div class="steps">
+        <button class="btn btn-p" id="btnUpload">⬆ 上传比赛片段</button>
+        <button class="btn btn-s" id="btnJob">▶ 确认/重试分析</button>
+        <button class="btn btn-s" id="btnRefresh">↻ 刷新状态</button>
+        <input type="file" id="file" accept="video/mp4" hidden>
+      </div>
+      <div id="statusline">就绪。上传片段或直接查询任务 ID。</div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h2>事件时间轴 · Analyze</h2>
+      <div class="timeline" id="timeline"><div style="color:var(--sub);font-size:13px">暂无事件——跑完管线后这里按秒级列出投篮/传球/防守变化。</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card chat">
+      <h2>解说员 Agent · Narrate</h2>
+      <div class="msgs" id="msgs">
+        <div class="m a">我是本场解说员。可以问我：这个回合发生了什么？7 号的引力值什么水平？<span class="src">AgentCore Runtime · Bedrock</span></div>
+      </div>
+      <div class="chatbar">
+        <input id="chatin" placeholder="例如：34.2 秒那次出手难度如何？" />
+        <button class="btn btn-p" id="btnSend">发送</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h2>官方深度数据 · 档案层</h2>
+      <div class="kv" id="official">
+        <span>xFG% 预期命中率</span><span>由 Agent 工具 official_metric 实时检索</span>
+        <span>Gravity 球员引力</span><span>持球/无球 × 外线/内线 四象限</span>
+        <span>Leverage 关键度</span><span>赛季档案 + 本回合实测对照</span>
+      </div>
+      <div style="margin-top:10px">
+        <span class="badge">S3</span><span class="badge">CloudFront</span><span class="badge">API Gateway</span>
+        <span class="badge">Lambda</span><span class="badge">DynamoDB</span><span class="badge">Step Functions</span>
+        <span class="badge">ECS Fargate</span><span class="badge">EventBridge</span><span class="badge">CodeBuild</span>
+        <span class="badge">ECR</span><span class="badge">AgentCore Runtime/Gateway/Memory</span>
+        <span class="badge">Secrets Manager</span><span class="badge">Bedrock</span><span class="badge">SSM</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  数据纪律：官方指标（xFG%/Gravity/Leverage）为赛季档案层；逐回合空档与引力为本管线 CV 实测层；
+  无证据不画、无数据不说。作品 URL 为 CloudFront 分发，整栈由 AWS CDK 一键部署（aws/cdk）。
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const api = (p, opt) => fetch('/api' + p, opt).then(r => r.json());
+let jobId = localStorage.getItem('jobId') || '';
+
+function setLine(html){ $('statusline').innerHTML = html; }
+
+function renderJob(j){
+  if(!j) return;
+  if(j.video_url){
+    $('vsrc').src = j.video_url; $('player').load();
+    setLine(`任务 <b>${j.job_id}</b> · <b>${j.status}</b> · 成片已就绪`);
+  } else {
+    setLine(`任务 <b>${j.job_id}</b> · 状态 <b>${j.status||'…'}</b>（渲染中，稍后点刷新）`);
+  }
+  const tl = $('timeline');
+  const evs = (j.events||[]);
+  if(evs.length){
+    tl.innerHTML = '';
+    evs.forEach(ev=>{
+      const d = document.createElement('div'); d.className='ev';
+      const t = (ev.t??0).toFixed(1);
+      d.innerHTML = `<span class="t">${t}s</span><span class="k">${ev.kind||'event'}</span><span>${ev.label||ev.desc||''}</span>`;
+      d.onclick = ()=> $('player').currentTime = parseFloat(t);
+      tl.appendChild(d);
+    });
+  }
+}
+
+if(jobId) api('/jobs/'+encodeURIComponent(jobId)).then(renderJob).catch(()=>{});
+
+$('btnUpload').onclick = ()=>$('file').click();
+$('file').onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  setLine('<span class="spin"></span>申请预签名上传…');
+  const up = await api('/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+  await fetch(up.upload_url,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:f});
+  jobId = up.job_id; localStorage.setItem('jobId', jobId);
+  setLine(`已上传 <b>${up.input_key}</b>（${(f.size/1048576).toFixed(1)}MB）。上传事件会自动入队；如需可点「确认/重试分析」。`);
+  window._inputKey = up.input_key;
+};
+
+$('btnJob').onclick = async ()=>{
+  if(!jobId){ setLine('请先上传片段。'); return; }
+  setLine('<span class="spin"></span>管线启动中（Step Functions → Fargate）…');
+  const r = await api('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({job_id:jobId, input_key:window._inputKey||`raw/${jobId}.mp4`})});
+  setLine(`已入队 <b>${r.job_id}</b> · ${r.status}`);
+};
+
+$('btnRefresh').onclick = async ()=>{
+  if(!jobId){ setLine('暂无任务。'); return; }
+  setLine('<span class="spin"></span>查询中…');
+  renderJob(await api('/jobs/'+encodeURIComponent(jobId)));
+};
+
+$('btnSend').onclick = sendChat;
+$('chatin').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+
+async function sendChat(){
+  const q = $('chatin').value.trim(); if(!q) return;
+  $('chatin').value='';
+  const msgs = $('msgs');
+  const u = document.createElement('div'); u.className='m u'; u.textContent=q; msgs.appendChild(u);
+  const a = document.createElement('div'); a.className='m a'; a.innerHTML='<span class="spin"></span>思考中…'; msgs.appendChild(a);
+  msgs.scrollTop = msgs.scrollHeight;
+  try{
+    const r = await api('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt:q, session_id:'web-demo'})});
+    a.textContent = r.text || r.error || '(空响应)';
+  }catch(err){ a.textContent = 'Agent 暂不可达：' + err; }
+  const src = document.createElement('span'); src.className='src';
+  src.textContent = 'AgentCore · Bedrock · Memory';
+  a.appendChild(src); msgs.scrollTop = msgs.scrollHeight;
+}
+</script>
+</body>
+</html>
