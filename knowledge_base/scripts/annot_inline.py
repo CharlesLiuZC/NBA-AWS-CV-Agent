@@ -65,7 +65,7 @@ def main(bvids):
                     print(f"  [skip batch {i}] 无有效标签", flush=True)
                     continue
                 for k, tag in enumerate(arr[:len(chunk)]):
-                    t, s = chunk[k]
+                    _, (t, s) = chunk[k]  # todo 元素是 (i,(t,s)),先丢弃 i 再解包时间戳/文本
                     w.write(json.dumps({"t": t, "text": s,
                                         "style": tag.get("style", ""), "emotion": tag.get("emotion", ""),
                                         "rate": tag.get("rate", ""), "event_hint": tag.get("event_hint", "")},
