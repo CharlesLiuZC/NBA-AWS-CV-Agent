@@ -1136,3 +1136,21 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§43 工程实现版入库+主Agent 五裁定（2026-10-06 05:3x，主Agent，conv-20261004-0435）**：用户交附件《可实现技术栈与架构方案》v1.0(基线 e8c0c78,718 行)并令"分析合理性→合理部分推给所有 Agent 必读"。**主Agent 分析结论:合理(~95% 直采用),它是冠军方案的 AWS 工程落地版**——四平面(Truth/Intelligence/Experience/Delivery)/InputManifest-WorldState-Claim-RunBundle 数据合同/StepFunctions 状态机(EventBridge 只监听 landing/ 防无限重跑)/AgentCore 只读工具签名(带 run_id+artifact_version)/聊天异步(DDB job)/比赛日 15 分钟粒度 runbook(19:45 停调优)/**No-bypass+Replay-hash 两类新回归测试**(真增量);环境变量与现仓 NBAWS_* 命名兼容。已入库 `docs/specs/2026-10-06-可实现技术栈与架构方案.md`(SHA16=3569b46e)。**五裁定(全体遵守,已写入 AGENTS.md 工程版条目)**:①V 门编号冲突→一律用冠军方案 §13 的 V0-V10,工程版 §12 作对照 ②CDK 六栈=目标态,当前三栈增量演进,不因 IAM 卡点强推重构 ③23s Hero 主脚本=方案 §9.2 ④工程版 §17 引用的"赛事 Quick Start/终极指南"=新未核验材料,按来源层级第 2 级对待,冲突即上报 ⑤T0 InputManifest 按 §7.1 增补 schema_version/run_id/config_sha256/code_sha(卡6 待办)。REPORT_BOARD 已下发各卡对照章节执行令(卡1→§7.3/卡2→§7.1/卡5→§6-§7.5/卡6→§5+§14/卡7→§12+新回归)。坑位:Git Bash 双引号串内反引号=命令 substitution 会吃路径——写文件内容避开 bash -c,用 Edit 工具。
 **§43-复核 红线闭环确认+T2切片1独立复核 PASS（2026-10-06 03:5x，审计线 Round 6）**：Round5 上浮的🔴teacher.py xfg_est 已由卡5/self-loop 三层钉死闭环（L84 schema恒null+SYSTEM规则amend+L126兜底函数"LLM填了数值也钉死"）——审计亲读源码确认。T2 切片1 独立复核全绿：no_bypass_guard.py 亲跑 exit=0（干净5/overlay已知缺口归T5/新违规0）、pytest tests/ 33/33、make_demo.py:126 进程内 import 实证、state_builder.py:113 ±2s 已根治（严格 as-of）——三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。台账 GATE_LEDGER §1/§4/§5 已更新（含 Round5 时间戳勘误：原记 04:4x 实为 03:4x）。剩余门控：v2 shadow（攒批待用户批 commit）、overlay 迁移归 T5、T1 小金标抽验（等卡1 episode 冻结）、V4 见证（等 T3）。
+
+## 43. A-1 黄金回合冻结完成——标注自主窗口首轮全绿（2026-10-06 03:5x，conv-20261006-0328）
+- 按 DISPatch 卡1 P0③执行：gate6 top5（5 候选×13 帧=65 帧）两轮独立 Subagent 目验（R1×5+R2 盲验×2）→ **唯一合格直播段冻结**：`artifacts/gold/episode_houdal_0201/manifest.json`，主候选 [3294.5,3317.0]（DAL 阵地攻被断→HOU 快攻 make，比分 13→15+9-0 RUN 双证，T0≈3304.5±1s）+ 反例子窗（defense_success_turnover）+ 备选 NOT_RUN（诚实降级）。
+- 验收硬证据：`tools/gold/verify_episode_manifest.py` → **PASS items=10/10, EXIT=0**（17 检查项：video SHA 与 T0 一致/时长 22.5s∈[18,26]/双轮盲验一致/无回放）。
+- **重要实证**：gate6 top5 中 SCV 最大两候选（cand1/cand5）均为死球回放包（比赛时钟冻结+管线把回放帧读成 HOU 球权）——SCV 未做回放/死球过滤，B 线 gate6 v2 攒批获批后建议补该过滤并重跑全量开关行。
+- 下一断点=A-2（9 时点纯人工小金标包：截帧包+gold_template.json+validate_gold.py+指引，禁模型预填）。任务栈 agent/ANNOTATION_STACK.md 已回写；自动化 automation-98be3f38 每 30min 续跑。
+
+## 44. A-2 九时点小金标包就绪（2026-10-06 04:1x，automation-98be3f38 第2轮）
+- 基于已冻结 episode houdal_0201: `artifacts/gold/episode_houdal_0201/` 新增 gold_frames/ 9 张全分辨率帧(相位锚定 t01-t09, 覆盖 DAL 进攻→T0 转换→HOU 快攻→结果) + gold_template.json(**人工字段全 null, 禁预填声明在案, blank SHA=f8f3c23c…30664**) + tools/gold/validate_gold.py(blank/filled 双模式) + GOLD_GUIDE.md 一页指引(三红线: 禁预填/unknown不猜/先标类型)。
+- 验收: validate_gold.py blank → **PASS 70 checks, EXIT=0**。**待人工**: 段老师/用户按指引回填 9 时点身份+持球四态(+可选 anchor_points)→--filled PASS→填 freeze→主Agent 入 GATE_LEDGER。
+- 下一断点=A-3(V2 held-out 点集包)。
+
+## 45. A-3 V2 held-out 点集包就绪（2026-10-06 04:2x，automation-98be3f38 第3轮）
+- `artifacts/gold/heldout_v2/heldout_points_template.json`（5 帧覆盖冻结窗口×10 球场语义点槽+脚点槽, 全 null）由 `tools/gold/extract_heldout_points.py` 从冻结 episode 生成; 校验器 `tools/gold/validate_heldout.py` blank → **PASS 22 checks, EXIT=0**（blank SHA=6e040238…）。
+- 角色分离硬声明: 本集 gold_role=**benchmark**, GOLD-200(producer 训练/验收资产)显式排除——落实架构§13 禁同一注入 gold 自证; 预注册门 reprojection 8px/edge 15px/foot 0.60m 三指标分报在案(带"待取证"标记可由用户确认替换)。
+- 待人工: 5 帧语义点+脚点像素标注 → --filled PASS → freeze。下一断点=A-4(六类撤回构造表, 纯 agent 可完成)。
+
+**§46 训练/解说语音 Agent 自迭代 R2（10-06 :25 cron）**：**P0-B 语料变体库 PASS（累计 16/16）**——`hero/variants.py`：22 条变体（open 6/closed 6/indeterminate 5/insufficient 5），每条带副语言标签（tone 高平/中平/低平 × rate 快/中速/慢 × energy 常规/高能，与 mm_align para_tags 同一套分箱=全场 4,665 段实测分布）；templates.py 改由 variants 库派生（API 不变，回归 12/12 仍绿）；新增 4 项验收：结构自检/**全量过守门 22/22（构造性无数字实证）**/零硬编码球员名/副语言分布合理性（高能 6 集中 open-closed、低平 5 集中不确定-不足）。**P0-A+B 全 PASS**；P0-C 维持等开机令（4090 本轮探测=关机）；循环转轻轮询（每轮探 4090+维持，无需人工）。

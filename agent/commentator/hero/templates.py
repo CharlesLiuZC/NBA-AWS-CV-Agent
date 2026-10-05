@@ -12,27 +12,12 @@
 """
 from dataclasses import dataclass
 
+from .variants import get_variants
+
 VERDICTS = ("robust_open", "robust_closed", "indeterminate", "insufficient")
 
 # 每个 verdict × 2 个风格变体(P0-B 语料库的种子; 全部过数字守门)
-_TEMPLATES = {
-    "robust_open": [
-        "停一下。关键不是看起来空，而是球和防守谁先到。把速度估计在这组范围内扰动，球仍先到{target_slot}的接应区。",
-        "暂停看这一下。{defender_slot}的回位路线存在，但在这组假设范围内，传球走廊始终先被球到达——窗口稳定存在。",
-    ],
-    "robust_closed": [
-        "停一下。终点看着空，但{defender_slot}能从中段先到传球走廊。这条路线已经来不及。",
-        "暂停一下。不是接应点不好，而是防守的截线时刻在这组假设下都早于球——窗口已经关闭。",
-    ],
-    "indeterminate": [
-        "停一下。位置证据支持这条路线，但球速与防守反应的区间重叠。这里无法可靠宣布最佳选择。",
-        "暂停看这里。进攻与防守的时间带互相咬住，扰动假设后先后关系会翻转——这一球只能说不确定。",
-    ],
-    "insufficient": [
-        "停一下。这一段的可回溯证据不足以支撑时间比较，我们不猜。",
-        "暂停。这条走廊的几何或轨迹证据有缺口，系统主动不给出结论。",
-    ],
-}
+_TEMPLATES = {v: [it["text"] for it in get_variants(v)] for v in VERDICTS}
 
 
 @dataclass

@@ -100,6 +100,30 @@ def main():
     check(f"TTS 时长实测 total={total}s status={status}",
           total > 0 and status in ("OK", "TRIMMED", "UNDER", "OVER"))
 
+    # ── E. P0-B 变体库验收 ─────────────────────────────────────
+    from commentator.hero.variants import VARIANTS, validate_variants, TONES, RATES
+    probs = validate_variants()
+    check("变体库结构自检(≥5/verdict+标签合法)", not probs, str(probs[:3]))
+    n_all = n_gate = 0
+    for v, items in VARIANTS.items():
+        for it in items:
+            n_all += 1
+            # 空证据下过守门 = 构造性无数字
+            r = gate_numbers(it["text"], {"evidence": {}})
+            n_gate += r.ok
+            if not r.ok:
+                RESULTS.append((f"变体含数字 {v}", False, it["text"][:40]))
+    check(f"变体全量过守门 {n_gate}/{n_all}", n_gate == n_all)
+    # 无硬编码现役球员名(角色词白名单外的具名禁)
+    import re as _re
+    names = ["申京", "格林", "杜兰特", "欧文", "东契奇", "戴维斯", "克莱", "弗拉格"]
+    hit = [nm for v, items in VARIANTS.items() for it in items for nm in names if nm in it["text"]]
+    check("变体无硬编码球员名", not hit, str(hit))
+    # 副语言标签分布: 高能变体集中在 open/closed, 低平集中在 indeterminate/insufficient
+    hi = sum(1 for it in VARIANTS["robust_open"] + VARIANTS["robust_closed"] if it["energy"] == "高能")
+    lo = sum(1 for it in VARIANTS["indeterminate"] + VARIANTS["insufficient"] if it["tone"] == "低平")
+    check("副语言分布合理(开放/关闭高能, 不确定降调)", hi >= 3 and lo >= 3, f"高能{hi}/低平{lo}")
+
     # ── 记录(§14.3: 正例+负例+状态) ────────────────────────────
     out_json = Path(__file__).resolve().parent.parent / "eval" / "results" / "hero_gate.json"
     out_json.parent.mkdir(exist_ok=True)

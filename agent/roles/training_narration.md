@@ -22,7 +22,9 @@
 
 ## 3. 下一轮开发重点（P0 序，全部对照方案验收线）
 
-### P0-A：T6 claim-bound 解说适配（本地可做，无需 GPU）——**第一优先**
+### P0-A：T6 claim-bound 解说适配 ✅ PASS（R1, 12/12; hero/ 模块: 模板路由+守门+TTS实测+撤回联动）
+
+### P0-A（已完成存档）：T6 claim-bound 解说适配（本地可做，无需 GPU）——**第一优先**
 方案 §12.1 Narrate 行：每句绑定 claim/occurrence、数字守门、TTS 同步、不确定换模板或静默。
 1. **三 verdict 模板路由器**（方案 §9.2 骨架已给）：`robust_open / robust_closed / indeterminate` × 现有风格包 → hero_templates.py；Hero 解说走**模板+填槽**（claim 事实），不走自由生成；
 2. **数字守门器**：解说句中每个数字必须能回链 claim evidence_refs；无源数字=0（V7：错数字金标拦截率 ≥90%）；
@@ -30,7 +32,9 @@
 4. 撤回联动：claim status=withdrawn → 对应解说句自动降级/静默（方案 §8）。
 **验收**：≥20 条数字正负例拦截测试；三模板各出一条实测 TTS 样片；claim 撤回联动负例 1 条。
 
-### P0-B：C 线语料贡献（本地）
+### P0-B：C 线语料贡献 ✅ PASS（R2, 累计16/16; variants.py 22条+副语言标签）
+
+### P0-B（已完成存档）：C 线语料贡献（本地）
 xcheck 分层 + mm_pairs 比赛段（弱关联 37.6% 过滤）→ 三 verdict 模板的**语料变体库**（每 verdict ≥5 变体，含无球员名角色化版本——方案 §9.2 "不硬写球员名"）。
 **验收**：词表入库 knowledge_base，C 线可直接取用；变体全部过数字守门器。
 
