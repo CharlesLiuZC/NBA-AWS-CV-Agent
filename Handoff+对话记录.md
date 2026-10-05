@@ -1061,3 +1061,19 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **新线运行态**：`tools/mm/autodl_sample_annotate.py` 在 4090 本机（帧就地,tmux `annot_s1` keepalive），倒序 10420→1 先啃 Q4，6 workers ~4-5s/帧，**ETA 明晨**，kb.framefeat.v1 同口径 annotator=`autodl-qwen3-vl-plus`。产物 `/root/autodl-tmp/nba_annot_sample/{results_sample.jsonl,progress.json}`，Hermes 每 15min 镜像到 `~/nba-annot/sample_mirror/`。**纪律：关 4090 前看 DONE 标记；会师第二臂=改脚本队列方向正序跑即可（done_frames 去重自动协作）**。
 **坑与发现**：4090 非交互 ssh 无 python3（用 /root/miniconda3/bin/python3 全路径）；**号码表缺口=HOU #2 芬尼-史密斯**(实读球衣为准,已在 010420 帧实证,各臂勿把 HOU_2 改 out_N)。
+
+## 23. BOOT3 总攻收官（2026-10-05 21:0x，4090 三次开机，已自动手动关机）
+
+**v4 退火增强版（新王登基）**：v2 热启动 × 5e-5 × cosine × xcheck 提纯集（4,089 对，剔 300 contradict）
+- **锁定场 val：↓42.1%（历史最优，v3=41.2% / v2=34.3%）**
+- **干净域 v4_val：↓43.6%（v3=42.2%）**
+- 适配器本地 `_annot/runs/omni_lora_v4_final/`；四代全谱：v1 47.3%(单域)→v2 34.3/30.2%→v3 41.2/42.2%→**v4 42.1/43.6%**
+
+**FTv4 正式版（二类 pose，player+referee）**：50ep 6.5 分钟（ftv3 热启动+cos_lr）
+- **player：Box mAP50 0.826 / Pose mAP50 0.799**（生产主力类，达标）
+- **referee：Box 0.611（未达 0.70 门槛）**——1,741 vs 17,782 实例失衡是数据侧天花板，续训 80ep 无改善（0.607）；**定版 best_50ep.pt**，referee 增样本列入 CV 会话 backlog
+- 两个版本权重均回传 `_annot/runs/pose_ftv4_cls/`；本地接线：fastprep_pose.py 的 FTV3 路径指向 best_50ep.pt 即启用二类过滤链
+- 踩坑复发警示：**runbook 相对路径 + data.yaml Windows 路径**（第 3 次了！runbook 生成时必须写云端绝对路径）
+
+**尾巴清偿**：OC_uQytg8fA 转写完成（英文 9/9 全齐，55 md）；**英文副语言 9 视频全出**（en_para/*.jsonl 共 15,085 行，含交锋视频 511 行）→ v5 混合数据就绪（47 场文本 + 9 场副语言条件）
+**boot3 链**：tools/deploy/autodl/boot3_chain.sh + para_en_cloud.py 已入库模式。GPU 本次 ~1h≈¥2。
