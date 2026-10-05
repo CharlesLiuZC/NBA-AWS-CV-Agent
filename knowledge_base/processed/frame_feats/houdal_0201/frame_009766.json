@@ -1,136 +1,126 @@
 {
- "schema": "kb.framefeat.v1",
- "frame": "frame_009766.jpg",
- "material_type": "real_game",
- "game": {
-  "quarter": "Q4",
-  "game_clock": "0:54.1",
-  "shot_clock": 14,
-  "score": "HOU 107-105 DAL",
-  "source": "vlm_read",
-  "note": "记分牌显示 HOU 107, DAL 105, 第四节剩余 54.1 秒，进攻时间 14 秒；回放横幅提及终场 HOU 111-107 DAL，但当前帧为比赛进行中"
- },
- "possession": "HOU（白球衣球员#17持球于罚球线附近，面向篮筐，队友在左侧高位策应）",
- "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队一对一盯防，无明显换防或包夹",
- "players": [
-  {
-   "id": "HOU_17",
-   "team": "HOU",
-   "zone": "elbow_high",
-   "action": "持球单打",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "红白球衣#17伊森，位于左肘高位持球，面对DAL#32防守，身体前倾准备突破"
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_009766.jpg",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q4",
+    "game_clock": "54.1",
+    "shot_clock": "14",
+    "score": "HOU 107-105 DAL",
+    "source": "vlm_read",
+    "note": "ESPN记分牌: DAL 105 / HOU 107, 4TH 54.1, 进攻时间14; 几何推断球权: 9696帧已确立Q4白衣HOU攻左篮, 本帧全部攻防聚集于左半场且shot=14符合前场篮板回表14秒, 故判HOU球权; 与9696间无得分(比分未变), 疑为9696攻框不中后HOU抢到前场板重组进攻"
   },
-  {
-   "id": "DAL_32",
-   "team": "DAL",
-   "zone": "elbow_high",
-   "action": "协同防守",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "蓝深球衣#32弗拉格，左肘高位贴身防守HOU#17，双手张开封堵路线"
-  },
-  {
-   "id": "HOU_7",
-   "team": "HOU",
-   "zone": "paint",
-   "action": "卡位",
-   "pressure": "open",
-   "visible": true,
-   "desc": "红白球衣#7杜兰特，位于篮下左侧油漆区，背身卡DAL#2莱夫利，准备接应"
-  },
-  {
-   "id": "DAL_2",
-   "team": "DAL",
-   "zone": "paint",
-   "action": "护框",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "蓝深球衣#2莱夫利，篮下右侧护框，紧盯HOU#7，双脚站稳"
-  },
-  {
-   "id": "HOU_10",
-   "team": "HOU",
-   "zone": "top",
-   "action": "无球跑动",
-   "pressure": "open",
-   "visible": true,
-   "desc": "红白球衣#10贾巴里·史密斯，弧顶位置向右翼移动，未被紧贴"
-  },
-  {
-   "id": "DAL_25",
-   "team": "DAL",
-   "zone": "right_wing",
-   "action": "退防",
-   "pressure": "open",
-   "visible": true,
-   "desc": "蓝深球衣#25P.J.华盛顿，右翼三分线外回撤，观察持球人"
-  },
-  {
-   "id": "HOU_12",
-   "team": "HOU",
-   "zone": "left_wing",
-   "action": "外弹",
-   "pressure": "open",
-   "visible": true,
-   "desc": "红白球衣#12亚当斯，左翼45度角外弹接应，空位等待"
-  },
-  {
-   "id": "DAL_13",
-   "team": "DAL",
-   "zone": "backcourt",
-   "action": "推进",
-   "pressure": "unknown",
-   "visible": true,
-   "desc": "蓝深球衣#13马绍尔，后场中线附近向己方半场移动，非当前攻防焦点"
-  }
- ],
- "ball": {
-  "zone": "elbow_high",
-  "with_player": "HOU_17"
- },
- "features": {
-  "F2_qual": {
-   "space_hint": "右翼与底角开阔，HOU#10与#12形成双侧牵制点",
-   "gravity_hint": "HOU#7在篮下吸引DAL#2与潜在协防，形成内线引力中心",
-   "contest": "tight"
-  },
-  "F3_hint": {
-   "phase": "clock_pressure",
-   "transition": "no"
-  },
-  "F4_qual": {
-   "shot_quality_guess": "contested_mid"
-  }
- },
- "teacher": {
-  "event": "isolation",
-  "key_players": [
-   "HOU_17",
-   "DAL_32"
+  "possession": "HOU(几何+回表推断; 持球人最可能为肘区白色17号, 球点被贴身对抗部分遮挡, 存疑)",
+  "formation": "HOU左半场重组进攻(肘区对抗点+内线双人卡位+弧顶/右翼拉开), DAL收缩护框就近协防, man defense; 深色右翼与右底角各有一名回位防守者",
+  "players": [
+    {
+      "id": "HOU_17_伊森",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "白色球衣红色17号清晰可读(伊森), 肘区/罚球线内一步与深色防守人贴身缠斗, 最可能持球人(球点被遮挡, 存疑); desc修正: 若球在深色球员手中则与'Q4火箭攻左篮'几何矛盾, 故仍判HOU球权"
+    },
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "深色球衣与HOU_17贴身对抗的防守人, 号码不可读, 身体前倾封堵路线"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "白色大个在篮下单臂高举封位/护框姿态, 号码不可读, 疑似#28申京/#12亚当斯/#30卡佩拉之一(不可确认)"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色大个在篮下左侧卡位抢篮板位置, 号码不可读"
+    },
+    {
+      "id": "HOU_10_史密斯",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣红色10号较清晰(史密斯), 弧顶区域向左移动, 未被紧逼"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣站本半场右翼三分线外(弱侧防守位), 号码疑为3x, 疑似#31克莱·汤普森(不可确认)"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "right_corner",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣向右底角回位跑动, 号码不可读"
+    },
+    {
+      "id": "out_6",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣在弧顶远端跑动落位, 号码不可读, 疑似#7杜兰特或#1阿门(不可确认)"
+    }
   ],
-  "space_creator": [
-   "HOU_10",
-   "HOU_12"
-  ],
-  "gravity_creator": [
-   "HOU_7"
-  ],
-  "actual_action": "HOU#17在左肘高位单打DAL#32，HOU#7低位卡位吸引协防，形成1v1+弱侧牵制的孤立进攻",
-  "alternatives": [
-   {
-    "option": "horns pick-and-roll with HOU#7 screen for HOU#17",
-    "probability": 0.3
-   },
-   {
-    "option": "pass to HOU#10 top三分",
-    "probability": 0.4
-   }
-  ],
-  "why": "持球人未启动挡拆手势，掩护者未移动，且防守人未失位，符合isolation特征",
-  "counterfactual": "若HOU#7提前上提作掩护，则可能转为horns pick-and-roll"
- },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.92
+  "ball": {
+    "zone": "elbow_high",
+    "with_player": "HOU_17_伊森(疑似)",
+    "state": "肘区贴身对抗中, 球点被身体部分遮挡, 持球人存在不确定性",
+    "visible": true
+  },
+  "features": {
+    "F2_qual": {
+      "shot_difficulty": "unknown",
+      "contest": "tight",
+      "note": "本帧尚未出手; 肘区对抗点受贴身压迫, 预期出手难度中高"
+    },
+    "F3_hint": {
+      "gravity_sources": ["HOU_17_伊森", "out_2"],
+      "spacing_note": "肘区持球点+篮下双大个牵制深色收缩; 弧顶HOU_10与右翼深色out_4形成对位空间点"
+    },
+    "F4_qual": {
+      "clutch_level": "very_high",
+      "note": "Q4最后54.1秒领先2分, 每一回合直接影响胜负"
+    }
+  },
+  "teacher": {
+    "event": "clutch_time",
+    "key_players": ["HOU_17_伊森", "out_1", "out_2"],
+    "space_creator": ["HOU_10_史密斯", "out_4"],
+    "gravity_creator": ["HOU_17_伊森"],
+    "actual_action": "HOU前场篮板回表(shot14)后在左半场重组进攻: 白色17号(伊森)肘区贴身对抗持球/接球, 内线大个高举护框, DAL就近收缩, 弱侧各自对位拉开",
+    "alternatives": [
+      { "option": "HOU_17肘区强攻转身中投/攻框", "probability": 0.4 },
+      { "option": "吊传内线大个篮下终结", "probability": 0.25 },
+      { "option": "外传弧顶HOU_10/右翼重新组织耗钟", "probability": 0.35 }
+    ],
+    "why": "领先2分进入最后1分钟, HOU保住球权后优先高价值区域出手并尽量压尽时钟; DAL收缩护框使外线成为次优选择, 肘区对位点成为第一发起选项",
+    "counterfactual": "若此回合失误/不中, DAL获追平或反超窗口(比分仅差2); 若DAL在此时段提前犯规送罚球, HOU两罚全中即领先4分掌握主动"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.5
 }
