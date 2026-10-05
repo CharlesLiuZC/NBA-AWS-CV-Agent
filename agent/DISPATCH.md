@@ -18,7 +18,7 @@
 - **标注纪律(新)**:每条标注标 O观测/D派生/S情景/F官方 四类之一;**unknown 诚实标注不猜**(身份不明=轨迹号/角色名,绝不猜球员名);球在空中/手中不标地面坐标;沿用 `tools/viz_ref/ANALYSIS_②` 七条红线+统一色板+JSON Schema v1.0。
 - **降级为支撑项**:b1/b2 骑缝审阅、task10 边界余量——让位于 T1,空闲时段再做。
 - **验收**:gold SHA 冻结、同 seg 无 replay、9 时点全覆盖;Gate=V3(身份 precision≥95%/coverage≥80%)。
-- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)。03:2x conv-20261006-0328 标注自主窗口(automation-98be3f38)接续执行 P0③ 断点=gate6 top5→抽帧目验→Top3 证据卡+episode 冻结(其 ANNOTATION_STACK A-1,验收=verify_episode_manifest.py);SelfPrompt 队列#1 flagged 复核臂归原标注会话,两窗口经 ANNOTATION_STACK+本卡防双跑
+- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)。**自主协议窗口 conv-20261006-0345 进展**:validate_gold.py(nba.gold_episode.v0)正反例双验收通过✅;gate6 top5 目验材料包就位(artifacts/gold_prep/ 65帧+candidates.json)✅;复核臂 352 帧跑中;断点=episode 冻结待 B+C 人工目验(材料已备"人来即标")。03:2x conv-20261006-0328 标注自主窗口(automation-98be3f38)接续执行 P0③ 断点=gate6 top5→抽帧目验→Top3 证据卡+episode 冻结(其 ANNOTATION_STACK A-1,验收=verify_episode_manifest.py);SelfPrompt 队列#1 flagged 复核臂归原标注会话,两窗口经 ANNOTATION_STACK+本卡防双跑
 
 ## 卡2 · 知识库/RAG Agent → T7 Official Adapter + C 线词表(A/C 线)
 
@@ -32,7 +32,7 @@
 - **重新定位**:训练数据服务的是 **T2/T3 的 CV 质量解锁**,不是独立目标。已知瓶颈:DV 仅 12% 帧可算=跟踪密度(5-9/10 人)+场边人误标(审计 §4.4)。
 - **P0 交付**:①flagged 复核臂(sample 311 + 12-07:41 条,Teacher 复核后入 v5);②FTv4 player/referee 二类=身份层解锁(去场边人误标)——**等 b1 审阅数据**,催排班但不抢 T1 人力。
 - **冻结线**:10/8 中午 P0 未全绿→训练项全部让位(方案 §11.2)。
-- 状态:framefeat 11,038 帧已入库 ✅;**FTv4 二类已完成 ✅**(2026-10-05 boot3:player Box 0.826/Pose 0.799 达标=身份层解锁可用,best_50ep.pt 在 `_annot/runs/pose_ftv4_cls/`;referee 0.611 未达 0.70=数据失衡欠账,增样本方案已备,仅 T1 人力空闲时做);复核臂待 4090 开机令 ▢。**本卡认领:训练/解说语音 Agent**(`agent/roles/training_narration.md` 锚定,自迭代循环已挂;同时承担 T6 语音支撑:三 verdict 模板路由+数字守门+TTS 实测,本地推进中)
+- 状态:framefeat 11,038 帧已入库 ✅(复核臂已由卡1窗口发车:review_flagged.py 352帧链式复核中,conv-20261006-0345);**FTv4 二类已完成 ✅**(2026-10-05 boot3:player Box 0.826/Pose 0.799 达标=身份层解锁可用,best_50ep.pt 在 `_annot/runs/pose_ftv4_cls/`;referee 0.611 未达 0.70=数据失衡欠账,增样本方案已备,仅 T1 人力空闲时做);复核臂待 4090 开机令 ▢。**本卡认领:训练/解说语音 Agent**(`agent/roles/training_narration.md` 锚定,自迭代循环已挂;同时承担 T6 语音支撑:三 verdict 模板路由+数字守门+TTS 实测,本地推进中)
 
 ## 卡4 · H800 训练 Agent → BallState 阶段2 + court_v2(B 线支撑)
 

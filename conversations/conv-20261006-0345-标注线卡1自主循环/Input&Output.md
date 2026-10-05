@@ -1,0 +1,24 @@
+# conv-20261006-0345-标注线卡1自主循环
+
+> 前窗：conv-20261005-1954-Hermes百炼倒序标注（framefeat 11,038 帧收官）。本窗起按用户自主运行协议执行。
+
+## 宣告（协议第 2 步）
+
+- **我 = DISPATCH 卡1 Owner**（标注 Agent → T1 Episode+Gold，B+C 线；主 Agent 04:2x 已代记认领，来源 690abe09 自运行合同，无漂移）。
+- **上游** = T0 Input Manifest（主 Agent 已交付 ✅，run_manifest verify MATCH）+ gate6_preview.jsonl top5 候选（卡1 指定）；**下游** = T2 Sole Builder（卡5，金标作 builder 输入与 V3 验证基准）、审计线卡7（小金标抽验）。
+- **第一个断点** = T1 小金标工具包（9 时点 schema + 校验器 + 预标注建议管线，预填必须标 suggestion）+ Top3 目验材料包；episode 冻结本身需 B+C 人工目验，我先把工具与材料备到"人来即标"。
+
+## Round 1-2（03:3x-03:4x）
+
+**Round 1 flagged 复核臂**（验收线预注册：覆盖≥95% flagged + 复核后下降）：
+- review_flagged.py 部署 Hermes，链式 sample(311)→12-07(41)，10 workers；03:36 实测 122/193 推进中；完成后自动通知，产物 results_review.jsonl → 重跑验证器回填 GATEREPORT。
+- 勘误：DISPATCH 卡3 原记"复核臂待 4090 开机令"是误判（纯 API 任务，帧在 Hermes），已在卡3 状态行纠正防双跑。
+
+**Round 2 T1 金标校验器**（预注册验收：正例 PASS+反例正确 FAIL）：
+- `tools/mm/validate_gold.py`（nba.gold_episode.v0：9 时点强制/纯人工 annotator/四态 ball·possession/ground 泄漏红线/jersey 禁猜名/O-D-S-F 词表/make-miss 成对/role 双角色）。
+- **验收硬证据**：gold_ep_001.fixture.json → PASS（9 时点/27 球员/45 court 点）exit=0；_bad.fixture.json（7 时点/模型 annotator/6 类违规）→ 正确 FAIL exit=1。词表首跑误杀 left_corner 复合键→修正 COURT_VOCAB 后复跑双绿。
+- fixture 孅 `knowledge_base/processed/gold_episodes/`（正例=人类标注时直接复制的模板）。
+
+**Round 3 候选目验材料包**：gate6_preview top5 → candidates.json（t/holder/scv/best_pass/窗口）+ 65 帧本地(21MB 未入 git)+README 目验操作指引；**断点=episode 冻结需 B+C 人工目验**（唤醒条件=目验完成）。
+
+**记录**：GATEREPORT.md 三节（R1 进行中/R2 双绿/R3 材料包）+ DISPATCH 卡1/卡3 状态行回写。
