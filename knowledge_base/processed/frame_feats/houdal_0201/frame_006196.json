@@ -1,0 +1,95 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006196.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "4:14",
+    "shot_clock": 21,
+    "score": "HOU 82-71 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "unknown(转换推进中,双方均未落成固定阵型;DAL 2-3 人已过半场,1 名快下者深入限制区;HOU 全员退防未落位)",
+  "players": [
+    {
+      "id": "out_1(深色球衣持球推进者,中圈偏右收球推进,号码不可读)",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "#15",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(深色球衣快下者,限制区左侧已深入篮下,号码不可读)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#20",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣跟进者,右翼45度区域,号码不可读)",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4(白色球衣退防者,右翼偏下,红色球鞋,号码不可读)",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_5(白色球衣退防者,油漆区左前沿,号码不可读)",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "location": "out_1 双手中,中圈偏右(刚推过前场线附近)",
+    "state": "live_dribble"
+  },
+  "features": {
+    "F2_qual": "1080P 全景清晰,比分牌与计时器可精确读出;持球人与多名球员号码不可读,#15/#20 可读",
+    "F3_hint": "DAL 转换进攻:HOU 投失/失误后 DAL 第一波推快,快下者已深入限制区形成 5v4 半落位态势,shot clock 21 充足",
+    "F4_qual": "高位全景主机位,球场左向视角,无遮挡;广告牌 AT&T/Toyota Center 清晰,确认火箭主场"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1(持球推进)", "#15(追防持球人)", "out_2(快下篮下)"],
+    "space_creator": "out_2 深插限制区牵制护框者,为持球人拉开中路通道",
+    "gravity_creator": "out_1 持球推进吸引 HOU 延阻与回收注意力",
+    "actual_action": "DAL 抓转换第一波快速推过半场,持球人观察快下者,防守方 HOU 尚在退防未完全落位",
+    "alternatives": [
+      { "option": "fast_break", "probability": 0.3 },
+      { "option": "pick_and_roll", "probability": 0.15 }
+    ],
+    "why": "HOU 退防人数虽够但落位混乱,#15 单人追防持球人、限制区仅 #20 一人护框附近,DAL 快下者已在深位形成局部错位",
+    "counterfactual": "若 out_2 继续深插接击地传球,篮下直接终结概率高;若 HOU #15 降速延误持球人 2 秒,DAL 大概率落入阵地,转换红利消失"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62
+}

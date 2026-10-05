@@ -1,0 +1,99 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005986.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "5:34",
+    "shot_clock": "18",
+    "score": "HOU 79-69 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "DAL右侧半场阵地进攻(篮筐在画面右上)：中路持球突破攻框，右侧肘区有深色接应点，篮下深色队友顺下；HOU白色20号迎前对位，申京#28/杜兰特#7在左侧弱侧保护，裁判35号底线位",
+  "players": [
+    {
+      "id": "out_1(DAL中路突破者，深色球衣背号不可读；底部字幕高亮COOPER FLAGG 18分7-14FG，疑为弗拉格#32但不做认定)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "持球单打(中路突破攻框进行中)",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_2(白色#20球衣，HOU防守者，号码可读但不在给定HOU名单中)",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "协同防守(迎前对位突破者，站定防守位)",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "HOU #28 申京(Alperen Sengun)",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "协同防守(弱侧保护，观察中路突破)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #7 杜兰特(Kevin Durant)",
+      "team": "HOU",
+      "zone": "left_corner",
+      "action": "退防(弱侧底角附近回撤观察)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣，右侧肘区，号码似10，不可确证)",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动(接应点，随时准备接突破分球)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4(深色球衣，右侧篮下区域，号码不可读)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_5(白色球衣，中路偏左下，号码似2/12，不可辨，HOU回防者)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": "uncertain",
+    "location": "推测在中路深色突破者手中(正攻向右上篮筐)；画内球体不可清晰定位，不做认定"
+  },
+  "features": {
+    "F2_qual": "medium-high——中路突破攻框属高命中率区域，但白色#20已站定迎前、禁区有协防收缩，出手空间被压缩；若选择分球则转化为右翼/底角三分机会",
+    "F3_hint": "持球突破者(疑弗拉格)的突破引力正把HOU防守向禁区压缩，右侧肘区接应点与弱侧是kick-out受益位；申京#28与杜兰特#7在弱侧意味着火箭用两个高价值点保弱侧，赌中路一对一天赋防守",
+    "F4_qual": "low-medium——分差10分、Q3中段；此攻若打进(或造犯规2+1)分差进入个位数，比赛悬念重启，是DAL的追分节点"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1(DAL中路突破者，疑弗拉格)", "out_2(白色#20对位者)", "HOU #28 申京"],
+    "space_creator": "out_4(篮下顺下者拉开中路纵深)+out_3(肘区接应拉开传球线)",
+    "gravity_creator": "out_1(中路持球突破者；字幕卡18分7-14FG印证其为DAL当日最强火力点，防守必须收缩)",
+    "actual_action": "DAL中路突破攻框进行中(疑弗拉格持球)，白色#20迎前对位未失位，申京/杜兰特在左侧弱侧保护；24秒表18，进攻时间充裕属阵地战半深入回合",
+    "alternatives": [
+      { "option": "中路突破上篮/扣篮终结", "probability": 0.5 },
+      { "option": "突破吸引收缩后分右侧肘区/弱侧三分", "probability": 0.3 },
+      { "option": "挡拆发起后的中距离终结", "probability": 0.2 }
+    ],
+    "why": "深色持球人位于罚球线以下中路并向右上篮筐加速，白色#20压低重心正面对位，弱侧白色球员保持视线收缩姿态；转播字幕恰高亮弗拉格得分数据，与'DAL王牌持球攻框'场景吻合(身份仍不认定)",
+    "counterfactual": "若白色#20被第一步过掉，申京必须放弃弱侧射手协防封堵，右侧底角将出现确定性空位三分——这是突破引力的典型兑付路径；反之若火箭此回合防成(或造进攻犯规)，分差保持两位数，Q3剩余时间火箭可继续用替补阵容消耗"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": {
+    "overall": 0.65,
+    "notes": "比分/节次/时间/24秒表与COOPER FLAGG数据字幕由画面直读；突破攻框的事件判读置信较高，但持球人背号与球体位置在当前分辨率不可确证，按纪律标out_1并保留'疑弗拉格'为低置信描述；zone以右上篮筐为进攻参照"
+  }
+}

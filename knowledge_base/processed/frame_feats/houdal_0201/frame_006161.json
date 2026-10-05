@@ -1,0 +1,133 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006161.jpg",
+  "video_time_sec": 6161,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "4:31",
+    "shot_clock": 12,
+    "score": "HOU 82-71 DAL",
+    "score_note": "与frame_006091(Q3 4:44, 82-69)对比,独行侠在转场期间得2分",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "罚球站位:射手居罚球线,DAL占近筐车道位,HOU占远端车道位+#7杜兰特弧顶站位",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "desc": "白色球衣罚球者,俯身扶膝候球于罚球线,背号单看为2,疑为28(申京)或12(亚当斯)之误读,不可确证",
+      "zone": "elbow_high",
+      "action": "罚球准备",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#7杜兰特",
+      "team": "HOU",
+      "desc": "白色球衣背号7清晰,站位于弧顶偏右区域观候罚球",
+      "zone": "top",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#31克莱·汤普森",
+      "team": "DAL",
+      "desc": "深色球衣背号31清晰,站于右侧车道线近筐位",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "desc": "深色球衣,限制区中路车道位,背号似21(中置信度,疑#21加福德),红色球鞋",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "desc": "深色高个球员,罚球线右侧,手臂指向右侧(疑似指挥站位),背号不可辨",
+      "zone": "elbow_high",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "desc": "深色球衣俯身扶膝,画面右上方近筐处,背号似10(中置信度,疑#10威廉姆斯)",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "desc": "白色球衣大个球员,左侧车道线远端俯身卡位,背号不可辨",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "desc": "深色球衣球员,左侧车道线近端贴防卡位,荧光黄球鞋,背号不可辨",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_7",
+      "team": "HOU",
+      "desc": "白色球衣,右翼45度行走,背号似20(给定HOU名单无#20,或为10史密斯误读,中低置信度)",
+      "zone": "right_wing",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_8",
+      "team": "DAL",
+      "desc": "深色球衣,画面左边缘边线处局部入画,号码不可辨",
+      "zone": "backcourt",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": false,
+    "holder": "裁判(即将递球给罚球者)",
+    "desc": "球不在球员手中,罚球递球前的死球阶段"
+  },
+  "features": {
+    "F2_qual": "罚球为固定难度回合:罚球线无对抗投篮,历史命中率口径下中高价值低方差数据点",
+    "F3_hint": "车道位卡位群(克莱/加福德vs HOU大个)为篮板引力核心;#7杜兰特弧顶站位为快攻一传的接应引力点",
+    "F4_qual": "Q3中段,分差11分,罚球1次量级,关键度低"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1(HOU罚球者)", "#31克莱·汤普森", "out_2(DAL车道位)"],
+    "space_creator": "out_1(HOU罚球者,罚球命中即重置攻防)",
+    "gravity_creator": "#31克莱·汤普森(车道位冲抢篮板的落位引力)",
+    "actual_action": "火箭罚球准备:罚球者俯身候球,DAL两名球员占近筐车道位、HOU占远端车道位并互相贴身卡位,#7杜兰特立于弧顶,#31克莱在右车道线;进攻计时显示12,裁判执球待递",
+    "alternatives": [
+      { "option": "dead_ball_reset", "probability": 0.8 },
+      { "option": "offensive_rebound", "probability": 0.15 },
+      { "option": "defense_set", "probability": 0.05 }
+    ],
+    "why": "罚球线单人居中、车道线双方分立卡位、球在裁判手中,为标准罚球站位;分类上归入死球/重置节点",
+    "counterfactual": "罚球命中→HOU 83-71并转换攻防;不中→克莱/加福德冲抢可开启DAL二次进攻,杜兰特弧顶位为一传安全点"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

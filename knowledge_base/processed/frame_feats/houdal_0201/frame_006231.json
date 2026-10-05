@@ -1,0 +1,78 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006231.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "4:12",
+    "shot_clock": 24,
+    "score": "HOU 82-71 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball",
+  "formation": "unknown(特写镜头,仅 3 名场上球员入画,无法判断阵型)",
+  "players": [
+    {
+      "id": "#32",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#9",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_1(HOU 白色球衣球员,画面左缘部分出画,背部红色号码疑似 1,不可确读)",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(DAL 替补席蓝色训练服球员,画面右侧坐/站于技术台附近,高个,身份不可辨)",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": false
+    },
+    {
+      "id": "out_3(HOU 其余球员,镜头未覆盖)",
+      "team": "HOU",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": false
+    }
+  ],
+  "ball": {
+    "location": "unknown",
+    "state": "not_in_frame"
+  },
+  "features": {
+    "F2_qual": "特写清晰,#32 弗拉格与 #9 NEMBHARD 名字/号码可确读;左侧 HOU 球员号码部分出画;背景 DAL 替补席与观众虚化可辨",
+    "F3_hint": "死球/回放间隙:shot clock 重置为 24,球员缓步走位,与上一帧(4:14)仅差 2 秒比赛时间却隔 35 秒视频时间,提示中间有回放或停顿;比分仍 71-82",
+    "F4_qual": "场边长焦特写机位,浅景深,跟随 #32 弗拉格;CCTV5 转播信号,右上台标「NBA常规赛 独行侠—火箭 直播」"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["#32(弗拉格特写主角)", "#9(NEMBHARD)", "out_1(疑似阿门·汤普森,不可确读)"],
+    "space_creator": "unknown",
+    "gravity_creator": "unknown",
+    "actual_action": "死球间隙球员缓步回位,#32 弗拉格面向场地行走,镜头给特写过渡",
+    "alternatives": [
+      { "option": "defense_set", "probability": 0.1 }
+    ],
+    "why": "shot clock 已重置 24 且时钟几乎未走,判定为判罚/回放确认后的死球阶段,双方尚未重新开球",
+    "counterfactual": "若无此死球,比赛将由 HOU(按上下文其刚得分后 DAL 得分前)或经判罚确定的球权方发起新回合;本帧无战术信息增益"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006266.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "4:12",
+    "shot_clock": 24,
+    "score": "HOU 82-71 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball",
+  "formation": "篮下限制区多人卡位阵型,疑似罚球排位或回放中的篮板卡位画面(白 2 名+深色 3 名沿限制区两侧站位,1 名白色球员位于罚球线后方弧顶侧)",
+  "players": [
+    {
+      "id": "#2",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "#30(深色球衣背部读出 GISSE;DAL 官方名单未含此号,按画面衣着归 DAL)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "#32",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_1(白色球衣戴白色头带球员,限制区左侧低肘区,号码被身体角度遮挡不可读;HOU 头带常为亚当斯,不可确证)",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_2(白色球衣球员,罚球线后方偏上背身站立,号码不可读;疑似罚球人/弧顶站位者)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣球员,画面右侧被全明星周末广告竖幅遮挡大半,号码不可读)",
+      "team": "DAL",
+      "zone": "right_corner",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "location": "unknown(画面内无球,篮筐/篮板/球网均无球;若为罚球排位则球应在裁判或罚球人处)",
+    "state": "not_in_frame"
+  },
+  "features": {
+    "F2_qual": "篮筐后上方机位较清晰,#2 SMITH/#30 GISSE/#32 可读;画面右侧约 1/4 被「ALL-STAR 2026 全明星周末」宣传竖幅遮挡,该区球员信息缺失;白色戴头带球员号码不可读",
+    "F3_hint": "比赛时钟 4:12 与前帧完全一致而视频时间已过 35 秒,且为篮筐后回放机位+转播商全明星宣传栏叠加,判定为死球期间的回放/宣传画面;篮下多人沿限制区卡位,疑似前一回合 HOU 内线攻框或罚球排位的回放",
+    "F4_qual": "篮筐后上方高位机位(回放机位),透视畸变明显;右侧广告遮罩为转播叠加层,非现场遮挡"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["#2(SMITH,篮下卡位)", "#30(GISSE,对位卡位)", "#32(弗拉格,高肘区落位)"],
+    "space_creator": "unknown",
+    "gravity_creator": "unknown",
+    "actual_action": "篮下双方沿限制区两侧互相卡位抢位(疑似罚球排位或上一篮板回合回放),白色球员占篮下正中与左低位,深色球员对位顶防",
+    "alternatives": [
+      { "option": "offensive_rebound", "probability": 0.35 },
+      { "option": "defense_set", "probability": 0.1 }
+    ],
+    "why": "shot clock 重置 24+时钟停滞+回放机位,主判死球;但篮下卡位形态与篮板争抢高度一致,备选 offensive_rebound",
+    "counterfactual": "若此为罚球排位,外侧卡位者(#32 等)的冲抢位置将直接决定二次进攻权;若为回放,HOU 篮下正中站位(#2)显示其内线卡位质量良好"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.5
+}

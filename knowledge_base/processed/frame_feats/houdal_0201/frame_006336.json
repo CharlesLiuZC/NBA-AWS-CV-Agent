@@ -1,0 +1,96 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006336.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "3:55",
+    "shot_clock": 7,
+    "score": "HOU 82-72 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU 阵地进攻末段:跳投者弧顶正前方油漆区上沿,申京与弗拉格右肘区纠缠卡位,#2 弧顶落位,DAL 防守收缩扑防",
+  "players": [
+    {
+      "id": "out_1(白色球衣戴白色头带跳投者,油漆区上沿出手瞬间,号码不可读;头带特征疑似亚当斯,不可确证)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "#32",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#28",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "#2",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(深色球衣球员,正扑防跳投者,手臂伸直干扰,号码不可读)",
+      "team": "DAL",
+      "zone": "top",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣球员,左翼协防站位,号码不可读)",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4(白色球衣球员,限制区右侧与深色球员卡位,号码不可读,部分被遮挡)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "location": "out_1 手中(跳投出手瞬间,位于头顶出手点)",
+    "state": "shot_release"
+  },
+  "features": {
+    "F2_qual": "全景较清晰,#28/#32/#2 号码可读;出手者与扑防者动作清晰但号码均不可读;右肘区申京-弗拉格对位可辨",
+    "F3_hint": "shot clock 仅剩 7:进攻末段强出手,中距离(罚球线延长线附近)跳投;申京右肘区与弗拉格的卡位纠缠提示本回合可能由右肘 handoff/PnR 发起后被回收夹击逼停",
+    "F4_qual": "高位全景主机位,中圈后方视角,底线两侧无遮挡;球员重叠较少,卡位关系可读"
+  },
+  "teacher": {
+    "event": "pick_and_roll",
+    "key_players": ["out_1(压时跳投出手)", "#28(右肘卡位牵制弗拉格)", "#32(弗拉格,对位干扰)"],
+    "space_creator": "#28 申京右肘区卡位将弗拉格拉离篮下,为 out_1 的中路出手清出空隙",
+    "gravity_creator": "out_1 持球突入油漆区上沿的突破威胁迫使 DAL 收缩,触发扑防轮转",
+    "actual_action": "进攻时间压迫下(shot 7)HOU 于油漆区上沿强投中距离,DAL 就近球员上前扑防干扰,申京同时在与弗拉格的卡位中占位准备冲抢",
+    "alternatives": [
+      { "option": "isolation", "probability": 0.35 },
+      { "option": "offensive_rebound", "probability": 0.1 },
+      { "option": "defense_set", "probability": 0.05 }
+    ],
+    "why": "中距离强出手+内线双肘区卡位的组合与 PnR/handoff 被夹击后的 dump-out/回传强投模式最吻合;亦可能是持球人借掩护后直接急停,故保留 isolation 0.35",
+    "counterfactual": "若 out_1 提前 4 秒发起,仍有时间传导至右翼 #7 或底角;shot 7 强投命中率预期低于联盟平均,若打铁申京卡位已占优,HOU 二次进攻概率较高"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

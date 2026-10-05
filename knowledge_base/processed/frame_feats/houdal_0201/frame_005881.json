@@ -1,0 +1,90 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005881.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "6:27",
+    "shot_clock": "24",
+    "score": "HOU 77-64 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(罚球回合)",
+  "formation": "罚球列阵：篮筐在画面右上，球正飞向篮筐；禁区沿线双方交错卡位(深色32/25 vs 白色20)，射手立于罚球线，白色7号在禁区左外站位，裁判35号底线位",
+  "players": [
+    {
+      "id": "out_1(白色球衣罚球者，背号不可读，立于罚球线，出手后跟随动作)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "罚球出手",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "DAL #32 弗拉格(Cooper Flagg)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "DAL #25 华盛顿(PJ Washington)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(白色#20球衣，HOU，沿禁区右侧线卡位；号码可读但不在给定的HOU名单中)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #7 杜兰特(Kevin Durant)",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动(禁区左外站位，观察罚球准备冲抢/回防)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣，画面左缘部分入画，号码不可读)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": true,
+    "location": "空中，篮筐正上方——罚球飞行中"
+  },
+  "features": {
+    "F2_qual": "not_applicable(罚球无防守干扰；但属分差扩大关键球：命中则78-64)",
+    "F3_hint": "篮板引力集中于禁区卡位集群：弗拉格#32与白色#20正面对抗卡位，胜负决定罚球不中时的二次进攻归属；杜兰特在弧外站位是火箭长篮板保护点",
+    "F4_qual": "medium(Q3 6:27，罚球命中将分差拉至14分，是火箭拉开比分的窗口期)"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1(HOU罚球者)", "DAL #32 弗拉格", "out_2(白色#20)"],
+    "space_creator": "out_1(罚球者吸引全部注意力，禁区卡位群争夺空间)",
+    "gravity_creator": "out_1(罚球线上无人可防，双方内线全部被钉在禁区沿线)",
+    "actual_action": "HOU罚球在飞：第一罚已命中(比分76→77)，此为第二罚出手后球飞向篮筐瞬间，双方沿禁区线卡位抢篮板，弗拉格#32与白色#20正面对位",
+    "alternatives": [
+      { "option": "罚球第二罚飞行中(第一罚已中)", "probability": 0.8 },
+      { "option": "运动战投篮(24秒表刚复位后的出手)", "probability": 0.2 }
+    ],
+    "why": "球自由飞行无防守+禁区沿线标准罚球列阵+24秒表显示24(死球复位)+比分已由前帧76-64变为77-64(第一罚命中)，四证据共同指向罚球回合",
+    "counterfactual": "第二罚若中→78-64，独行侠连叫暂停风险上升、被迫提前提速；若不中，弗拉格#32对白色#20的卡位胜负直接决定DAL球权或HOU二次进攻——这一对位是本帧真正的引力焦点"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": {
+    "overall": 0.8,
+    "notes": "比分/节次/时间/24秒表均由比分条直读；罚球判读依据球飞行+列阵+24表复位三重证据；罚球者与白色#20背号不可确证(20号不在给定HOU名单中，按纪律标out_2并描述)；球员位置zone以进攻方向(右上篮筐)为参照"
+  }
+}

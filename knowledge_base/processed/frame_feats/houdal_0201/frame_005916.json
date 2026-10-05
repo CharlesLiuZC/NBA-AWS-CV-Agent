@@ -1,0 +1,91 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005916.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "6:09",
+    "shot_clock": "8",
+    "score": "HOU 77-64 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "DAL半场阵地进攻(篮筐在画面左)：右翼三分点持球终结，左侧低位有深色队友卡位/掩护，弧顶深色队友落位；HOU退防收缩保护禁区，白色17号自中路回防",
+  "players": [
+    {
+      "id": "out_1(DAL右翼三分出手者，深色球衣背号模糊似26/31，身形与出手姿态接近克莱·汤普森#31但不可确证)",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "三分出手(原地/急停，球刚离手)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #17 伊森(Tari Eason)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防(自中路向左篮筐回撤)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #7 杜兰特(Kevin Durant)",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "协同防守(近筐区域站位护框)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(深色球衣，画面左缘低位，号码似21，疑似加福德但不可确证)",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_3(白色球衣，左侧禁区附近，号码不可读，HOU护框/卡位者)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_4(深色球衣，弧顶偏左落位，号码不可读)",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动(落位接应/准备退防平衡)",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": true,
+    "location": "右翼射手手上方/飞行初段——三分球刚离手飞向左侧篮筐"
+  },
+  "features": {
+    "F2_qual": "high——右翼45度三分属低效率高难区域，且进攻时间仅剩8秒、节奏偏仓促； nearest防守人距离较远(open)，出手空间本身尚可，难度主要来自区域与压钟",
+    "F3_hint": "若出手者为克莱·汤普森，其无球引力会把HOU协防注意力拉到右翼；HOU #17中路回收显示火箭倾向收缩保禁区——弱侧放空的代价与收益是本回合引力博弈核心",
+    "F4_qual": "low-medium——Q3中段分差13分，若此三分命中追至10分，是独行侠止血并保住比赛悬念的关键窗口"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1(DAL右翼三分出手者)", "HOU #17 伊森", "HOU #7 杜兰特"],
+    "space_creator": "out_2(左侧低位卡位者牵制HOU护框人，为右翼拉开出手空间)",
+    "gravity_creator": "out_1(右翼持球点；若为克莱·汤普森，其历史级三分威慑迫使防守不敢放空)",
+    "actual_action": "DAL右翼(疑似克莱)三分出手，24秒表仅剩8秒压钟终结；球刚离手飞向左侧篮筐，HOU全线退防收缩、伊森中路回撤、杜兰特近筐护框",
+    "alternatives": [
+      { "option": "接球投(catch&shoot)三分——队友吸引后分出", "probability": 0.5 },
+      { "option": "运球急停三分(压钟单打硬解)", "probability": 0.35 },
+      { "option": "突破分球后的二次传导出手", "probability": 0.15 }
+    ],
+    "why": "深色球衣(DAL)在右翼三分线外完成出手动作且进攻时间只剩8秒，属典型压钟终结；画面中无白色球员贴近出手者(open)，篮板卡位已在低位形成",
+    "counterfactual": "若HOU #17不回收而是直接扑向外线closeout，此球将从open降级为tight、命中率显著下降；若此三分命中→67-77，分差回到10分以内，火箭被迫提前叫停/换回主力，比赛节奏走向完全不同"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": {
+    "overall": 0.72,
+    "notes": "比分/时间/进攻时间由比分条直读；球权判读依据深色球衣出手+HOU白色退防方向，置信较高；出手者背号在当前分辨率下似26/31，按纪律标out_1不做身份认定；5951帧比分为67-79(即此球后双方均有得分)，可回溯印证本回合 DAL+3"
+  }
+}

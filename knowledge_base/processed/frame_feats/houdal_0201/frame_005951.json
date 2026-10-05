@@ -1,0 +1,99 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005951.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "5:52",
+    "shot_clock": "20",
+    "score": "HOU 79-67 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL(由比分变化与24秒表20推断，低置信)",
+  "formation": "攻防转换回位阶段：DAL(深色)集群在右侧半场推进落位，HOU(白)全线向左退防；白色17号已退至最深左侧底角附近，中路双方交错，阵型未成型(5对5落位进行中)",
+  "players": [
+    {
+      "id": "HOU #17 伊森(Tari Eason)",
+      "team": "HOU",
+      "zone": "left_corner",
+      "action": "退防(全队最深回防者，沿左路边线回撤)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_1(白色高个，中路偏左，号码不可辨，身形似申京#28)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防(向己方篮筐回撤落位)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(白色球衣，中路，号码似7，疑似杜兰特但不可确证)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣，中路，号码似5/13，不可辨)",
+      "team": "DAL",
+      "zone": "top",
+      "action": "推进(持球或无球向前场移动)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4(深色球衣，右侧肘区，号码不可读)",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动(右侧落位)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_5(深色球衣，右侧远端，号码不可读)",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "推进(右侧跟进落位)",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_6(白色球衣，右下低位，号码似12，疑似亚当斯但不可确证)",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": "uncertain",
+    "location": "unknown(画面中球不可清晰定位；由阵型推测在右侧深色持球者手中，低置信不做认定)"
+  },
+  "features": {
+    "F2_qual": "not_applicable(无出手，转换回位帧)",
+    "F3_hint": "伊森#17已是全队最深退防点，显示火箭攻转守时侧翼回追速度；DAL集群集中右侧，暗示下回合右侧强侧overload或early offense方向",
+    "F4_qual": "low(常规转换窗口，分差12分，Q3中段)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU #17 伊森", "out_3(DAL中路推进者)"],
+    "space_creator": "unknown(阵型未成型，无法认定)",
+    "gravity_creator": "unknown(球权与持球人在画内不可确证)",
+    "actual_action": "比分为79-67(双方各刚得分：DAL三分64→67、HOU两分77→79)，24秒表20显示新球权早期；深色队向右侧推进、白色队全线退防，处于由攻转守的过渡回位",
+    "alternatives": [
+      { "option": "DAL得分后HOU回应、DAL再度发球推进(深色球权)", "probability": 0.6 },
+      { "option": "HOU前场早期落位(白队持球，白28弧顶)", "probability": 0.25 },
+      { "option": "死球重新开球后的落位", "probability": 0.15 }
+    ],
+    "why": "24秒表20=球权刚开始不久；伊森深处左侧底线方向回撤、深色集群右移，符合'刚失分一方推进、刚得分一方退防'的转换形态；但画内球与持球人不可确证，故球权判读保留",
+    "counterfactual": "若HOU退防再慢2-3秒(伊森未能落位)，DAL将获得transition直接攻框或early catch&shoot机会；若火箭顺利落定半场防守，本轮将进入阵地防守组合同博弈，转换得分窗口关闭"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": {
+    "overall": 0.6,
+    "notes": "比分/节次/时间/24秒表由比分条直读；本帧为宽画幅过渡场景，球与多数背号不可辨——球权为阵型+比分推演(中低置信)，多名球员按纪律标out_N并附描述，未强行认定身份"
+  }
+}

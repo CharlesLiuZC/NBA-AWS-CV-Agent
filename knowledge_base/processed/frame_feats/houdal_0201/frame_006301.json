@@ -1,0 +1,95 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006301.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "4:12",
+    "shot_clock": 24,
+    "score": "HOU 82-72 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU 半场进攻初落位:持球人左翼 45 度,内线球员低位左肘区与防守者接触(掩护/要位),#7 右翼拉开,#2 中路走位,DAL 人盯人对位落位中",
+  "players": [
+    {
+      "id": "out_1(白色球衣持球者,左翼45度双手持球观察,号码不可读,球衣疑似 8)",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "持球单打",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(白色球衣戴白色头带球员,左低位俯身与防守者贴身接触,号码不可读;头带特征疑似亚当斯,不可确证)",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "掩护",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣防守者,贴防 out_2 于左低位,号码不可读)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#2",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "#7",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4(深色球衣球员,右翼偏右区域,背部号码疑似 8,不可确读)",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_5(深色球衣球员,左侧底线附近,号码不可读)",
+      "team": "DAL",
+      "zone": "left_corner",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "location": "out_1 手中,左翼 45 度三分线外一步",
+    "state": "live_hold"
+  },
+  "features": {
+    "F2_qual": "全景清晰,比分更新为 DAL 72(上帧 71),确认死球期间 DAL 得 2 分;多数球员号码不可读(仅 #2/#7 可读),头带特征辅助但不足以确证身份",
+    "F3_hint": "死球(71→72)后比赛恢复的第一个 HOU 阵地回合:shot clock 重置 24,持球人左翼观察,内线正在发生身体接触(掩护发起前兆),#7 杜兰特右翼拉开空间",
+    "F4_qual": "高位全景主机位,球场中部视角,无转播遮挡;比上帧更近的镜头焦段,球员动作可辨"
+  },
+  "teacher": {
+    "event": "pick_and_roll",
+    "key_players": ["out_1(持球发起)", "out_2(低位掩护/要位)", "#7(右翼空间点)"],
+    "space_creator": "#7 杜兰特右翼外弹拉走协防收缩路径,右底角清空",
+    "gravity_creator": "out_2 低位接触吸引 DAL 协防收缩,持球人 out_1 的突破威胁牵制对位者",
+    "actual_action": "HOU 阵地进攻刚落位:持球人左翼持球观察,内线球员与防守者贴身接触疑似即将完成掩护或低 cross,等待第一传导",
+    "alternatives": [
+      { "option": "defense_set", "probability": 0.3 },
+      { "option": "isolation", "probability": 0.2 }
+    ],
+    "why": "内线接触+持球人静止观察是挡拆/低位交叉发起的典型前兆;但掩护尚未实际发生,故以 alternatives 保留阵地落位(球刚发出)解释",
+    "counterfactual": "若 out_2 掩护后顺下,out_1 击地直塞将形成篮下 4 打 3 局部优势;若 DAL 换防沟通失误,#7 右翼将获得错位单打机会"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

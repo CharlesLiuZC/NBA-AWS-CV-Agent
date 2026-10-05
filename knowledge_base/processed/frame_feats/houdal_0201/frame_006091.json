@@ -1,0 +1,97 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006091.jpg",
+  "video_time_sec": 6091,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "4:44",
+    "shot_clock": 23,
+    "score": "HOU 82-69 DAL",
+    "score_note": "本帧记分牌独行侠一侧被队标转场动画遮挡,69承自frame_006056读数,若期间有得分以后续帧为准",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU快攻推进(向左筐),DAL退防人少落后,攻防人数失衡",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "desc": "白色球衣,全队最前,左路冲向左筐(罚球线延长线附近),号码不可辨",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "desc": "白色球衣络腮胡球员,画面中下位置随快下推进,号码不可辨",
+      "zone": "left_wing",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "desc": "白色球衣,画面上方中路快下,号码不可辨",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "desc": "白色球衣,画面右缘中线logo附近拖后,号码不可辨(鞋亮黄色)",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "desc": "深色球衣高个球员,中路全力回防跑动,号码不可辨",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "desc": "深色球衣络腮胡球员,中线logo右侧回防跑动,号码不可辨",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": false,
+    "holder": "unknown(应在HOU最前/中路快下球员一侧)",
+    "desc": "本帧未能定位球,快攻中可能为长传或持球推进瞬间"
+  },
+  "features": {
+    "F2_qual": "本帧无出手;快攻多打少成型则后续攻框为高命中率低难度扣篮/上篮",
+    "F3_hint": "HOU前场3人vs可见退防2人,持球/接球点一旦到罚球线将吸引回收,两翼空位放大",
+    "F4_qual": "Q3中段,HOU领先~13分,转换得分可扩大分差但非决胜回合"
+  },
+  "teacher": {
+    "event": "fast_break",
+    "key_players": ["out_1(HOU最前快下人)", "out_5(DAL中路回防人)"],
+    "space_creator": "out_1(HOU最前快下人,牵引最后一名退防者)",
+    "gravity_creator": "HOU中路持球/接球点(逼近篮筐的快攻威胁迫使DAL收缩护框)",
+    "actual_action": "火箭快攻向左筐推进:最前球员已到罚球线延长线,中路/右路队友跟进,两名独行侠球员在中圈附近落后回防,前场局部形成多打少",
+    "alternatives": [
+      { "option": "fast_break", "probability": 0.6 },
+      { "option": "transition", "probability": 0.35 },
+      { "option": "offensive_rebound", "probability": 0.05 }
+    ],
+    "why": "进攻计时复位23、HOU多人越过中线且最前者远离所有退防者、DAL仅2人可见回防,均为抢断/后场篮板后快攻特征",
+    "counterfactual": "若DAL第三名回防者及时落位护框,快攻将转半场转换阵地;若最前球员接长传,大概率直接攻框(扣篮/上篮)"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62
+}
