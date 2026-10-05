@@ -61,7 +61,7 @@
 - **交付**:①`artifacts/audits/GATE_LEDGER.md` 唯一台账(T0-T11×G0-G7×V0-V10×存在/接入/Gate三层状态词,每轮刷新)②红线扫描零容忍(calibrated_probability恒null/官方不冒名/no-bypass/future泄漏/密钥)③T2 no-bypass负例验收、T1小金标抽验、V4/V7/V8见证。
 - **纪律**:只读业务资源;产物只落 artifacts/audits/ 与 docs/audit/;🔴发现立即上浮。
 - 运行合同:`docs/specs/2026-10-06-审计线自主迭代SelfPrompt.md`(每2h自迭代循环 automation-335159ec 已挂)。
-- 状态:✅ 台账v0已建(T0亲核 verify MATCH+pytest 17/17);10-06 04:4x Round5 红线扫描完成——**🔴teacher.py xfg_est契约上浮待修**(Handoff §43,修复权=world_model/知识库线);🟡value.py命名建议;±2s泄漏确认在(归T2);T2验收/小金标抽验/V4见证待触发 ▢
+- 状态:✅ 台账v0+Round5红线扫描(🔴xfg_est已上浮);**Round6(03:5x) T2切片1独立复核 PASS**——守卫亲跑exit0(干净5/overlay归T5/新违规0)+pytest 33/33+make_demo:126 import实证+🔴三层钉死闭环确认+±2s as-of确认,三方一致;剩余门控:v2 shadow(攒批待用户批)/overlay归T5/T1小金标抽验(等卡1冻结)/V4见证(等T3) ▢
 
 ---
 
