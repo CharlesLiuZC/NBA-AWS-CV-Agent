@@ -988,3 +988,16 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **H800 已关机**（用户令，实例内 shutdown，无在跑任务；runs 历史与 44k SportCenter 数据保留在数据盘，明日飞轮开机即用）。
 
 **v2 solver 用法**：`COURT_MODEL=v2 python court_quad_solver.py solve|upload`；旧模型路径不动（默认 ALS 表）。
+
+## 33. 规格说明书落盘：黄金回合纵向切片（2026-10-05 10:5x，conv-20261005-to-spec）
+
+- **产物**：`docs/specs/2026-10-05-黄金回合纵向切片.md`（新建 `docs/specs/` 目录）——by `grillme-matt:to-spec`，综合 ADR-0001..0005 + `CONTEXT.md` + WorldState 缺口合同，非重新访谈。含 77 条编号用户故事、15 项已定决策、G0–G7 测试接缝与"完成"判据、14 项明确不做、Top3 候选回合与 7 条选型准则。
+- **用户三项裁定（本轮）**：① spec 边界=**全链纵向切片**（最小地基+反事实+渲染+解说一体）；② 回合选型=**准则+候选清单，Charles 目验当场勾选**（未预先写死）；③ 标定载体=**扩展现有云端标注器/CVAT**（不新建本地工具、不造第三套标注器）。
+- **与 ADR-0005 的合流**：小金标（纯人工直标，充当 G1/G2 基准）与现场标定（允许预标，复用 `skills/cvat-rescue`）共用同一云端载体但**产物命名必须区分**——spec D7/US-6~13/US-73~74/§6-4 已固化。**自检修正**：spec 初稿 US-7 允许"小金标界面预填自动值仅作参考"，与基准独立性冲突（`court_v2.pt`/GLM 正是被考核对象），已改为**小金标界面不显示任何模型预填值**，并加注"只复用 task10 的交互与上传链，不复用其自动预放"。
+- **AGENTS.md §五.6 新增"跨会话状态恢复"规则**：开工先读最新权威载体（AGENTS.md/CONTEXT.md/docs/adr/Handoff）+ 目标模块最新 commit；收尾上浮 决策→ADR、术语→CONTEXT.md、状态→Handoff+conv 日志；memory 只作补充；规格统一落 `docs/specs/YYYY-MM-DD-简短描述.md`。
+- **接缝设计**：新建刻意只三个——① 小金标 manifest（人工真值唯一入口，按 `StateRef` 键）② `counterfactual/decide(local_observation, action_space) → {candidates, ranking, strength, narrative_refs}` ③ `artifacts/gates/<run_id>/` GateReport。其余全部复用（`tools/court_quad_solver.py` 的 `_fit/solve_all`、`tools/court_v2/kpt_spec.py` 27 点+NBA_W、CVAT task10 绿框、`world_model/teacher.py`、`cv/render/overlay.py`、pytest 基线）。
+- **实测校正三处**：① 测试基线合并跑 `tests+cv/tests+agent/tests` = **53 passed/4.85s**（旧"44 passed"仅 cv/agent 两目录）；② 锁定场视频**已回盘在位**（2,363,175,097 bytes ≈ OSS 2363MB），§23 待办改为"加只读保护+上传清单校验"；③ `teacher_labels/ef66eba.json` 已带 `xfg_est 0.55/0.35` 数字——按 ADR-0004 只许留痕不上屏，implement 时须标 `not_for_display`（新登记风险）。
+- **seg 实测跨度**（选型证据）：seg0 3250.0–3342.7(460帧)/seg4 3350.7–3373.0(113)/seg5 3373.2–3399.1(124)，其余为 6–14 帧切镜；conf=1.0 make 在 3351.4`[4,3]`paint、3354.7`[4,4]`、3379.3`[5,36]`paint。
+- **接力**：交 `grillme-matt:to-tickets` 拆 8–12 张示踪弹卡；动工前须 fresh 读 `CONTEXT.md`/ADR diff（并发会话 10:51 刚改过），共享 schema 同时只有一个 merge owner。
+
+**§24 标注进度共享墙上线(2026-10-05 11:2x)**:回答"CVAT 跨账号共享?"——job 分片天然防重复(帧区间不相交);团队可视化已建:`https://buge.charlesliuzc.cloud/annot/progress?token=<deploy_token>`(task10 逐 job 标注员/人工修正帧/状态+b1/b2 审阅统计,30s 刷新);给标注员与全队用。CVAT 域名注意是 buge 不是 buges(拼错=假 IP 拒连)。

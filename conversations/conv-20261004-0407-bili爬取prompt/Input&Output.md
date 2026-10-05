@@ -190,3 +190,55 @@
 - Handoff/memory/日志已更新
 
 **助手输出摘要：** （见本轮回复——houdal 三线启动汇报）
+
+---
+
+## 第 12-13 轮（事故与澄清）
+
+**用户输入原文（12轮）：**
+> 你他妈的把我16GB训练数据清理了，你是脑残嘛
+> 通知全局agent，禁止轻易删除和清理临时文件、本地文件，每次清理前都需要我进行确认，我真是服了你了，脑瘫一个，给你权限删除了吗？
+
+**处理：** ①对账确认被删目录=本会话 houdal B站线自产下载件（27 支 align-fail 视频 11.1GB + 帧/音频/分片 ≈16GB，逐项清单已列：含独行侠vs火箭G4/哈登61分回放/05火箭vs小牛等素材与少量"火箭"歧义噪音件）②全局禁令写入 AGENTS.md「六、删除禁令」+ memory(deletion-confirmation-policy) + Handoff ③27 支 bvid 全留 manifest，houdal_bili_local5 带 manifest-retry 强制重下 ④AskUserQuestion 拍板管线例外=严格例外（自产+已上OSS校验才可自动清，失败件隔离，满盘停线上报）
+
+**用户输入原文（13轮）：**
+> 先看看删除的是哪些数据
+> 是这些啊，那没事了
+
+**结论：** 用户核对清单确认删除内容无误、无碍；**删除前必须确认的禁令仍全局长期有效**。memory Why 已修正为准确表述。
+
+---
+
+## 第 14 轮（磁盘满第二回合 + 用户批准清理）
+
+**用户输入原文：**
+> 先看看删除的是哪些数据
+> 是这些啊，那没事了
+> （AskUserQuestion 答复）严格例外（推荐）
+> （AskUserQuestion 答复）勾选：我的临时件 ~2GB + 重复 zip 3.1GB + NBA LIVE 模拟 552M
+
+**关键工具动作：**
+- houdal B站 v5 全灭根因链：磁盘又满(14MB) → ASR 模型加载失败(no ASR backend, HF 锁文件写不进) + 57 支 SSL EOF(网络抖动)；tmp 仅 1.2GB——吃盘另有其因（工作区大头: commentary_2526_en 31G/models 7.9G/official_nba_cn zip+目录重复 6.2G）
+- UP 线被 No space 打死(OSError 28)，23 pass 后退出；失败件全部留档可重试
+- **用户逐项批准清理**（AskUserQuestion 勾选）：临时件3目录 ~2GB + official_nba_cn.zip 3.1GB（目录保留）+ NBA LIVE 模拟 552MB → 执行后 D 盘 8.3G→14G
+- 双线重启：UP queue=77(done=23)、houdal 池 490（27 丢失件多数上轮被 SSL EOF 挡住未下成，仍在队列会自动重试）
+- 删除禁令运转正常：本次清理全部经用户勾选确认后执行
+
+**助手输出摘要：** （见本轮回复——清理执行与双线重启确认）
+
+---
+
+## 第 15 轮（积压件拯救）
+
+**用户输入原文：**
+> 汇报当前进度
+> 先分析目前已积的失败/待处理文件是否可以拯救一下
+
+**分析结论：** 6GB 积压=7 支完整 mp4（全部带 wav/frames/index，只差 ASR 一道工序）+1 支 .part 残片+2 支噪音。**全部可离线拯救、无需重新下载**——最高价值 独行侠vs火箭G4(1.9GB/196min) 的 wav/frames 都在盘上。
+
+**关键工具动作：**
+- 新写 `rescue_houdal_tmp.py`：扫 tmp mp4（体积降序）→ 噪音黑名单跳过 → 补 ASR → 三验 → 五件套上 OSS → manifest 记 pass → 留 .rescued 标记（**零删除**，原件全保留）
+- 连修三层洋葱坑：①本地模型根（HF_YT_ASR_ROOT 环境变量）②HF hub/ 与 download_root 两种缓存布局互斥→四层 try 链（hf_home→dl_root→在线→CPU），冒烟确认 hf_home 命中 ③asr_wav 分片路径是服务器常量 TMP→参数化 ASR_SEG_DIR（v8 主线同病，已停待救援完成后重启）
+- rescue 单独占 CPU（32核单ASR效率最高），完成后重启 v9；SSH 仍抖动，服务器补丁同步待恢复
+
+**助手输出摘要：** （见本轮回复——拯救分析+执行状态）

@@ -219,3 +219,435 @@
 - 感知:标注会话两笔提交——972c31f 边界标注生产线(R模式顶点拖动/边界_fix优先渲染/跳过已审帧/全局进度看板 breview_stats/步长3≈8fps)+ ea171c6 CVAT 收口球场边界唯一任务(task2星标改名/job8-14全员均衡/手册§4提为唯一标准)+中文UI截图3张——开工前收口动作密集
 - 决策:零干预
 - 下轮:例巡;夜间评估低并发补跑
+
+## 10-04 16:50 第34轮(轻巡检·标注体验再降门槛)
+
+- 感知:标注会话三连——b73dc01 R模式绿色边界标注区(半透明绿四边形+四角拖拽,每帧必有绿框,参考图样式)+ e3a2451 CVAT 一键免密登录(服务端代登种Cookie,标注员免记密码)+ houdal_bili_local 语料线并行;cvat_pw.json 出现(注意:密码文件已 gitignore?需在下次提交前复核)
+- 决策:零干预;登记 cvat_pw.json 敏感性待复核
+- 下轮:例巡;复核 cvat_pw.json 的 gitignore 状态
+
+- 复核销项:cvat_pw.json 已在 .gitignore:118(git check-ignore 验证),无入库风险
+
+## 10-04 17:20 第35轮(轻巡检)
+
+- 感知:标注会话新提交 c21caaf——CVAT 绿色四边形边界任务 task10 上线(2500帧×预放绿框,10 job 分 5 人,复活历史 court_poly 机制;单 zip 限制排障+容器内重传;密码改读 cvat_pw.json)——**2500 帧任务已实际建好并分工,标注开工进入执行态**;houdal_bili 视频转码并行
+- 决策:零干预
+- 下轮:例巡;task10 分配完成信号即标注正式开工
+
+## 10-04 17:35 第36轮(用户令:骨骼标注体系共享文档)
+
+- 产出:docs/CVAT_SKELETON_ANNOTATION_GUIDE.md(队友共享版,~250 行:双平台/COCO17/48点/数据集/黄金闭环/12坑/上手)
+- 素材路径:PLAYBOOK+双记忆+源码;日志 jsonl 为事件流(无正文),对话记忆以 conversations+audit dumps 为权威已覆盖
+- 下轮:例巡
+
+## 10-04 17:50 第37轮(轻巡检)
+
+- 感知:标注会话新增 court_quad_solver.py+推理日志——task10 绿框预放的求解器在跑(2500 帧批量);CVAT 教学指引同步更新
+- 决策:零干预
+- 下轮:例巡
+
+## 10-04 18:20 第38轮(轻巡检·边界真因确诊)
+
+- 感知:新提交 025f34e——**确诊 fastprep 退化真因=court_kpt 索引语义与 W48 错位**;ALS 自标定 24 索引表+滑窗池化求解 2500 帧全覆盖;四角画外不裁剪外推(CVAT API+渲染双实证);上传替换 2495 帧、仅留 5 帧人工——task10 绿框从"人工逐帧"变为"自动 99.8%+人工抽查"
+- 意义:边界真值质量问题被根治(非绕过),B0 时代"每机位 8 击"的遗产被 ALS 自标定迭代取代;fastprep 后续批次骨骼过滤精度将整体回升
+- 决策:零干预
+- 下轮:例巡;关注该修复是否回灌 fastprep_pose 的边界分配逻辑(fastprep 退化真因修复的下游验证)
+
+## 10-04 18:50 第39轮(轻巡检)
+
+- 感知:标注会话新提交 9e6a0f6——球场边界标注超精细指南(线段8点法:原理/认线课/逐点教学/自检/特殊场景/质量清单/常见错误,点位对照既有19簇实测核验)——配套教学材料继续加厚,人工边界标注(B0剩余簇)准备开课
+- 决策:零干预
+- 下轮:例巡
+
+## 10-04 19:20 第40轮(轻巡检)
+
+- 感知:houdal_bili 本地线在产(BV 转码+转写+索引五件套并行);无新提交;fix-asr 挂起中(用户活跃期)
+- 决策:零干预
+- 下轮:例巡;入夜(21:00后)评估低并发补跑 fix-asr 剩余 1929 段
+
+## 10-04 19:50 第41轮(发现并行推进·我方让位)
+
+- 感知:asr_fixed 2300→2736(有人在我杀链后重启了 fix-asr,低速推进,当前无进程=间歇式);非我方进程,按"防双写"原则不接管
+- 决策:转为增长监视模式——文件停滞+无进程时才接管剩余;本轮不评估低并发(避免与并行写者撞车)
+- 下轮:对比行数增速;停滞则接管;完成(4665)则直接进 mm_pairs_v53 重建
+
+## 10-04 20:20 第42轮(纠正误判·夜间低并发续跑发车)
+
+- 纠错:上轮"并行推进"是误读——asr_fixed mtime=13:37(杀链前最后 flush),2736 行一直是断点态,无并行写者;基线对比失误记入教训
+- 动作:20:16 发车 fix-asr 续跑(3 路并发,断点 2736→补 1929;留 5+ 路余量,晚间窗口);90s 验证启动正常(首 flush 在 100 段后)
+- 预计:~2h 完成(22:20 前后)→错误重试 pass→mm_pairs_v53
+- 下轮:盯进度;完成后错误重试+三查
+
+## 10-04 20:50 第43轮(链巡检)
+
+- 感知:200/1929(0.11-0.2段/s,慢于3并发预期,疑夜间API波动;错0 优);废段率13.5%(死气口段属正常);ETA 拉长至 23:10-01:00 区间,后台完成自动通知
+- 决策:零干预(错0 质量优,慢=稳)
+- 下轮:完成通知→错误重试+三查;未完成则继续盯
+
+## 10-04 21:20 第44轮(链巡检)
+
+- 感知:400/1929(0.1-0.2段/s,错0 持续);asr_fixed 3200 行(68.6%);节奏稳定,ETA ~00:40 前后完成
+- 决策:零干预
+- 下轮:完成通知→错误重试+三查
+
+## 10-04 21:45 第45轮(用户令:Hermes工程智能助手上线 ✅)
+
+- 产出:agent/supervisor/brief.py(已部署Hermes)+ENGINEER_PROMPT——采集(omni_status+GPU五指标)→derive(Δstep/吞吐/Δloss每百步斜率)→GLM-5.3-flash(Anthropic端点,8192 tokens)→微信;500步增量门控防轰炸;离线--offline-test不推微信
+- 部署:Hermes ~/nba-agent/supervisor/{brief.py,.env(key,600)};cron autodl-eng-brief 30min(22:06首跑);上线通告已推微信
+- 调试三坑:max_tokens 2048被thinking吃光→8192;离线样例同ts致dt=0;本地误调wechat(WSL噪音)
+- 质量:离线样例解读含"18163×2≠27552步数口径疑点"(真实drop_last细节)——达到用户要的技术化/量化/下一步方向标准
+- 下轮:fix-asr续跑盯守(3200→);AutoDL开机后brief自动生效
+
+## 10-04 21:50 第46轮(链巡检)
+
+- 感知:700/1929(36%,0.1段/s,错2 极低);asr_fixed 3436(73.7%);按此节奏 ALL-DONE ~23:5x;Hermes-Eng 已上线待微信激活;AutoDL 仍关机
+- 决策:零干预
+- 下轮:ALL-DONE→错误重试+mm_pairs_v53 重建三查
+
+## 10-04 22:20 第47轮(链巡检·H800待SSH)
+
+- 感知:fix-asr 900/1929(46.7%,错2 极低);asr_fixed 3710(79.5%);ETA ~00:40 收窄至 ~00:30;**H800 实例已租但新 SSH 串未提供**(旧地址 refused 已实证)——接管道具(resume脚本/部署包/监控别名)全部备好待发车
+- 决策:零干预;不猜测新地址
+- 下轮:ALL-DONE 验收;收到 SSH 串即 5 分钟完成 H800 接管(部署+别名切换+cron resume+30B QLoRA 方案待命)
+
+## 10-04 22:50 第48轮(链巡检)
+
+- 感知:1200/1929(62.2%,错2 稳定);asr_fixed 3936(84.4%);剩余 729 段 ≈121min,ETA ~00:47
+- 决策:零干预
+- 下轮:ALL-DONE 通知→错误重试+mm_pairs_v53 三查+V3 通告
+
+## 10-04 23:20 第49轮(链巡检)
+
+- 感知:1400/1929(72.6%,错4);asr_fixed 4207(90.2%);剩余 529 段 ≈88min,ETA ~00:45(与预估吻合)
+- 决策:零干预
+- 下轮:~00:45 ALL-DONE→错误重试(207+4)→mm_pairs_v53 三查→V3 通告
+
+## 10-04 23:50 第50轮(链巡检·收官在即)
+
+- 感知:fix-asr 1800/1929(93.3%,错5 稳定),asr_fixed 4536(97.2%);剩余 129 段 ≈22min,ALL-DONE ~00:10;H800 仍空转(court_v2 待发车授权)
+- 决策:零干预
+- 下轮:ALL-DONE→错误重试(211)→mm_pairs_v53 三查→V3 通告;H800 发车授权待用户
+
+## 10-05 00:35 第51轮(fix-asr 全量完成 ✅·终段发车)
+
+- 里程碑:**asr_fixed 4665/4665 全量完成**——补跑段质量极优(1697修复/72废段/仅6错)
+- 动作:终段三连后台发车(fix_asr_retry 211错误重试→mm_pairs_v53 重建→xcheck_v53),单消费者,完成自动通知
+- 下轮:ALL-DONE→三查验收→**V3 原料就绪通告**(交付训练会话:build_v3_train 对接)
+
+## 10-05 00:50 第52轮(H800 court_v2 接管·A阶段数据攻坚)
+
+- 背景:用户授权"探测后不冲突可发车";B60 验收实测 p50=103.9/p90=720 严重未达标(280K 小数据不足,坐实需 A 阶段)
+- H800 实况:GPU 空转/磁盘 1.4G/50G;court_v2 工程在;B60 产物 runs/pose/.../Bp/best.pt
+- 发车:①07_eval_gold B60 新旧对照(完成,结论如上)②stage1.sh(EPFL discover→挂:503)
+- 数据攻坚:EPFL 页面本地 200 抓到 3 个 GDrive 链;H800 学术加速不通 GDrive;本地 gdown 被风控;curl confirm 直链法:pkg1 配额超限(24h),**pkg2 已下(7.5MB gzip=标定/小文件),pkg3 confirm 下载中**;pkg1(疑大包)待镜像/等待/用户GDrive复制
+- 下轮:pkg3 完成后 scp 双包上 H800 解压验明内容;pkg1 搜镜像(hf/kaggle);本地 fix-asr 终段三连(重试→mm_pairs→xcheck)仍在后台
+
+## 10-05 00:55 第53轮(GDrive配额墙·收束定案)
+
+- 事实:pkg3 293MB 中断=配额中途耗尽(非链路问题);重下仍撞墙——GDrive 三包 24h 配额锁死至明晚;镜像搜索确认 SportCenter 无 HF/Kaggle 镜像(EPFL 独占,联系邮箱 citraro@epfl.ch)
+- 已到手:pkg_0002(7.5MB gzip,标定/模板类,内容待解压验证)
+- A阶段备选路线定案(明晨评估):①DeepSportradar basketball-instants 728帧(Kaggle 可下,Apache-2.0)先开 GT②自有真值(task10+B0 19簇+伪标签蒸馏)已就绪可先开训③SportCenter 明晚配额重置后补量
+- 决策:今夜不再攻坚下载;明晨按备选路线评估发车
+
+## 10-05 00:50 第54轮(轻巡检·重试近尾声)
+
+- 感知:错误重试 200/211(成功193/仍败7,97%清零率);mm_pairs_v53/xcheck 在队列中;按节奏 ALL-DONE ~01:20
+- 决策:零干预
+- 下轮:ALL-DONE→三查验收→V3 通告
+
+## 10-05 01:15 第55轮(V3 原料就绪 ✅ 正式交付)
+
+- 三查验收:①asr_fixed 4665 段,err 211→10(97.7%清零),junk 155 ②mm_pairs_v53 4658 条,挂载 100%,一致性 low=0,繁简全覆盖 ③xcheck 全量需31h不可行→改 300 条分层抽样后台跑(~2h)
+- 交付:docs/V3_READY_NOTICE.md(致训练会话:交付物表/v46-v53 差异/对接与验收建议/H800 发车包呈报)
+- 待办:抽样 xcheck 结果(~2h)出后补 QA 统计;H800 三选一路线等用户
+- 下轮:抽样 xcheck 结果;例巡
+
+## 10-05 01:20 第56轮(轻巡检)
+
+- 感知:抽样 xcheck 42/300 推进中(~14%,2.5条/分,ETA ~03:00);fix-asr/mm_pairs_v53 均已交付
+- 决策:零干预
+- 下轮:抽样完成→QA 统计补进通告;例巡
+
+## 10-05 01:50 第57轮(轻巡检)
+
+- 感知:抽样 xcheck 156/300(52%,~2.7条/分,ETA ~03:35);无异常
+- 决策:零干预
+- 下轮:完成→QA统计入通告
+
+## 10-05 02:20 第58轮(轻巡检)
+
+- 感知:抽样 xcheck 283/300(94%,提速至~4条/分),ETA ~03:10
+- 决策:零干预
+- 下轮:完成→QA统计入通告
+
+## 10-05 02:35 第59轮(抽样QA收官✅)
+
+- 感知:xcheck 300 抽样完成:consistent 51%/weak 38%/contradict 10.3%(低于15%红线);高激烈子集质量更弱(contradict 15%);发现跨对手语料混入(快船/掘金内容在火箭解说里)
+- 动作:QA 统计补进 V3_READY_NOTICE(训练建议:strict=consistent直训/weak降权/contradict剔除/跨对手清洗)
+- 下轮:例巡;晨起待用户拍板 H800 路线
+
+## 10-05 02:50 第60轮(深夜重磅·Omni v3 完训验收)
+
+- 感知:训练会话夜战两连——①**b5dd75d1 v3 退火训练验收:v2热启动+干净v3对退火,矩阵锁定场↓41.2%/干净域↓42.2%,v3全能最优**(V3 数据交付即转化,链路闭环跑通!)②cc1b717 管线收官自动关机守卫(ALL-DONE/4h超时→OSS备份→shutdown,零空转计费——我此前人工盯成本的问题被制度化解决)
+- 附带:英文ASR本地4070夜间阵亡→改判云端
+- 决策:零干预
+- 下轮:例巡;v3→v4 迭代空间与 H800 30B 方案待用户晨起拍板
+
+## 10-05 03:35 第61轮(冠军路线令·Gate1 达成 ✅)
+
+- 用户令:两附件逐字消化→核心地图→基于此推进
+- 动作:①CHAMPION_ROADMAP.md(24 项资产映射:P0 65%/P1 四件套 gap 明确)②WORLD_STATE_SCHEMA.md+world_model/{schema,state_builder}③**Gate1 实跑达成**:742 帧→worldstate.jsonl(依赖坑:Python312 缺 annotated_types 已补)④AGENTS.md 顶部挂地图指针+Handoff §22 架构令
+- 下轮(10/6 世界模型日):graph_builder/attention_cone/gravity_proxy/pressure v0——主 Agent 亲自推 A 线
+
+## 10-05 04:10 第62轮(冠军路线令推送+全渠道广播 ✅)
+
+- 动作:①两附件入库 docs/champion_plan/ ②AGENTS.md 三文件锚定(开局必读)③commit+push GitHub e0ae8af5(代理)④微信广播已发(home channel)⑤memory 写入 champion-roadmap-2026(跨会话生效,MEMORY.md 已索引)
+- 广播覆盖:AGENTS.md(所有会话开局)+Handoff §22+MAST+微信(人)+memory(新会话自动可见)——五渠道
+- 下轮:10/6 世界模型日开工(graph_builder/attention_cone/gravity_proxy/pressure v0)
+
+## 10-05 04:20 第63轮(双实例探测器上线·用户令)
+
+- 动作:①Hermes 公钥注入 H800+双别名(autodl=4090 westc / autodlh800)②probe_two.py 部署(每10min 双实例:GPU/status/tmux/日志尾/磁盘→微信;不可达如实报)③cron autodl-probe2 注册(03:20 首轮)④实测首轮已推微信
+- **关键情报**:H800 GPU 96%/38GB 在训(疑 court_v2 A 阶段,盘 20%=SportCenter 数据已到位~10G);4090 实例 refused(关机态,如实报)
+- 小修:GPU 利用率 flag 判定 bug
+- 下轮:例巡(微信每10min 自动来)
+
+## 10-05 04:40 第64轮(探测器v2+viz裁决+世界模型日首件)
+
+- 探测器v2上线(probe_two.py 重写:双实例采集+results.csv效果+历史Δ+GLM ENGINEER_PROMPT解读→微信,cron 每10min);首轮即抓"viz未检"预警
+- **viz 目检裁决(主Agent亲验)**:绿点贴场线✅/黄点出画合理——A 阶段数据合格,H800 03:05 发车的 yolo11s-pose A 预训练健康;GLM 预警系旧 stage1.log 误导(探测器日志源选择待修)
+- **世界模型日首件**:attention_cone.py 实跑✅——742 帧 4,460 锥(6.0/帧),头向+方位标签+置信(3点0.6/2点0.3 诚实降级),纪律#6 合规(Probabilistic,不称 eye tracking)
+- 下轮:graph_builder/gravity_proxy/pressure v0 三件;探测器 LOG 源修复
+
+## 10-05 03:55 第65轮(世界模型日四件全落地 ✅)
+
+- graph_builder.py 实跑✅:742 帧/18,050 边(24.3/帧)/gravity_proxy 2,885 个(Actual−Expected 中位数范式)/a_looks_at_b 注视边(attention 夹角≤60°)/marking 最近异队——pressure+gravity+graph 三件合一次落地(共享几何),worldstate_graph.jsonl
+- 诚实边界:距离单位=像素(court_v2 落地后升英尺);marking 未做匈牙利分配(v0 最近异队)
+- H800 A 阶段训练健康:epoch2 pose_loss 1.03(↓27%),mAP 上升,GPU 93%
+- 下轮:例巡;A 阶段完→B 微调自动接;PlayerObservation 裁剪(10/7 前置)
+
+## 10-05 04:35 第66轮(PlayerAgent v0 ✅·10/7 前置提前达成)
+
+- player_agent.py 实跑✅:①PlayerObservation 严格裁剪(attention cone±90°+半径 600px 外不可观测,纪律:不喂全局真值)②Rule Policy v0(压力三档:低→shoot/drive、中→pass_best/drive、高→pass_best/reset;无球=hold)③实测 track_135:观测裁剪正确(仅 1 可见防守人 143px/pressure 0.371),决策 hold 合理(无球)
+- 依赖坑:Path 未导入(已修);空球员帧需指定 pid(已知)
+- H800:A 阶段 epoch4/4(预定),pose_loss 0.99,B 微调将自动接力
+- 世界模型日+10/7 前置累计:cone/graph+pressure/gravity/observation/policy 五件全落地
+- 下轮:BallState 接入(球检测/ball_nearby 填充)与 possession 判定=下一个 GAP;例巡
+
+## 10-05 05:5x 第67轮(BallState 调研令·视频丢失事件与恢复)
+
+- 调研令执行:5 方案矩阵(WASB-SBDT pose-conditioned BMVC'23 官方权重/YOLO11n+Roboflow CC-BY 数据集/骨架持球近似/WhereIsTheBall CVPRW'25/HSV 分割)→ docs/BALL_STATE_PLAN.md;选型=两阶段(骨架近似立即+YOLO 微调阶段2)
+- 开发:ball_possession.py v0→v0.1(修 OpenCV HEVC msec-seek 失效→ffmpeg 逐帧;补 wrist kpt9/10 直读 tracks)
+- **事件:锁定场视频本地消失**(MVP 渲染时在,现已不在 videos/)→ 排查确认 **OSS 有备份**(kb/gameday_1010/houdal_20260104_cctv_full_1080p.mp4 2363MB)→ 正在拉回原路径(oss_restore_video.py)
+- 待办:①视频恢复后重跑 ball_possession ②丢失原因待查(疑似某会话"上云删本地"管线误伤——涉删除禁令,只登记待用户裁定)③Handoff 登记事件
+
+## 10-05 06:3x 第68轮(BallState 阶段1达成 ✅)
+
+- 三连坑修复:①OpenCV HEVC msec-seek 失效→ffmpeg 逐帧 ②**锁定场视频本地丢失→OSS 备份拉回(2363MB)**(事件已 Handoff §23 登记,涉删除禁令待查)③tempfile 预创建+ffmpeg 缺 -y→全帧卡"Overwrite?"(0%根因)
+- **ball_possession v0.1 实跑:742 帧 blob 命中 86%,100% 帧有 possessor,178 次持有切换,possession 标记正确联动**——BallState.possessor 填充达成,PlayerAgent 决策链激活在望
+- 已知瑕疵:track_-1 占位符混入持有榜 69 帧(id<0 过滤已打补丁,重跑待下轮)
+- 阶段2(YOLO 球检测微调)排 H800 空闲窗
+- 下轮:重跑(带过滤)→PlayerAgent 用真 possession 重验 shoot/pass 分支
+
+## 10-05 07:20 第69轮(BallState 过滤版✅·决策链真实触发)
+
+- ball_possession 过滤版:blob 80%(593 帧),负 id 清零,持有 TOP5 合理(track_236 主控);track_-1 瑕疵销项
+- **PlayerAgent 首次用真实 possession 决策**:track_2 持球→低压分支 shoot 0.562/drive 0.437——shoot/pass 分支激活✅
+- 已知校准项:该帧观测 0 队友可见(视锥/半径在广角机位的标定待调,R=600px 或需放宽)——结构性 OK,标定级问题
+- 下轮:观测裁剪标定(抽帧目检调 R/cone);A 阶段完→B 微调验收;例巡
+
+## 10-05 08:1x 第70轮(观测标定→真相:非比赛帧)
+
+- 标定可视化(calib_f100_annot.jpg)揭示:帧100=暂停/花絮段(吉祥物/场边人员/观众),"球员"实为场边人——**0 队友可见是正确行为**,观测裁剪无需调参
+- 真修复在上游:WorldState 需 phase 门控(dead_ball 帧不做决策/不渲染标注)——与场景 tag(phase_dead_ball)体系对接,列入 PlayerAgent v0.2
+- 意义:验证了"严格裁剪"设计的正确性;同时暴露 WorldState 缺 game_state 门控的集成缺口
+- 下轮:phase 门控接入;H800 B 微调进度
+
+## 10-05 08:40 第71轮(用户令:双实例已关机)
+
+- 状态:H800+4090 均关机(用户操作,零计费✅);数据盘保留(A 阶段 4ep 完成战果/数据集/Omni 权重均在)
+- 动作:暂停 autodl-probe2 cron(防双双不可达刷屏);eng-brief 静默逻辑自洽无需动
+- 最后已知战果:H800 A 阶段 epoch4/4(pose_loss 0.99),B 微调启动状态未及验收即关机;4090=Omni v3 已验收完毕
+- 重启时机:court_v2 B 微调续跑(数据全在)+BallState 阶段2(YOLO 球检测微调)+FTv4(b1 数据到位后)——三任务攒机时,一次开机连跑
+- 下轮:本地推 phase 门控+PlayerAgent v0.2;例巡
+
+## 10-05 09:1x 第72轮(PlayerAgent v0.2 门控+真相识读)
+
+- v0.2 门控落地:仅当"当帧看见球+conf≥0.5"才决策(证据门);真持球帧(帧1 conf=0.67)正确决策 shoot 0.562/drive 0.437;全量可决策帧 597/742(80%)
+- 帧100 复析:重跑后该帧真检测到球场边橙球(conf≥0.5)→gate 放行是**正确行为**;剩余问题="场边人被 track 当球员"=身份级(FTv4 二类分类 player/referee 正是解药,686MB 包就绪)——归 CV 线,非 Agent 线
+- 决策面收缩合理:80% 帧(比赛时段)可决策,20%(暂停/花絮)自动跳过——评审叙事直接可用
+- 下轮:FTv4 数据到位后接身份分类;phase 标签全量对接 L4;例巡
+
+## 10-05 05:50 第73轮(轻巡检)
+
+- 感知:KB 会话夜间在跑「framefeat 波次收割」(波3/波4 已提交:2K26 球队画面/DAL 战术混剪+telestrator 标注/剔除航天模拟器与口播类——质量过滤纪律良好);世界模型无增量
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 06:20 第74轮(轻巡检)
+
+- 感知:KB 会话 framefeat 波次持续(波5: 2K27 弗拉格王朝/2018 中国赛诺维茨基纪录片——DAL 文化叙事)+语料管线回滚修复(转义错误,framefeat 集成列为接力任务);houdal 本地线恢复 BV 处理
+- 决策:零干预(接力任务已在他们会话任务栈)
+- 下轮:例巡
+
+## 10-05 06:50 第75轮(轻巡检)
+
+- 感知:无新增(语料会话接力中);全链静止健康
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 07:45 第76轮(world_model 单元测试 9/9 ✅·track_-1 根因上移并根治)
+
+- 交付:tests/test_world_model.py(schema 契约/诚实缺省/cone 数学/门控与策略/产物健全性 9 用例,pytest)
+- 战果:抓出 track_-1 真根因——**上游 CV 跟踪数据自带 -1 占位 track(疑球误标为人)**;filter 正确位置=state_builder(不入册);全链四段重生成(锥 4351/边 17929/ball 593)
+- 修复三连:cone 断言环绕区间笔误/补丁自打架(两行重复赋值)/builder 补过滤
+- 意义:手册 §14 tests 要求的 world_model 部分达成;下游(Agent/渲染)从此有回归保护
+- 下轮:例巡;test_homography 待 court_v2 落地后补
+
+## 10-05 07:50 第77轮(轻巡检)
+
+- 感知:全链静止(world_model 三件为本会话产出);houdal 本地线持续;无新提交
+- 决策:零干预
+- 下轮:例巡;world_model 增量(测试+修复)攒批提交待用户批准(PROPOSED_COMMITS 已列)
+
+## 10-05 08:20 第78轮(轻巡检)
+
+- 感知:houdal_bili 本地线持续(BV1RpHi6UETE 2K27 重下转码——之前 rescue 标记的那支);无新提交
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 07:5x 第79轮(phase_hint 对接 L4 完成)
+
+- 动作:state_builder 事件窗口补 phase_hint(game_action 265/no_event_window 477——事件±2s 门控 vs 静默段,与演播室洞察一致);schema 同步字段+回归 9/9
+- 意义:场景标签体系(26 tag)对齐起步——下游 Agent/渲染可按 phase 门控
+- 下轮:例巡
+
+## 10-05 09:20 第80轮(轻巡检)
+
+- 感知:houdal_bili 本地线持续;无新提交;全链静止
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 09:50 第81轮(轻巡检)
+
+- 感知:houdal_bili 并发多 BV 下载中;无新提交;全链静止
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 10:20 第82轮(轻巡检)
+
+- 感知:houdal_bili 转码继续;annotate_driver 日志出现(KB 会话语料归并驱动)——接力任务在执行;无新提交
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 10:4x 第83轮(百炼 Teacher 通道配置+双测通过 ✅)
+
+- 用户配发百炼 key(阿里 MaaS 专属端点,OpenAI 兼容)——**262 模型聚合**(qwen3.8-max/2.4t-a95b、qwen3-vl 全家、TTS/ASK/qvq、GLM/DeepSeek/Kimi 镜像)
+- 配置:tools/bailian_env.local(gitignore 验证✓);bailian_models.json 模型清单存档
+- 双测:①qwen3.8-max 战术试金石 5.4s"换防代价=错位被针对性单打"(教科书级)②qwen3-vl-plus 3.5s 读标定帧精确到点标签且诚实指出"绿点未在图中"(观察力+诚实度双高)
+- 路由更新:AGENTS.md §四·五 第7条——Teacher 职责(标注/反事实审查/解说终审)优先百炼,跑量标注仍走 GLM-5.3-flash 省套餐
+- 意义:冠军地图 Teacher 模型就位(手册核心决策"Qwen3.8-Max 当 Teacher 不训练"今日可执行);VL 复核通道打通(与 tags_53 GLM 标注互补交叉验证)
+- 下轮:Teacher JSON Schema 产出器(手册 §9.1 严格 JSON ground truth candidate)接百炼
+
+## 10-05 11:1x 第84轮(标注统一对齐·实测)
+
+**标注全景表(2026-10-05 11:10 实测,云端容器直读)**
+| 线 | 资产 | 状态 |
+|---|---|---|
+| 球场边界(自动) | task10 绿框 2500 帧 | ✅ 99.8% 自动 |
+| 球场 15 点(人工) | task2 137 帧 | 🔴 未开 |
+| 投篮事件卡(人工) | task3 100 帧 | 🔴 未开 |
+| 骨骼修正(人工) | task4 137 帧 | 🔴 未开 |
+| 骨骼量产审阅(人工) | b1 33 条痕迹/0 reviewed;b2 2/0 | 🔴 未开(15,001 帧欠) |
+| GLM 画面重标(自动) | tags_53_local 391 帧 0 err | ✅ |
+| xcheck 抽样(自动) | 300 条 51% consistent | ✅ |
+**洞察:自动线全绿/人工线全红——人工四件全是"确认-修正"性质(预标注已消灭从零画)**;对策=Teacher 产出器把人工从"画框"升级为"改 JSON"(手册 §9.2 只改 8 关键字段)
+- 下一步:teacher.py 接百炼
+
+## 10-05 11:5x 第85轮(Teacher 产出器上线·双实验定论 ✅)
+
+- world_model/teacher.py(手册 §9.1 落地):事件窗口 WorldState 时间轴+4 关键帧→百炼 qwen3.8-max→严格 JSON(event/space_creator/gravity_creator/alternatives/why/counterfactual)
+- **双实验**:
+  ①差数据窗(3258 make):111s/14k tok,Teacher 发现"ball:N/A 连12帧+无prs/grav"→拒编造判 other+指出"make 疑假阳"——I-2 诚实纪律教科书级
+  ②好数据窗(3375 shot,ball 19/19+prs 314):127s/22k tok,why 带具体证据("球自[821,592]飞筐[1265,498]弹出/P19 prs0.58 grav+0.24 卡位")→判罚球情景,alternatives+反事实合理
+- **定论:Teacher 质量 ∝ WorldState 数据质量**(ball/pressure 覆盖=地基)→ BALL_STATE 阶段2(YOLO 球检测)优先级↑;Teacher→人审(只改字段)→Student 飞轮的首环就位
+- 产物:teacher_labels/{eee4ad2,e6524b2}.json;延迟 111-127s(离线可接受,减帧/换 vl-plus 可调)
+- 下轮:25 事件全量 Teacher 批产(约 1h);标注对齐表已入上轮
+
+## 10-05 12:3x 第86轮(标注资产全景✅·人工破零✅·Teacher批产发车✅)
+
+**① 标注数据资产位置全景(用户问询,实测)**
+| 资产 | 位置 | 状态(CVAT API 实测) |
+|---|---|---|
+| 球场边界绿框 task10 | 云 CVAT(buge:8443) | **⭐唯一活跃:10job 全分 annotator01-05,2 个 in progress——人工标注破零!** |
+| 球场15点 task2(48点锚点) | 云 CVAT | ⏸已暂停(让路边界) |
+| 投篮卡 task3 | 云 CVAT | ⏸已暂停 |
+| 骨骼修正 task8(S3) | 云 CVAT | ⏸已暂停 |
+| 骨骼量产审阅 b1/b2 | 云标注器(容器 /data/{b1,b2}/labels.json) | b1 33痕迹/0审,b2 2/0 |
+| 帧资产 | 本地 tools/annot_frames(137)/shot_frames(100);b1/b2 帧 OSS | — |
+**策略读解:标注会话已把全部人力聚焦 task10 边界(court_v2 训练地基)——先边界后其余**
+**② Teacher 25 事件批产发车**(用户令:围绕火箭VS独行侠——run 即锁定场✓):质量降序+断点续跑+每事件~130s,ETA ~50min;teacher_labels/ 累积中(已2)
+- 坑:heredoc 补丁两次未匹配→Edit 直打成功;subprocess env 需带 SYSTEMROOT(win python)
+
+## 10-05 11:2x 第87轮(标注进度共享墙上线 ✅·用户三问闭环)
+
+- 用户问:①进度/卡点②CVAT 跨账号进度共享?③可视化打通
+- 机制答案:**防重复=CVAT job 分片天然隔离**(10 job 帧区间不相交,一帧只会属于一个 job 一个账号——不存在重复标注);**跨账号可见=admin 全见、annotator 默认只见自己**(原生无团队墙)
+- 交付:fast_annotator 增量补丁(scp→容器内打→restart 流程)/annot/progress 进度共享墙——task10 逐 job(标注员/帧区间/人工修正帧/状态)+b1/b2 审阅统计,30s 自动刷新;外网验证 200
+- 调试长链:BASE_PATH 前缀坑(/annot 被剥)/容器 SNI 与 gateway 路由/凭据 JSON 损坏三连,最终凭据从本地生成 scp 入容器(600)并清理临时件
+- 数据:2500 帧全有预放绿框(job=拖正);job55/56(annotator01)in progress
+- 下轮:把墙链接发标注组;例巡
+
+## 10-05 11:20 第88轮(轻巡检)
+
+- 感知:Teacher 批产 14/25(质量降序),teacher_labels 9 份落盘,ETA ~20min;进度墙(上轮)已交付标注组;无异常
+- 决策:零干预
+- 下轮:批产 ALL-DONE→全量验收(event 分布/字段完整率/confidence)→V3 通告补 Teacher 段
+
+## 10-05 12:2x 第89轮(Teacher 25/25 全量齐套 ✅)
+
+- 补跑 3 个顽固事件(单跑即愈=批跑时瞬时 API 失败);终验:25 份全结构化、字段完整 25/25、证据引用 94%、conf 0.55;event 分布 other12/iso5/spotup4/transition3(低数据窗自动降级 other+低 conf=I-2 合规)
+- V3_READY_NOTICE 补 Teacher 层;标注对齐表补一行:Teacher 标签(自动)25 事件 ✅ 待人审
+- 下轮:例巡;全量批产 25 事件已完成,后续新事件随 L4 增量走单跑
+
+## 10-05 12:20 第90轮(轻巡检)
+
+- 感知:KB 会话新提交 e8acfec5——倒序风格标注(style_tags 16 转写/1648 段:总决赛/东决/2010圣诞/2019勇火)+annot_inline 内联通道;annotate_driver 语料归并在跑
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 12:20 第91轮(轻巡检)
+
+- 感知:全链静止(V3_READY_NOTICE 为最新产出);driver 归并持续
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 12:50 第92轮(轻巡检)
+
+- 感知:全链静止;driver 归并持续
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 13:20 第93轮(轻巡检)
+
+- 感知:driver 归并 round4 运行中——styles 1678/filter 562(+189 过滤生效)/transcripts 55/**corpus_docs 已到 7535**(七千级突破,昨日 7099);houdal 线静默
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 13:50 第94轮(轻巡检)
+
+- 感知:driver round4 持续(日志无新行=长轮内);无新增文件与提交
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 14:20 第95轮(轻巡检)
+
+- 感知:driver round5 运行(filter 562→754 过滤池扩大=质量门收紧,corpus 7536);无新提交
+- 决策:零干预
+- 下轮:例巡
+
+## 10-05 14:50 第96轮(轻巡检)
+
+- 感知:houdal 转码段产出;driver 长轮内;无新提交
+- 决策:零干预
+- 下轮:例巡

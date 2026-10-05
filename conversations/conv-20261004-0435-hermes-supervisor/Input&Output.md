@@ -86,3 +86,28 @@
 - 用户输入原文:「扫描全局的对话记录」(承接上轮:先兑现 CronUpdate)
 - 助手输出:①**CronUpdate 成功**——症结=长 prompt 参数触发循环;改为「短指针+文件委托」设计(cron 只放入口,正文在 agent/PROMPT_MAIN_V2.md,以后调 prompt 只改文件)②全局扫描:42 会话(主10/子32),04:20 基线后活跃 14;产出 scan_global_report.md+scan_global.py(本会话目录)③活跃分工图:本会话(主Agent体系)/训练(omni完训)/知识库(802msg)/标注工具(1294msg)/B站(111msg)/**新:弱模型标注质量分析(f85ddf87,带2只读子代理,正对 4.6v→5.3-flash 重标决策做质检)**/新:KB构建火箭独行侠解说语料(2682c86c)④跨会话无冲突,域分明;2682c86c 与 f3ffc0bb 同域需防双写 corpus
 - 关键动作:Read export_sessions.py;Write scan_global.py;运行+深挖新会话指令;CronUpdate 成功(短参数)。
+
+## Round 17(约 17:30,用户)
+- 用户输入原文:「系统的分析,CBAT背后使用的骨骼标注的工具,骨骼标注的原理以及数据集是哪一些,输出为非常详细的markdown文件,我要跟我的队友进行共享。然后你要读取全局的记忆,尤其是关于标注那一块的对话日志和详细的对话记忆。然后给我输出详细的这个markdown文件 C:\Users\Charles\.zcode\cli\log\zcode-2026-10-04.jsonl」(CBAT=CVAT 笔误)
+- 助手输出:docs/CVAT_SKELETON_ANNOTATION_GUIDE.md 成文(8 节:平台双工具架构/COCO17 原理与预标注链/48 点球场体系/数据集全景(b1b2 批次+137 精标+FTv4 二类 686MB)/黄金闭环/质量门限/12 坑大全/5 分钟上手)。素材:PLAYBOOK 全读+annotation-cvat-setup 与 annot-cloud-deploy 记忆+COCO17 源码确认(cvat_s3_pose.py:31)+日志 jsonl 结构核验(事件日志不含正文,内容以 conversations/dumps 为准已覆盖)
+- 关键动作:Read×2 记忆;grep COCO17/kpt 源码;Write 文档。
+
+## Round 18(约 17:50,用户)
+- 用户输入原文:「使用的是哪一个骨骼的标注系统,你要完整地提供出来。你要先详细地去阅读全局的数据,还有整个技术的实现方案,看一下目前用的是哪个骨骼系统」
+- 助手输出:逐行代码实证后修订文档 §2.2 为「双引擎」架构——主线=**YOLO11-pose(ultralytics)**:yolo11n-pose.pt 起点→自建域内微调(100ep/640)→FTv3→量产预标注+补人+FTv4 重训同一格式闭环;辅助=**rtmlib(RTMPose onnxruntime)**:cvat_s3_pose.py Body(balanced,cpu) 137 帧一次性预标注;CVAT skeleton=编辑画布非推理。未启用候选存档:mmpose(冻结)/COCO-WholeBody 133(参考)/supervisely(SDK 兜底)。章节号 2.2-2.5 重排。
+- 关键动作:grep 三环 import/模型路径/args.yaml 微调起点实锤;Edit 文档。
+
+## Round 19(约 03:30,用户)
+- 用户输入原文:「详细阅读这两个附件文件中的每一个字,目前我们的整体架构要实现一个真的升级,还有我们整体的一个方案要达到冠军的效果呢,必须要这样去做。所以你要把这两个附件详细分析,确认最贴合比赛、路线可实施后,列为Github仓库的核心"地图",基于这个架构和方案进行推进。」(附件:逐字稿 995 行+作战手册 2875 行)
+- 助手输出:①两附件逐字消化,贴合性判断:手册与现状高度互补(P0 大半已有,增量=WorldState/Graph/PlayerAgent/反事实四件)②docs/CHAMPION_ROADMAP.md 核心地图(架构/24 项资产映射/五日作战/纪律/分工)③WORLD_STATE_SCHEMA.md+world_model/{schema.py,state_builder.py}④**Gate1 当夜达成**:742 帧→worldstate.jsonl(补 annotated-types 依赖后实跑通过,分队/pose/速度/事件窗口正确)⑤AGENTS.md 顶部指针+Handoff §22 架构令+MAST 第61轮
+- 关键动作:Write×4;pydantic 实跑;三处纪律落盘。
+
+## Round 20(约 10:40,用户)
+- 用户输入原文:「百炼API Key:sk-ws-...(脱敏,全文见 tools/bailian_env.local) API Host:ws-yq40059nrzohnpwu.cn-beijing.maas.aliyuncs.com OpenAI兼容地址:.../compatible-mode/v1 DashScope:.../api/v1 这是我的百炼APIKEY,可以调用Qwen-3.8-MAX还有Qwen-VL模型,可以先测试一下配置和调用」
+- 助手输出:①配置入 tools/bailian_env.local(gitignore 补+验证)②models 列表=**262 模型**(3.8-max/2.4t-a95b/VL 全家/TTS/ASR/qvq/GLM-DeepSeek-Kimi 镜像)③双测通过:qwen3.8-max 5.4s 教科书级战术回答;qwen3-vl-plus 3.5s 读图到点标签+诚实纠错④AGENTS.md §四·五 第7条 Teacher 路由(百炼=Teacher 优先,GLM=跑量)⑤bailian_models.json 存档
+- 关键动作:curl models;python 双测;AGENTS/MAST/日志落盘(key 脱敏)。
+
+## Round 21(约 11:30,用户)
+- 用户输入原文:「先读取目前的进度,尤其是数据标注这一块,要统一对齐,然后开启Teacher JSON Schema 产出器(手册 §9.1:video+WorldState→严格 JSON ground truth candidate)接百炼」
+- 助手输出:①标注统一对齐(云端容器直读实测:b1 33/0、b2 2/0——人工线全红自动线全绿,全景表入 MAST)②teacher.py 上线+双实验:差数据窗 Teacher 拒编造并指出 CV make 疑假阳;好数据窗 why 带数字证据判罚球情景——**Teacher 质量∝WorldState 质量**定论,BallState 阶段2 优先级上调③产物 teacher_labels/*.json
+- 关键动作:SSH 容器直读 labels;Write teacher.py;两轮百炼实调(json.load file 参数坑)。

@@ -8,6 +8,8 @@
 > (总架构/资产映射/五日作战/Gate/十条纪律;WorldState=唯一事实源,`world_model/` 已建,Gate1 已达);
 > 两份权威输入的逐字消化也在该文档。任何新任务先对齐地图再动手。
 
+> **WorldState 接入专项必读：** 负责 court、ball、possession、WorldState、PlayerAgent、官方 metrics 或其 Graph/Renderer/Narrator/Counterfactual 消费者的 Agent，还须先读 `docs/WORLDSTATE_INTEGRATION_GAPS_AND_GATES.md`，并在自己的会话日志记录文档 SHA、认领模块、接口变更、Gate 证据和 remaining gap。所有 Gate 必须有产物证据；本专项文档不替代上述三份核心必读或用户纪律。
+
 > 2026-10-04 用户裁定（最高优先级）：**比赛范围收窄——只分析 2026.10.10 休斯顿火箭 VS 达拉斯独行侠**
 > 赛题全文名：`docs/COMPETITION_BRIEF.md`（BROADCAST CODE 12，珠海初赛 10.10 / 澳门决赛 10.11）
 
@@ -61,6 +63,7 @@
    - **glm-5.3**（主力档）:编程、长程任务、高难度复杂推理、质量终审、架构决策
    - glm-4.6v（按量端点）:套餐并发耗尽时的 fallback;glm-4.6v-flash（免费档）:已退役,仅脚本兜底保留
 4. **升级令**：既有脚本中 glm-4.6v-flash 默认值一律升为 glm-5.3-flash（适配层参考 `skills/pre-annotate/pre_annotate.py` 的 `call()` 双通道路由:模型名以 glm-5.3 开头自动切 Anthropic 端点）
+7. **百炼 Teacher 通道（2026-10-05 用户配发,最高优先级 Teacher 路由）**：阿里 MaaS 专属端点 `https://ws-yq40059nrzohnpwu.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`（OpenAI 兼容;key 在 `tools/bailian_env.local`,已 gitignore,严禁明文）;**262 模型聚合**。路由:Teacher/战术推理/复杂审查=`qwen3.8-max`(2.4T,实测 5.4s 教科书级);VL 画面标注复核=`qwen3-vl-plus`(3.5s 读图到点标签);TTS=`qwen3-tts` 家族;备选 `qwen3.8-2.4t-a95b`/`qvq-plus`(视觉推理)。与 GLM Coding Plan 双通道并行——按冠军地图 Teacher 职责(标注/反事实审查/解说终审)优先走百炼,跑量标注仍走 GLM-5.3-flash 省套餐
 5. **用户优先让路令(2026-10-04 13:50)**:链式任务占 API 配额时,用户窗口请求优先——发现用户在线用模型,正在跑的 GLM 批处理链应立即让路(断点续跑设计即为此),排至用户不活跃时段
 6. **并发上限（2026-10-04 实测,tools/mm/probe_concurrency.py）**：干净环境阶梯探测=6 路全绿、8 路首现 429、14 路 6/14 拒绝 → **安全并发 6-7 路**,瞬时峰值 ≤10;链占满管道时附加调用必 429（RPM 叠加效应）,排任务时预留余量;5.3 系带思考单条 ~5-10s,长任务脚本必须带 429 退避重试
 
@@ -71,6 +74,7 @@
 3. **compact 后重读**：compact / 会话恢复后的第一件事：重读本对话的 Input&Output.md 恢复状态，再继续任务。
 4. **交接上浮**：重要信息（决策、裁定、坑、下一步）当轮或收尾写入 `Handoff+对话记录.md`；该文件即用户所说 "Handoff.md"。
 5. **隔离与权限**：对话只写自己的 `conv-*/` 目录，其他对话日志一律只读；只有跨会话仍成立的事实/偏好才写 memory（项目级专属），会话内细节不进 memory。会话收尾或 compact 前检查 memory 是否需更新。
+6. **跨会话状态恢复**：一个任务跨多个对话/会话推进时，开工前先读**用户最新权威载体**（`AGENTS.md` 本节、`CONTEXT.md`、`docs/adr/`、`Handoff+对话记录.md`）+ 目标模块最新 commit；收尾时把**不可逆决策**上浮到 `docs/adr/`、**术语**上浮到 `CONTEXT.md`、**状态与下一步**上浮到 `Handoff+对话记录.md` 与自己 `conv-*/Input&Output.md`。memory 只作补充，不作为跨会话决策的唯一载体。规格类产出统一落 `docs/specs/YYYY-MM-DD-简短描述.md`。（2026-10-05 实例：共享工作树并发前进，`CONTEXT.md`/ADR-0005 在一次勘察期间被另一会话更新，未 fresh 复核即会写偏——`docs/specs/2026-10-05-黄金回合纵向切片.md` 因此按 fresh diff 校正了小金标的预填口径。）
 
 ## 六、删除禁令（2026-10-04 用户裁定，最高优先级，覆盖一切旧口径）
 
