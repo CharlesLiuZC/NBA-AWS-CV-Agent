@@ -1054,3 +1054,10 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **产物与落地路径**：Hermes `~/nba-annot/results_reverse.jsonl` 每 10 帧回推 AutoDL `_reverse/`；跑完后拆分为逐帧 JSON 入 `frame_feats/houdal_0201/`（同帧去重优先正序版）→ build_corpus → commit/push。
 **会师契约全文**：knowledge_base/HANDOFF_FRAMEFEAT.md"双向会师契约"节（进度互查/重叠去重/停止边界）。
 **§35 收官补笔（20:55）**：双向会师**完成**——倒序臂终态 107/107（0 失败，4 workers 折合 5.5s/帧，全程 ~25 分钟含排障）；合并入库新增 101 + 会师区重叠 6（正序优先，倒序版存 `_reverse_dups/`）；**frame_feats/houdal_0201 298/298 全覆盖，缺口 0**。质量抽查：倒序臂末帧 010291 精确读出 Q4 13.7+终场比分 HOU 111-107 DAL（与官方吻合）。坑：fwd_done 快照文件名不匹配致队列未排除正序帧（重启修复）、pkill/pgrep -f 自匹配三连（`[.]` 破法）。溯源归档：Hermes ~/nba-annot/results_reverse.jsonl + AutoDL annotated/_reverse/；watchdog 保留（queue_remaining=0 自守 no-op）。详见 HANDOFF_FRAMEFEAT.md"双向会师契约"。
+
+## 36. 标注全景盘点 + 新线：sample/ 10420 高密度帧倒序标注（2026-10-05 21:0x，conv-20261005-1954 续）
+
+**全景一览**：①298 场景帧线 ✅ 会师收官(§35)；②**sample/ 10420 张 1s 帧高密度线=新发车**；③b1 批(3300-3600s)人工审阅 pending(P0-2)；④CVAT 19 job 人工驱动；⑤court_v2 R2FULL 已换代；⑥ASR 4665 ✅；⑦teacher 25 事件批产中(另一会话)；⑧WAVE3_QUEUE 19 UP主目录(非本场)；⑨full/ 69887 张只供 CV 不进 VLM。
+
+**新线运行态**：`tools/mm/autodl_sample_annotate.py` 在 4090 本机（帧就地,tmux `annot_s1` keepalive），倒序 10420→1 先啃 Q4，6 workers ~4-5s/帧，**ETA 明晨**，kb.framefeat.v1 同口径 annotator=`autodl-qwen3-vl-plus`。产物 `/root/autodl-tmp/nba_annot_sample/{results_sample.jsonl,progress.json}`，Hermes 每 15min 镜像到 `~/nba-annot/sample_mirror/`。**纪律：关 4090 前看 DONE 标记；会师第二臂=改脚本队列方向正序跑即可（done_frames 去重自动协作）**。
+**坑与发现**：4090 非交互 ssh 无 python3（用 /root/miniconda3/bin/python3 全路径）；**号码表缺口=HOU #2 芬尼-史密斯**(实读球衣为准,已在 010420 帧实证,各臂勿把 HOU_2 改 out_N)。

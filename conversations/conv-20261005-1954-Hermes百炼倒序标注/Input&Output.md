@@ -42,3 +42,18 @@
 - **质量验收**：frame_010291（全场末帧）精确读出 Q4 13.7 + **HOU 111-107 DAL 终场比分与官方吻合**，回放横幅正确区分；7491(9球员/isolation)、9416(死球 honest unknown)均合格。全库健康：298 总 / 倒序臂 101 / players<3 共 19（死球特写属实）/ conf<0.6 共 40（回放帧如实降置信）。
 - build_corpus.py 不消费 frame_feats（文本语料专用），无重建依赖。
 - Hermes 看门狗保留（queue_remaining=0 时 no-op 自守）。
+
+## Turn 4 (2026-10-05 21:00) — 用户令：盘点全景 + 同窗口开新线（sample 高密度帧）
+
+**用户输入原文**：
+> 识别整体标注任务情况，这个对话窗口同时开展一条新线的标注，也是火箭VS独行侠的比赛
+
+**全景盘点**（详见主 Handoff §36）：
+① framefeat 场景帧线(annotated/ 298帧)=✅298/298 本会话会师收官；② framefeat 高密度线(sample/ 10420 帧 1s 间隔, 3.1G)=**本回合发车的新线**（HANDOFF_FRAMEFEAT 预留的"高密度轮次备用"）；③ b1 快标批(主视频 3300-3600s)=云标注器在线,人工审阅 pending(审计 P0-2 瓶颈)；④ CVAT 云 19 job=人工驱动；⑤ court_v2=R2FULL 已换代;⑥ ASR 4665/4665 ✅;⑦ teacher 25 事件批产中(百炼, 另一会话);⑧ WAVE3_QUEUE 19 个 UP 主目录待标(非本场素材);⑨ full/ 69887 张 30fps=只供 CV 管线不进 VLM 线。
+
+**新线发车**：
+- `tools/mm/autodl_sample_annotate.py`：4090 本机跑（帧就地零传输），倒序 10420→1（先 Q4 关键时刻），6 workers，kb.framefeat.v1 同口径（annotator=`autodl-qwen3-vl-plus`），断点续跑+flock+strikes，队列空写 DONE 供 keepalive 停机。
+- 部署坑：4090 非交互 ssh PATH 无 miniconda 且无 /usr/bin/python3 → 全路径 `/root/miniconda3/bin/python3`。
+- 冒烟 2/2 → tmux `annot_s1`（不动另一 agent 的 boot3/guard）keepalive 循环发车，折合 ~4-5s/帧，**ETA ~10-12h 明晨完**；量级 10418 帧 ≈45M tokens（百炼）。
+- 质量目检：末帧 010420=场边特写，unknown 纪律正确，实读出号码表外球员 HOU_2 FINNEY-SMITH（号码表缺口已记 Handoff，勿改 out_N）。
+- 保险：Hermes crontab */15 `pull_sample.sh` 镜像拉产物（4090 意外关机最多丢 15 分钟）；**关 4090 前必看 DONE 标记**。

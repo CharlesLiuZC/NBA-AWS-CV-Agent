@@ -82,6 +82,13 @@ sample/ 还有 10420 张 1 秒帧在 OSS（高密度轮次备用，需要 oss2 �
 
 > ✅ **20:55 会师收官：298/298 全覆盖（缺口 0）。** 倒序臂终态 107/107（0 失败）；合并=新增 101 + 重叠 6（正序优先，倒序版存 `_reverse_dups/`）。质量抽查：末帧 010291 精确读出 Q4 13.7 + 终场比分 HOU 111-107 DAL 与官方吻合。倒序产物溯源归档：Hermes `~/nba-annot/results_reverse.jsonl` + AutoDL `annotated/_reverse/`（watchdog 保留，queue_remaining=0 时 no-op）。framefeat 0201 交锋标注战役**就此完成**，后续只剩消费（语料重建/训练供数）。
 
+## 新线（2026-10-05 21:00 发车）：sample/ 10420 张 1s 高密度帧倒序标注
+
+- **素材**：OSS nba-frames/…/sample/（1s 间隔，frame_000001→010420，3.1G，帧号≈秒）。此前仅为"高密度轮次备用"，现正式开标。
+- **运行态**：`tools/mm/autodl_sample_annotate.py` 在 **4090 本机**跑（帧就地零传输；tmux `annot_s1` keepalive 自愈，勿动 boot3/guard），倒序 10420→1 先啃 Q4 关键时刻，6 workers ~4-5s/帧，**ETA 约 10-12h**。百炼 qwen3-vl-plus，kb.framefeat.v1 同口径，annotator=`autodl-qwen3-vl-plus`。
+- **产物**：4090 `/root/autodl-tmp/nba_annot_sample/{results_sample.jsonl,progress.json}`；Hermes crontab */15 镜像到 `~/nba-annot/sample_mirror/`；跑完拆帧入库同 298 线（合并到 `frame_feats/houdal_0201_sample/` 或同名目录，避让 298 线文件名）。
+- **纪律**：①关 4090 前必看 `DONE` 标记（没跑完就关=丢尾部进度，最多丢 15 分钟镜像差）；②会师第二臂：复制脚本改队列方向为正序即可，done_frames 去重自动协作，重叠帧合并时任留其一；③**号码表缺口：HOU #2 芬尼-史密斯**（010420 帧实读实证），各臂勿把 HOU_2 改 out_N；④1s 密集帧与相邻帧内容近似，按本帧独立判读，回放/演播室帧如实降置信。
+
 **拓扑**：
 - **正序臂**（ZCode SubAgent，glm-5.3-flash，annotator=`zcode-glm-5.3-flash`）：frame_001121 ↑ 步长 35 向推进，产出落 `knowledge_base/processed/frame_feats/houdal_0201/frame_XXXXXX.json`（20:30 实测已到 ~6336，仍活跃）。
 - **倒序臂**（Hermes 服务器 203.195.197.190，百炼 qwen3-vl-plus，annotator=`hermes-qwen3-vl-plus`）：frame_010396 ↓ 步长 35 向推，脚本 `~/nba-annot/hermes_reverse_annotate.py`（本地源码 `tools/mm/hermes_reverse_annotate.py`），结果 `~/nba-annot/results_reverse.jsonl`，每 10 帧 scp 回推 AutoDL `…/annotated/_reverse/{results_reverse.jsonl,reverse_progress.json}`；crontab */10 看门狗自愈。
