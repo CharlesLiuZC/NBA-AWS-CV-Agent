@@ -57,6 +57,8 @@ def build(run_dir: Path, t0=None, t1=None):
             players = []
             prev = frames.get(round(t - 0.12, 2), [])
             for p in frames[t]:
+                if p["id"] < 0:
+                    continue  # track_-1=球误标/占位,不入 WorldState
                 k = p.get("kpts17") or []
                 pl = PoseLite(
                     ankle_l=pt(k, 15), ankle_r=pt(k, 16),
@@ -81,11 +83,20 @@ def build(run_dir: Path, t0=None, t1=None):
                                actors=[f"track_{a[-1]}" for a in e.get("actors", [])],
                                zone=e.get("zone") or None, conf=e.get("conf"))
                    for e in events if abs(e["t"][0] - t) <= 2.0]
+            # phase_hint(场景标签体系 v0): 按事件类型推断(手册 EVENT_TAXONOMY 对齐起步)
+            types = {e.type for e in win}
+            if {"make", "shot"} & types:
+                phase = "game_action"
+            elif win:
+                phase = "game_transition"
+            else:
+                phase = "no_event_window"
             fs = FrameState(
                 frame_id=int(t * 100), timestamp=t,
                 camera=CameraState(shot_type="broadcast_halfcourt", homography_confidence=None),
                 ball=BallState(possessor=None, source="cv_track"),
-                players=players, events=win)
+                players=players, events=win,
+                phase_hint=phase)
             f.write(fs.model_dump_json() + "\n")
             n += 1
     print(f"WorldState v0: {n} 帧 → {out}")

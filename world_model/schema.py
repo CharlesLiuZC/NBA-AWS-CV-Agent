@@ -106,4 +106,5 @@ class FrameState(BaseModel):
     players: list[PlayerState] = Field(default_factory=list)
     space: dict = Field(default_factory=dict)      # space_control v0 待接
     official_stats: OfficialStats = OfficialStats()
-    events: list[EventRecord] = Field(default_factory=list)  # ±2s 窗口事件
+    events: list[EventRecord] = Field(default_factory=list)
+    phase_hint: Optional[str] = None  # game_action/game_transition/no_event_window  # ±2s 窗口事件

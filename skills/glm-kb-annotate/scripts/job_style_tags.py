@@ -28,6 +28,7 @@ def tag_batch(lines):
     return j if isinstance(j, list) else None
 
 def process_transcript(md_path, batch=12, limit=400):
+    OUT.mkdir(parents=True, exist_ok=True)
     text = md_path.read_text(encoding="utf-8", errors="replace")
     segs = []
     for m in __import__("re").finditer(r"\[(\d{2}:\d{2}:\d{2})[^\]]*\]\s*(.+)", text):
@@ -59,7 +60,10 @@ def process_transcript(md_path, batch=12, limit=400):
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "yt_commentary"
     d = ROOT / "processed" / src
-    files = sorted(d.glob("*.md"))[:3] if d.exists() else []
+    def exhausted(md, cap=400):
+        o = OUT / f"{md.stem}.jsonl"
+        return o.exists() and sum(1 for _ in o.open(encoding="utf-8")) >= cap
+    files = [md for md in sorted(d.glob("*.md")) if not exhausted(md)][:3] if d.exists() else []
     for f in files:
         process_transcript(f)
         time.sleep(3)
