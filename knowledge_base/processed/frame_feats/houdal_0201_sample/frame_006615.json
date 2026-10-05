@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006615.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:27",
+  "shot_clock": 12,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 76 HOU 84，3RD 2:27 12；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man（HOU #7在高位持球，#28在左翼底角，#10在右肘区；DAL #32贴身防守#7，#9在右翼协防，其余球员站位呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），罚球线偏左高位持球，面对DAL#32贴防，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），正面紧贴HOU#7，双臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左底角三分线外站位，无球等待接应"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔），右翼45度位置，观察持球人动向，准备轮转"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右肘低位站位，背对篮筐，疑似准备掩护或接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文），弧顶后撤步站位，处于弱侧防守位置"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰训练服#35（非比赛球员/替补/教练组？），底线中线附近站立，非场上球员，但画面可见；按规则不计入players，此处误列，应剔除——修正：实际可见场上球员共6人，补入out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未辨识号码球员（疑似#2莱夫利），篮下站位，双手举起准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#28开阔，右翼DAL#9未紧贴；罚球线区域拥挤",
+   "gravity_hint": "HOU#7吸引DAL#32+潜在弱侧协防，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在高位持球，HOU#10从右肘向内切，疑似发起挡拆；DAL#32紧贴，弱侧DAL#9准备轮转，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位（#7与#10）符合horns结构，且#10有切入趋势，防守人贴身，典型挡拆前奏",
+  "counterfactual": "若HOU#10未及时上提掩护，HOU#7可能被迫强投中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

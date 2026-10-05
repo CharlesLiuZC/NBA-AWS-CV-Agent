@@ -1,0 +1,107 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006685.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:52",
+  "shot_clock": 24,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 78，第三节剩余 1:52，进攻时间 24 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "HOU（球员20号在前场持球/准备组织，无明显运球但面向篮筐，队友在侧翼落位）",
+ "formation": "offense: horns；defense: man（HOU 20号在弧顶偏右，两名队友在两侧高位形成Horns站位；背景可见DAL球员贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（杰伦·格林），白色头带，位于弧顶偏右，持球未运，目光观察左侧"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#11欧文），左翼低位蹲守，面向HOU_20，手臂张开"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森），右翼45度空切后停步"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（背影，疑似#2莱夫利），高位肘区背身站位"
+  },
+  {
+   "id": "out_4",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（仅见肩部与臂，疑似#28申京），内线低位移动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_2处于空位；左翼被DAL_out_1紧逼",
+   "gravity_hint": "HOU_20吸引至少一名防守人，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在Horns阵型下持球观察，右翼队友外弹创造三分空间，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with paint screener",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on right wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位+20号持球+右翼空切完成，典型半场阵地战术起手式",
+  "counterfactual": "若左翼防守收缩，则20号可突分至右底角或直接干拔"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

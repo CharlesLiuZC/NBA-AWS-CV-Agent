@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009318.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:05",
+  "shot_clock": 17,
+  "score": "HOU 105-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示HOU 105 - 98 DAL，比赛时间剩余1:05，进攻时间17秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非回放帧（观众密集、现场灯光、大屏实时播放球员特写）"
+ },
+ "possession": "DAL（蓝衣球员在前场右侧持球推进，方向指向左翼）",
+ "formation": "offense: horns；defense: man（双方球员呈半场阵地站位，独行侠双人高位落位，火箭外线紧贴盯防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右翼三分线外，持球面对防守者，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，贴身防守DAL_32，左臂前伸干扰持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于右肘高位，面向篮筐准备接应或协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于弧顶，向左翼移动中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左翼三分线外，面向前场观察局势"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊，位于油漆区左侧，背身卡位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_10与HOU_28之间有空隙",
+   "gravity_hint": "DAL_32吸引HOU_7贴身+HOU_28协防倾向，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在右翼持球单打HOU_7，申京在肘区准备协防，欧文从顶弧切入牵制",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_11 screening for DAL_32",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位但无明显掩护动作，持球人独立运球节奏，防守者一对一贴身，符合isolation特征",
+  "counterfactual": "若HOU_28提前换防至顶弧，则DAL_32可能出球给欧文形成空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

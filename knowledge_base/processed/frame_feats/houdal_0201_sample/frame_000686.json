@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000686.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 8:15，24秒进攻时限；画面为比赛实时直播（CCTV5+央视网标识），非回放段"
+ },
+ "possession": "DAL（#32持球于罚球线附近准备发球）",
+ "formation": "offense: horns；defense: man；双方球员在三分线内呈对称站位，DAL中锋与后卫在高位形成Horns落位，HOU五人半场落位防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在左侧翼，双手叉腰，面向篮筐，未参与当前发球防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内偏左，弯腰屈膝，背对镜头，疑似准备抢篮板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在中圈顶弧，双手持球，准备执行边线球/底线球发球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于右肘高位，侧身面向发球人，准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站在右侧翼，面向欧文，手臂张开施压"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于右肘低位，弯腰盯防内线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站在左底角，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU收缩内线留出两侧空间",
+   "gravity_hint": "DAL_32持球吸引HOU前场三人注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL执行边线球发球前的站位布置，HOU五人半场落位防守，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "horns_set_with_screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球人尚未出手，所有球员静止站位，符合死球重置阶段特征",
+  "counterfactual": "若HOU提前包夹发球人，则可能触发5秒违例或传球失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

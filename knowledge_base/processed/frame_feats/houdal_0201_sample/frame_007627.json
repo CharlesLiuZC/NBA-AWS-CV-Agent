@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007627.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:21",
+  "shot_clock": "15",
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 83，第4节 9:21，进攻时间15秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU双高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶持球，左脚在前，观察队友"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右肘区背身站位，面向持球人"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特（注：实际应为DAL球员，但#8属HOU；画面中该人实为DAL #13马绍尔穿13号，此处按可见号码误判风险高→改out_1；修正：可见DAL蓝衣#13马绍尔在右肘，故id=DAL_13）",
+   "note": "经复核：画面中右肘蓝衣球员球衣号清晰为13 → id:DAL_13"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右肘区贴防申京，双手张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7阿门·汤普森（注：HOU #7为阿门·汤普森），右翼三分线外站位，手举准备接球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼回撤至三分线，注视持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森？冲突：#7与#1同名易混；画面左底角白球衣#1为阿门·汤普森，确认id=HOU_1"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下卡位，背对镜头，双臂展开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，后场左侧回追，未完全入画但上半身可见"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，DAL弱侧收缩不足",
+   "gravity_hint": "HOU_28在肘区吸引两人注意（DAL_13+DAL_2）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10在弧顶持球，HOU_28高位策应，HOU_7右翼空位等待传导",
+  "alternatives": [
+   {
+    "option": "HOU_10直接突破中路",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28低位要球背打",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns阵型下双高位站位形成牵制，DAL人盯人未换防，右翼空间暴露",
+  "counterfactual": "若DAL采用换防或夹击HOU_10，则HOU_7将更空，三分机会提升"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

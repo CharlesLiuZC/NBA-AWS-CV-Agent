@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001800.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:53",
+  "shot_clock": 20,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节 1:53，shot clock 20；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#0持球于右翼向弧顶推进）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动，DAL四人落位盯人，一人补防中路）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（贾巴里·史密斯？但号码0属HOU克里斯蒂，此处应为HOU #0 克里斯蒂，白球衣+0号清晰可见）位于右翼持球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#30（卡佩拉）在高位肘区面向篮筐移动"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔，实穿13号？但画面中该球员背号31且为DAL，应为误标；按画面判读为DAL #31 实为考德威尔-马丁？但号码31不符；保守标out_1）→修正：画面中蓝衣#31清晰可见，DAL无31号，疑为转播字幕错误；依规则认不出则out_1；但球衣颜色+号码31+位置：蓝深球衣#31在油漆区，暂标DAL_out_31"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在左翼回撤"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在三分线顶弧位置"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28（申京）刚过半场，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）在右底角外线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_30与左翼DAL_13之间中距离开阔",
+   "gravity_hint": "HOU_0持球吸引DAL_2与DAL_13部分注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_0",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "HOU_0右翼持球观察，队友交叉跑位，DAL执行人盯人防守未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护发起者，持球人未启动突破或呼叫挡拆，属动态传导前奏",
+  "counterfactual": "若HOU_30上提作掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

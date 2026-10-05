@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009600.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:54",
+  "shot_clock": 24,
+  "score": "HOU 105-103 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 103，第四节剩余 1:54，24 秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#25持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（独行侠球员贴身盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#25（P.J.华盛顿？但属DAL；实际应为HOU白球衣#25——查证HOU无25号；故置信低→out_1）持球于三分线外弧顶，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格站位高位肘区，面向持球人，双臂张开施压"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂位于罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森在右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（非标准号码；DAL无31号，应为替补席人员或误识→out_2）站在左侧翼，双手叉腰观察"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#35（HOU无35号；实为裁判背号35，非球员→不计入；修正：画面下方穿黑灰训练服+红袖者为工作人员，非球员；故剔除）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，伊森正向该区域移动",
+   "gravity_hint": "HOU_25持球吸引DAL_32与潜在协防者注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_25",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_25"
+  ],
+  "actual_action": "HOU白25号持球从后场推进至前场弧顶，未遭遇紧逼，队友伊森向右底角空切，形成初步空间",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人尚未进入半场组织阶段，且防守阵型未完全落位，属快攻转换初期",
+  "counterfactual": "若DAL_32提前绕前或协防延误，HOU_25可能被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

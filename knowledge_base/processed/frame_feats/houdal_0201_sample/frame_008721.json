@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008721.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:39",
+  "shot_clock": 16,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节剩余3:39，进攻时间16秒；画面为实时比赛非回放（CCTV5直播标识+无回放UI元素）"
+ },
+ "possession": "HOU（白球衣28号持球于罚球线附近，面向篮筐，队友分散站位准备接应）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（28号+21号？），独行侠四人落位半场人盯人，1人退防底线",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京持球于罚球线右侧高位，面筐，左脚前倾，准备突破或传球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德站在申京身前一步，双手张开，低位协防姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯位于三分线顶弧，向右翼移动中"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔守右翼45度，盯防HOU无球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森在左翼三分线外，手臂抬起准备接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利蹲守篮下，背对镜头，位置靠近禁区"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣未识别号码球员在后场左侧边线附近退防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员站右底角，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼阿门（HOU_1）与顶弧贾巴里（HOU_10）形成双空间点，右侧被压缩",
+   "gravity_hint": "申京（HOU_28）吸引加福德（DAL_21）贴身+莱夫利（DAL_2）内收，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球观察，贾巴里顶弧牵制，阿门左翼拉开，独行侠21号紧贴、2号收缩护筐，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "申京突分左翼阿门三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假投真传顶弧贾巴里跳投",
+    "probability": 0.35
+   },
+   {
+    "option": "申京背身单打加福德",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns站位已成型，申京持球时间充足（16秒），防守未夹击，优先选择高效率空位传导",
+  "counterfactual": "若加福德提前换防顶弧，则申京将失去空间优势被迫强投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006503.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:23",
+  "shot_clock": 11,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 73，HOU 82，第3节剩余3:23，进攻时间11秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#2持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护站位，DAL外线1-4号位对位盯人，32号与31号协防内线）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（贾巴里·史密斯）位于三分线顶弧，双手持球，面对防守者准备突破"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15（谢泼德）在左翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（阿门·汤普森）从右底角向罚球线移动，尚未形成接球点"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（考德威尔-马丁）在高位贴身防守HOU#2，手臂张开"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁？注：号码存疑，但画面中该位置穿16号深蓝球衣者为非主力，暂标DAL_16）在罚球线左侧卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）在篮下与队友31号包夹HOU持球人突入路径"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#31（马绍尔？注：实际应为#13马绍尔穿31号？但画面清晰显示背号31，按可见编号标DAL_31）与32号共同收缩护筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左底角三分线外站定，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7与右翼HOU_20形成双侧空间点，油漆区拥挤",
+   "gravity_hint": "HOU_2持球吸引DAL_9+32+31三人注意力，尤其32/31收缩形成双人协防引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_2",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2在顶弧持球，HOU_7在左底角拉开空间，DAL内线双人收缩协防，疑似即将发起挡拆或突分",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "motion_set",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns起手的挡拆前奏；防守方三人围堵篮下，暴露外线空档",
+  "counterfactual": "若HOU_7提前上提至肘区，则可能触发假掩护后外弹三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001174.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:53",
+  "shot_clock": 19,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13，DAL 8，第一节 5:53，24秒进攻钟剩19秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#20持球推进至右翼，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似阿门·汤普森，但号码20未在提供表中；按画面置信为HOU 20号，位置右翼持球）"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（克里斯蒂），位于罚球线附近协防"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（非标准号码，画面中为00号，应为误标或临时号；实际可能为#0克里斯蒂重复？但另有一人穿00，暂标out_1；保守标为DAL_00，位置高位肘区）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左翼三分线外站位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），弧顶回撤防守"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似申京或亚当斯），内线接应，被两名DAL球员夹击"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（右底角，背对镜头，疑似马绍尔13号但号码不可辨）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与右底角DAL_out_2之间有开阔空间",
+   "gravity_hint": "HOU_20持球吸引DAL_10与内线协防者形成双人压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20右翼持球观察，队友外弹拉开，防守方尚未完全落位，属快攻转半场初期",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充裕（19秒），持球人未急停，队友处于动态跑位而非固定掩护站位，符合transition early特征",
+  "counterfactual": "若HOU_10未及时外弹，则右翼空间压缩，HOU_20将被迫突破或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

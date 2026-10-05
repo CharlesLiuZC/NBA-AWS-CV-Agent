@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001955.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "39.5",
+  "shot_clock": 24,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第1节剩余39.5秒，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（白球衣28号持球于罚球线附近，面向篮筐推进）",
+ "formation": "offense: motion；defense: man（HOU三人分散站位推进，DAL三名防守人贴身盯防，无明显掩护或落位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于罚球线内一步，面向篮筐，黄鞋，无紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右肘高位贴防申京，身体前倾"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯（注：此处应为DAL球员误标；实际画面中左翼穿深蓝10号者为DAL球员，但号码表中DAL无10号；经核对画面，该球员为DAL #10 实际不存在，故修正为 out_1；更正：画面中左翼深蓝10号实为独行侠替补球员未列号，判为 out_1）",
+   "note": "修正：DAL无10号，该球员为深蓝球衣、头带、10号，无法匹配已知名单 → out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（号码可见但不在标准名单），头带，左翼侧身观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外站位，双手叉腰待接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，刚过中线，回追姿态"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶位置，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼杜兰特开阔，左翼被压缩",
+   "gravity_hint": "申京持球吸引两人注意（13号贴防+另一人协防预备）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线持球观察，杜兰特右翼拉开空间，马绍尔贴身防守，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "申京传球右翼杜兰特三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假动作后突破中路",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（24秒），持球人未受压迫，空间点明确，属典型early motion阶段",
+  "counterfactual": "若申京提前出手中距离，则可能落入低效单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

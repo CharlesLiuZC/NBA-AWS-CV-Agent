@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002012.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，第1节剩余37.0秒，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员面向右侧，身前红白球衣球员背对镜头，DAL球员处于半场组织位，无持球人可见但推进方向指向右侧）",
+ "formation": "offense: horns / defense: man；独行侠球员在弧顶附近站位呈Horns起手式，火箭两名防守者贴身盯防，无明显换防或包夹迹象",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，戴白色头带，位于弧顶偏左，侧脸望向右前方，未持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头，左肩可见，正面对DAL_32施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（无号码可见），短卷发，位于画面左侧前景，背对镜头，身体微屈"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣后脑勺可见，位于画面中下部，背对镜头，疑似#11欧文或#2莱夫利"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "观战",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣观众伸手指向场内，非球员，但因占据显著画面位置暂列；严格按规则应剔除——修正：实际可见球员仅4人，第5人为裁判部分肩部不可辨，故 players 列4人"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，无防守人紧贴",
+   "gravity_hint": "DAL_32吸引HOU_28贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "set_play",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL在Horns阵型下由#32弗拉格发起无球移动，申京贴身防守，尚未形成传球或出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双人站位+无快速推进迹象，符合Set Play初期站位特征",
+  "counterfactual": "若申京换防延误，则右翼空间将转化为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

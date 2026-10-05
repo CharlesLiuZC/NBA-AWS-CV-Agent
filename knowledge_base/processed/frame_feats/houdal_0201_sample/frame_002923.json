@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002923.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无记分牌主屏，仅底部球员数据条（非实时比分），回放横幅显示‘独行侠—火箭’但未提供当前比分；故 score 为 unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: dead_ball_reset；defense: man — 裁判持球准备发球，威廉姆斯（DAL_10）面向裁判站位，属罚球/界外球前静止阶段",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "等待发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣+白色头带+背号10（BRANDON WILLIAMS），侧身面向裁判站立于三分线内顶弧"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "防守站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣背号2（TINKEY-SMITH？字迹模糊但号码清晰为2），位于威廉姆斯右后方，部分遮挡"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿灰黑条纹81号背心，双手持Wilson篮球，面向DAL_10"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "站立待命",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色球衣局部可见，仅肩臂，无法辨识号码与队伍"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "浅色球衣边缘，仅左臂与部分躯干，无号码可见"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "official_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "顶弧开阔，无紧逼球员",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "裁判持球准备向DAL_10发界外球或罚球前哨响后重置",
+  "alternatives": [
+   {
+    "option": "罚球前准备",
+    "probability": 0.6
+   },
+   {
+    "option": "界外球发球",
+    "probability": 0.4
+   }
+  ],
+  "why": "裁判持球、球员静止站位、无进攻推进迹象，符合死球重置特征",
+  "counterfactual": "若威廉姆斯提前移动则可能被判违例"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

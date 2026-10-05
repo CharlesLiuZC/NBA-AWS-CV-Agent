@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008643.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:54",
+  "shot_clock": 7,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节剩余3:54，进攻时间7秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#20持球突破至罚球线区域，向篮下推进）",
+ "formation": "offense: motion；defense: man，火箭外线三人分散站位牵制，独行侠四人收缩内线防突破",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森）持球突破至三秒区左侧，面对DAL_31贴身防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）正面紧贴HOU_20，左臂干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）从右底角向罚球线移动，未被盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在左肘高位，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）位于弧顶后撤，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森？冲突：#20已占位；更可能为#1阿门·汤普森误标，实际#1在右翼空位，但画面中右翼穿白1号者身形较瘦，暂置信为HOU_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员在左底角移动，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左肘HOU_17形成双空间点，罚球线区域拥挤",
+   "gravity_hint": "HOU_20持球吸引DAL_31+潜在协防者（DAL_32预备），形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20持球从右路突破至罚球线左侧，面对DAL_31单防，尚未出手，准备变向或分球",
+  "alternatives": [
+   {
+    "option": "急停跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "分球右翼HOU_1三分",
+    "probability": 0.35
+   },
+   {
+    "option": "击地传HOU_17顺下",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间尚余7秒，HOU领先8分，选择稳健单打而非强投；防守阵型为盯人，无换防迹象",
+  "counterfactual": "若DAL提前包夹，则HOU_20可快速分球右翼空位HOU_1出手机会提升"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

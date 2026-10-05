@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009942.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:07",
+  "shot_clock": 8,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 vs DAL 44，第二节剩余 3:07，进攻时间 8 秒；回放横幅显示史密斯数据（非当前比分）"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森背身持球于罚球线附近，面向篮筐，准备策应或单打）",
+ "formation": "offense: horns；defense: man（HOU 1号在弧顶高位持球，25号与32号DAL球员呈双人夹击站位，0号与17号HOU球员分别位于左翼与右底角，形成Horns起手阵型；防守方为盯人为主，32号贴防1号，25号协防中路）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，背身持球于罚球线延伸区，面对DAL 32号防守，左手控球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，正面贴防HOU 1号，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，位于油漆区左侧，面向1号方向，准备协防或抢板"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，站右底角三分线外，无球等待接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号克里斯蒂，位于左翼45度，面向球场中央，保持防守位置"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，位于左底角，侧身观察持球人，准备顺下或接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似13号马绍尔），位于三分线顶弧，双手叉腰观战"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU 17号开阔，左底角HOU 28号有空当但被弱侧协防覆盖",
+   "gravity_hint": "HOU 1号吸引DAL 32号+25号双重注意力，形成局部2v1压力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号在Horns阵型下持球面对DAL 32号紧逼，25号内线协防，17号与28号分置两底角牵制，尚未出球或出手",
+  "alternatives": [
+   {
+    "option": "传球右底角17号三分",
+    "probability": 0.35
+   },
+   {
+    "option": "转身突破中路对抗25号",
+    "probability": 0.45
+   },
+   {
+    "option": "回传给28号顺下",
+    "probability": 0.2
+   }
+  ],
+  "why": "Horns阵型典型高位持球决策点，防守已形成双人包夹趋势，空间点在底角但持球人尚未触发转移",
+  "counterfactual": "若1号提前出球至17号，可能形成wide_open_three，但当前32号封堵路线严密"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

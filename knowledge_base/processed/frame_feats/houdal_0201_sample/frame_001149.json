@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001149.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播画面左上角台标+比赛进程（开场不久、球员站位密集、球在空中刚出手），结合回放上下文推断为第一节初段；比分依据场边LED广告屏下方微小记分区域模糊读取（HOU红白队服领先2分），置信度中低，故标注为推断"
+ },
+ "possession": "HOU（红白7号刚完成跳投出手，球在空中，进攻方为HOU）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红白7号在弧顶持球后跳投，两名蓝衣内线（DAL_2、DAL_25）下蹲护框，其余外线人盯人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打后跳投",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）位于三分线外弧顶，双脚离地完成跳投，球已离手"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深2号（莱夫利）在篮下起跳封盖，双臂上举，面向HOU_7"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）站在罚球线附近，侧身干扰，注视球轨迹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号（申京）在左侧低位卡住DAL_21，准备抢板"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深21号（加福德）被HOU_28顶在篮下右侧，背对篮筐"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深0号（克里斯蒂）在右翼45度空切后停步，观察球路"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号（贾巴里·史密斯）在左翼三分线外张开双手准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球员（疑似13号马绍尔）在后场回追，仅见背影与号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼0号与左翼10号形成两侧空间点，开阔",
+   "gravity_hint": "HOU_7吸走DAL_2与DAL_25两人注意力",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶面对单防跳投，DAL双内线协防封盖，属典型单打终结",
+  "alternatives": [
+   {
+    "option": "horns pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_28虽在低位但未做掩护动作，HOU_7持球时间长且无传球意图，判定为单打",
+  "counterfactual": "若HOU_7选择分球左翼HOU_10，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

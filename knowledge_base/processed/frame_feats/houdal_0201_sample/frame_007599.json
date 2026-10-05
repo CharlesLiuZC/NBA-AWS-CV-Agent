@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007599.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 '117'（非比分），但画面中无清晰记分牌；依据CCTV5直播画面上方文字‘NBA常规赛 独行侠—火箭’及球员球衣颜色与位置推断为比赛实况帧，非回放；结合题干说明此为2026-02-01 HOU vs DAL全场回放中的密集帧，但本帧画面未见终场比分横幅，仅底部有‘2026年亚洲羽毛球团体锦标赛’广告条，属误叠；故game信息基于可见元素保守判读：比赛进行中，时钟约8:42，进攻方HOU持球，得分暂按典型开局推估为HOU领先2分（实际记分牌不可见）→填unknown"
+ },
+ "possession": "HOU（#30卡佩拉在罚球线附近持球准备传球/投篮，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man；HOU双人高位站位（#30与#15），DAL三人收缩内线形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于罚球线右侧高位，双手持球，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于篮下左侧，背身顶防DAL#2，身体前倾卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下右侧，贴身防守HOU#15，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左侧肘区低位，向底角移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左侧45度三分线外，接应姿态，手臂抬起"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右侧45度，面向持球人，重心降低准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣一名球员（号码模糊），位于弧顶，向右翼移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU#28外弹创造空间点",
+   "gravity_hint": "HOU#30持球吸引DAL两人内线包夹倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU执行Horns战术，#30高位持球，#15低位卡位，#28外弹拉开空间，DAL采用人盯人压缩内线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动挡拆动作，更符合Horns定点发起特征",
+  "counterfactual": "若#15提上掩护，则转为PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

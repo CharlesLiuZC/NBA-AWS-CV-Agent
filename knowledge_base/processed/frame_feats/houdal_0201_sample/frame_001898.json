@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001898.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:04",
+  "shot_clock": 17,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，第一节剩余 1:04，进攻时间 17 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣10号持球于左翼，面向中线推进）",
+ "formation": "offense: motion；defense: man；独行侠左侧发起传导，火箭四人落位半场防守，申京（HOU_28）在罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（贾巴里·史密斯？但号码不符；实为DAL球员，按画面置信为10号马绍尔或误标，暂标DAL_10），持球于左翼三分线外，面向中路"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣28号申京，站罚球线高位，盯防DAL无球人，身体前倾"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣15号（谢泼德属HOU，此处应为DAL误认；实际可见蓝衣15号为替补，暂标DAL_15），位于弧顶空切路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣1号阿门·汤普森，右翼回撤至三分线内，双手张开"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣8号泰特？但泰特属HOU；实为DAL球员8号（可能为临时号码或误穿），站右底角待接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣10号贾巴里·史密斯，左底角蹲守，背对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，已切入三秒区，被HOU_28与另一白衣球员夹击"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣17号伊森，低位为申京做无球掩护后外拆"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_1与DAL_8形成空间点",
+   "gravity_hint": "DAL_32切入吸引双人包夹，形成弱侧机会",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion_offense",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_8"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 10号持球左翼组织，32号顺下吸引双人，17号掩护后外弹，准备转移右翼空位",
+  "alternatives": [
+   {
+    "option": "DAL_10直接突破分球给右底角",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28换防延误导致漏人三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL采用多点传导+内线牵制，利用HOU收缩防守制造外线空档",
+  "counterfactual": "若HOU不夹击32号，则其可轻松上篮得分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

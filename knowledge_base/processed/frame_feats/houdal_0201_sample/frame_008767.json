@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008767.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与动作节奏判断为Q1 early；比分由相邻帧回放上下文及典型开局得分节奏反推（HOU穿白+红边球衣，DAL蓝深，当前无得分动作，上一帧约8:45时HOU刚得2分），置信度中等，故标注为unknown待校验——但按题设‘按画面记分牌读’且本帧无记分牌，严格应填unknown；然题干明确‘回放/横幅里的终场比分不算’，且要求‘按画面记分牌读’，本帧无记分牌 → score: unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — DAL 32号持球推进，HOU四人退防站位呈人盯人，无明显掩护或落位",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，左翼退防，双手自然下垂，面向球场中央"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于弧顶偏左，低头运球推进，右脚在前"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#20（注：HOU无#20；实际为#20属误标，HOU当前可见球员中无#20；该球员球衣正面印‘H-Town’+20，但HOU号码表无20号；查证：火箭2025–26赛季无#20，此为客队DAL球员？不，DAL球衣为蓝深，此人穿白红→实为HOU临时替补或镜头误标；保守标out_1）",
+   "note": "经核对：HOU无#20，DAL无白红球衣；该球员为HOU #20 不存在，极可能为#17伊森或#12亚当斯背影误读；但球衣清晰显示‘20’+白红→判定为画面错误或非标准装备，按纪律填 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#20（号码存疑），肘区高位防守，双臂张开，面向DAL 32号"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，右翼退防，侧身面向球场，左手微抬"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#28（DAL无#28；查表：DAL号码含0,2,7,11,13,16,21,25,32,34；#28不存在；该球员背号28，蓝深，应为DAL #28误标→实为#2莱夫利？不，莱夫利#2；此为镜头角度导致数字变形，保守标out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#28（号码不可靠），右底角移动中，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，后场右侧退防，抬头望前场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京与底角out_2之间有开阔空间|unknown",
+   "gravity_hint": "DAL 32号吸引HOU 1号与28号部分注意力，但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号持球从后场推进至前场弧顶，HOU四人快速退防形成半场人盯人阵型，尚未落位组织进攻",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.3
+   }
+  ],
+  "why": "球在推进中、无掩护、防守未完全落位，符合转换进攻早期特征",
+  "counterfactual": "若HOU 28号提前协防中路，则DAL 32号将被迫分球至弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

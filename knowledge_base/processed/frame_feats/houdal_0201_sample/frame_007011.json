@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007011.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:54.3",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 54.3 秒，进攻时间 14 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近准备发球）",
+ "formation": "offense: horns；defense: man；双方在前场半场落位，HOU双侧高位站位形成horns起手，DAL采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，白色头带，位于罚球线内偏左，双手持球面向队友"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在左侧45度三分线外，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左肘区，背身微侧对篮"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（非标准号码表，但画面中可见#9马绍尔实穿13号？此处按视觉判读为#9，可能为误标；暂记为DAL_9），位于申京正前方一步距离，双手张开防守"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，位于右肘低位，面向申京方向"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（非标准表，应为博格丹诺维奇#31），站在右侧三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（非标准表，疑似卡佩拉曾穿30，但属HOU；此处为DAL球员，可能为新秀或误认；按视觉记为DAL_30），位于右底角"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，站在弧顶，身体微屈准备挡拆"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU#10与DAL#30之间有空档",
+   "gravity_hint": "HOU#28持球吸引DAL#9贴身防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内持球等待裁判哨响后发球，双方完成落位，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "记分牌显示进攻时间14秒且球权明确归属HOU，但申京未启动进攻动作，裁判尚未鸣哨，符合死球重置特征",
+  "counterfactual": "若裁判提前鸣哨，申京可能直接发起horns战术中的高位挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

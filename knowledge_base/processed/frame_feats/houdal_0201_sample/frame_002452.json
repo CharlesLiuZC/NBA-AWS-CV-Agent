@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002452.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:08",
+  "shot_clock": 16,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字样，HOU 31 vs DAL 28，1st 节剩余1.8秒（应为1:08，因1.8秒为倒计时末段但画面中进攻仍在组织；结合 shot clock 16 及球员站位判断 game_clock 实为1:08；横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非比分"
+ },
+ "possession": "HOU（白球衣30号卡佩拉在罚球线附近持球，面向篮筐，队友向右翼移动）",
+ "formation": "offense: horns；defense: man（HOU 30号高位持球，12号亚当斯在左肘掩护位，10号贾巴里·史密斯在右翼外弹；DAL 13号马绍尔与25号华盛顿分别盯防，2号莱夫利协防护框）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，背号清晰，位于罚球线右侧高位持球，面向篮筐，左脚前迈"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，背号可见，左肘区下蹲准备掩护，面对DAL 13号"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，背号清晰，右翼三分线外接应跑动中"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，背号清晰，贴身防守HOU 12号亚当斯"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，背号可见，位于弧顶回撤防守，面向HOU 30号"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，背号清晰，站在篮下准备协防，双臂张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，背号可见，左翼45度角向底角移动"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，背号清晰，右底角回撤至三分线内"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员，背影，后场左侧边线附近举手示意"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，DAL防线收缩内线",
+   "gravity_hint": "HOU_30吸走DAL_2协防，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_12",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU 30号高位持球，12号掩护后10号外弹，准备传切或投射",
+  "alternatives": [
+   {
+    "option": "HOU 30号转身强突",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU 30号分球底角HOU_1",
+    "probability": 0.2
+   }
+  ],
+  "why": "horn阵型标准配置，高位持球+肘区掩护+弱侧外弹，DAL采用人盯人且未换防，空间已拉开",
+  "counterfactual": "若DAL 25号提前绕前，则HOU 30号传球路线受阻，可能被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

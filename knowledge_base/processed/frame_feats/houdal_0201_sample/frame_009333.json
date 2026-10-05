@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009333.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 98，第4节剩余3:05，进攻时间24秒；画面左上角为CCTV5全明星周末预告（非本场内容），右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球推进至弧顶，面向右侧底角）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速转换站位，无明显战术阵型，独行侠3人前场、2人回防，火箭4人退守半场）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（号码清晰），位于三分线顶弧，右手运球向右翼移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防+侧身盯防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（号码清晰），右翼45度位置，面向持球人保持防守间距"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），左翼三分线外横向移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码清晰），高位肘区，面向篮筐准备轮转"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（号码可见），位于罚球线内一步，背对镜头面向篮下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#28申京或#10贾巴里·史密斯），底线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU弱侧收缩留出左翼空间",
+   "gravity_hint": "HOU_7杜兰特吸引防守注意力但未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_13持球从后场推进至前场弧顶，队友分散落位，尚未发起战术，属快攻转换初期",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   },
+   {
+    "option": "isolation_on_HOU_7",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒）、球员分布松散、无掩护动作，符合transition early特征",
+  "counterfactual": "若HOU_1提前换防至持球人，则可能触发early pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

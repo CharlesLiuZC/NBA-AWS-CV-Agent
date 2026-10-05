@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000726.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（画面中DAL球员在前场左侧面向篮筐，HOU #1站立于其后方未持球，无明显持球人但进攻方向指向左翼，结合比分与时间推断DAL刚完成得分或发球）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回位/推进姿态，HOU #1站位偏高位防守，DAL前景球员面朝左翼似准备接应）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，浅棕短发带胡须，位于画面中央偏右高位，张口似呼喊，未持球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#32弗拉格背影），仅见上半身与后颈卷发，位于HOU #1身后，面向左侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（可辨认发型与肩部轮廓），位于画面左下角侧脸可见，正向左翼移动"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣背影（仅后脑与肩），画面最左侧，无法识别号码与队别"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排模糊人影，穿红白相间上衣，非球员，但因占据画面下方区域暂列作可见人物；实际球员应≥5，此处仅确认3名清晰球员+2模糊人物，按规则列全可见者"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU #1未贴身，DAL #32有启动空间|unknown",
+   "gravity_hint": "无明显双人包夹点|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL完成得分后快速推进至前场，HOU球员回防落位，尚未形成组织进攻",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示刚过8分钟且比分差1分，双方球员处于动态移动而非站定阵型，符合转换初期特征",
+  "counterfactual": "若HOU #1提前绕前，则DAL左翼空间将被压缩，可能转向中路策应"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

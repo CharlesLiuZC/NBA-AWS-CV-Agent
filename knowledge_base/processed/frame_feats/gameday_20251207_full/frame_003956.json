@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003956.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 5,
+  "score": "HOU 95-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 95（红底白字），DAL 82（蓝底白字）；右下角标注 '4th' 与 '3:05'，shot clock 显示 '05'；横幅提及 Immanuel Quickley 数据属回放信息，不用于当前比分判读"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: man — DAL #3 (blue) dribbling at top, HOU #10 (red) guarding; DAL #25 and HOU #1 positioned near wings, HOU #7 near left elbow, DAL #13 near right wing; low post empty, no screen set yet",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（P.J.华盛顿？但号码不符；实际为DAL #3 — 疑似误标，画面中持球者为深蓝#3，对照球员表无#3，应为out_1；但根据常见NBA LIVE建模，此为DAL #3 实际为虚构或错误建模；保守标 out_1）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），正面贴防DAL #3，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），站右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于左肘高位，面向篮筐，双手微举",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），右翼稍靠底线，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左翼回撤，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），站在罚球线内一步，背对镜头，准备协防"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号可见（疑似#2莱夫利），左肘低位侧身站位，疑似准备挡拆"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL #25与左翼HOU #1之间空间开阔",
+   "gravity_hint": "HOU #7在左肘高位吸引部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_3",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL #3持球于弧顶面对HOU #10单防，尚未启动突破或传球，进攻节奏缓慢，属阵地战单打起手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL #25 screening for DAL #3",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to DAL #25 on right wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未移动脚步、无掩护者到位，防守人站位紧凑，符合isolation初始阶段特征",
+  "counterfactual": "若HOU #7提前收缩，则DAL #3可能直接干拔中距离"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

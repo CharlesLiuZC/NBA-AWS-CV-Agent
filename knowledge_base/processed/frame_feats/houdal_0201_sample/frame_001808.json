@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001808.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:49",
+  "shot_clock": 16,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 22 HOU 21，1ST 1:49 16；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣3号持球突破，进攻方向朝篮筐）",
+ "formation": "offense: isolation；defense: man（HOU 3号单打DAL 13号，其余球员站位分散，无明显掩护或战术阵型）",
+ "players": [
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#3（疑似谢泼德，号码清晰）持球强突内线，面对DAL 13号贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（号码清晰）正面紧贴HOU 3号，右臂伸展干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码清晰）位于左侧45度，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（疑似阿尔达马，号码清晰）站在右侧低位，观察持球人",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（号码清晰）站右侧三分线外，未被盯防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁（号码清晰）位于弧顶后撤，保持防守阵型"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#28申京）在高位为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU 10与1号空位；内线拥挤",
+   "gravity_hint": "HOU 3号吸引DAL 13号+潜在协防（DAL 31号目光聚焦）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_3",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_3"
+  ],
+  "actual_action": "HOU #3持球从右侧45度突破至罚球线附近，DAL #13贴身防守，无传球意图，准备中距离出手或造犯规",
+  "alternatives": [
+   {
+    "option": "传左翼HOU #1空切",
+    "probability": 0.3
+   },
+   {
+    "option": "回传给高位掩护者",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已深入三秒区且无队友切入路线，防守人单防到位，属典型单打终结前一刻",
+  "counterfactual": "若HOU #10提前向底角移动，可拉开空间迫使DAL收缩，创造突破路径"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

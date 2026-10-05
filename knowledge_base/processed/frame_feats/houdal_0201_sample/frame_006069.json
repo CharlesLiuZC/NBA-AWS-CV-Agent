@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006069.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:55",
+  "shot_clock": 14,
+  "score": "HOU 82-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 69，第3节剩余4:55，进攻时间14秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，场地为Toyota Center"
+ },
+ "possession": "HOU（白12号持球于弧顶右侧，面向篮筐准备投射）",
+ "formation": "offense: horns；defense: man；白12号在高位持球，蓝25号贴身紧逼，其余球员呈Horns站位：两名内线在罚球线两侧，外线两人底角埋伏",
+ "players": [
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，弧顶右侧持球举球瞄准，身体微屈，防守者贴身"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，正面紧贴HOU_12，双臂张开干扰投篮"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角站立，未被盯防，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于三秒区左侧，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼45度位置，向篮下移动中"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于中圈附近回撤，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#7鲍威尔），右翼三分线外站位，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_12"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼HOU_28有空隙",
+   "gravity_hint": "HOU_12持球吸引DAL_25+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_12",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "HOU_12在弧顶高位面对DAL_25紧逼，准备中距离跳投；其余队友拉开空间，无掩护发生",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU_7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至左翼HOU_28",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于Horns阵型顶点，防守人单防无协防到位，属典型单打场景",
+  "counterfactual": "若DAL_32提前上提协防，则HOU_12可能选择分球右底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

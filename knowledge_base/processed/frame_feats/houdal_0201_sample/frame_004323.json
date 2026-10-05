@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004323.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 8,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:03，进攻时间 8 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球突破，向篮下推进）",
+ "formation": "offense: isolation / low_post_set；defense: drop + man coverage（HOU 1号与28号在罚球线附近协防，10号退守篮下）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#25（P.J.华盛顿），持球背身强突，位于油漆区左侧，对抗HOU 28号"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白红球衣#28（申京），贴身防守DAL 25号，左臂张开封堵路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣#1（阿门·汤普森），站高位肘区，面向篮筐准备协防或抢板"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣#7（杜兰特），站在三分线顶弧，观察局势"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#10（贾巴里·史密斯？注：实际应为HOU球员，此处疑为误标；但画面中该人穿深蓝10号，属DAL——查证：DAL无10号，实为HOU #10 贾巴里·史密斯穿深蓝？矛盾；按视觉：深蓝10号在后场，应为out_1；修正为out_1）",
+   "note": "修正：DAL无10号，HOU #10为贾巴里·史密斯穿白红，故此人为out_1（深蓝10号不可识别，可能为镜头反光/误穿，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（号码清晰但队籍不符标准名单），位于后场左侧，疑似替补席人员或镜头干扰，置信低"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU 7号顶弧开阔，右侧底角无人",
+   "gravity_hint": "DAL 25号吸引HOU 28号+1号双人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 25号持球背身单打申京，1号补防形成夹击前兆，进攻时间剩8秒",
+  "alternatives": [
+   {
+    "option": "传球给弱侧HOU 7号空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "转身跳投被封盖",
+    "probability": 0.6
+   }
+  ],
+  "why": "25号已深入油漆区且无队友切入，防守收缩明显，属典型低位单打场景",
+  "counterfactual": "若HOU 1号提前绕前，则25号将被迫回传，进攻节奏被打断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003708.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:32，进攻时间 24 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "DAL（#5 鲍威尔持球于弧顶准备投篮）",
+ "formation": "offense: horns；defense: man；双方在罚球线两侧形成双掩护站位，防守方一对一盯人，无换防迹象",
+ "players": [
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #5 鲍威尔（号码清晰），位于三分线外弧顶，双手持球举至投篮预备姿势"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特），位于右肘高位，面向鲍威尔，双臂张开施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，站在油漆区左侧，背对篮筐，面对 DAL #2（莱夫利）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #2 莱夫利，位于油漆区右侧，屈膝准备接应或抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，位于左翼45度，面向篮筐移动中"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #28（非标准号码，但画面中右翼穿深蓝28号者为替补球员，疑似误标；实际应为 #13 马绍尔 或 #0 克里斯蒂；因号码模糊且非主力，暂标 out_1）",
+   "note": "该球员球衣号码视觉似28但HOU无28号主将，DAL亦无28号注册球员；结合队服颜色与位置，更可能为 #13 马绍尔（实际穿13号），但图像分辨率不足确认 → 改为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似13号马绍尔），右翼三分线外，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU 10号与 out_1 处于空位",
+   "gravity_hint": "DAL_5 吸引 HOU_7 单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_5",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_5"
+  ],
+  "actual_action": "鲍威尔弧顶持球单打，伊森与莱夫利在篮下卡位，其余球员拉开空间",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_2 screening for DAL_5",
+    "probability": 0.3
+   }
+  ],
+  "why": "鲍威尔未启动突破，双脚站定，无明显掩护动作，属典型单打起手式",
+  "counterfactual": "若 HOU_7 提前绕前，则可能触发 DAL_2 上提挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

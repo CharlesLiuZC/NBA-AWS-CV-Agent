@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007759.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；画面为实时比赛非回放（CCTV5直播标识+无回放UI元素）"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员16号、00号、31号在前场站位，进攻方向指向右侧篮筐）",
+ "formation": "offense: horns_set（DAL球员16号与00号在罚球线两侧高位站位，1号HOU球员居中防守；defense: man（各对位清晰，无区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，站在罚球线内偏左，双手叉腰，面向右侧篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，弯腰屈膝站右翼三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白30号卡佩拉，站在右肘高位，面对DAL 00号，双臂张开"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深00号克里斯蒂，右肘高位接应，背身微侧向HOU 30号"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深16号考德威尔-马丁，右翼三分线外，面向篮筐，左手抬起似准备挡拆"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深31号汤普森（实为独行侠31号？但号码表无DAL 31；结合画面判断为DAL球员，穿蓝深31号球衣，左翼站立，双手叉腰）"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深7号鲍威尔，站在中线附近，裁判递球中，身体微前倾"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（疑似HOU 28申京），背对镜头站在后场左侧，仅见背影"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL 16号未被紧贴；HOU内线收缩留出弧顶空间",
+   "gravity_hint": "HOU 30号卡佩拉在罚球线形成内线引力，吸引DAL 00号与16号注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_7",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "裁判将球交给DAL 7号准备边线发球，双方进入阵地战前站位阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前站位呈Horns结构，00号与16号高位落位，具备挡拆启动条件，但当前球未发出，属死球重置",
+  "counterfactual": "若DAL 7号快速发球给16号右翼空位，则可能触发early transition三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

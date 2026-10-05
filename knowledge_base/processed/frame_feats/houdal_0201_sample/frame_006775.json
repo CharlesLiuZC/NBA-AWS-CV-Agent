@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006775.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:07",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:07，24 秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#7持球突破向篮下，推进方向朝左底角）",
+ "formation": "offense: motion；defense: man，多名防守人贴身盯防持球人与弱侧射手",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球突破进入三秒区，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在罚球线附近协防，手臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔）站位低位，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右侧45度，未接球但处于空位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在弧顶回追，尚未完全落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）在左底角三分线外等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京与左底角HOU_out_1形成双空间点，中路拥挤",
+   "gravity_hint": "HOU_7持球吸引至少两人包夹（DAL_32+另一蓝衣），弱侧开阔",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球强突内线，DAL_32上前协防形成双人压迫，申京与左底角队友拉开空间",
+  "alternatives": [
+   {
+    "option": "HOU_7分球右翼申京三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7对抗上篮造犯规",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人已深入油漆区且防守重心集中，符合单打终结或制造杀伤逻辑",
+  "counterfactual": "若申京提前启动切入，可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002009.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，1st 节剩余 37.0 秒，shot clock 24；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣球员面向红衣球员说话，红衣背对镜头，无持球迹象；DAL球员身前无球但处于进攻推进姿态，结合比分与时间推断刚完成防守转换）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场快速落位态势，DAL球员正面盯防HOU球员，无明显区域布防特征）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣+白色头带+胸前‘MAVS’字样+号码10（清晰可见），位于高位肘区，张口说话，面向HOU球员"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背影，号码7清晰（肩部红边+白色底+红色数字7），正面对DAL_10，身体微侧"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背影，仅见后颈与肩部，位于画面顶部中央偏左，模糊但可辨为DAL队员"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣侧影，左翼位置，仅见右肩与部分背部，号码不可辨"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观众席背景人物",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席中年男性穿黑外套红内衬，非球员，但因画面显著且常被误判，按规则保留为out_3并标unknown team"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_10左侧无紧逼防守人",
+   "gravity_hint": "DAL_10吸引HOU_7贴身，形成局部1v1焦点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_10在高位与HOU_7对峙，疑似刚完成抢断或篮板后发起快攻过渡，尚未形成明确战术发起点",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset after foul",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示shot clock满格24秒，game clock仅剩37秒，且双方球员未落位成形，符合转换初期特征",
+  "counterfactual": "若DAL_10选择立即突破而非停顿对话，可能形成2v1快攻机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

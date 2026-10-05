@@ -1,0 +1,138 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001875.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:15",
+  "shot_clock": 7,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 - DAL 22，1st节 1:15，shot clock 7；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#16在弧顶持球，面向前场，队友向右侧翼移动，进攻方向指向右半场）",
+ "formation": "offense: horns；defense: man（DAL在弧顶双人高位站位，HOU四人落位防守，1号位对位、内线协防明确，无换防迹象）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁），弧顶持球，身体微侧，观察防守"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特），左翼45度空切后停步，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），低位背身顶防DAL#21，双手张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "低位要球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），内线背框站位，右肩对抗HOU#10"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），高位协防位置，左臂伸展干扰传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼三分线外接应姿态，脚尖朝内"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右底角虚晃后回撤，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），刚过中线，双手下垂回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7与右底角开阔，DAL#13外弹形成弱侧空间点",
+   "gravity_hint": "HOU#10+HOU#28双人包夹DAL#21，吸走两名防守者",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "actual_action": "DAL#16持球于horns站位，观察HOU双人夹击内线的反应，准备分球右翼或突破中路",
+  "alternatives": [
+   {
+    "option": "DAL#16突中路吸引协防后分右翼DAL#13三分",
+    "probability": 0.45
+   },
+   {
+    "option": "DAL#16回传底角HOU#7（误判：实为HOU球员，不可传）→ 实际无效选项",
+    "probability": 0.0
+   }
+  ],
+  "why": "horns阵型下高位持球者面对内线双人夹击，常规解法为外弹三分或中路突破分球",
+  "counterfactual": "若HOU#28不协防而沉退，则DAL#21可直接接球强打，但当前协防已压缩其接球空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

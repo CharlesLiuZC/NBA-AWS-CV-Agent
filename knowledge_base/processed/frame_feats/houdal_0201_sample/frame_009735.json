@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009735.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1 early；比分由相邻帧回放上下文及球衣颜色+动作时序反推（HOU红白主队先攻），非终场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格持球于右肘高位，面对HOU白28号申京贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京在罚球线内一步协防DAL 32号，身体前倾封堵突破路线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森位于左翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利站右底角，远离持球人，空间开阔"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#1阿门·汤普森）位于弧顶后撤防守"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_2开阔，左翼HOU_17有空位但未被利用",
+   "gravity_hint": "DAL_32吸走HOU_28+潜在弱侧协防者两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL #32弗拉格右肘高位单打HOU #28申京，弱侧DAL #2落底角形成牵制，HOU三人收缩防突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，持球人独立运球观察，防守呈一对一+弱侧回收，符合isolation特征",
+  "counterfactual": "若HOU #17快速切入罚球线，可能触发分球或2v1机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

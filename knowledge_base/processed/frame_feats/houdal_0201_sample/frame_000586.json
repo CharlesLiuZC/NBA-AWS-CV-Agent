@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000586.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:38",
+  "shot_clock": 15,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 8:38，进攻时间 15 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号持球于左翼推进）",
+ "formation": "offense: motion；defense: man，独行侠左侧三人轮转掩护推进，火箭四人落位半场人盯人",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，左翼持球面对白12号防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#12亚当斯，高位贴身防DAL_21，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶向右翼移动，未被紧逼"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，右翼回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，左肘低位卡位，背对HOU_7（红衣）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红球衣#7杜兰特，篮下站位，面向持球人方向"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（实为欧文），右底角空位站立，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，后场中线附近回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_1与右翼HOU_1之间有开阔空间",
+   "gravity_hint": "DAL_21持球吸引HOU_12与HOU_7部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "DAL_21",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "DAL_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21左翼持球观察，队友做无球掩护与外弹，尚未发起终结动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25 screen for DAL_21",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation drive left",
+    "probability": 0.35
+   }
+  ],
+  "why": "DAL_25已落位左肘低位且背身，DAL_21持球节奏缓慢，符合挡拆前站位特征",
+  "counterfactual": "若HOU_12提前换防，则DAL_25可顺下形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009043.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:17",
+  "shot_clock": 12,
+  "score": "HOU 61-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 61 - DAL 51，第三节 11:17，进攻时间 12 秒；画面底部横幅显示弗拉格数据（得分30 篮板10 助攻5），但非当前比分"
+ },
+ "possession": "HOU（红白球衣球员持球推进至右翼，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 28号在弧顶持球，两名队友在罚球线两侧形成horns站位，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三分线顶弧，双手持球，面对防守人准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在右肘区，背身卡位准备为持球人挡拆"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左翼，面向持球人申京，保持防守距离"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在三秒区内，面向申京，双臂张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，位于右低位，正向篮下切入"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，位于后场左侧，回追防守"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU 7号向该区域移动形成空间点",
+   "gravity_hint": "HOU 28号持球吸引DAL 13号与32号部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在弧顶持球，贾巴里·史密斯在右肘高位做掩护，杜兰特向右底角空切，弗拉格内线协防但未失位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京与贾巴里·史密斯站位符合horns结构，且史密斯已启动掩护动作，但尚未完成挡拆接触，属set_play初期",
+  "counterfactual": "若申京选择直接传给底角杜兰特，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

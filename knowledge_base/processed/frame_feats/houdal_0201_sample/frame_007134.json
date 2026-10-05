@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007134.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2.9",
+  "shot_clock": 2,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 - HOU 87，第3节剩余2.9秒；左上角计时器显示2.6秒（Tissot），与记分牌一致为比赛进行中"
+ },
+ "possession": "HOU（红白球衣球员#10持球于罚球线附近，向右翼推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL四人贴身盯防，1人回缩护框）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，持球于右侧高位肘区，面对DAL#9防守"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（实为克里斯蒂，穿9号），正面紧贴HOU#10防守"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于弧顶，空切路线被封堵"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在篮下，被DAL#2与#13包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，与#13共同夹击HOU#28"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，协防篮下夹击申京"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右翼三分线外空位"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（另一视角），实际为#0，位于左翼回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#1右翼开阔，但持球人未传球",
+   "gravity_hint": "HOU#28申京吸走两人防守（DAL#2与#13）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#10在高位持球面对单防，申京低位被双人包夹，进攻时间仅剩2.9秒，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU#1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "强行突破分球申京",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间紧迫+申京被包夹导致传球路径受限，持球人选择强攻概率上升",
+  "counterfactual": "若申京提前卡位要球成功，则可能形成2v1终结"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

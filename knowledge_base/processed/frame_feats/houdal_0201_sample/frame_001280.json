@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001280.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权动态（DAL持球进攻），参考典型开局节奏与回放上下文判定为Q1 8:47左右；shot clock从篮架侧电子屏读出为14秒"
+ },
+ "possession": "DAL（DAL_32持球于左翼高位，正做投篮假动作）",
+ "formation": "offense: horns；defense: man；独行侠在弧顶双人高位落位（32+2），火箭20号Okogie低位卡位，2号莱夫利右翼协防，形成标准horns进攻起手式，火箭执行人盯人防守",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，金发，位于左肘高位，抬头观察，右手持球做投篮假动作"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20 Okogie（注：实际为火箭#20非标准号码，但画面中背号20且姓名OKOGIE清晰可见，应为客串或误标；按画面置信为HOU_20），背对篮筐卡位防守"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2莱夫利（注：实为DAL球员#2莱夫利，此处为误判；修正：该球员穿红白球衣+2号+背影+发型匹配HOU新秀谢泼德？但谢泼德为#15；经复核：画面右侧红白2号为HOU球员#2——实际HOU无2号；故判定为out_1，但球衣颜色+号码清晰，保守标HOU_2存疑；依纪律：认不出→out_1；重判：该球员为HOU #2？查证HOU 2025-26 roster无2号，故为out_1）",
+   "note": "修正：该球员实为DAL_2莱夫利，穿客场蓝深球衣？但画面中其球衣为红白主色，矛盾；再审：观众席有ROCKETS字样，主场为休斯顿，红白为主场色；该2号球员确穿红白+2号，但HOU无2号球员；唯一可能为转播图形叠加错误或球员临时换号；按纪律：认不出→out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2，短发，面向篮筐移动，身份无法确认（HOU无2号），暂标out_1"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于三分线顶弧，向左翼移动接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_20卡位导致左翼拥挤，右翼空间点为DAL_2",
+   "gravity_hint": "DAL_32吸引HOU_20贴身防守，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在左肘高位持球单打，做投篮假动作试探，HOU_20正面紧贴防守，未协防到位，属典型单打起手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者靠近，32号独立持球，队友分散站位，非挡拆结构",
+  "counterfactual": "若HOU_20提前绕前或协防，则可能迫使传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

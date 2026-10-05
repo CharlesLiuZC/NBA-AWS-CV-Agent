@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005939.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:58",
+  "shot_clock": 24,
+  "score": "HOU 77-67 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 67，第3节剩余5:58，进攻时间24秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非回放帧"
+ },
+ "possession": "HOU（白队#7持球推进至左翼，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域或换防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左翼持球，身体前倾准备突破，鞋红，号码清晰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站高位肘区，面向HOU_7，双臂张开施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）位于罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（申京？但HOU无20号；实际应为客队误标——查表HOU无20号，DAL有#0克里斯蒂、#2莱夫利等；画面中该球员穿白+20，疑似转播字幕错误或临时替换；保守标out_1）",
+   "note": "HOU无20号，DAL亦无20号；该球员白球衣#20，位置中线附近，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无清晰号码（疑似#1阿门·汤普森），右翼三分线外接应姿态"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（马绍尔实穿13号？但画面中背号30，DAL无30号；更可能为HOU旧号混淆；观察：该球员深蓝+30，位于底线附近，暂标out_2）"
+  },
+  {
+   "id": "HOU_36",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#36（斯玛特）背对镜头在后场，号码清晰可见"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_out_1开阔，左底角空虚",
+   "gravity_hint": "HOU_7吸引DAL_32与DAL_25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7左翼持球发起快攻过渡，队友分散落位，DAL尚未完成落位防守",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），持球人未深入三秒区，队友快速散开，符合transition early特征",
+  "counterfactual": "若HOU_7选择急停跳投，则转为isolation；但当前节奏仍属转换阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

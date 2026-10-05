@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003837.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余4:15，HOU 46-41 DAL；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非当前比分"
+ },
+ "possession": "HOU（白球衣10号持球突破，进攻方向朝篮筐）",
+ "formation": "offense: motion；defense: man；白队10号持球切入，蓝队2、20、13三人围防内线，白队0号外弹接应，蓝队0号协防补位",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，持球突破至罚球线内一步，被蓝队2号与20号夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左前侧贴身干扰HOU_10，手臂上举封视线"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#20（实为马绍尔穿13号，但画面中背号模糊疑似20；按规则认不出→out_1），右侧低位顶防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左肘区侧身观察持球人，准备轮转"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#0（非标准号码，HOU无0号；实为范弗里特穿5号，但画面中背号不清→out_1），右翼45度空位等待传球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，位于三分线顶弧，面向持球人回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，左底角站位，未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_0开阔，但持球人未传；左底角HOU_28空位但距离远",
+   "gravity_hint": "HOU_10吸引三人包夹，形成局部2v3劣势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_0"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球强突内线，遭遇DAL_2与DAL_20双人合围，身体对抗中试图分球或强上",
+  "alternatives": [
+   {
+    "option": "HOU_10急停跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_10回传HOU_0三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入三秒区且无明显掩护，属典型单打场景；防守方未换防或收缩，保持人盯人",
+  "counterfactual": "若HOU_28提前上提至 elbow_high，则可形成弱侧牵制，缓解持球人压力"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

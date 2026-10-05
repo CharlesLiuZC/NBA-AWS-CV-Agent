@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006721.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:17",
+  "shot_clock": 24,
+  "score": "HOU 66-50 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 66（红底白字）、DAL 50（蓝底白字），右下角横幅显示 IND 120 @ CHI 105 为另一场回放信息，非本场比分；故以记分牌主屏为准"
+ },
+ "possession": "HOU（红衣28号申京持球于罚球线右侧，准备发球）",
+ "formation": "offense: low_post_set（申京在罚球线右翼持球，28号与1号（阿门·汤普森）站高位，1号弯腰准备接应；防守方DAL三人呈半包围站位，32号弗拉格居中，1号（黑衣3号？实为DAL #3 非标准号码，疑为#3马绍尔穿13号但此处为#3黑衣球员，按可见号码标DAL_3）与另一红衣#1弯腰卡位）；defense: man with drop coverage（32号弗拉格沉退护筐，其余人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右肘区持球，面向篮筐，身体微屈准备启动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于三分线顶弧，弯腰准备切入或接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站在篮下油漆区中央，双臂张开防突破"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（疑似马绍尔穿非标准号，但背号清晰为3），位于左肘低位弯腰卡位申京路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左侧45度三分线外，面向内线观察"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于右侧45度，双手叉腰观察发球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，位于右底角三分线外，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_10与out_1形成空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_3与DAL_32双人注意，但未形成包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线右肘持球组织，阿门在顶弧策应，独行侠32号沉退、3号贴身干扰，进攻尚未发起",
+  "alternatives": [
+   {
+    "option": "申京突分至左翼HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京背身单打DAL_3",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京为当前持球核心，处于高效率区域且防守未完全收缩，具备多种选择",
+  "counterfactual": "若DAL采用换防而非drop，则申京可直接面框单打"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

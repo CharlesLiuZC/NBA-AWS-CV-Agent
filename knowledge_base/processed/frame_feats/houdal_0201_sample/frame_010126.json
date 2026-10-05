@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010126.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:19",
+  "shot_clock": 18,
+  "score": "HOU 98-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌右上角显示红底白字'1:19'（比赛剩余时间），下方小屏显示'HOU 98 - 95 DAL'；横幅为'CCTV5 NBA常规赛 独行侠—火箭 直播'，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32空中持球攻筐，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: switch_heavy（多名防守人快速轮转补位，一人倒地卡位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）腾空右手持球上篮，身体前倾接近篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）起跳封盖，左臂伸展干扰投篮"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）在篮下高举双臂协防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（背对镜头，短发，白色球袜）站立于罚球线附近观察"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）落地后向右侧移动，未完全入镜但可辨号码与身形"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣倒地球员（白袜+红鞋，背号不可见，疑似#13马绍尔）仰卧于三分线内侧"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人覆盖",
+   "gravity_hint": "DAL_32吸走HOU_7与DAL_out_1两人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32快攻中接应后突入篮下强起，HOU_7飞身封盖，另一DAL球员协防护框，防守方倒地球员为争抢位置失衡",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻发起于后场断球或篮板后快速推进，无掩护站位，属典型转换进攻",
+  "counterfactual": "若倒地球员及时起身卡位，可能形成2v2或制造进攻犯规"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

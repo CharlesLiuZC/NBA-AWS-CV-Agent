@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005708.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:51",
+  "shot_clock": 22,
+  "score": "HOU 76-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 76 vs DAL 64，第3节剩余6:51，进攻时间22秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟进，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球沿右翼向前推进，面向前场"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）左翼退防，面向持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于弧顶附近，向右侧移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区中线位置，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）左底角退防，背对镜头"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）高位侧翼，盯防对方无球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员右底角外线跑位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼持球人开阔，左翼与底角有空位；HOU内线收缩留出三分线外空间",
+   "gravity_hint": "HOU_28（申京）在禁区形成内线引力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32持球从后场过渡至前场右翼，全队处于快攻转换初期，HOU尚未落位成形防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，无掩护动作、无挡拆站位，队友分散跑动，符合transition特征",
+  "counterfactual": "若HOU提前落位形成2-3联防，则可能转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

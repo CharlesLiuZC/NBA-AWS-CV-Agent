@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001021.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:03",
+  "shot_clock": 16,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 6、DAL 8，第1节剩余7:03，进攻时间16秒；回放横幅‘独行侠—火箭’为赛事标识，非比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man（双方中锋在罚球线附近形成双人高位站位，其余球员一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，身体微侧向右，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位贴身防守DAL_32，双手张开"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1马绍尔（实穿13号但画面中号码模糊，按位置与队服推为1号/13号混用者），右翼45度空切后停步"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼回撤至三分线内，面向篮筐警戒"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位背身卡DAL_2（莱夫利），两人紧贴篮下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，与HOU_28对位于油漆区左侧，手部接触明显"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左肘低位为DAL_32做无球掩护后外弹"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角三分线外静止等待"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与右翼DAL_1形成两侧开阔空间",
+   "gravity_hint": "DAL_32持球吸引HOU_7+HOU_28部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在horns阵型下持球观察，HOU采用人盯人防守，申京与莱夫利篮下卡位，杜兰特主防持球人",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_7 screen for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起始阶段特征",
+  "counterfactual": "若HOU换为2-3联防，DAL_1与HOU_1的底角空间将被压缩，迫使DAL_32提前决策"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

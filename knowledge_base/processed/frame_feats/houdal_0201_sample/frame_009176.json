@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009176.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:41",
+  "shot_clock": 19,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节剩余3:41，进攻时间19秒；画面为实时比赛非回放（无回放横幅覆盖，CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在左翼持球，面向篮筐，队友向右侧移动推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL外线一对一盯防，内线协防未完全落位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼持球，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区站位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，低位背身卡位，面对DAL#2莱夫利"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，内线顶防HOU#10，双手张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼回撤，注视持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶空切路线启动，尚未完全到位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，低位给HOU#10做弱侧掩护，身体前倾"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），右底角三分线外站位，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU#7与out_1形成双空间点",
+   "gravity_hint": "HOU#28申京高位站位吸引内线注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU执行horns阵型，#1持球观察，#28高位策应，#10低位卡位，#7空切启动，DAL单防为主未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (HOU_10 screen for HOU_1)",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation (HOU_1 one-on-one)",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns标准起手结构",
+  "counterfactual": "若DAL提前换防，则HOU#7将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

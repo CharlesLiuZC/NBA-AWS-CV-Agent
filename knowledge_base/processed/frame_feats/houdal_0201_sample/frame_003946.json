@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003946.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:26",
+  "shot_clock": 20,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 3:26，进攻时间 20 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#11持球于右翼推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一跟进，无明显区域联防或换防密集信号）",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #11（欧文），右翼持球，面向中线方向，未被贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯），高位退防，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（疑似误标，实际应为 #1 阿门·汤普森？但号码清晰为20；HOU无20号，故置 out_1；红白20号实为画面误显或客队临时号？保守标 out_1），顶部无球移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25（P.J.华盛顿），左翼空切路线，未接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位/等待",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17（伊森），右底角站位，面向弧顶"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔），内线向篮下移动，背对镜头"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森），低位协防姿态，盯防内线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #2（莱夫利），后场回追，背影可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_17 与左翼 DAL_25 形成两侧拉开空间",
+   "gravity_hint": "DAL_11 持球吸引 HOU_10 与 HOU_1 注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_11",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "DAL_11 右翼持球推进，队友拉开，HOU 尚未落位防守，属快攻转换初期",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护、无挡拆迹象，且防守方仍在回追，符合 transition 特征",
+  "counterfactual": "若 HOU_1 提前绕前，则 DAL_11 可能提前分球至弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

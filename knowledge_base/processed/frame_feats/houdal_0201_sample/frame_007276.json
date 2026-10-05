@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007276.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:14",
+  "shot_clock": 15,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 HOU 87，4TH 11:14 15（shot clock）；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于罚球线附近，面向篮筐，队友在弱侧落位，进攻方向指向右侧底角）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage（HOU白衣1号阿门·汤普森与9号伊森双人协防内线，28号申京在篮下护框）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，持球于罚球线偏右高位，面对HOU白1号防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，正面贴防DAL_21，双手张开"
+  },
+  {
+   "id": "HOU_9",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#9伊森，位于篮下左侧，准备协防或抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28申京，背身站位篮下右侧，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，位于左底角三分线外，接应姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，位于弧顶后撤，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，DAL_32与DAL_7形成空间点",
+   "gravity_hint": "DAL_21吸走HOU_1与HOU_9双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21持球于高位，HOU_1紧逼，HOU_9与HOU_28收缩内线，疑似掩护后未完全展开的挡拆后续处理",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns set entry",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人高位持球+两名内线球员同步下沉，符合horn set启动特征；无明显掩护人移动轨迹，但位置关系暗示挡拆意图",
+  "counterfactual": "若HOU_9提前换防，则DAL_21可直接中距离出手或分球右翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

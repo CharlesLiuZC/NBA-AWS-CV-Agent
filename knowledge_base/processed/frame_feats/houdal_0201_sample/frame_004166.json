@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004166.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:53",
+  "shot_clock": 24,
+  "score": "HOU 54-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 vs DAL 46，第二节剩余1:53，进攻时间24秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（申京#28右手持球面向右侧，队友在前场站位，无明显推进动作，处于半场组织阶段）",
+ "formation": "offense: horns；defense: man（HOU三名球员在前场呈Horns站位：#1左翼、#2中路偏右、#28右肘区持球；DAL防守人一对一盯防，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，左翼站立观察，未接球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#2伊森，头戴白色发带，右肘高位站定，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，背对镜头向右后方移动，刚完成回防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，右肘区持球，左手抬起示意，准备组织"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，贴身防守申京#28，身体前倾"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊者（疑似#11欧文），位于底线附近回撤"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，右翼HOU_10刚落位尚有空间",
+   "gravity_hint": "HOU_28持球吸引DAL_13紧贴，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京#28在右肘区持球，Horns阵型下等待掩护或外弹机会，尚未发起进攻动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_2 screening for HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to left wing HOU_1 for catch-and-shoot",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位典型特征：两名大个子在罚球线两侧，控卫持球于弧顶/肘区，当前申京居右肘，伊森居中，符合Horns初始形态",
+  "counterfactual": "若申京提前启动突破，则可能触发DAL收缩+协防，改变空间分布"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

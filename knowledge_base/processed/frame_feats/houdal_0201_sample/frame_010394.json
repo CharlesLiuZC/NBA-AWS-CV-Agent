@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010394.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "13.7",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "左下角数字计时器显示13.7秒，为比赛剩余时间；记分牌未清晰可见，无法读取比分；画面顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "HOU（白球衣球员#7持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位，蓝队一对一紧逼外线持球人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于三分线顶弧，面对蓝衣防守者，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右侧高位协防，手臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）位于罚球线内一步，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左侧45度空切后回撤至翼侧，未被贴身"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站在左底角三分线外，双手张开等待传导"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）在右翼快速回位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17与右翼out_1形成两侧开阔空间",
+   "gravity_hint": "HOU_7持球吸引双人注意力（DAL_32协防+主防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在顶弧持球，HOU_28从弱侧提上作掩护假动作，实际为单打试探；DAL_32提前协防形成2v1压力",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.6
+   },
+   {
+    "option": "horns_set_with_delay",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动挡拆脚步，更倾向单打试探而非标准挡拆启动",
+  "counterfactual": "若HOU_28真提上掩护且HOU_7顺势下顺，则转为标准挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

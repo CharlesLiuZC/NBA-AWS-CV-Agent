@@ -1,0 +1,101 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005148.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 56 HOU 65，第3节 9:21，进攻时限24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，属实时比赛画面非回放"
+ },
+ "possession": "HOU（红白球衣球员背对镜头持球/准备发球，面向己方半场）",
+ "formation": "offense: transition_early；defense: man（多名球员站位松散，尚未落位成形，疑似死球后刚重启）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球/发球准备",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号10贾巴里·史密斯，背对镜头站立于前场中线附近，左手持球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，浅棕发色，背对镜头站在HOU_10右侧，疑似马绍尔或考德威尔-马丁"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号32弗拉格，侧身面向篮筐，位于左侧45度高位"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣黑人球员，编发+胡须，背号不可见，位于罚球线内侧，面对DAL球员"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "穿黑色长袖T恤、蓄胡须的场边人员（疑似教练），手持纸张，非球员不计入但因显著可见暂列"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无DAL球员驻守",
+   "gravity_hint": "HOU_10持球吸引至少1名DAL球员贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "死球后HOU_10在前场准备发球，双方尚未进入攻防阵型",
+  "alternatives": [
+   {
+    "option": "transition_start",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒进攻时限重置，球员站位松散，无明显战术发起迹象",
+  "counterfactual": "若HOU_10快速传给右侧空位，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

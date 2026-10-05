@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009286.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 97，第4节 3:05，24秒进攻时限；画面为实时比赛非回放（CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "DAL（DAL球员#31持球于右侧三分线外准备发界外球/罚球线附近组织）",
+ "formation": "offense: horns；defense: man；双方在罚球线区域形成对称站位，DAL三人内线卡位，HOU四人外线布防",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）站在罚球线右侧持球，双手持球准备发球，面向己方半场"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森）站在罚球区内侧，背身顶防DAL#31，双臂张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）位于左肘低位，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28（申京）站在左侧45度三分线内一步，盯防DAL底线球员"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特）站在右侧45度三分线外，双手叉腰观察局势"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#17（伊森？误——实为HOU#17伊森，此处应为DAL#17？但画面中右底角穿深蓝17号者为HOU球员；经核对：HOU有#17伊森，DAL无#17；该球员为HOU_17，位置右底角，持球未显，但球在DAL_31手中→修正：该人为HOU_17伊森，站位右底角，无球，可见清晰号码"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#17（伊森）站在右底角，面向罚球线，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17与左翼HOU_28之间有开阔空间；罚球线弧顶空档明显",
+   "gravity_hint": "DAL_31持球吸引HOU_1贴身防守，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_31",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL执行罚球后界外球发球前站位，双方完成死球重置布防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示24秒进攻时钟刚复位，球员静止站位，裁判未鸣哨进攻，属死球阶段重置",
+  "counterfactual": "若DAL_31快速发球给HOU_1身后切入的DAL_21，则可能形成early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

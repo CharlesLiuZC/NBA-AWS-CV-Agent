@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001055.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:46",
+  "shot_clock": 17,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 9 分、DAL 8 分，第一节剩余 6:46，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（32号持球于右翼，向左突破方向）",
+ "formation": "offense: motion；defense: man（DAL 32持球发起，HOU 7、1、28等多人站位防突破与传球路线，无明显挡拆结构）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）右翼持球，左脚前探准备突破，面对HOU 7号贴身防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）高位侧身紧贴DAL 32号，手臂张开干扰视线与出手"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）左翼空切后回撤，未被盯防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）站在弧顶，观察局势，未参与当前攻防接触"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）左底角回撤，背对镜头，姿态防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（疑似17号伊森）肘区低位卡位，背身面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU 1号开阔，右底角DAL 2号空位但远离球",
+   "gravity_hint": "HOU 7号吸引DAL 32号全部注意力，形成单点强压",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 32号右翼单打HOU 7号，尚未出球或投篮，处于试探突破阶段",
+  "alternatives": [
+   {
+    "option": "pass to top DAL 11号",
+    "probability": 0.3
+   },
+   {
+    "option": "突分至左翼HOU 1号空位",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人无掩护支持，防守人贴身且协防到位，属典型单打起手式",
+  "counterfactual": "若HOU 28号提前绕前，则DAL 32号可能被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

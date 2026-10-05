@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004444.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "0:51.7",
+  "shot_clock": 12,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49，第二节剩余51.7秒，进攻时间12秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非当前比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU球员呈半场退防阵型，2人紧贴持球人与弱侧接应点）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于右翼三分线外，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站高位肘区，面向持球人，双臂张开施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于弧顶，向左侧移动，试图摆脱防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）从底线回追至左翼，面向球场中心"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）已切入罚球线内一步，背身卡位准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）刚过中线，向右侧45度移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员在左肘低位做无球掩护动作"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与弧顶开阔，HOU弱侧收缩留出右翼空间",
+   "gravity_hint": "DAL_32持球吸引HOU_28与HOU_10两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32右翼持球面对HOU_28紧逼，队友DAL_2顺下、DAL_13外弹，形成三威胁选择",
+  "alternatives": [
+   {
+    "option": "DAL_32突分给DAL_2顺下上篮",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_32后撤步中距离跳投",
+    "probability": 0.35
+   },
+   {
+    "option": "DAL_32传DAL_13空位三分",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人处于early transition阶段，防守尚未落位，进攻方利用人数优势制造错位机会",
+  "counterfactual": "若HOU_10提前协防，则DAL_32将被迫传球，可能失误或落入阵地战"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

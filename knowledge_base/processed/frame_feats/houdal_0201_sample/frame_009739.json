@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009739.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合球员站位与球权推进方向、节奏判断为Q1早期，shot clock约18秒（从持球人运球起始帧倒推）"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向前场推进）",
+ "formation": "offense: horns；defense: man；独行侠双后卫高位发牌，火箭三人落位三分线内呈Horns站位，申京（28）在罚球线附近准备接应，伊森（17）与7号在45度协防",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，身体微屈，右脚在前，准备突破或分球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼45度贴身盯防，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，罚球线左侧高位，背对篮筐面向持球人，准备协防或抢断"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三秒区中央，面向持球人，双臂展开准备封堵突破路线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码，右翼45度空切中，背影可见短发+深色球裤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，out_1正切入空位；左翼被杜兰特压缩",
+   "gravity_hint": "申京（28）在油漆区形成内线引力，吸引潜在协防注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32在Horns阵型下持球观察，申京镇守篮下，伊森与杜兰特分别协防两侧，进攻尚未发起投篮或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人位于弧顶，两名队友在高位形成Horns结构，防守方三人收缩内线，符合Horns战术启动特征",
+  "counterfactual": "若申京提前上提掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

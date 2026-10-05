@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003315.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:04",
+  "shot_clock": 15,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余 6:04，进攻时间 15 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于右翼三分线外）",
+ "formation": "offense: horns / defense: man；HOU在弧顶双人高位站位（#1与#28），DAL四人落低位防挡拆，一人盯防持球人",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，右翼持球，面向篮筐，未启动突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，弧顶高位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#17伊森，篮下左侧卡位，背对篮筐，对抗DAL#25"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，篮下右侧贴身防守HOU#17，双手张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左肘低位回撤，观察持球人动向"
+  },
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#22（非标准号码表，疑似#21加福德误识；但画面中该人穿22号？→置信低，改out_1）",
+   "note": "实际应为#21加福德，但球衣数字模糊，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码不清，约#13或#16），左翼空切路线，未接球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU#1有出手空间；左翼与底角空虚",
+   "gravity_hint": "HOU#28申京在高位形成牵制，吸引DAL两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU执行horns站位，#1持球观察，#28高位策应，等待挡拆或突分机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for #1",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动，典型horns战术起手式，申京为强引力点",
+  "counterfactual": "若#28提前下顺，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

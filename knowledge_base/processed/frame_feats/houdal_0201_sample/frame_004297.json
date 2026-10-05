@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004297.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:15",
+  "shot_clock": 20,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:15，进攻时间 20 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（红白7号背对镜头持球/护球，面向篮筐方向，身前有DAL球员贴防）",
+ "formation": "offense: isolation；defense: man（HOU #7在右侧肘区附近单打，DAL球员正面紧贴防守，无明显掩护或协防阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），背对镜头，面部可见，位于右侧高位肘区，双手持球护球姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），正面对HOU#7，身体前倾贴防，留有半臂距离"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），位于弧顶偏左，侧身面向篮下，似准备接应"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨），位于左侧45度翼位，背对镜头快速回位"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（仅见肩背），位于罚球线内一步，面向篮筐，双臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "弧顶与左翼开阔，HOU #7被紧逼但外围有空位接应点|unknown",
+   "gravity_hint": "HOU #7吸引单人紧贴防守，未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在右侧高位持球面对DAL #32单防，尚未启动突破或投篮，处于观察决策阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "pass_to_top",
+    "probability": 0.6
+   }
+  ],
+  "why": "无掩护者靠近，防守为一对一盯人，持球人未做假动作或启动突破，符合孤立单打特征",
+  "counterfactual": "若HOU #7向左转身切入，可能触发DAL弱侧协防并形成2v2机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

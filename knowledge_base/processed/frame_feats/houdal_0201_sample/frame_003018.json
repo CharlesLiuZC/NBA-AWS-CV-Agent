@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003018.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:22",
+  "shot_clock": 6,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:22，进攻时间 6 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在左翼持球推进，面向右侧篮筐）",
+ "formation": "offense: horns；defense: man；独行侠在弧顶双人高位站位发起战术，火箭外线贴身盯防，内线收缩护框",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左翼持球，面对HOU_28防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在左肘高位贴防DAL_32，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔）位于三分线顶弧，向右翼移动接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在罚球线内一步位置卡位，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）右翼45度空位站位，手已举起准备接球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（莱夫利）右底角回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#12（亚当斯）在左低位为DAL_32做无球掩护后转身顺下"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_0开阔，HOU防线重心偏左",
+   "gravity_hint": "DAL_32吸走HOU_28+潜在协防者HOU_7注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_12",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球于左翼，DAL_12从低位上提作无球掩护，HOU_28紧贴，HOU_7内线协防，形成局部2v2攻防",
+  "alternatives": [
+   {
+    "option": "DAL_32突分右翼DAL_0三分",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_32借掩护中距离跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "DAL_12已完成上提掩护动作且未完全落位，DAL_32持球节奏未加速，属典型horns衍生挡拆启动阶段",
+  "counterfactual": "若HOU_7提前换防，则DAL_32可直接攻击错位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

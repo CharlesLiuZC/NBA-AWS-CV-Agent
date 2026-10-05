@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005935.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:00",
+  "shot_clock": 19,
+  "score": "HOU 77-67 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 67，第3节剩余6:00，进攻时间19秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#17伊森在右侧底角接球后起跳投篮，球已离手）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (DAL #32 and #25 near basket, #7 and #25 contesting)",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#17伊森（红白配色，号码清晰），右底角起跳出手三分，身体腾空"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7（疑似杜兰特，但号码与HOU roster不符；实际应为#7伊森？冲突；按画面：白球衣#7在左翼观望，但HOU无#7常规球员；更可能为#7泰特？但泰特穿8号；保守标out_1）→修正：画面左翼白球衣为#7，HOU roster中无#7，疑为转播误标或旧号；依纪律填 out_1"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京，高位卡位，面对DAL #32弗拉格"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，内线防守申京，手臂上举干扰"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于罚球线附近协防，盯防HOU #17出手路径"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼回撤，未参与当前防守"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰训练背心#35（非比赛球衣），裁判/工作人员？但记分牌下方显示‘MAX CHRISTIE 9 PTS’，其应为HOU #0克里斯蒂；此人为场边替补/教练组；按纪律不进players → 删除；仅保留场上球员。重新核：画面中背对镜头黑衣#35为场边人员，不列入。可见场上共6人：HOU #17, #28, #7（存疑），DAL #32, #25, #7；另有一HOU白球衣#1（阿门·汤普森）在左侧三分线外站立，可见。补入："
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼站位，观察投篮"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #17出手时左侧45度开阔，HOU #1无人紧逼",
+   "gravity_hint": "HOU #28申京在高位吸引DAL #32与#25双人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #17伊森右底角接球后无视掩护直接干拔三分，DAL #25从弱侧协防封盖，申京被双人牵制",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京挡拆",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，持球人独立发起进攻，且申京未移动做墙",
+  "counterfactual": "若HOU #1及时切入，可形成2v1机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

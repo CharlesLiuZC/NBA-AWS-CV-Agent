@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003019.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:22",
+  "shot_clock": 24,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:22，24秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔在左侧翼持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼持球面向中线，未被紧逼"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#2（伊森），右翼回撤防守，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），高位站位，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），篮下起跳争抢篮板/接应，被HOU_12贴身防守"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#12（亚当斯），篮下起跳封盖/卡位，与DAL_32身体接触"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），右底角空切后停步，观察球权"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯），弧顶回追，双手举高防传"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#25华盛顿），低位为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_2与右翼HOU_7之间有开阔空间；左翼DAL_13持球侧防守稀疏",
+   "gravity_hint": "HOU_12在篮下吸引DAL_32强对抗，形成局部双人争夺",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "DAL_13左翼持球推进，HOU快速落位形成半场防守，DAL_32冲抢前场板未果，HOU_12完成护框卡位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人尚未发起挡拆，且无明显掩护者同步移动，属快攻转阵地初期",
+  "counterfactual": "若DAL_13选择直接突破而非观察，可能触发HOU收缩防线形成夹击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

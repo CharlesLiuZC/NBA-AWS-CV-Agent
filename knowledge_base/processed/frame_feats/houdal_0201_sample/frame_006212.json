@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006212.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 19,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:12，进攻时间19秒；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "DAL（球员身着DAL蓝深球衣做手势，背景中HOU红白球衣球员面向其方向，无持球者可见，但DAL球员处于前场主动姿态，结合比分与时间推断为DAL控球推进阶段）",
+ "formation": "offense: transition_early；defense: man（DAL球员举手示意，HOU球员盯人站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动+手势沟通",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣32号（弗拉格），浅金发，位于高位肘区，右手比V字、左手握拳，面向右侧"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣7号（杜兰特），短发，位于左翼，注视前方，身体微前倾"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣无号码可见球员，位于画面顶部中央，戴耳麦，疑似教练或替补席人员，非场上球员，但因在画面内暂列；实际应为official_1？但未见裁判服，保守标out_1"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣后场球员，仅露上半身，短黑发，位于画面左下角，面部朝右"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "right_corner",
+   "action": "观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席黄帽男子，非球员，但因占据显著画面位置且易误判为球员，按规则不进players；此处修正：仅列场上/边线可见球员，故删；重新核对：画面清晰可见至少4名球员——DAL 32、HOU 7、HOU 1（阿门·汤普森，红白球衣左前景，短卷发，张口），及DAL另一蓝衣球员（背影，肩部可见‘MAVS’字样，推测为DAL 11或25，但号码不可辨）→ 改为："
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣1号（阿门·汤普森），短卷发，位于左下前景，张口似呼喊，面向右上方"
+  },
+  {
+   "id": "DAL_out_a",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣无号码球员，位于DAL 32身后偏下，仅见侧脸与肩部，穿‘MAVS’球衣"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 7号未贴身，DAL 32号有传导空间|unknown",
+   "gravity_hint": "DAL 32号吸引HOU 1号注意，但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL 32号在高位组织过渡进攻，手势示意队友落位，HOU 1号与7号回防到位",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛计时器运行中，双方球员处于动态移动而非暂停状态，且无犯规/出界迹象",
+  "counterfactual": "若HOU提前夹击DAL 32号，则可能迫使其传球失误或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

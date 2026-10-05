@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008359.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:50",
+  "shot_clock": 19,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99，DAL 91，第4节剩余5:50，进攻时间19秒；画面左上角CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶左侧，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织，双侧高位站位，火箭外线紧贴人盯人",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线外弧顶偏左，面向右翼，无明显防守压迫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右翼45度，面向持球人，手臂张开施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左翼三分线外，向底角移动中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步背身站位，面向篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站高位肘区，身体微屈准备为持球人做掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站左底角三分线外，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员站右底角，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_10与out_1形成空间点",
+   "gravity_hint": "DAL_32持球吸引HOU_7贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在弧顶持球，莱夫利高位掩护启动，欧文向左翼切出，火箭保持人盯人阵型未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人位于高位，队友站位呈 horns 形状，掩护者已就位但尚未接触，属典型 horn set 起手阶段",
+  "counterfactual": "若申京提前协防至弧顶，则可能迫使持球人传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

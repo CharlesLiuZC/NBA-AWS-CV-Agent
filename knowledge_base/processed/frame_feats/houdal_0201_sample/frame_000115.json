@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000115.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:23",
+  "shot_clock": 16,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0-0 DAL，1st Q 11:23，shot clock 16；回放横幅为‘NBA常规赛 独行侠—火箭’，但当前比分未更新，按画面记分牌读为0-0"
+ },
+ "possession": "DAL（蓝衣21号持球于弧顶，向右翼推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位发起挡拆，火箭外线两人贴身盯防，内线一人协防篮下",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，弧顶持球，面向右侧，准备突破或分球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左肘高位设掩护，身体前倾"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下卡位，双臂张开，面对DAL 21号方向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼45度空切后停步，观察持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼三分线外横向移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘低位回撤，面向进攻方向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员，底线附近向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，左翼DAL_0有空当",
+   "gravity_hint": "DAL_21持球吸引HOU_28与HOU_1双重注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 21号持球于弧顶，2号上前掩护形成挡拆，HOU 28号下沉协防，17号空切右翼等待分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "2号明确完成掩护动作且21号尚未突破，符合挡拆起手阶段特征",
+  "counterfactual": "若2号未及时上提，则21号可能直接单打或传底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

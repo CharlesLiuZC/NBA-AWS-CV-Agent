@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007706.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 19,
+  "score": "HOU 91-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 91 - DAL 83，第4节 8:42，进攻时间19秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在右翼持球推进，蓝衣防守者贴身）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶双人高位站位，持球人右翼发起，防守方一对一盯人为主，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球面对DAL#7鲍威尔贴身防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，右翼紧贴HOU#1，手臂张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于罚球线内一步，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站在左肘高位，背对篮筐观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左底角三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，位于弧顶偏左，向右侧移动中"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码（疑似#2莱夫利），篮下站立，双臂展开"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#28与左肘HOU#7之间有开阔空间",
+   "gravity_hint": "HOU#1持球吸引DAL#7+潜在协防注意力，但当前无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在右翼持球面对DAL#7单防，HOU#7顺下、HOU#28外弹形成三点牵制，尚未出手",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU#7 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破或传球，队友站位呈经典horn结构，防守为单人盯人，符合isolation起始阶段特征",
+  "counterfactual": "若HOU#7上提掩护，则转为pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

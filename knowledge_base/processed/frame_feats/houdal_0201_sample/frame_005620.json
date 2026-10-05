@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005620.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:35",
+  "shot_clock": 21,
+  "score": "HOU 71-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 71 - DAL 62，第3节剩余7:35，进攻时间21秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1持球于右侧45度三分线外准备投篮，推进方向朝篮筐）",
+ "formation": "offense: isolation；defense: man（HOU #1单打，DAL两名防守者贴身+协防，无明显掩护或战术跑位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森），右侧翼持球起跳投篮，身体前倾，右臂伸展"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），内线跟进封盖，左臂上举，面向HOU#1"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），位于罚球线延伸区，侧身观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京），左底角站位，面向弧顶"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于左侧肘区低位，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#28开阔，但未被利用|unknown",
+   "gravity_hint": "HOU#1吸引双人防守（DAL#21+另一人协防）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在右翼中距离持球强投，DAL#21起跳封盖，形成紧逼对抗",
+  "alternatives": [
+   {
+    "option": "传球左底角HOU#28空位三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人选择强投而非分球，因防守重心集中于其身上且协防延迟未到位",
+  "counterfactual": "若HOU#1提前出球至左底角，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

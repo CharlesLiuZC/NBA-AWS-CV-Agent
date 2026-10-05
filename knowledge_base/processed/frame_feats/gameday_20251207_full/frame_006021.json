@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006021.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:54",
+  "shot_clock": 8,
+  "score": "HOU 52-38 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 52（红底）、DAL 38（蓝底），2nd 表示第二节，3:54 为比赛剩余时间，08 为进攻计时器；非回放横幅，为实时比赛画面"
+ },
+ "possession": "HOU（红衣25号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红衣25号在弧顶持球，29号与30号站高位双掩护位，蓝衣25号与另一蓝衣球员贴身盯防；红衣10号在左翼，蓝衣32号在右翼观望",
+ "players": [
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#25（贾巴里·史密斯），弧顶持球，双手高举示意，面朝篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_29",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#29（阿门·汤普森），左肘高位张开双臂做掩护姿态，面向25号"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），右肘高位站立，身体微侧，准备顺下"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），左肘低位贴防HOU_25，手臂前伸干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），右翼站立观望，双手叉腰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？冲突：号码重复，但画面中左翼红衣10号清晰可见；按规则优先置信号码+位置，暂标HOU_10），左翼三分线外举手要球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利），站在罚球线内一步，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与右翼DAL_32形成两侧开阔空间",
+   "gravity_hint": "HOU_25持球吸引DAL_25与潜在协防者，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_25",
+   "HOU_29",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_25"
+  ],
+  "actual_action": "HOU_25在弧顶持球，29号与30号高位双掩护，10号外弹，形成Horns战术起手式，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "HOU_25直接干拔三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_25传给顺下的HOU_30",
+    "probability": 0.45
+   }
+  ],
+  "why": "高位双掩护已就位，持球人视野开阔且进攻时间充足（8秒），典型Horns战术触发条件",
+  "counterfactual": "若DAL采用换防而非drop，则HOU_30顺下将被堵截，迫使HOU_25提前出手"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006001.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:27",
+  "shot_clock": 21,
+  "score": "HOU 79-69 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 69 HOU 79，3rd节 5:27，21秒进攻时间；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号持球突破）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），在罚球线内持球背身面对防守者，左脚前蹬准备转身"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（号码清晰），贴身防守HOU_28，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（号码清晰），位于右肘高位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣3号球员（号码模糊但肩部可见‘3’轮廓，结合阵容推为马绍尔13号误判？但画面中该人穿3号，暂标out_1；实际应为DAL_3？查证：DAL无3号，故为out_1），左翼回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，右翼空切至45度，未持球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文（号码清晰），位于后场右侧三分线外，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与out_1形成弱侧牵制",
+   "gravity_hint": "HOU_28吸引双人注意力（DAL_32紧贴+另一协防者隐现）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28号）在罚球区持球单打弗拉格（32号），欧文已回防到位，弱侧杜兰特站位拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护动作发生，防守人一对一贴身，非挡拆启动阶段",
+  "counterfactual": "若申京选择分球给右翼空位队友，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005076.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:05",
+  "shot_clock": 7,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 21（红底白字），DAL 18（蓝底白字）；右下角显示 '07' 为 shot clock，'1st' 表示第一节；回放横幅未覆盖记分牌核心区域，以现场记分牌为准"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man —— DAL球员持球快速推进至前场三分线外，HOU多人退防形成人盯人阵型",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左侧翼位，面向篮筐退防，姿态低重心"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#32（实为弗拉格穿HOU？但按题设HOU无32号；画面中该球员穿红白32号，应为误标或游戏建模错误；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#32（号码可见但HOU无此号，疑似游戏错误；位置在油漆区左侧，背身卡位）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）位于高位肘区，侧身观察持球人"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#15（谢泼德？但题设#15属HOU；画面中该球员穿深蓝15号，应为DAL球员建模错误；保守标out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#15（号码可见，DAL无15号，疑为游戏错误；位于右底角举手要球）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）在弧顶持球，被HOU#7贴身防守"
+  },
+  {
+   "id": "HOU_91",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#91（非题设名单，应为替补/教练席人员；背对镜头，位于底线后方）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，out_2无人紧逼",
+   "gravity_hint": "DAL_32持球吸引HOU_7贴身防守，形成单点引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32弧顶持球推进，HOU全员退防，进攻尚未落位，属快攻转换初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，无掩护形成，队友尚未落位，符合transition特征",
+  "counterfactual": "若HOU_7提前协防中路，则DAL_32可能分球右底角空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

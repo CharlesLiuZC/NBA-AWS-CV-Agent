@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007865.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:09",
+  "shot_clock": 19,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 83 HOU 94，4th 8:09 19；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球推进右翼，向弧顶转移）",
+ "formation": "offense: transition_early；defense: man（独行侠球员一对一跟防，无明显协防或换防动作）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球面向弧顶，低重心运球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位接应位，面向持球人"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，篮下左侧卡位准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼三分线外拉开空间"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特，左肘低位盯防HOU_30，身体前倾"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#17（实为马绍尔穿13号？但画面中背号清晰为17，暂标DAL_17），弧顶回追"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，后场慢速回撤"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（号码清晰），右底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼HOU_17与HOU_7形成双侧牵制点",
+   "gravity_hint": "HOU_7杜兰特在肘区吸引潜在协防注意，但本帧未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_1持球从右翼推进，HOU_7与HOU_30分别占据高位与篮下，形成快攻初段三角站位",
+  "alternatives": [
+   {
+    "option": "isolation_HOU1",
+    "probability": 0.2
+   },
+   {
+    "option": "pick_and_roll_HOU7-HOU30",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充裕（19秒），无掩护发起迹象，持球人尚未减速，属转换早期阶段",
+  "counterfactual": "若HOU_7提前下顺，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008295.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:22",
+  "shot_clock": 8,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 88，第4节剩余6:22，进攻时间8秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白红球衣10号持球推进至左翼三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL四人贴身盯防，1号与17号在罚球线两侧形成Horns结构）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼持球，面对DAL#32防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼贴身防守HOU#10，双手张开封堵路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位肘区空切后停步，观察持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30卡佩拉（误标：实际为DAL#30应为HOU球员；画面中该人穿蓝深球衣、号码30，但HOU无30号，DAL亦无30号；按规则认不出→out_1），内线站位，疑似DAL替补或误穿；保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#30（号码可见但队伍不符，DAL无30号，HOU无此号；暂标out_1），位于油漆区左侧，与#16形成夹击趋势"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右翼回撤，盯防HOU底角潜在接应点"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角三分线外站位，等待传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（应为范弗里特？但HOU#7为斯玛特；画面中#7穿红白，位置靠后，疑似斯玛特），后场观望"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶移动，试图摆脱HOU#1掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#17右底角开阔，DAL#16尚未完全到位",
+   "gravity_hint": "HOU#10持球吸引DAL#32+潜在协防者（#30/out_1）两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10左翼持球单打，DAL#32一对一防守，HOU#1高位策应，#17底角空位待命",
+  "alternatives": [
+   {
+    "option": "HOU#10突分至#17三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU#10急停中投",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于开阔左翼，防守者单人贴防，无协防到位，符合单打启动条件",
+  "counterfactual": "若DAL#16提前轮转至底角，则#17将被覆盖，进攻选择受限"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

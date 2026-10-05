@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007088.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "25.9",
+  "shot_clock": 21,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 25.9 秒，进攻时间 21 秒；横幅为 'NBA常规赛 独行侠—火箭 直播'，场地为 Toyota Center，含 ALL STAR 2026 标识"
+ },
+ "possession": "HOU（白球衣球员持球推进至前场，方向朝右翼）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻跟进与退防阵型，无明显落位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，持球位于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，位于右侧高位肘区，面向申京做延阻"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，位于弧顶，向左翼移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，左翼侧身盯防，未明确对位人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，左底角三分线外站位，面向球场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，位于禁区中央偏右，双臂张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似 #17 伊森），从后场快速回追至中线附近"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似 #13 马绍尔），右底角站位，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU_1 和 HOU_10 形成弱侧空间点",
+   "gravity_hint": "HOU_28 持球吸引 DAL_32 与 DAL_2 注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球推进至右翼，独行侠三人退防形成半场人盯人，进攻尚未落位",
+  "alternatives": [
+   {
+    "option": "HOU_28 传球左翼 HOU_10 形成空位三分机会",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28 突破分球至底角 HOU_1",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京处于开放持球状态且防守者未协防到位，符合快攻转阵地初期的决策窗口",
+  "counterfactual": "若 DAL_2 提前收缩，则 HOU_28 可能直接出手或分球左翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

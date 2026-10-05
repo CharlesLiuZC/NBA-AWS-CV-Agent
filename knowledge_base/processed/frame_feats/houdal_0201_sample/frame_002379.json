@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002379.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 28 - HOU 31，1st 10.5；背景横幅为全明星周末预告，非当前比分"
+ },
+ "possession": "HOU（红白球衣球员#10持球于左翼，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在前场半场站位，HOU双侧高位落位，DAL四人低位收缩防突破",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#3（疑似阿门·汤普森，号码模糊但位置与HOU_1匹配，暂标HOU_3；实际应为#1，但画面中号码不可辨，按规则标out_1）→修正：可见号码为3，HOU无3号，疑为转播叠加错误；保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊3号（非HOU注册号），高位站位，右臂抬起似设掩护"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，背对镜头退至三分线外"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在弧顶，双臂张开盯防HOU_10"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰黑上衣站立罚球线内，未入players列表（按纪律：裁判不进players）→删除此条"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU无人占据；左翼HOU_10有空间启动",
+   "gravity_hint": "HOU_10吸引DAL_32贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_10在左翼持球，HOU另一球员高位掩护未完成，DAL执行人盯人，进攻尚未发起",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，符合horns初始阵型特征",
+  "counterfactual": "若HOU_10快速突分右底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

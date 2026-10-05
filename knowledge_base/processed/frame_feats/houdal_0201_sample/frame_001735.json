@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001735.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节 1:57，shot clock 17；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队10号持球于右侧45°三分线外，准备发起进攻）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL球员一对一盯防，10号与15号形成Horns起手）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼三分线外持球，面向篮筐，左手运球准备突破或传球"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，高位肘区左側，面向10号，准备接应或掩护"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，已在篮下举手要球，被DAL #21贴身防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下顶防HOU #30，双手张开封堵路线"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，左翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶位置，向右侧移动准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，低位卡住HOU #30身后位置，准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，右底角三分线外站立，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU out_1开阔，左翼HOU 1号有空间",
+   "gravity_hint": "HOU #30在篮下吸引DAL #21+ #2双人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #10持球于右翼，Horns站位启动，#30顺下吸引双人，#15高位策应，意图分球底角或突破分",
+  "alternatives": [
+   {
+    "option": "假传内线后急停中投",
+    "probability": 0.3
+   },
+   {
+    "option": "直接突破右路抛投",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns阵型下高位双人牵制，篮下已有卡位，底角空位明显，符合战术传导逻辑",
+  "counterfactual": "若DAL提前换防，则HOU #15将获得高位错位单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

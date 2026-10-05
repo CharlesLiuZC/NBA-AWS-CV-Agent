@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004551.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:53",
+  "shot_clock": 11,
+  "score": "HOU 8-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 8 分、DAL 0 分；右下角显示当前节为 1st，时间 9:53，进攻时限 11 秒；回放横幅 MIA 105 @ ORL 106 为无关场次回放信息，不计入当前比分"
+ },
+ "possession": "HOU（红衣28号申京持球推进，左侧红衣球员运球发起）",
+ "formation": "offense: transition_early；defense: man（红衣7号在左翼持球试探，蓝衣32号贴防；红衣28号中路跟进，蓝衣13号盯防；篮下红衣10号与蓝衣2号卡位）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼持球，身体前倾准备突破，被蓝衣#32紧贴防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左翼贴身防守HOU_7，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），弧顶高位接应，面向持球人，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），盯防HOU_28，侧身移动保持距离"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），篮下与蓝衣#2争抢位置，两人近身对抗"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），篮下卡位HOU_10，背身顶防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼空切路线，无人紧逼"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），中线附近回撤，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#5范弗里特），后场运球启动进攻，左手控球"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与弧顶HOU_28形成双空间点，右侧开阔",
+   "gravity_hint": "HOU_7持球吸引DAL_32+潜在协防，但当前仅单人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7左翼持球试探突破，HOU_28高位策应，HOU_1右翼空切，DAL执行人盯人退防",
+  "alternatives": [
+   {
+    "option": "HOU_7传球HOU_28中距离出手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7突破分球HOU_1底角三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（11秒），持球人未急停，队友站位呈快攻展开态势，符合early transition特征",
+  "counterfactual": "若DAL提前夹击HOU_7，则HOU_28将获得空位中投机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

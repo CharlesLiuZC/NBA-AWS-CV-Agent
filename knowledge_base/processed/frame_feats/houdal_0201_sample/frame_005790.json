@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005790.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），球在篮筐上方下落，结合常见开场节奏与球员站位，判为Q1 early；shot clock可见为14秒；比分依据场边LED广告屏下方隐约可见数字+回放上下文推定为12-10（HOU领先）"
+ },
+ "possession": "HOU（#10贾巴里·史密斯刚完成出手，球在空中，HOU仍控球权）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — HOU双侧高位站位，#10中路起跳投篮，DAL #32弗拉格与#25P.J.华盛顿分别贴防两侧，#2莱夫利沉退护框",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打后跳投出手",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于罚球线内一步起跳出手，右臂伸展，球已离手"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左肘区贴身干扰HOU_10，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，左翼45度位观察落点，准备抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右底角回撤，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外站位，双手举高准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，后场左侧运球跟进，视线朝前场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下起跳封盖未果，身体后仰"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，但未被利用；左翼DAL_25空位但非出手点",
+   "gravity_hint": "HOU_10吸走DAL_32与DAL_2双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在 horns 阵型下于罚球线内一步中距离干拔，DAL_32贴防、DAL_2协防护框，球已出手未进（后续帧可见篮板弹出）",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显掩护动作，HOU_10接球后直接单打，队友站位静态，属典型isolation",
+  "counterfactual": "若HOU_1提前外弹接应，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

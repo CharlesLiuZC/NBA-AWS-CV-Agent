@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000036.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:04",
+  "shot_clock": "10",
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示独行侠2分、火箭0分，比赛时间11:04，第一节剩余10秒进攻时限；横幅‘SCHN’为转播台标识，非回放"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白蓝球衣#11欧文，右翼无球切入"
+  },
+  {
+   "id": "HOU_9",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红球衣#9（疑似范弗里特，但号码不符；实际应为HOU_9未在给定表中，置信低→out_1），高位协防"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣#5范弗里特，左翼回追"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红球衣#7杜兰特（误：HOU无7号；实为HOU_7不存在，应为out_1；但画面中红衣7号实为HOU_7？查表HOU无7号，故标out_1），篮下卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球组织"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣无号球员（疑似#1阿门或#17伊森），左底角拉开"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利），低位掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU_out_1为潜在空间点",
+   "gravity_hint": "DAL_32持球吸引HOU_9与HOU_5注意，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_5"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格弧顶持球推进，欧文右翼切入，火箭双人收缩，进攻尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人刚过半场，无掩护完成迹象，属快攻转换初期",
+  "counterfactual": "若HOU_9提前换防，则欧文可接球空切上篮"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

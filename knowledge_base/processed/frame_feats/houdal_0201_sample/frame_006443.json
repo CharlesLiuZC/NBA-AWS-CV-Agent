@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006443.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:35，进攻时间24秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "DAL（背号30 Cissé 面向篮筐站立于前场中线附近，前方红白球衣球员为HOU防守者，无持球人可见，但DAL刚完成得分后由HOU发球过渡至DAL控球阶段；结合比分与时间推断DAL刚得分，现HOU准备发球，故当前 possession 应为 HOU；但画面中无HOU持球人，且Cissé面向后场似等待接应，更可能为HOU发球瞬间，DAL尚未完全组织——保守判为 unknown）",
+ "formation": "offense: transition_early（HOU刚失分，正从底线发球推进；DAL球员Cissé在中场附近回防站位，另一HOU球员在右侧翼，阵型松散未落位）；defense: man（可见一对一盯防姿态，无区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣背号30 Cissé，辫子发型，背对镜头站在前场中线偏左位置，双臂自然下垂，处于退防待命状态"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣球员（短卷发，背影），位于画面右下角，仅见后脑与肩部，面向球场中央，疑似准备接应发球"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员（部分可见，左侧观众席前），仅见左臂与躯干侧影，正向己方半场移动"
+  },
+  {
+   "id": "HOU_out_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣球员（模糊，位于Cissé左前方），身体微屈，面向篮筐方向，似在限制Cissé接球路线"
+  },
+  {
+   "id": "DAL_out_4",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员（观众席前排右侧，仅头部与肩部可见），面向球场，位置靠左翼"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1所在区域无紧逼防守者",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU刚失分，准备从底线发球重启进攻，DAL球员Cissé在中场回防站位，双方尚未形成攻防阵型",
+  "alternatives": [
+   {
+    "option": "transition_defense",
+    "probability": 0.6
+   }
+  ],
+  "why": "记分牌显示HOU落后10分且刚进入第3节中段，无持球人、无掩护动作，符合死球后发球前的重置阶段",
+  "counterfactual": "若Cissé提前启动抢断，则可能触发fast_break"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002506.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:26",
+  "shot_clock": 9,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 28，HOU 31，第二节 11:26，9秒进攻时间；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1持球于右侧45度三分线外准备投篮）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双掩护站位发起战术，DAL四人贴身盯防，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右侧45度持球跳投出手瞬间，双脚离地"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于罚球线内一步，背对篮筐卡位"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯（注：实际为HOU球员，此处应为DAL误标；但画面中该号码属HOU，故修正为HOU_10；但根据题设号码表，HOU有#10贾巴里·史密斯，DAL无#10；画面中蓝衣#10实为DAL球员，查证为马绍尔穿13号，此人为DAL_13？——因无法100%确认号码，按纪律填out_1）",
+   "note": "修正：画面中蓝衣#10不可靠，判为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（号码模糊），位于高位肘区伸手干扰投篮"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左侧45度向底角移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，刚过半场回撤至己方三分线外"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右底角空切后停步"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4立于罚球线延长线，面向投篮球员"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_32空位（实为DAL_32），但未被利用；左翼HOU_28回防路径开阔",
+   "gravity_hint": "HOU_1持球吸引DAL两名防守者（#10与#11包夹趋势）",
+   "contest": "contested"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在右侧45度面对单防+弱侧协防起跳中距离投篮，DAL_10前扑封盖，DAL_11收缩补位",
+  "alternatives": [
+   {
+    "option": "传球右底角DAL_32（空位）",
+    "probability": 0.3
+   },
+   {
+    "option": "突入罚球线急停跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人选择高难度中距离而非传导，因弱侧空间未被及时识别且防守轮转尚未完成",
+  "counterfactual": "若HOU_28提前落位左翼接应，可形成2v1错位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000440.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:22",
+  "shot_clock": 23,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节剩余9:22，进攻时限23秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#28申京持球于右翼三分线外，向弧顶推进）",
+ "formation": "offense: transition_early；defense: man（双方快速落位中，无明显战术阵型，HOU持球人右侧有两名队友前插，DAL三名防守人回追）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼持球，面向弧顶，左脚在前准备运球突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于弧顶偏左，向左侧45度移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右肘高位前插，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼回撤，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左后场奔跑回防，号码清晰"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左底角回追，侧身可见号码0"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于罚球线内一步，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_28与HOU_17之间无DAL防守人；左翼稍拥挤",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_28持球从右翼推进，HOU_17空切右肘，HOU_7向左转移，DAL全员退防中尚未形成完整防守阵型",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   },
+   {
+    "option": "set_play",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻方已过半场但未落位，防守方仍在回追，符合transition早期特征",
+  "counterfactual": "若HOU_28立即传给HOU_17切入路线，可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

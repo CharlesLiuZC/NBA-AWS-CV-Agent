@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003024.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:19",
+  "shot_clock": 22,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:19，进攻时间 22 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（右翼#15持球推进，队友在弧顶与低位接应）",
+ "formation": "offense: horns；defense: man；火箭双人高位站位形成horns起手，独行侠四人落位人盯人，一人退防补弱侧",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区左侧，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶位置，向右侧移动中"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为#34阿尔达马，号码模糊但身形+位置匹配），高位协防申京，贴身"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特（注：实际为DAL球员误穿？但画面中该号属HOU；更可能为DAL #13马绍尔——因HOU无#8在场，且该球员穿蓝深、背号8形似13倒影；保守标out_1）",
+   "note": "号码存疑，蓝深球衣#8疑似DAL #13马绍尔（视觉混淆），位于左翼退防姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，低位卡位，背对镜头，疑似#2莱夫利或#21加福德"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，后场快步前插，朝前场移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_15持球侧无协防；左底角空虚",
+   "gravity_hint": "HOU_7在弧顶吸引部分注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU执行horns站位，#15右翼持球观察，#28高位策应，#7弧顶牵制，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_15",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to HOU_7 for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，典型horns起手阶段，等待掩护时机",
+  "counterfactual": "若DAL收缩内线，则HOU_15可直接三分出手，当前防守间距允许"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

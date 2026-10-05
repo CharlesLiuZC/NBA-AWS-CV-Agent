@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000001.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:55",
+  "shot_clock": 19,
+  "score": "HOU 15-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU (15-5) @ DAL (8-16)，但底部信息栏明确标注 'HOU (15-5) @ DAL (8-16)'，结合比赛进行中状态与球权归属，判定当前比分应为 HOU 15–5 DAL；注意：该比分与常规赛逻辑不符，极可能为游戏模拟数据，仍以画面可见记分牌为准"
+ },
+ "possession": "HOU（红衣20号持球突破至罚球线弧顶，向左翼推进）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯），持球于罚球线弧顶左侧，身体前倾突破姿态，号码清晰可见"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），位于篮下防守位置，双臂张开，号码清晰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？冲突：已列#20；实为#10阿门·汤普森？但画面中#10为红衣右翼空切者，号码清晰为10，应为阿门·汤普森）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），左翼侧身盯防，号码清晰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于后场左侧快下，号码清晰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），低位卡位，面向持球人，号码清晰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于篮下右侧准备接应，号码清晰"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文），位于三分线顶弧回追，号码清晰"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10空位开阔，DAL防线收缩内线",
+   "gravity_hint": "HOU_20持球吸引两人包夹倾向（DAL_25+DAL_2）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20持球于肘区单打，DAL_25沉退护框，HOU_10空切右翼形成牵制",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，持球人独立运球变向，防守人一对一贴身，符合isolation特征",
+  "counterfactual": "若HOU_28提前上提掩护，则转为挡拆战术"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

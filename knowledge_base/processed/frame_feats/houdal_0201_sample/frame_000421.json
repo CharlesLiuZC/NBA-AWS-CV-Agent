@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000421.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:31",
+  "shot_clock": 23,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 9:31，进攻时间 23 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球推进中，向右翼转移）",
+ "formation": "offense: transition_early；defense: man（双方球员快速回追/前压，无明显站位阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森持球向右侧运球推进，身体前倾，左脚在前"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京在罚球线内侧顺下，背对篮筐，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（实穿13号）从左侧回追至高位肘区，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔在左翼退防，身体侧向球场中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在后场中线附近回追，双手张开"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号码球员（疑似17号伊森）倒在油漆区左侧，双腿抬起"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似0号克里斯蒂）在右底角回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1有加速空间；左翼与油漆区拥挤",
+   "gravity_hint": "HOU_28在篮下形成低位引力点，吸引DAL_13注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球快攻推进，HOU_28顺下牵制，DAL全员退防未完成布防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "fast_break",
+    "probability": 0.8
+   }
+  ],
+  "why": "进攻方刚过半场，无掩护动作，持球人高速推进，防守方尚未落位，符合transition特征",
+  "counterfactual": "若HOU_28提前卡位或HOU_1分球左翼，则可能转为isolation或horns set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

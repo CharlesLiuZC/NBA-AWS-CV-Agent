@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000862.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:34",
+  "shot_clock": 9,
+  "score": "HOU 6-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 6，第1节剩余7:34，进攻时限9秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10在罚球线附近持球，面向篮筐，队友在内线卡位，防守方DAL球员围堵）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位发起挡拆前奏，DAL全员人盯人，#7鲍威尔与#13马绍尔协防内线）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，罚球线右侧持球，面对DAL#7鲍威尔贴身防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，低位背身卡位，被DAL#13马绍尔与#2莱夫利两人包夹"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，正面紧贴HOU#10，左臂伸展干扰传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），内线协防HOU#7，身体前倾封堵下盘"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶空切至三分线外，无人盯防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，从底线回撤至右侧45度，观察持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左肘区为#10做无球掩护后外弹"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角回撤，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#1阿门·汤普森在弧顶开阔，右侧45度亦有空当",
+   "gravity_hint": "HOU#7杜兰特吸走两人防守（DAL#13与#2）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#10持球于高位，HOU#7低位卡位吸引双人包夹，准备发动高低位配合或分球至弧顶空位",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_10",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass to HOU_1 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位持球+低位强点形成经典高低位战术触发条件，防守已收缩内线",
+  "counterfactual": "若HOU#1未及时外弹，则进攻陷入停滞，可能24秒违例"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

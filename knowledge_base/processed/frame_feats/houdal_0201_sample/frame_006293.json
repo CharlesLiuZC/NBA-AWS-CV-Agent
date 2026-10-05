@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006293.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 71 - HOU 82，第3节剩余4:12，进攻时间24秒；右侧横幅为2026全明星周末预告，非本场比分"
+ },
+ "possession": "DAL（蓝衣球员#22？持球于右翼高位准备投射，HOU防守阵型已落位）",
+ "formation": "offense: horns_set；defense: man with drop coverage on pick-and-roll threat near elbow",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背对镜头站右底角，双手叉腰观察"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森？），左翼贴防DAL#16"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左翼持球面对HOU#2"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#30（疑似加福德或卡佩拉混淆，但HOU有卡佩拉#30；此处应为DAL#21加福德误标？实际画面中该人穿深蓝+30号，但DAL无30号——故置信低，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（号码可见但DAL无此号，疑为转播叠加错误；位置在高位为射手做掩护）"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无20号常规球员；画面中为穿红白20号者，疑为训练服/临时替换；按规则认不出→out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20，肘区低位协防，号码清晰但HOU roster无20号，置信低"
+  },
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球投篮",
+   "pressure": "contested",
+   "visible": true,
+   "desc": "深蓝球衣#22（DAL无22号；画面中投篮者穿深蓝22号，实为#11欧文？但欧文穿11；此处号码模糊，暂标out_3）"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球投篮",
+   "pressure": "contested",
+   "visible": true,
+   "desc": "深蓝球衣#22（号码似22，但DAL无此号；实际应为#11欧文，因发型与身形匹配，但号码不符；保守标out_3）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU右底角#7开阔，但未切入；左翼被压缩",
+   "gravity_hint": "DAL#30（掩护者）吸走HOU两名内线注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "out_3",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "DAL高位挡拆后外弹射手接球中距离出手，HOU双人收缩干扰",
+  "alternatives": [
+   {
+    "option": "isolation on wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者#30站高位，持球人从顶弧启动，符合挡拆发起结构",
+  "counterfactual": "若HOU#20换防延误失败，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001916.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:56.9",
+  "shot_clock": 24,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，第一节剩余56.9秒，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧（无回放标识/慢动作/画中画）"
+ },
+ "possession": "HOU（红白球衣球员背对镜头持球推进，面向篮筐方向）",
+ "formation": "offense: transition_early；defense: man（独行侠蓝衣球员贴身盯防，无明显区域布防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号28（申京），位于高位肘区，右手持球，面向篮筐，左臂微张护球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背号32（弗拉格），戴白色头带，侧身紧贴HOU_28，左手前伸干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背影，短发，位于罚球线内一步，背对镜头，疑似#1阿门·汤普森或#17伊森"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣侧影，位于左侧45度翼位，模糊但可见号码轮廓似13（马绍尔）"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣后背部分可见，位于底线附近，运动模糊，无法辨识号码"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人覆盖",
+   "gravity_hint": "HOU_28吸引DAL_32单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球从高位推进，DAL_32贴身防守，进攻尚未落位，处于快攻转半场初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，无挡拆手形，持球人未减速，符合transition特征",
+  "counterfactual": "若HOU_28选择急停跳投，则可能形成contested_mid，但当前节奏仍属推进阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

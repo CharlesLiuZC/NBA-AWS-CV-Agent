@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010014.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:02",
+  "shot_clock": 16,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 69 vs DAL 62，第3节剩余8:02，进攻时间16秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员数据非实时比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至弧顶，白队防守阵型已落位）",
+ "formation": "offense: horns；defense: man；DAL在前场弧顶发起战术，双侧底角站位，HOU四人落位半场人盯人，一人协防篮下",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线外弧顶，面向篮筐，右脚微前倾准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼45度，双手张开准备接应或协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）站右翼，面向持球人，准备切入或外弹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28（申京）蹲守油漆区中线偏左，双臂展开防突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在高位肘区为持球人做无球掩护，背对HOU#7"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）低位卡位DAL#21（加福德，画面中未清晰显号但位置匹配），防抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员站左底角，屈膝准备接球投射"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU收缩内线留出三分空间",
+   "gravity_hint": "HOU#28申京在篮下形成强引力点，吸引DAL两名内线注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#32在horns站位下持球观察，等待高位掩护后突破或分球；HOU以申京为轴收缩防线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL#2 screen for DAL#32",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL#32 at top",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人停顿观察，符合horns战术启动特征；防守方未换防，暗示掩护将发生",
+  "counterfactual": "若HOU提前夹击弧顶，则DAL可快速转移至左底角空位射手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

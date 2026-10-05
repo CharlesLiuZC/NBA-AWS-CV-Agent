@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004507.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "38.2",
+  "shot_clock": 24,
+  "score": "HOU 54-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，第二节剩余 38.2 秒，24 秒进攻时限；DAL 得分被遮挡不可读，回放横幅为‘独行侠—火箭’但未提供终场比分，故 DAL 分填 unknown"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻追防态势，无明显落位阵型，独行侠2人回追，火箭3人前场推进）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，右翼持球，面向篮筐，左脚在前准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，中线附近向左翼移动，背对镜头，号码可见"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，右肘高位回撤，侧身面向持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，位于罚球线内一步，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特，左翼三分线外空切路线启动，背影可见号码"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员（疑似13号马绍尔），右底角回追，号码模糊仅见深色短裤+蓝上衣"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_7与DAL_out_1之间有空档",
+   "gravity_hint": "HOU_1持球吸引DAL_11与DAL_32部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1持球右翼推进，HOU_7左翼空切，DAL_11收缩护框，属快攻早期阶段未完成终结",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人尚未停球组织，队友仍在跑动中，防守未落位，符合transition定义",
+  "counterfactual": "若HOU_1急停跳投，则转为isolation；若传球HOU_7切入，则为transitional cut"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

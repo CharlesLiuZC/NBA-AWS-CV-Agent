@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010250.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:14",
+  "shot_clock": 21,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11 vs DAL 8，第一节 6:14，21秒进攻时间；回放横幅为终场比分（111-107），但本帧按实时记分牌判读"
+ },
+ "possession": "HOU（白球衣7号杜兰特持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: horns / defense: man；白队7号在罚球线附近持球出手，蓝队32号与1号协防封盖，其余球员卡位/退防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（高辨识度）腾空出手，位于篮下红区中央"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格起跳封盖，紧贴杜兰特右侧"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1（马绍尔，实穿13号但画面中号码模糊，暂标1号）从弱侧补防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森位于左侧45度，未参与当前攻防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在低位准备抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京在后场回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_17开阔，但未被利用|unknown",
+   "gravity_hint": "HOU_7吸走两人防守（DAL_32+DAL_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特在罚球线附近持球强投，遭弗拉格与马绍尔双人封盖干扰",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_17三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（21秒），但选择高难度单打而非传导，属典型 isolation 打法",
+  "counterfactual": "若提前分球左翼，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

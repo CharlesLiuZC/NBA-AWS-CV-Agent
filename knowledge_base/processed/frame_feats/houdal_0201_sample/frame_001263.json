@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001263.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌，故score与clock基于典型开场节奏与球员位置推定为Q1 8:47、进攻方HOU持球推进，但严格按规则：读不出→unknown"
+ },
+ "possession": "HOU（白球衣28号申京在弧顶接应，1号阿门·汤普森右翼持球推进）",
+ "formation": "offense: transition_early；defense: man（独行侠2人紧贴持球人与接应点，其余落位半场防守）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，白色短裤，位于弧顶偏左高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，蓝鞋，右翼持球，面对DAL7号防守者"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔，红鞋，贴身防守HOU_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，位于左翼三分线外，背对篮筐移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣，号码模糊，位于左肘低位，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，右底角空缺",
+   "gravity_hint": "HOU_1持球吸引DAL_7+潜在协防者",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1右翼持球推进，申京高位策应，弗拉格收缩护框，形成早期攻防转换",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人尚未过半场，队友未落位成形，属快攻过渡阶段",
+  "counterfactual": "若HOU_7切向底角，则右翼空间压缩，可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004321.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 8,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:03，进攻时间 8 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶，正做突破动作，防守方HOU 1号贴身）",
+ "formation": "offense: horns；defense: man；DAL在弧顶双掩护站位启动，HOU1号紧贴持球人，HOU7号与10号分别协防弱侧与篮下",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，弧顶持球突破，左脚前跨，右手运球，面对HOU#1防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，正面贴防DAL#25，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，站在左肘区，面向篮筐，准备接应或协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，右翼45度，背身面向内线，盯防篮下空切者"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#1（疑似马绍尔穿1号？但号码模糊；按可见号码暂标DAL_1），已切入罚球线内一步，被HOU#28与另一HOU球员夹击"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#28申京，篮下起跳封盖姿态，左手高举，正对DAL#1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未辨清号码，左底角三分线外站立，双手张开准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，DAL外弹点无人紧逼；右翼HOU#10占据空间但未形成强牵制",
+   "gravity_hint": "DAL#25持球吸引HOU#1+潜在协防，但未形成双人包夹；HOU#28被内线切入牵制",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_1",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL#25弧顶发起挡拆，DAL#1顺下，HOU#1主防持球人，HOU#28补防顺下人，形成中距离对抗出手前瞬间",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人有明确掩护人切入轨迹，且防守方两人响应顺下路线，符合挡拆特征",
+  "counterfactual": "若HOU#1换防延误失败，DAL#1将获得空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

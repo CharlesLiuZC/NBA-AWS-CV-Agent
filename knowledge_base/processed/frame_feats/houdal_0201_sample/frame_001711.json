@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001711.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:08",
+  "shot_clock": 7,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余2:08，进攻时间7秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣15号持球推进至右翼，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（防守人紧贴持球者与弱侧协防）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），右翼持球，面对DAL#21防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），右翼贴身防守HOU#15，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左肘低位站位，观察持球人动向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），右底角回撤，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），已在三秒区左侧卡位，被DAL#32与另一蓝衣球员包夹"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），内线协防申京，右手举高干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码（疑似#13马绍尔），左肘高位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU#10与空切路径无人覆盖",
+   "gravity_hint": "HOU#28在油漆区吸引双人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#15右翼持球，HOU#28从左腰上提作挡拆掩护，DAL#32换防后与原防者形成双人包夹申京，持球人暂未出球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未传球但掩护已启动，且防守方出现换防+协防双重响应，符合挡拆典型特征",
+  "counterfactual": "若HOU#10及时外弹至左翼三分线，将形成4v3空间优势"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

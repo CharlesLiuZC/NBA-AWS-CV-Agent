@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007223.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:35",
+  "shot_clock": 16,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第4节 11:35，进攻时间16秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣#20持球推进至弧顶，面向右侧翼）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，#30在罚球线附近策应）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯），位于三分线顶弧，双手持球观察防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），位于右肘高位，面向篮筐准备顺下"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左翼45度空位站立，未被紧贴"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#5（范弗里特？但号码不符；实际应为DAL #5 不存在，疑为HOU #5范弗里特穿红白，此处为DAL球员误判→修正为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#5（号码清晰但DAL无#5，实为HOU #5范弗里特穿红白；此人为DAL球员，球衣蓝深+白边，号码5，疑似转播字幕错误或临时号码；保守标out_1）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），右翼回撤至三分线内，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），右底角站立，未参与当前攻防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），在油漆区背身卡位，面对DAL #21加福德"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #1与DAL #32形成空间点",
+   "gravity_hint": "HOU #30在肘区吸引DAL #21注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #20在弧顶持球，HOU #30高位策应，DAL执行人盯人防守，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screening for HOU_20",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to HOU_1 for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU双高站位（#20顶弧、#30肘区）是典型horns起手式，防守未收缩，空间充足",
+  "counterfactual": "若DAL提前换防或包夹#20，则可能被迫传球失误或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

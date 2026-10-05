@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001787.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 24,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节 1:57，24秒进攻时限；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#2持球于右翼高位，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL10号退防中线，1号贴身盯防持球人）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（范弗里特），右肘高位持球，黄鞋，面向篮筐，被DAL10号紧逼"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），站在弧顶，举手要球，未被贴身"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（布伦森），头戴白色发带，正对HOU2施压，手臂张开"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），位于右侧45度三分线外，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，位于左侧翼，背对镜头，正在回位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU15开阔，HOU1弧顶空位；左翼被压缩",
+   "gravity_hint": "HOU2持球吸引DAL10+潜在协防，但当前仅1人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_1",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU2在右肘高位持球，HOU1弧顶策应，DAL10单人紧逼，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU1 screening for HOU2",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick to HOU15",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU双人高位站位符合horns结构，持球人未启动突破，防守为单人盯防，尚处战术初始阶段",
+  "counterfactual": "若HOU1下顺掩护，可能形成HOU2突破或HOU15空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

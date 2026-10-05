@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001828.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:39",
+  "shot_clock": 18,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 - DAL 22，第1节剩余1:39，进攻时间18秒；回放横幅标注‘独行侠—火箭’，但非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于左翼推进，面向弧顶）",
+ "formation": "offense: horns；defense: man（红衣15号谢泼德与30号卡佩拉在罚球线两侧站位，形成horns起手；防守方4人贴身盯防，1人弱侧协防）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），左翼持球，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣15号谢泼德（号码清晰），罚球线左肘位，被DAL_30贴身防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣30号（号码清晰），左肘位紧贴HOU_15，双臂张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣30号卡佩拉（号码清晰），篮下背身卡位，面向右侧"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号（号码清晰），右翼回撤，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码可见），弧顶空切向左肘，未持球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号（号码模糊但位置+体型匹配鲍威尔），后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_31未被覆盖；左翼DAL_13有空间启动",
+   "gravity_hint": "HOU_30在篮下吸引两人注意（DAL_30+另一蓝衣球员协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_30",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL_13持球于左翼，HOU摆horns阵型，申京弧顶空切，卡佩拉低位卡位，防守方人盯人布防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若申京下掩护）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（若13号单打左翼）",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双高位站位+持球人未突入，典型horns起手；无挡拆动作发生",
+  "counterfactual": "若申京提前下顺而非空切，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

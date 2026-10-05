@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005999.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:28",
+  "shot_clock": 22,
+  "score": "HOU 79-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79 vs DAL 69，第3节剩余5:28，进攻时间22秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队四人落位人盯人，17号持球面对单防",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，白色短裤，持球于弧顶，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，左肘高位贴身防守17号"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左翼45度，面向篮下移动中"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，右翼回撤，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，背身卡位准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左低位斜插向持球人方向，形成潜在夹击"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员，位于后场中线附近奔跑回防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼#7杜兰特处开阔，右翼被压缩",
+   "gravity_hint": "HOU_17持球吸引双人注意（#25+潜在#2协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在弧顶单打DAL_25，申京顺下牵制，欧文回防右翼，莱夫利斜插准备协防",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with申京 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass left wing to #7 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动掩护动作，队友站位静态，属典型单打起手",
+  "counterfactual": "若申京提前上提作掩护，则转为挡拆战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

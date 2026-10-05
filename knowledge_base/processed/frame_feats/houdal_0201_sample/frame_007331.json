@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007331.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:59",
+  "shot_clock": 23,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 10:59，23秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣20号持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU 20号在弧顶持球，两名队友分别位于左右肘区形成horns站位；DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣20号（疑似范弗里特，号码清晰可见）于弧顶持球，身体微屈，面对DAL 13号防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）正面贴防HOU 20号，双手张开，重心低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣7号（杜兰特）位于右侧45度三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德）在左侧高位，背身对HOU内线球员，准备协防",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号球员（体型高大，疑似申京或亚当斯）在罚球线内一步向篮下移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（左底线附近，背对镜头）快速回撤"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣5号（范弗里特？但20号已占位，疑为谢泼德或伊森；号码清晰为5）在左底角三分线外站定"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼7号与左底角5号形成双侧空间点，中路略拥挤",
+   "gravity_hint": "HOU 20号持球吸引DAL 13号紧逼，未明显吸走第二人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_5"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU 20号在horns阵型下持球观察，7号右翼外切、5号左底角拉开，等待突破或传球机会",
+  "alternatives": [
+   {
+    "option": "传右翼7号三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "突破中路分球顺下内线",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位+23秒进攻时间充裕，持球人未受强压迫，优先选择空间利用而非仓促出手",
+  "counterfactual": "若DAL提前换防或收缩，HOU 20号将被迫提前出球或急停跳投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

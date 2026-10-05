@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001805.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:50",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 22 - HOU 21，1st节1:50，shot clock 17；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球推进右翼，向左45°方向运球）",
+ "formation": "offense: motion；defense: man，火箭外线紧逼、内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，左底角站立观望"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，右翼贴防DAL 25号"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号P.J.华盛顿，右翼持球面对HOU_10"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号莱夫利，高位空切路线准备"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，篮下卡位准备抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京，低位站位观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球员（疑似11号欧文），弧顶空切"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10贴身但弱侧左底角HOU_1开阔",
+   "gravity_hint": "DAL_25持球吸引HOU_10+HOU_28部分注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 25号右翼单打，HOU 10号紧贴防守，申京低位协防，进攻未出手",
+  "alternatives": [
+   {
+    "option": "传球至弱侧HOU_1空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至高位DAL_2",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人被紧逼且无明显掩护，选择强突或中距离跳投概率高",
+  "counterfactual": "若HOU_28提前上提夹击，则DAL_25可能分球至左底角HOU_1空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

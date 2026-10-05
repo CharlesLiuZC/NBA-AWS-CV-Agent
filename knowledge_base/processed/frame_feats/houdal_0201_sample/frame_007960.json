@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007960.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:21",
+  "shot_clock": 14,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 94 vs DAL 85，第4节 7:21，进攻时间14秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白队30号持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方球员呈对位站位，无明显包夹或联防迹象）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，弧顶持球，面向篮筐，未运球，观察队友"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右肘高位侧身站立，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼三分线外站位，双手叉腰待命"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼盯防HOU_7，身体前倾"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，左底角回撤站位"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左低位背身站位，准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑似莱夫利/加福德），右肘高位盯防HOU_30",
+   "zone_raw": "right_elbow_high"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与左底角DAL_16之间有开阔空间",
+   "gravity_hint": "HOU_30持球吸引DAL_30与中路协防注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_7",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在弧顶持球，HOU_7外弹至左翼，HOU_28顺下至左低位，形成 horns 基础站位，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to HOU_7 for catch-and-shoot",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_30持球+HOU_28低位+HOU_7外弹构成典型horns结构，当前为战术启动前静默期",
+  "counterfactual": "若DAL收缩内线，则HOU_7将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002281.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被遮挡/模糊，仅见CCTV5直播横幅‘NBA常规赛 独行侠—火箭 直播’，无可见比分与时间"
+ },
+ "possession": "HOU（红白球衣球员左下持球推进，球在画面左下区域，向右上移动）",
+ "formation": "offense: transition_early；defense: man（三名球员紧贴对位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），黑卷发，左膝微屈持球突破，身体前倾对抗防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），正面贴身封堵HOU_7，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），位于HOU_7后方偏右，右臂前伸似准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#11欧文或#2莱夫利），背对镜头快速回追"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣另一球员（仅见背影+短发），位于画面中后场左侧，朝前场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_17外弹路径未被封堵|unknown",
+   "gravity_hint": "HOU_7持球吸引双人注意力（HOU_17与DAL_32均聚焦其动作）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球强突内线，DAL_32正面贴防，HOU_17跟进准备分球或二次进攻",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者站位，HOU_7独立运球突破，非挡拆发起",
+  "counterfactual": "若HOU_17提前外弹至右翼，可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

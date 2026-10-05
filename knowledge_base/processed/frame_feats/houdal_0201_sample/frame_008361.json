@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008361.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:49",
+  "shot_clock": 18,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节 5:49，进攻时间18秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（左翼持球推进，蓝衣23号疑似马绍尔持球向弧顶移动）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "DAL_23",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣23号（马绍尔，实穿13号但画面模糊暂标23号）持球于左翼，面向弧顶"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文位于弧顶，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔在右翼三分线外站位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京在高位协防，面对DAL 11号"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯在三秒区边缘站位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯在左肘低位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在后场回追"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特在右底角三分线外"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_23"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7与右翼HOU_12之间有开阔空间；左翼持球人前方通道开放",
+   "gravity_hint": "DAL_11（欧文）吸引HOU_28协防，形成局部双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_23",
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "DAL持球从左翼发起快攻过渡，欧文弧顶接应，申京提前协防形成局部2v1压力",
+  "alternatives": [
+   {
+    "option": "isolation_on_DAL_23",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余18秒且球在边线推进，无落位阵型，属典型early transition阶段",
+  "counterfactual": "若申京未协防，则欧文可直接切入或分底角空位杜兰特"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

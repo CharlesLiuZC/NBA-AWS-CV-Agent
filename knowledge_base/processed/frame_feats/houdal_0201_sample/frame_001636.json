@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001636.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:42",
+  "shot_clock": 10,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 20，第1节剩余2:42，进攻时间10秒；画面为实时比赛直播（CCTV5+ESPN标识），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣球员#0持球推进中，球在空中刚出手/被干扰，但进攻方为DAL，因红衣#7未持球且防守姿态）",
+ "formation": "offense: motion；defense: man；DAL三名球员围拢篮下形成局部多打少，HOU采用人盯人紧逼，无明显区域联防迹象",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼站立观察，未参与当前争抢"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信），篮下起跳封盖，双臂张开，正对持球者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），高位持球突破，被HOU #7与另一红衣球员夹击"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信），篮下协防，左臂前伸干扰传球路线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（置信），左翼空切后回撤，处于弱侧等待"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（置信），弧顶回追，双手张开准备补位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码（疑似#2莱夫利），从底线切入篮下，与HOU #28对抗"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯？号码可见但身份存疑），左底角持球待发，非当前攻防核心"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "DAL右翼#0开阔，但未及时接应；HOU篮下拥挤",
+   "gravity_hint": "HOU #7杜兰特吸走两人防守（#28+另一红衣）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL #32高位持球发起挡拆，HOU #7与#28双人包夹致其被迫分球或强投，球在空中受扰",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "transition",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球者位于高位且有队友切入路径，符合挡拆启动特征；防守方双人收缩印证掩护发生",
+  "counterfactual": "若HOU未双人夹击，DAL #32可直接中距离出手或分至右翼空位#0"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

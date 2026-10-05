@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004347.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:03，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员背身持球面向篮筐，身后有红衣防守者，推进方向朝前场）",
+ "formation": "offense: isolation；defense: man（独行侠球员低位背身单打，火箭1人贴身紧防，无协防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "背身持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），浅棕发，背对镜头持球于左肘低位，右臂护球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），金发侧脸可见，左手搭在DAL_32肩部施压，贴身防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，黑人球员，位于申京身后偏右，双手叉腰站位"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣后背部分可见，短发，正向底线移动"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "观众席前排女性裁判/工作人员背影，深色马尾，非球员，但画面中唯一清晰侧影；按规则不计入players，此处误列，应剔除——修正：实际可见球员共4人，第5人为画面右下角仅露后脑勺的HOU球员，无法辨识号码，标为out_4"
+  },
+  {
+   "id": "out_4",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣后脑勺可见，扎马尾，位于画面右下角，仅头部轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无HOU球员补位",
+   "gravity_hint": "DAL_32吸引HOU_28单人紧贴，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在左肘低位背身持球，HOU_28贴身单防，尚未启动转身或投篮动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "post_up_finish",
+    "probability": 0.6
+   }
+  ],
+  "why": "无掩护者靠近，防守为单人盯防，符合低位单打特征",
+  "counterfactual": "若HOU换防或协防，则可能转为double team post或传球机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

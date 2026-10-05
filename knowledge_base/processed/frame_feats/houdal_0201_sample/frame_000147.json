@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000147.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:07",
+  "shot_clock": 14,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节剩余11:07，进攻时间14秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位发起战术，DAL四人落位半场人盯人防守",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）持球于右肘高位，面对DAL#8贴身防守"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码不符；实际应为DAL#8——查表无DAL#8，疑为out_1；但画面中该球员穿蓝深球衣、背号8，与HOU泰特同号冲突；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（号码清晰但未列于DAL官方表，暂标out_1），位于篮下左侧，举手干扰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站左翼三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于右翼，面向持球人，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右底角，空位等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站弧顶偏左，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）从弱侧向篮下切入，被DAL#25与另一人夹击"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#1开阔，左翼HOU#7亦有空间",
+   "gravity_hint": "HOU#10持球吸引DAL#8+内线协防，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在右肘高位持球，HOU#28顺下形成挡拆后切入，DAL双人包夹导致传球受阻",
+  "alternatives": [
+   {
+    "option": "HOU#10直接中距离跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#10分球右底角HOU#1三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人高位发起，顺下者已启动且防守收缩，符合挡拆后分球逻辑",
+  "counterfactual": "若DAL不夹击HOU#28，则其可轻松接球上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

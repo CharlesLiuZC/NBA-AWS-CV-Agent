@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003549.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:07",
+  "shot_clock": 16,
+  "score": "HOU 44-41 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 41，HOU 44，2nd节5:07，16秒进攻时间；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球于罚球线附近，面向篮筐，队友掩护中）",
+ "formation": "offense: horns / low_post_set；defense: man（HOU双人高位策应，DAL外线紧贴+内线协防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，罚球线右侧持球，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正面贴防HOU#10，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于三秒区左侧，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下站位，盯防申京"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼45度空位等待"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，右翼回撤，未参与当前对位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#17伊森），弧顶移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#25华盛顿），后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#1开阔，右翼DAL#11未贴身",
+   "gravity_hint": "HOU#10持球吸引DAL#32+弱侧协防倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在罚球线持球，HOU#28从弱侧顺下形成挡拆配合雏形，DAL#32单防+内线协防准备",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+顺下路径清晰，符合horns衍生的pick_and_roll启动特征",
+  "counterfactual": "若HOU#10选择直接突破，则可能触发DAL内线收缩+换防，形成2v2"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

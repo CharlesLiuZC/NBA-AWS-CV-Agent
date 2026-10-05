@@ -1,0 +1,142 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007139.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:04",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余0.4秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队10号空中出手，球在篮筐上方，进攻方为HOU）",
+ "formation": "offense: low_post_set（多人挤禁区争抢篮板/补篮）；defense: man（贴身防守为主，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球上篮/补篮",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯腾空起跳，右手举球向篮筐方向出手，位于篮下中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利跳起封盖，左臂伸展，正对HOU_10出手点"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京背身顶防DAL球员，位于篮下左侧"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#15谢泼德站立于罚球线延伸区，观察篮下"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（号码存疑，HOU无此号，暂标out_1）站右翼，头戴白色发带，面向篮下"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（DAL无9号，实为#0克里斯蒂？但画面中为9号；按纪律认不出→out_2）→ out_2，深蓝球衣#9，头戴白色发带，与HOU_20对位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，位于HOU_10身后，双手举高准备抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森站在左侧三分线外，面向篮下"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣倒地球员（疑似#13马绍尔），位于左底角地板，已失去参与"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20与DAL_9之间有微小空档，但时间不足无法传导|unknown",
+   "gravity_hint": "HOU_10吸引至少3人包夹（DAL_2、out_1及另一深蓝球员）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在终场前0.4秒强起补篮，DAL_2与另一防守者封盖，球尚未入网，多人卡位准备抢板",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset（若球出界或犯规）",
+    "probability": 0.3
+   },
+   {
+    "option": "transition_defense（若抢到板后快速推进）",
+    "probability": 0.2
+   }
+  ],
+  "why": "比赛还剩0.4秒，进攻方最后一攻，选择篮下强打而非三分，符合时间压力下优先保证命中率逻辑",
+  "counterfactual": "若HOU_10选择分球右翼空位HOU_20，则可能获得压哨三分机会，但传球路径被DAL_9预判封堵风险高"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001936.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:47.9",
+  "shot_clock": 15,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第一节剩余 47.9 秒，进攻时间 15 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球推进至右翼三分线外）",
+ "formation": "offense: motion；defense: man（HOU 20号右翼持球，队友分散站位，DAL 多人贴身盯防，无明显挡拆发起）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣20号（HOU）右翼持球，面对DAL 30号贴防，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣30号（DAL）紧贴HOU 20号，左臂伸展干扰持球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣2号（HOU）位于左底角，空位等待接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣16号（DAL）站在高位肘区，面向篮筐，手臂举起防传"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号（HOU）站右底角三分线外，双手张开准备接球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣31号（DAL）在三秒区内站位，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣28号（HOU）位于后场左侧，面向前场回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（DAL）在左翼移动，未被紧密盯防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU 2号左底角、1号右底角开阔；DAL 防守重心压向右翼持球人",
+   "gravity_hint": "HOU 20号吸引DAL 30号+16号部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_2",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU 20号右翼持球单打，面对DAL 30号紧逼防守，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "传左底角HOU 2号三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破中路吸引协防后分球",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于半场阵地战，无掩护发起迹象，防守为一对一紧逼，符合单打特征",
+  "counterfactual": "若DAL 16号提前协防，则HOU 20号可能被迫分球至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

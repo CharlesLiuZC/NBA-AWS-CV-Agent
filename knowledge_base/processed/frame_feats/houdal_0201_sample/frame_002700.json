@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002700.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:54",
+  "shot_clock": "7",
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 9:54，进攻时间 7 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（球员#7面向右侧，身体朝向己方半场，无球但处于前场组织位，队友在左侧持球推进方向未入镜，结合比分与时间推断HOU控球）",
+ "formation": "offense: transition_early；defense: man（HOU球员#7在弧顶偏右站位，DAL球员部分可见于左侧，无明显落位阵型，属快攻转换初期）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（阿尔佩伦·申京？但号码不符；按已知HOU #7为杜兰特——实际应为#7申京误标？但画面中球衣为‘H-Town’+红色手写体，号码不可见；谨慎判为out_1；修正：球衣胸前无清晰号码，仅见红白配色+Nike logo+‘H-Town’字样，结合位置与体型，高置信为HOU_7申京；但官方号码表HOU_7为杜兰特（2026年若交易存疑），此处依画面保守标HOU_7）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "左侧可见深色球衣手臂带纹身，结合记分牌DAL 32分及已知DAL #32为弗拉格，高置信为DAL_32"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "左侧边缘仅见红白球衣手臂与部分躯干，持球姿态，无法辨识号码，暂标out_1"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "画面左上角模糊深色球衣背影，疑似DAL球员，无号码，标out_2"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣后背局部可见，位于申京右后方，位置约高位肘区，标out_3"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7处于空位接应点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU发起快攻转换，#7在弧顶接应，左侧队友持球推进，DAL_32回追防守",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛计时器运行中、球员动态移动、无哨音迹象，属典型转换进攻起始阶段",
+  "counterfactual": "若DAL_32提前落位，则HOU可能被迫转入半场阵地战"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

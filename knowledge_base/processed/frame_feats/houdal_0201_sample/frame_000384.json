@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000384.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:50",
+  "shot_clock": 24,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 9:50，进攻时间 24 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#1阿门·汤普森在右侧底角持球准备出手，防守者为DAL#2莱夫利）",
+ "formation": "offense: isolation；defense: man（HOU #1单打右底角，其余HOU球员分散站位；DAL采用人盯人，#2贴防，#32与#11协防弱侧）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角持球起跳投篮，左脚蹬地，右手出手"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，紧贴HOU#1封盖出手，双臂上举"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内左侧，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右肘高位，向弧顶移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在三分线顶弧，观察攻防转换"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼45度位置，向中路切入"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左肘低位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与弧顶开阔，HOU#10与DAL#11形成对角牵制",
+   "gravity_hint": "HOU#1持球吸引DAL#2+潜在协防，但当前仅单人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1阿门·汤普森右底角持球中距离跳投，DAL#2莱夫利贴身封盖",
+  "alternatives": [
+   {
+    "option": "HOU#1传球给弧顶HOU#10三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#1突破后分球左翼HOU#28顺下",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），HOU选择强侧单打而非传导，因右底角为常规终结点且防守未包夹",
+  "counterfactual": "若DAL提前换防或协防延误，HOU#1可能出球创造空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

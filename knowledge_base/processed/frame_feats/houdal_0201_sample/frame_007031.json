@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007031.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "54.3",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余54.3秒，进攻时间14秒；画面右上角直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球推进至左翼，队友在弧顶与右侧三分线接应）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL外线一对一盯防，内线协防未形成包夹）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（杰伦·格林），左翼持球面向弧顶，身体微侧，未启动突破"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），高位肘区站位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），已在三秒区左侧低位卡位，被DAL#2（莱夫利）贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），内线紧贴HOU#28申京，双臂张开护框"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），弧顶回撤，面向持球人HOU#20，保持距离"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右翼三分线外站位，双手举高准备接球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），右底角收缩至罚球线延长线，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，后场左侧快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#10与右底角DAL#25之间有空隙，但持球人未传导；左底角开阔无人",
+   "gravity_hint": "HOU#28申京在篮下吸引DAL#2莱夫利单人强贴，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#20持球于左翼组织，HOU#12高位策应、HOU#28低位要球，DAL执行人盯人，尚未触发挡拆或强突",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (HOU_12 screen for HOU_20)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (HOU_20单打左翼)",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破，高位与低位均有接应点，战术节奏平稳，属典型半场阵地运转阶段",
+  "counterfactual": "若HOU#28提前上提作掩护，则可能触发挡拆并迫使DAL换防或收缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

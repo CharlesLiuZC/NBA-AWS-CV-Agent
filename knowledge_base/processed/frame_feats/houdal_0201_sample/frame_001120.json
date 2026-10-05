@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001120.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:13",
+  "shot_clock": 20,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11，DAL 8，第1节剩余6:13，进攻时间20秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣12号持球于左侧肘区，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man；红白队12号与32号在高位形成双人掩护站位，蓝深队32号贴身防守12号，另一蓝深球员协防内线，属半场阵地战初期布阵",
+ "players": [
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），清晰可见，位于左肘高位持球，面对蓝深#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），正面贴防HOU_12，双手张开，重心低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于罚球线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），位于弧顶偏右，观察局势，未参与当前对抗"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#1阿门·汤普森），右翼三分线外站位，无人紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_12"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1处有空位；油漆区拥挤",
+   "gravity_hint": "HOU_12持球吸引DAL_32+潜在协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_12",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "HOU_12在左肘持球，HOU_28从低位上提作假掩护后顺下，DAL_32单防未换防，属PnR启动阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "12号持球+28号上提形成标准高位挡拆起手式，非纯单打",
+  "counterfactual": "若DAL_32换防，则HOU_28将获得内线错位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

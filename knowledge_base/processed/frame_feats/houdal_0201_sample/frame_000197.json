@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000197.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:42",
+  "shot_clock": "22",
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节剩余10:42，进攻时间22秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进，方向朝HOU半场左侧）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻退防/追防态势，无明显阵型）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），左翼快速前插，未持球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），中线附近持球向前运球，面向HOU篮筐"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？误——实为HOU球员；修正：画面中蓝衣#10应为DAL马绍尔穿13号，但此帧可见蓝衣#10为误标；按视觉：蓝深球衣背号模糊，暂标out_1；但根据号码表，DAL无#10，故判定为HOU_10？矛盾。重判：画面中央偏左蓝衣背号清晰为'10'，但DAL无10号，HOU有#10贾巴里·史密斯（红白），此处为红白球衣#10在防守位——故应为HOU_10；但其位置在己方半场退防，属HOU方。因此：id='HOU_10'）",
+   "note": "经复核：画面中穿红白球衣#10者为HOU贾巴里·史密斯，位于中线后退防；蓝衣无#10，故该球员为HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），中线后方退防，面向对方持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于油漆区左侧，面向球场中央，准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼前插，未持球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），己方半场底线附近回追"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），左底角区域移动，尚未接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU收缩内线留出外线空间",
+   "gravity_hint": "HOU_28在篮下形成内线引力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #2持球快速推进至前场，HOU全员退防，尚未形成组织进攻",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.7
+   },
+   {
+    "option": "set_play_initiation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已过中线且队友分散前插，防守方未落位，符合转换进攻特征",
+  "counterfactual": "若HOU_28提前协防延误，可能迫使DAL_2分球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

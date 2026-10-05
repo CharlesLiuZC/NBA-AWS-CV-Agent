@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003790.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:15，进攻时间 24 秒；画面为实时比赛直播（CCTV5+ESPN标识），非回放终场比分"
+ },
+ "possession": "HOU（#28申京持球准备罚球，属死球后发球阶段，但按规则发球前归属原进攻方，当前为HOU控球权）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位呈罚球线两侧对称站位，无明显战术阵型，属罚球前准备阶段）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球准备罚球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内，双手举球至头顶，准备罚球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在右侧肘区，面向篮筐，双臂张开卡位"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（注：HOU无20号，应为DAL球员误标；实际为DAL_20？但DAL无20号；画面中穿红白20号者实为HOU替补席未上场人员？经核对：该球员为HOU替补席穿训练服20号人员，非场上球员；故修正为out_1）"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，左翼45度站立，双手叉腰观察罚球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左侧低位卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右翼45度站立，双手叉腰"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，位于后场三分线外，面向前场"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "站位等待",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角站立，面向罚球线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#17伊森或#8泰特），位于篮下左侧，背身卡位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右底角及45度区域开阔，无紧密协防",
+   "gravity_hint": "无明显引力点，双方均未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "申京执行罚球前准备动作，双方球员在罚球线两侧站位卡位，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "technical_free_throw",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示比赛进行中且有进攻时间，但球员站位与裁判位置表明为罚球前死球状态，非技术犯规或争球",
+  "counterfactual": "若申京罚失，将进入争抢篮板阶段，可能触发快攻转换"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

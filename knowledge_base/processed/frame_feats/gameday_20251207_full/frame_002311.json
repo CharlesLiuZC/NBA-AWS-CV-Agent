@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002311.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:12",
+  "shot_clock": 16,
+  "score": "HOU 55-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 55（红底白字）、DAL 48（蓝底白字），右下角标注 '3rd' 与 '9:12'，符合实时比赛画面；回放横幅文字为历史数据（PHX 98 @ HOU 117），不计入当前比分"
+ },
+ "possession": "HOU（#7持球于左翼高位，面向篮筐推进）",
+ "formation": "offense: horns / isolation setup；defense: man with drop coverage on paint (DAL #2 and #13 near basket, #7 and #11 on ball-handler and wing)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左肘高位持球，面对DAL #7（鲍威尔）贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）紧贴HOU #7，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站左翼45度，面向内线，未被盯防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）蹲守篮下，双臂展开，注视持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于右底角，面向球场中央，双手叉腰观察"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）刚过中线，背对镜头向己方半场移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文）站右翼，侧身观察持球人，未参与当前防守"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU #10开阔，右翼DAL #11空位但未接应；油漆区拥挤",
+   "gravity_hint": "HOU #7吸引双人注意（DAL #7+潜在协防者），但实际仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在左肘高位持球单打DAL #7，队友拉开，无掩护，准备突破或中距离出手",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU #10空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "假动作后急停跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充足（16秒），阵型拉开，持球人处于经典单打位置，防守为1v1+弱侧收缩",
+  "counterfactual": "若DAL #2提前上抢，则HOU #7可分球至左翼HOU #10形成wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

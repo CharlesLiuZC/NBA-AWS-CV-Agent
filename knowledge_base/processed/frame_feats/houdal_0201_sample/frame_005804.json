@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005804.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:27",
+  "shot_clock": 24,
+  "score": "HOU 76-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 76，DAL 64；第3节剩余6:27，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "HOU（裁判将球交给HOU球员#1阿门·汤普森准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man，双方球员在罚球线附近站位等待发球",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球准备发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右侧边线持球，面向球场"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动接应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，罚球线右侧高位站立"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下左侧背身站位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，罚球线左下方盯防申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右侧底角站立"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，左侧45度角站立"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，中圈弧顶位置"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与高位开阔，HOU_10与HOU_1形成双侧牵制点",
+   "gravity_hint": "HOU_28申京在油漆区吸引DAL_32贴身防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "裁判交球给HOU #1阿门·汤普森于右侧边线准备发球，双方进入死球重置阶段",
+  "alternatives": [
+   {
+    "option": "quick inbounds to high post for pick-and-roll",
+    "probability": 0.4
+   },
+   {
+    "option": "delayed entry to wing for isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球人位于边线且防守未紧逼，进攻方有充足时间组织，典型死球重置场景",
+  "counterfactual": "若DAL提前包夹发球人，则可能造成5秒违例或抢断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

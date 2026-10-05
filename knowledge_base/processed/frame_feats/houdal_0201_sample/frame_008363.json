@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008363.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:48",
+  "shot_clock": 17,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节 5:48，进攻时间17秒；画面右上角直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号持球于弧顶左侧，向右侧推进）",
+ "formation": "offense: horns；defense: man；白队1号在弧顶持球，28号与17号分别站左右高位形成horns站位，蓝队31号、16号、0号三人贴身盯防，7号回缩护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森）持球于三分线外弧顶偏左，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京）站左肘高位，面向持球人，未被紧贴"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号（伊森）位于右翼45度，向底角移动中"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣31号（考德威尔-马丁）贴防HOU_28，双臂张开"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣16号（考德威尔-马丁？疑为重复；实际应为#16考德威尔-马丁已列，此处可能为#0克里斯蒂）——修正：蓝球衣0号（克里斯蒂）在罚球线附近协防，面向持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣0号（克里斯蒂）站左肘低位，封堵HOU_1突破路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣7号（鲍威尔）蹲守篮下，双手举高准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（杜兰特）位于左翼三分线外，空切路线被蓝队13号（马绍尔）跟随"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣13号（马绍尔）贴防HOU_7，侧身卡位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与左翼HOU_7形成双侧拉开空间，油漆区相对开阔",
+   "gravity_hint": "HOU_1持球吸引DAL_0与DAL_31两人注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在horns站位下持球观察，DAL采用人盯人防守，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to HOU_17",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于horns高位，两名队友分居两侧 elbow，符合horns战术起手式，防守未换防亦未收缩",
+  "counterfactual": "若HOU_28提前下顺，则可能转为low_post_set或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

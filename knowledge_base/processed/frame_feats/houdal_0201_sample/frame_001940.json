@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001940.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:45.9",
+  "shot_clock": 13,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第1节剩余45.9秒，进攻时间13秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球推进右翼，向弧顶转移）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防阵型）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#13马绍尔，右翼持球面向弧顶，身体前倾准备传球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#30卡佩拉，高位协防，双臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#25P.J.华盛顿，弧顶空切至罚球线附近接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白球衣#28申京，篮下站位，背对镜头，双手举高准备干扰"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#7鲍威尔，左翼外线拉开空间，面向篮筐移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白球衣#1阿门·汤普森，左底角回撤，侧身观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣（号码模糊，疑似#2莱夫利），低位为#13做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼持球人开阔，左底角HOU_1空位；弧顶HOU_30协防造成中路压缩",
+   "gravity_hint": "HOU_28在篮下形成内线引力，吸引DAL两名球员注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_30",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#13右翼持球推进，HOU双人高位协防，进攻尚未进入落位阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫挡拆，队友仍在跑位阶段，符合快攻转阵地初期特征",
+  "counterfactual": "若HOU_30不协防而沉退，则DAL_13可直接突破或分底角HOU_1空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

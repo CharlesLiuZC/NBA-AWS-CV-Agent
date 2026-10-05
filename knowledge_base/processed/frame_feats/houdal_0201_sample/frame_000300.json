@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000300.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 24,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第一节 10:15，24 秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（#1 阿门·汤普森在罚球线持球准备投篮，无明显推进动作，属set_play起始）",
+ "formation": "offense: horns；defense: man（HOU #1 在弧顶持球，两侧有队友站位形成horns结构；DAL球员一对一盯防，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于三分线内一步弧顶，双手举球准备投篮，无防守紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼侧身面向持球人，手臂张开施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角三分线外站位，未被盯防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼后撤步站位，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位移动中，背对篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（疑似#10贾巴里·史密斯），后场左侧模糊可见，正回撤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#17伊森开阔，左翼#7杜兰特空切路线潜在",
+   "gravity_hint": "HOU_1持球未吸引双人，防守为单人盯防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU #1在horns阵型下于弧顶持球，准备出手三分，防守为单人盯防，空间良好",
+  "alternatives": [
+   {
+    "option": "传球右底角#17伊森三分",
+    "probability": 0.6
+   },
+   {
+    "option": "突破至罚球线假投真传",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶持球+两侧站位符合horns标准起手式，防守未收缩，持球人有充足出手时间",
+  "counterfactual": "若DAL采用drop coverage，#13马绍尔会提前下线，压缩持球人出手空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

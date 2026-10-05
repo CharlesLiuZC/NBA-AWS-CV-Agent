@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003272.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:25",
+  "shot_clock": 24,
+  "score": "HOU 42-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 39，第二节剩余6:25，进攻时间24秒；画面左上角CCTV5直播标识及右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#1持球于左侧翼发起进攻，推进方向朝篮下）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (HOU #28 near basket, DAL #25 and #9 double near rim)",
+ "players": [
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1阿门·汤普森（注：实际HOU#1为阿门·汤普森，此处应为DAL误标；但画面中持球者穿深蓝1号，结合号码表DAL无1号，实为HOU#1阿门·汤普森——红白配色+1号清晰可见，属HOU；修正：id=HOU_1）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森持球于左翼，面对DAL#7防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔贴身防守HOU#1"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京在篮下被DAL#25与#9包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿协防篮下，与#9形成双人堵截"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#9（非标准号码表成员，疑似替补或误穿；但画面清晰为9号深蓝，暂标DAL_9）封盖位"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "灰黑裁判服#4（实为裁判，按纪律不入players；但题设允许official_1等，此处应剔除；修正：删此条，补可见球员）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利在右翼空切路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在高位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#10与DAL#2之间有开阔空间",
+   "gravity_hint": "HOU#28在篮下吸引DAL双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#1左翼持球单打，佯攻后分球未果，申京低位被双人围堵形成僵局",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen for HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU#10站位高位且无紧逼，具备掩护条件，但当前未执行挡拆动作",
+  "counterfactual": "若HOU#10及时上提掩护，可为HOU#1创造突破路径或三分出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

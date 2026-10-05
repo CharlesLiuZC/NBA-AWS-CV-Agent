@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002049.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，1st节剩余37.0秒，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7杜兰特持球站右侧三分线外，面向篮筐，队友在弧顶与左侧翼，独行侠球员退防未完全落位）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，#10史密斯JR在弧顶，#2在左肘区；DAL三名球员呈人盯人站位，#32弗拉格在左翼，#13马绍尔在底角附近，另一蓝衣球员在右侧低位卡位）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站立于右侧三分线外，双手叉腰观察防守，无明显运球动作"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯JR，背对镜头位于弧顶，左臂有纹身，面向右侧"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京，背对镜头，位于左肘高位，正转身面向篮下",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，头戴白色发带，左手叉腰，面向HOU#7，处于防守姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（实穿13号），侧身站立于左底角附近，注视场上局势"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU#7无人紧贴；左翼HOU#2与DAL#32对位较近，但中路空档明显",
+   "gravity_hint": "HOU#7吸引至少一名防守者（DAL#32），但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在右翼持球观察，尚未启动突破或传球，进攻节奏缓慢，属半场阵地战初期单打试探",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #10 screening for #7",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to #2 at elbow for mid-range",
+    "probability": 0.25
+   }
+  ],
+  "why": "HOU双高位站位（#10、#2）为#7创造单打空间，防守未协防，符合单打起手阶段特征",
+  "counterfactual": "若DAL提前换防或收缩，HOU可能转为挡拆或转移至弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

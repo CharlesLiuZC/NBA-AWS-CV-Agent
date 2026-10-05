@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004004.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:57",
+  "shot_clock": 24,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 2:57，进攻时间 24 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（#25持球于左翼推进，面向篮筐）",
+ "formation": "offense: motion；defense: man；独行侠左侧发起挡拆配合，申京（HOU_28）在罚球线附近协防，范弗里特（HOU_5）倒地未完全起身，火箭呈人盯人阵型但局部换防滞后",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，左翼持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，罚球线高位侧身封堵路线，双臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，弧顶向右侧45度移动，未接球"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #5 范弗里特，倒地后撑手欲起，位于油漆区左侧"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（非标准号码表内，疑似误标或临时号；实际应为伊森#17或泰特#8，但球衣清晰显示20），右翼空切至三分线外"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #21 加福德，低位卡位，背对申京做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣，背号模糊，位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20开阔，左底角无人占据",
+   "gravity_hint": "DAL_25吸引申京与范弗里特两人注意，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "P.J.华盛顿（#25）持球于左翼，加福德（#21）上前作无球掩护，申京被迫收缩，范弗里特倒地延误补防，形成突破空间",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_20空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "掩护完成且防守出现错位，持球人有一步突破机会，但申京已封堵篮下路径，故更倾向中距离出手",
+  "counterfactual": "若范弗里特未倒地，可及时轮转封堵突破路线，迫使传球或强投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

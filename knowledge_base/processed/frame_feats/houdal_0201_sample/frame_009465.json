@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009465.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:37",
+  "shot_clock": 24,
+  "score": "HOU 105-100 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 100，第4节剩余2:37，进攻时间24秒；回放横幅标注‘独行侠—火箭’但非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#0持球于罚球线附近，准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球线区域站位密集，裁判居中，属死球后发球前准备阶段",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在右侧高位肘区，面向篮筐，双手自然下垂"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外站立，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于篮下油漆区左侧，背对镜头，双臂张开"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，站在罚球线顶弧，双手持球，面向HOU防守阵型"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左低位肘区，侧身面向克里斯蒂，准备做挡拆"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，左翼三分线外，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左底角站立，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左翼DAL_25形成两侧拉开空间点",
+   "gravity_hint": "HOU_28申京在篮下形成内线引力，但当前无双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "裁判将球交给DAL_0于罚球线顶弧准备发界外球，双方完成站位，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "horns set with screen from DAL_2",
+    "probability": 0.6
+   },
+   {
+    "option": "quick pass至右翼HOU_1空切",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球点位于顶弧，两名内线球员（HOU_28、DAL_2）分别占据高低位，符合horns初始站位特征",
+  "counterfactual": "若HOU提前夹击DAL_0，则可能迫使回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

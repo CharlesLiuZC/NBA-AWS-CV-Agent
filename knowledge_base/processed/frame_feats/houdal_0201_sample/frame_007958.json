@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007958.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:22",
+  "shot_clock": 15,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 94 - DAL 85，第4节 7:22，进攻时间15秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#17伊森在罚球线附近持球，面向篮筐，队友站位准备掩护/外弹）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL四人低位落位，一人盯防持球者，整体为一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，罚球线右侧高位持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#00（实为#00？但HOU无00号；画面中为白球衣背号00，疑为误标或客队穿错；按可见号码记为HOU_00），位于油漆区左侧弯腰卡位"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（应为HOU卡佩拉？但HOU穿白，此人为深蓝+30号→实为DAL球员？查证：DAL无30号；画面中该球员为深蓝球衣30号，站立于右侧高位，疑似镜头反光误读；保守记为out_1）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右翼三分线外移动，未接球"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左翼回撤至三分线内一步"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于篮下左侧，背身准备要球"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00克里斯蒂，弧顶位置移动"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左底角三分线外站定"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_12与DAL_13之间有空档",
+   "gravity_hint": "HOU_17持球吸引DAL_30（实为DAL_16？）与中锋协防倾向，但当前未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在horns站位下持球观察，申京顺下，亚当斯外弹，准备挡拆或突分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for HOU_17",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球者未启动突破，典型horns起手，后续大概率触发挡拆",
+  "counterfactual": "若DAL收缩内线，则HOU_12将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

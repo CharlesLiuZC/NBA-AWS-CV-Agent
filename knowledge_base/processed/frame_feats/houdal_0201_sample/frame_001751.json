@@ -1,0 +1,101 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001751.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余1:57，进攻时间17秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（画面中DAL球员32号坐板凳，但记分牌显示DAL刚得分，且无HOU持球迹象；结合比赛逻辑，HOU刚投失/失误，DAL获球权准备发球）",
+ "formation": "offense: unknown；defense: unknown（画面为暂停/死球间隙，球员坐板凳席，无场上阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "bench",
+   "action": "sitting",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣32号（弗拉格），浅棕发，坐板凳，双手握拳，表情专注"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "bench",
+   "action": "sitting",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝色长袖训练服球员，戴白头带，留小胡子，坐右侧，号码被遮挡（疑似#0克里斯蒂或#13马绍尔）"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "bench",
+   "action": "sitting",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红色外套观众侧一人，仅见左臂与部分躯干，非球员，但左侧座椅印有火箭logo，暂标为out_1（实际应为观众，但按规则若无法确认球员身份则标out_x）"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "bench",
+   "action": "sitting",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣长发球员背对镜头坐中间，球衣不可见，无法识别号码与队伍"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "bench",
+   "action": "sitting",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "穿牛仔外套女性观众坐DAL_32后方，非球员，但因画面中仅5人可见且含疑似球员，保留为out_3（严格按规则：非球员不进players；此处修正：仅列可辨认为球员者）"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "unknown",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛暂停间隙，双方球员坐板凳席，记分牌显示第一节1:57，DAL领先1分",
+  "alternatives": [
+   {
+    "option": "timeout",
+    "probability": 0.6
+   },
+   {
+    "option": "foul stoppage",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌有shot clock 17且game clock未归零，球员静坐无动作，符合死球暂停特征",
+  "counterfactual": "若为活球，32号应站立或移动，而非握拳静坐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

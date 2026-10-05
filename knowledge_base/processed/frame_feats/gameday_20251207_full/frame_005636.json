@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005636.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:02",
+  "shot_clock": 13,
+  "score": "HOU 39-36 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 39（红底白字）、DAL 36（蓝底白字），右下角标注 '2nd' 与 '8:02'，符合第二节比赛时间；回放横幅文字为历史比分（POR 116 @ DET 122），非当前场次，已忽略"
+ },
+ "possession": "HOU（红衣28号持球推进至弧顶左侧）",
+ "formation": "offense: motion / defense: man；进攻方多点无球跑动牵制，防守方一对一盯人为主，无明显联防或换防信号",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）持球于弧顶偏左位置，面对蓝衣防守者，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣3号（马绍尔）贴身防守HOU_28，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于左翼45度，面向篮筐移动中，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔？但号码冲突，疑为另一人；实际应为DAL_13马绍尔已在elbow_high，此人为out_1）→ 改为 out_1：深蓝球衣无清晰号码者在油漆区卡位，疑似内线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站右翼三分线外，举手要球姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）位于左肘低位，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣8号（泰特）在后场中线附近跟进，双手张开准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "sideline",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格）沿边线回追，背对镜头，号码可见"
+  },
+  {
+   "id": "official_91",
+   "team": "unknown",
+   "zone": "top",
+   "action": "monitoring",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判91号背对镜头立于三分线外，灰色上衣黑裤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与左翼HOU_7形成双侧空间点，油漆区相对开阔",
+   "gravity_hint": "HOU_28持球吸引DAL_3与潜在协防者，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球于弧顶组织，HOU_7左翼切出、HOU_10右翼拉开，DAL执行人盯人，暂无掩护发起",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未启动突破或呼叫挡拆，队友呈分散站位跑动，属典型半场阵地运动战初期",
+  "counterfactual": "若HOU_10向内线空切而非外弹，则可能触发HOU_28分球顺下"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

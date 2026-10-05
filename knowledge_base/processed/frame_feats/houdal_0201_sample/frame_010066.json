@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010066.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:22",
+  "shot_clock": "unknown",
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 109 - DAL 107，第4节剩余22.0秒；回放横幅提及‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: motion；defense: switch_heavy（红衣7号、17号、10号三人围堵右翼持球人，12号亚当斯在罚球线附近协防）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），右翼持球，面对红衣7号防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（号码清晰），贴身防守DAL_13，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森（号码清晰），位于右侧肘区，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（号码清晰），站在油漆区左侧边缘"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯（号码清晰），位于罚球线与篮下之间，面向持球侧"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣3号（疑似克里斯蒂，号码模糊但位置与队服匹配），弧顶空切路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），左底角三分线外站位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨），右底角站立，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_28与弧顶DAL_3形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_7紧贴DAL_13形成强引力，吸引HOU_17协防倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "DAL_3"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_13在右翼持球面对HOU_7单防，HOU_17与HOU_12形成二重协防态势，进攻时间剩余约22秒，非快攻阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友站位分散无挡拆迹象，属典型低位单打起手",
+  "counterfactual": "若HOU_17提前换防至DAL_3，则右翼空间将更开阔，可能触发三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

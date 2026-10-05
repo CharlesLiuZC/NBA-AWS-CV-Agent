@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002114.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "23.9",
+  "shot_clock": 10,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 28，第一节剩余 23.9 秒，进攻时间 10 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白球衣10号贾巴里·史密斯持球于右翼，正向弧顶推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护启动，DAL16号与34号贴身盯防持球人与切入者）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右翼持球，面对DAL16号贴防，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，弧顶空切至罚球线，未被紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京，低位接应，被DAL34号与16号双人包夹"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，高位协防申京，左臂伸展封堵传球路线"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#34阿尔达马，篮下顶申京，双脚站位防转身"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（号码可见但不在标准名单，置信低），左翼回撤，未参与当前攻防"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（马绍尔实际穿13号，此为另一人；画面中蓝衣10号清晰可见），右底角空位等待传导"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_1弧顶、DAL_10右底角开阔",
+   "gravity_hint": "HOU_28申京吸走两人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10持球发起高位挡拆，申京上提掩护后顺下，被DAL双人夹击，球尚未传出",
+  "alternatives": [
+   {
+    "option": "isolation_on_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京高位掩护后立即顺下形成双人吸引，符合PnR典型结构；持球人未突入而是观察，属set play阶段",
+  "counterfactual": "若申京未顺下而外弹，HOU_10可直接三分出手，空间更优"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

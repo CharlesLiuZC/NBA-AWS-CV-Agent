@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007351.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:07",
+  "shot_clock": 17,
+  "score": "HOU 82-61 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 82（红底白字），DAL 61（蓝底白字），当前为第3节，比赛剩余1:07，进攻时限17秒；横幅广告‘StateFarm WITH THE ASSIST’为场边LED，非实时比分"
+ },
+ "possession": "HOU（红衣球员#0持球于左翼，面向弧顶推进）",
+ "formation": "offense: motion / low_post_set；defense: man（红衣#32在罚球线附近策应，蓝衣#3紧贴防守；蓝衣#91在底线协防，其余蓝衣球员呈人盯人站位）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂？但HOU无0号；更可能为DAL 0号克里斯蒂误穿红衣？矛盾→按画面：红衣0号持球，置信低，标out_1+红衣0号左翼持球）"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#32（贾巴里·史密斯）位于罚球线左侧高位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔）正对HOU #32施压，身体前倾防守姿态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右翼三分线外，空位等待传球"
+  },
+  {
+   "id": "DAL_91",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#91（裁判？但号码91非NBA球员；实为场边工作人员/替补席人员，zone=bench/sideline；因非球员，不列入players；修正：可见球员中无91号球员，该人为场边穿灰黑背心91号工作人员，故不进players）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在油漆区左侧卡位，面对HOU #28（申京）潜在顺下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）从低位向罚球线移动，被DAL #32贴身防守"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于后场中线附近回追，未参与当前攻防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左底角三分线外空切路线准备"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #7与左底角HOU #1形成双空间点，弧顶开阔",
+   "gravity_hint": "HOU #28在低位吸引DAL #32与潜在协防者，构成引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_0",
+   "HOU_28",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #0持球左翼发起挡拆配合，HOU #28上提掩护后顺下，HOU #7外弹牵制，DAL采用人盯人+局部夹击应对",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_0",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll HOU_0-HOU_28",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未立即突破，掩护者已启动顺下轨迹，且防守方未换防，符合挡拆初期特征",
+  "counterfactual": "若DAL #3选择换防而非绕过掩护，则HOU #28将获得篮下空接机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

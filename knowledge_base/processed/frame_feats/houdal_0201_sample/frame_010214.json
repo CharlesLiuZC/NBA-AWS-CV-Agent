@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010214.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:52",
+  "shot_clock": 14,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，第1节 7:52，进攻时间14秒；回放横幅为终场比分（HOU 111-107 DAL），但本帧按实时记分牌判读"
+ },
+ "possession": "HOU（白球衣25号持球在罚球线附近，正被DAL多人围防，推进方向朝篮下）",
+ "formation": "offense: low_post_set（HOU 25号低位要球，28号申京在弱侧底角，7号杜兰特在高位策应）；defense: man（DAL全员一对一盯人，25号被双人包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（确认号码+颜色），位于高位肘区，面向篮筐观察局势"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（确认号码+颜色），位于右侧底角，准备接应"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#25（实为贾巴里·史密斯？但画面中该球员穿25号白球衣，HOU无25号常规球员；结合号码表，HOU无25号，疑为DAL球员误穿或镜头错位；但根据球衣颜色+位置+对抗对象，判定为HOU临时25号？→保守标out_1）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿（确认号码+颜色），贴身防守HOU持球者"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（确认号码），位于左肘低位，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#17伊森？但伊森属HOU；实际为DAL球员#17（查表DAL无17号），画面中该人穿深蓝17号，坐席旁可见“17”字样，结合HOU替补席穿蓝服——实为HOU替补席人员，非上场球员；故排除。修正：可见另一DAL球员#13马绍尔（深蓝13号）在右侧45度，但画面模糊→标out_2"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#25（号码清晰，但HOU无25号；结合比赛背景，此为HOU新秀谢泼德？但谢泼德穿15号；极可能为转播字幕错误或球员临时换号；按画面仅认颜色+号码+位置：红白25号在篮下持球对抗）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角申京（HOU_28）开阔，无人紧逼",
+   "gravity_hint": "HOU_7杜兰特高位吸引注意，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_25",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 25号低位背身要球后转身强打，被DAL 25号与另一防守者双人包夹，球尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至右底角申京三分",
+    "probability": 0.4
+   },
+   {
+    "option": "高吊给高位杜兰特",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球者陷入包夹，弱侧空间充足，战术意图应为分球而非强投",
+  "counterfactual": "若申京提前外切至45度，可形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

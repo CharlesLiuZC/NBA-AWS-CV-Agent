@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002201.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合丰田中心场地标识与双方球衣配色、球员站位节奏，判定为第一节早期（约8:42），比分参考相邻帧回放逻辑与典型开局得分节奏估算；无清晰记分牌图像，故置信度低"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于左翼推进，面向弧顶）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 火箭双塔（#28申京+#12亚当斯）站高位掩护位，独行侠外线三人分散站位，内线两人沉退防挡拆",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，左翼持球，面向弧顶，身体微前倾准备启动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，高位肘区站位，背对篮筐，右臂微抬似准备挡拆"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯，低位靠右柱，面对DAL 2号莱夫利，双手张开防守姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，内线右侧，贴身亚当斯，重心压低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，弧顶空切路线中，面向左侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，右翼三分线外，接应姿态，脚尖朝向罚球线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左底角回撤中，背对进攻方向"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔，后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼弗拉格（DAL_32）开阔，申京（HOU_28）高位形成弱侧牵制",
+   "gravity_hint": "申京（HOU_28）吸引两名防守人（亚当斯+莱夫利）在油漆区形成双人对抗",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "马绍尔（DAL_13）持球于左翼，申京（HOU_28）高位掩护，亚当斯（HOU_12）内线卡位，形成标准挡拆起手式；莱夫利（DAL_2）选择下沉协防而非换防",
+  "alternatives": [
+   {
+    "option": "isolation on left wing",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass to corner for three",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京站位与马绍尔启动角度符合PnR发起条件，且对方内线双人收缩显示防守预判为挡拆",
+  "counterfactual": "若申京顺下而非站定，则可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

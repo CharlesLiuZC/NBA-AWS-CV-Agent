@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000225.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:28",
+  "shot_clock": 23,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第1节剩余10:28，进攻时间23秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白红球衣10号持球推进过半场，方向朝左翼）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻追防阵型，无明显落位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，持球于中线附近向左翼推进，无人紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于右翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼快速回追，背对镜头，号码可辨"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，高位侧身盯防HOU_10，手臂张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员，左底角站位，背影可见"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，后场中线附近奔跑回防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28与左底角out_1形成双侧拉开空间",
+   "gravity_hint": "HOU_10持球吸引DAL_11紧逼，未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球推进至前场，DAL_11上前施压，其余球员尚未落位，属快攻早期阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者就位，持球人未减速，防守方仍在回追，符合transition特征",
+  "counterfactual": "若HOU_28提前切入，则可能转为fast_break"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

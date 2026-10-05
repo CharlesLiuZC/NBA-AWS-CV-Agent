@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004220.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:25",
+  "shot_clock": 21,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48；第二节剩余1:25，进攻时间21秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于弧顶，向右侧推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位掩护启动，火箭外线紧贴盯人，内线收缩防突破",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），弧顶持球，面对HOU_17防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森（号码清晰），正面贴防DAL_13，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（号码清晰），左肘高位为持球人做无球掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），站在罚球线内一步，面向持球方向准备协防"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号阿门·汤普森？错——实为DAL球员：画面右侧奔跑者穿蓝深1号，应为DAL_1（但HOU有1号阿门，此处为DAL侧，查证：DAL无1号；实际为out_1，因DAL无1号，HOU_1在底角未入镜；此人为蓝深1号，疑似误标，保守标out_1）",
+   "note": "修正：DAL无1号，HOU_1阿门在画面左底角未完全入镜；右侧蓝深1号实为镜头畸变或误判，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号（号码可见但队列不符），右翼快速切入，疑似快下接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（号码清晰），左翼三分线外站位，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（号码清晰），后场回追，位于中线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_out_1切入路径无人补防",
+   "gravity_hint": "HOU_28申京在篮下形成内线引力，吸引DAL_25与DAL_13注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_13持球于弧顶，DAL_25上前做高位挡拆，HOU_17绕掩护追防，申京内线卡位准备协防，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.4
+   }
+  ],
+  "why": "双人高位站位+持球人未突入三秒区，符合horns衍生的pick-and-roll启动阶段",
+  "counterfactual": "若申京提前上提夹击，则可能迫使DAL_13传球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

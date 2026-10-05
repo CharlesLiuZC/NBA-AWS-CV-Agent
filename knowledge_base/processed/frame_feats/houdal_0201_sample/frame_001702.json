@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001702.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:13",
+  "shot_clock": 11,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余2:13，进攻时间11秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#2持球于右翼45度，面对DAL#2防守，正做运球试探）",
+ "formation": "offense: isolation；defense: man（HOU#2单打，其余4人分散站位拉开空间；DAL全员人盯人，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#2（贾巴里·史密斯），右翼持球，面对DAL#2贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），右翼紧贴HOU#2，双臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯？注：冲突，实际应为#10阿门·汤普森——但画面中#10为白红+背号清晰，结合阵容应为阿门·汤普森），左底角站定，未被盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），高位肘区侧身面向篮筐，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#28（申京），位于罚球线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文），弧顶位置回撤，双手下垂，未参与当前防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#25华盛顿），左翼移动中，背影可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#10与弧顶DAL#11区域开阔，尤其左翼三分线外无人",
+   "gravity_hint": "HOU#2持球吸引DAL#2全部注意力，无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2在右翼单打DAL#2，申京顺下牵制，其余球员拉开空间等待突破分球或急停跳投",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若申京上前掩护）",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick（若突破后分左底角HOU#10）",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人孤立单打，无掩护发起动作，防守人一对一紧贴，符合isolation定义",
+  "counterfactual": "若申京提前上提作掩护，则转为挡拆战术，可能触发换防或夹击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

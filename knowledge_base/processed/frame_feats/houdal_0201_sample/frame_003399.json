@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003399.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:30，24秒进攻时间；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员背对镜头面向前场，推进方向为右→左）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场快速落位态势，无明显战术阵型）",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号7（鲍威尔），背对镜头，位于罚球线延伸区偏右，双手自然下垂，观察持球裁判"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣28号（申京），正面朝向裁判，位于篮下左侧，双臂微张，准备接应或防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣1号（阿门·汤普森），侧身面向中线，位于左侧三分线外一步，手臂抬起示意"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣（号码模糊），右侧翼位，面向中路，身体前倾准备协防"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "女裁判穿黑白条纹上衣+黑裤，左手持Wilson篮球，正准备将球交给DAL球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "official_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1区域开阔，无人紧贴",
+   "gravity_hint": "HOU_28在油漆区形成低位引力点，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "裁判持球准备边线发球，双方球员尚未完成攻防落位，属死球后重启阶段",
+  "alternatives": [
+   {
+    "option": "transition",
+    "probability": 0.3
+   }
+  ],
+  "why": "比赛计时器仍在运行且有24秒进攻时间，但球权未移交，属死球重置而非快攻启动",
+  "counterfactual": "若裁判已将球交出且DAL_7立即运球过半场，则进入transition阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

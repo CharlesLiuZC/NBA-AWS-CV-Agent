@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000351.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:05",
+  "shot_clock": 5,
+  "score": "HOU 11-9 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 11 vs DAL 9，比赛时间 6:05，第1节；回放横幅含 LAC@MEM 比分属另一场，不计入当前比分"
+ },
+ "possession": "HOU（红衣28号申京持球推进至弧顶左侧）",
+ "formation": "offense: horns / defense: man；红衣28号在弧顶持球，28号与7号形成高位双人站位（horns），蓝衣32号、13号、11号分别对位盯防；蓝衣球员呈人盯人阵型，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，弧顶持球，面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，左肘高位站位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，左肘高位贴防HOU_7，身体前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，左翼回撤，双手张开防突破路线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，右翼站位，紧盯HOU_28持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，低位背身站位，面对篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，篮下蹲守，双臂展开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，后场右侧运球跟进"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，右底角空切中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL_out_2空切未被覆盖；左翼HOU_7有接球空间",
+   "gravity_hint": "HOU_28持球吸引DAL_11与DAL_13注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在弧顶持球观察，HOU_7高位策应，DAL执行人盯人防守，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen for HOU_28",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to right corner out_2 for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位典型特征：两名进攻球员在罚球线两侧，持球人位于弧顶，为后续挡拆或分球创造选择",
+  "counterfactual": "若DAL_32提前换防HOU_28，则HOU_7将获得空位三分机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

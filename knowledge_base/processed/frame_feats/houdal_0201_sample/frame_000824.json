@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000824.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:53",
+  "shot_clock": 2.8,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，第1节 7:53，进攻时间剩余2.8秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣7号持球于罚球线附近，面向篮筐，队友掩护中）",
+ "formation": "offense: horns；defense: man；白队7号在高位持球，25号与另一蓝衣球员形成双人夹击，其余球员站位呈Horns对称结构，防守方全员人盯人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线右侧高位持球，身体前倾准备突破，被DAL_25与DAL_32包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）贴身防守HOU_7左侧，左臂伸展干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）从右侧补防至HOU_7身前，形成双人夹击"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于左翼三分线外，空位等待外弹"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#8（泰特？注：实际应为DAL球员，但号码8属HOU；此处疑为DAL_13马绍尔误穿或视角遮挡，暂标out_2）——修正：可见深蓝#13（马绍尔）在右翼退防，位置明确"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）右翼回撤，面向持球人保持距离"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站在弧顶，观察局势准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文）位于后场中线附近，已回防到位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1与弧顶HOU_17为潜在空间点，右侧被压缩",
+   "gravity_hint": "HOU_7持球吸引DAL_25与DAL_32双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "DAL_25",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在高位持球面对DAL双人夹击，疑似刚完成挡拆后持球决策，尚未出球或投篮",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_with_roll",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人掩护站位+持球人被夹击，符合Horns战术起手特征，非纯单打",
+  "counterfactual": "若HOU_1及时切入篮下，HOU_7可分球形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

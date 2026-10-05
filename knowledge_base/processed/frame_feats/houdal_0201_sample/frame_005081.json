@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005081.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:28",
+  "shot_clock": 17,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第三节剩余 9:28，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队四人落位人盯人，1号持球试探，28号申京在罚球线附近准备顺下或外弹",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶持球，面向篮筐，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，面向持球人，身体微屈准备顺下"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左侧45度三分线外站位，双手张开接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，贴身防守HOU_28申京，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右侧45度三分线外回撤，注视持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于三秒区左侧边缘，双膝弯曲准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角三分线内一步，侧身观察持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，中线附近回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17与左翼HOU_10形成两侧空间点，弧顶开阔",
+   "gravity_hint": "HOU_28申京在高位吸引DAL_32贴身+DAL_13协防倾向，构成双人引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于horns阵型顶点，HOU_28高位策应，DAL_32紧贴申京，进攻尚未发起，处于战术启动前静默期",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至HOU_28顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1传HOU_10空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_28提上掩护后外弹",
+    "probability": 0.25
+   }
+  ],
+  "why": "horns站位+持球人未启动+防守人未失位，属典型set offense初始帧",
+  "counterfactual": "若DAL_13提前收缩，则HOU_10将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

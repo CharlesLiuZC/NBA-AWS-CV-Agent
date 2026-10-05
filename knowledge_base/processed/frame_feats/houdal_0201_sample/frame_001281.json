@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001281.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌右上角显示红底白字‘12-10’，结合CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及球衣颜色判读；回放横幅未显示终场比分，仅作赛事标识"
+ },
+ "possession": "DAL（32号弗拉格持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方球员呈高位双掩护站位，独行侠32号在top，20号奥克帕拉在elbow_low协防，28号申京与7号鲍威尔分别卡位内线）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼三分线外侧身观察，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），弧顶持球，抬头观察，防守者HOU_20在其身前一步"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "粉白球衣#20（奥克帕拉），头戴白色发带，正面贴防DAL_32，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "粉白球衣#28（申京），背对篮筐站在罚球线内，面对DAL_7（鲍威尔）"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），右翼45度位置，面向内线，准备切入"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，右翼DAL_7有空档但未启动",
+   "gravity_hint": "DAL_32吸引HOU_20单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在弧顶持球执行horns战术，HOU_20正面延误，申京与鲍威尔在油漆区卡位，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_32 and DAL_7",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.3
+   }
+  ],
+  "why": "阵型为标准horns站位（两名大个子在罚球线两侧），持球人未启动，防守为一对一盯人，无明显掩护动作",
+  "counterfactual": "若HOU_20提前换防至右翼，则DAL_7将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

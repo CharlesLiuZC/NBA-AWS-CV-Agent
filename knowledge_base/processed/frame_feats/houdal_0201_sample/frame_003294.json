@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003294.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:14",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42，DAL 41；第二节剩余 6:14，进攻时限 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#28持球推进至右侧三分线外）",
+ "formation": "offense: transition_early；defense: man（HOU #28运球，DAL #32贴身防守，另一HOU球员跟进，其余球员尚未落位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京）持球于右侧三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面紧贴HOU_28，双臂张开施压"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#12（亚当斯）位于右侧高位肘区，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#2莱夫利）站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣未识别号码球员（背号模糊，位置左翼）向后退防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与左翼开阔，HOU_out_1处无人紧逼",
+   "gravity_hint": "HOU_28吸引DAL_32单人强压，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球从右翼发起快攻过渡，DAL_32一对一紧逼，进攻尚未进入阵地战",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人已过半场但未落位，防守方尚未完成阵型布防，符合transition特征",
+  "counterfactual": "若HOU_28选择急停跳投，则可能转为isolation；但当前节奏仍属快攻延续阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

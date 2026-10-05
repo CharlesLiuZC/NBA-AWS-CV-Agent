@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002821.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:12",
+  "shot_clock": 10,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:12，进攻时间 10 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（#31持球推进至前场左侧三分线外）",
+ "formation": "offense: transition_early；defense: man（火箭全员回防站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（马绍尔）持球于左翼三分线外，面向中路，未被贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔？但号码冲突；实际应为#13马绍尔已在左翼，此人为#21加福德？再核：画面中背对镜头、白袜深蓝短裤、13号清晰可见者为马绍尔；此处#13实为同一人误列；修正：可见另一深蓝#21在罚球线附近）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位/接应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）站罚球线高位，面向持球人，无防守人紧贴"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于油漆区右侧，双臂张开面向篮筐，防守姿态明确"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右翼45度，面向球场中央，未参与协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于左肘低位，侧身盯防内线，未被掩护牵制"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）站右底角，空位等待"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）刚过半场，回追中"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#7鲍威尔）站左底角，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#16与左肘#21形成两侧空间点，中路略拥挤",
+   "gravity_hint": "HOU_7在篮下形成强引力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_31",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_16",
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "独行侠快攻推进至前场，马绍尔持球观察，火箭完成基础落位防守，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人尚未呼叫掩护或启动单打，全队处于转换落位阶段，符合early transition特征",
+  "counterfactual": "若马绍尔立即传给右底角#16，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

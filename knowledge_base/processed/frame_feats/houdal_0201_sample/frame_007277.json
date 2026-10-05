@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007277.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:13",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:13，剩余进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（多对多贴身，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）持球于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在高位肘区紧贴HOU_28右侧，双臂张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）从左侧切入油漆区，被两名DAL球员包夹"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左翼三分线外空位，未接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）蹲守篮下，面对HOU_7形成协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在弧顶移动，未被盯防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#13马绍尔）在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_11与弧顶HOU_10形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_7切入吸引两人防守（DAL_2 + DAL_32部分注意力）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_28右翼持球发起快攻，HOU_7顺下吸引双人协防，形成弱侧空位机会",
+  "alternatives": [
+   {
+    "option": "HOU_28突分至HOU_10弧顶三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_28直接干拔中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（14秒），HOU_28持球位置开阔且防守者未完全到位，属典型early transition决策点",
+  "counterfactual": "若DAL提前收缩内线，则HOU_28可分球左翼HOU_11空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

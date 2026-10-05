@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004427.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:00",
+  "shot_clock": 20,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 49，第二节剩余 1:00，进攻时间 20 秒；横幅显示 'SUNDAY FEB. 1' 与 'NBA PIONEERS'，非终场比分"
+ },
+ "possession": "HOU（右翼白球衣球员#1持球推进，向左路转移）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼持球，面向中线，准备传球或突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），高位肘区站位，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），紧贴申京，双臂张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），中圈附近回撤，面向进攻方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左翼三分线外接应位置"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（鲍威尔），低位卡位，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员，后场左侧回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_10与右底角空位可选",
+   "gravity_hint": "HOU_28在高位吸引DAL_13贴身，形成局部双人牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球右翼推进，申京高位策应，马绍尔紧贴，进攻尚未落位",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至左翼HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1回传中路启动挡拆",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（20秒），球队处于快攻转阵地初期，持球人未受压迫，优先选择空间点传导",
+  "counterfactual": "若DAL提前收缩内线，则HOU_10将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

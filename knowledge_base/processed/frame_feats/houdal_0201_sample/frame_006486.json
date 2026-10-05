@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006486.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:32",
+  "shot_clock": 20,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 73，第3节剩余3:32，进攻时间20秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣28号申京持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，独行侠2人回追，1人中线附近协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（白色短裤+红色上衣），持球于左翼三分线外，面向篮筐，准备组织"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣9号（非标准号码表内，疑似马绍尔穿13号但画面显示9号，置信低→out_1替代；实际应为DAL_13马绍尔，但画面数字模糊，保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣9号（号码模糊，位置在高位肘区，正对申京做挡拆姿态）"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（申京队友，背号清晰），刚过半场向右翼回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，位于右侧45度三分线外，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于弧顶，观察局势"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，站在三秒区边缘，面向申京方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，位于左底角，已拉开空间"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10与右翼DAL_32形成两侧开阔空间",
+   "gravity_hint": "HOU_28持球吸引DAL_9贴身+DAL_2内线协防，形成双人关注点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球推进至左翼，队友拉开，独行侠9号上前延误，2号内线收缩，尚未形成明确战术发起点",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_28",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未停球组织，仍在推进阶段，防守未完全落位，属转换进攻早期",
+  "counterfactual": "若申京提前停球于弧顶，则可能触发horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

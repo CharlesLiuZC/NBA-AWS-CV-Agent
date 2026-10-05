@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007080.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "29.9",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余29.9秒，进攻时间24秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "HOU（白红球衣10号贾巴里·史密斯持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL四人落位人盯人，9号与15号分别对位申京与贾巴里）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，罚球线左肘区持球，面对DAL #9防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于篮下油漆区左侧，背身卡位，未被紧贴"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右肘高位空切后停步，面向持球人"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（非标准号码表内，疑似临时替换或误标；位置与动作匹配DAL侧翼防守者），正贴防HOU #10"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（非标准号码表内；可能为马绍尔穿13号但画面模糊误判，暂标15），位于三分线顶弧回撤"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表内；HOU无20号常规球员，疑为替补或镜头误标），右翼45度空位站立"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（非标准号码表内；DAL无3号常规球员，暂标out_1替代），左翼移动中"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背影#8（疑似泰特？但属HOU；更可能为DAL #8鲍威尔，画面模糊仅见背号8+蓝深色），后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #20开阔，但未被传导；左底角无接应点",
+   "gravity_hint": "HOU #10持球吸引DAL #9+潜在协防者（#15方向），形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10在右肘高位持球单打DAL #9，申京顺下牵制，谢泼德外弹但未形成传球路径，进攻停滞于中距离强投前一刻",
+  "alternatives": [
+   {
+    "option": "传给顺下的申京打2分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传顶弧再导右翼#20三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于高使用率单打位，队友站位分散但缺乏即时接应窗口，防守人贴身且协防未失位",
+  "counterfactual": "若申京提前上提至罚球线接应，可形成短传切入机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

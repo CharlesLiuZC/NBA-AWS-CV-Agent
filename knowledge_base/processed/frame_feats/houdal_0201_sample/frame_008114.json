@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008114.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 - DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队10号持球于弧顶发起进攻）",
+ "formation": "offense: horns；defense: man with switch_heavy near paint",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶持球，右臂上举准备投篮或传球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，低位卡位，被DAL#16贴身防守"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，贴防HOU#1，双臂张开"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为马绍尔穿13号？但画面中背号31清晰，按可见号码标DAL_31），左翼空切后回撤"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，高位为队友做无球掩护，身体侧向HOU#10"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于己方半场中线附近，面向前场"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实际穿13号），右翼45度移动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#17与右翼DAL#13形成两侧开阔空间",
+   "gravity_hint": "HOU#10持球吸引三人注意（DAL#2、#16、#31呈三角包夹趋势）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_1",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在弧顶持球，HOU#1顺下吸引内线防守，HOU#17外弹至左底角形成三分机会",
+  "alternatives": [
+   {
+    "option": "HOU#10突分给HOU#17三分出手",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU#10假投真传，找HOU#1空接",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位+防守重心压向油漆区，左侧底角完全空出，符合战术设计",
+  "counterfactual": "若DAL#13提前轮转补位左底角，则HOU#17将失去出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

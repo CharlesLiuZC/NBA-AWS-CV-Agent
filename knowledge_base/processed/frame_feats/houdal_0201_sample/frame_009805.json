@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009805.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "39.9",
+  "shot_clock": 17,
+  "score": "HOU 107-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 107 HOU 107，第4节剩余39.9秒，进攻时间17秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣#10贾巴里·史密斯在右底角持球准备发边线球）",
+ "formation": "offense: set_play (边线发球战术准备中)；defense: man (DAL球员一对一盯防站位)",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右底角持球，面向球场，准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，弧顶高位接应位置，背对篮筐面向发球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，紧贴申京身前实施人盯人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，左翼45度空切路线启动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，中线附近回撤至防守阵型顶端"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，右翼盯防HOU无球人（疑似#1阿门·汤普森，但号码模糊，暂不列）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣未辨识号码球员（疑似#12亚当斯），油漆区卡位，被DAL两人包夹"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与弧顶有短暂开阔空间（杜兰特与申京区域）",
+   "gravity_hint": "油漆区out_1吸走两名DAL防守者",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "HOU在右底角边线发球，申京高位策应，杜兰特左翼空切试探，DAL执行人盯人防守阵型",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "发球尚未完成，进攻未启动，属死球重置阶段",
+  "counterfactual": "若申京提前顺下，则可能触发挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

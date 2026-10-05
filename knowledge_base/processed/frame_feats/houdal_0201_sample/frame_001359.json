@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001359.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:00",
+  "shot_clock": "15",
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 11，第一节 5:00，shot clock 15；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队28号申京持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（28+15），蓝队25号与另一蓝衣球员贴身盯防，形成标准horns起手阵型",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，面对蓝衣25号防守"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于罚球线左侧高位，面向申京，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，紧贴HOU_28右侧，左臂前伸施压"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#35（实为替补席穿35号训练服人员，非场上球员；但画面中背对镜头裁判穿35号，应为official_1；此处修正：可见场上蓝衣球员仅25、未见35号；故改out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员，位于篮下左侧，背身卡HOU_28顺下路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左翼45度三分线外，面向篮筐等待传导"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于右翼，面向进攻方向，双手张开保持距离"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，右底角空虚",
+   "gravity_hint": "HOU_28吸引双人注意（25号贴防+内线协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，杜兰特左翼拉开，马绍尔右翼延阻，形成horns战术初始站位，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_15 screen for HOU_28",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to HOU_7 for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "28号持球时间充足，15号已落位高位，7号处于弱侧空位，符合horns后分球或掩护启动逻辑",
+  "counterfactual": "若25号换防延误失败，28号可直接突破攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

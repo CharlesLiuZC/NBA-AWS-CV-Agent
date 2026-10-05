@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010004.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "33.8",
+  "shot_clock": 24,
+  "score": "HOU 65-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 51 - HOU 65，第二节剩余 33.8 秒，进攻时间 24 秒；底部横幅显示史密斯数据（非当前比分）"
+ },
+ "possession": "HOU（白球衣10号贾巴里·史密斯持球推进右翼）",
+ "formation": "offense: motion；defense: man（HOU 多人无球跑动牵制，DAL 五人落位人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面向篮筐，未被贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，背身卡位准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高位协防申京，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（注：火箭无20号常规球员；画面中为白色球衣20号，疑似客队误穿或回放叠加残影；按规则置信低→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码清晰可见者，左翼空切路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左底角蹲守，盯防潜在切入者"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_10有突破空间；左翼与底角相对拥挤",
+   "gravity_hint": "HOU_28申京在油漆区形成内线引力，吸引DAL_32协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20(out_1)"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10持球于右翼观察，申京顺下牵制，队友外弹制造三分机会",
+  "alternatives": [
+   {
+    "option": "HOU_10突分至申京低位单打",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10直接干拔三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），申京已落位形成内线威胁，触发空间拉扯",
+  "counterfactual": "若DAL提前包夹申京，则HOU_10将面临双人压迫，出手质量下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

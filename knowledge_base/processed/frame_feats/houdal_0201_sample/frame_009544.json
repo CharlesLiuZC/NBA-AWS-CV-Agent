@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009544.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:21",
+  "shot_clock": 20,
+  "score": "HOU 105-101 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 101 - HOU 105，第4节剩余2:21，进攻时间20秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右翼持球推进，白球衣球员#10控球）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）右翼持球，面向篮筐，防守者稍退一步"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）在罚球线高位协防，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）在三秒区左侧低位卡位准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）左翼空切后回撤至45度"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）弧顶向右侧移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）刚过中线回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员左底角站位，未被镜头清晰捕捉号码"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "推进跟随",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#35在中场附近随球移动",
+   "zone_raw": "midcourt"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与弧顶开阔，HOU_1与out_1构成双空间点",
+   "gravity_hint": "HOU_28在油漆区吸引DAL_21协防，形成弱侧牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10右翼持球观察，申京顺下牵制，进攻尚未落位，属转换早期阶段",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_init",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未减速、无掩护发起动作，队友仍在跑位中，符合transition特征",
+  "counterfactual": "若申京未顺下而外弹，则右翼空间压缩，可能提前出手三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

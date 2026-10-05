@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010021.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:58",
+  "shot_clock": "13",
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 69 - DAL 62，第三节剩余7:58，进攻时间13秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员个人数据，非实时比分"
+ },
+ "possession": "HOU（白红球衣球员#7在三分线外持球，正准备出手或传球）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶双人高位站位，防守方一对一盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于弧顶持球，面向篮筐，右脚前倾，准备投篮或突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在左侧45度角空切后停步，观察持球人"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#25（谢泼德？注：HOU无25号，实为DAL 25号P.J.华盛顿；此处应为误判——见下文修正）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在右底角贴身盯防HOU无球人，身体前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在罚球线内一步卡位，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左肘区紧贴HOU#7，双臂张开干扰视线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下低位准备接应，背对篮筐卡位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU无球人（疑似#10或#1）空位开阔，但未被传；左翼HOU#17有短暂空档",
+   "gravity_hint": "HOU#7持球吸引DAL#32与#13部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在弧顶执行horns站位后的持球决策，尚未出手，防守方保持人盯人",
+  "alternatives": [
+   {
+    "option": "HOU#7突分至右底角空位队友",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#7直接三分出手",
+    "probability": 0.5
+   }
+  ],
+  "why": "horns阵型下持球人处于高视野位置，防守未收缩，空间尚可，符合常规set play节奏",
+  "counterfactual": "若DAL采用drop coverage，HOU#28顺下将获得更佳机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

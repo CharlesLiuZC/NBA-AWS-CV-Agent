@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001243.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15 - DAL 8，第一节 5:22，24秒进攻时限；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（球员身着DAL蓝深球衣持球/准备发球，面向前场，无HOU球员紧贴持球）",
+ "formation": "offense: transition_early；defense: man（可见DAL球员推进中，HOU球员呈退防站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，浅棕发，胡须，位于画面中央偏左，正视前方，双手自然下垂，疑似刚接球或准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#28申京，背影部分可见于右下前景，头戴黑色发带，身体朝向篮筐方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣球员，仅后脑与肩部可见于左下，深色卷发，未见号码"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣球员，背景虚化，戴黑帽+眼镜，位于右后方观众席前排，非场上球员（误判？修正：实际为场边观众，应剔除）"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#11欧文，侧脸可见于DAL_32右后方，戴黑帽，目光注视前方"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防守阵型尚未落位|unknown",
+   "gravity_hint": "DAL_32暂未吸引双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "DAL_11"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "DAL_32接球后组织过渡进攻，欧文在高位策应，HOU尚未完成落位防守",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示24秒进攻时钟满格且比赛进行中，球员移动方向为前场推进，无暂停或犯规迹象",
+  "counterfactual": "若HOU提前落位形成2-3联防，则DAL需改打horns或低位单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008601.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:15",
+  "shot_clock": "24",
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 95，第4节剩余4:15，进攻时间24秒；回放横幅标注为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员背身持球面向篮筐，白衫HOU球员贴防，推进方向朝左翼）",
+ "formation": "offense: isolation；defense: man（独行侠球员低位单打姿态，火箭1人紧贴防守，无协防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，侧脸可见，浓密辫子+胡须，位于油漆区左侧背身持球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，金发，从后方贴近DAL_32进行贴身防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员，位于高位肘区，面向内线"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员，仅见上半身，位于弧顶后方"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "观战",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿黑西装者，非球员，但画面中显著；按纪律不计入players，此处误列，应删——修正：实际可见球员共3人，其余为观众/工作人员，故只列3人"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无防守人覆盖",
+   "gravity_hint": "DAL_32吸走HOU_7单人紧贴，未引发协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在油漆区左侧背身单打HOU_7，尚未转身或出手",
+  "alternatives": [
+   {
+    "option": "pivot_and_face_up",
+    "probability": 0.6
+   },
+   {
+    "option": "drop_step_to_rim",
+    "probability": 0.3
+   }
+  ],
+  "why": "背身姿态+防守人贴身但无协防，典型低位单打起手式",
+  "counterfactual": "若HOU提前包夹，则可能触发外弹三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

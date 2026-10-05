@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008064.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:02，进攻时间24秒；画面为现场直播（CCTV5+ESPN双屏），非回放帧"
+ },
+ "possession": "HOU（#10贾巴里·史密斯持球于罚球线附近准备投篮）",
+ "formation": "offense: horns；defense: man（四名防守人站位呈人盯人，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，罚球线偏左高位持球起跳投篮，姿态完整"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），正对HOU_10，双手张开贴身防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站在篮下左侧，背身面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（马绍尔实穿13号？但画面中号码清晰为30，疑为误标；按视觉判为DAL_30），站篮下右侧，注视投篮者"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外站立，未参与掩护"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，与HOU_1同侧站位，观察球路"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，左翼三分线外，双手叉腰观望"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与DAL_16之间有开阔空间；左翼DAL_31身后空档明显",
+   "gravity_hint": "HOU_10持球吸引两人（DAL_00+DAL_30）注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在罚球线高位执行单打跳投，无掩护，防守方保持人盯人阵型",
+  "alternatives": [
+   {
+    "option": "pass to右翼HOU_1空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传切入内线",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），HOU_10处于高命中区域且防守者未协防，符合单打逻辑",
+  "counterfactual": "若DAL_30提前上提协防，则HOU_10可能分球右翼HOU_1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

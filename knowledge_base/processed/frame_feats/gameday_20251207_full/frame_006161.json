@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006161.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:39",
+  "shot_clock": 13,
+  "score": "HOU 56-42 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 56（红底）、DAL 42（蓝底），右下角标注 '2nd' 与 '1:39'，shot clock 显示 '13'；回放横幅未覆盖记分牌核心区域，以现场记分牌为准"
+ },
+ "possession": "HOU（#7持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #32 drops, #25 stays high)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在罚球线右侧高位持球，面对DAL #32防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）贴身防守HOU #7，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）站于弧顶，观察持球人，准备协防或轮转"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼三分线外，空位等待传球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）在右翼回撤，面向进攻方向，手举防突"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下卡位，被DAL #2与#32部分包夹意图干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在篮下跟进，手臂上举准备封盖"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）在右底角三分线外移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，疑似#0克里斯蒂）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU #10与右底角out_1形成双侧空间点，中路拥挤",
+   "gravity_hint": "HOU #7持球吸引DAL #32+潜在协防者（#25/2）形成局部引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在高位持球单打DAL #32，申京顺下牵制内线，形成1v1+弱侧牵制结构",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with申京",
+    "probability": 0.3
+   },
+   {
+    "option": "传球左翼HOU #10三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动掩护动作，队友站位呈静态拉开，符合isolation特征",
+  "counterfactual": "若HOU #10提前切出，可能触发快速转移后的wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

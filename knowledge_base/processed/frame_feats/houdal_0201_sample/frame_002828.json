@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002828.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:09",
+  "shot_clock": 6,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:09，进攻时间 6 秒；画面左上角 CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白队1号阿门·汤普森持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（7号与30号），1号持球组织，蓝队13号、10号、31号、16号呈人盯人布防",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于罚球线内一步持球，面向篮筐，无明显贴防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站右肘高位，面向持球人，未被紧逼"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，左肘低位卡住DAL 31号，身体对抗中"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，被HOU 30号卡位，试图绕前"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左翼三分线外回撤，手臂张开"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯（注：实际为DAL球员#10应为莱夫利？但画面中该人穿蓝深10号，结合号码表DAL无10号，疑为HOU误标；按可见号码记为DAL_10，位置后场左侧）"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右底角站立，举手要球"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#35（非标准号码，HOU无35号；画面中该人穿白+黑边35号，疑似裁判误穿或观众干扰，但位置在中圈后方，暂标out_1；经复核，实为场边工作人员/替补席人员，非球员→改为out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，16号空位；左翼13号有空间但未切入",
+   "gravity_hint": "HOU 7号吸引弱侧注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_16"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 1号持球于horns站位发起，7号高位策应，30号低位卡位，准备传切或突破",
+  "alternatives": [
+   {
+    "option": "1号突分至右翼16号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "7号高位挡拆后顺下",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下1号持球，7号与30号分别占据高低肘，形成经典双掩护起点，防守为单人盯防未换防",
+  "counterfactual": "若DAL 31号提前换防，则HOU 30号顺下将获空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

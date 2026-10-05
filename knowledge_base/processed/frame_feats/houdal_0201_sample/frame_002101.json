@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002101.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "30.4",
+  "shot_clock": 17,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 28，第一节剩余 30.4 秒，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号球员持球推进至弧顶右侧）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，弧顶右侧持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，高位肘区左侧站位，面向持球人，未被贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，对位申京，身体前倾施压，双手张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，左翼回撤中，背对镜头，未参与当前协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，右翼三分线外移动，接应姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，篮下站位，面向持球人，双臂微张"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，左底角三分线外，面向弧顶"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，右底角站位，背对篮筐观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与左底角HOU_10形成两侧拉开空间；油漆区略拥挤",
+   "gravity_hint": "HOU_28申京高位站位吸引DAL_32贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于弧顶右侧发起早期进攻，申京高位策应，队友拉开四角，尚未形成掩护或出手",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation_HOU_1",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间尚余17秒，阵型未落位完成，持球人刚过半场，属快攻转阵地初期",
+  "counterfactual": "若HOU_28下顺而非站位高位，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

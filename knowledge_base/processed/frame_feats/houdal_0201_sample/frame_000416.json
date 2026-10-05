@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000416.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:34",
+  "shot_clock": 9,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节 9:34，进攻时间 9 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣2号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 2号在弧顶持球，32号与00号形成高位双掩护站位；DAL球员一对一盯防，21号在弱侧底角协防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（贾巴里·史密斯）持球于罚球线右侧高位，面对DAL 32号贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）紧贴HOU 2号，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）位于三秒区左侧，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）站右翼45度，双手张开保持防守阵型"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）位于己方半场中线附近，向左翼移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）站左底角三分线外，空位待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）位于篮下三秒区中央，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1开阔，右翼HOU无人但被DAL_21覆盖",
+   "gravity_hint": "HOU_2吸引DAL_32+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU 2号在 horns 阵型下持球观察，DAL 32号紧逼，00号与21号分别占据油漆区与弱侧翼，尚未发起突破或传球",
+  "alternatives": [
+   {
+    "option": "HOU_2突分至左底角HOU_1",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_2后撤步中距离出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位提供两侧掩护选择，但当前防守未失位，持球人暂未启动",
+  "counterfactual": "若DAL 00号提前换防，则HOU 2号可直接顺下攻击篮筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004000.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:59",
+  "shot_clock": 0.3,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49，DAL 44，第二节剩余 2:59，进攻时间 0.3 秒；画面中火箭红白球衣进攻，独行侠蓝深球衣防守"
+ },
+ "possession": "HOU（#28申京在篮下持球准备出手，右侧#10贾巴里·史密斯举手要球）",
+ "formation": "offense: low_post_set；defense: drop（申京低位背身，独行侠内线球员后撤护筐，外线收缩）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白28号申京背身持球于罚球线内一步，面对DAL#32弗拉格贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格正面贴防申京，双臂张开封堵投篮路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯右翼举手要球，处于空位"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白20号（非标准号码表，疑似误标；实际为#1阿门·汤普森穿20号训练服？但画面中为正式比赛，暂标out_1；更可能为#1阿门·汤普森，因#20未在HOU名单，此处保守标out_1）左肘低位卡位",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_81",
+   "team": "unknown",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣81号裁判位于弧顶，非球员；应剔除——修正：可见球员共5人，补入：HOU_1（阿门·汤普森）左底角退防，球衣白+红边，号码模糊但身形匹配；标为HOU_1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红1号阿门·汤普森左底角回追，面向球场"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球员（疑似#7鲍威尔）右底角空切，号码不清"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_10右翼开阔，HOU_1左底角空位",
+   "gravity_hint": "HOU_28申京低位吸引双人注意力（DAL_32贴防+另一人协防预备）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身单打，面临弗拉格紧逼防守，进攻时间仅剩0.3秒，即将强行出手或传球",
+  "alternatives": [
+   {
+    "option": "传球至右翼HOU_10三分空位",
+    "probability": 0.4
+   },
+   {
+    "option": "转身勾手",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间仅0.3秒，申京已启动动作，无足够时间传导，优先终结",
+  "counterfactual": "若提前1秒出球给HOU_10，则形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

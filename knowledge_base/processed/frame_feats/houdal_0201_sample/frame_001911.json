@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001911.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:57.7",
+  "shot_clock": 10,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，第一节剩余 57.7 秒，进攻时限 10 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号在弧顶持球组织，蓝球衣30号正从右侧底角向罚球线移动，进攻方向指向左翼）",
+ "formation": "offense: horns；defense: man（白10号与白1号在高位形成双掩护站位，蓝16号、蓝30号分别盯防；红区有白10、白1、白28、蓝16、蓝30五人密集，属半场阵地战初期）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），位于罚球线右侧高位，双手持球观察，无明显防守贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于罚球线左侧高位，背身面向篮筐，疑似为#10做掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于三秒区左侧边缘，面对蓝30号贴身防守，准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉？但HOU有卡佩拉，此处应为DAL误标；实际为DAL #30 未在号码表中，认不出→out_1），红白#28身前贴防者，深蓝球衣30号，位置在油漆区左下"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁），位于三分线顶弧，面向持球人，处于弱侧空位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于右翼45度三分线外，已拉开空间，无人紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），位于左底角，面向球场中央，呈回撤姿态"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7与顶弧#16形成双空间点，油漆区拥挤",
+   "gravity_hint": "HOU_28在篮下吸引双人注意（#30贴防+潜在协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10在高位持球，HOU_1做掩护，HOU_28顺下试探，DAL执行人盯人防守，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_10传右翼HOU_7三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10突分给HOU_28低位单打",
+    "probability": 0.35
+   }
+  ],
+  "why": " horns阵型下高位持球人通常选择突分或外传，当前防守未收缩，右翼空间开阔",
+  "counterfactual": "若DAL换防延误HOU_10，则HOU_7将获得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

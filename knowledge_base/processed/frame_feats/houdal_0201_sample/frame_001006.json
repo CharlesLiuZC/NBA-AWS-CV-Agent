@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001006.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；顶部横幅为CCTV5直播NBA常规赛独行侠—火箭，但未显示实时比分；底部CBA预告非本场信息"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — 独行侠持球推进，火箭球员快速退防形成人盯人阵型",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔在高位做无球掩护"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣28号（实为HOU_28申京误穿？但画面中该球员身着蓝深球衣且号码28，与HOU号码表冲突；更可能为镜头反光/误标，暂按可见球衣判为DAL_out_28）持球突破右翼，被红白1号贴防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森紧贴DAL持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京从左翼向罚球线移动"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德切入禁区准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特回追至后场"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在弧顶空切"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_28与out_1形成弱侧空间点",
+   "gravity_hint": "DAL_21在篮下吸引内线注意，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_28",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 28号持球右路突破，HOU 1号贴身防守，21号顺下牵制，进攻处于转换早期阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "13号刚完成掩护动作但持球人未立即发起挡拆，更倾向个人突破启动",
+  "counterfactual": "若13号延迟掩护或28号选择分球，则可能形成底角空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

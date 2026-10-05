@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007281.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:19",
+  "shot_clock": 24,
+  "score": "HOU 82-61 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82, DAL 61；比赛时间 1:19，第三节； shot clock 显示 24；底部信息栏同步确认 Q3、1:19、24"
+ },
+ "possession": "HOU（红衣28号申京持球推进至弧顶，队友向右翼转移）",
+ "formation": "offense: transition_early；defense: man（双方快速回防，HOU 5人前场，DAL 4人已落位，1人仍在退防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于三分线外弧顶，面向右侧，准备组织"
+  },
+  {
+   "id": "HOU_11",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#11贾巴里·史密斯，位于右翼45度，面向篮筐接应"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于右肘高位，侧身观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼快下中，背对镜头但号码可见"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘低位贴身盯防HOU_7方向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，左底角后场退防中，背影"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，左底角空切路线中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_11与HOU_out_1形成双侧牵制",
+   "gravity_hint": "HOU_28持球吸引DAL_11与DAL_32部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_11",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号申京持球推进至弧顶，队友分边拉开，DAL尚未完成落位防守，属转换进攻早期阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻方5人已过半场，防守方仅4人到位，且无掩护动作发生，符合transition特征",
+  "counterfactual": "若DAL_32提前协防弧顶，则HOU_28可能提前分球右翼HOU_11形成wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

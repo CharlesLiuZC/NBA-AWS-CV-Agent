@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009722.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:03",
+  "shot_clock": 19,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107，DAL 105，第4节剩余1:03，进攻时间19秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于弧顶，面向前场，队友在右侧翼准备接应）",
+ "formation": "offense: horns；defense: man（双方呈半场阵地战，HOU 7号与28号在罚球线两侧站位，DAL 21号与8号在高位形成双人掩护结构）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，双手叉腰观察防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区左侧卡位，背对篮筐，对抗DAL 21号"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）持球于三分线顶弧，右脚在前，准备突破或分球"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#8（鲍威尔）位于右翼45度，刚从掩护后外弹，手已抬起准备接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在右肘低位协防，盯防DAL 8号"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（号码模糊，疑似DAL #13马绍尔误标），位于右底角，静止观察"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL 8号外弹后形成开阔空间；HOU 7号左肘空位未被利用",
+   "gravity_hint": "DAL 21号持球吸引HOU 28号与10号双人注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_8"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 21号在horns站位持球，8号外弹至右翼，HOU采用人盯人防守，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "21号突分给8号三分",
+    "probability": 0.6
+   },
+   {
+    "option": "21号假传真投中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下高位持球者常选择突分或中投，当前防守未夹击，空间充足",
+  "counterfactual": "若HOU 7号提前换防至8号，则右翼空间将被压缩，迫使21号强突"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

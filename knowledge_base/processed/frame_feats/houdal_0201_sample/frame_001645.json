@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001645.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:37",
+  "shot_clock": 6,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 20 HOU 21，1ST 2:37，SHOT CLOCK 6；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣#00持球推进至左翼，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU多人无球跑动牵制，DAL外线1v1盯防，内线一人蹲守油漆区）",
+ "players": [
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#00（疑似范弗里特，但号码模糊；按可见数字00暂标），左翼持球，面对DAL#25防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，左翼贴身防守HOU#00，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，高位肘区向右翼移动，未被紧贴"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#10（实为马绍尔穿13号？但画面中该人背号清晰为10，与已知DAL号码表冲突；保守标out_1+描述），位于罚球线内，半蹲姿态"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼三分线外站位，双手下垂准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶位置回撤，面向进攻方向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位背身卡DAL内线，右手扶腰，面向篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左肘低位侧身，似为队友做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨），后场右侧回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#17开阔，左底角空虚",
+   "gravity_hint": "HOU#28在油漆区吸引DAL两人注意（#2与#10）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion_offense",
+  "key_players": [
+   "HOU_00",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#00左翼持球观察，申京低位卡位牵制，伊森右翼空位待接应，属阵地战多点牵制型进攻启动阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_00",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.5
+   }
+  ],
+  "why": "申京已落位低位且有对抗姿态，HOU#00未突入，更倾向观察传导而非强攻",
+  "counterfactual": "若DAL#25换防延误，则HOU#10可顺下形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

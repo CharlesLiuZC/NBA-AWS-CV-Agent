@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006180.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:22",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 71 - HOU 82，第3节剩余4:22，进攻时间24秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#2在篮下持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set（HOU #2低位接球强打）；defense: man（DAL #32、#16、#21等贴身盯防，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（申京）在罚球线内持球起跳投篮，身体腾空，防守者DAL #21紧贴封盖"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）跳起封盖HOU #2，双臂上举，位置在篮筐正下方"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站高位肘区，面向篮下，未参与直接协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京？冲突：号码重复；但画面左翼白球衣#28实为申京，此处应为#28申京在右翼观望；注：HOU #2与#28同名不同人，本帧#2在篮下，#28在右翼）→修正：HOU #28为申京，但号码冲突需核；实际画面中篮下为#2（伊森？查表：HOU #2为伊森），#28为申京在右翼；依视觉：右翼白球衣背号28清晰，确认HOU_28申京"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）在左侧低位卡位，面向HOU #2方向"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）站在左底角，双手张开准备抢板"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在篮下右侧跟进，手臂举起干扰"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28开阔，但未被利用；左底角HOU_30空位",
+   "gravity_hint": "HOU_2吸走DAL_21+DAL_2双人包夹倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU #2低位背身接球后转身跳投，DAL #21与#2双人干扰形成紧逼封盖",
+  "alternatives": [
+   {
+    "option": "HOU_2传球右翼HOU_28三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_2回传给外线组织者",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），HOU选择低位强点单打而非传导，体现战术重心在内线终结",
+  "counterfactual": "若HOU_2选择分球右翼HOU_28，可能获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003102.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:50",
+  "shot_clock": 16,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间7:50，进攻时限16秒；画面为实时比赛（非回放），底部横幅为CCTV5网球赛事预告，属画中画干扰，不计入比分"
+ },
+ "possession": "HOU（红白球衣1号阿门·汤普森持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位形成horns结构，DAL四人落位半场人盯人，1号持球准备发起挡拆",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，右翼持球，左臂抬起观察，无明显防守贴身"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，位于右肘高位，背对篮筐，正为1号做掩护姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，已在油漆区左侧低位卡位，面向1号方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，贴防HOU_10，身体前倾封堵传球路线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，位于三分线顶弧，面向持球人，双手张开准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，左翼45度空切至罚球线延伸区"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森，左底角三分线外站位，未被盯防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17与右翼HOU_1之间有开阔空间，DAL防线略收缩内线",
+   "gravity_hint": "HOU_28在篮下吸引DAL_2注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于右翼，HOU_10上提作高位掩护，HOU_28顺下至禁区，DAL_13换防跟进，形成标准horns pick-and-roll起手式",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   },
+   {
+    "option": "motion",
+    "probability": 0.1
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，掩护者已就位且防守方换防动作明确，符合horns pick-and-roll初始阶段特征",
+  "counterfactual": "若HOU_10未及时上提，则可能转为HOU_1单打或传HOU_17空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

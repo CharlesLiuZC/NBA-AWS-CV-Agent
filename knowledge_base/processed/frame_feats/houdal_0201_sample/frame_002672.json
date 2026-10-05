@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002672.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:03",
+  "shot_clock": 16,
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 10:03，进攻时间 16 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，Toyota Center 场地标识清晰"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至弧顶，红衣#30贴身防守）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位发起挡拆配合，申京（HOU_28）在罚球线附近协防，其余球员站位呈标准horns结构",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），弧顶持球，身体前倾准备突破，面对HOU_30贴防"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），左肘高位紧贴DAL_32，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于三秒区左侧，屈膝准备协防或抢板"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），左翼45度空切后回撤，未被盯死"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右翼底角附近面向篮筐卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），左肘低位为DAL_32做无球掩护后顺下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），后场中线附近回追，疑似#1阿门·汤普森"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10区域开阔，DAL_11左翼有短暂空档",
+   "gravity_hint": "DAL_32吸引HOU_30+HOU_28双重注意，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_2",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球于弧顶，DAL_2从左肘上提作无球掩护，HOU_30绕掩护追防，HOU_28内线协防，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "掩护者DAL_2已到位且与持球人形成标准PnR起手结构，防守方HOU_30绕掩护动作明确",
+  "counterfactual": "若HOU_28提前换防而非协防，则DAL_2顺下将获得空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

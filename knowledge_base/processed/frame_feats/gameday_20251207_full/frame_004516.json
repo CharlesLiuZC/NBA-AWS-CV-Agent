@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004516.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:28",
+  "shot_clock": 15,
+  "score": "HOU 5-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 5 分、DAL 0 分；比赛时间 10:28，第一节； shot clock 显示 15 秒；横幅提及 (DAL) Naji Marshall: 70.8 TS% (Last 3 Games)，但非当前比分依据"
+ },
+ "possession": "HOU（红衣10号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（红衣10号持球，蓝衣0号贴身防守，其余球员快速落位，无明显站位阵型）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，持球于三分线外弧顶，右脚前跨，准备突破或传球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，正面紧贴HOU_10，双臂张开施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左肘高位，面向篮筐，似为申京做无球掩护"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于左低位，回追申京方向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右侧45度，面向持球人，保持距离"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，刚过半场，右手运球跟进"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），站在罚球线内一步，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_28向左底角移动形成潜在空位",
+   "gravity_hint": "HOU_10持球吸引DAL_0+潜在协防，但暂无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球于弧顶发起早期进攻，申京左翼切出，阿门在肘区掩护，独行侠执行人盯人退防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若阿门顺下）",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation（若申京未跑出）",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方刚过半场，无战术站位，持球人面对一对一防守，属典型转换进攻起始阶段",
+  "counterfactual": "若HOU_28未及时切出，则HOU_10将陷入单打僵局"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

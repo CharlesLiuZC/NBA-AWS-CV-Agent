@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000848.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:41",
+  "shot_clock": 16,
+  "score": "HOU 6-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 6，第1节剩余7:41，进攻时间16秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣32号持球推进至前场弧顶，面向右侧翼）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速落位中，无明显阵型，独行侠32号持球发起快攻过渡）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）持球于三分线外弧顶，面向右翼，身体微前倾准备组织"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在右肘高位贴身盯防DAL无球人，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）位于右翼45度，面向篮筐接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）在左翼回追，背对镜头"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似2号莱夫利）在罚球线内侧卡位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）刚过半场，面向前场，双手叉腰姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）站右底角三分线外，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角13号与右翼25号形成双侧拉开空间",
+   "gravity_hint": "HOU_28申京在肘区吸引防守注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13",
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32持球从后场推进至前场弧顶，队友快速落位形成早期进攻阵型，尚未发起挡拆或单打",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "球权刚过半场、进攻时间充足（16秒）、球员尚未完成掩护站位，属典型transition early phase",
+  "counterfactual": "若DAL_32选择直接突破而非观察，可能触发HOU内线协防导致失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

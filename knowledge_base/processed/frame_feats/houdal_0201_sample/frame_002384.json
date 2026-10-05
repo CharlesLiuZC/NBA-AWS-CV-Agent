@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002384.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 28 - HOU 31，第1节剩余10.5秒；右侧横幅为2026全明星周末预告，非本场比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（可见防守人贴身跟进）",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#11欧文，头戴白色发带，持球沿中线向右翼推进"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#28申京，位于左侧三分线外退防"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣无号码可见球员，位于右侧45度角空切"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣球员（疑似#10贾巴里·史密斯），高肘区侧身盯防"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣球员（背对镜头，仅见深色球衣+白色号码边），在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_out_1空切路径清晰",
+   "gravity_hint": "DAL_11持球吸引HOU两人注意（申京+肘区球员）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "欧文持球快速推进，队友右翼空切，防守方两人收缩中路形成局部夹击趋势",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛刚过半节，球权转换快，无落位站位痕迹，符合early transition特征",
+  "counterfactual": "若申京提前协防右翼，则DAL_out_1将被封堵，进攻转为单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

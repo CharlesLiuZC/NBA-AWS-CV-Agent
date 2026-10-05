@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003676.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:32，进攻时间 24 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（球员 #7 鲍威尔持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方站位呈高位双掩护起手式，独行侠双人高位落位，火箭外线四人盯人布防）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，左翼站立，双手叉腰观察"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，高位肘区背身站位，面对 DAL_32"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，高位对位 HOU_1，手臂张开施压"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #7 鲍威尔，弧顶持球，抬头观察，未启动"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20 奥格博（注：HOU 号码表无 #20，但画面可见红白 #20，应为临时替补或误标；按规则填 out_1 + 描述）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，内线低位站位，背对镜头"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #2（HOU 表中无 #2，实为申京？但申京为 #28；画面右角白球衣 #2 应为客串或误穿；保守填 out_2）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_2 无人紧贴；左翼 HOU_17 有空当",
+   "gravity_hint": "DAL_7 吸引两人注意（HOU_1 和 HOU_17 视线集中）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_7",
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "DAL_7"
+  ],
+  "actual_action": "DAL 以 horns 阵型发起半场进攻，鲍威尔弧顶持球观察，弗拉格与汤普森高位对位僵持，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_32 screen for DAL_7",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to right corner HOU_2 (misidentified, likely HOU_28)",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，典型 horns 起手；防守人贴身但未协防，说明尚未触发战术触发点",
+  "counterfactual": "若 HOU_1 提前换防，则 DAL_7 可直接突破或分球底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

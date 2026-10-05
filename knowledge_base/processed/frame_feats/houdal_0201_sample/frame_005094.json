@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005094.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 10,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 56 HOU 65，3rd 9:21 10；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员在罚球线附近持球组织，进攻方向朝右翼）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位持球，面对DAL#21防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，贴身防守HOU#28，身体前倾施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，已切入篮下，被DAL#2与另一名DAL球员包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，蹲守篮下，左臂伸展干扰HOU#7"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左侧45度空位，未被盯防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在右侧三分线外，接应姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员倒地争球，疑似#34阿尔达马或#16考德威尔-马丁，位置在篮下右侧"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员在后场回追，背对镜头，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#10与左翼DAL#13均开阔，但HOU持球侧空间压缩",
+   "gravity_hint": "HOU#7切入吸引双人包夹，形成引力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#28高位持球，HOU#7顺下形成挡拆后切入，DAL双人协防致其倒地争球",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "offensive_rebound_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU#7从高位掩护后顺下路径清晰，且DAL#21与#2同步收缩形成双人围堵，符合挡拆后顺下被协防的典型结构",
+  "counterfactual": "若HOU#28及时分球右翼#10，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

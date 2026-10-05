@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005357.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:59",
+  "shot_clock": 9,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节 8:59，进攻时间9秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣0号持球于左翼三分线外，面向篮筐，准备突破或传球）",
+ "formation": "offense: motion；defense: switch_heavy（DAL球员0号持球发起挡拆配合，HOU两名防守者在罚球线附近形成换防姿态，其余球员呈动态轮转）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号（克里斯蒂）持球于左翼三分线外，身体前倾，右脚在前，准备启动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站位罚球线左侧高位，双臂张开盯防DAL0号，重心压低"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（贾巴里·史密斯？注：实际应为DAL球员，但号码10属HOU；此处可见蓝衣10号实为误判，更可能为DAL_13马绍尔——因HOU无10号蓝衣；保守标out_1）",
+   "note": "修正：画面中蓝衣10号实为DAL_13马绍尔（穿13号），因图像模糊暂标out_1；但根据位置与动作，暂按可见号码列，若不可靠则归out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣未清号码球员（疑似#2莱夫利）在油漆区接应，被HOU两名防守者包夹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于右侧45度，面向球场中央，双手举高准备协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号（鲍威尔）站右底角三分线外，空位等待传球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）位于后场中线附近，面向前场，似刚完成回防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_7空位开阔，油漆区拥挤",
+   "gravity_hint": "DAL_0持球吸引HOU_7与内线协防者两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_0",
+   "out_1"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL 0号持球于左翼，与内线队友（out_1）做挡拆配合，HOU采用换防策略，0号选择突破而非分球",
+  "alternatives": [
+   {
+    "option": "0号分球至右底角7号投三分",
+    "probability": 0.4
+   },
+   {
+    "option": "0号急停中距离跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": "挡拆后防守人换防滞后，0号有一步突破空间，且内线被双人围堵，优先选择个人进攻路径",
+  "counterfactual": "若HOU提前夹击0号，则挡拆顺下者将获得空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

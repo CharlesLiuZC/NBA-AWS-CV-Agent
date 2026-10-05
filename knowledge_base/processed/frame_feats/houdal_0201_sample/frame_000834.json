@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000834.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:48",
+  "shot_clock": 23,
+  "score": "HOU 6-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 6，第1节剩余7:48，进攻时间23秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#out_1持球推进至左翼三分线外，面向右侧半场）",
+ "formation": "offense: transition_early；defense: man（双方快速落位中，无明显阵型，独行侠2人前场快下，火箭2人退防）",
+ "players": [
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣、无清晰号码、白袜、持球于左翼三分线外，正向弧顶移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），位于左肘高位，面向持球人"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣、无号码、位于弧顶偏右，背对镜头退防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于油漆区左侧，双臂张开面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣、无号码、位于右翼45度，侧身盯防"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿黑白条纹衫，位于左底线附近随球移动"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU右翼球员未贴身",
+   "gravity_hint": "DAL_32在肘区吸引轻微注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL持球人左翼推进，申京提前落位护框，其余球员尚在转换中，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间充足（23秒），持球人未减速，队友未完成掩护站位，属快攻过渡阶段",
+  "counterfactual": "若持球人停球于弧顶，则可能转为horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

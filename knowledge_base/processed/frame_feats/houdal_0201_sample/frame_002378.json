@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002378.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN 转播信息：DAL 28 HOU 31 1ST 10.5；画面为实时比赛，非回放横幅（回放横幅指顶部‘UPCOMING NATIONAL TV SCHEDULE’等图文叠加层，不影响当前比分判读）"
+ },
+ "possession": "DAL（蓝衣00号球员持球推进，面向前场，队友向右翼移动）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻跟进与退防姿态，无明显阵型站位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼侧身面向球场中央，未持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，背对镜头，双手叉腰姿态"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），持球于三分线外弧顶，正向前场运球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，右翼45度位置，面向持球人，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码部分遮挡但身形与位置匹配），高位协防姿态，面向DAL持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_10与DAL_11之间有空档|unknown",
+   "gravity_hint": "DAL_00持球吸引HOU_10与out_1注意，但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_00",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "DAL_00"
+  ],
+  "actual_action": "DAL_00弧顶持球推进，HOU双人退防，进攻尚未落位，属转换进攻早期阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护动作、无挡拆站位，持球人独自推进，队友分散跑位，符合transition特征",
+  "counterfactual": "若HOU_28提前卡位篮下，则可能触发低位要球或假掩护战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009895.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:16",
+  "shot_clock": 8,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 23，1st节 1:16，shot clock 8；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员个人数据，非当前比分"
+ },
+ "possession": "HOU（右翼#1阿门·汤普森持球准备投射，进攻方向指向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，中路无协防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外举球瞄准，未出手"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，低位背身顶防DAL#2莱夫利"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，内线被卡佩拉顶住，双手张开防突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（疑似马绍尔13号误标？但画面号码清晰为10），高位空切路线被阻断"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，从左底角向罚球线移动，未接球",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在弧顶观察，双手下垂"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#17伊森），右底角三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左肘开阔，HOU_1右侧无协防",
+   "gravity_hint": "HOU_30在篮下吸引DAL_2贴身，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_1右翼持球观察，申京顺下牵制，卡佩拉低位卡位，形成单打窗口",
+  "alternatives": [
+   {
+    "option": "传球给申京顺下上篮",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传右底角",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 8），HOU_1面对单防且无协防压力，选择自主出手概率高",
+  "counterfactual": "若DAL提前换防或收缩，HOU_1将被迫传球，可能触发二次传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

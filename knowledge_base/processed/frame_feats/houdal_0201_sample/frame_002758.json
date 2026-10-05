@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002758.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:35",
+  "shot_clock": 13,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 35 HOU 35，第2节 9:35，进攻时间13秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣#1阿门·汤普森持球于弧顶偏左，面向右侧推进）",
+ "formation": "offense: horns；defense: man；白队双人高位掩护站位，蓝队四人落位半场人盯人，一人回追",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森（置信），持球于三分线外弧顶偏左，面对蓝队#6防守"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#6（号码清晰，应为马绍尔实穿13号？但画面中背号为6，存疑；按可见号标DAL_6），正面贴防HOU_1"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#30卡佩拉（置信），位于左肘高位，正为HOU_1做无球掩护"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿（置信），左腰位防守HOU_30"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯（置信），左翼45度空位等待"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（置信），右翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28申京（置信），已在油漆区左侧准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（置信），刚过中线回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#17伊森），右底角空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_10与out_1形成双侧空间点",
+   "gravity_hint": "HOU_30高位掩护吸引DAL_25与潜在协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_1持球于弧顶，HOU_30上提作高位挡拆，DAL_6单防，HOU_10与out_1分别占据两侧空位，尚未触发拆分",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_elbow",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horns衍生的pick-and-roll起手式",
+  "counterfactual": "若DAL_25换防HOU_1，则HOU_30顺下将成空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

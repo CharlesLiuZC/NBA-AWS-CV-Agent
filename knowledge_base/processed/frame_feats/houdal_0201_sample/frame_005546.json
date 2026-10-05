@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005546.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:12",
+  "shot_clock": 14,
+  "score": "HOU 69-59 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 59 HOU 69 3RD 8:12 14；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队1号阿门·汤普森持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（7号与17号），1号持球组织，蓝队00号与35号裁判旁协防，其余蓝队球员落位半场防守",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，持球于罚球线内一步，面对蓝队00号防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（实为范弗里特，非杜兰特；火箭无杜兰特），站右肘高位，未接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左肘低位卡蓝队2号莱夫利"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三分线外顶弧，背对进攻方向"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂，贴身防守HOU_1，右手举高干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，被HOU_17卡位，位于左腰位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼45度空位站立"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识号码球员，左底角回撤中"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_13开阔，HOU_28顶弧空位但未参与传导",
+   "gravity_hint": "HOU_1持球吸引DAL_00紧逼+HOU_17牵制内线，形成局部2v2",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在罚球线内持球面对DAL_00单打，HOU_7与HOU_17高位策应，蓝队未包夹",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to DAL_13空位三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未启动突破或传球，防守人单防且无协防迹象，属典型单打起手",
+  "counterfactual": "若HOU_7下顺掩护，可能形成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

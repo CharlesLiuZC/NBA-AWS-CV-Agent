@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010170.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "14.4",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示火箭111-107独行侠，比赛剩余14.4秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非回放终场比分"
+ },
+ "possession": "HOU（画面中央穿灰卫衣球员为HOU替补席人员，但记分牌右侧DAL得分区TOL=0、FLS=2，HOU TOL=2、FLS=5，结合比赛剩余14.4秒且HOU领先4分，推断HOU持球推进或准备发球）",
+ "formation": "offense: transition_early；defense: man（观众席与多重叠影干扰严重，但可见前场有HOU红白球衣球员向右翼移动，DAL蓝衣球员跟进退防，属快攻尾声/暂停前过渡阶段）",
+ "players": [
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊身影位于中圈上方，号码不可辨，疑似HOU后卫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）侧身面向左侧，位于右翼，面部被光斑遮挡但号码轮廓可辨"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）在高位肘区，双臂张开，正对HOU进攻方向"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣模糊身影蹲守左底角，疑似#0克里斯蒂或#13马绍尔"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影在后场中线附近，持球姿态隐约可见"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7未被紧贴",
+   "gravity_hint": "DAL_32在高位吸引注意，但未形成双人包夹",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU在最后14秒持球推进，DAL快速落位人盯人，尚未形成完整进攻阵型",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示比赛时间极短且HOU领先，双方球员处于动态移动而非站定战术位，符合转换末段特征",
+  "counterfactual": "若DAL提前犯规则进入罚球阶段，但当前无犯规信号"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.65
+}

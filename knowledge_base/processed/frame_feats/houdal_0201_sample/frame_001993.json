@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001993.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 21,
+  "score": "HOU 28-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 25，第1节剩余37.0秒，进攻时间21秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（球员DAL_10持球推进方向朝右，队友在右侧准备接应）",
+ "formation": "offense: transition_early；defense: man（独行侠快速推进，火箭球员尚未落位成形，防守人一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣+白色‘MAVS’字样+10号+白头带，位于画面中央偏左，正持球向前移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣+白色‘MAVS’字样+部分号码不可辨（疑似34或0），位于DAL_10右后方，手持毛巾"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣+白色‘MAVS’字样+背号模糊（疑似13或16），站在DAL_10身后偏左"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白配色球衣（HOU主色），仅见侧脸与肩部，戴耳麦，疑似裁判旁工作人员或替补席人员，非球员；但画面左侧穿灰黑条纹上衣者为女性场边工作人员，非球员，不计入；实际可见HOU球员仅1人：右下角手臂戴绿腕带、穿深蓝训练服（UTSW GUCKS）者非比赛球员，故HOU可见球员为out_1：穿红白球衣#10贾巴里·史密斯？——但画面中无红白球衣球员，仅左侧穿灰黑+红边裁判服者为工作人员；经复核：本帧无清晰HOU比赛球员入镜，仅DAL球员及工作人员。修正：HOU_visible = 0 → players中仅列可确认为参赛球员者"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰黑红边裁判/工作人员服装，戴耳麦，非球员，按纪律不列入；故实际可见参赛球员仅3人：DAL_10、DAL_out_1（蓝衣持毛巾）、DAL_out_2（蓝衣后方），另右侧边缘露臂戴白护腕者球衣深蓝+白边，疑似DAL_7鲍威尔，但号码不可辨→标out_3"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣右臂白护腕，仅见手臂与部分躯干，位置在画面最右，疑似DAL球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_10向右推进未遇紧逼",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "DAL_10持球从后场快速推进至前场三分线外，队友尚未形成掩护或落位，属早期进攻阶段",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示比赛进行中（Q1 37.0秒），球员动态为移动而非静止站位，且无犯规/出界迹象",
+  "counterfactual": "若火箭提前落位形成2-3联防，则此推进将被迫减速或转向"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

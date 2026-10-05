@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003485.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 43-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 43 - DAL 41，第二节 5:30，24秒进攻时钟；横幅标注‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧（画面含实时裁判、观众、动态球员姿态）"
+ },
+ "possession": "HOU（#28申京持球于右侧弧顶，准备发边线球或组织）",
+ "formation": "offense: horns / low_post_set；defense: man（双方五人站位对称，HOU双内线在罚球线两侧卡位，DAL外线收缩防突）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于右侧三分线内一步，面向篮筐，低头观察防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于右翼45度，双手叉腰稍屈膝，准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼低位背身靠住DAL#1，双手张开护球位"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#1阿门·汤普森，贴身防守HOU#7，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站在罚球线右侧高位，双手下垂观察持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，右底角三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，站在篮下左侧，背对篮筐顶防DAL内线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下右侧与HOU#12对位，双手举高准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#17与右底角DAL#0之间有开阔空间；左翼被压缩",
+   "gravity_hint": "HOU#7吸引DAL#1贴身+潜在协防压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_1"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "边线球未发出前的站位对峙，HOU准备执行低位策应战术",
+  "alternatives": [
+   {
+    "option": "HOU_28直接传HOU_7背打",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28假传真切至肘区发起horns",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（24秒），双方站位规整，无快攻迹象，属死球后战术布置阶段",
+  "counterfactual": "若DAL提前包夹HOU#7，则HOU#28可转给右翼空位HOU#17三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

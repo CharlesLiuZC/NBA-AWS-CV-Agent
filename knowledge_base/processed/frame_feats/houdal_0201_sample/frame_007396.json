@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007396.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:26",
+  "shot_clock": 12,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 10:26，进攻时间12秒；画面为实时比赛（非回放），CCTV5直播标识与ESPN比分条共存"
+ },
+ "possession": "HOU（白球衣15号谢泼德持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（15+1），蓝队四人收缩内线形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，罚球线左肘区持球，面对DAL_13防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左肘区贴身防守HOU_15，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶空切向右翼，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，篮下卡位，与DAL_21共同协防内线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下右侧站位，手臂上举封盖预备"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似替补或误标；但球衣清晰为HOU白20号），右翼三分线外空位等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼回撤至三分线，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20开阔，左底角无人",
+   "gravity_hint": "HOU_15吸引两人包夹（DAL_13+DAL_32协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_15",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15在左肘区持球单打DAL_13，内线双人协防，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_20三分",
+    "probability": 0.35
+   },
+   {
+    "option": "突破分球至底角",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人处于高位孤立点，防守重心集中，空间点在右翼但未触发传导",
+  "counterfactual": "若HOU_1出手中路掩护，则可能形成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

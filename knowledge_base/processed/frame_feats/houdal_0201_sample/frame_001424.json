@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001424.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:28",
+  "shot_clock": 9,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17，DAL 14，第一节剩余 4:28，进攻时间 9 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#5范弗里特持球于罚球线附近，正准备传球或突破）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位发起战术，DAL四人落位人盯人防守，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，位于罚球线左肘区，双手持球面向篮筐，身体微屈准备启动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三秒区左侧，背身卡位，被DAL#2莱夫利贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于篮下左侧，双臂张开封堵申京，脚跟未离地"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左底角延伸至罚球线低位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于三分线顶弧，面向范弗里特，手臂前伸干扰传球路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于右侧45度三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于左侧45度，回撤至三分线内一步，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#13马绍尔），位于后场右侧边线附近，持球待发"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼贾巴里·史密斯区域开阔，DAL弱侧收缩导致右底角空档",
+   "gravity_hint": "申京在篮下吸引两人（莱夫利+另一协防者），形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_5",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "范弗里特在弧顶持球，申京从高位顺下形成挡拆配合，DAL采用换防+弱侧收缩应对",
+  "alternatives": [
+   {
+    "option": "范弗里特直接传右翼贾巴里·史密斯三分",
+    "probability": 0.4
+   },
+   {
+    "option": "范弗里特假突真传底角伊森",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已启动顺下且有掩护动作痕迹，范弗里特视线朝向其方向，符合挡拆发起特征",
+  "counterfactual": "若申京未及时顺下，则范弗里特将陷入单打或被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

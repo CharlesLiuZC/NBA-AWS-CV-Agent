@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004332.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 8,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:03，进攻时间 8 秒；画面中可见火箭主场丰田中心地板标志及CCTV5直播横幅"
+ },
+ "possession": "DAL（马绍尔倒地，球权未明确归属，但防守方HOU球员站位偏后，DAL球员脚在前场且有推进意图）",
+ "formation": "offense: low_post_set（马绍尔倒地于油漆区边缘，队友在高位准备接应）；defense: man（HOU球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地争球/护球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号13马绍尔俯身倒地于油漆区左侧，双手护球，右膝着地"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位/协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京蹲姿贴近马绍尔右侧，左臂前伸试图干扰"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#11欧文）站在罚球线延伸位，面向倒地球员"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（疑似#1阿门·汤普森）右翼站立，面向球场中央"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（仅见小腿与彩色球鞋，疑似#7鲍威尔）站在中圈附近，脚尖朝前，似待裁判鸣哨后发球"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1无人紧逼；油漆区拥挤",
+   "gravity_hint": "DAL_13倒地吸走申京与另一HOU球员注意，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "马绍尔倒地护球，申京贴身防守，比赛暂停等待裁判判罚",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   }
+  ],
+  "why": "球员倒地+球权未转移+记分牌显示进攻时间仍在走但实际已停表，符合死球重置特征",
+  "counterfactual": "若马绍尔及时出球给右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

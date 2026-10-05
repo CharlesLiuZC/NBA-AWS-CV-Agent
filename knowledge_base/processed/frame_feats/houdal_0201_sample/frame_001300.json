@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001300.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 10、HOU 15，1st节5:22，shot clock 24；横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "DAL（前景DAL球员低头持球，背对镜头，身前有HOU球员防守姿态，属进攻准备阶段）",
+ "formation": "offense: isolation（DAL球员单人持球于弧顶偏右，无明显掩护或跑位）；defense: man（HOU球员正面贴防，背景另一DAL球员站位未参与协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32（弗拉格），金发，低头持球于弧顶右侧，面部可见汗珠，正被HOU球员正面紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白红球衣#28（申京），背对镜头，仅见后脑与肩部，位于DAL_32正前方实施贴身防守"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣（号码不可辨，疑似#11欧文），侧身站立于左侧翼，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿黑衣人员（非球员），手持纸张，非比赛参与者，但画面中显著；按规则不计入players，此处误列，应剔除——修正：实际可见球员共3人，第4人为裁判部分躯干（official_1），不列入；故仅列3人"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣（号码模糊，疑似#10贾巴里·史密斯），右翼侧身站立，面向内线"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_out_2处开阔，但未被利用|unknown",
+   "gravity_hint": "DAL_32吸引HOU_28单人紧逼，未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在弧顶持球面对HOU_28单防，尚未启动突破或传球，处于进攻决策初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "pass_to_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者靠近，队友站位分散，属典型单打起手式",
+  "counterfactual": "若右翼HOU_out_2提前外弹接应，则可能转为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

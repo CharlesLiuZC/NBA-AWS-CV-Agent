@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001607.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:56",
+  "shot_clock": 24,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，HOU 21 分、DAL 18 分，第一节剩余 2:56，进攻时间 24 秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’佐证为实时比赛画面"
+ },
+ "possession": "HOU（#28申京持球于右翼推进）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进中，DAL球员回追形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼持球面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼向底角移动，背对镜头但号码清晰可见"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，高位肘区向罚球线移动，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京另一视角？——修正：实际为同一人，此为误判；删除重复项。补：DAL_32在左侧退防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼快速回撤，身体侧向持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似#2莱夫利），在油漆区面向申京做延阻"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员（背号模糊，位置在后场中线附近）正回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼#7杜兰特与高位#15谢泼德形成双空间点，右侧被压缩",
+   "gravity_hint": "HOU_28持球吸引两名DAL防守者（#32+paint内球员）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球推进，杜兰特左翼拉开，谢泼德高位策应，DAL两人收缩防突",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻尚未落位，无掩护发生，属快攻转换阶段",
+  "counterfactual": "若申京选择急停跳投，则可能形成open_mid，但当前节奏更倾向突破或分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

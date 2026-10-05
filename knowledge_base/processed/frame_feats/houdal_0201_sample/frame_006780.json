@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006780.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:05",
+  "shot_clock": 22,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 81 - HOU 87，第三节剩余1:05，进攻时间22秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球突破至罚球线附近，正被DAL防守人围堵）",
+ "formation": "offense: transition_early（快攻转半场初期），defense: man（多人贴身盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（深色短发、白色头带），在罚球线内持球突破，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁（光头），蹲位封堵申京突破路线，左臂伸展干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（高个子、黑发），从右侧回追至高位肘区，未参与当前包夹"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（长发、白色头带），位于左侧45度三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（疑似马绍尔，实穿13号但画面模糊，暂按常见误标处理为out_1；此处更可能为#13马绍尔，但号码不可辨，故标out_1）——修正：根据球衣样式与位置，更可能是#13马绍尔，但数字模糊，保守标 out_1；实际可见为蓝深球衣、短发、背号模糊，在弧顶退防，故 id: out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣、背号模糊（疑似#13马绍尔），弧顶位置，双手张开退防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（浅色短发），右侧45度三分线外站位，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（高个子、黑发），在低位卡住申京身后空间，准备护框"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU #10与#7形成双侧牵制点",
+   "gravity_hint": "HOU #28申京持球吸引至少3人防守（#16、#2、另一DAL球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_16",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球从右路突破，遭遇莱夫利协防与考德威尔-马丁正面封堵，形成2v1强对抗，疑似刚完成挡拆后持球攻击",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "transition_finish",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京启动时有队友在弱侧落位且无明显掩护人跟进，但其突破路径被双人合围，符合挡拆后持球人被重点围剿特征",
+  "counterfactual": "若申京提前分球给左翼#7杜兰特，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

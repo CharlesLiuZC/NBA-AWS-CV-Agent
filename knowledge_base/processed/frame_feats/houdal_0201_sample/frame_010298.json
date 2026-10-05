@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010298.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:13.7",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余13.7秒；横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣球员在右翼持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域布阵）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格持球于右翼三分线外，面对红衣防守者贴身压迫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特紧贴DAL_32，右手干扰持球手"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于高位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文位于弧顶，向左翼移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森在左翼回撤，面向持球人方向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）在油漆区背身卡位"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯）在低位为申京做掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_17与out_2之间有空档",
+   "gravity_hint": "HOU_7吸引双人注意倾向，但本帧仅一人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_32右翼持球面对HOU_7单防，时间所剩无几，尚未出手，处于强压单打决策阶段",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU_17空位",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球给高位申京",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间仅剩13.7秒且无暂停，持球人选择强攻或快速转移是典型clock_pressure下isolation演化路径",
+  "counterfactual": "若HOU_28提前外弹至底角，则右翼空间压缩，DAL_32更可能强行出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

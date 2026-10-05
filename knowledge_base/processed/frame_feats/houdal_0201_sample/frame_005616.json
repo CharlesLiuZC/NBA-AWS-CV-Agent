@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005616.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:37",
+  "shot_clock": 23,
+  "score": "HOU 71-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 71 - DAL 62，第3节剩余7:37，进攻时间23秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28持球推进过半场，向右翼转移）",
+ "formation": "offense: transition_early；defense: man（双方多球员快速回追/前压，无明显站位阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）持球于中线偏右位置，面向前场推进"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右翼退防，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7（杜兰特）位于左翼空位，面向篮筐移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在高位协防，盯防HOU_28路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）从弱侧向油漆区切入"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）刚过半场，回追中"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森）在右底角站位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#13马绍尔）在左底角回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与右底角out_1形成双侧空间点，中路拥挤",
+   "gravity_hint": "HOU_28持球吸引DAL_11协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球推进至前场，HOU_7左翼拉开，DAL执行人盯人退防，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_if_stops",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（23秒），持球人未减速，队友仍在跑位阶段，属快攻转阵地过渡期",
+  "counterfactual": "若HOU_28提前减速组织，则可能转入horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

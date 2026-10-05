@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001369.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:55",
+  "shot_clock": 22,
+  "score": "HOU 15-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 14，第一节剩余 4:55，进攻时间 22 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右翼白球衣球员#10持球推进）",
+ "formation": "offense: transition_early；defense: man（双方多球员在半场快速落位，HOU持球人右侧推进，DAL多人回防盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）右翼持球面向篮筐，低运推进"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）高位肘区站位，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）左翼外线移动"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）篮下卡位，面向HOU持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）中线附近回追，双手张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）右底角回撤，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#17伊森）后场左侧奔跑"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）左底角回位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_10持球侧无紧逼；左翼HOU_1空位但未接应",
+   "gravity_hint": "HOU_28在高位吸引DAL_21注意，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10右翼持球推进，HOU_28高位策应，DAL全员回防形成人盯人阵型",
+  "alternatives": [
+   {
+    "option": "HOU_10传HOU_28高位策应再分边",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10直接突破右路",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人未受压迫，且高位有内线接应点，倾向组织而非强攻",
+  "counterfactual": "若DAL提前夹击HOU_10，则可能触发HOU_1空切或HOU_28顺下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

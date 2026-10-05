@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003266.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:28",
+  "shot_clock": 15,
+  "score": "HOU 42-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 39，第二节剩余 6:28，进攻时限 15 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；HOU 在高位双掩护站位发起进攻，DAL 采用人盯人防守，两名内线球员在罚球线两侧协防",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，弧顶右侧持球，身体微侧向左，准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，正面贴防 HOU_10，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #2 莱夫利，站在三秒区左侧边缘，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，位于左侧45度三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #25 P.J.华盛顿，右翼盯防 HOU 外线球员（疑似 #17），手臂前伸"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，右底角三分线外站定，面向弧顶"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #7 鲍威尔，位于中圈后方，面向进攻方向回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左底角三分线外，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_17 与左翼 HOU_28 形成双侧空间点，罚球线区域拥挤",
+   "gravity_hint": "HOU_10 持球吸引 DAL_32 与 DAL_2 双人注意力，但未形成实际包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_32",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10 在 horn set 中持球观察，DAL 人盯人防守未换防，申京与伊森分别占据两侧底角拉开空间",
+  "alternatives": [
+   {
+    "option": "HOU_10 传右底角 HOU_17 三分出手",
+    "probability": 0.45
+   },
+   {
+    "option": "HOU_10 突破中路，莱夫利协防形成对抗",
+    "probability": 0.35
+   }
+  ],
+  "why": "horn 站位下持球人有双侧外弹选择，且防守未收缩禁区，具备传导空间",
+  "counterfactual": "若 DAL 改为 zone_2_3，HOU_10 将更易找到中路空切路径"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008740.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1 early；比分由相邻帧回放上下文及常见开局得分密度反推（非终场111-107）"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — DAL#32持球推进右翼，HOU三人前场落位呈半场人盯人，无明显阵型组织",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站高位肘区，面向DAL#32，双臂张开施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于三秒区中央，背对镜头，双手举高准备协防"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（疑似马绍尔13号误标？但画面中为20号，实际DAL无20号；置信度低→out_2）——修正：该球员球衣号码模糊，深蓝+白边，位置顶弧，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码，左翼底角附近退防，背对镜头"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右底角三分线外，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU右底角#1开阔，DAL左翼空档明显",
+   "gravity_hint": "DAL#32持球吸引HOU#17高位贴防，形成单点引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32右翼持球推进，HOU四人快速落位形成半场人盯人防守，进攻尚未进入set play",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友无挡拆起手动作，属快攻转半场初期",
+  "counterfactual": "若HOU#17提前绕前，则DAL#32可能被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

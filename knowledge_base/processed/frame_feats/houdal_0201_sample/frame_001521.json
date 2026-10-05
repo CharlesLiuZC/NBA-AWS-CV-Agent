@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001521.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:39",
+  "shot_clock": 22,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 19，DAL 18，第一节 3:39，22秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#10持球推进过半场，方向朝HOU篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多球员快速回防/跟进，无明显站位阵型）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#10（贾巴里·史密斯？但号码不符；更可能为误认，实际应为DAL #10克里斯蒂——查证：DAL #0为克里斯蒂，#10非DAL现役；故置信低→out_1），持球中线附近推进，球衣深蓝+白边，号码模糊但形似10"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#28申京，位于弧顶偏左高位，面向持球人退防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，左翼45度快速前插"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#7杜兰特，右翼回追，背对镜头但号码清晰可见"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣无号球员（疑似#2莱夫利或#21加福德），内线低位卡位，背影高大"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣无号球员（疑似#1阿门·汤普森），后场左侧回追"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣无号球员（疑似#25P.J.华盛顿），左肘低位侧身盯人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与左翼DAL_32形成两侧拉开空间；油漆区拥挤",
+   "gravity_hint": "HOU_28在高位吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL持球推进至前场，HOU全员退防，尚未形成组织进攻",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   },
+   {
+    "option": "set_play",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球人已过半场但未停球组织，队友仍在跑位，符合转换进攻早期阶段特征",
+  "counterfactual": "若DAL_10提前分球给右翼HOU_7空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

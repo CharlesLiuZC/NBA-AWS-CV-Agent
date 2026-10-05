@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000026.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:50",
+  "shot_clock": "14",
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st节 11:50，进攻时间14秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方快速落位，无明显阵型，独行侠21号、2号贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣28号申京持球于右翼三分线外，面对DAL_21防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德贴身防守HOU_28"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在高位退防，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣10号贾巴里·史密斯在左底角站位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔在罚球线内侧准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣7号杜兰特在弧顶移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在左翼回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10与弧顶HOU_7形成弱侧空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_21+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28右翼持球观察，尚未发起进攻动作，独行侠完成初步落位防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人刚过半场，队友尚未完成掩护站位，属转换进攻初期阶段",
+  "counterfactual": "若HOU_10上提至肘区，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

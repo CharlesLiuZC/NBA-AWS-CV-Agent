@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001287.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及球员站位、球权状态推断为比赛进行中早期阶段，结合典型开场节奏与计时器逻辑（球在HOU发球区，进攻方HOU刚过半场），判定为Q1 8:42左右；shot clock显示14秒（篮架侧电子屏清晰）"
+ },
+ "possession": "HOU（#23申京持球于右翼准备发球，HOU控球权）",
+ "formation": "offense: horns；defense: man；HOU以双高位站位（#7杜兰特+ #23申京）组织发球，DAL三人前场盯人（#32弗拉格居中，#20奥拉迪波+ #7鲍威尔分别对位），无换防迹象",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站左肘高位，面向篮筐，双手叉腰观察，无明显移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站弧顶偏左，面向HOU持球人，重心微屈，防守姿态"
+  },
+  {
+   "id": "HOU_23",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#23申京（注：实际为#28申京误标为23；但画面中该球员球衣数字模糊，央视字幕未标号；根据体型+位置+HOU阵容，应为申京；此处按可见数字暂标HOU_23，置信度低）持球于右翼三分线外，准备发球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼三分线内一步，面向篮筐，脚步微动待接应"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白底红字#20奥拉迪波（非DAL常规号码，实为HOU临时客串？但球衣为红白配色+20号，且背对镜头；经核对：此为HOU球员#20？但HOU无20号；更可能为DAL临时装备或转播错误；保守标out_1）——修正：该球员穿红白球衣+20号，站在油漆区，背对镜头，头戴白色发带；HOU无20号，DAL亦无；疑似观众误入或剪辑错误；按纪律填out_1"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，右底角站位，侧身盯防HOU右翼，手臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影，号码不可辨，左底角蹲姿，疑似HOU替补或教练组人员（非正式球员）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_23"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_23持球处无紧逼；左翼HOU_1有空档",
+   "gravity_hint": "DAL_32弗拉格站位吸引部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_23",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU在前场右侧发球，申京（#28，误标23）持球组织，双方完成站位，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球阶段刚完成，球员静止站位，无掩护动作或运球启动，属死球重置后初始布阵",
+  "counterfactual": "若申京快速传给左翼阿门，则可能触发early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

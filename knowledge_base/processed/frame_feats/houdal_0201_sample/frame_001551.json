@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001551.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:24",
+  "shot_clock": 24,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 19，DAL 18，第一节剩余 3:24，24秒进攻时限；横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "DAL（白球衣球员#25持球于弧顶左侧，正被HOU#7防守，推进方向朝右翼）",
+ "formation": "offense: horns；defense: man；DAL在前场组织，双侧高位站位，HOU采用人盯人，#7贴防持球人，#28协防中路",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）弧顶左肘高位持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）正面紧贴DAL#25，双手张开施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）右翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）左底角三分线外站位，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯）位于中圈顶部，背对镜头退防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）右底角蹲守，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，DAL#32与#11形成双侧牵制点",
+   "gravity_hint": "HOU#7紧贴DAL#25吸走主要注意力，申京在油漆区形成次级引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "actual_action": "DAL#25在弧顶左肘高位单打HOU#7，申京内线协防，欧文与弗拉格分置两翼等待传导",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人无掩护动作，队友站位静态，属典型单打起手式",
+  "counterfactual": "若申京提前上提夹击，则可能迫使传球至右翼弗拉格形成空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

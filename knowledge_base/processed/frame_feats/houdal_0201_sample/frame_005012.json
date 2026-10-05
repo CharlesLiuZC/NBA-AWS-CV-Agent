@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005012.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:02",
+  "shot_clock": 14,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 56，第3节剩余10:02，进攻时间14秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在右翼持球，面向篮筐，队友在弧顶与低位落位）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护站位，DAL外线1对1紧逼，内线协防轮转中）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森右翼持球，面对DAL#0克里斯蒂贴身防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂右翼紧贴HOU#1，手臂张开施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森左翼空切后回撤至三分线外，无人贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格高位为HOU#1做无球掩护，身体侧向篮筐"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京从罚球线向篮下切入，被DAL#2莱夫利与#21加福德双人包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在篮下协防申京，左臂高举封堵路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德在左侧低位卡位，面向申京方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯在弧顶移动，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔在左底角回撤，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_17左翼开阔，HOU_10弧顶空位",
+   "gravity_hint": "HOU_28申京吸引双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球发起高位挡拆，HOU_28顺下被DAL双人夹击，HOU_1暂未传球或出手",
+  "alternatives": [
+   {
+    "option": "HOU_1突分左翼HOU_17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1回传HOU_10中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用horns站位启动挡拆，申京顺下形成内线引力，迫使DAL收缩，外线出现空档",
+  "counterfactual": "若DAL不夹击申京，则HOU_28可轻松接球上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

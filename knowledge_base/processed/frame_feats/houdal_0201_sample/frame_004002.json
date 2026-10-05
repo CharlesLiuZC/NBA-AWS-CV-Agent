@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004002.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:58",
+  "shot_clock": 24,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 2:58，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于罚球线附近，面向篮筐，正组织进攻）",
+ "formation": "offense: horns；defense: man（红衣28号与20号在罚球区两侧站位形成horns，蓝衣25号持球，蓝衣0号与32号分别位于左翼与底角；防守方红衣球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，持球于罚球线偏左高位，身体微前倾，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区左侧，背身顶防DAL_25，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似亚当斯或伊森，号码清晰为20），位于右侧肘区低位，面向持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于左翼三分线外，向内切意图不明显，处于接应位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右底角三分线外，双手下垂，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特），位于弧顶后撤步位置，面向球场中央，未参与当前攻防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣一名球员（号码模糊，位于右底角外侧回追），仅见背影与红色球裤"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_32空位开阔，左翼DAL_0亦有空间",
+   "gravity_hint": "HOU_28在篮下形成内线引力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_25在horns阵型下持球观察，HOU_28顶防，其余球员站位拉开空间，尚未发起终结动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "horns站位明确，25号未启动挡拆手递手，也未单打起速，属典型set play初期观察阶段",
+  "counterfactual": "若HOU_20提前换防至25号，则可能触发挡拆或突分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

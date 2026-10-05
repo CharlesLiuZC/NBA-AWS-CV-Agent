@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001547.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:26",
+  "shot_clock": 24,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 19 - DAL 18，第一节 3:26，24秒进攻时钟；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在弧顶持球，白衫HOU球员28号正贴身防守，球权属DAL）",
+ "formation": "offense: horns；defense: man；DAL在前场高位发起战术，双侧翼站位，HOU采用人盯人紧逼，申京（#28）对位弗拉格（#32）施压",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于三分线顶弧，双手持球，面对HOU#28防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）贴身防守DAL#32，重心低，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于左翼45度，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右翼，观察持球人与内线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在右肘高位，身体微侧向申京方向，疑似准备挡拆"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）蹲守禁区左侧，注视持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#7鲍威尔）站右底角，拉开空间"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（背影，疑似#17伊森）从后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL out_1为潜在空间点；左翼HOU#10未被紧逼但未切入",
+   "gravity_hint": "DAL#32持球吸引HOU#28+潜在协防，但尚未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32持球于顶弧，DAL#2在右肘高位准备挡拆，HOU#28单防施压，尚未完成掩护动作",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "双侧翼站位+高位中锋落位符合horns结构，且#2已启动向#32方向移动，典型挡拆前奏",
+  "counterfactual": "若HOU#10提前换防至#2，则挡拆失效，转为#32单打或传球右底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

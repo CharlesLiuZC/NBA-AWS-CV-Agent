@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010120.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示红底数字‘12’与‘10’，上方红色‘1’标识第一节；回放横幅‘NBA常规赛 独行侠—火箭 直播’为节目包装，非实时比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进，面向篮筐左侧突破）",
+ "formation": "offense: transition_early；defense: man（白衫7号紧贴持球人，另一白衫在侧翼协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，持球左路突破，身体前倾，右脚蹬地，左手护球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左臂张开贴身防守，重心压低，紧盯持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头向篮下移动，右臂微抬，位置在右侧三分线内"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见，仅见下半身与白色球袜，位于画面右侧前景，背对镜头"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码，位于左侧三分线外，面向篮筐，双膝微屈准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京区域开阔，但未形成接球点|unknown",
+   "gravity_hint": "DAL_32吸引HOU_7单人强贴，未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "DAL_32持球左路突破，HOU_7一对一紧逼防守，尚未完成变向或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者靠近持球人，防守人未换防，属典型单打起手阶段",
+  "counterfactual": "若右翼HOU_28提前卡位接应，可能转为突分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004617.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 51 HOU 59 HALFTIME；画面中无比赛计时器，仅显示中场休息标识，故 quarter 为 unknown（非进行中节次）"
+ },
+ "possession": "HOU（白球衣28号持球于前场弧顶，准备发球）",
+ "formation": "offense: transition_early（半场哨刚响，球员尚未落位）；defense: unknown（双方球员散开，无明确防守阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京持球站弧顶，面向队友，未启动进攻"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特站在右翼三分线外，面向篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿在高位侧翼，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在左翼回撤，背对镜头"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯在罚球线内一步，面向篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在左侧低位，侧身观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣（号码模糊）在右底角，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_7与out_1形成空间点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "半场结束哨响后，HOU 28号持球准备发边线球，双方球员尚未进入战术落位",
+  "alternatives": [
+   {
+    "option": "transition_to_second_half_setup",
+    "probability": 0.8
+   }
+  ],
+  "why": "记分牌明确标HALFTIME，球员分布松散、无攻防对抗姿态，属死球重置阶段",
+  "counterfactual": "若比赛仍在进行，HOU_28可能发起horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

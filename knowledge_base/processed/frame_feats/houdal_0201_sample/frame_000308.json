@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000308.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 24,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，比赛进行至第一节 10:15，24 秒进攻时限；画面左上角 CCTV5 直播标识及右上角‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（球员#7杜兰特持球面向右侧队友，身体微前倾，处于半场组织阶段）",
+ "formation": "offense: horns；defense: man（两名火箭球员在弧顶形成高位双人站位，独行侠对位球员贴身盯防，无明显换防或包夹迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，面部清晰，位于三分线内一步弧顶位置，右手持球，目光注视右侧队友"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，背对镜头，位于右侧45度三分线外，正向篮下移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，位于左侧高位肘区，侧身面向杜兰特，手臂张开施压"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨），位于左侧翼侧，面向球场中央，双手下垂呈回防姿态"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨），仅见背部与肩部，位于罚球线内一步区域，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼与底角开阔，申京移动路径未被封堵|unknown",
+   "gravity_hint": "杜兰特持球吸引弗拉格贴身防守，但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特在弧顶持球观察，申京从右翼向罚球线空切，弗拉格一对一紧逼，尚未触发掩护或传球动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破/传球，符合 horn set 初始阶段特征",
+  "counterfactual": "若申京提前外弹至底角，则可能转为 wide-open three 情境"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

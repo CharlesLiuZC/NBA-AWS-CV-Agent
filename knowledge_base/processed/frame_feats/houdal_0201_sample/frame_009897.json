@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009897.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:15",
+  "shot_clock": 7,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 - DAL 22，1st节 1:15，shot clock 7；底部横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为回放统计，非当前实时数据"
+ },
+ "possession": "DAL（蓝衣16号持球于弧顶，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man；独行侠16号在弧顶持球，两名红衣球员（30、10）在罚球线两侧形成双掩护站位，火箭采用人盯人防守，10号贴防16号，30号卡位内线",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣16号（考德威尔-马丁）弧顶持球，面对红衣10号贴防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）正面紧贴DAL_16，双手张开施压"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）位于左肘低位，背身卡住内线空间"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在左翼45度空切后停步，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在三秒区中央站位，面向篮筐准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似13号马绍尔）右翼回撤至三分线外"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，疑似1号阿门·汤普森）在后场左侧回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_32与out_1之间有空档；左底角被HOU_30封堵",
+   "gravity_hint": "HOU_28在油漆区形成内线引力，吸引DAL_32向弱侧移动",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_16在horns站位下持球观察，HOU采用人盯人+弱侧收缩，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen for DAL_16",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing open shooter",
+    "probability": 0.3
+   }
+  ],
+  "why": "16号持球时间>2秒且未启动，队友站位符合horns结构，防守未换防，属典型半场战术组织初期",
+  "counterfactual": "若HOU_30提前上提掩护，可能形成16号中距离空位出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

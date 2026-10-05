@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007665.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:02",
+  "shot_clock": 19,
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 83，第4节 9:02，进攻时间19秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球于左翼向弧顶推进）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼持球面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7阿门·汤普森，右翼空切至三分线外，防守人稍滞后"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高位协防，紧盯HOU内线切入路线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，弧顶回撤，面向持球人准备补位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位卡位后向篮下移动，被DAL两名球员夹击"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#2莱夫利），在罚球线以下为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左底角空虚",
+   "gravity_hint": "HOU_28在油漆区吸走两人防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10左翼持球观察，HOU_28顺下吸引双人包夹，HOU_7外弹至右翼空位三分点",
+  "alternatives": [
+   {
+    "option": "HOU_10突分给HOU_28强打",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10直接传右翼HOU_7三分",
+    "probability": 0.55
+   }
+  ],
+  "why": "HOU_28高位要球引发协防，拉开右侧空间，符合当前无球跑动节奏",
+  "counterfactual": "若DAL提前换防，则HOU_7将被紧贴，三分机会消失"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

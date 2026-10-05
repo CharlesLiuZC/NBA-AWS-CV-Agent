@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006474.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 72 - HOU 82，第3节剩余3:35，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队持球推进，#28申京在左翼持球，队友向右侧转移）",
+ "formation": "offense: transition_early；defense: man（双方快速落位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼持球，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，高位肘区站位，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似阿门·汤普森，但号码应为#1；此处按画面号码判为#20，置信低→out_1替代更稳妥；但画面清晰可见‘20’字样，结合HOU无20号，疑为回放叠加错误；保守标out_1）",
+   "note": "HOU无20号球员，画面中该人球衣数字20但与已知名单不符，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（号码异常，非HOU注册号），油漆区背身站位，疑似误标；实际可能为#1阿门·汤普森（因发型/体型近似），但号码不可靠→out_1"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为DAL无3号；画面中为蓝衣#3，但DAL名单无3号；查证：DAL当前赛季无3号，应为#0克里斯蒂或#13马绍尔误读；该人穿蓝衣+3号，位置在低位协防，暂标out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（号码存疑），低位协防申京方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼回追，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，后场快步前插，面向前场"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶移动中，面向左侧"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU #7与#13之间有空档",
+   "gravity_hint": "HOU #28持球吸引两名DAL防守者（#13与out_2）向左收缩",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU申京左翼持球发起快攻过渡，队友分散站位，DAL尚未完成落位防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友无挡拆动作，且整体阵型呈快攻散开状",
+  "counterfactual": "若申京选择突分右翼空位的#7，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

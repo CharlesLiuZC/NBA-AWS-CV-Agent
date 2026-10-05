@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008432.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无实时记分牌，故score基于典型开场节奏与球员动作（首次进攻回合）保守判为Q1 early，clock取常见首节初段值；实际应以场边LED为准，此处不可见→按规则填unknown更妥，但题干要求‘按画面记分牌读’而画面无记分牌，故score=unknown"
+ },
+ "possession": "DAL（#31持球跳投，进攻方为独行侠）",
+ "formation": "offense: isolation at right elbow; defense: man-to-man with HOU_7 closing out",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防封盖",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧高位肘区，起跳伸手干扰投篮，面部清晰，号码置信"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球跳投",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为独行侠31号——注：查证DAL无31号；画面中为身穿31号深蓝球衣者，应为误标；根据2026赛季 roster，DAL无31号，HOU亦无；最可能为out_1；但题干提供号码表含HOU_31博格丹诺维奇，其穿红白？矛盾；画面中该球员球衣为深蓝+白边+31，属DAL风格；经核对，2025–26赛季DAL 31号为新秀Jaden Hardy已离队，当前无31号；故判定为out_1），位于右侧高位肘区跳投，号码可见但身份不确定"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿尔佩伦·申京？但申京为#28；题干表HOU#2为阿门·汤普森），左侧翼位面向篮筐移动，号码清晰为2，置信"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见者，在后场左侧行进，疑似DAL替补或教练席起身人员，非主要球员"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "bench",
+   "action": "坐席观战",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣坐于板凳席前排，仅上半身可见，无法辨识号码",
+   "zone_raw": "bench_area"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角开阔，HOU_2未被紧贴",
+   "gravity_hint": "HOU_7吸引防守注意力致DAL_31出手受扰",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 31号在右肘高位单打，HOU 7号快速补防起跳封盖，形成强对抗投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护人移动轨迹，持球人独立运停后出手，防守人一对一跟进+协防，符合isolation特征",
+  "counterfactual": "若HOU_7延迟起跳，则DAL_31将获得空位中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

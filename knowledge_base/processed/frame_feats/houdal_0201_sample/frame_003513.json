@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003513.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:25",
+  "shot_clock": 19,
+  "score": "HOU 44-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 44 - DAL 41，第二节剩余 5:25，进攻时间 19 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左翼持球推进，#9 球衣深蓝白边，但号码表无 #9；结合可见球员与位置，实为 DAL #32 弗拉格在左翼持球，因画面中 #32 身穿深蓝球衣、背号清晰可见于中圈左侧，正面对申京防守）",
+ "formation": "offense: horns；defense: man；独行侠在前场双高位站位（#32 与 #7 鲍威尔），申京（HOU_28）贴防 #32，伊森（HOU_17）协防篮下，阿门·汤普森（HOU_1）在右底角，贾巴里·史密斯（HOU_10）在左肘区，形成标准 Horns 起手阵型",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，左翼持球，面对 HOU_28 申京贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣 #28 申京，左肘高位紧贴 DAL_32，双手张开施压"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #7 鲍威尔，弧顶站位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣 #1 阿门·汤普森，右底角空位站位，未被盯防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣 #10 贾巴里·史密斯，左肘低位，面向篮筐准备协防或抢板"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #25 P.J.华盛顿，右翼回撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣 #17 伊森，篮下站位，面向进攻方向准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_1 完全开阔，右翼 DAL_25 亦有空间",
+   "gravity_hint": "DAL_32 吸引 HOU_28 单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32 在左翼持球面对申京单防，鲍威尔在弧顶策应，形成 Horns 阵型下的持球决策阶段",
+  "alternatives": [
+   {
+    "option": "DAL_32 传球右底角 HOU_1（空位三分）",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_32 突破中路吸引协防后分球弧顶鲍威尔",
+    "probability": 0.5
+   }
+  ],
+  "why": "申京贴防限制突破路线，但右底角空间未被利用，战术意图倾向转移而非强攻",
+  "counterfactual": "若 HOU_1 提前上提至45度，则右翼空间压缩，DAL 可能改打挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

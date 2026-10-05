@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005693.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:59",
+  "shot_clock": 15,
+  "score": "HOU 73-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 73 vs DAL 64，第3节剩余6:59，进攻时间15秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#7持球于弧顶偏右，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；HOU在前场高位双掩护站位，DAL四人落位半场人盯人，1人弱侧协防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于三分线外顶部偏右，双脚开立，观察防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU_7，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，背身面对篮筐，与DAL_13对位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）正面顶防HOU_28，双臂展开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）站右翼45度，面向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左翼三分线外，接应姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站左肘低位，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）从后场向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_17开阔，右翼DAL_25未紧贴",
+   "gravity_hint": "HOU_7持球吸引DAL_32+弱侧协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在horns站位下持球观察，申京低位卡位，伊森左翼拉开空间，弗拉格一对一紧逼",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7回传底角或手递手给HOU_28",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns阵型下持球人有高位双掩护选择，当前无掩护动作但站位已就绪，属典型set offense起始阶段",
+  "counterfactual": "若DAL采用2-3 zone，则HOU_17将获得更开阔三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

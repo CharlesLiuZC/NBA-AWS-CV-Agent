@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002368.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，1st 节剩余 10.5 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（白红球衣球员#7在罚球线附近准备发球，面向前场）",
+ "formation": "offense: transition_early；defense: man（对方#31站右翼观察，其余防守人呈半场人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在罚球线延伸区，双手持球准备发界外球，姿态专注"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（阿门·汤普森？注：实际应为HOU球员，但画面中该人穿DAL深蓝球衣且背号31，查表DAL无31号；更正：应为HOU_1阿门·汤普森误穿客队色？但画面中其球衣为深蓝带白边，背号31清晰，与HOU名单不符；判为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号31球员（DAL无此号，疑似镜头反光/误标；按可见判DAL_31存疑，暂标out_1），双手叉腰站立右翼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于篮下左侧油漆区，背身面向篮筐，准备抢板或接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）站在左肘高位，面向HOU_7方向，身体微屈似准备挡拆"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿灰黑条纹衫站罚球线外，注视发球点"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7右侧无紧逼防守者",
+   "gravity_hint": "HOU_28在篮下吸引潜在协防注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #7在罚球线附近执行边线发球，进攻尚未启动，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.1
+   }
+  ],
+  "why": "发球前无运球、无掩护移动，计时器停在10.5秒，属死球后重新开球",
+  "counterfactual": "若HOU_7直接长传快攻，则转为transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

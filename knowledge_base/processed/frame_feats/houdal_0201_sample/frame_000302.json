@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000302.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 24,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3，DAL 2；1st节 10:15，24秒进攻时钟；回放横幅注明为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（1号阿门·汤普森持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；火箭双侧高位站位形成horns起手，独行侠四人落位半场人盯人，13号马绍尔与0号克里斯蒂分别盯防弧顶与右翼",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于罚球线顶端，持球面对防守者，身体微屈准备突破或传球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站在左肘高位，正对HOU_1施压，双手张开保持防守姿态"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于右侧45度三分线外，向底角移动中，未被紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左侧45度位置，双手叉腰观察局势，处于半退防状态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于后场中线附近，面向前场，似刚完成回防或接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右底角站立，面向内线，手臂微抬准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，左翼DAL_32站位偏高留出中路通道",
+   "gravity_hint": "HOU_1吸引DAL_13单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在horns阵型下持球观察，DAL执行人盯人，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screening for HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on HOU_1 right wing drive",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_1居中持球，HOU_17已移动至右翼空位，符合horns后续展开挡拆或分球逻辑",
+  "counterfactual": "若DAL_13换防延误，则HOU_1可直接突入或分右翼HOU_17三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

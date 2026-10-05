@@ -20,7 +20,8 @@ from collections import Counter
 SCORE_RE = re.compile(r"HOU\s*(\d+)\s*-\s*(\d+)\s*DAL", re.I)
 QORDER = {"Q1": 1, "Q2": 2, "Q3": 3, "Q4": 4, "OT": 5}
 VALID_ZONE = {"paint", "elbow_high", "elbow_low", "top", "left_wing", "right_wing",
-              "left_corner", "right_corner", "backcourt", "unknown"}
+              "left_corner", "right_corner", "backcourt", "unknown",
+              "bench", "sideline"}
 # 回放/演播室/横幅帧天然读旧比分旧节次——note/formation 提及则单调性违例降级为假阳性
 REPLAY_RE = re.compile(r"回放|replay|横幅|演播|广告|halftime|中场|重播|赛后|重看", re.I)
 

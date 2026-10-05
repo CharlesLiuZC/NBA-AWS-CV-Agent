@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008072.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95，DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#16持球于右侧三分线内，准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无明显战术阵型，属死球后重新组织阶段）",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（独行侠），双手叉腰站立于罚球线延长线高位，面向持球人"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），持球于右侧边线附近，面对防守者准备发球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯），左翼侧身盯防DAL#16，手臂前伸施压"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），站在篮下区域，面向持球人观察动向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），位于弧顶偏左位置，身体微屈准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与左翼开阔，HOU#10外扩导致右翼稍拥挤|unknown",
+   "gravity_hint": "DAL#30高位站位未吸引协防，无明显引力点|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_16",
+   "HOU_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "DAL#16在右侧边线持球准备发球，HOU四人呈半包围站位防守，比赛处于死球后重新组织阶段",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_elbow",
+    "probability": 0.3
+   },
+   {
+    "option": "delay_and_reset_offense",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻时间充足（24秒），持球人未急传，防守方未紧逼，符合死球后常规重置节奏",
+  "counterfactual": "若HOU提前包夹边线持球人，则可能造成5秒违例或被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

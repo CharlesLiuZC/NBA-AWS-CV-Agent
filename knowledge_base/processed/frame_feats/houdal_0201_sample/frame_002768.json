@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002768.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:30",
+  "shot_clock": 8,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余9:30，进攻时间8秒；HOU与DAL均为35分；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣#1阿门·汤普森持球推进至左翼，正面对DAL#13马绍尔防守）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#1与#7），DAL四人落位半场人盯人，#21加福德在篮下护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼持球，面对DAL#13贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼紧贴HOU#1，双手张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶高位站位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，篮下卡位，注视持球人方向"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右肘低位回撤，观察进攻动向"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯（注：实际为DAL球员？但号码10属HOU；画面中该人穿深蓝10号，应为DAL误标或镜头混淆；按可见球衣+号码置信度低→改out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（疑似DAL球员，但HOU有#10贾巴里·史密斯；此处为客队深蓝10号，暂标out_1）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": false,
+   "desc": "未见HOU#28申京于画面内"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU#7在弧顶形成牵制点",
+   "gravity_hint": "HOU#1持球吸引DAL#13与潜在协防者注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在左翼持球单打DAL#13，HOU#7高位策应，DAL其余四人落位人盯人防守",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screening for HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破，高位队友站定未掩护，属典型单打起手式",
+  "counterfactual": "若HOU#7下顺掩护，则转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

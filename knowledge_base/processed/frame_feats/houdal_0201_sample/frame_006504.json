@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006504.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:23",
+  "shot_clock": 11,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 73，第3节剩余3:23，进攻时间11秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放段"
+ },
+ "possession": "HOU（白球衣球员#2持球推进至弧顶，红白队进攻）",
+ "formation": "offense: horns；defense: man（HOU在弧顶双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（范弗里特）持球于三分线顶弧，面向篮筐，准备组织"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（谢泼德）从右侧45度向底角移动"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#5（申京？但号码不符；实为#5范弗里特已占#2，此处应为#5伊森或误认；保守标out_1）→ 更正：白球衣左底角球员号码模糊，疑似#1阿门·汤普森（但#1在替补席可见），暂标 out_1"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）贴防HOU持球人右侧，手举干扰"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）位于左侧45度，观察持球人"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔）在罚球线内侧，与队友协防内线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7（杜兰特）从高位向篮下切入，未被紧贴"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU #20与#5区域有空间",
+   "gravity_hint": "HOU #7（杜兰特）吸引两名DAL防守者注意（#3与另一人包夹倾向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_7",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU在horn站位下由#2持球观察，#7顺下牵制，#20外弹制造右侧三分机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen for HOU_2",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horn战术起手；#7移动轨迹显示顺下意图而非掩护",
+  "counterfactual": "若#7未顺下而外弹，则形成四外一内空间，但当前内线拥挤"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

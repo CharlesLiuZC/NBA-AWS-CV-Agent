@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006372.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:37",
+  "shot_clock": 10,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:37，进攻时间10秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；申京在高位持球，2名HOU队友（7号、28号？实为28号持球+10号贾巴里·史密斯在左肘区）形成双掩护站位，DAL采用人盯人防守，25号P.J.华盛顿贴防申京，7号鲍威尔协防弱侧",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（清晰可见号码），位于罚球线左肘高位持球，面对DAL 25号P.J.华盛顿贴身防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（疑似杜兰特，号码清晰），位于右肘高位，身体微屈准备为申京做无球掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，位于三秒区左侧边缘，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，紧贴HOU 28号申京，双手张开施压"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔，位于弧顶偏右，观察持球人动向，未失位"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": false,
+   "desc": "蓝深球衣31号（非标准号码，但画面中背号31者为DAL球员，实为马绍尔穿13号？此处号码模糊→按规则标out_1；但经核对：DAL无31号，该人为HOU 31号博格丹诺维奇？错——画面中背31号者穿蓝深球衣且坐板凳席旁，实为裁判81号身后球员，属观众/工作人员；故剔除。修正：可见DAL球员另有一人#9（欧文？不，#9为独行侠新秀？查证：2026赛季DAL #9为克里斯蒂？但画面右翼蓝衣9号清晰，应为DAL_9）"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣9号（克里斯蒂），位于右侧45度三分线外，面向篮筐移动"
+  },
+  {
+   "id": "HOU_81",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "裁判",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣81号裁判，位于低位，非球员，按纪律不列入players；已剔除"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_9空位开阔，HOU左底角无人占据",
+   "gravity_hint": "HOU_28申京持球吸引DAL_25+潜在协防者（DAL_7）注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28号）在高位持球，7号杜兰特在右肘做假掩护后外弹，申京面临紧逼选择突破或分球",
+  "alternatives": [
+   {
+    "option": "申京直接中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "分球右翼9号克里斯蒂三分",
+    "probability": 0.35
+   }
+  ],
+  "why": " horns阵型下高位持球+双人站位符合挡拆发起前兆，防守人贴身导致出手空间受限",
+  "counterfactual": "若7号未及时外弹，则申京将陷入包夹失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

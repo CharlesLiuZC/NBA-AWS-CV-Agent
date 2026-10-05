@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001983.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 21,
+  "score": "HOU 28-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 25，第一节剩余 37.0 秒，进攻时间 21 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#2 持球突破篮下，进攻方向朝左翼）",
+ "formation": "offense: transition_early；defense: man（HOU #2 强突，DAL #2、#30 附近协防，其余球员站位松散未形成完整阵型）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #2（杰伦·格林）在罚球线内持球突破，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #2（莱夫利）贴身封堵 HOU #2，双臂张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉）站在右侧高位肘区，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格）位于三分线顶弧，回追中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯）在左侧45度三分线外站位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25（P.J.华盛顿）在右侧底角回撤"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）在后场左侧边线附近跟进"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在左侧低位卡位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与顶弧开阔，HOU #10、DAL #32 处于空位",
+   "gravity_hint": "HOU #2 吸引两人防守（DAL #2 + 补防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU #2 从右侧突破至罚球线内一步强起，DAL #2 正面封盖，另一防守人补位干扰",
+  "alternatives": [
+   {
+    "option": "pass to right wing open射手",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU #2 已深入三秒区且无明显传球视野，选择个人终结是当前最优解",
+  "counterfactual": "若HOU #10提前外弹接应，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

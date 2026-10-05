@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008299.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:20",
+  "shot_clock": 6,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 vs DAL 88，第4节剩余6:20，进攻时间6秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#31持球于弧顶，面向篮筐组织）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位双掩护站位，火箭采用人盯人防守，中锋卡佩拉（#30）沉退护框",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）弧顶持球，面对红衣#17伊森防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森左肘高位贴防DAL_31，双手张开封堵传球路线"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉？但号码冲突；实际为DAL无#30，应为out_1）——修正：蓝深#30不可见，画面中红衣#30为HOU卡佩拉，位于油漆区左侧卡位；此处应为HOU_30"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉在油漆区左下角站位，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右翼45度空切后停步，未接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）左翼三分线外站位，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京刚过半场，面向前场回追"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文在左底角上提至左肘低位，被红衣#35裁判部分遮挡但仍可辨识号码"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "等待接球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森）右底角站立，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与右底角out_1形成弱侧空间点，开阔",
+   "gravity_hint": "DAL_31持球吸引HOU_17紧逼+HOU_30内线协防，形成双人注意力焦点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "HOU_17",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL_31在弧顶持球，HOU执行人盯人+内线沉退，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 screening for DAL_31",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_31",
+    "probability": 0.35
+   }
+  ],
+  "why": " horns站位已成形，DAL_2与DAL_11分居两侧高位，但尚未发生掩护动作，属战术启动前静默期",
+  "counterfactual": "若HOU_30提前上提换防，则DAL_31可直接突分右翼HOU_7"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

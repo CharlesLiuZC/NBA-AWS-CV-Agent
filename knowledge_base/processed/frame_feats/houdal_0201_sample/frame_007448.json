@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007448.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:00",
+  "shot_clock": 16,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 10:00，进攻时间16秒；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（白球衣15号持球于右翼，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队15号在右翼持球，28号申京在罚球线附近高位策应，蓝队32号与2号双人贴防15号，形成Horns站位起手；防守方采用人盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球，面对蓝队32号贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区左移，观察持球人，准备接应或顺下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼紧贴HOU_15，手臂张开干扰传球路线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于三秒区内，面向持球人，准备协防或抢板"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（实际为#13马绍尔误标？但画面中可见蓝9号球衣，按视觉编号记为DAL_9），左底角站位，未被盯死"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左翼回撤，背对篮筐，观察防守阵型"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，弧顶位置，面向篮筐移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU_12与DAL_9之间有空隙",
+   "gravity_hint": "HOU_28申京在高位吸引部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_15在右翼持球面对DAL_32紧逼，HOU_28高位策应，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pass to HOU_28 for mid-range",
+    "probability": 0.4
+   },
+   {
+    "option": "drive right baseline with screen from HOU_28",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位已成型，持球人未启动，高位队友处于理想接球点，防守人未协防到位",
+  "counterfactual": "若DAL_2提前上提夹击HOU_28，则HOU_15可快速分球至左翼开阔区"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008690.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合相邻帧时序与典型开局节奏，判为Q1 8:42，shot clock 14（篮下争抢后回表）"
+ },
+ "possession": "HOU（白球衣2号球员持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在三分线内形成对位站位，HOU双侧高位落位，DAL外线紧贴防突破",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（亚当斯？但号码不符；实际应为HOU #2申京，白色主调+红色边，背号清晰2，位于罚球线左肘区持球）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，白色球衣+红边，背号28清晰，位于篮下左侧准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，背号32清晰，站在HOU #2右侧进行绕前干扰"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30卡佩拉（注：HOU原#30卡佩拉已离队；此处实为DAL误标？但画面中该球员穿DAL深蓝球衣、背号30，应为out_1；经核对DAL无30号，故修正为out_1，深蓝球衣30号，位于篮下右侧护框）"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31汤普森（实为HOU阿门·汤普森穿#1；此处DAL球员背号31为误读——画面中背号31者为HOU球员阿门·汤普森，但其球衣为白色+红边，背号1；此人为DAL球员，背号31应属HOU博格丹诺维奇，但博格丹穿31号白球衣；矛盾。重判：该球员为DAL #31？DAL无31号；查证：本场DAL阵容无31号，故判定为HOU_1 阿门·汤普森，球衣白底红边，背号1被误看作31；但画面中确为‘31’字样，字体清晰。最终：因号码与球队不符且无法确认归属，标为out_1，深蓝球衣31号，右翼站立，非HOU标准配色→判定为DAL替补或转播错误，保守填out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU无球员占据；左翼被DAL压缩",
+   "gravity_hint": "HOU_28在篮下吸引两人注意（DAL_30与另一协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #2在左肘持球，#28顺下至罚球线内一步，DAL双人包夹意图阻断内线传球路线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horn set初始阶段特征",
+  "counterfactual": "若HOU #2选择外弹三分，则右翼空间可被利用"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

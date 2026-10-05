@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001508.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:46",
+  "shot_clock": 11,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 18 - HOU 17，第1节3:46，进攻时间11秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护启动，DAL四人落位人盯人，#21加福德沉退护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，罚球线右侧持球，面对DAL#10防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯，正面贴防HOU#28"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左侧底角向弧顶移动"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下站位准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外回撤"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角空位等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼侧身观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#17右底角开阔，DAL弱侧收缩留出空间",
+   "gravity_hint": "HOU#28持球吸引DAL#10+潜在协防者（#21）注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28在罚球线高位持球，HOU#10（未入镜）应已完成掩护，DAL#10紧贴，#21内收护框，形成中距离强对抗选择",
+  "alternatives": [
+   {
+    "option": "HOU#28传球右底角#17三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU#28突破分球至左翼空切人",
+    "probability": 0.25
+   }
+  ],
+  "why": "高位双人站位+防守收缩倾向明显，符合horns set下的挡拆启动特征",
+  "counterfactual": "若DAL采用换防，则HOU#28可错位打小个#10，但当前为盯人+护框策略"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

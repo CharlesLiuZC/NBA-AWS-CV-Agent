@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003964.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:17",
+  "shot_clock": 19,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 vs DAL 44，第二节剩余 3:17，进攻时间 19 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#32在弧顶持球组织，红衣防守者贴身，进攻方向指向右侧底角）",
+ "formation": "offense: horns；defense: man（双人高位掩护未完全形成，申京在篮下卡位，亚当斯/贾巴里·史密斯外线盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于三分线顶弧持球，身体微屈，面对红衣#10防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）正面紧贴DAL_32，双手张开施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）从左侧肘区向罚球线移动，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在三秒区左侧背身卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站右翼45度，观察持球人动向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于右底角回撤，未参与当前攻防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）在左翼45度横向移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨清号码（疑似#12亚当斯）在左肘低位做掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_1与HOU_10之间有空隙",
+   "gravity_hint": "DAL_32吸引HOU_10+潜在协防者，但暂未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在顶弧持球面对HOU_10紧逼，队友在两侧翼拉开空间，申京在内线卡位准备抢板或协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_13 screening for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位呈horns结构，但掩护尚未完成，持球人未启动突破，属半组织阶段",
+  "counterfactual": "若HOU_28提前上提协防，则DAL_32可能分球至右翼DAL_2空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

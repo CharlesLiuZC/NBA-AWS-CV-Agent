@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000771.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:04",
+  "shot_clock": 13,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 6 分，第一节剩余 8:04，进攻时限 13 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔在左侧边线持球准备发球，面向前场）",
+ "formation": "offense: transition_early；defense: man；独行侠刚完成防守篮板后快速推进，火箭尚未落位形成完整防守阵型，多人处于半退防状态",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #13 马绍尔，左侧边线持球，面向中线，准备发底线球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白色球衣 #17 伊森，站在罚球线内侧，面向篮筐，双臂张开卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #2 莱夫利，位于右侧高位肘区，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU 白色球衣 #28 申京，低位肘区贴身盯防 DAL #2，身体前倾施压"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #0 克里斯蒂，右翼三分线外站位，观察传球路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白色球衣 #7 杜兰特，位于弧顶附近，双手叉腰回撤，尚未完全落位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #32 弗拉格，后场中线附近向前场移动，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU 白色球衣（号码模糊），左底角退防，背对镜头，疑似 #10 或 #1"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 防守未完全收缩",
+   "gravity_hint": "HOU #28 申京在低位吸引 DAL #2 莱夫利贴身，形成局部双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #13 马绍尔在边线发球，HOU 尚未完成防守落位，属死球后进攻启动阶段",
+  "alternatives": [
+   {
+    "option": "transition_fast_break",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球尚未出手，且防守方多人仍在回退，不符合快攻定义，属死球重置后初期组织",
+  "counterfactual": "若 HOU #7 杜兰特提前卡住中路通道，则 DAL 可能被迫改用后场传导而非直接发前场"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

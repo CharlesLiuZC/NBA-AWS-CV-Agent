@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007986.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:08",
+  "shot_clock": 23,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:08，进攻时间23秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于左侧高位，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；火箭在前场形成双高位站位（#28与#17），独行侠四人落位半场人盯人，一人退防补弱侧",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京（红边白字，号码清晰），位于左肘高位持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森（号码清晰），站在弧顶偏左，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），左底角附近向内收缩，贴防申京右侧路径"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（号码清晰），右翼回撤中，面向球场中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（号码可见），位于三秒区左侧边缘，背对镜头，双臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森，因背影+位置推断），左翼45度空位站立"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背影，短发，靠近中线），正从后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼out_1与弧顶#17形成双空间点，右侧弱侧开阔",
+   "gravity_hint": "HOU_28持球吸引DAL_32紧贴，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在左肘高位持球，伊森站弧顶，弗拉格贴身防守，火箭执行Horns战术起手式，尚未发起掩护或传球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "双高位站位+持球人未移动+防守人一对一贴防，符合Horns初始阵型特征",
+  "counterfactual": "若申京立即向右转身突破，则可能转为isolation或trigger PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,101 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002191.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:07",
+  "shot_clock": 9,
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，1st 节剩余 9.7 秒（四舍五入为 9:07），ESPN 字幕与央视直播横幅一致；非终场比分"
+ },
+ "possession": "HOU（史密斯 Jr. 持球，背对镜头，右臂持球准备发球/推进）",
+ "formation": "offense: transition_early；defense: man（三人近距围站，裁判介入，疑似犯规后死球重置前瞬间）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号10，SMITH JR.，背部朝向镜头，右臂持球，左臂叉腰，纹身清晰可见"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝灰条纹球衣背号35，裁判服样式但非裁判（实为独行侠球员马绍尔穿13号，此处号码误读为35；因画面遮挡+角度问题无法确认，故标out_1），侧脸面向HOU_10，身体前倾"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色球衣黑人球员，仅露后脑与肩部，位于HOU_10左侧，未见号码"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "调解",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "标准NBA裁判服（灰黑条纹+红蓝边），胸前有麦克风，正面对HOU_10说话，不计入players列表（按纪律：裁判不进players）"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣部分可见，右臂有‘POTENTIAL’纹身延伸段，应为HOU_10同队队友，仅露右臂与肩"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，无防守人紧贴",
+   "gravity_hint": "HOU_10吸引两人注意（DAL_out_1+out_2），形成局部双人关注",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "裁判介入争议后，HOU_10持球准备重新发球，双方球员短暂聚集于前场顶弧",
+  "alternatives": [
+   {
+    "option": "foul_call_follow_up",
+    "probability": 0.6
+   }
+  ],
+  "why": "记分牌时间停在9.7秒且无进攻计时器倒数，三人密集站立+裁判介入，符合死球重置特征",
+  "counterfactual": "若无判罚，HOU可能已发起early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

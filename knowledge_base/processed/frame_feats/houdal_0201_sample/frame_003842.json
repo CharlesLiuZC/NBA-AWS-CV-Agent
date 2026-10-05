@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003842.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:15，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队球员持球推进至前场，方向朝左翼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域联防或换防密集信号）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于罚球线延伸高位，持球面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，站在三秒区左侧边缘，面向申京，双臂张开防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于左翼45度，回追中，背对镜头"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右翼三分线外空切向底角，未接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于弧顶后方，面向己方半场，双手下垂退防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森），左底角三分线外站位，面向球场"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#11欧文），刚过中线，背影模糊，高速回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_10与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28持球吸引DAL_13贴身+DAL_2协防倾向，但尚未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球于高位启动 early offense，独行侠以人盯人退防，尚未落位成形",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "球已过半场但进攻时间充足（24秒），申京未呼叫掩护且队友未上前挡拆，属快攻转阵地初期",
+  "counterfactual": "若申京立即传球右翼贾巴里·史密斯，则可能形成 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

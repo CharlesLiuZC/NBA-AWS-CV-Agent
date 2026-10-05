@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006669.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:00",
+  "shot_clock": 20,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 78，第三节剩余 2:00，20 秒进攻时限；画面左上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于罚球线附近，面向篮筐，队友在右侧翼与底角接应）",
+ "formation": "offense: horns；defense: man；申京高位持球，两名HOU球员分别位于右翼与右底角，DAL三名防守人贴身盯防，一人协防中路",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京（红白配色，号码清晰），位于罚球线右侧高位持球，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），正面紧贴申京，双臂张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特（红白配色，号码清晰），位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德（号码可见），站位右底角内侧，面向篮下准备协防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#10贾巴里·史密斯），位于油漆区左侧，被DAL两人包夹"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#11欧文），位于左翼三分线外回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU#7向该区域移动形成潜在空位",
+   "gravity_hint": "HOU#28申京持球吸引DAL#32+内线协防，形成双人压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，佯装挡拆后观察右翼杜兰特空切路线，DAL采用换防+弱侧收缩应对",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京站位高位且有掩护者（HOU_out_1）在内线卡位，符合horns/pick-and-roll起手结构",
+  "counterfactual": "若申京提前传球给右底角空位球员，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

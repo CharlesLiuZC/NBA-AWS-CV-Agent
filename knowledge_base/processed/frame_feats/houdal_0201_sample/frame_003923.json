@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003923.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:37",
+  "shot_clock": 11,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 44，第二节剩余 3:37，进攻时间 11 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣22号持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #21 and #25 near basket, #0 and #25 in help positions)",
+ "players": [
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣22号（疑似贾巴里·史密斯，但号码不符；实际应为HOU #10贾巴里·史密斯穿10号，此处22号不可识别→out_1；红白配色，背号22，位于罚球线左肘区持球）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，站在篮下防守，双臂张开"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣0号克里斯蒂，位于右侧低位，盯防HOU内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，位于篮下左侧，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，站右侧45度，观察局势"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，位于左底角三分线外"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，位于弧顶后撤，尚未完全落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣22号（号码存疑，HOU无22号现役球员；可能为转播误显或旧号；暂标out_1），正为持球人做高位掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_22"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼DAL_25未紧贴",
+   "gravity_hint": "HOU_28在篮下吸引DAL_21与DAL_0双人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_22",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_22持球于高位，HOU_28提上作掩护后顺下，DAL采用drop防守，形成中距离持球攻框机会",
+  "alternatives": [
+   {
+    "option": "传球左底角HOU_10三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_22急停跳投",
+    "probability": 0.6
+   }
+  ],
+  "why": "掩护已成形，防守收缩内线，持球人有中距离出手空间且时间充裕",
+  "counterfactual": "若DAL换防，则HOU_28将获得空切篮下机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

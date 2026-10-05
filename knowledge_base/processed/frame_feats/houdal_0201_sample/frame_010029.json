@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010029.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:54",
+  "shot_clock": 24,
+  "score": "HOU 62-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 62 - HOU 62（HOU 红色 K 字标），ESPN 标识下 DAL 62 对应右侧红色 K 区，左侧为 HOU；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员数据非实时比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: man — DAL #32 at top, #25 in paint, #1 (HOU) defending near elbow; DAL player on right wing preparing to receive pass, HOU #1 and #25 engaged in man coverage",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，位于罚球线延伸高位，面对 DAL #32 防守，持球准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，站在弧顶，双臂张开防 HOU #1，处于horns站位顶点"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，站在三秒区左侧，面向篮筐，准备协防或抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，右翼45度空切路线中，手臂前伸准备接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，左底角回撤中，背对镜头，未参与当前进攻"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣模糊身影，左后场快速前插，疑似 #17 伊森"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 DAL #13 开阔，HOU 防守重心偏左",
+   "gravity_hint": "HOU #1 吸引 DAL #32 单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1 持球于弧顶，DAL #32 正面施压，DAL #25 卡位内线，右翼空切者待接球，属标准 horns 进攻起手式",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "双侧高位站位（#32 top + #25 paint）+ 一侧空切，符合 horns 定义；无掩护动作发生",
+  "counterfactual": "若 HOU #1 传球右翼，则可能触发 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

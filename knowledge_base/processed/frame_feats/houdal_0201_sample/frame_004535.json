@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004535.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "28.5",
+  "shot_clock": 18,
+  "score": "HOU 56-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 56，DAL 51，第二节剩余28.5秒，进攻时间18秒；横幅‘NBA常规赛 独行侠—火箭’及CCTV5直播标识确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣21号持球于弧顶左侧，向右突破方向）",
+ "formation": "offense: horns；defense: man（DAL双人高位掩护发起，HOU四人贴身人盯人，10号与28号在罚球线两侧协防）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，弧顶左肘高位持球，面对HOU白10号防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位贴防DAL_21"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，中圈附近向右翼移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下站位准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼三分线外等待接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼回撤至三分线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，后场左侧持球刚过半场"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），右底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_13开阔，HOU防线收缩内线",
+   "gravity_hint": "DAL_21吸走HOU_10+HOU_28两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21持球于左肘高位，DAL_0从右侧上提作假掩护后外切，HOU_10紧贴，申京内收护框，形成中距离强对抗出手前态势",
+  "alternatives": [
+   {
+    "option": "传球右翼DAL_13空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "突分底角HOU_out_1区域",
+    "probability": 0.25
+   }
+  ],
+  "why": "DAL_0外切路线清晰且HOU弱侧协防滞后，但DAL_21已启动突破步，优先选择中距离终结",
+  "counterfactual": "若HOU_28提前上提夹击，则DAL_0将获得更宽裕三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

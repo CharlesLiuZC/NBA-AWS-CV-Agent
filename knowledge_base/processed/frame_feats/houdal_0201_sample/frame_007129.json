@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007129.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5.4",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 5.4 秒；回放横幅标注 'NBA常规赛 独行侠—火箭 直播'，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进至前场右侧，进攻方向朝左篮）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域或换防阵型）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂 持球于右翼三分线外，面向左侧篮筐"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京 位于油漆区偏左，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格 在右肘高位向底角移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯 位于弧顶后撤防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔 位于左翼三分线外跟进"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森 在右底角回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员在左肘低位卡位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU防线尚未落位",
+   "gravity_hint": "DAL_0持球吸引HOU_1与HOU_28注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL_0持球快速推进至右翼，HOU尚未完成落位防守，属快攻转换早期阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已过半场、队友分散跑位、防守方仍在回追，符合transition特征",
+  "counterfactual": "若HOU提前落位形成2-3联防，则可能转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006298.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第三节剩余 4:12，进攻时间 24 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "DAL（蓝衣球员#25在弧顶持球推进，红衣#28申京在左侧三分线外持球为假象，实际球权在DAL）",
+ "formation": "offense: horns；defense: man；DAL在前场双人高位站位（#25与#11），HOU四人落位防守，#7杜兰特底角协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打（佯装持球，实为无球牵制）",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼三分线外持球，面向篮筐，未运球，姿态为观察传导"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角站立，双手叉腰，盯防对方切入路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，弧顶持球，面对HOU双人防守间隙，准备突破或分球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，右肘高位站位，身体微侧向#25，疑似为后续挡拆做准备"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，已在三秒区边缘启动顺下，被HOU两名内线（#20与#10）夹击"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似亚当斯或卡佩拉误标；实际应为#12亚当斯，但画面中球衣数字模糊，暂标out_1；此处按可见数字20处理），内线卡位护框"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘低位协防莱夫利顺下路线"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#7杜兰特空位，但未接球；左翼#28有空间但非出手点",
+   "gravity_hint": "DAL#25持球吸引HOU双人注意，#2莱夫利顺下形成短暂引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL#25在弧顶持球，#2莱夫利从弱侧提上作掩护后顺下，HOU双人包夹导致传球受阻，进攻停滞",
+  "alternatives": [
+   {
+    "option": "DAL#25直接干拔三分",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL#11反跑接球三分",
+    "probability": 0.25
+   }
+  ],
+  "why": "高位双人站位+顺下路径清晰，符合挡拆发起特征；防守方收缩内线印证挡拆意图",
+  "counterfactual": "若HOU不夹击莱夫利，则其顺下可形成2v1上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

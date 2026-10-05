@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000421.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:42",
+  "shot_clock": 24,
+  "score": "HOU 14-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 14（红底）、DAL 10（蓝底）；比赛时间 5:42，节次标识为 '1st'； shot clock 显示 '24'；横幅含 'NO 90 @ BKN 104' 为回放信息，不计入当前比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: man — DAL #3 (blue)持球于弧顶，HOU双人高位站位形成horns结构，防守方采用人盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左肘高位，面向持球人，未贴身防守"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（P.J.华盛顿），弧顶持球，面对HOU#28与#17，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼回撤，双手张开保持防守姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼侧身观察，未接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左低位蹲守，紧盯DAL持球人方向，手臂前伸施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于罚球线内一步，背对篮筐，疑似准备挡拆顺下"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角三分线外站定，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#7开阔，左翼DAL#13空位但未接应",
+   "gravity_hint": "DAL#3持球吸引HOU#28与#17双人关注，但未形成double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_3",
+   "HOU_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_3"
+  ],
+  "actual_action": "DAL#3弧顶持球观察，HOU双人高位协防，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL#32",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL#3",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位+持球人未启动，且掩护人DAL#32已就位，符合horns set典型起手",
+  "counterfactual": "若HOU#28提前绕前，则DAL#3可能直接传右底角HOU#7空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

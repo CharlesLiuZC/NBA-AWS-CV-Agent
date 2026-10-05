@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009694.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:15",
+  "shot_clock": 4,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107 - DAL 105，第4节剩余1:15，进攻时间4.8秒（四舍五入为4）"
+ },
+ "possession": "DAL（白球衣3号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（DAL 3号在弧顶持球，HOU 28号与17号分别在罚球线两侧形成horns站位；HOU防守人贴身+内线收缩）",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔），弧顶持球，面向篮筐，左脚前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），右肘高位蹲姿防守，盯防DAL 3号"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼45度站立，观察持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔实穿13号？但画面中3号已占位，此人为#13马绍尔同队队友，疑似#11欧文？——号码模糊，保守标out_1；实际应为DAL #11欧文，因位置与体型匹配，但画面未清晰显号，故按纪律标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，左底角站立，背对镜头，号码不可辨（疑似#7鲍威尔或#0克里斯蒂）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），后场左侧回追，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），站在罚球线内一步，面对HOU 28号，准备协防"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35，位于罚球线下方，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 17号开阔，但未被利用；左底角DAL out_1有空位",
+   "gravity_hint": "HOU 28号（申京）吸引内线注意力，形成双人潜在包夹倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_3",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 3号在弧顶持球单打，HOU 28号一对一紧逼，其余球员站位拉开空间但未发起掩护",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL 2 (Lively) screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to right wing HOU 17 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动挡拆，防守人未换防，属典型单打起手阶段",
+  "counterfactual": "若DAL 2提上掩护，则可能触发HOU 28换防或协防，改变攻防节奏"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

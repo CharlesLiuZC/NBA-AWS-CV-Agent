@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007543.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:30",
+  "shot_clock": 24,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 9:30，24秒进攻时限；画面为现场直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣球员#21持球于罚球线右侧准备发球）",
+ "formation": "offense: low_post_set（三名红衣球员在罚球区弧顶/两侧卡位，蓝衣#21发球，#10与#20呈低位站位）；defense: man（红衣球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，罚球线右侧持球，面向前场，准备发边线球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，篮下左侧背身卡位，面对DAL_21"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯，罚球线左下方弯腰准备接应"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20伊森（注：实际HOU #20为伊森，但本帧中该球员穿红白20号，符合），篮下右侧卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外站立观察"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶位置微屈膝准备切入"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左翼三分线外站立"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，但未被利用；罚球区拥挤",
+   "gravity_hint": "HOU_30与HOU_20双人低位卡位吸走防守注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_21",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_30",
+   "HOU_20"
+  ],
+  "actual_action": "DAL#21在罚球线右侧执行边线球发球，HOU双内线卡位阻断直接传内线路线",
+  "alternatives": [
+   {
+    "option": "DAL_25切向底角形成空位三分机会",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL_10假掩护后顺下接球攻筐",
+    "probability": 0.4
+   }
+  ],
+  "why": "边线球阶段常规低位设防，红衣双塔占据油漆区压缩空间，迫使发球人选择高风险传球或回传",
+  "counterfactual": "若HOU_20提前外扩至罚球线，则DAL_10可轻松顺下接球上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

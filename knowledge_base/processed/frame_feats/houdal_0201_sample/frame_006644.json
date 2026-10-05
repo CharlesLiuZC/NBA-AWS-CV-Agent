@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006644.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:13",
+  "shot_clock": 16,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 78，第三节剩余 2:13，进攻时间 16 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣7号持球于右翼，正面对防守人准备突破）",
+ "formation": "offense: horns；defense: man；白队7号在右翼持球，28号申京在罚球线附近高位策应，22号（HOU）在左底角，红队另一球员在弧顶；蓝队三人收缩内线，两人贴身外线盯防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼持球，面对DAL#32弗拉格紧逼防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），右翼贴身防守HOU#7"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），高位肘区站位，观察持球人动向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），篮下卡位，面向申京"
+  },
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#22（伊森？注：HOU无22号常规轮换，但画面可见白22号，可能为客串或误标；按可见号码记为HOU_22），左底角空位等待"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），弧顶回撤，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码（疑似#13马绍尔），左翼移动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_22开阔，右翼被压缩",
+   "gravity_hint": "HOU_7吸走DAL_32+潜在协防者（DAL_2已内收）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_22"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7右翼单打DAL#32，申京高位策应，伊森（22号）落左底角形成牵制",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with申京掩护",
+    "probability": 0.3
+   },
+   {
+    "option": "传球左底角三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动挡拆路线，防守人单防站位，申京未上前做掩护动作，属典型单打起手",
+  "counterfactual": "若申京提前上提掩护，可转为horns pick-and-roll，创造中距离或顺下机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

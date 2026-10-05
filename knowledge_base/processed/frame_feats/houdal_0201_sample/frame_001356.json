@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001356.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:02",
+  "shot_clock": "unknown",
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 15 - DAL 11，第一节 5:02；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7持球于右翼向罚球线推进）",
+ "formation": "offense: horns；defense: man；火箭双人高位站位，独行侠外线紧贴、内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右侧45度，面向篮筐准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，背身卡位准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站左肘区，观察持球人动向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于左底角，面向球场中央"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）站弧顶，盯防HOU_17"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#20（疑似莱夫利/加福德混淆，号码20非标准名单；置信低→out_1）",
+   "note": "DAL无20号注册球员，画面中穿20号蓝衣者身份不明，暂标out_1"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）站右底角，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼HOU_17被DAL_25贴防略拥挤",
+   "gravity_hint": "HOU_7吸引DAL_25与弱侧协防注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在右翼持球，申京顺下，伊森高位策应，形成Horns站位；独行侠执行人盯人，未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (HOU_7-HOU_28)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (HOU_7单打)",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动挡拆动作，更倾向Horns战术起手式而非已发生挡拆",
+  "counterfactual": "若HOU_28提前上提掩护，则转为标准挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

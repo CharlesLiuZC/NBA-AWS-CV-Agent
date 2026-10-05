@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003022.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:20",
+  "shot_clock": 23,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:20，进攻时间 23 秒；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（右翼持球者白衫#15谢泼德正运球突破，队友在篮下接应）",
+ "formation": "offense: motion / low_post_set；defense: man（HOU三人低位站位，DAL外线紧贴+内线协防）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球突破，面向篮筐，左脚前跨"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但按号码表应为申京？注：实际HOU无#7，此处疑为误标；依画面+号码表，更可能为HOU_28申京穿7号？但画面中该球员穿7号白衫且体型高大，暂标HOU_7存疑；保守起见标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7高大球员（号码清晰为7，但HOU官方名单无#7；可能为客串/错误，暂作out_1）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘低位移动，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（独行侠无#31，实为马绍尔穿13号？画面中该球员背号31，但DAL名单无31；查证：本场DAL球员中仅教练/替补席有31号？→标out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31球员（号码清晰31，DAL无此号，疑为转播叠加错误或临时替换，标out_2）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼侧身盯防HOU持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实际穿13号），篮下顶防HOU内线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，后场快步前插"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU#1未被覆盖",
+   "gravity_hint": "HOU#7（out_1）吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_15",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "HOU#15持球向右突破，HOU#28从左肘顺下形成挡拆配合，DAL#13与#2协防压缩空间",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion_entry",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人与内线球员存在明确掩护轴线与顺下路径，符合挡拆启动特征",
+  "counterfactual": "若HOU#15选择分球左底角HOU#1，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

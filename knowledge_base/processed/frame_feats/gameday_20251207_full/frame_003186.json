@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003186.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "11:01",
+  "shot_clock": 23,
+  "score": "HOU 72-70 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红HOU 72，右蓝DAL 70；横幅显示 PHI 116 @ MIL 101 为另一场回放信息，非本场比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进至前场右侧三分线外）",
+ "formation": "offense: transition_early；defense: man（防守人贴身跟进，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），持球于右翼三分线外，面向篮筐，准备突破"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，位于左翼三分线附近，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号码可见，位于罚球线内一步，面向持球人防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），站位高位肘区，侧身盯防持球人"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "sideline",
+   "action": "推进跟随",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判沿边线向右移动，未入球员列表主干，但可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，无防守人覆盖",
+   "gravity_hint": "DAL_32持球吸引HOU_28与paint位防守人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球从后场推进至右翼，HOU双人退防形成半场早期进攻阵型",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人尚未进入战术发起点，且防守未落位完成，属转换进攻初期",
+  "counterfactual": "若HOU提前落位成2-3联防，则可能转为set_play"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009640.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:38",
+  "shot_clock": "7",
+  "score": "HOU 107-103 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 107 - DAL 103，第4节剩余1:38，进攻时间7秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "DAL（蓝衣21号持球于右翼向弧顶推进）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（红衣28号在罚球线附近设掩护位，蓝衣21号持球，红衣7号在弱侧底角，蓝衣00号与31号协防内线）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，持球于右翼三分线外，面向弧顶，准备组织"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于罚球线右侧高位，身体前倾似为队友做无球掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在篮下左侧，背身顶防蓝衣00号"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂，低位贴防申京，双手张开"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，位于左翼45度，观察持球人动向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似#2莱夫利），位于左肘低位，准备切入"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右45度开阔，HOU_10与DAL_31形成空间拉扯",
+   "gravity_hint": "HOU_7在高位吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation_tendency",
+  "key_players": [
+   "DAL_21",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_31"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_21持球于右翼，HOU_7在高位做假掩护后外弹，进攻尚未发起，处于战术启动阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screening for DAL_21",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_21 against HOU_10",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_7站位符合horns高位双掩护起点，但尚未接触持球人，DAL_21未启动突破，属set play初期",
+  "counterfactual": "若HOU_7提前下顺，则可能触发挡拆攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

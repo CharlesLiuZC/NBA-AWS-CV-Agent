@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010025.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:56",
+  "shot_clock": 24,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 62，HOU 69，第3节剩余7:56，进攻时间24秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员个人数据，非当前比分"
+ },
+ "possession": "HOU（红白球衣球员#10贾巴里·史密斯持球于右侧肘区，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL四人贴身盯防，1人弱侧协防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右侧高位持球，左脚前探准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正面贴身防守HOU_10，双手张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站在弧顶偏左，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左侧45度三分线外站位，未被紧逼"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森），右底角空切路线中"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#0克里斯蒂），右翼侧身盯防HOU_7"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与右底角out_1形成双空间点，中路拥挤",
+   "gravity_hint": "HOU_10持球吸引DAL_32+DAL_25双重关注，但未形成实际夹击",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在右侧高位持球面对DAL_32单防，尚未启动突破或传球，处于决策阶段",
+  "alternatives": [
+   {
+    "option": "传左翼HOU_7三分",
+    "probability": 0.4
+   },
+   {
+    "option": "强突中路对抗DAL_25",
+    "probability": 0.35
+   },
+   {
+    "option": "回传顶弧DAL_13制造错位",
+    "probability": 0.15
+   }
+  ],
+  "why": "Horns站位下持球人选择单打而非挡拆，因掩护者未到位且防守人未换防",
+  "counterfactual": "若HOU_7提前上提至45度接应，则可能触发快速传导三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

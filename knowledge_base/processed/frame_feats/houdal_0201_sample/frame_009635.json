@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009635.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:40",
+  "shot_clock": 10,
+  "score": "HOU 107-103 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 103，HOU 107，4TH 1:40，SHOT CLOCK 10；回放横幅‘独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球于右侧肘区，面向篮筐，队友在弱侧拉开）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，17号与5号范弗里特形成Horns起手；DAL外线2人贴防，内线1人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右肘高位持球，面对DAL蓝衣#0克里斯蒂贴防"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，左肘高位站位，为17号做无球掩护后外弹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在三秒区左侧卡位，被DAL#2莱夫利与#21加福德双人围堵"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，紧贴HOU#17伊森，右手干扰持球手"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下左侧协防申京，身体前倾封堵路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，篮下右侧顶申京腰部，防止其接球转身"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#31博格丹诺维奇，左翼45度空切后回撤，无人盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右翼回追，未参与当前防守轮转"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#31开阔，右底角空虚；强侧拥挤",
+   "gravity_hint": "HOU#28申京吸走两人防守（DAL#2与#21）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_31"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#17伊森持球于右肘，佯装突破吸引包夹，申京顺下被双人围堵，范弗里特外弹准备接应",
+  "alternatives": [
+   {
+    "option": "HOU#17直接中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#17分球左翼#31三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型下17号为发起点，申京顺下形成双人夹击焦点，符合挡拆后内线吸引+外线释放逻辑",
+  "counterfactual": "若申京未顺下而外弹，则强侧空间压缩，17号将被迫强投或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

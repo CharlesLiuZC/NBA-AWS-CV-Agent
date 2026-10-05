@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008646.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:52",
+  "shot_clock": 6,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 95，第4节剩余3:52，进攻时间6秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白红球衣20号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白红20号在弧顶持球，两名蓝深球员（#25、#13）分别站左右肘区形成horns站位；防守方采用人盯人+内线沉退策略",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣20号（伊森？但号码不符；HOU无20号常规轮换，疑为客串或误标；按画面置信：白红20号持球于右肘高位，面对蓝深#25）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）左肘高位贴身防守HOU_20"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深13号（马绍尔）右肘高位站位，观察HOU内线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白17号（伊森）位于三分线顶弧，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号（莱夫利）右翼回撤，未参与当前对位"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）左底角站位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，疑似#21加福德）站在篮下准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与顶弧开阔，HOU_17与out_1构成双空间点",
+   "gravity_hint": "HOU_20持球吸引两人包夹倾向（DAL_25紧贴 + DAL_13协防预备）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在右肘高位持球单打，DAL_25贴身防守，DAL_13弱侧协防预备，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_17 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass top to HOU_17三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_20持球位置与队友站位符合horns结构，但无明显掩护动作，当前为单打起手阶段",
+  "counterfactual": "若HOU_20提前传球至左底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

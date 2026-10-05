@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010325.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:01",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余1.4秒（画面中显示1.4，但游戏时钟为1:01，应为比赛进行中；结合‘1秒间隔密集帧’及比分差4分、时间极短，判断为终场前最后几秒真实比赛画面，非回放横幅终场比分）"
+ },
+ "possession": "DAL（白球衣球员#1持球于左翼推进，面向前场，队友已落位）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回防/布防态势，无明显阵型站位，火箭球员多在半场附近协防）",
+ "players": [
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森（HOU？校正：HOU红白主色，DAL蓝深；此人为白球衣+1号→实为HOU_1阿门·汤普森，但HOU穿红白，DAL穿蓝深；画面中持球者为白球衣1号，站在左翼，背景观众席前，应为HOU_1；但HOU领先且防守方应为DAL；矛盾→重判：持球者为白球衣1号，位于己方半场左侧，面向前场，其身后有蓝深球衣球员追防，结合记分牌HOU领先，故该球员属HOU；确认HOU_1阿门·汤普森可见，白球衣1号，左翼持球推进"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线延伸高位，面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于中圈附近，背对镜头向己方半场移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，右翼侧身盯防HOU无球人，手臂前伸"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左底角三分线外站立，面向弧顶"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于三秒区边缘，双臂展开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，后场左侧奔跑回防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与HOU_28形成弱侧空间点",
+   "gravity_hint": "HOU_28申京在高位吸引DAL内线注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于左翼组织最后一攻，时间仅剩1秒余，尚未发起战术，双方已进入死球前最后布防阶段",
+  "alternatives": [
+   {
+    "option": "isolation_HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "quick_pass_to_corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "比赛剩余1秒级，进攻方持球人未启动突破或传球，防守方已完成落位，符合dead_ball_reset前的静默布防特征",
+  "counterfactual": "若HOU_1提前0.5秒出手三分，则可能形成wide_open_three，但当前时间不足且无投篮动作"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

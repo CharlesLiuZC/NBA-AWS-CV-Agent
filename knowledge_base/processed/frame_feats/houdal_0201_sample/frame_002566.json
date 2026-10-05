@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002566.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:56",
+  "shot_clock": 17,
+  "score": "HOU 33-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN 字样，HOU 33 分（红底白字），DAL 30 分（蓝底白字），第2节剩余10:56，进攻时限17秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7持球于右翼三分线外准备投射）",
+ "formation": "offense: isolation；defense: man（HOU #7单打右翼，DAL #7鲍威尔贴身防守，其余球员站位分散，无明显掩护或战术跑动）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼三分线外持球，身体微侧，准备投篮"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），紧贴HOU #7，双臂张开封堵投篮路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），高位肘区面向篮筐，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），位于三秒区边缘，面向持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），左翼45度位置回撤，未参与当前对位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），弧顶附近移动，远离球权"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#2莱夫利），低位卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU #1与#28形成弱侧牵制点",
+   "gravity_hint": "HOU #7吸引DAL #7一对一强压，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在右翼持球面对DAL #7单防，准备中距离跳投，申京高位策应，其余球员拉开空间",
+  "alternatives": [
+   {
+    "option": "HOU #7突入罚球线假动作后分球给申京",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU #7强行出手被封盖",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间充足（17秒），无掩护发起，持球人处于经典单打位置且防守人贴身，符合isolation特征",
+  "counterfactual": "若DAL采用换防或协防夹击，则可能迫使HOU #7传球，触发二次进攻机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

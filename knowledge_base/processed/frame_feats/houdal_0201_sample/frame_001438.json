@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001438.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:21",
+  "shot_clock": 21,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17 - DAL 16，第一节剩余 4:21，进攻时间 21 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#1持球于右翼推进）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）持球于右翼三分线外，面向篮筐，防守者稍退守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？注：实际应为DAL无#10；画面中蓝衣#10实为DAL球员#10不存在，疑为误标；但可见蓝衣背号10者在高位，结合号码表DAL无#10，故修正为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背号10（号码存疑，DAL无#10；疑似镜头反光或误印，暂标out_1），站位高位协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）从左翼向底角移动，未被紧贴"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于弧顶，观察局势"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）刚过半场，回追防守"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特）站右底角，空位等待"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在左底角与HOU球员对位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_5与弧顶HOU_17形成双空间点，右侧开阔",
+   "gravity_hint": "HOU_28在禁区吸引一名防守者，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_5",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球右翼发起快攻过渡，HOU_28顺下牵制，HOU_5外弹拉开空间，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至HOU_28低位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1直接干拔三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（21秒），持球人位置开阔且队友已落位，属典型early transition组织",
+  "counterfactual": "若DAL提前收缩内线，则HOU_5将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

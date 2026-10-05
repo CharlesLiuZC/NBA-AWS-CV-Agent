@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000715.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，属实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员在前场右侧持球推进方向朝左，红白球衣1号背对镜头防守）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速转换初期站位，无明显战术阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），金发，面部清晰，位于右翼向前场移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森），背对镜头，紧贴DAL_32右侧防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，短卷发，位于高位肘区，未见号码，面向篮筐"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣后脑勺可见，位于画面左下前景，背对镜头"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色球衣（非HOU/DAL主色），仅肩部与侧脸可见，位于左翼"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_32有推进空间|unknown",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32持球从右翼向弧顶过渡，HOU_1贴身延误，其余球员尚未落位",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻时间充足（24秒）、双方人数未完全布防，符合转换初期特征",
+  "counterfactual": "若HOU_1提前协防中路，则可能触发early pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

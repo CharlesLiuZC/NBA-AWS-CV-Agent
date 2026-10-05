@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000525.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:40",
+  "shot_clock": 18,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第1节 8:40，进攻时间18秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放段"
+ },
+ "possession": "DAL（蓝衣球员#32在右侧三分线外持球准备投篮，HOU防守阵型已落位）",
+ "formation": "offense: horns；defense: man；DAL在弧顶发起战术，两名HOU球员（#7、#28）在罚球线两侧站位形成horns结构，其余HOU球员一对一盯防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站在油漆区中央，背对镜头，双臂微张防守篮下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右翼三分线外持球举球瞄准，脚尖朝向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左翼贴身防守DAL#11（欧文，部分遮挡但可辨认位置与动作）"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在弧顶附近移动，被HOU#10紧逼，身体前倾准备切入"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门·汤普森）在右底角空位站立，面向持球人"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#2莱夫利）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU out_1开阔，左翼HOU#10与DAL#11缠斗致左侧空间压缩",
+   "gravity_hint": "DAL#32持球吸引HOU#7与#28视线，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_shot",
+  "key_players": [
+   "DAL_32",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32在右翼执行horns战术下的定点三分出手前准备动作，HOU采用人盯人落位防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "弧顶双掩护位（HOU#7与#28站位）符合horns结构，持球人未启动突破或呼叫掩护，属定点投篮前静态阶段",
+  "counterfactual": "若HOU#7提前换防至#32，则可能迫使传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

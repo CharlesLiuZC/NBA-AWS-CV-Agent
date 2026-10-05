@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006803.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:04，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（裁判持球准备发球，HOU球员#7面向篮筐站位，进攻方向指向右侧）",
+ "formation": "offense: horns / defense: man；HOU #7与DAL #9在罚球线附近对位，DAL #16在左侧翼协防，形成半场阵地战初始站位",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球站位等待发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，白色主调+红色H-Town字样，站在罚球线右侧高位，双手叉腰，面向裁判"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "盯防HOU_7",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9马绍尔（实穿13号但背号清晰为9），戴白色头带，背对镜头防守HOU_7"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左翼侧身观察，手臂微张"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣部分可见，仅肩臂与号码下沿，疑似DAL内线球员，位于篮下区域"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "持球准备发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰黑条纹衫持球站立右侧，Emirates标志清晰"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "official_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7与DAL_9对位后左侧翼有空档|unknown",
+   "gravity_hint": "HOU_7吸引DAL_9贴身防守，未见双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_9"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球准备边线发球，HOU与DAL球员在罚球线附近完成初步站位，尚未启动战术",
+  "alternatives": [
+   {
+    "option": "horns set with screen from weak side",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静态站位，无掩护动作或运球启动，符合死球重置特征",
+  "counterfactual": "若HOU_7提前外弹至三分线，则可能触发快速传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

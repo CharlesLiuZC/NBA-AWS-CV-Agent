@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002538.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:10",
+  "shot_clock": 12,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 28，第二节 11:10，进攻时间 12 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白红球衣7号持球于弧顶左侧，向右翼推进）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位发起挡拆配合，DAL采用人盯人防守，2号与13号分别盯防持球人与弱侧射手",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于左肘高位持球，面向篮筐，右脚微前探，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在罚球线内一步顺下，被DAL 2号与13号夹击封堵"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣3号（实为马绍尔穿13号？但画面中该球员背号清晰为3，疑为误标；按可见号码记为DAL_3）在左低位协防申京，身体前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）站右翼45度，观察持球人动向，未参与当前防守轮转"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）位于三分线顶弧，刚完成掩护后外弹至空位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）在篮下卡位护框，面对申京顺下形成对抗"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在左翼底角附近移动，尚未接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼13号与顶弧15号之间有开阔空间；左底角HOU_1尚未被覆盖",
+   "gravity_hint": "HOU_28申京顺下吸引双人包夹，形成引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7在左肘高位持球，HOU_28从右侧高位下顺，DAL 2号与3号形成双人夹击，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_7传顶弧15号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7突破分左翼1号",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns阵型下7号持球+28号顺下是典型挡拆触发点，防守已收缩，外线存在空位机会",
+  "counterfactual": "若DAL不夹击28号，则7号可直接中距离跳投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

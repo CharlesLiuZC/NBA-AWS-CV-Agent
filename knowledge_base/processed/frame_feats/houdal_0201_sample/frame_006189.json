@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006189.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:17",
+  "shot_clock": 12,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 71，HOU 82，第3节剩余4:17，进攻时间12秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#28申京持球突破中，向篮下推进）",
+ "formation": "offense: motion；defense: man（多对多盯人，无明显联防站位；申京突破时左侧有队友外弹，右侧有协防者）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球突破至三秒区左侧，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于罚球线左肘区，面向申京封堵路线"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#30卡佩拉（注：实际为HOU球员，但画面中该号码穿蓝深球衣应为DAL #30马绍尔？——号码存疑；按可见颜色+位置标为out_1），在篮下准备协防"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，位于右侧45度三分线外，空位等待传球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于弧顶后退，未参与当前防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左侧翼移动中，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利），在左低位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼HOU_12开阔，左侧被压缩",
+   "gravity_hint": "HOU_28吸引双人包夹倾向（DAL_32+内线协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球从左路突破，面对弗拉格单防+内线协防，选择急停中距离出手或分球",
+  "alternatives": [
+   {
+    "option": "传右翼HOU_12三分",
+    "probability": 0.4
+   },
+   {
+    "option": "强行上篮造犯规",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已过半场且时间充裕（12秒），非快攻阶段，属阵地战单打启动",
+  "counterfactual": "若申京提前分球给右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

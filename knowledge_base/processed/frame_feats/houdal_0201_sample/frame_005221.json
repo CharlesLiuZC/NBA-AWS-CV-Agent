@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005221.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:21",
+  "shot_clock": 21,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - 56 DAL，比赛时间 9:21，第二节；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（球在篮筐上方下落，HOU刚完成投篮，DAL球员#32与HOU#28争抢篮板，进攻权尚未明确转移，但上一攻为HOU）",
+ "formation": "offense: transition_early（球刚出手，多人未落位）；defense: man（DAL#32贴身顶防HOU#28，其余球员一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在罚球线延伸区左侧高位，面向篮筐，双手自然下垂，未参与争板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于篮下右侧，跳起举臂争抢下落篮球，被DAL#32紧贴对抗"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），篮下左侧跳起封抢，左臂压申京右肩，面部朝上注视球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），站在罚球线右侧低位，双膝微屈观察篮板"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），位于左侧45度三分线外，转身面向篮筐准备回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森），右侧翼侧身站立，手臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU#1与#10未被紧逼",
+   "gravity_hint": "HOU#28吸引DAL#32+潜在协防，形成局部2v1篮板争夺",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU球员刚完成一次内线出手（疑似申京中距离或抛投），球在篮筐上方下落，申京与弗拉格空中争抢前场篮板",
+  "alternatives": [
+   {
+    "option": "transition_defense_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "球已离手且高度低于篮筐，进攻方尚未失去球权，属进攻篮板争夺阶段",
+  "counterfactual": "若申京未起跳，则球大概率被弗拉格单手点出界外或由后方队友收下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

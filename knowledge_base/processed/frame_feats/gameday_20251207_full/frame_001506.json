@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001506.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "2nd",
+  "game_clock": "6:14",
+  "shot_clock": 24,
+  "score": "HOU 32-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 32（红底白字），DAL 39（灰底白字）；右下角标注 '2nd' 与 '6:14'，shot clock 显示 '24'；回放横幅含 'SAC 118 @ MIA 92' 为另一场无关比赛，不计入当前比分"
+ },
+ "possession": "DAL（蓝衣球员#0持球于右翼向弧顶推进）",
+ "formation": "offense: transition_early；defense: man（三名DAL球员在前场，HOU两名防守人贴身，无明显区域布防）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），持球于右翼，面向弧顶，绿黄配色球鞋，清晰可见"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号10（疑似非标准号码，但画面中仅此一人穿10号蓝衣，可能为游戏建模误差；实际DAL无10号，暂标DAL_10），位于罚球线内，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站位左肘高位，双手下垂，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于三分线顶弧，正面对DAL_0，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于左翼45度，侧身观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "bench",
+   "action": "坐席观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣替补席第3人，坐姿，号码模糊，无法识别"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "sideline",
+   "action": "场边站立",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣场边站立者，背对镜头，号码不可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_7与左底角空位未被利用",
+   "gravity_hint": "DAL_0持球未吸引协防，无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_0持球从右翼向弧顶过渡，HOU_28上前延阻，HOU_7落位左翼等待传导，属快攻转半场初期组织",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护动作、无挡拆站位，持球人独自推进，队友分散落位，符合transition特征",
+  "counterfactual": "若HOU_7快速切入篮下，则可能形成2v1快攻终结"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

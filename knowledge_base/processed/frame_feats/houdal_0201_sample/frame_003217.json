@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003217.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:53",
+  "shot_clock": 16,
+  "score": "HOU 40-39 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 39 - HOU 40，第2节剩余6:53，进攻时间16秒；CCTV横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，正发起进攻）",
+ "formation": "offense: horns；defense: man（双方多为一对一盯防，32号与25号在罚球线两侧形成Horns站位，28号申京在篮下护框）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，面向篮筐，右脚前探准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三秒区中央，双臂张开防守篮下"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左肘高位空切后停步，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼回撤至三分线外，未参与当前攻防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，左低位卡申京身位，准备抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外侧身盯防32号潜在传球路线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码（疑似#2莱夫利），从右侧底角向篮下切入，被申京与另一HOU球员夹击"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼HOU_10与DAL_25形成对位但间距较大",
+   "gravity_hint": "HOU_28申京在篮下吸引两人注意（DAL_31与out_1），形成局部重兵",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 32号在Horns站位下持球观察，25号与31号分别占据左右肘区，申京镇守篮下形成双人协防压力",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 32-25",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for 32",
+    "probability": 0.35
+   }
+  ],
+  "why": "32号未启动挡拆手势，25号未上前掩护，更倾向静态Horns观察期",
+  "counterfactual": "若申京提前上提，则32号可直接干拔或分球右翼7号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

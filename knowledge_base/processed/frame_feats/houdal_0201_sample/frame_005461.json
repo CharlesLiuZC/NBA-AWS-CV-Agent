@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005461.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 23,
+  "score": "HOU 67-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 67 - DAL 57，第3节 8:55，进攻时间23秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员持球推进至右翼）",
+ "formation": "offense: transition_early；defense: man（HOU持球人右翼运球，DAL两名防守人贴身，其余球员回防站位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信），右翼持球面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），紧贴HOU_28右侧防守"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#11欧文或#2莱夫利），位于右肘高位回撤"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（背对镜头，疑似#1阿门·汤普森），左翼外线移动"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣另一名球员（左后方，号码不可辨），正从后场向半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_out_1为潜在空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_32+弱侧协防注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28右翼持球推进，DAL_32贴身防守，进攻尚未落位，处于转换早期阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，无掩护形成，队友仍在回防/落位中，符合transition特征",
+  "counterfactual": "若HOU_out_1提前切出接应，则可能转为early motion或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

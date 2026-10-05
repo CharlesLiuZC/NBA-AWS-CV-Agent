@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000509.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:47，24秒进攻时限；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于罚球线附近，面向篮筐，准备传球或突破）",
+ "formation": "offense: horns；defense: man（红衣1号阿门·汤普森与28号申京在弧顶双人协防，蓝衣32号弗拉格底角空位，蓝衣1号克里斯蒂右翼接应）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，罚球线高位持球，面对红衣28号申京贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，正面紧贴DAL_21，双臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于篮下左侧，背身卡位蓝衣2号莱夫利"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角三分线外空位站位，未被盯防"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1克里斯蒂，右翼45度移动中，面向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，后场右侧回追，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（注：与右翼#1同名但号码不同，此处为#0），弧顶向左移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL_32开阔，右翼DAL_1有接球空间",
+   "gravity_hint": "HOU_28与HOU_1双人收缩内线，吸走防守注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_21持球于高位，HOU_1在篮下卡位，疑似刚完成挡拆后持球人决策阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+底角空切点符合horns战术特征，且21号未立即出手，倾向组织",
+  "counterfactual": "若HOU_1提前换防，则DAL_32将获得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

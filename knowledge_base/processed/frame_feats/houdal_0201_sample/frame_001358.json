@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001358.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:01",
+  "shot_clock": 16,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 11，第一节剩余 5:01，进攻时间 16 秒；画面为实时比赛非回放（无回放横幅干扰，CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "HOU（白球衣28号申京在罚球线附近持球，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU 28号高位持球，21号加福德与30号？疑似卡佩拉/亚当斯双人低位站位，DAL 25号华盛顿、21号加福德（误，21属DAL）、7号伊森？校正：DAL 25号P.J.华盛顿+21号加福德+13号马绍尔三人对位HOU内线；防守为盯人，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，浅肤色，短发，位于罚球线右侧高位持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（应为伊森，非杜兰特；HOU无杜兰特），深肤色，长臂，位于左侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，背号清晰，位于己方半场中线附近回追"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，高大中锋，站在篮下靠近申京，双臂张开护框"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（非11号欧文），位于申京左后方低位，贴身防守"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯，站在右底角三分线外，双手叉腰观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣，号码模糊，位于弧顶偏左，疑似10号贾巴里·史密斯，正向右侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_12开阔，左翼HOU_7即将接应",
+   "gravity_hint": "HOU_28吸引DAL_21+DAL_13双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球观察，HOU执行 horns 阵型，亚当斯底角空位，加福德与马绍尔夹击申京但未协防弱侧",
+  "alternatives": [
+   {
+    "option": "申京传球右底角亚当斯三分",
+    "probability": 0.6
+   },
+   {
+    "option": "申京突破分球左翼伊森",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京高位持球+双掩护站位+弱侧空位明确，符合horns战术启动特征",
+  "counterfactual": "若DAL提前轮转至右底角，则HOU失去最佳出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

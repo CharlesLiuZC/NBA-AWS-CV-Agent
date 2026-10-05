@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002159.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "09.7",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，第一节剩余9.7秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（汤普森背身持球面向裁判，威廉姆斯侧身防守，无明显运球但球权在HOU一侧）",
+ "formation": "offense: isolation；defense: man；汤普森在罚球线附近单打姿态，威廉姆斯一对一贴防，裁判介入沟通，属死球前短暂对峙",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球对峙",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，背对镜头，右手持球，面向裁判，位于罚球线延伸高位"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10P.J.威廉姆斯，戴白头带+右臂护具，正面对汤普森，双手张开防守姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊背影，号码似为51（实为裁判背号），非球员，应排除；修正：可见HOU球员仅#1，另有一名HOU球员左肩部分入镜（红白袖口），无法辨号→out_1"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣左侧翼位球员，仅见后背与短发，号码不可辨，位置约左翼45度"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿黑衣光头男子，非球员，但按规则若非球员不列入；重新核验：画面中清晰可见球员仅2人（HOU_1、DAL_10），其余为裁判/观众；严格按‘非比赛画面如实少列’，故仅列2名可见球员"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，但无HOU球员占据",
+   "gravity_hint": "HOU_1吸引DAL_10单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "裁判介入汤普森与威廉姆斯之间争议，球权暂停，属死球前沟通阶段",
+  "alternatives": [
+   {
+    "option": "isolation_post_up",
+    "probability": 0.3
+   }
+  ],
+  "why": "汤普森持球静止+威廉姆斯贴身+裁判插身，无进攻动作延续，符合死球重置特征",
+  "counterfactual": "若裁判未介入，汤普森可能转身强打或分球至弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

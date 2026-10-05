@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000431.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:26",
+  "shot_clock": 18,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节 9:26，进攻时间 18 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣球员#1 阿门·汤普森在右侧45°持球，正面对DAL #21加福德防守，准备突破）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#10与#1），#17伊森右底角拉开，#25华盛顿协防弱侧；DAL四人落位形成人盯人，#21加福德主防持球人，#32弗拉格退守篮下护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球，面对DAL #21贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位站位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角三分线外站位，拉开空间"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在油漆区左侧卡位，被DAL #2莱夫利与#21加福德两人夹击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角后退至三分线外，面向球场中央"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘高位紧贴HOU #1，手臂张开干扰传球路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左翼45°位置，观察持球人动向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下左侧卡位，与#21共同限制申京"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号模糊者（疑似#5范弗里特），弧顶高位移动中，未清晰可见号码"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #17伊森开阔，左翼HOU #10有短暂空档",
+   "gravity_hint": "HOU #28申京在篮下吸引双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #1持球于右翼，HOU #28从左肘顺下形成挡拆，DAL #21与#2双人夹击申京，#1面临突破或分球选择",
+  "alternatives": [
+   {
+    "option": "HOU #1突分右底角#17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU #1回传#10中距离跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京顺下引发双人协防，持球人处于高压力决策点，战术意图明确为挡拆衍生进攻",
+  "counterfactual": "若DAL采用换防而非夹击，则#1可直接攻击篮筐或分给空切的#10"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

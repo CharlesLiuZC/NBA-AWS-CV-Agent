@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009689.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:17",
+  "shot_clock": "7",
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107 - DAL 105，第4节剩余1:17，进攻时间7秒；画面左上CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#25在左翼持球推进，面向前场）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#25左翼持球，#13中线附近），火箭四人落位半场防守，申京在罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）左翼持球，身体微屈，面对火箭#17伊森防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）左翼贴身防守DAL#25，双手张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于弧顶，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站在罚球线左侧高位，背对篮筐，盯防内线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）右翼空切至三分线外，未被紧贴"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）刚过半场，回追防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似#32弗拉格）在油漆区左侧准备切入"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#1阿门·汤普森）右底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU#1阿门/出镜out_2为潜在空间点",
+   "gravity_hint": "DAL#25持球吸引HOU#17贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL#25在左翼持球执行horn set，#13弧顶策应，#2右翼拉开，申京高位协防但未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #13 screen for #25",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on left wing",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位双人站位+持球人未启动挡拆动作，更倾向定点发起战术而非即兴单打",
+  "counterfactual": "若申京提前换防至#13，则#25将获得更大突破空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

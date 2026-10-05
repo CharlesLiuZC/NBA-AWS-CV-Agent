@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006257.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:12，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（32号弗拉格在罚球线附近持球准备投篮，无明显推进动作，属set offense）",
+ "formation": "offense: horns；defense: man（DAL 32号高位持球，15号与31号站两侧高位形成horns站位；HOU 21号、16号、另一白衣球员分别对位盯防，无区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于罚球线顶弧，双手举球准备投篮，姿态标准"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（加福德），右翼45度站立，面向篮筐，未参与掩护"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（马绍尔），左翼45度站立，双手合十，观察局势"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#21（亚当斯），位于篮下左侧油漆区，屈膝防守姿态，注视32号"
+  },
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#16（泰特），右底角蹲姿，面向球场中央，防潜在空切"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，背对镜头在后场左侧，身体前倾似退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU 16号站位偏外留出右侧空间",
+   "gravity_hint": "DAL 32号未吸走双人，HOU仅21号近身，其余防守人分散",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_21"
+  ],
+  "space_creator": [
+   "HOU_16"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL 32号在horns阵型顶弧执行单打跳投，HOU 21号一对一护框，其余球员站位拉开",
+  "alternatives": [
+   {
+    "option": "pass to left wing 15号切入",
+    "probability": 0.2
+   },
+   {
+    "option": "假投真传给顺下中锋",
+    "probability": 0.1
+   }
+  ],
+  "why": "32号已举球至出手高度，无传球意图，且队友未启动切入或掩护动作",
+  "counterfactual": "若HOU 21号提前上抢，则可能造成contested_mid或forced drive"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

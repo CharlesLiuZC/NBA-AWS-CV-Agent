@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001714.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:07",
+  "shot_clock": 5,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余2:07，进攻时间5秒；画面中火箭白红球衣（HOU）持球进攻，独行侠蓝深球衣（DAL）防守"
+ },
+ "possession": "HOU（白红10号持球于左翼，正向罚球线突破）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 火箭双掩护站位（高位双人），独行侠人盯人+内线球员下蹲护框",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红10号（贾巴里·史密斯）左翼持球，面对DAL 25号贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）左肘高位紧贴HOU_10，右臂伸展干扰"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红30号（卡佩拉）从右侧底角顺下至罚球线内一步，无人贴防"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深10号（莱夫利）右翼外线站位，观察持球人动向"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红2号（阿门·汤普森）右底角三分线外空位站定，未被盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深32号（弗拉格）左低位卡位HOU_30，背身顶防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红1号（阿门·汤普森？疑为重复；实际应为1号阿门已列，此处可能为#17伊森）——修正：可见穿白红1号者在弧顶，但号码模糊；暂标out_1，位置top，动作无球跑动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_2与左翼HOU_30形成双空间点，油漆区开阔",
+   "gravity_hint": "HOU_10持球吸引DAL_25+潜在协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_2",
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10左翼持球面对P.J.华盛顿单防，卡佩拉顺下、阿门埋伏右底角，形成 horns 拉开空间的单打起手",
+  "alternatives": [
+   {
+    "option": "传球给顺下的HOU_30吃饼",
+    "probability": 0.4
+   },
+   {
+    "option": "回传弧顶再导右翼HOU_2三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用horns站位拉开宽度，持球人选择强侧单打而非立即分球，因防守未夹击且顺下路线通畅",
+  "counterfactual": "若DAL提前换防或弱侧收缩，则HOU_2将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

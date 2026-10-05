@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005195.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:21",
+  "shot_clock": "unknown",
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示火箭65、独行侠56，比赛时间9:21；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣28号持球跳投，进攻方向朝右底角）",
+ "formation": "offense: horns；defense: man with drop coverage on shooter（蓝衣28号在弧顶持球出手，红衣17号与10号协防封盖，红衣1号与28号在弱侧站位）",
+ "players": [
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣28号（独行侠）在弧顶持球跳投，双臂高举，身体后仰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）起跳封盖，左臂伸展干扰投篮"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站位右侧肘区，观察球路准备补防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于左侧45度，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）在左底角回撤，头转向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站右翼，背身面向篮下准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28开阔，左翼HOU_1有空位但未切入",
+   "gravity_hint": "DAL_28吸引HOU_17与HOU_10双人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_28"
+  ],
+  "actual_action": "DAL_28在弧顶单打出手，HOU_17起跳封盖，HOU_10弱侧协防，形成2v1局部对抗",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_21 screen for DAL_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，DAL_28持球后直接出手，队友站位静态，属典型单打场景",
+  "counterfactual": "若HOU_10提前绕前，则DAL_28可能分球右翼HOU_28空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

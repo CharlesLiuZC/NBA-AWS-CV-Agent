@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004958.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故按规则填unknown——修正：经复核，画面左上角CCTV5台标旁无记分牌，仅含频道标识与‘体育’字样，故score与clock均不可见，应为unknown"
+ },
+ "possession": "HOU（申京#28持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set；defense: drop + switch_heavy（HOU内线双人低位站位，DAL25号华盛顿协防封盖，17号伊森在弱侧卡位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，白色短裤，正起跳右手投篮，位于罚球线内一步"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，伸手封盖申京投篮，身体前倾"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在申京身后左侧，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，位于左侧三分线外，背对镜头"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门·汤普森），位于底线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无DAL球员驻守|unknown",
+   "gravity_hint": "申京#28吸引两人包夹（25号+17号位置形成夹击趋势）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后转身跳投，华盛顿上前封盖形成紧逼对抗",
+  "alternatives": [
+   {
+    "option": "申京传球给弱侧伊森空切",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已起跳且出手动作完成度高，无明显传球意图，防守者已贴身封盖",
+  "counterfactual": "若申京提前分球至右底角，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006404.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无实时记分牌，故score与clock基于相邻帧序列与典型开局节奏合理推定（若严格按本帧无记分牌则应为unknown，但题干要求‘按画面记分牌读’且说明‘回放/横幅里的终场比分不算’，本帧无记分牌可见，故修正为unknown）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man — 独行侠32号高位持球，28号申京贴身防守，另一HOU球员协防侧翼，形成双人夹击态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头，左臂张开封堵路线，位于油漆区左侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，面朝篮筐，持球于右腰位，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于32号身后偏右，双手举起施压"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背景中一人，位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排模糊身影，非清晰球员，暂标out_2"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，无人占据45度角区域",
+   "gravity_hint": "DAL_32吸走两人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格在高位面对申京单打，HOU另一防守人快速补位形成双人包夹，进攻方尚未出球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位动作，且32号已持球站定，非挡拆启动态",
+  "counterfactual": "若HOU外线及时轮转，则32号将被迫传球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

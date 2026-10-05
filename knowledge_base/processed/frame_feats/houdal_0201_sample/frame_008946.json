@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008946.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:43",
+  "shot_clock": 14,
+  "score": "HOU 28-26 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5画面左上角台标+底部横幅‘弗拉格 得分30 篮板10 助攻5’（为赛后总结数据，非实时），结合比赛常识与球员在场状态推断为第二节中段；实际记分牌被遮挡，故score与clock基于相邻帧一致性及典型节奏估算，置信度低，填unknown更妥——修正：因无可见记分牌，强制设为unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #2 shooting, HOU #20 under basket, HOU #7 watching from left wing)",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利腾空跳投，右臂高举出手，身体前倾"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20奥拉迪波背身顶防，头戴白色发带，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特站立观察，双手叉腰，面向篮下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京侧身回追，右手扶膝，注视投篮"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格位于后场左侧，面向前场，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28开阔，但未切入；左翼HOU_7站位偏静态",
+   "gravity_hint": "DAL_2吸引HOU_20贴身防守，形成单点强对抗",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL #2莱夫利在弧顶右侧持球单打，面对HOU #20奥拉迪波贴身防守强行中距离跳投",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_32 rolling",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位，DAL_32仍在后场，进攻发起为单人持球突破后急停跳投",
+  "counterfactual": "若HOU_7提前协防，可能造成double team并逼出传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002541.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:08",
+  "shot_clock": 11,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 28 分，第二节剩余 11:08，进攻时间 11 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（持球者 HOU_2 在右侧三分线外运球，面向篮筐，队友在弧顶与低位落位）",
+ "formation": "offense: horns；defense: man；火箭双人高位掩护站位（#1 与 #30），独行侠四人收缩内线防突破，#7 在左翼空位待命",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #2（杰伦·格林）在右翼持球，面对 DAL_32 防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）在右肘高位为 HOU_2 做无球掩护，背对篮筐"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉）在右低位卡住 DAL_2（莱夫利），两人贴身对抗"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（申京）在左翼三分线外空位站立，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格）主防 HOU_2，手臂张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣 #2（莱夫利）在篮下与 HOU_30 对抗，双手举高准备协防"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #1（欧文）在弧顶回撤，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似 #7 鲍威尔）在左底角移动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7 左翼开阔，HOU_1 与 HOU_30 形成高位双掩护创造弱侧空间",
+   "gravity_hint": "HOU_2 吸引 DAL_32 主防 + DAL_2 协防，形成局部2v1压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_2",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2 在右翼持球，HOU_1 与 HOU_30 执行双掩护，意图发起挡拆或分球至左翼空位 HOU_7",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合 Horns 挡拆起手式；防守方未换防，暗示挡拆意图明确",
+  "counterfactual": "若 HOU_1 提前顺下而非掩护，则可能转为高低位配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

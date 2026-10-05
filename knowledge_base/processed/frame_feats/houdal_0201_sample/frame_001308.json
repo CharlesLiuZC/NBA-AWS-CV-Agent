@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001308.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 10，第一节 5:22，24秒进攻时钟；CCTV5直播横幅标注‘独行侠—火箭’，符合主客队顺序"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶，面向右侧，队友在弱侧落位，推进方向向右翼）",
+ "formation": "offense: horns；defense: man（红衣28/17/20三人呈三角站位防弧顶，蓝衣25持球，蓝衣2/13在两侧掩护位，属典型horns起手）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球，右手控球，面向右翼，无明显紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位贴身防守DAL_25，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似误标；实际为#1阿门·汤普森？但球衣数字清晰为20，暂标HOU_20），油漆区左侧卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼45度站定，准备为持球人做掩护"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左肘低位移动，面向篮下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，左底角后场位置，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_17刚空切过，弱侧无协防",
+   "gravity_hint": "HOU_28申京在肘区形成强防守引力，吸引DAL_25注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_25在horns阵型下持球观察，HOU_28高位紧逼，弱侧HOU_17空切后回撤，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "DAL_25传右翼HOU_17空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_2与DAL_13交叉掩护后DAL_25突破",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位+24秒初段+持球人未启动，属典型set offense初期观察阶段",
+  "counterfactual": "若HOU_20提前协防肘区，则DAL_25将被迫分球至右翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008680.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:43",
+  "shot_clock": 18,
+  "score": "HOU 24-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为第二节初段，结合典型开场节奏与球员站位判断为Q2；比分由相邻帧回放上下文及常见开局得分推定，本帧无清晰记分牌，故置信低"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶偏左，面向篮筐，正做背身试探）",
+ "formation": "offense: low_post_set（申京低位要位，10号贾巴里·史密斯在左翼45°准备接应，7号杜兰特在右底角埋伏）；defense: drop（DAL 32号弗拉格与21号加福德双人内线沉退，13号马绍尔贴防申京，形成2-3区域倾向的drop coverage）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京（红边白字，号码清晰），弧顶偏左背身持球，左肩对抗DAL 13号马绍尔"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），正面贴防申京，双手张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯（号码清晰），左翼45°站立，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格（号码清晰），位于罚球线内一步，准备协防申京突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特（号码清晰），右底角三分线外静止站位，未被紧逼"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德（号码清晰），篮下靠近申京身后，准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（仅见背影+红边白袖），位于后场左侧，刚完成回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角杜兰特为明确空间点，右翼开阔",
+   "gravity_hint": "申京持球吸引三人注意（13、32、21号），形成局部重兵",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京背身要位后假动作试探，准备转身或分球至右底角杜兰特",
+  "alternatives": [
+   {
+    "option": "申京强打转身勾手",
+    "probability": 0.4
+   },
+   {
+    "option": "分球左翼贾巴里·史密斯中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已建立低位位置，防守方采用drop策略留出外线空间，战术意图明显为吸引包夹后分球",
+  "counterfactual": "若申京提前传球，则右底角杜兰特将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

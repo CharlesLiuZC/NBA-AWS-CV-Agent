@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002028.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 '8:47'，右侧小屏显示 HOU 12 - DAL 10；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#10持球起跳上篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: switch_heavy（多名防守人快速轮转补位，无明显区域站位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）腾空上篮，右手持球，身体前倾，篮下对抗中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）起跳封盖，双臂张开，正对HOU_10出手点"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森）位于左侧翼，面向篮下观察"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在高位卡位，背对镜头，手臂张开"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（威廉姆斯）在右底角回撤，侧身面向球场"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#16考德威尔-马丁）在弧顶协防，模糊但可见深色球衣+白色号码轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_2与DAL_10之间有空档",
+   "gravity_hint": "HOU_10持球突破吸引DAL_2与另一协防者双重关注",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10从右路突破至罚球线内一步急停上篮，DAL_2起跳封盖形成对抗",
+  "alternatives": [
+   {
+    "option": "HOU_10分球右底角DAL_10（误判为己方球员）",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻发起于边线推进后单人持球强突，无掩护动作，防守集中于持球人",
+  "counterfactual": "若HOU_10选择分球给左翼HOU_2，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

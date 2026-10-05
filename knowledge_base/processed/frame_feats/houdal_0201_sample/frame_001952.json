@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001952.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "39.9",
+  "shot_clock": 7,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26 - DAL 25，第1节剩余39.9秒，进攻时间7秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在左底角背身持球，正向篮下转身，火箭进攻）",
+ "formation": "offense: low_post_set（HOU #1低位背身单打，#13马绍尔在罚球线附近策应，#28申京在弱侧底角；defense: man（DAL #13马绍尔贴防#1，#16考德威尔-马丁协防篮下，#31欧文站右翼防三分）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森背身持球于左底角，面对DAL #13马绍尔贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（实穿13号）正面贴防HOU #1，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于右底角三分线外，无球等待"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁站右翼，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31欧文站在弧顶偏右，观察进攻动向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森在罚球线左侧高位移动，未被镜头完全捕捉但可辨认"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识号码球员（疑似#2莱夫利）在篮下卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #28申京开阔，DAL #16未紧贴；左翼无空间",
+   "gravity_hint": "HOU #1吸引DAL #13+篮下协防者两人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1阿门·汤普森左底角背身单打DAL #13马绍尔，试图转身强攻篮下",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU #28申京三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传罚球线HOU #17伊森跳投",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余7秒，HOU选择低位单打而非快速出手，符合set offense节奏",
+  "counterfactual": "若DAL #16提前收缩，则HOU #28将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

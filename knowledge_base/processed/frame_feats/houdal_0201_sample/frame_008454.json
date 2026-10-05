@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008454.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:28",
+  "shot_clock": "21",
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99，DAL 91，第4节剩余5:28，进攻时间21秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左翼持球推进，蓝衣球员#32在左侧三分线外持球）",
+ "formation": "offense: horns / defense: man；独行侠在前场组织，双人高位站位（horns），火箭采用人盯人防守，中锋在罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左翼三分线外持球，面向篮筐，无明显贴防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线左侧高位，面向DAL_32，双手张开施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在弧顶位置，向右翼移动，未被紧贴"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在右翼底角附近回撤，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在油漆区左侧，与HOU_28形成双人包夹趋势"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左肘低位，身体侧向DAL_32方向，疑似准备挡拆"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#7鲍威尔）在右底角空位站立，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，DAL_32持球侧左翼略拥挤",
+   "gravity_hint": "HOU_28与DAL_2在油漆区形成双人引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "actual_action": "DAL_32在左翼持球，HOU_28与DAL_2在罚球线形成双人对抗，贾巴里·史密斯准备掩护，欧文向右翼转移，战术为高位horns落位后的持球观察",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_10 screening for DAL_32",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns体系初始阶段特征；掩护者已就位但尚未接触",
+  "counterfactual": "若HOU_10提前完成掩护，则可能触发挡拆后分球或顺下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

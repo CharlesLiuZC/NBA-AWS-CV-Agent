@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004472.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "0:45.3",
+  "shot_clock": 18,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49，第二节剩余45.3秒；回放横幅为‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队10号与21号在高位形成双人站位，蓝队25号、2号、21号贴身盯防，10号正准备发起挡拆或传球",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于罚球线右侧高位，双手持球，面对蓝队25号防守"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#21伊森，位于罚球线左侧高位，背身卡位，疑似为10号做掩护"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，紧贴HOU_10，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在三秒区中线位置，面向持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于右侧45度三分线内一步，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左底角三分线外，未被紧逼"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣号码不清（疑似#13马绍尔），位于弧顶，向右侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_28开阔，右翼HOU_17（未见）可能空位；但当前持球侧拥挤",
+   "gravity_hint": "HOU_10吸引DAL_25+潜在协防者（DAL_2）两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_21",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球于高位，HOU_21上前作掩护，DAL_25贴身防守，尚未完成挡拆动作，处于掩护建立阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手式；掩护者已到位但未完全接触，属挡拆前奏",
+  "counterfactual": "若HOU_21提前下顺而非站定，则更倾向标准挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

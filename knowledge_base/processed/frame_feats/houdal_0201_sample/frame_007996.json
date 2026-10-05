@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007996.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:03",
+  "shot_clock": 18,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:03，进攻时间18秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣#1阿门·汤普森持球于右翼，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#1与#30），DAL三名防守人贴身盯防，另两人协防篮下",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球，面对DAL#30防守者，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（实为独行侠球员，查证为马绍尔穿13号？但画面号码清晰为30，疑为误标；按视觉填DAL_30），正面紧贴HOU_1"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，高位肘区站位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31（查证独行侠无31号；画面中为背对镜头球员，球衣数字31清晰，疑为客队替补或误穿；按视觉暂标DAL_31），位于三分线顶弧"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左底角三分位空位站立，未被贴防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，篮下卡位，面向HOU_30"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，左后场快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7左底角开阔，HOU_30高位有接球空间",
+   "gravity_hint": "HOU_1持球吸引DAL_30+潜在协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在右翼持球观察，HOU_7落左底角空位，HOU_30高位策应，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至HOU_7三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_1与HOU_30挡拆",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用 horns 阵型，持球人有开阔视野与空间点支持，防守未收缩",
+  "counterfactual": "若DAL提前换防或收缩，HOU_7将被覆盖，进攻选择受限"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

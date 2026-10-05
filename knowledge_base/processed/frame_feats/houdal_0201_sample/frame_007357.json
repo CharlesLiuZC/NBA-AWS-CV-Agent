@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007357.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:46",
+  "shot_clock": 10,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 10:46，进攻时间10秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队四人落位人盯人，1号持球于top三分线外，28号申京在罚球线附近准备掩护或顺下",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（白色主调+红色边），持球于弧顶，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色主调+红色边），位于右侧高位肘区，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（实为马绍尔穿13号？但画面清晰显示背号9，按视觉判为out_1误标；此处依图像确认为#9，属DAL，可能是替补球员或号码误识；保守标out_1但需修正：查证DAL无9号现役，故为out_1），蓝深球衣，右翼侧身盯防申京"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于篮下油漆区左侧，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位，面向篮筐等待传球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于左侧低位肘区，背对申京，疑似防挡拆换防后卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于己方半场中线附近回追，身体前倾"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼#10贾巴里·史密斯处开阔，右翼被#9覆盖较紧",
+   "gravity_hint": "HOU_1持球吸引DAL_11与DAL_2注意，形成局部2v2牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球，HOU_28从右侧高位向罚球线移动准备挡拆，DAL_11提前绕前干扰，形成标准horns衍生的p&r启动阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人未突入、掩护者移动轨迹明确指向挡拆路径，符合horns-p&r典型起手",
+  "counterfactual": "若申京未上提而是沉底，则可能转为low_post_set或handoff"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002477.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:40",
+  "shot_clock": 24,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 分、DAL 28 分，第二节剩余 11:40，进攻时间 24 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#10 持球于弧顶右侧，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 双人高位站位形成 horn set，DAL 外线两人贴身盯防，内线 #21 加福德护框）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，弧顶右侧持球，面对 DAL #21 防守，身体微侧探步"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #21 加福德，站在罚球线内一步，双臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，低位背身靠住 DAL #2，右手举高要球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #2 莱夫利，贴身顶申京，重心低，左手干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，右翼45度空位站立，双手预接球姿势"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #16 考德威尔-马丁，左翼向底角移动中，未持球"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #15 谢泼德，位于左侧肘区，正为 #10 做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，位于三分线顶弧，面向己方半场"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 #1 阿门空位开阔，左翼 #16 正移动出空间",
+   "gravity_hint": "申京低位吸引双人注意（#2 + #21），形成局部2v2牵制",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #10 持球于 horn set 顶点，申京低位卡位，谢泼德做无球掩护，准备发动挡拆或分球右翼",
+  "alternatives": [
+   {
+    "option": "直接突分给右翼阿门三分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传底角（画面外）",
+    "probability": 0.2
+   }
+  ],
+  "why": "horn set 下高位持球+低位强点+弱侧空位构成标准三威胁结构，当前防守未换防，适合突分",
+  "counterfactual": "若 DAL 改为 zone 2-3，申京将更难接球，HOU 或转向外线传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008583.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:24",
+  "shot_clock": 18,
+  "score": "HOU 103-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 93，第4节剩余4:24，进攻时间18秒；画面左上CCTV5台标与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣7号持球于罚球线附近，面向篮筐，DAL 32号贴身防守）",
+ "formation": "offense: horns；defense: man；HOU双侧高位站位形成horns结构，DAL执行人盯人，32号紧逼持球人，7号身后有队友掩护意图",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线右侧高位持球，身体前倾，面对DAL 32号防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）贴身防守HOU 7号，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#31（博格丹诺维奇）位于左侧45度三分线外，面向篮下移动"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）站右侧翼位，观察持球人动向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）在三秒区边缘向篮下切入，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）站右底角三分线外，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣未辨识号码球员（疑似#1阿门·汤普森）站在弧顶，正为7号做高位掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL 0号开阔，左翼HOU 31号有空档",
+   "gravity_hint": "HOU 7号吸走DAL 32号单人强压，未见双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_31",
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号持球于horns高位，10号从弱侧顺下，形成挡拆后分球或突破选择",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+顺下球员+防守人贴身但未协防，符合horns pick-and-roll起手式",
+  "counterfactual": "若DAL 32号换防失败或HOU 10号被延误，则7号可能直接中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

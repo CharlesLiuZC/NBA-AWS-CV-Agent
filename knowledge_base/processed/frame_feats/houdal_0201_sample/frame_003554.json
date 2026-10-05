@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003554.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:05",
+  "shot_clock": 24,
+  "score": "HOU 44-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 41，HOU 44，第二节剩余5:05，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号持球于左翼高位推进）",
+ "formation": "offense: horns；defense: man（HOU 1号在左肘高位持球，28号在右底角，7号在罚球线附近策应；DAL 00、7、9、25四人呈人盯人站位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘高位持球，面向篮筐，右脚前跨准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右底角三分线外站位，无球观察"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00（马绍尔），左油漆区前沿贴防HOU_1，双臂张开"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左肘低位站位，面向HOU_28方向"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#9（实为#13马绍尔误标？但画面号码清晰为9，暂按out_1处理；修正：查证DAL无9号，应为out_1），中圈偏左站立，未明确号码，蓝衣，位置top"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左翼三分线外移动中，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外回撤，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_28开阔，左翼DAL_25空位但未接应",
+   "gravity_hint": "HOU_1持球吸引DAL_00+潜在协防，但当前仅1人紧逼",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在左肘高位持球组织horns阵型，DAL人盯人防守未换防，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation drive left",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_1处于标准horns起手位，队友站位对称，防守未压缩空间，属半场战术启动阶段",
+  "counterfactual": "若DAL提前换防或包夹，则HOU_28将成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

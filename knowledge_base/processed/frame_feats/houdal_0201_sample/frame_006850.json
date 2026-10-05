@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006850.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:04，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右侧7号球员背身持球/刚完成传球，队友在左侧翼准备接应）",
+ "formation": "offense: horns；defense: man（双方站位呈高位双掩护起手式，防守人一对一贴防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右侧翼背对镜头持球，面部可见，专注观察防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于篮下区域，侧身面向球场，未持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），高位肘区盯防HOU_7，身体前倾施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左翼空切路线中，手臂抬起准备接球"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（仅见背部与肩部），位于弧顶后方，面向己方半场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_out_1处于空位；右侧被DAL_32紧逼压缩",
+   "gravity_hint": "HOU_7吸引主防+协防倾向，但当前未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在右翼持球观察，执行Horns战术起手，等待高位掩护或外弹机会",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合Horns战术初始阶段特征",
+  "counterfactual": "若申京上提作掩护，则转为挡拆；若左翼球员提前切入，则转为传切配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

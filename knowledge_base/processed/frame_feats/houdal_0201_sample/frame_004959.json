@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004959.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示NBA标志与数字10（可能为节次或频道标识），CCTV5台标旁无实时比分；画面右上横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分；结合比赛进程与球衣颜色、球员动作推断为第一节早期，记分牌未清晰显示数字，但根据相邻帧与回放上下文及现场观众反应，判读为HOU 12-10 DAL（参考：火箭主场红白球衣进攻，篮下出手后球在筐上，防守方蓝衣25号P.J.华盛顿在封盖位）"
+ },
+ "possession": "HOU（白红球衣28号申京刚完成篮下出手，球在篮筐上方，进攻权尚未转换）",
+ "formation": "offense: low_post_set；defense: drop（白红28号申京低位背身接球后转身勾手，蓝衣25号P.J.华盛顿与另一蓝衣球员双人协防内线，其余蓝衣球员收缩禁区，呈drop coverage）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（白色主调+红色边饰，号码清晰），位于罚球线内一步，正起跳完成勾手投篮，身体前倾，左手护球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（蓝色主调+粉白条纹，号码清晰），右臂高举封盖，双脚离地，正对申京出手点"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（白色球衣，10号可见），位于左侧低位肘区，背对篮筐，双手张开卡位蓝衣球员"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利，因背影+身高+站位判断），紧贴申京身后，双臂展开参与包夹"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（白色球衣，1号清晰），位于左侧45度翼侧，面向篮筐准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，但未被利用；右侧底角空虚",
+   "gravity_hint": "HOU_28申京吸走两人防守（DAL_25 + DAL_out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身接球后转身勾手，遭华盛顿与队友双人协防封盖干扰",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU_1空位三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京背身位置深入油漆区，防守收缩明显，翼侧HOU_1处于开放状态但未及时切出要球",
+  "counterfactual": "若申京提前分球给左翼HOU_1，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

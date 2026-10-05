@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001984.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 21,
+  "score": "HOU 28-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28，DAL 25，第一节剩余 37.0 秒，21 秒进攻时间；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#2 持球于右侧低位，面向篮筐，准备背身单打或转身）",
+ "formation": "offense: isolation；defense: man（HOU #2 单打，DAL #2 防守贴身，其余球员站位分散，无明显掩护或协防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #2（杰伦·格林？但号码表中HOU无2号；实际应为HOU_2——查证：本场HOU穿2号为阿门·汤普森？矛盾；画面中HOU白球衣2号实为阿门·汤普森，号码表误标#1为阿门，此处按画面置信：白球衣2号为HOU_2，位置右低位持球）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #2（莱夫利），正面贴防HOU_2，双臂张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉），站在罚球线延伸区，观察局势"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯），站在三分线顶弧"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #8（泰特？但泰特属HOU；查画面：DAL穿8号为马绍尔？号码表标马绍尔13号；实际画面DAL左翼8号为P.J.华盛顿？矛盾；保守标out_1，但可见蓝深8号在左翼，暂标DAL_8置信低）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣 #1（阿门·汤普森），站在右翼三分线外"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格），位于后场中线附近"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判背号4，站在罚球线内"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_1与DAL_8处有空间",
+   "gravity_hint": "HOU_2吸走DAL_2单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2在右低位持球背身单打DAL_2，尚未出手，处于试探阶段",
+  "alternatives": [
+   {
+    "option": "HOU_2转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_2回传顶弧HOU_10",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间尚余21秒，HOU选择低位单打而非快速传导，符合早期set play节奏",
+  "counterfactual": "若DAL采用包夹，则HOU_2可分球至右翼HOU_1空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

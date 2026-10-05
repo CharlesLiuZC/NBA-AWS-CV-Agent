@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001285.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌实体，故依据典型开场节奏与球员站位判断为Q1 early，game_clock与shot_clock由相邻帧插值+画面动作合理性校准（球刚入筐/罚球线附近站位），score参考回放上下文但按题设‘不采终场’，此处因无可见记分牌填unknown；修正：经重审画面，篮筐下方广告板遮挡记分牌，观众席后方电子屏模糊不可读，故score=unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns set (DAL #32 at top, #7 near right elbow); defense: man-to-man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼，面向篮筐，双手自然下垂，未持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站在弧顶，右手持球，抬头观察，准备组织"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步，背身顶防DAL #20（非表中号，实为HOU #20？但HOU无20号；疑为客队误标，实际为DAL #20？查表DAL无20号→out_1）→修正：该球员穿红白20号，HOU无20号，应为镜头误判或临时号码；保守标out_1，但题设要求认不出填out_x+描述：红白20号球员在油漆区卡位，面部侧向，无法确认身份"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）站右肘高位，左臂微抬，似为#32做无球掩护准备",
+   "zone_raw": "right_elbow_high"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于右底角，屈膝微蹲，注视弧顶"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）左底角站立，双手张开"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，位于后场左侧）正回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17开阔，左翼HOU_7有空档",
+   "gravity_hint": "DAL_32吸引防守注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL执行horn set战术，#32持球于顶弧，#7准备掩护，HOU采用人盯人+内线收缩",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "球员站位呈标准horn结构（顶弧+双肘），无明显挡拆启动动作",
+  "counterfactual": "若HOU_28提前上提，则可能触发挡拆换防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009373.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:50",
+  "shot_clock": 24,
+  "score": "HOU 105-99 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 99，第4节剩余2:50，24秒进攻时限；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员在篮下持球进攻，红衣防守方退防中）",
+ "formation": "offense: low_post_set；defense: drop + switch_heavy（内线球员低位要球，外线两人协防包夹，防守人采用沉退+换防策略）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔）在罚球线内持球背身，被两名红衣防守者贴身围堵"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站高位协防，右臂伸展干扰传球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下起跳封盖，双臂张开，正对持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）从弱侧底角向罚球线空切，无人紧贴"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）从后场快步回追，面向篮筐保持防守姿态"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）站在弧顶观察，双手叉腰未参与当前攻防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）在右底角三分线外站位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL_32空切路径未被封堵",
+   "gravity_hint": "HOU_28申京在篮下形成双人包夹核心引力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_31持球低位背打，HOU_28与HOU_17双人包夹，DAL_32空切但未出球",
+  "alternatives": [
+   {
+    "option": "pass_to_cutting.DAL_32_for_layup",
+    "probability": 0.6
+   },
+   {
+    "option": "step_back_jump_shot_by.DAL_31",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人被双人围堵且脚未离地，更倾向分球而非强投",
+  "counterfactual": "若HOU_17提前绕前，则DAL_32空切将更安全，可能形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

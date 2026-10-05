@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004892.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:23",
+  "shot_clock": 21,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 53，第3节剩余10:23，进攻时间21秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（13号马绍尔持球于右侧肘区，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL四人落位盯人，13号持球，2号莱夫利与另一DAL球员在罚球线两侧形成horns结构；防守方保持人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣13号马绍尔（号码清晰），位于右侧高位肘区持球，身体微侧向左，观察防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（号码清晰），正面贴防HOU_13，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文（号码清晰），位于弧顶偏左，面向持球人，准备协防或轮转"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森（号码清晰），位于左侧45度三分线外，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（号码清晰），位于三秒区左侧边缘，面向持球人，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，位于右侧45度三分线外，背对镜头，疑似谢泼德或范弗里特"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判背号4，位于罚球线延长线后方，正对持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧翼（HOU_17）与右侧底角开阔，DAL防线收缩中路",
+   "gravity_hint": "HOU_13持球吸引两人注意（DAL_2紧贴+DAL_11轮转预备），但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_13",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_13"
+  ],
+  "actual_action": "HOU_13在horns站位下持球观察，DAL_2主防，DAL_11与DAL_32形成弱侧协防，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU_17空位三分",
+    "probability": 0.6
+   },
+   {
+    "option": "13号假动作后突破中路",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下高位持球人通常选择传翼或突中，当前防守未收缩篮下，左翼空间充足",
+  "counterfactual": "若DAL提前换防或收缩内线，则HOU_13将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

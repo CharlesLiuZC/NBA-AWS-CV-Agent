@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003531.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:16",
+  "shot_clock": 24,
+  "score": "HOU 44-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 44 - DAL 41，第二节剩余5:16，进攻时间24秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（申京高位持球，28/10/28三人呈Horns站位，DAL 25号华盛顿与另一蓝衣球员贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，罚球线右侧高位持球，左脚前倾准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于篮下左侧，背身卡位准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28？重复识别疑误——实为#28申京唯一可见；修正：此为#1阿门·汤普森（白红球衣#1），右肘低位空切"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，紧贴申京右侧，双臂张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于三分线顶弧，面向持球人回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨号码球员，右翼45度空位站立，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，out_1为潜在空间点",
+   "gravity_hint": "HOU_28申京吸走DAL_25与潜在协防者注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，贾巴里·史密斯从弱侧顺下形成假掩护切入，DAL 25号贴身延误，申京尚未出球",
+  "alternatives": [
+   {
+    "option": "申京突分右翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "申京中距离跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+顺下路径清晰，防守人贴身但未包夹，属典型高位挡拆起手",
+  "counterfactual": "若DAL采用换防，申京将面对小个后卫，可强突或分底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

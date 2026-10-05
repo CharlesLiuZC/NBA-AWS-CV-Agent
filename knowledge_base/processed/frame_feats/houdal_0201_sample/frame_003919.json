@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003919.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:39",
+  "shot_clock": 13,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 44，第二节剩余 3:39，进攻时间 13 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球于罚球线附近，面向篮筐，队友在左侧高位策应）",
+ "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队13号马绍尔与2号莱夫利分别盯防17号与28号申京，其余人一对一落位",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于罚球线左肘区，双手持球，面对蓝队2号莱夫利防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三秒区左侧，背身卡位蓝队13号马绍尔"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左肘区贴防HOU_17，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，三秒区左侧顶防HOU_28申京"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶空切向右翼移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右翼回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特，左翼三分线外接应点位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右底角站位，准备补防内线"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_8与潜在空切路线有空间",
+   "gravity_hint": "HOU_28申京在油漆区吸引双人注意（DAL_13+DAL_2部分注意力）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_8",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_17持球于左肘，HOU_28从低位上提作掩护假动作，实则顺下，形成horns衍生的二人联动",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_17",
+    "probability": 0.3
+   },
+   {
+    "option": "handoff to HOU_10",
+    "probability": 0.2
+   }
+  ],
+  "why": "17号未立即出手或传球，28号已启动顺下且防守者被牵制，符合挡拆前奏特征",
+  "counterfactual": "若28号未顺下而外弹，则17号更可能直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006591.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:39",
+  "shot_clock": 24,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 76 HOU 84，3RD 2:39 24；画面为实时比赛直播（CCTV5+央视网标识），非回放终场比分"
+ },
+ "possession": "DAL（#16持球于右翼三分线外，面向篮筐准备投射，HOU球员未贴身紧逼）",
+ "formation": "offense: horns / motion；defense: man（DAL双人高位站位，HOU四人落位防守，申京#28在罚球线附近协防，亚当斯#12在篮下护框）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右翼三分线外持球，身体微侧，准备出手"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京，罚球线右侧高位，面向#16，双臂张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，右底角三分线内一步，面向弧顶观察"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，后场中线附近向己方半场移动，未参与当前进攻"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，篮下左侧卡位，背对申京#28"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，篮下右侧站位，双手举高准备封盖"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左翼三分线外空切路线启动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#7杜兰特与左翼#25形成两侧拉开空间；罚球线区域申京#28被牵制",
+   "gravity_hint": "申京#28在肘区吸引两人注意（#32与#12均朝其方向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #16在右翼面对HOU #28单防，无掩护，准备干拔三分；HOU内线双人协防护框",
+  "alternatives": [
+   {
+    "option": "pass to左翼#25切入",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给低位#32",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），阵型已落位，无挡拆发起迹象，属典型单打场景",
+  "counterfactual": "若申京#28提前换防至#16，则#25将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

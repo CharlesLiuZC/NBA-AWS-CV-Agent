@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000963.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 24,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间24秒；回放横幅标注‘独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（球在篮下附近，马绍尔13号刚完成出手/落地，无明确持球人，但进攻方为DAL，球权未转换）",
+ "formation": "offense: low_post_set（三名DAL球员围篮下，13号刚出手/落地，25号与7号卡位）；defense: man（HOU球员一对一盯防，1号退至三分线外，28号未见）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框/落地跟进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，位于篮下中央，刚完成投篮动作，双臂张开，脚未离地"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，右侧篮下，左手搭在HOU球员肩上卡位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号（鲍威尔？号码模糊但位置匹配），左肘区，面向篮筐观察"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号克里斯蒂，弧顶后撤步，双手叉腰观望"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣1号阿门·汤普森，左侧45度三分线外，双手叉腰站立"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣未辨识号码球员，篮下左侧，背对镜头，与DAL 25号对抗"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 1号无人紧逼；篮下拥挤",
+   "gravity_hint": "DAL 13号吸引两人协防（25号+7号）",
+   "contest": "contested"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_13",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL 13号在篮下接球后中距离出手（或假投真传），球已离手，HOU球员起跳封盖未果，25号卡位准备抢板",
+  "alternatives": [
+   {
+    "option": "fake shot & pass to wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "13号身体前倾、手臂伸展呈投篮结束姿态，但球未见入网且篮网未动，结合25号提前卡位，更可能是中距离出手被干扰",
+  "counterfactual": "若13号选择分球右翼空位HOU 1号，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

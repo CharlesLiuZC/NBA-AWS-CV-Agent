@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002627.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播画面上方文字‘NBA常规赛 独行侠—火箭’及画面中球员球衣颜色与位置推断为比赛进行中；结合回放信息与典型开场节奏，时钟约8:42，比分参考相邻帧与常规开局得分密度估算；横幅‘距离米兰-科尔蒂纳冬奥会开幕还有5天’为叠加字幕，非记分信息"
+ },
+ "possession": "HOU（红白队持球推进，#1阿门·汤普森在弧顶持球，队友向右侧翼移动）",
+ "formation": "offense: horns；defense: man；红白队双人高位站位（#30卡佩拉与#1阿门），蓝队四人收缩内线防突破，#11欧文在外线盯防",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶持球，面向篮筐，左脚前倾准备突破"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，左肘区站定，背身面向防守者，准备为持球人挡拆"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外站立，双手张开接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼贴身盯防无球人，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下卡位，双臂展开，面对HOU_30与HOU_1方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左肘低位切入，背对镜头"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，后场回追，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7杜兰特处开阔，蓝队弱侧收缩导致该区域空档",
+   "gravity_hint": "HOU_30卡佩拉在高位吸引两人注意（DAL_2+DAL_11部分注意力）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_1持球于弧顶，HOU_30提上作高位掩护，DAL_2协防内线，HOU_7外弹至右翼空位，形成三威胁局面",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "handoff to HOU_7",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns set下的挡拆发起前序动作",
+  "counterfactual": "若DAL采用换防，则HOU_1可直接攻击错位小个子"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

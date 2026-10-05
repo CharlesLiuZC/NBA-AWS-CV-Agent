@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001240.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 7,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15 - DAL 8，第1节剩余5:22，进攻时间7秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#7鲍威尔持球于右翼，面向弧顶，准备组织）",
+ "formation": "offense: horns；defense: man；双方在前场半场落位，HOU三人在罚球线附近形成Horns站位，DAL外线两人盯人、内线协防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，未持球，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区左侧，背身顶防DAL#25，被双人夹击倾向明显"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在油漆区右侧，贴身防守HOU#28，手臂上举干扰"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）在右翼持球，面对HOU#10（贾巴里·史密斯）单防，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在右翼紧贴DAL#7，重心压低，手干扰持球手"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在弧顶空切路线中，面向篮筐移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左底角回撤，背对镜头，尚未完全落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#17伊森）在左翼为HOU#7做无球掩护"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4背对镜头站在中圈后方，未入players主列表但可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#1弧顶空位，左翼有短暂开阔；DAL右翼持球侧空间压缩",
+   "gravity_hint": "HOU#28在内线吸引DAL#25+潜在协防者，形成双人注意力焦点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_7",
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL执行Horns站位破局：鲍威尔右翼持球，申京低位卡位吸引双人注意，贾巴里·史密斯单防施压，弧顶阿门空切待命",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（HOU#10为HOU#7掩护）",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation（DAL_7单打）",
+    "probability": 0.6
+   }
+  ],
+  "why": "Horns站位已成型（两名高位球员），持球人未启动挡拆，更倾向观察后单打或转移",
+  "counterfactual": "若HOU#1提前外弹接应，则可能触发三分空位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

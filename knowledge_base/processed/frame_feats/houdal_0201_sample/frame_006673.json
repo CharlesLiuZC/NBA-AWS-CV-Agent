@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006673.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:58",
+  "shot_clock": 18,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 78 - HOU 84，第3节剩余1:58，进攻时间18秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球在罚球线附近被包夹，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set（申京低位要球后接球受压）；defense: switch_heavy（两名DAL球员协防内线，31号博格丹诺维奇外线盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣28号申京（红白配色，号码清晰），位于油漆区中央，双手持球被两名DAL球员围堵"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣31号博格丹诺维奇（号码清晰），站在右侧肘区高位，面向申京准备轮转"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格（号码清晰），紧贴申京左侧，双臂张开封堵投篮路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特（号码清晰），位于左翼三分线外，举手要球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯（号码可见），站在弧顶偏左，面向篮下观察局势"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿（号码清晰），站右底角，背对镜头但球衣颜色与位置可辨"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣球员（号码模糊，疑似1号阿门·汤普森），从后场向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼7号杜兰特空位明显，右底角25号华盛顿亦未被紧逼",
+   "gravity_hint": "HOU_28申京吸走两人防守（32+另一DAL球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后遭遇双人包夹，尚未出球，形成强对抗持球僵局",
+  "alternatives": [
+   {
+    "option": "申京分球左翼7号杜兰特三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "申京强行转身小勾手",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京处于油漆区核心位置且被双人围堵，符合挡拆后顺下接球受压典型场景；左翼7号空位构成天然空间出口",
+  "counterfactual": "若申京提前出球给左翼7号，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

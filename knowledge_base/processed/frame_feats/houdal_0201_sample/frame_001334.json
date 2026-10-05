@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001334.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:13",
+  "shot_clock": 14,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示HOU 15，DAL 11，第一节5:13，进攻时间14秒；顶部CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球突破右路）",
+ "formation": "offense: motion；defense: man，HOU持球人右翼突破，两名DAL球员协防包夹，其余球员站位分散形成弱侧牵制",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京持球从右翼突破，面对DAL21号防守者贴身压迫"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德在罚球线附近协防申京突破路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔站在弧顶观察，未参与当前防守"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣20号（非标准号码表，疑似误标；实际应为阿门·汤普森#1或贾巴里·史密斯#10，但画面中可见白20号站立左底角，球衣清晰）——按画面填HOU_20，红白配色，位置左底角待接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在高位肘区卡位，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣17号伊森在后场回追，位于三分线外"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔在左翼移动，远离球权区域"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_20与弧顶DAL_7之间有开阔空间",
+   "gravity_hint": "HOU_28持球吸引DAL_21+另一名蓝衣球员（疑似DAL_2）双人收缩",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球单打，加福德协防形成局部2v1，进攻未终结",
+  "alternatives": [
+   {
+    "option": "传球左底角HOU_20空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人突破受阻，弱侧HOU_20处于开放区域但未被及时传导",
+  "counterfactual": "若申京提前分球至左底角，HOU_20可获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

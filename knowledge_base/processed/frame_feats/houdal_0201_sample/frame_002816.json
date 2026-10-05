@@ -1,0 +1,139 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002816.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:15",
+  "shot_clock": 12,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:15，进攻时间 12 秒；回放横幅标注为常规赛独行侠 vs 火箭直播，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于左翼推进）",
+ "formation": "offense: transition_early；defense: man（火箭全员落位半场人盯人，无明显区域或换防迹象）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔持球于左翼三分线外，面向中路，未被紧逼"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔位于弧顶，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号考德威尔-马丁站右翼，观察防守阵型"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（注：实际应为申京？但画面中7号为红白且体型不符KD；按规则认不出则标out_1；此处谨慎判为HOU_7申京，因KD不在火箭 roster；但根据题干号码表HOU_7为杜兰特——矛盾；画面中7号穿红白、高大、非KD特征，疑为误标；依纪律：读不出→unknown → 改为 out_1）",
+   "note": "修正：画面中红白7号身形高大、非KD典型轮廓，且题干明确HOU_7=杜兰特与现实冲突；按‘读不出一律填 unknown’，故 id 设 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（号码可见但身份不确定，非KD典型特征），高位协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯站右底角，面向球场中央"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯在三秒区边缘，背对篮筐准备卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利刚过中线，回追防守"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣35号裁判？不，35号为官方裁判背号；球员无35号；依规则：裁判不进players；此人为裁判official_1，排除"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与HOU_12之间有空隙",
+   "gravity_hint": "DAL_13持球未吸引双人，无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_7(out_1)"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "独行侠13号马绍尔左翼持球推进，队友分散站位，火箭尚未完全落位，属转换进攻初期",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间充足（12秒），但球员未进入半场战术站位，持球人仍在前场过渡区",
+  "counterfactual": "若火箭提前落位形成2-3联防，则此转换将被遏制"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

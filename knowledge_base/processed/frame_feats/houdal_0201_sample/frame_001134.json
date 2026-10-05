@@ -1,0 +1,65 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001134.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:12",
+  "shot_clock": 24,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13 分、DAL 8 分，第一节剩余 6:12，进攻时限 24 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（球员身着红白球衣面向右侧推进方向，无球但处于前场进攻侧）",
+ "formation": "offense: transition_early；defense: man（画面中仅见一名HOU球员，背景模糊但可见对方防守人影贴近，符合快攻初期一对一跟进）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特），面部清晰，位于前场顶部区域，嘴微张似呼喊，无持球，正向右侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔（因镜头聚焦左侧，右侧未显但推断过渡期空间存在）|unknown",
+   "gravity_hint": "HOU_7 吸引注意但未被双人包夹 | unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号在快攻初期无球切入前场顶部，球队刚完成防守转换开始推进",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示比赛进行中且进攻时限满格，球员动态呈前场移动而非站位，符合transition特征",
+  "counterfactual": "若球权在DAL，则应为退防阵型，但HOU球员朝进攻方向移动且比分领先，故非DAL控球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

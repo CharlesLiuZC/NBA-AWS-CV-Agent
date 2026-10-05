@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001961.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "2nd",
+  "game_clock": "4:02",
+  "shot_clock": 4,
+  "score": "HOU 43-47 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红HOU 43，右蓝DAL 47；底部横幅显示LAL 105 @ BOS 126为另一场回放信息，非本场实时比分"
+ },
+ "possession": "HOU（#30持球突破向篮下）",
+ "formation": "offense: transition_early；defense: switch_heavy（红队30号突入时蓝队25号与10号协防换防）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉持球突破至罚球线内一步，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿从右侧补防卡佩拉，手臂张开施压"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（应为克里斯蒂，但号码匹配DAL_10）在篮下准备封盖，屈膝起跳姿态"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森站在左侧肘区观察，未被贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于左翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格在后场回追，背对镜头"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（疑似，因号码与常见不符；实际画面中该位置为#7但HOU无7号常规球员，置信低）站右翼，姿态待命"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "sideline",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯（头带+白袜）在左侧边线附近做无球掩护动作"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼申京（#28）与右翼#7区域开阔，但持球人未传球",
+   "gravity_hint": "HOU_30吸引双人包夹（DAL_10与DAL_25）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_30",
+   "DAL_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30持球从右路快攻突入，遭遇DAL双人协防，尚未出手",
+  "alternatives": [
+   {
+    "option": "分球左翼申京三分",
+    "probability": 0.4
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充足（4秒），但防守已到位形成夹击，持球人选择强突而非分球",
+  "counterfactual": "若申京提前外切至底角，则空间更优，可出空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

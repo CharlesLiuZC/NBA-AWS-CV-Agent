@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006582.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:44",
+  "shot_clock": 15,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 ESPN 转播信息：DAL 76 HOU 84，第3节剩余2:44，进攻时间15秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#9持球于左翼向弧顶推进，红衣#7在右底角站位未参与当前进攻）",
+ "formation": "offense: transition_early（快攻转换初期，DAL从后场推至前场三分线外组织）；defense: man（HOU全员盯人，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔），左翼持球面向弧顶，身体前倾准备传球或突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7（杜兰特），右底角站立观察，未被紧贴防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇），弧顶右侧肘区接应位置，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白配色球衣#28（申京），位于油漆区中央偏左，背对镜头，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔？但已列#9，此处疑为#13考德威尔-马丁或误判；实际可见另一蓝衣#13在弧顶做无球掩护动作）——修正：根据号码与身形，更可能为#16考德威尔-马丁（深蓝#16）在顶弧设掩护，暂标out_1谨慎处理；但画面中清晰可见蓝衣#13（马绍尔）在左45度高位，正为#9做无球掩护，故确认为DAL_13"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯），左肘低位侧身盯防DAL_13，手臂干扰传球路线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），右翼空切路径中，尚未接球"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，右翼DAL_2有空档",
+   "gravity_hint": "DAL_9持球吸引HOU_10与HOU_28部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_9",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_9"
+  ],
+  "actual_action": "DAL_9左翼持球推进，DAL_13上提掩护，HOU_10上前延误，HOU_28内线协防，进攻尚未进入落位阶段",
+  "alternatives": [
+   {
+    "option": "isolation_on_left_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_initiation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，队友尚未完成落位，属于转换进攻早期阶段，非战术设定起手",
+  "counterfactual": "若HOU_7提前向罚球线移动，则右翼空间压缩，DAL_2切入受阻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

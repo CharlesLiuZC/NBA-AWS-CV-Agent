@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007076.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "31.9",
+  "shot_clock": 10,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 31.9 秒，进攻时间 10 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白衣2人高位站位（#1与#10），蓝衣#13马绍尔与#31在底角协防，内线#2莱夫利沉退护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，持球于右侧高位肘区，面对DAL#13马绍尔防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左侧高位站位，身体微侧向篮筐，疑似为#1做无球掩护"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，贴身防守HOU#1，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，位于左翼45度，面向球场中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，站在三秒区中线位置，双臂展开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于右底角三分线外，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#5范弗里特），位于弧顶后撤步位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#28与左翼DAL#31之间有开阔空间",
+   "gravity_hint": "HOU#1持球吸引DAL#13+潜在协防者（#2）形成局部2v1压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在 horns 阵型下持球观察，HOU#10做高位掩护意图启动挡拆或分球至底角",
+  "alternatives": [
+   {
+    "option": "HOU#1突分至右底角HOU#28三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU#1与HOU#10挡拆后中距离出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+防守人贴身但内线沉退，符合horns战术典型触发条件",
+  "counterfactual": "若DAL采用换防而非drop，则HOU#10顺下将获得空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000920.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 16,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间16秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员在前场持球/组织，背对镜头者为#1阿门·汤普森，前方可见#28申京侧身面向篮筐）",
+ "formation": "offense: horns；defense: man（两名HOU球员在弧顶附近站位呈horns结构，DAL防守人贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号1（阿门·汤普森），背对镜头位于弧顶偏右，持球待发"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号28（申京），左肘高位侧身面向篮筐，被DAL防守人贴近"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背号32（弗拉格），贴防HOU_28于左肘高位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣模糊可见，位于左翼，未清晰辨识号码"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣部分可见，右翼位置，疑似#10贾巴里·史密斯"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_2处于空位",
+   "gravity_hint": "HOU_28吸引双人注意（DAL_32+另一人影）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1在弧顶持球，HOU_28于左肘高位要位，DAL_32紧贴防守，形成horns战术初始站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "两名HOU球员在罚球线两侧站位，符合horns标准起手式，尚未触发掩护动作",
+  "counterfactual": "若HOU_28下顺而非外弹，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

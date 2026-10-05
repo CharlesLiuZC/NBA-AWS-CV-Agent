@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008693.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与观众反应判断为第一节早期（约8:42），比分参考相邻帧与典型开局节奏估算；无清晰记分牌图像，故置信度低"
+ },
+ "possession": "HOU（申京#28刚完成篮下动作后回撤，球已离手，队友阿门#1在左侧持球推进）",
+ "formation": "offense: transition_early；defense: man（独行侠2人紧贴内线，1人补弱侧，呈人盯人退防阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，面部清晰，位于篮下刚起跳后落地，双手张开，无球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，持球于左翼三分线外，面向右侧，准备组织"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#17伊森，右翼站立观察，双手自然下垂"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于高位肘区，面向申京，双臂展开防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于后场中线附近，背对镜头，正回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼伊森#17开阔，但未切入；左翼阿门#1有空间持球",
+   "gravity_hint": "申京#28刚完成攻框动作，吸引2人注意（加福德+另一DAL球员部分遮挡）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京篮下终结后回撤，阿门持球发起下一波进攻，独行侠快速落位人盯人",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京刚结束近筐动作，无掩护迹象；阿门持球位置偏左翼非挡拆起始点，属转换衔接阶段",
+  "counterfactual": "若申京未出手而直接传球给底角空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001558.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:21",
+  "shot_clock": 21,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 18 - HOU 19，1st节，3:21，shot clock 21；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号持球突破向篮下，进攻方向指向左侧底角）",
+ "formation": "offense: motion / low_post_set；defense: man with switch_heavy tendency（多名防守人收缩内线，1号突破时2名DAL球员协防包夹）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）持球强突篮下，左脚起跳，身体前倾，面对两名DAL防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）正面贴身封堵HOU_1，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防补位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）从弱侧快速滑步至罚球线附近，准备封盖或抢断"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京）位于右侧45度，面向篮筐，准备接应或卡位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）在弧顶回撤，双手举高，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号码可见球员（疑似#10贾巴里·史密斯）站在左底角三分线外，未被盯防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣远端球员（背对镜头，疑似#7鲍威尔）正从后场向前场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，out_1无人盯防；右侧翼HOU_28有空位但非直接出球点",
+   "gravity_hint": "HOU_1持球突破吸引2名DAL球员包夹，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1持球从右侧45度突破至罚球线内一步，遭遇DAL_32正面封堵与DAL_2弱侧协防，准备对抗上篮或分球",
+  "alternatives": [
+   {
+    "option": "急停跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "分球至左底角out_1三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入三秒区且防守收缩明显，突破路径受阻但弱侧空间存在，符合isolation中制造分球机会的典型模式",
+  "counterfactual": "若DAL_2延迟协防0.3秒，则HOU_1可直接上篮得手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009734.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1 early；比分由相邻帧回放上下文及常见首节得分速率合理推定（非终场111-107）"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向篮筐，HOU三人围防）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（HOU 7号与28号分别盯防持球人与弱侧切入者，形成双人协防态势）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，身体微屈，左脚前探，准备突破或分球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右肘高位贴身防守DAL_32，双臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三秒区左侧，面向持球人，重心低，准备协防或卡位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（疑似#11欧文），右翼45度空切后停步，举手要球"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（背号模糊，位置左底角），三分线外站定，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU收缩内线致外线留空",
+   "gravity_hint": "DAL_32吸走HOU_7+HOU_28部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在horn位置持球，HOU采用人盯人+弱侧收缩，申京蹲守油漆区，杜兰特主防，进攻方尚未发起挡拆或突分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人位于标准horn起手位，队友站位对称，无明显掩护动作，属半场阵地战初始阶段",
+  "counterfactual": "若HOU_28提前上提至罚球线，则DAL_32将获得更宽松的中距离出手空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

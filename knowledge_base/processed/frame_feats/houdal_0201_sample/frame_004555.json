@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004555.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "18.5",
+  "shot_clock": "unknown",
+  "score": "HOU 56-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 56，DAL 51，第二节剩余18.5秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（红白球衣#30持球于右侧低位，面向篮筐，正被DAL#2防守）",
+ "formation": "offense: low_post_set；defense: man（HOU#30背身单打，DAL#2贴身防，HOU#7在罚球线附近无球，DAL#13协防弱侧）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在右侧油漆区背身持球，面对DAL#2防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）贴身防守HOU#30，双手张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线右侧高位，观察局势"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在左侧肘区偏下位置，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左翼快速回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右底角空位站位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）从后场向中场奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL#32开阔，HOU#7高位有接应空间",
+   "gravity_hint": "HOU#30持球吸引DAL#2+潜在协防，但当前仅一人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU#30背身单打DAL#2，尚未出手，处于试探阶段",
+  "alternatives": [
+   {
+    "option": "HOU#30转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#30传球给HOU#7中距离",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU#30强打上篮",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人在油漆区背身，防守人单防未包夹，进攻节奏沉稳属阵地战单打",
+  "counterfactual": "若DAL#13提前绕前，则HOU#30将被迫分球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

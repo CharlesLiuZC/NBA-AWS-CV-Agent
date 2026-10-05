@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005459.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 24,
+  "score": "HOU 67-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 67 - DAL 57，第三节 8:55，24秒进攻时间；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#28持球推进至右侧三分线内）",
+ "formation": "offense: transition_early；defense: man（HOU持球人右侧推进，DAL#32贴身防守，其余球员尚未落位形成阵地）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）持球于右侧翼，面向篮筐，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）紧贴HOU_28，双臂张开施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森）从左侧向罚球线内移动，未被盯防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背对镜头，疑似#11欧文）位于高位肘区回撤"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判位于弧顶偏左，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与高位开阔，HOU_out_1顺下形成弱侧空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_32单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球从右翼发起快攻过渡，DAL_32一对一紧逼，其余球员尚在回追落位",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），持球人未进入半场阵地，队友尚未形成掩护或站位，属典型early transition",
+  "counterfactual": "若HOU_28选择急停跳投而非继续运球，则可能转为isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

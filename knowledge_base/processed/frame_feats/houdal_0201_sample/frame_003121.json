@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003121.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:41",
+  "shot_clock": 14,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 '7:41' 和 '1'（节次），但比分未清晰可见；画面为直播实况，非回放横幅内容（横幅为网球广告）"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球于左翼，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队1号与10号在弧顶形成双人高位站位，蓝队31号、7号、22号贴身盯防，28号申京在罚球线附近无球接应",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼持球，面对DAL_31防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶站位，面向持球人，双手张开准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，背对镜头，疑似卡位或准备顺下"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，篮下蹲位，双臂张开，盯防HOU_28方向"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，紧贴HOU_1左侧，右手干扰持球手"
+  },
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#22（非标准号码表，疑似误标；实际为DAL #2莱夫利？但球衣数字模糊，暂标out_1），右翼回撤，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#？（号码不可辨），位于左肘低位，背身挡拆姿态，疑似为HOU_1掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_22（#10？）未被紧逼；左翼拥挤",
+   "gravity_hint": "HOU_1持球吸引DAL_31+潜在协防者，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在左翼持球面对DAL_31单防，申京在高位策应，尚未发起突破或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于高位单打位置，队友站位呈Horns结构，无明显掩护动作启动，属典型Isolation起手",
+  "counterfactual": "若HOU_10提前下顺，则可能转为Pick-and-Roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

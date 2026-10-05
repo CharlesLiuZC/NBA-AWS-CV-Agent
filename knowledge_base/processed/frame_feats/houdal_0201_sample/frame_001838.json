@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001838.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:34",
+  "shot_clock": 13,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，第一节剩余 1:34，进攻时间 13 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 10号在弧顶持球，5号与17号分别位于两侧高位形成horns站位；DAL 31号与另一蓝衣球员贴身盯防，其余防守人呈人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，弧顶持球，右手控球，身体微前倾，视野朝左翼"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣5号阿门·汤普森，左肘高位，举手要球，面向10号"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，右肘高位，侧身观察，准备切入"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣31号博格丹诺维奇，左翼贴防HOU 5号，手臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，右翼盯防HOU 17号，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣28号申京，低位背身卡位，面对DAL 2号莱夫利（蓝衣2号可见于篮下）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，篮下顶申京，双手高举"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森？——更正：1号为范弗里特（但画面中右底角白衣1号疑似范弗里特，号码清晰），右底角空位站立，未接球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，后场左侧退防，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，左翼HOU_5被紧逼但有突破空间",
+   "gravity_hint": "HOU_28在内线吸引DAL_2与潜在协防，形成内线引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 10号弧顶持球，Horns站位启动，申京低位卡位吸引防守，1号右底角空位待命，可能传切或突分",
+  "alternatives": [
+   {
+    "option": "10号直接干拔三分",
+    "probability": 0.3
+   },
+   {
+    "option": "10号向右突分至1号底角三分",
+    "probability": 0.5
+   }
+  ],
+  "why": "Horns阵型下双高位牵制+内线强点制造错位，防守人未收缩，底角空间充足",
+  "counterfactual": "若DAL提前换防或包夹10号，则HOU 5号可顺下接应"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

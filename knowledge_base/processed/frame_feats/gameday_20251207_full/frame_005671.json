@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005671.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:27",
+  "shot_clock": 18,
+  "score": "HOU 42-36 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 42（红底白字）、DAL 36（蓝底白字），右下角横幅为另一场 IND vs CHI 比分，属回放叠加信息，不计入当前比分；比赛进行中，非回放帧"
+ },
+ "possession": "HOU（红衣#0持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方球员一对一跟随，无明显区域联防或换防堆叠）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂）持球位于左翼三分线外，面向篮筐，准备突破或分球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左肘高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区低位卡位，被DAL #13贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）紧贴HOU #28申京，护框姿态"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）位于右肘低位，回追防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑似P.J.华盛顿误标？实际应为#25，但画面中穿30号红衣为HOU球员；此处修正：蓝衣#30不可见；更正为DAL_out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（背对镜头）位于弧顶，快速回位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）刚过半场，向己方篮下移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于左底角，观察持球人动向"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #10与#7形成弱侧牵制点",
+   "gravity_hint": "HOU #28申京在内线吸引DAL #13单人强贴，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_0",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #0持球从左翼发起快攻过渡，申京顺下吸引防守，队友拉开空间等待分球",
+  "alternatives": [
+   {
+    "option": "HOU #0突分至右翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU #28要位后接球强打",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（18秒），持球人未急停，全队处于动态跑位，符合early transition特征",
+  "counterfactual": "若DAL提前落位成2-3联防，则HOU外线空间将被压缩，被迫传导至底角"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

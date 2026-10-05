@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007853.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:15",
+  "shot_clock": 7,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 83，第4节 8:15，进攻时间7秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员持球突破至罚球线附近，推进方向朝篮筐）",
+ "formation": "offense: motion；defense: man with switch_heavy tendency（多名防守人贴身轮转，1名DAL球员倒地未参与当前防守）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京持球于罚球线内一步，面对DAL蓝衣#0防守，左脚前跨准备转身"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂贴身防守HOU_28，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格位于右肘高位，面向持球人，准备协防或抢断"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在右侧45度三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员坐于左底角地板（疑似刚倒地），未参与当前攻防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员从后场快步前插，位于中线附近"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔在左腰位卡住HOU无号球员，背身顶防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在右翼开阔，无人紧贴；左底角DAL倒地球员造成局部空档",
+   "gravity_hint": "HOU_28持球吸引DAL_0与DAL_32双重注意，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在罚球线内持球单打DAL_0，DAL_32补防形成弱侧协防压力，HOU_7外弹待接应",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "无明显掩护人移动轨迹，持球人独立运球突破起手，属典型isolation启动阶段",
+  "counterfactual": "若DAL_32延迟协防，则HOU_28可直接中距离出手或分球HOU_7空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

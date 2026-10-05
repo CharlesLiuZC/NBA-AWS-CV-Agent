@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002537.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:10",
+  "shot_clock": 13,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 28，第二节 11:10，进攻时间 13 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（白球衣7号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白7在弧顶持球，30号与另一白衫球员在罚球线两侧形成horns站位；蓝衫32号与8号分别盯防，内线蓝21号沉退护框",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）弧顶持球，面向篮筐，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）右肘高位站位，面向持球人，准备顺下或外弹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区左侧卡位，背对篮筐，被蓝21号贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左肘低位协防，手臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特）右翼回撤，面向持球人，保持距离"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）油漆区右侧护框，双臂展开，紧盯申京"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）左翼空切中，未持球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_30与out_1构成弱侧空间点",
+   "gravity_hint": "HOU_7持球吸引DAL_32与DAL_8注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_30",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_30",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶持球观察，HOU_30高位策应，DAL采用人盯人+内线沉退防守，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_7持球时间充足（13秒），HOU_30站位符合horns掩护起手式，但尚未发生身体接触",
+  "counterfactual": "若HOU_30提前上提掩护，则可能触发挡拆并迫使DAL换防或收缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

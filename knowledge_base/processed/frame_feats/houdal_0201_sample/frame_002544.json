@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002544.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:07",
+  "shot_clock": 9,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 28，第二节 11:07，进攻时间 9 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "DAL（蓝衣球员在右侧低位持球，面向篮筐，队友在弧顶与左侧翼接应，推进方向朝左）",
+ "formation": "offense: low_post_set；defense: man（HOU 30号卡佩拉在篮下顶防，7号杜兰特外线盯人，13号马绍尔协防弱侧）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信），站在三分线顶弧，面向持球人，未贴身防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉（置信），在篮下紧贴DAL持球人，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（置信），站在右侧45度，观察内线局势，未完全失位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（置信），在右侧低位背身持球，被HOU 30号贴身防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#11欧文），位于左侧翼，面向篮筐准备接应"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，位置左底角后退），正从后场向半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧翼开阔，HOU 7号未被牵制；右侧低位拥挤",
+   "gravity_hint": "DAL 32号吸走HOU 30号+潜在协防，形成2v1局部压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号在右侧低位背身要球后持球单打，HOU 30号贴身顶防，7号在顶弧观望，13号弱侧协防未失位",
+  "alternatives": [
+   {
+    "option": "传球至左侧翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "转身跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人已深入低位且有身体对抗，出手空间受限，但队友弱侧有空档未及时转移",
+  "counterfactual": "若HOU 7号提前向底角压缩，可迫使DAL 32号出球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

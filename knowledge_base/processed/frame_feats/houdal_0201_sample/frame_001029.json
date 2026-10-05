@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001029.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:59",
+  "shot_clock": 12,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 6 分、DAL 8 分，第一节剩余 6:59，进攻时限 12 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球于右翼，向左突破方向）",
+ "formation": "offense: motion；defense: man，独行侠右侧三人轮转协防，火箭内线双人站位护框",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（号码清晰），右翼持球突破，面对HOU#17伊森贴身防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森（号码清晰），右翼紧贴DAL#13，身体前倾施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（号码清晰），站在罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），高位肘区空切路线启动，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码清晰），弧顶回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（号码清晰），左翼45度空位站位，等待转移"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊（疑似#10贾巴里·史密斯），低位卡位，背对篮筐"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号不可辨（疑似#25华盛顿），后场回追中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU#1与DAL#2形成弱侧空间点",
+   "gravity_hint": "DAL#13持球吸引HOU#17+潜在协防申京，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL#13马绍尔右翼单打HOU#17伊森，申京在油漆区准备协防，尚未形成传球或出手",
+  "alternatives": [
+   {
+    "option": "传左翼DAL#2空切",
+    "probability": 0.3
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于强侧单打位置，防守人贴身，无明显掩护配合迹象，属典型单打起手阶段",
+  "counterfactual": "若申京提前上抢，则可能迫使马绍尔提前出球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

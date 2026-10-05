@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002355.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，1st 节剩余 10.5 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（球员#1阿门·汤普森站中线附近无球，HOU控球权待发球；右侧#10贾巴里·史密斯持球准备接发）",
+ "formation": "offense: transition_early；defense: man（双方球员分散站位，无明显战术阵型，处于死球后发球前过渡阶段）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，卷发，站立于三分线弧顶偏左，双手自然下垂，面向右侧"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球准备",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，背对镜头侧身站立于右翼，右手持球，左臂微抬"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#6（实为马绍尔穿13号，但画面中号码模糊仅见6，按可见数字标DAL_6），右翼贴防HOU_10，手臂张开"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未清晰号码球员（疑似#2莱夫利或#21加福德），站在高位肘区，面向篮筐"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰黑条纹上衣，站立于左侧边线内，手插裤袋，注视场上",
+   "zone_raw": "left_elbow_low"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_1在顶弧形成空间点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_6"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "死球后HOU准备边线发球，#10接球，#1在顶弧牵制，防守方单人盯防无协防",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "记分牌显示比赛仍在进行且有剩余时间，但无进攻动作，球员静止站位，符合死球发球前状态",
+  "counterfactual": "若HOU_1向左翼切出，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

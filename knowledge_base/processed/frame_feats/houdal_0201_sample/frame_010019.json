@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010019.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:59",
+  "shot_clock": 14,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 69 vs DAL 62，第3节剩余7:59，进攻时间14秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员个人数据，非当前比分"
+ },
+ "possession": "HOU（红白球衣17号伊森持球于左翼三分线外，正起跳投篮）",
+ "formation": "offense: motion / low_post_set（多人在罚球线区域站位，28号申京在弧顶，25号华盛顿在篮下卡位）；defense: man（独行侠球员一对一盯防，21号加福德护框）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森（号码清晰），左翼三分线外起跳投篮，右臂伸展，防守者DAL_25贴身"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（号码清晰），左翼紧贴HOU_17封盖出手"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），弧顶站立观察，未参与直接对抗"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德（号码清晰），篮下准备抢板/协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），罚球线左侧卡位，面向篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（号码清晰），右翼底角附近移动，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（号码清晰），后场向半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与弧顶HOU_28形成双空间点，左翼被压缩",
+   "gravity_hint": "HOU_17持球吸引DAL_25+潜在协防，但篮下加福德未被完全牵制",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17左翼中距离干拔，DAL_25贴身封盖，加福德篮下待命",
+  "alternatives": [
+   {
+    "option": "传球至弧顶HOU_28空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给顺下HOU_7",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余14秒，HOU选择强侧单打而非传导，因左翼空间受限且防守人贴身",
+  "counterfactual": "若HOU_28提前外弹至右底角，可拉开空间促成HOU_17更开放出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

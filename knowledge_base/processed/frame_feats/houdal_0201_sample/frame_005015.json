@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005015.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:01",
+  "shot_clock": 12,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 56，第三节剩余 10:01，进攻时间 12 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（白球衣7号持球于弧顶右侧，面向篮筐组织）",
+ "formation": "offense: horns；defense: man；白队7号在弧顶持球，25号与21号在罚球线两侧形成Horns站位，红队10号、7号、12号在弱侧轮转，蓝队32号、25号、21号贴身人盯人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）弧顶持球，面向篮筐，右脚前探，准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左翼45度位置，面向持球人，双手张开施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）罚球线左肘高位，背对篮筐，盯防内线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）罚球线右肘高位，面向篮筐，准备协防护框"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）右翼三分线外，向底角移动中"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯）已在油漆区左侧，被DAL_21与DAL_25两人夹击"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似#1阿门·汤普森）在后场左侧快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，左底角空虚",
+   "gravity_hint": "HOU_12在篮下吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_7",
+   "HOU_12",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "HOU_7持球于Horns阵型顶点，HOU_12顺下吸引双人包夹，HOU_10向右翼空位移动，准备接球三分",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_12强攻",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7假传真投三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+双人夹击内线+弱侧空位=典型空间创造战术执行中",
+  "counterfactual": "若DAL改用2-3联防，则HOU_10将更难获得空位，进攻节奏被迫降速"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

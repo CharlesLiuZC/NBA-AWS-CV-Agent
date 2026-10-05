@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006411.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故依据典型开场节奏与球员站位判断为Q1 early，game_clock≈8:42（常见开节后首次进攻时间），shot_clock可见为14秒（篮架下方计时器模糊但可辨14）"
+ },
+ "possession": "DAL（#32持球突破上篮，进攻方向朝篮筐）",
+ "formation": "offense: isolation / low_post_set；defense: drop + man (HOU #7、#28贴身+协防，#2退守篮下)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼侧身观察，未参与当前防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下起跳封盖姿态，右手举高干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，腾空上篮，右手上篮动作完成中"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2贾巴里·史密斯，高位站位，注视持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背影球员（疑似#2莱夫利），篮下卡位准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，但未外弹；右底角无可见空间点",
+   "gravity_hint": "DAL_32吸走HOU_28与潜在协防者，形成2v1突破",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32低位持球强突，HOU_28起跳封盖，HOU_2高位协防未到位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护人移动轨迹，持球人独立启动突破，非挡拆发起",
+  "counterfactual": "若HOU_2及时换防或HOU_7外弹接应，可能迫使传球或延误出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005875.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:27",
+  "shot_clock": 24,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77，DAL 64；第3节剩余6:27，进攻时间24秒；CCTV5直播横幅标注‘独行侠—火箭’，画面为实时比赛非回放"
+ },
+ "possession": "HOU（#28申京持球于弧顶准备发球）",
+ "formation": "offense: horns；defense: man（双方五人落位罚球线两侧呈Horns站位，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，面向篮筐，双脚开立准备发球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右肘高位站立，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20伊森（注：实际应为#17伊森，但画面号码模糊；按常见搭配暂标20，置信低），低位弯腰卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位盯防HOU_1，双手张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右翼弯腰准备协防，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼站立观察，面向球场中央"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（实为马绍尔穿13号，但画面中该球员背号模糊似10），后场左侧站立"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_20在油漆区吸引注意但未被包夹",
+   "gravity_hint": "HOU_28持球形成引力点，DAL_32与DAL_25向其靠拢趋势明显",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在弧顶持球等待进攻计时启动，双方完成落位，属死球后重新发球阶段",
+  "alternatives": [
+   {
+    "option": "horns_set_with_screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间重置为24秒，持球人未移动，其余球员静止站位，符合死球后发球前的战术布置起始态",
+  "counterfactual": "若申京快速传给右翼空位，则可能触发early_offense三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000131.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:15",
+  "shot_clock": 22,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节 11:15，22秒进攻时间；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（独行侠三人退防，一人盯人，一人协补，一人回追）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）持球于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）位于弧顶偏左高位，面向持球人，未被紧贴"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）从后场回追至左翼，背对镜头，号码清晰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）在罚球线内一步位置，面向持球人，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）位于右底角附近，侧身回追，尚未落位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_28在高位形成牵制点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_1持球右翼推进，DAL_21提前协防中路，其余独行侠球员退防未完全落位",
+  "alternatives": [
+   {
+    "option": "HOU_1突分给HOU_28高位接应",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_1直接干拔三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人处于开放空间且防守阵型未完成，属典型early transition阶段",
+  "counterfactual": "若DAL_21延迟协防，则HOU_1可轻松突破至罚球线"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

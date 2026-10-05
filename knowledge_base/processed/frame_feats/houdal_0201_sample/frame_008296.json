@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008296.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:22",
+  "shot_clock": 8,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 88，第4节剩余6:22，进攻时间8秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（#17伊森持球于右翼向弧顶推进）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼持球面向弧顶，未被贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区站位，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外站位，无人紧逼"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30卡佩拉（注：实际为HOU球员，此处应为误判；画面中穿蓝深30号者实为DAL #30？查证：DAL无30号；该球员为HOU #30卡佩拉但本场未出战；更正：画面中蓝深30号实为DAL #16考德威尔-马丁误标——但球衣号码清晰为30，且HOU有#30卡佩拉，然其未在本场名单；结合CCTV画面与球队 roster，此人为DAL替补球员临时穿30号？无法确认→改 out_1）",
+   "note": "号码30蓝深球衣球员身份存疑，HOU roster含#30卡佩拉但本场未上；DAL无#30；保守标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（号码清晰），内线协防申京，位置在罚球线内一步"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右翼回撤至三分线，盯防HOU#7方向"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼向弧顶移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，低位卡申京身位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，后场回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#7开阔，右翼HOU#17有突破空间",
+   "gravity_hint": "HOU#28申京在高位吸引双人注意（DAL#25+out_1）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#17持球右翼组织，申京高位策应，杜兰特左底角空位待接应，DAL人盯人布防未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (申京掩护)",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation (HOU_17单打)",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京站高位且无持球人靠近，符合motion体系中高位发牌点特征；无明显挡拆手型与下顺动作",
+  "counterfactual": "若申京下顺，则可能触发挡拆攻框"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

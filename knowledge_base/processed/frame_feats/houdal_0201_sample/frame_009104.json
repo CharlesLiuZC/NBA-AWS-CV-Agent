@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009104.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:31",
+  "shot_clock": 16,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 vs DAL 76，第三节剩余 2:31，进攻时间 16 秒；回放横幅显示弗拉格数据（非当前比分）"
+ },
+ "possession": "DAL（#32 弗拉格持球于右翼，准备发起进攻）",
+ "formation": "offense: horns；defense: man。独行侠在弧顶双人高位站位（#32、#7），火箭四人落位防守，申京（#28）在罚球线附近协防，亚当斯（#12）持球于左肘区准备接应。",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，右翼持球，面对 HOU #7 防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，左肘高位贴身盯防 DAL_32，双手张开"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #7 鲍威尔，弧顶空切向左翼，与 #32 形成 horn 站位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，站在三秒区左侧，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #12 亚当斯，左肘低位接应位置，背身面向篮筐"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #30 卡佩拉，左翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #9（非标准号码表，疑似误标或临时号；实际为克里斯蒂 #0？但画面清晰为 #9 蓝深球衣），右底角空位等待传球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 #9 开阔，左翼 HOU_30 未紧贴；罚球线区域申京与亚当斯形成对位空隙",
+   "gravity_hint": "DAL_32 持球吸引 HOU_7 主防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7",
+   "DAL_12"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格右翼持球，鲍威尔弧顶牵制，亚当斯低位接应，申京协防护框，属典型 horns 进攻阵型起手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_12 screen for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on DAL_32",
+    "probability": 0.35
+   }
+  ],
+  "why": "双高位站位+低位策应者符合 horns 结构，无明显掩护动作发生，但具备快速转为挡拆条件",
+  "counterfactual": "若 HOU_28 提前上提夹击，则 DAL_9 将获得 wide_open three 机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

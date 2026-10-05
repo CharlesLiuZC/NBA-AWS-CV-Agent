@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004127.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:12",
+  "shot_clock": 11,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 2:12，进攻时间 11 秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（贾巴里·史密斯 #10 持球面向篮筐，位于罚球线延伸区，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #13 and #2 near paint, #0 and #25 in perimeter man) ",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，背对镜头持球于罚球线右侧高位，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，站在篮下左侧，面向持球人，双臂张开防突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，站篮下右侧，重心低，准备协防或抢板"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂，位于右侧45度三分线外，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，从左侧低位向罚球线移动，处于弱侧掩护位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，位于左侧三分线外，双手下垂回位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，申京顺下形成弱侧牵制点",
+   "gravity_hint": "HOU_10 吸引 DAL_13 和 DAL_2 双人注意，但未形成实际包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "贾巴里·史密斯在高位持球面对马绍尔单防，申京顺下试探，独行侠采用人盯人+内线沉退策略",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick to right wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人未呼叫掩护且队友未主动上前挡拆，属典型单打起手式",
+  "counterfactual": "若申京提前上提作掩护，则可能触发挡拆并迫使莱夫利换防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

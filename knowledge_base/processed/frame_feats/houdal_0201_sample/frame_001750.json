@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001750.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节 1:57，进攻时限17秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（31号球员右臂高举示意，球在篮下区域未见持球人，但HOU球员退防姿态+DAL球员站位集中于前场，结合比分与时间推断DAL刚完成进攻或正发球）",
+ "formation": "offense: transition_early（DAL球员快速落位，31号指挥，10号Williams背身站罚球线延展区）；defense: man（HOU红衣球员分散盯人，无明显联防阵型）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "指挥/发球前示意",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣31号（K. Kostas？实为独行侠31号应为非现役，但画面中为真实球员；根据号码表DAL无31号，疑为误标或临时替换；置信度低→out_1），深蓝球衣31号，右翼站立，右臂高举指向篮筐方向"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣10号Williams，背对镜头，头戴白带，站在罚球线延伸高位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防/观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，右底角站立，面向球场中央"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框/卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，位于篮下左侧，半蹲姿态，面向DAL 31号"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左翼后退中，侧身望向篮下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "俯身捡球/训练员",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰T黑裤非球员人员，俯身触地，疑似场边工作人员或训练员，非比赛球员，不计入正式阵容"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL 13号空位；HOU内线收缩致左翼压缩",
+   "gravity_hint": "DAL 10号Williams在高位形成牵制点，吸引HOU 10号贴身防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_10",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL刚完成一次进攻（可能篮板争抢后死球），31号示意发球路线，HOU球员回位布防，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "transition_defense",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌时间1:57+进攻时限17秒，但无持球人、无运球动作，且多人静止站位，符合死球后发球前状态",
+  "counterfactual": "若球仍在活球状态，DAL 31号应已接球发起挡拆而非高举手臂示意"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

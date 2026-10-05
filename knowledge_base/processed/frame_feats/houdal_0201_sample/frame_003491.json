@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003491.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 43-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 43 - DAL 41，第二节 5:30，24秒进攻时间；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#28申京持球于罚球线延伸区，准备发球）",
+ "formation": "offense: horns；defense: man；双方五人呈半场阵地站位，HOU在前场弧顶发球，DAL四人沉退形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球站立于罚球线延长线右侧，面向篮筐，准备发球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，左翼45度弯腰防守姿态，紧盯HOU_28"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位肘区左侧弯腰准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，低位肘区右侧贴身防守HOU_1"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼三分线外站位，双手下垂待命"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，右底角蹲姿观察，未参与当前对位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊球员（疑似#12亚当斯），站在篮下油漆区中央"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背号不清球员（疑似#13马绍尔），左底角站立"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与右底角DAL_0之间有开阔空间",
+   "gravity_hint": "HOU_28持球吸引DAL_7与DAL_32双人注意力，但未形成实际夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在罚球线延伸区持球等待裁判鸣哨发球，双方完成站位，属死球后重新开球阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间24秒完整重置，无运球推进或掩护动作，符合死球重置特征",
+  "counterfactual": "若HOU_28提前运球启动，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

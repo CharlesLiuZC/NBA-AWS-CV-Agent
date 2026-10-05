@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001840.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:33",
+  "shot_clock": 12,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 - DAL 22，第一节剩余 1:33，进攻时间 12 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#10在罚球线附近持球，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man；HOU以双高位站位发起半场阵地进攻，DAL四人贴身盯防，一人协防护框",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于罚球线右侧高位持球，面对DAL#16防守"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，紧贴HOU#10，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森），右翼三分线外空位站位，未被紧逼"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左翼向底角移动中，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于三秒区左侧，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森？疑为重复识别；实际应为#1（但画面中#1未清晰可见），暂按可见置信度低标为out_1；修正：画面顶部有穿#1红白球衣者正从后场推进，位置backcourt→改入：id:'HOU_1', zone:'backcourt', action:'推进'"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角回撤中，背对进攻方向"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#2右翼开阔，HOU#15左翼即将形成空位",
+   "gravity_hint": "HOU#10持球吸引DAL#16+潜在协防者（#0）两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在horns站位下持球观察，DAL执行人盯人防守，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "HOU#10突分至右翼HOU#2",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#10中距离跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于高位且时间充裕（12秒），队友站位拉开，符合horns战术起手特征",
+  "counterfactual": "若DAL换为2-3联防，则HOU#2空间将被压缩，迫使内传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

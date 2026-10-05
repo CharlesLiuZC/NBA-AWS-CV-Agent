@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004298.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:15",
+  "shot_clock": 20,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:15，进攻时间 20 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（双方五人落位，HOU 7号在顶弧持球，28号在罚球线附近策应，DAL 3号与21号分别盯防；无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于三分线顶弧持球，身体微侧，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线右侧高位接应，面向持球人，双手张开准备接球"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔）贴身防守HOU_28，右臂前伸干扰接球路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）站在三秒区左侧，面向持球人，双膝微屈准备协防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森？注：号码存疑，但球衣为HOU白底红字20号）在左翼45度空位站位，未被紧逼"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#35（裁判误标？实际为官方35号裁判，非球员；按纪律不入players，此处修正为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#11欧文）在右翼45度移动中，背对镜头，未持球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_20在左翼开阔，HOU_28高位有接球空间",
+   "gravity_hint": "HOU_7持球吸引DAL_3与DAL_21部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在顶弧持球组织Horns阵型，申京高位策应，左翼20号拉开空间，防守为一对一盯人未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_7",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人位于标准Horns起始点，两名内线球员分列两侧高位，符合Horns战术初始站位特征",
+  "counterfactual": "若DAL采用换防或提前夹击顶弧，则HOU_7将被迫出球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

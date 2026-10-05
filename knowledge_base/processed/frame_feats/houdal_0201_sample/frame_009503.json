@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009503.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:37",
+  "shot_clock": 24,
+  "score": "HOU 105-100 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 100，第4节剩余2:37，24秒进攻时限；画面为实时比赛直播（CCTV5+ESPN标识），非回放"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进，右翼向弧顶转移）",
+ "formation": "offense: horns；defense: man（独行侠双人高位掩护启动，火箭17号伊森与28号申京分别盯防外线与内线）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），右翼持球，面向弧顶，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），高位协防，贴身盯防DAL13号"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣3号（疑似克里斯蒂，号码模糊但位置与身形匹配），弧顶空切接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号伊森（号码清晰），右底角回撤，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（号码清晰），篮下卡位，准备抢板或接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "unknown",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，体型中等），左肘区为DAL13号做无球掩护",
+   "zone_raw": "left_elbow"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU17号伊森开阔，但未被利用；弧顶DAL3号有短暂空档",
+   "gravity_hint": "DAL13号持球吸引HOU28号申京紧逼，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL13号马绍尔右翼持球，DAL2号莱夫利从弱侧提上作高位挡拆掩护，HOU28号申京换防跟进，形成1v1突破机会",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "两名DAL球员在高位形成标准Horns站位，且2号莱夫利正移动至掩护位，符合Pick-and-Roll启动前兆",
+  "counterfactual": "若HOU28号未换防而选择挤过，则DAL13号可直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008630.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:00",
+  "shot_clock": 14,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 95，第4节剩余4:00，进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶左侧，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（DAL双人高位站位形成horns起手，HOU五人落位防挡拆，17号伊森在罚球线附近协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，身体微屈，左脚在前，观察防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位贴身盯防32号，双臂张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在三秒区边缘，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼三分线外站位，双手下垂待接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，左低位卡住DAL内线球员（疑似#21加福德），背身顶防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码，底线附近回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼2号与底角空档开阔，HOU收缩内线留出侧翼空间",
+   "gravity_hint": "HOU_7杜兰特强侧施压吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 32号在horns阵型下持球观察，HOU 7号紧贴防守，17号伊森协防护框，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 screening for 32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动，符合horns初始阶段特征；无明显掩护动作发生",
+  "counterfactual": "若HOU 17号提前换防至32号，则32号可轻松传右翼2号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

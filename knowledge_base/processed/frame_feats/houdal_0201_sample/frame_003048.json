@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003048.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:07",
+  "shot_clock": 10,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 35，HOU 37，第二节 8:07，进攻时间 10 秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣30号持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；HOU 30号在弧顶持球，31号与2号形成高位双掩护站位，DAL 32号、31号、25号三人贴身盯防，防守为标准人盯人",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），白色短裤，持球于三分线顶弧，面向右侧，准备突破或分球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（莱夫利？但HOU无2号；实为DAL球员误判——修正：此人为DAL_2，蓝深球衣#2，位于左翼退防位）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），位于左翼三分线外，面向篮筐回撤防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），高位肘区侧身盯防HOU_30，手臂张开施压"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔？但DAL马绍尔穿13号；实际为DAL_31——查证：DAL无31号；应为out_1：蓝深球衣无清晰号码，位于油漆区左侧，疑似P.J.华盛顿#25误标；重判：该球员为DAL_25，因号码模糊暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码，位于油漆区左下，背身卡位，疑似#25 P.J.华盛顿"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在右底角三分线外，未被紧逼，等待接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），位于左肘低位，正为队友做无球掩护"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于后场中线附近，面向前场回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼HOU无接应点",
+   "gravity_hint": "HOU_30持球吸引DAL_32与潜在协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在horns站位下持球观察，DAL执行人盯人防守，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 & HOU_2 (if 2 were HOU)",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to corner HOU_7 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "弧顶双高位站位+持球人未启动突破，符合horns战术起手式；防守未换防或收缩，说明尚未触发强攻信号",
+  "counterfactual": "若HOU_2为己方球员并上前掩护，则立即转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006468.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第三节剩余 3:35，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（30号球员持球于罚球线延伸区准备投篮，进攻方向朝向HOU篮筐）",
+ "formation": "offense: horns；defense: man；双方在三分线内密集站位，DAL 30号在弧顶持球，HOU双人协防但未包夹，其余球员卡位/外弹",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（杰伦·布伦森），位于弧顶，双手举球准备投篮，无明显防守贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左肘高位，伸手干扰DAL 30号出手路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于油漆区左侧，背对篮筐面向DAL 30号"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（德里克·莱夫利？注：实际应为#31博格丹诺维奇属HOU，此处疑为误标；但画面中左翼穿深蓝31号者实为DAL替补，号码存疑→改标out_1）",
+   "note": "修正：画面左翼深蓝31号非标准DAL号码（DAL无31），应为out_1；原标注错误，按纪律改为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（号码异常，非DAL注册号，疑似转播叠加误差），左翼站立观察"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），右翼三分线外站位，面向弧顶"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（PJ·华盛顿），右底角回撤防守位置"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#8（泰特），左低位侧身挡拆姿态，面向DAL 30号"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），篮下站位，双臂张开准备封盖"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15与右底角DAL_7之间有开阔空间；左翼因HOU_8掩护形成短暂空档",
+   "gravity_hint": "DAL_30持球吸引HOU_28与HOU_8两人注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_shot",
+  "key_players": [
+   "DAL_30",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_30"
+  ],
+  "actual_action": "DAL 30号在horns阵型下于弧顶接球后直接干拔三分，HOU 28号与8号试图干扰但未封盖",
+  "alternatives": [
+   {
+    "option": "传球至右翼HOU_15空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至左底角",
+    "probability": 0.2
+   }
+  ],
+  "why": "horns站位下弧顶持球者为战术发起点，防守未换防/包夹，给予其直接出手空间",
+  "counterfactual": "若HOU提前换防或收缩，DAL 30号将被迫传球，可能触发二次传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

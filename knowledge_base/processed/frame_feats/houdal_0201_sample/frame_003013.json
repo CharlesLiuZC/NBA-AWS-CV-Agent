@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003013.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:25",
+  "shot_clock": 8,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:25，进攻时间 8 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#9持球于左翼推进，面向弧顶）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#9与#25），火箭三人收缩篮下形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔）持球于左翼三分线外，面向弧顶，无紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯）站高位肘区，盯防DAL#25"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）在右肘高位接应，被HOU#10贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#28（申京）位于罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（疑似克里斯蒂，号码模糊但位置为弧顶）空切向右翼"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森）位于右翼底角附近回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔？冲突：#9已标，此为另一人；实为#13马绍尔穿13号，但#9亦为马绍尔——画面中两人同名不同号存疑；保守标out_1）",
+   "note": "此处号码冲突，实际应为#13马绍尔在后场退防，但#9已占马绍尔身份；按可见号码优先，#13清晰可见，故修正：id='DAL_13'"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU#1尚未完全落位",
+   "gravity_hint": "HOU#28在油漆区吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_9",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_3"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#9持球于左翼，执行Horns站位战术，等待高位掩护或外弹机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25 screening for DAL_9",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to DAL_3 cutting top",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合Horns战术起手特征",
+  "counterfactual": "若HOU#10换防延误失败，则DAL#25可顺下形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

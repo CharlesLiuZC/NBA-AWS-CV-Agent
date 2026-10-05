@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005301.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第三节 9:21，24秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号P.J.华盛顿持球于弧顶，准备发起进攻）",
+ "formation": "offense: horns；defense: man；红衣1号阿门·汤普森与21号加福德在罚球线两侧形成双掩护站位，蓝衣25号持球于顶弧，其余球员呈对称站位",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左肘高位，面向篮筐做无球掩护姿态"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于右肘高位，背身卡位防守红衣1号"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，顶弧持球，右手运球，抬头观察"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于三秒区左侧，正向篮下移动，被蓝衣21号与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右翼45度空切后停步，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼三分线外站立，双手张开准备接应"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，右底角回撤至三分线内，注视持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与右翼DAL_13形成双侧开阔空间",
+   "gravity_hint": "HOU_10在油漆区吸引双人包夹，构成引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL 25号在horns阵型下持球观察，HOU 1号与10号形成双掩护/顺下牵制，防守方采用人盯人并局部夹击10号",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若1号上提掩护后顺下）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（若25号直接单打）",
+    "probability": 0.3
+   }
+  ],
+  "why": "顶弧双掩护站位+持球人未启动突破，符合horns战术起手式特征",
+  "counterfactual": "若HOU_10未顺下而是外弹，则空间更开阔，可能触发HOU_7空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

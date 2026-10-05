@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007456.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:56",
+  "shot_clock": 21,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 vs DAL 82，第4节 9:56，21秒进攻时限；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（32号持球推进至前场右侧）",
+ "formation": "offense: transition_early；defense: man（HOU 20号贴防，32号右侧运球突破，队友跟进）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在右翼持球突破，身体前倾，左手控球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣20号（贾巴里·史密斯）紧贴32号右侧，双臂张开施压"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在左翼空切，背对镜头"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在后场回追，靠近边线"
+  },
+  {
+   "id": "DAL_out_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在弧顶移动，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU 20号强侧贴防导致弱侧留空",
+   "gravity_hint": "DAL_32吸走HOU_20+HOU_1部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号右翼持球推进，HOU 20号紧逼防守，1号内线协防，进攻尚未落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人刚过半场，无掩护者到位，属快攻转阵地初期过渡阶段",
+  "counterfactual": "若HOU 1号提前换防或弱侧收缩，则32号可能分球左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

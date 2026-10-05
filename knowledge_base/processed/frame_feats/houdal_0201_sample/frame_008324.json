@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008324.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:08",
+  "shot_clock": 15,
+  "score": "HOU 99-88 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 88 HOU 99，4TH 6:08 15；左上角Tissot计时器显示6:07 15，与记分牌一致；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非当前比分"
+ },
+ "possession": "DAL（蓝衣16号持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns / motion；defense: man with drop coverage on paint (HOU #28 near basket, DAL #32 at elbow high guarding)",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右翼持球，面向弧顶，无紧逼防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶右侧肘区，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三秒区左侧，背对镜头，双臂张开护框"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘低位，贴身盯防DAL #32"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，弧顶持球人后方，向左翼移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU弱侧收缩致左翼空虚|unknown",
+   "gravity_hint": "HOU #28在篮下形成内线引力，吸引DAL两人注意|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 16号持球于右翼，HOU 28号蹲守油漆区形成内线引力，11号欧文从顶弧向左翼牵制，32号弗拉格在肘区待命，属典型horn set启动阶段",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未立即突破或传球，队友站位呈对称horn结构（双底角+双肘），且防守人未换防/包夹，符合set play特征",
+  "counterfactual": "若HOU #7换防至16号，则可能触发挡拆或突分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

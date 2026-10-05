@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003348.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:47",
+  "shot_clock": 19,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42，DAL 41；第二节剩余5:47，进攻时限19秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（红衣#12与#28在罚球线两侧站位，蓝衣#32持球，红衣#10贴防，蓝衣#13从底角上提）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线外弧顶，面向右侧，左脚前探准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）正面贴防DAL_32，双臂张开"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯）位于罚球线左肘区，面向篮筐，准备协防或护框"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在三秒区内背对镜头，双膝微屈，注视持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）从左底角向罚球线移动，右手抬起要球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右翼三分线外，侧身回追，未参与当前防守"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#0克里斯蒂）在右底角三分线外静止站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与右底角DAL_out_1之间有开阔空间；左翼被HOU_10+HOU_12压缩",
+   "gravity_hint": "DAL_32持球吸引HOU_10紧贴，HOU_28内线收缩形成双人潜在包夹引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球于弧顶，HOU_10贴防，HOU_28内线沉退，DAL_13从底角上提形成Horns掩护雏形，尚未完成挡拆",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "Horns站位+持球人面对单防+内线球员未完全落位，符合PnR发起前1–2秒典型构型",
+  "counterfactual": "若HOU_28提前上提换防，则可能转为单打或突分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

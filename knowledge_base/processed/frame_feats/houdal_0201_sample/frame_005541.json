@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005541.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:15",
+  "shot_clock": 17,
+  "score": "HOU 69-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 69 - DAL 59，第3节 8:15，进攻时间17秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅一致，非回放"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在弧顶持球推进，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU双人高位站位（#1与#10），DAL外线紧贴盯防，内线#21加福德沉退护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶持球，面向篮筐，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位接应，被DAL#21贴身防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘高位贴防HOU#10，重心低，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在油漆区低位卡位，被DAL#2与#0双人包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，油漆区左侧协防申京，手臂上举干扰"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，油漆区右侧封堵申京转身路线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼45度空位站位，未被盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员，底线附近退防，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#17伊森开阔，左翼DAL#32未紧贴",
+   "gravity_hint": "HOU#28申京吸走两人防守（DAL#2与#0）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#1持球于弧顶，HOU#28顺下形成挡拆，DAL双人包夹申京，伊森右翼空位待传",
+  "alternatives": [
+   {
+    "option": "HOU#1突分右翼伊森三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU#1回传底角（画面外）",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京高位掩护后顺下吸引双人协防，创造右翼45度空档，符合火箭典型PnR衍生空间逻辑",
+  "counterfactual": "若DAL不包夹申京，则HOU#28可直接攻筐或分球底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

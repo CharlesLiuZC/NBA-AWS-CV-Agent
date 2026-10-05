@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007225.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:34",
+  "shot_clock": 15,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 - HOU 87，第4节 11:34，进攻时间15秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU 30号在弧顶持球，31号与2号在两侧高位形成horns站位；DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，弧顶持球，面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京，右翼三分线外站位，双手张开准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为博格丹诺维奇，号码可见），左翼盯防HOU无球人，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右底角回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左肘高位站位，背对篮筐面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，已在三秒区左侧落位，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，后场中线附近回追，未完全到位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_2开阔，DAL_2尚未完全封堵三分线",
+   "gravity_hint": "HOU_30持球未吸引双人，防守重心偏左",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_30在horns阵型下持球观察，HOU_2外弹至右翼空位，DAL采用人盯人未协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_10已顺下至油漆区但未做掩护动作，当前为静态horns站位等待传导",
+  "counterfactual": "若DAL_31换防HOU_2，则HOU_30可突分至右翼空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

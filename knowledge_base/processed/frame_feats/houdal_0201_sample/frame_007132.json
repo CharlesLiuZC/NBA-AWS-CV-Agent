@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007132.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3.9",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 3.9 秒；画面右上角横幅为 'ALL STAR 2026'，但比赛为常规赛独行侠 vs 火箭，属直播画面非回放"
+ },
+ "possession": "HOU（红白球衣球员#1阿门·汤普森持球突破中，向篮下推进）",
+ "formation": "offense: transition_early；defense: man（多名防守人贴身追防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森持球突入三秒区，身体前倾对抗"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿贴身封堵HOU_1，左臂伸展干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利从右侧回撤至罚球线附近，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于左侧45度三分线外，未接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格在右侧翼快速回位，面向进攻方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似#10贾巴里·史密斯）在弧顶空切"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码球员（背号模糊，疑似#13马绍尔）在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与右翼开阔，HOU_28与out_2之间有空档",
+   "gravity_hint": "HOU_1持球吸引至少2人包夹（DAL_25+DAL_2协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1持球强突内线，DAL_25与DAL_2形成双人围堵，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_1分球左翼HOU_28三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1造犯规上篮",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入油漆区且时间仅剩3.9秒，防守收缩明显，优先选择终结而非传导",
+  "counterfactual": "若HOU_1提前分球给左翼空位HOU_28，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

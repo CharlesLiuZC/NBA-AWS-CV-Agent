@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000284.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:47，shot clock 14（球员运球中，防守已落位）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with switch_heavy tendency (DAL #32 extends arm to help, #0 in triple-threat near elbow)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背对镜头，左臂高举干扰，位于罚球线左侧高位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，面向篮筐，右臂前伸指向持球人，站位在罚球线右侧高位"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，持球于弧顶，身体微屈，面对HOU_7与DAL_32形成的双人协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#10贾巴里·史密斯），位于左侧45度三分线外，未持球，面向内线"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#13马绍尔），站右底角，双手下垂准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL_out_2为潜在空间点",
+   "gravity_hint": "HOU_7吸引双重注意（自身+DAL_32协防动作）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_0",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_0在弧顶持球，DAL_32上提作假掩护后外切，HOU_7绕前紧贴，形成局部2v1压迫",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_32手臂延伸动作与站位符合掩护起手式，且HOU_7主动绕前而非沉退，表明预期挡拆发生",
+  "counterfactual": "若DAL_32真掩护成功，HOU_7将被迫换防，DAL_0可突或分右底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

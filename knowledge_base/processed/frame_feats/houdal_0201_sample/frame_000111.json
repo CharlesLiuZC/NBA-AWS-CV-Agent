@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000111.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:25",
+  "shot_clock": 18,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st节 11:25，shot clock 18；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位发起挡拆前奏，火箭外线两人贴身盯防，内线一人沉退护框",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，面向右侧，准备启动"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）站右肘高位，面向持球人，准备掩护或顺下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）贴防DAL_21，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼45度，侧身观察持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于右翼，向底角移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）从后场快步前插至中线附近"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）站右底角三分线外，空位待接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_0开阔，左翼HOU_10未紧贴",
+   "gravity_hint": "DAL_21在肘区吸引HOU_28贴防，形成局部2v2牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_32持球于顶弧，DAL_21高位落位，准备执行Horns战术起手式；HOU采用人盯人，申京主防加福德",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "双高位站位+持球人未突入，典型Horns开局结构，后续大概率触发挡拆或手递手",
+  "counterfactual": "若HOU换为2-3联防，则DAL_0将更难获得空位，进攻节奏被迫降速"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

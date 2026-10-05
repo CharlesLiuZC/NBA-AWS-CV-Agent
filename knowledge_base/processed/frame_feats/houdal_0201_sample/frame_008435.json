@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008435.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:42",
+  "shot_clock": 11,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示剩余时间6:42与进攻时限11秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，未显示实时比分"
+ },
+ "possession": "DAL（蓝衣球员#0在右翼持球准备出手，球已在空中，属投篮动作延续；白队28号申京刚完成防守干扰）",
+ "formation": "offense: motion；defense: man（多对多盯人，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背身面向篮筐，左臂上举封盖姿态，位于罚球线延伸区"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，右翼三分线外起跳出手，球已离手，身体后仰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在三秒区左侧边缘，面向右侧观察球路"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#35（非标准号码表内，应为裁判？但穿35号球衣+黑灰配色，实为裁判official_1；按纪律：裁判不进players → 改为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#13马绍尔），左翼快速回撤，背对镜头"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#00（非标准号码表内，应为误识；实际为#10贾巴里·史密斯，球衣印00为赞助商贴标；置信中等）"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，右底角站立，双手张开准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_0出手时无人紧贴；左翼HOU_00与DAL_out_1形成对位空隙",
+   "gravity_hint": "HOU_7在篮下吸引潜在协防注意力，但本帧未见双人包夹",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL #0在右翼面对HOU #28半绕前防守出手中距离跳投，球已离手，防守者起跳封盖未及",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者移动轨迹，持球人独立运一步后急停跳投，符合单打特征",
+  "counterfactual": "若HOU_28提前一步绕前，则可能迫使DAL_0传球或后撤步"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003375.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:34",
+  "shot_clock": 15,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:34，进攻时间 15 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球于弧顶偏左，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位掩护站位，蓝队一对一紧逼外线持球人",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，持球于左侧高位肘区，面对DAL 25号防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，贴身防守HOU 28号，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于三分线顶弧，向右翼移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，站右翼45度，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，站右底角三分线外，举手要球"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣10号（疑似莱夫利），站在篮下区域，面向持球人"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯，位于左翼高位，正为28号做无球掩护"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，站左低位，背对篮筐卡位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼被压缩",
+   "gravity_hint": "HOU_28持球吸引DAL_25+潜在协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球于左高位，HOU_12从左翼上前做无球掩护，形成挡拆起手式；DAL_25紧贴，未换防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_out",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+掩护动作明确，符合horns衍生的pick-and-roll启动",
+  "counterfactual": "若DAL换防，HOU_28可突分给右底角HOU_7空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

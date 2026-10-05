@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007040.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:49.9",
+  "shot_clock": 9,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余49.9秒，进攻时间9秒；横幅文字为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森持球推进至左翼三分线外）",
+ "formation": "offense: transition_early；defense: man（独行侠5人回防落位，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森持球于左翼三分线外，面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯位于左肘高位，面向持球人，未被紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京在油漆区左侧低位，被DAL #32与#16双人协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在油漆区左侧贴身申京，右手举高干扰"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁在左底角肘区卡申京下盘，身体对抗明显"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为博格丹诺维奇，号码可见）站右翼三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（非标准号码表，但球衣清晰可见为HOU红白配色#20，应为替补球员，暂标HOU_20）站右底角空位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔位于弧顶后撤，双手张开防突破路线"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_20开阔，左翼HOU_1有空间启动",
+   "gravity_hint": "HOU_28申京吸走DAL两人防守（#32与#16）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球左翼推进，申京低位要位吸引双人包夹，形成弱侧空位机会",
+  "alternatives": [
+   {
+    "option": "HOU_1突分右底角HOU_20三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_1回传弧顶再导球",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京强低位存在引发防守收缩，持球人有1v1启动空间且弱侧空位已形成",
+  "counterfactual": "若申京未要位，则HOU_1将面对单人防守，突破受阻概率上升"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001698.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:15",
+  "shot_clock": 13,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 22 - HOU 21，第1节剩余2:15，进攻时限13秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#30持球于右翼推进，面向弧顶）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）持球于右翼三分线外，面对DAL#2防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）贴身防守HOU#30，双手张开"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（申京）位于右侧高位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站在罚球线内一步，面向HOU#2"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站左底角三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）位于弧顶后撤，疑似刚完成换防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门）在左侧低位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#10开阔，右翼HOU#30有1v1空间",
+   "gravity_hint": "HOU#2在高位吸引DAL#13协防倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#30右翼持球，HOU#2高位策应，DAL执行人盯人，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_2 screening for HOU_30",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to left corner HOU_10 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU双高位站位+右翼持球形成标准horns起手式，防守未收缩，空间充足",
+  "counterfactual": "若DAL提前换防或包夹HOU#30，则可能触发快速传导至左底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

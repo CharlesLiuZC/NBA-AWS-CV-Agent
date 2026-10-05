@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007732.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；画面顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧"
+ },
+ "possession": "HOU（白球衣1号背对镜头持球/准备发边线球，面向右侧队友）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场推进站位，无明显战术阵型，HOU控球侧有2人接应，DAL2人贴防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号1（阿门·汤普森），背对镜头位于前场中线附近，双手持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号32（弗拉格），正面对HOU_1，双臂张开施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号13（马绍尔），侧身面向球场中央，右翼位置"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未显号码，左翼侧身面向篮筐，疑似#10贾巴里·史密斯"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背影，靠近罚球线内侧，仅见肩部与部分号码轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_out_1处无人紧逼",
+   "gravity_hint": "HOU_1吸引DAL_32单人强压，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在前场边线准备发球，DAL_32正面施压，其余球员处于过渡站位",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球前静止状态，无掩护或切入动作，属死球后重新组织起点",
+  "counterfactual": "若HOU_1选择快速传左翼，则可能触发early transition三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

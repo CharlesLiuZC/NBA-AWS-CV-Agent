@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001219.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节 5:30，24秒进攻时限；回放横幅‘NBA常规赛 独行侠—火箭 直播’为直播标识，非终场比分"
+ },
+ "possession": "DAL（#25持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set；defense: man（内线双人协防+外线盯人）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，位于罚球线内一步，腾空出手投篮，左臂伸展护球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #17伊森，贴身封盖，右臂高举干扰投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28申京，站在右侧肘区，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32弗拉格，位于己方半场三分线外，面向前场"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1阿门·汤普森，右翼45度位置，向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#13马绍尔），左肘低位站位，背对申京形成掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼阿门·汤普森处开阔，但未接应；左底角无人",
+   "gravity_hint": "申京在篮下吸引两人协防（#25与#17），形成局部重力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "P.J.华盛顿低位持球单打，伊森贴身封盖，申京卡位准备冲抢",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若out_1为掩护者且#25假动作后顺下）",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于低位单打，无明显挡拆手递手或传球路径，防守为一对一+协防",
+  "counterfactual": "若申京提前绕前，则#25可能分球右翼阿门·汤普森空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

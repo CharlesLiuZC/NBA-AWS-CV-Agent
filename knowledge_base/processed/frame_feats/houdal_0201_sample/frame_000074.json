@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000074.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:42",
+  "shot_clock": 14,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st节 11:42，进攻时间14秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7持球于弧顶右侧，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（HOU双掩护站位，DAL球员一对一盯防，#32与#25在罚球线两侧形成horns结构）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于三分线外弧顶右侧，面向篮筐，左手控球，右臂张开观察防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站罚球线左肘高位，面向HOU_7，双手张开施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）站罚球线右肘高位，与#32对称站位，盯防HOU无球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于油漆区左侧，背身卡位，准备接应或挡拆后顺下"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于左翼45度，向底角移动中，未持球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右翼三分线外，举手要球姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#11欧文）位于后场中线附近，面向前场退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与左底角空档开阔，DAL防线收缩中路",
+   "gravity_hint": "HOU_7持球吸引DAL_32与DAL_25双人注意力，但未形成实际夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在horns站位下持球观察，申京顺下牵制，贾巴里外弹拉开空间，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至右翼HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7与HOU_28发起高位挡拆",
+    "probability": 0.5
+   }
+  ],
+  "why": "horns阵型已落位，持球人有充足时间选择，防守未换防亦未夹击，属典型半场战术起始阶段",
+  "counterfactual": "若DAL提前换防或收缩禁区，则HOU_10将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

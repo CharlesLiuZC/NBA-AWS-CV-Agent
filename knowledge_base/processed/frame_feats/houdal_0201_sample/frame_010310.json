@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010310.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 107 HOU 111 4TH 8.9；横幅文字为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员在篮下持球强攻，进攻方向朝向篮筐）",
+ "formation": "offense: low_post_set；defense: drop（内线球员收缩护框，外线防守人放一步防突破）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京在罚球线内持球背身对抗，左臂举高护球，面对DAL蓝衣防守者"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔在申京右侧贴身协防，双臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在左侧高位空切后回撤，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格在三分线顶弧回追，双手下垂未参与当前包夹"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在右侧45度三分线外站位，手臂微抬准备接球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#2莱夫利）在篮下起跳封盖申京出手，身体完全腾空"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森）在左底角向弧顶移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7杜兰特与左底角out_2形成两侧牵制，中路拥挤但侧翼开阔",
+   "gravity_hint": "HOU_28申京持球吸引至少两人包夹（DAL_13+out_1），形成局部重力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_13",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身单打，遭遇马绍尔协防与内线封盖者双重夹击，正准备强行出手",
+  "alternatives": [
+   {
+    "option": "分球右翼杜兰特三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传外线再导球左底角",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已深入三秒区且被两人围堵，出手机会受限，但时间仅剩8.9秒，强攻概率高于传导",
+  "counterfactual": "若申京提前分球给右翼杜兰特，则可能形成wide_open_three，但当前防守重心尚未转移"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

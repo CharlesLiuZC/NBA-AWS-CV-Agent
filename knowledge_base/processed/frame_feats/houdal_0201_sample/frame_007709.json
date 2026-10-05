@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007709.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 91-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 91 vs DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号举手示意，7号在弧顶面向篮筐，球刚出界或死球后准备发球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无明显战术阵型，处于暂停/罚球/边线球前准备阶段）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "举手示意/等待发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）站在右侧高位肘区，右手高举，面向裁判方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动/接应位置",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于三分线顶弧，面向篮筐，双手自然下垂"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守/盯人",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣16号（考德威尔-马丁）在左侧低位肘区，面向HOU_7，身体微屈"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣31号（马绍尔）站在右侧45度三分线外，背对镜头"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德）在左侧45度三分线外，侧身面向球场中央"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹/等待",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣8号（泰特）站在右底角三分线内一步，双手叉腰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框/卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员在油漆区中央，背对镜头，疑似申京或亚当斯"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_8与顶弧HOU_7形成双空间点，右侧开阔",
+   "gravity_hint": "HOU_30举手吸引注意但未持球，无明确引力源",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_30",
+   "HOU_7",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_8",
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "死球后双方站位，HOU准备边线球或罚球前组织，无进攻发起",
+  "alternatives": [
+   {
+    "option": "边线球战术启动",
+    "probability": 0.4
+   },
+   {
+    "option": "技术犯规罚球前准备",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒重置、球员无持球、多人举手/站立姿态，符合死球重置特征",
+  "counterfactual": "若HOU_7持球快速推进，则转为early_offense transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

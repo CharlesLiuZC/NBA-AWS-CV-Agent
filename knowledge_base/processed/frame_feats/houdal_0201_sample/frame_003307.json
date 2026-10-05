@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003307.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:08",
+  "shot_clock": 19,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 41 HOU 42，2nd节 6:08，shot clock 19；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在前场组织半场进攻，双侧高位站位，DAL四人落位防守，一人补防持球人",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森持球于右翼三分线外，面对DAL#5（深蓝球衣）贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于右侧高位肘区，面向持球人，未被紧逼"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#5（马绍尔实穿13号但此处号码模糊，暂按视觉判#5）紧贴HOU_1，手臂张开施压"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#28（实为P.J.华盛顿#25？但画面清晰显示背号28，存疑→out_2；保守标out_1）位于左翼，面向球场中央"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在罚球线内一步位置，背对篮筐，疑似准备掩护或接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利在左侧低位肘区，面向篮筐，双臂微张"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码模糊，位于弧顶）向右翼移动，疑似空切"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_28在高位形成弱侧空间点",
+   "gravity_hint": "HOU_1持球吸引DAL_5紧贴，未明显吸走第二人",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_5"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_1在右翼持球面对单人紧逼，观察队友站位，尚未启动突破或传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_10 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to HOU_28 at elbow",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于半场阵地战典型孤立单打起手位，队友站位呈horns结构但尚未触发挡拆动作",
+  "counterfactual": "若DAL采用换防或夹击，则HOU_1将被迫提前出球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

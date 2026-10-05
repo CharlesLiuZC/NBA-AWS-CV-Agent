@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009244.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 15,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 97，第4节剩余3:05，进攻时间15秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#31在左翼持球推进，面向篮筐，防守者#10退防）",
+ "formation": "offense: horns；defense: man；DAL在前场左侧发起挡拆配合，申京（#28）与贾巴里·史密斯（#10）在罚球线附近形成双人协防站位",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇），左翼持球，面对HOU#10贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯），高位协防，手臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#28（申京），篮下卡位，正对篮筐准备抢板/干扰"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），在申京身侧做无球掩护，身体微屈"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），右翼空切后回撤至三分线外，无人紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），中线附近回追，背对镜头"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），底线附近回撤，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7开阔，左底角无DAL球员接应",
+   "gravity_hint": "HOU#28在篮下吸引两人注意（DAL#25掩护+自身站位）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_31",
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#31持球于左翼，DAL#25为其做无球掩护，HOU#28与#10双人夹击内线，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护者#25已到位且申京被牵制，符合挡拆启动特征；持球人未突入也未传，处于决策窗口",
+  "counterfactual": "若HOU#10换防延误失败，则DAL#31可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

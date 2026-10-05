@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000123.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:19",
+  "shot_clock": 12,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st 11:19，shot clock 12；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但当前为比赛实时画面（非终场回放）"
+ },
+ "possession": "DAL（蓝衣21号持球突破向篮下，进攻方向指向右侧篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU 7、17、28三人围堵篮下，17号在罚球线附近协防，28号从右底角补位）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德持球强突篮下，身体前倾对抗"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信）左肘低位贴身干扰，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森（置信）位于篮下左侧，屈膝准备封盖"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信）从右底角向弧顶移动"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔（置信）位于左肘高位空切路线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊球员（疑似#11欧文）在三分线外持球后撤步"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号不清球员（左翼）快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角申京（HOU_28）空位，但未接应；左翼HOU球员被压缩",
+   "gravity_hint": "DAL_21吸走HOU_7与HOU_17双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21持球突破，HOU_7与HOU_17双人协防形成局部包夹，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU_28空位",
+    "probability": 0.3
+   },
+   {
+    "option": "分球左翼out_2",
+    "probability": 0.2
+   }
+  ],
+  "why": "21号突破时7号与17号同步收缩，形成2v1压迫，符合挡拆后顺下遭遇夹击典型模式",
+  "counterfactual": "若HOU_17延迟协防，则21号可轻松上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

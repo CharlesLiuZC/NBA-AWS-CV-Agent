@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004893.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:23",
+  "shot_clock": 20,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 53，第3节剩余10:23，进攻时间20秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球于右翼向弧顶推进，HOU防守阵型已落位）",
+ "formation": "offense: horns；defense: man；DAL在右翼发起挡拆前站位，HOU四人收缩内线防突破，17号伊森在左底角协防",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角站立观察，未参与当前攻防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右翼持球面向弧顶，准备发起战术"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，弧顶高位为持球人做掩护，面对HOU#28申京贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，内线顶防加福德，双臂张开限制其接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，弧顶空切至罚球线，HOU无人紧贴"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#4裁判（误标，实为裁判），非球员；应剔除——修正：可见另一HOU球员为#10贾巴里·史密斯（左翼侧身，球衣号码部分遮挡但轮廓匹配），zone:left_wing, action:卡位, pressure:open, desc:红白球衣#10贾巴里·史密斯，左翼侧身盯防，未完全入镜但可辨识"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨），右底角外弹接应，位置清晰但号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU收缩内线留出两侧三分空间",
+   "gravity_hint": "DAL#21加福德高位掩护吸走HOU#28申京与潜在协防者",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL#13马绍尔持球于右翼，#21加福德高位掩护，HOU#28申京换防跟进，形成标准挡拆起手式",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_13",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未突入、掩护人已到位且防守方换防动作明确，符合挡拆启动特征",
+  "counterfactual": "若HOU选择夹击持球人，则可能迫使传球至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004446.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:38",
+  "shot_clock": 22,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，比赛时间 11:38，进攻时限 22 秒；底部横幅为回放信息（非实时比分），以记分牌为准"
+ },
+ "possession": "DAL（蓝衣球员#32在左侧持球推进，红衣防守者贴身）",
+ "formation": "offense: transition_early；defense: man（快攻初期，独行侠持球人左路突破，火箭多人回追形成人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格）左翼持球突破，右脚蹬地起跳准备上篮，被红衣#1封盖干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）腾空封盖，右手伸向篮球，位置在篮筐正前方"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28（申京）右翼站位，面向篮下观察，未参与当前对抗"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #0（克里斯蒂）高位侧身防守，面向持球人方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）位于弧顶后退，双手张开准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔）左底角站立，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）低位卡位，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京（#28）开阔，但未被传球",
+   "gravity_hint": "持球人#32吸引两人防守（#1封盖+另一红衣协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "独行侠#32左路快攻突破，火箭#1起跳封盖，球在空中未入网",
+  "alternatives": [
+   {
+    "option": "pass_to_right_wing申京三分",
+    "probability": 0.3
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入三秒区且防守到位，强行上篮受阻，最佳选择应为分球或急停",
+  "counterfactual": "若#1未及时起跳，#32可完成上篮或造犯规"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

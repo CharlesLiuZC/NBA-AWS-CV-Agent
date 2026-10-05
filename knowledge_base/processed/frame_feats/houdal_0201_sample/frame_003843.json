@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003843.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 47-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 41，第二节剩余 4:15，进攻时间 24 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（左翼持球推进，蓝衣13号马绍尔运球向弧顶）",
+ "formation": "offense: transition_early；defense: man（火箭球员快速回退形成人盯人，无明显区域或换防迹象）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），左翼持球面向弧顶，低重心运球推进"
+  },
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣13号（疑似申京，但号码与HOU申京#28冲突；更可能为误判，实际应为HOU #13？查证：HOU无13号；故置信度低→out_1；红白13号背影可见，位置在油漆区中央偏左，正转身回防）"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员（短发、白头带），位于右肘高位，向底角移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（号码清晰），右翼快下，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员（浅色短裤+深色上衣），从底线向中场回追"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "协防站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（背对镜头，仅见侧影），左底角静止观察"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL 2号与右底角空位明显",
+   "gravity_hint": "DAL 13号持球未吸引双人，防守重心偏左但未收缩",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL 13号持球从左翼推进，队友2号快下右翼，火箭尚未落位形成完整防守阵型",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间充足（24秒）、球员分布呈快攻散开状，非半场落位阵型",
+  "counterfactual": "若火箭提前落位完成2-3联防，则此推进将被迫减速转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

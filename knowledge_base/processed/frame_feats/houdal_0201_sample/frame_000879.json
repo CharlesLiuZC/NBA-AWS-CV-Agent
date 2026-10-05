@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000879.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:26",
+  "shot_clock": 19,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 6 分、DAL 8 分，第一节剩余 7:26，进攻时间 19 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1 阿门·汤普森持球于右翼三分线外）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（#1 + #7），独行侠四人落位半场人盯人，一人退守篮下",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森持球于右翼三分线外，面向中路"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特站左肘高位，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #28 申京位于罚球线内一步，背身面对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格站弧顶，盯防 HOU_1"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #11 欧文位于左翼三分线外，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利站左低位，面向篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿位于右底角，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_25 位置开阔（但本帧未见 HOU_25，实际开阔区为右翼与右底角之间空档）|unknown",
+   "gravity_hint": "HOU_7（杜兰特）吸引两名潜在协防注意力（DAL_32 与 DAL_2 视线朝向其）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_1 在右翼持球，HOU_7 高位策应，准备挡拆或转移；DAL 人盯人布防，尚未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screening for HOU_1",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to HOU_28 in paint",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7 位于高位且面向持球人，HOU_1 未启动突破，符合 horn set 初始站位特征",
+  "counterfactual": "若 DAL 提前换防或包夹 HOU_7，则可能触发快速转移至底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

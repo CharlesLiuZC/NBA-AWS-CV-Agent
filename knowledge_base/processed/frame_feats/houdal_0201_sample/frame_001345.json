@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001345.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:07",
+  "shot_clock": 22,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 11，第一节剩余 5:07，进攻时间 22 秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#28持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方快速回追/前压，无明显阵型站位，属快攻转换初期）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京持球于右翼三分线外，右手运球，左臂高举示意，身前无贴防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯位于弧顶偏右高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森从左侧底线向罚球线内切，背对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在左翼回追，背对镜头，号码可辨"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文位于中圈附近，正盯防HOU_10，身体前倾"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿在左肘低位，面向篮筐，双臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森）在后场左路奔跑回防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#0克里斯蒂）在右底角空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU_10与out_2处有空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_11与DAL_25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球右翼发起转换进攻，HOU_10高位策应，HOU_17顺下，DAL执行人盯人退防",
+  "alternatives": [
+   {
+    "option": "HOU_28突分至HOU_10中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28直接三分出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人位置开阔且队友已落位，属典型early transition决策窗口",
+  "counterfactual": "若DAL提前收缩或HOU_17未及时顺下，则可能被迫回传或延误进攻节奏"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002089.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "36.4",
+  "shot_clock": 23,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余36.4秒，进攻时间23秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣#1阿门·汤普森持球推进右翼，向左侧转移）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻跟进与退防阵型，无明显落位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球面向中线，步态前冲"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特），高位肘区左移，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下背身站位，面向右侧"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇），左翼回追，双手张开"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但属HOU；实际应为DAL #13马绍尔误标，此处号码模糊→out_1），中圈附近盯防HOU_1，姿态低"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左底角回撤，背对镜头"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，左肘低位侧身，似为队友挡拆准备"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "跟随",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35黑灰制服，中后场跟随进攻方向"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1有加速空间；左翼DAL密集退防",
+   "gravity_hint": "HOU_28在油漆区吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球右翼推进，HOU_28落位篮下牵制，DAL全员退防形成半场过渡防守",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "quick_handoff_to_HOU_7",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（23秒），无落位信号，球员分布呈快攻结束后的半场过渡形态",
+  "counterfactual": "若HOU_1提前分球至左翼空位HOU_7，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

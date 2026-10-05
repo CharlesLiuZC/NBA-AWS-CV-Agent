@@ -1,0 +1,147 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000591.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:35",
+  "shot_clock": 13,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:35，进攻时间13秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "DAL（蓝衣00号持球于左翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；独行侠在前场左侧发起挡拆配合，火箭三人收缩篮下形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）持球于左翼三分线外，身体微侧向内线，准备突破或传球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森）在篮下卡位，双臂张开防守内线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（杜兰特）站右翼45度，观察持球人动向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在高位为00号做无球掩护，被HOU_1与HOU_28双人夹击"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在罚球线附近协防弗拉格，封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）位于弧顶空位，等待转移球"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣8号（鲍威尔）站右底角，拉开空间"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑背心81号裁判后方可见一名HOU球员（疑似范弗里特5号模糊轮廓），但号码不可辨，暂不列；此处81为裁判编号，非球员，故排除；实际可见第8人：DAL_2（莱夫利）在篮下卡位，球衣2号清晰，补入"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）在篮下与HOU_1对位卡位，准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_8与弧顶DAL_13形成双空间点，左翼拥挤",
+   "gravity_hint": "HOU_1与HOU_28双人包夹DAL_32，吸走两人防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_00",
+   "DAL_32",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_8",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_00持球于左翼，DAL_32提上高位作无球掩护，HOU双人夹击掩护人，00号尚未出球，进攻停滞中",
+  "alternatives": [
+   {
+    "option": "DAL_00突分右翼7号",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL_00回传弧顶13号投三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护人被双人夹击，持球人有开阔传球视野但未决策，属典型horns set中掩护失效后的僵局",
+  "counterfactual": "若HOU仅一人防掩护人，则DAL_32顺下可形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

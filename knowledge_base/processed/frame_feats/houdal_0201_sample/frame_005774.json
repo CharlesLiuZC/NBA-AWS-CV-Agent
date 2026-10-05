@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005774.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:25",
+  "shot_clock": 14,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间8:25，进攻时限14秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，未显示实时比分"
+ },
+ "possession": "HOU（红白1号持球突破）",
+ "formation": "offense: isolation；defense: switch_heavy（1号持球单打，25号与另一DAL球员协防夹击）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森持球于罚球线内一步，面对双人包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号P.J.华盛顿正面贴身防守HOU_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深32号弗拉格在左侧三分线外回撤观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号杜兰特站高位肘区，未被紧贴"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球员（头带+25号旁）从侧后方伸手干扰，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在高位开阔，左翼空档明显",
+   "gravity_hint": "HOU_1吸引两人防守形成引力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1持球强突内线，DAL双人夹击封堵路线",
+  "alternatives": [
+   {
+    "option": "HOU_1分球HOU_7中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1强行上篮造犯规",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（14秒），1号选择单打而非传导，防守方已形成双人合围",
+  "counterfactual": "若HOU_7提前下顺，可能形成错位攻框机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

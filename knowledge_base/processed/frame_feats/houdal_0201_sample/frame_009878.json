@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009878.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:29",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌右上角显示 '29'（秒），结合回放上下文为终场前29秒；无完整比分显示，仅见数字29与T+标志，故score填unknown"
+ },
+ "possession": "HOU（球正入筐，刚完成投篮，进攻方为HOU）",
+ "formation": "offense: transition_early；defense: switch_heavy（球员密集向篮下收缩，多人回防姿态，无明显站位阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于篮下左侧，身体前倾，目视落球点，未触球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，紧贴篮筐右侧，双臂张开，跳起封盖后下落中"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，右翼三分线外，面向篮筐，双手微举"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，左底角，背对镜头，快速回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员，高肘区，背身顶人，疑似#10贾巴里·史密斯"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1无人紧逼",
+   "gravity_hint": "DAL_32吸走篮下注意力，形成双人协防倾向",
+   "contest": "contested"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU球员快攻上篮，DAL_32起跳封盖，球已过篮圈但尚未完全入网",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_after_misfire",
+    "probability": 0.3
+   }
+  ],
+  "why": "球体位于篮圈正上方且部分穿网，结合进攻方向与球员位置判断为上篮命中瞬间，非补篮",
+  "counterfactual": "若DAL_32提前一步起跳或HOU_28延迟出手，可能被帽或打铁"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

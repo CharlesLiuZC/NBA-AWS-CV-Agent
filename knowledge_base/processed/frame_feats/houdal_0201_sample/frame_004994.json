@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004994.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:11",
+  "shot_clock": 23,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63，DAL 56，第三节剩余 10:11，进攻时间 23 秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#28申京持球推进至前场左侧三分线外）",
+ "formation": "offense: transition_early；defense: man（独行侠球员呈人盯人退防阵型，无明显区域联防或换防动作）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京（红边白底，号码清晰），位于左翼三分线外持球，面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），站位左肘高位，正对申京施压，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特（号码可见），位于弧顶偏右，向右侧翼移动，未被贴身"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（号码清晰），右翼回撤中，背对镜头，面向己方半场"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森，体型匹配），位于罚球线内一步，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背影，短发，位置在后场中线附近），正向己方半场奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #7与右底角空位形成牵制点",
+   "gravity_hint": "HOU #28持球吸引DAL #32紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球推进至左翼，欧文与弗拉格完成基础退防，进攻尚未落位，属快攻转阵地初期",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已过半场但未呼叫掩护，队友尚未形成固定站位，符合transition early阶段特征",
+  "counterfactual": "若申京立即急停三分，则转为isolation；若右侧队友上前挡拆，则演变为pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

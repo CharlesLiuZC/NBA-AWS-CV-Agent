@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003466.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "8:15",
+  "shot_clock": 20,
+  "score": "HOU 79-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红右蓝，红方79分（HOU），蓝方72分（DAL）；横幅文字为新闻滚动条，非实时比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔背对镜头站中圈附近，红衣#7持球在左翼推进方向）",
+ "formation": "offense: transition_early；defense: man（红衣2人紧贴蓝衣持球侧，其余分散退防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）清晰可见，位于左翼三分线外持球，面向篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）背对镜头站在中圈弧顶，双手叉腰"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#25（范弗里特）在左底角退防，面向球场中央"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#5（P.J.华盛顿）在左肘高位伸手干扰，面对红衣持球者"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#2（芬尼-史密斯）在罚球线内侧卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿？冲突：已列DAL_5为#5，此应为#25华盛顿重复？校正：画面右翼蓝衣为#25 P.J.华盛顿，但左肘已有#5，实际画面中左肘为#5，右翼另一蓝衣号码模糊→out_1）",
+   "note": "修正：右翼蓝衣号码不可辨，归为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊）位于右翼三分线外，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL out_1无人紧逼；左翼HOU_7有空间启动",
+   "gravity_hint": "HOU_7吸引两人注意（DAL_5+另一蓝衣协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_5"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7左翼持球推进，DAL_5上前施压，其余蓝衣退防形成半场阵地前过渡",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球人未呼叫掩护、无挡拆迹象，且全队处于由守转攻初始阶段",
+  "counterfactual": "若HOU_7选择急停跳投而非继续运球，则可能形成wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

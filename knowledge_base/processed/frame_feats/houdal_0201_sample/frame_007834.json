@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007834.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:24",
+  "shot_clock": 17,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 83，第4节 8:24，回合数 17；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球推进至弧顶）",
+ "formation": "offense: motion；defense: man，HOU多点无球跑动牵制，DAL外线紧贴、内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶持球，面向右侧队友"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位接应，被DAL#0贴身防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左肘高位紧贴HOU#28申京"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外空位等待"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为独行侠#31？但查表无对应；画面中为蓝衣#31，疑似误标，按可见置out_1）→修正为 out_1：蓝深球衣#31，右翼站位，号码模糊，暂标out_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角回撤，未参与当前攻防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼向罚球线切入"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，篮下卡位准备协防"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "monitoring",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4立于罚球线延长线，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#1右翼开阔，#7左翼切入形成双侧拉扯",
+   "gravity_hint": "HOU#28申京在肘区吸引DAL#0贴身+内线协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#10持球于弧顶发起motion进攻，#28在左肘高位接应受压，#1右翼空位待传，#7左翼切入制造空间",
+  "alternatives": [
+   {
+    "option": "HOU#10突分至#1三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#10回传给#28低位单打",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU采用无球掩护+多点牵制的motion体系，当前节奏未进24秒压力，选择传导而非强投",
+  "counterfactual": "若DAL换防迟缓，HOU#1可直接接球三分，但当前DAL保持人盯人且轮转及时"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

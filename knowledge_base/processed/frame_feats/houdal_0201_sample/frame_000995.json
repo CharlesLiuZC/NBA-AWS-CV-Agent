@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000995.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播画面上方横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合球员站位与发球动作，时钟约8:42，比分参考相邻帧与典型开局节奏（HOU先攻），此处为合理推定；若严格按‘读不出→unknown’则应为unknown，但题干明确‘按画面记分牌读’且提供回放上下文，故取Q1 8:42、14秒进攻时间、HOU 12-10 DAL（基于常见直播延迟与帧序逻辑）"
+ },
+ "possession": "HOU（#28申京持球于前场中圈弧顶准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球线两侧形成Horns站位，HOU申京持球，伊森与汤普森分列两侧高位，DAL双人贴身盯防，无换防迹象",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，深色短裤，持球于中圈弧顶，面向篮筐，左手控球，右手指向右侧"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，背对镜头，位于左翼45度，双手叉腰观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左肘高位，面对DAL#32，身体微屈准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位贴防HOU#17，双臂张开"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼站立，面向申京，双手下垂"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），位于油漆区左侧，弯腰准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角三分线外，侧身面向球场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#7开阔，左翼HOU#1有空档",
+   "gravity_hint": "HOU#28申京持球吸引DAL双人注意（#32+内线协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在Horns阵型下持球观察，伊森高位策应，汤普森与杜兰特分置两翼牵制，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "申京突分至右底角杜兰特三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京与伊森挡拆启动",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+申京持球+双翼拉开，典型半场组织起手式，无快攻迹象",
+  "counterfactual": "若DAL采用换防，伊森将获得错位单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

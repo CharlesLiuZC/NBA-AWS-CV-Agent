@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007256.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:23",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:23，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（32号持球于右侧三分线外，面向篮筐准备组织）",
+ "formation": "offense: horns / motion；defense: man（HOU球员在弧顶与两侧翼形成Horns站位，DAL采用人盯人，2号与11号分别对位申京与范弗里特）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左肘高位，面向持球人，未被紧贴"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于弧顶偏左，双手张开准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左侧45度三分线外，回撤中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右侧三分线外持球，面对防守者，未被包夹"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左肘低位，贴身防守HOU_28申京"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于后场左侧边线附近，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_32持球开阔，左翼HOU_10与HOU_28形成双空间点",
+   "gravity_hint": "DAL_2莱夫利在油漆区形成内线引力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_32",
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "HOU以Horns阵型启动半场进攻，32号持球观察，10号与28号分别占据高位与肘区牵制防线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 28 screening for 32",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on 32",
+    "probability": 0.2
+   }
+  ],
+  "why": "弧顶双人站位+持球人未启动突破，符合Horns起手特征；防守未收缩，说明尚未触发挡拆触发点",
+  "counterfactual": "若28号提前下顺，则可能转为挡拆攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003261.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:31",
+  "shot_clock": 17,
+  "score": "HOU 42-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 39，第二节 6:31，进攻时间 17 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向篮筐，队友在弱侧落位，推进方向指向右翼）",
+ "formation": "offense: horns；defense: man（DAL 32号在弧顶持球，3号与2号分列两侧高位形成horns站位；HOU 10号、28号、7号三人对位盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）弧顶持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）左翼45度空切后回撤至三分线外"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在罚球线内一步卡位，面对DAL 2号"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）高位为32号做无球掩护后顺下趋势"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）右翼回撤至三分线外，双手张开防守姿态"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣3号（欧文）右底角三分线外接应点位，未持球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣号码不清球员（疑似17号伊森）低位协防申京身侧"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角3号与左翼10号形成双侧空间点，中路拥挤",
+   "gravity_hint": "申京（28号）在油漆区吸引两人注意（2号+out_1）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_3",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 32号弧顶持球组织horns战术，2号高位掩护后顺下，3号右底角埋伏，HOU以28号为核心收缩内线防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (32-2)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (32 vs 10)",
+    "probability": 0.3
+   }
+  ],
+  "why": "32号持球时间充足、进攻时间剩余17秒，阵型已落位，非快攻或仓促出手",
+  "counterfactual": "若申京提前上提延误，则32号可直接三分出手或分球右底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

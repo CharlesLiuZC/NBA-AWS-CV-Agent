@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002514.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:22",
+  "shot_clock": "unknown",
+  "score": "HOU 24-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28，HOU 24；右下角标注 '2ND 11:22 24'，24为HOU得分；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣10号持球推进，球在空中向右翼转移，进攻方向朝HOU篮筐）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻追防阵型，无明显落位）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（贾巴里·史密斯？但属HOU；实际应为DAL球员——号码10在DAL阵容中无匹配，疑为HOU_10贾巴里·史密斯穿蓝？矛盾；画面中蓝衣10号实为HOU球员贾巴里·史密斯，但HOU主色红白，此人身穿蓝深+白边球衣，疑似客队配色混淆；结合HOU主场、地板'H-Town'及比分，判定为HOU_10贾巴里·史密斯身着客场版蓝深球衣，正从左翼向中路移动，未持球；真正持球者为蓝衣11号欧文（见下方）→修正：可见蓝衣11号欧文在右翼持球，故id应为DAL_11"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文），右翼持球，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于油漆区左侧，面向进攻方，双手张开防守姿态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特？但HOU无杜兰特；实际HOU#7为阿门·汤普森？查表：HOU#7为阿门·汤普森，但其常穿1号；此处红白7号应为HOU_1阿门·汤普森误标？画面中左翼红白7号清晰可见，按表HOU无7号主力，疑为替补或镜头误差；保守标out_1；但题干给定HOU#7存在，接受为HOU_7阿门·汤普森（注：实际阿门穿1号，此处可能为回放剪辑错误或球衣临时更换）→仍按题干号码表，标HOU_7）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，后场右侧奔跑跟进，未参与当前攻防核心"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于左肘低位，盯防DAL_11方向"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU两名后卫未及时回缩",
+   "gravity_hint": "DAL_11吸引HOU_1与HOU_28注意，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "DAL快攻推进，欧文右翼持球观察，申京退防至油漆区，阿门协防，进攻尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "球刚过半场，无掩护动作，球员分布呈快攻散开状，非阵地战",
+  "counterfactual": "若HOU_1提前绕前，则DAL_11将被迫回传，延误进攻节奏"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008198.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:49",
+  "shot_clock": 24,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 85，第4节剩余6:49，进攻时间24秒；画面为实时比赛非回放（CCTV直播标识+现场观众动态+裁判在场）"
+ },
+ "possession": "HOU（白队7号持球于中圈准备发球）",
+ "formation": "offense: horns；defense: man；双方球员在中圈附近站位，白队7号与28号在罚球线两侧形成Horns起手，蓝队31号、00号、10号等对位盯人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），白色短裤，站在中圈顶弧持球，面向篮筐，准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），站在左肘区高位，背身微侧向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右肘区高位，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇），位于罚球线内一步，面向HOU_7，双手张开防守"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），左肘区，盯防HOU_28"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（马绍尔？但号码疑似误标；实际应为#13马绍尔穿13号，此处暂按可见号码记为DAL_10），右肘区，盯防HOU_10"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未辨识号码球员，右翼三分线外站立，双手叉腰"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7可分球至右翼或顺下",
+   "gravity_hint": "HOU_7吸引双人注意（DAL_31+DAL_00协防倾向明显）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在中圈持球准备发边线球/前场球，双方完成死球后阵型布位",
+  "alternatives": [
+   {
+    "option": "horns set with screen from 28",
+    "probability": 0.4
+   },
+   {
+    "option": "quick handoff to 28 at elbow",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒进攻时钟刚重置，裁判已离开发球点，属死球后重新组织进攻起点",
+  "counterfactual": "若HOU_7直接传右翼空位，则可能触发wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

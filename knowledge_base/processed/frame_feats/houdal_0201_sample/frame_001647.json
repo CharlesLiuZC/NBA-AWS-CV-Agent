@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001647.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:37",
+  "shot_clock": 5,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 20，第一节剩余 2:37，进攻时间 5 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#20 持球于左翼推进，面向篮筐）",
+ "formation": "offense: motion / low_post_set；defense: man（多名球员一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #20（马绍尔），左翼持球，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位/护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣 #28（申京），位于油漆区左侧，面对 DAL #10，双臂张开防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣 #10（贾巴里·史密斯？注：实际应为 DAL 球员，但号码10属 HOU；此处疑为误认，暂标 out_1），在申京身前做无球掩护，身体接触中"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣 #17（伊森），右翼空切路线，未接球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #13（马绍尔实穿号，但 #20 已占，此处或为 #13 马绍尔本人？矛盾；保守标 out_2），顶部弧顶位置，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红球衣 #7（杜兰特），底线附近回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无号可见球员，位于高位肘区，贴防 HOU #28 身后"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 HOU #17 开阔，DAL 防守重心偏左",
+   "gravity_hint": "HOU #28 在篮下吸引两人（DAL #10 + out_1）协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #20 持球于左翼，HOU #28 与 DAL #10 发生掩护接触，疑似挡拆启动阶段，但尚未完成顺下或外弹",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion offense reset",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未突入、未传球、掩护者未完全释放，处于挡拆发起前瞬间",
+  "counterfactual": "若 DAL #10 提前外弹，则可能形成 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

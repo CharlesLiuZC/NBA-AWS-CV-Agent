@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006659.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:05",
+  "shot_clock": 18,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 78，第3节剩余2:05，进攻时间18秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，1名DAL球员在三分线外协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于右侧高位肘区，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（非标准号码表内，疑似误标或新秀；实际应为DAL #9？但表中无#9；根据画面判断为DAL球员，深蓝+白边，站位右侧高位协防）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，从左翼切入油漆区，背身卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，蹲守篮下，双臂张开防顺下"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左侧45度三分线外，空位等待"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#3（表中无#3；画面中后场一人穿深蓝#3，疑似替补或误标；按可见编号记为DAL_3）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，位于右底角，侧身观察"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_1与out_1形成双空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_9与DAL_25两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，贾巴里顺下，P.J.华盛顿下沉护框，形成中距离强攻选择",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "假传顺下后急停跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "HOU采用Horns站位，申京为轴心，两侧有空间点牵制，防守收缩内线导致外线空档",
+  "counterfactual": "若DAL提前换防或包夹申京，则HOU_1将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

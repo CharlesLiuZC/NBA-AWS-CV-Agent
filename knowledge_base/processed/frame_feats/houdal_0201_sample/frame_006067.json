@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006067.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:56",
+  "shot_clock": 15,
+  "score": "HOU 82-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 69，第3节剩余4:56，进攻时间15秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶，面向篮筐推进方向）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (HOU #28 near basket, DAL #2 cutting baseline)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）蹲守篮下油漆区，双臂张开防切入"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）从右侧45度向底角移动，未接球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右底角三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左肘高位，背身卡位疑似为持球人设掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）贴防DAL #11，手臂干扰"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在左低位卡申京位置"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #7开阔，左翼被压缩",
+   "gravity_hint": "HOU #28吸走内线注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #32在horn阵型下持球观察，HOU #28镇守篮下，HOU #7空切右底角形成三分威胁",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL #11 screen for #32",
+    "probability": 0.4
+   }
+  ],
+  "why": "DAL #11站位与#32间距约1.5米且背身朝向，符合horn起手位；无明显挡拆动作发生，故判为set_play初期",
+  "counterfactual": "若DAL #11提前上提掩护，则可能触发挡拆并迫使HOU换防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

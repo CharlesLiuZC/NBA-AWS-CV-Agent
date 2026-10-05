@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002047.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，1st节剩余37.0秒，24秒进攻时限；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（#2持球背身面向篮筐，位于弧顶偏左，准备发起进攻）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL三人低位收缩，Thompson #31与Williams #10呈平行站位盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站立于右肘高位，双手叉腰观察局势，未参与当前持球点互动"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京（注：实际应为#28申京，但画面中该球员背号清晰为2；结合号码表，HOU无#2，疑为转播字幕误标或球员临时换号；按视觉判读为out_1，但因号码清晰且属HOU主将，暂标HOU_2；后续校验需依赖更多帧），背对镜头持球于弧顶，身体微屈准备启动"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#0伊森（号码表中HOU无#0；实际应为#17伊森，但背号清晰为0；同理暂标HOU_0），左肘低位侧身卡位，面对DAL#31"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31汤普森，左肘低位贴身防守HOU_0，左手扶其腰，右臂张开干扰"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10 Williams（号码表中DAL无#10；实为#13马绍尔穿13号，但此帧背号清晰为10；按视觉标DAL_10），左翼侧身回撤，头望持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7未被紧逼，可作外弹接应点",
+   "gravity_hint": "HOU_2持球吸引DAL双人注意（#31与#10均朝向其方向），形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_7",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU在horn位置由#2持球组织，#7站右肘高位牵制，#0低位卡位，DAL以人盯人应对，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未移动+防守未协防轮转，符合horn set初始阶段特征",
+  "counterfactual": "若#7快速下顺至罚球线，则可能转为high-low配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

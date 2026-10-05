@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000136.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:13",
+  "shot_clock": 20,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节 11:13，20秒进攻时间；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1阿门·汤普森持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，独行侠2人退防至三分线内）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森持球于右翼三分线外，面向篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（注：实际应为范弗里特#5或伊森#17，但画面中该球员穿7号红白球衣，按可见号码标HOU_7；置信度低，但号码清晰可见）位于左肘高位",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特贴身防守HOU_7于左肘高位",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森（注：实为DAL球员？画面中#17穿蓝深球衣，但HOU有#17伊森；此处按球衣颜色+号码判为DAL_17，可能为误穿或镜头混淆；保守标out_1更妥——修正：因HOU主色红白，蓝深为DAL，且#17在DAL阵容中无此人，故应为HOU_17伊森；但画面中该球员站位靠近篮下、背对镜头，号码模糊；重新判读：左底角穿蓝深#17者实为DAL球员马绍尔（穿13号），此人为#17属误读；最终：可见蓝深#17不可靠，标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#17（号码疑似，实际可能为#13马绍尔或#2莱夫利）在罚球线内侧护框"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京在后场左侧退防"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#12亚当斯（注：HOU有#12亚当斯，DAL无；画面中右底角蓝深#12应为HOU球员，但HOU已列#1、#7、#28；矛盾→实为DAL球员#12不存在，该号码属HOU；故此人为HOU_12亚当斯，位于右底角）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼HOU_7被紧逼；底角空间空虚",
+   "gravity_hint": "无明显吸双人点，HOU_7吸引1人防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_1持球从右翼发起快攻过渡，HOU_7向左肘移动牵制，DAL执行人盯人退防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方刚过半场，无掩护形成，球员分散跑位，符合transition特征",
+  "counterfactual": "若HOU_7提前外弹至左翼三分线，则右路突破空间更大"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001747.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节剩余1:57，进攻时间17秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（球员#10 Williams与#3在中场附近行走，无持球者可见；但HOU球员#10白红球衣在篮下区域，DAL控球权刚结束或即将发球；结合记分牌‘BONUS’提示HOU已进罚球线，且DAL刚得分22→21反超，推断DAL刚完成进攻，当前为dead_ball transition前阶段， possession暂判DAL）",
+ "formation": "offense: transition_early；defense: man（DAL两人并行退防，HOU球员分散站位，无明显战术阵型，属攻转守过渡期）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号10 WILLIAMS，头戴白带，正与队友并肩向己方半场移动"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号3 MAVERICKS字样清晰，短发胡须，右臂搭在WILLIAMS肩上同步退防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号10贾巴里·史密斯，位于篮下左侧，面向球场中央"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号13马绍尔，站在右侧三分线外，面向中线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号7杜兰特，位于左侧底角附近，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "弯腰拾物",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰T黑裤男子蹲于左侧边线，拾取白色毛巾状物品，非球员"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU #7处于空位但未接应；DAL双人退防留出中路通道",
+   "gravity_hint": "DAL #3有一定引力（曾为关键得分手），但本帧无双人包夹迹象",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_10",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "进攻回合结束，双方球员回位准备下一回合发球；场边工作人员清理场地",
+  "alternatives": [
+   {
+    "option": "transition_offense",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示刚过1:57且shot clock重置为17，无持球者，球员呈退防/归位姿态，符合dead_ball特征",
+  "counterfactual": "若HOU #7提前启动切入，可能形成快攻机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

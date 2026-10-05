@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000281.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:15",
+  "shot_clock": 24,
+  "score": "HOU 11-7 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 11 vs DAL 7，右上角 TISSOT 计时器同步显示 7:15 / 24；回放横幅（POR 116 @ DET 122）为其他场次，不计入当前比分"
+ },
+ "possession": "HOU（红衣球员#1阿门·汤普森持球于左翼，面向篮筐推进）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防堆叠）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区向右翼移动，未被紧贴"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，内线低位卡位，被DAL #00（实为#0克里斯蒂）贴身防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，护框位紧贴HOU #10，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右翼回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，弧顶位置，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，后场中线附近跟进，未参与当前进攻三角"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#17伊森），低位为#1做无球掩护，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL #25与#32间距较大",
+   "gravity_hint": "HOU #7杜兰特在高位吸引注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_25",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #1持球左翼发起快攻，#7高位牵制，#10顺下形成二打一局部优势",
+  "alternatives": [
+   {
+    "option": "HOU #1突分右翼空位#25（误判为DAL球员）",
+    "probability": 0.1
+   },
+   {
+    "option": "HOU #1直接干拔三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻节奏快、防守未落位，持球人有充足决策时间且空间良好",
+  "counterfactual": "若DAL #0提前绕前，则HOU #10顺下路线被封，进攻将停滞"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

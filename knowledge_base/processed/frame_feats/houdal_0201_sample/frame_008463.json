@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008463.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:24",
+  "shot_clock": 17,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节剩余5:24，进攻时间17秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球于左翼高位，面向中路推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#13与#21），火箭内线双塔（#28申京、#17伊森）落位低位，外线两人协防。",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（号码清晰），左肘高位持球，面对火箭#7杜兰特防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（号码清晰），左肘高位贴身防守DAL#13"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德（号码清晰），站在罚球线内侧，背对篮筐准备掩护或抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京（号码清晰），篮下站位，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（号码清晰），右翼45度空切路线中"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森（号码清晰），弧顶回撤至三分线外"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码清晰，应为阿门·汤普森？但官方名单#1为阿门，#20未列；置信低→按可见填HOU_20），右底角站位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，左翼为#13做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_20开阔，右翼DAL_2空切路径通畅",
+   "gravity_hint": "DAL_13持球吸引HOU_7贴身+HOU_28内线协防倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL#13在左肘高位持球，HOU#7紧逼，申京内线蹲守，加福德准备挡拆，形成标准horn起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screen for DAL_13",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL_13",
+    "probability": 0.3
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，符合horn战术初始构型",
+  "counterfactual": "若申京提前上提夹击，则DAL可转为弱侧空切或转移至右底角HOU_20"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

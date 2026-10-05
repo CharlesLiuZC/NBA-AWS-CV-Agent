@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010251.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:14",
+  "shot_clock": 20,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11（红） vs DAL 8（蓝），第1节剩余6:14，进攻时限20秒；回放横幅为终场比分（HOU 111-107 DAL），不采用"
+ },
+ "possession": "HOU（白球衣17号伊森持球于左翼，向篮下推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（17、32），蓝队32号弗拉格协防内线，形成低位夹击态势",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼持球，面对DAL_32防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高位贴身防守HOU_17，右臂张开封堵路线"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#32（非申京，应为临时号码误标？但画面可见白32在高位设掩护），背对篮筐卡位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），篮下蹲守，与另一蓝衣球员形成双人护框"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，从弱侧向篮下切入，位于罚球线内一步"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码，右翼空切接应，位置清晰但号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_28顺下后右侧底角无人，但未被利用",
+   "gravity_hint": "HOU_17持球吸引DAL_32+内线协防共两人，形成局部重兵"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17左翼持球，HOU_32高位掩护，HOU_28顺下，DAL_32主防+内线协防形成双人包夹，进攻受阻未出手",
+  "alternatives": [
+   {
+    "option": "HOU_17外弹三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28接回传上篮",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护已成形且顺下路径通畅，但持球人选择强突导致对抗升级，防守收缩成功",
+  "counterfactual": "若HOU_17及时分球右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

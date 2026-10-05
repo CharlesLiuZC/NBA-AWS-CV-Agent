@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002496.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:31",
+  "shot_clock": 14,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 28 HOU 31，2ND 11:31 14；顶部CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右翼持球者#31博格丹诺维奇正运球推进）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防或换防动作）",
+ "players": [
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#31博格丹诺维奇持球于右翼三分线外，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于高位肘区，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德站左底角，空位等待"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为马绍尔13号误标？但画面中该球员穿3号，暂记DAL_3）在低位协防申京"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔在三秒区边缘站位，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在弧顶回撤，未贴身"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉从左侧向中路移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员站右底角，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_15与高位HOU_28形成双空间点，右侧略拥挤",
+   "gravity_hint": "HOU_28申京在高位吸引DAL_3与DAL_7注意，构成轻度引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_31持球从右翼发起快攻过渡，队友分散落位，尚未形成明确战术执行",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_initiation",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（14秒），持球人未急停，队友呈散开站位，符合transition early阶段特征",
+  "counterfactual": "若HOU_28提前顺下而非停在高位，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

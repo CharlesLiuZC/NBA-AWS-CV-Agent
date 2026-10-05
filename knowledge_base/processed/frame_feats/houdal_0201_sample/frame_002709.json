@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002709.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:54",
+  "shot_clock": "unknown",
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 9:54；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#30在罚球线附近持球，面向篮筐，队友站位准备发起进攻）",
+ "formation": "offense: horns；defense: man；双方在三分线内密集站位，HOU双侧高位各站一人形成horns起手，DAL采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在罚球线右侧高位持球，头低看篮下，未运球，身体微屈"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在罚球线左侧高位站立，双手叉腰，观察局势"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站在右翼45度三分线外，脚尖朝向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）在三秒区左边缘贴身防守HOU_30，双臂张开"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？注：实际为DAL球员，但号码不符；画面中该人穿深蓝#10，应为误标或临时号；按可见判为out_1）→修正为 out_1：深蓝球衣#10位于左翼，背对镜头，无法确认身份"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）在己方半场中线附近回撤，面向前场"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#8（泰特）在篮下左侧卡位，面对DAL#31后方，疑似准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左翼被DAL压缩；油漆区拥挤",
+   "gravity_hint": "HOU_30持球吸引两人注意（DAL_31紧贴 + DAL_8协防倾向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_30",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU在horns阵型下由#30持球观察，尚未发起挡拆或传球，处于战术启动前静默阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screening for HOU_30",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing HOU_15三分出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球者未移动+防守人站位偏外，符合horns初始构型特征",
+  "counterfactual": "若HOU_7提前下顺，则可能转为low_post_set或roll动作"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

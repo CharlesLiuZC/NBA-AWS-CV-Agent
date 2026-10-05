@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003144.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:29",
+  "shot_clock": 13,
+  "score": "HOU 37-37 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 37，第二节 7:29，进攻时间 13 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（红白球衣7号持球于弧顶右侧，向左翼推进）",
+ "formation": "offense: horns；defense: man with switch_heavy on screen — 红白7号在弧顶持球，两名蓝衣球员（32、25）分别在罚球线两侧形成Horns站位掩护结构，防守方采用人盯人并有换防倾向",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于三分线外弧顶偏右，双手持球，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在罚球线左侧高位，贴身防守HOU7号，手臂张开施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在右侧45度三分线外，面向内线移动，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在油漆区左侧低位，背身卡位，被DAL2号与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）在篮下左侧，双臂展开封堵申京接球路线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似10号贾巴里·史密斯）在左侧45度三分线外，空位等待接应"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不清，位置左底角后场）正回追，身体前倾"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼外弹点开阔（HOU out_1）、右翼25号空位；油漆区拥挤",
+   "gravity_hint": "HOU7号吸走DAL32+潜在协防者，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU7号持球于Horns站位发起挡拆，申京（28号）上提作掩护后顺下，弗拉格（32号）换防跟进，莱夫利（2号）收缩护框",
+  "alternatives": [
+   {
+    "option": "isolation at top",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位+中锋顺下轨迹明确，符合挡拆战术启动特征",
+  "counterfactual": "若申京未顺下而外弹，则7号可直接三分出手，空间更优"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

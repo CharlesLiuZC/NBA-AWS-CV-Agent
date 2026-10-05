@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005082.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:27",
+  "shot_clock": 16,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 56 HOU 65，第3节 9:27，进攻时间16秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#25持球于右翼低位，正面对HOU#1防守，推进方向向篮下）",
+ "formation": "offense: low_post_set；defense: drop（DAL#25背身持球，HOU#1贴防，HOU#28在罚球线附近协防形成drop coverage）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），右肘低位持球，背身对抗HOU#1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），正面贴防DAL#25，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于篮下弧顶，准备协防或卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），右翼45度空切路线，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），中圈附近回撤，面向进攻方"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），左翼三分线外站位"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#81背对镜头站立于三分线外，非球员"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU内线收缩致两侧45度有空间",
+   "gravity_hint": "DAL#25吸走HOU#1+HOU#28双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL#25背身单打HOU#1，申京协防护框，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球右翼DAL#2切入",
+    "probability": 0.3
+   },
+   {
+    "option": "转身跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充足（16秒），低位持球者已建立位置，防守方采用drop策略，形成1v1+弱侧协防格局",
+  "counterfactual": "若HOU换防或包夹，则DAL可快速分球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

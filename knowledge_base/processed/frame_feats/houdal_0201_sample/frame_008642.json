@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008642.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:54",
+  "shot_clock": 8,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节剩余3:54，进攻时间8秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，持球于三分线外弧顶，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，站在伊森右侧45度，双手张开贴身防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于罚球线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，站在卡佩拉左侧低位，身体侧向防守"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似谢泼德，号码模糊但位置与HOU #15/20匹配），右翼45度空切中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左翼回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外站定，未被紧逼"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#35（裁判误标？实际为裁判背号35，非球员；按纪律：视角外/非球员不列，此处应剔除）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角#7杜兰特与右翼#20形成双侧拉开空间",
+   "gravity_hint": "HOU_17持球吸引DAL_16贴身+DAL_31协防倾向，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在弧顶持球面对DAL_16单防，卡佩拉顺下、杜兰特与20号拉开空间，尚未发起突破或传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_30",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to corner HOU_7",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于高位开阔区，队友站位呈标准horns结构，防守为单人盯防，符合单打起手态势",
+  "counterfactual": "若DAL提前换防或收缩，HOU_17可能更早选择传给顺下的HOU_30"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

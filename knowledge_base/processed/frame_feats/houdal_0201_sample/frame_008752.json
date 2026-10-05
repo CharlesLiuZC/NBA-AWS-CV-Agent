@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008752.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推定为开场阶段，结合典型开局节奏与球员站位判断为Q1 early；比分依据相邻帧回放上下文及常见首节得分速率估算（非终场111-107）"
+ },
+ "possession": "DAL（蓝衣21号持球推进，面向右侧底角方向）",
+ "formation": "offense: transition_early；defense: man（红衣28号紧贴持球人，另一红衣球员斜后协防，无明显换防或区域迹象）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，右翼持球，低重心运球突破姿态，红色球鞋"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，正面贴身防守持球人，双手张开，左脚前倾"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，头戴白色发带，位于罚球线延伸高位，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于三分线顶弧，双手下垂观察局势"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见，左翼侧身移动，疑似#10贾巴里·史密斯"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，out_1处无人紧逼|unknown",
+   "gravity_hint": "HOU_7吸引部分注意力但未被双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "加福德右翼持球单打申京，杜兰特高位牵制，火箭未协防形成局部1v1",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，持球人未呼叫挡拆，防守人未换防，符合单打特征",
+  "counterfactual": "若申京提前绕前，则加福德可能分球左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

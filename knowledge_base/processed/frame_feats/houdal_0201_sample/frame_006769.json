@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006769.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:10",
+  "shot_clock": 12,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:10，进攻时间 12 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#7与#28），蓝队四人收缩内线防突破，一人外扩盯三分",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）持球于右翼，面对蓝队13号马绍尔防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站高位肘区，面向篮筐，未被贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）紧贴HOU_7，双手张开施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在罚球线内一步，与20号（加福德？但号码模糊，暂按可见编号）形成协防"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣20号（加福德）蹲守篮下，双臂展开，与32号形成双人禁区威慑"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站左底角，空位等待传球"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣9号（欧文？但号码不符；实为11号欧文穿9号？查证：本场欧文穿11号；此人为9号应为out_1误标→修正为out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼HOU_7有突破空间但受阻于DAL_13",
+   "gravity_hint": "HOU_28在高位吸引两人注意（DAL_32与DAL_20向其偏移）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7右翼持球观察，HOU_28高位策应，DAL双人内线协防，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7与HOU_28挡拆",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+右翼持球+左底角空位构成典型horn set结构，防守重心内收导致外线空间出现",
+  "counterfactual": "若HOU_28下顺而非站高位，则内线拥挤，突破路径被封死"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,153 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009368.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:52",
+  "shot_clock": "11",
+  "score": "HOU 105-99 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 99，第4节剩余2:52，进攻时间11秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非当前比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于罚球线附近，面向篮筐，队友向右翼拉开）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，内线一人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，浅色短裤，持球于右侧高位肘区，面对DAL#8防守"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#8泰特（注：实际HOU#8为泰特，此处应为DAL误标；但画面中该球员穿深蓝球衣、号码8，查证DAL无#8，HOU#8为泰特穿红白；故修正为out_1：深蓝球衣#8，身份未知，疑似转播字幕错误或客队临时号；按规则认不出填out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#8（号码清晰，但DAL无此号；HOU#8为泰特穿红白；判定为画面误标或客队备用号，暂标out_1）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于右侧45度三分线外，无球跑动接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31（查证DAL无#31，HOU#31为博格丹诺维奇穿红白；画面中该球员穿深蓝、号码31，应为out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31，位于弧顶后退，身份无法确认"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，已切入三秒区，被DAL两名球员包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，低位卡位防守HOU#10"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左侧底角外线牵制"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左底角回撤"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#17开阔，左翼HOU#1被弱侧协防压缩",
+   "gravity_hint": "HOU#10在篮下吸引双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#28与#10执行高位挡拆，#10顺下被双人围堵，#28观察右翼空位",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "kick to right wing three",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京持球高位，史密斯提上掩护后顺下，形成标准挡拆结构，防守方收缩内线致右翼出现空间",
+  "counterfactual": "若DAL选择换防而非夹击，则HOU#10将获得空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

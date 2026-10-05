@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000479.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:02",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 9:02，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣17号伊森持球突破篮下，正对抗蓝球衣32号弗拉格）",
+ "formation": "offense: low_post_set（内线强侧集结3人），defense: man（贴身单防为主，32号紧贴17号，00号克里斯蒂弱侧协防）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，持球左路突破至罚球线内一步，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，正面贴身封堵伊森，双臂张开干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左侧45度三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，站在弧顶偏右位置，观察持球人动向"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#25？——实际为HOU #25不存在；画面中穿白球衣#25者实为DAL #25 P.J.华盛顿，误标；修正：该球员为DAL_25"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，站高位肘区，背对篮筐防内线切入"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于后场中线附近，双手叉腰回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，但未被利用；强侧拥挤",
+   "gravity_hint": "HOU_17吸引两人（32+25）局部包夹倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在罚球线内一步持球强突，面对DAL_32贴身防守，试图转身或分球；DAL_25弱侧补位形成潜在协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "offensive_rebound_setup",
+    "probability": 0.1
+   }
+  ],
+  "why": "无明显挡拆手，17号独立运球突破路径清晰，队友未做掩护动作",
+  "counterfactual": "若HOU_1提前外弹接应，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

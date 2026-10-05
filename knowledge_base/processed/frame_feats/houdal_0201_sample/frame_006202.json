@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006202.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 19,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 71 - HOU 82，第3节剩余4:12，进攻时间19秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣2号球员持球推进至右翼，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU 2号右翼持球，15号中立位接应，28号在罚球线附近无球跑动；DAL 32号、9号、20号呈人盯人站位）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（杰伦·格林），右翼持球，面向篮筐，黄绿色球鞋，清晰可见"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），罚球线右侧高位，面向持球人，蓝鞋"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于油漆区左侧，背身卡位，蓝鞋，正被DAL 20号贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），左底角站立，双手叉腰，红鞋"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔，实穿13号但画面标9？存疑；按画面号码记为9），罚球线左下方，盯防HOU 28号"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#20（疑似加福德或华盛顿误标；画面号码20，深蓝，高大内线），紧贴HOU 28号于油漆区"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），后场左侧，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU 15号在高位开阔，右翼2号有突破空间",
+   "gravity_hint": "HOU 28号在篮下吸引双人注意（DAL 9号+20号）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 2号右翼持球观察，15号高位策应，28号低位要位形成牵制，DAL人盯人防守阵型未失位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显掩护动作，28号已落位但未与2号形成挡拆同步，属动态传导阶段",
+  "counterfactual": "若28号提前上提作掩护，可能触发挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

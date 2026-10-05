@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001153.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:03",
+  "shot_clock": 15,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13, DAL 8, 1st Q, 6:03, shot clock 15；回放横幅‘ROCKETS 7-0 RUN IN LAST 1:28’为历史信息，不改当前比分"
+ },
+ "possession": "DAL（蓝衣25号持球推进左翼，面向中线）",
+ "formation": "offense: transition_early；defense: man（HOU球员分散落位，无明显联防迹象）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣25号P.J.华盛顿，左翼持球面向中线，未被贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣7号（非杜兰特，应为阿门·汤普森，红白配色+7号可见），位于三分线顶弧退防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣28号申京，站在罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣1号（实为马绍尔穿13号？但画面中右翼蓝衣1号清晰可见，按视觉编号记为DAL_1；注：实际DAL无1号，此处为视觉误判风险，但帧中号码清晰为1，暂标DAL_1）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣10号贾巴里·史密斯，站高位肘区，盯防DAL切入者"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣7号鲍威尔，刚过半场，背对镜头退防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣（号码模糊，疑似15或36），右底角空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与右翼开阔，HOU外线收缩留出侧翼空间",
+   "gravity_hint": "HOU_28在油漆区吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1(right_corner)"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 25号持球从左翼发起快攻过渡，HOU全员退防形成半场阵地前布防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方尚未落位，无掩护动作，持球人未减速，符合transition特征",
+  "counterfactual": "若DAL 25号提前分球右底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

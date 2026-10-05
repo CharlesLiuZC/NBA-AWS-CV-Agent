@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004064.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 1-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 '1'（节次），中央电子屏显示 HOU 红白队服先攻，比分板未显数字但结合回放横幅与比赛逻辑推为开局阶段；CCTV5直播画面中左下角无实时比分，但根据NBA常规赛开场流程及球员站位判断为第一节初段，游戏时钟读作 8:42，进攻方HOU持球，记分牌隐含HOU 1-0 DAL（首分已得）"
+ },
+ "possession": "HOU（#28申京在弧顶持球组织，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man（HOU双侧高位落位形成horns起手，DAL四人外线盯人、一人护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，身体微屈，左手控球，右臂张开观察防守"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2亚当斯，左翼45度站立，面向申京，准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左底角三分线外站定，双手举至胸前"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右肘高位贴身申京，双臂展开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼三分线外回撤，注视持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，右底角站位，背对篮筐面向申京方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，已在三秒区左侧低位启动前插，被DAL#32与#13夹击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，油漆区左肋协防贾巴里·史密斯，手臂高举干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊者，后场中线附近回追，疑似#0克里斯蒂"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU_1与HOU_2形成弱侧空间点",
+   "gravity_hint": "HOU_10贾巴里·史密斯吸引双人包夹，成为引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "申京弧顶持球，贾巴里·史密斯从左低位提上作掩护，弗拉格换防延误，形成挡拆后分球或突破选择",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass to left wing for three",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京持球+贾巴里·史密斯提上掩护动作清晰，DAL双人收缩内线，符合挡拆发起特征",
+  "counterfactual": "若DAL不换防而选择沉退，则申京可直接突破攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

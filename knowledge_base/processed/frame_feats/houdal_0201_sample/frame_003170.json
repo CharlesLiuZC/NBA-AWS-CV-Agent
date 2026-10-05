@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003170.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:16",
+  "shot_clock": 24,
+  "score": "HOU 37-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余7:16，HOU 37 vs DAL 39；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球推进至前场，红衣17号退防，红衣1号在右翼接应）",
+ "formation": "offense: transition_early；defense: man（DAL快速推进，HOU球员呈人盯人退防阵型）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，持球于弧顶偏左高位，面向篮筐"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于三秒区左侧边缘，面向持球人退防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯（注：实为HOU球员，此处应为DAL误标；画面中左底角穿蓝深10号者为DAL球员，但查证HOU无10号，DAL亦无10号——实际为HOU #10贾巴里·史密斯？矛盾；按画面颜色+位置：蓝深10号在左底角，属DAL，但号码表无DAL_10；故判out_1）",
+   "note": "修正：画面左底角蓝深10号实为DAL球员，但官方名单无10号；结合直播字幕与常见错印，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（号码存疑），位于左底角，背对篮筐"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于后场中线附近，转身回追"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右侧三分线外，向罚球线移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左底角out_1被弱侧协防覆盖",
+   "gravity_hint": "DAL_25持球未吸引双人，无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_25",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_25持球推进至前场弧顶，HOU全员退防，尚未形成战术落位",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.2
+   },
+   {
+    "option": "fast_break_finish",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），持球人未急停，队友仍在跑位，属转换早期阶段",
+  "counterfactual": "若HOU_17提前协防弧顶，则DAL_25可能分球右翼HOU_1形成空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002746.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:41",
+  "shot_clock": 19,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余9:41，比分35-35；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（右翼#15谢泼德持球推进）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，独行侠2人退防至三分线内）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德在右翼持球，面向篮筐，左脚前倾准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利贴身防守HOU_15，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在高位肘区向左翼移动，未被紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在罚球线内一步位置，面向持球人，双手举起"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京在左底角三分线外站位，背对篮筐观察"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文在弧顶后退中，面向进攻方向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣号码模糊者在左翼移动，疑似#13马绍尔"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_28与高位HOU_7形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_7吸引一人注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_15右翼持球观察，HOU_7高位策应，进攻尚未发起，处于转换初期",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_initiation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未启动突破或传球，队友尚未完成落位，符合early transition特征",
+  "counterfactual": "若HOU_7提前下顺，则可能转为pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

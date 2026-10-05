@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001080.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:33",
+  "shot_clock": 24,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 9，DAL 8；1st 节 6:33，24 秒进攻时限；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#25 持球于左翼高位准备投篮，身前无紧逼）",
+ "formation": "offense: horns / defense: man；DAL 在弧顶双人高位站位（#25、#2），HOU 三人低位协防，#13 马绍尔在罚球线附近延误",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，左肘高位持球举球瞄准，面筐，无贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，右肘高位空切后停步，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，位于罚球线内一步，背对篮筐做掩护姿态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣 #7 阿门·汤普森，右翼侧身盯防 #2，脚尖朝向篮下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，站在三秒区左侧边缘，双手张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似 #10 贾巴里·史密斯），从后场快步回撤至三分线外"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 防守重心偏左",
+   "gravity_hint": "DAL_25 吸引 HOU_7 与 HOU_28 注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL #25 在左肘高位持球面对单防，准备干拔三分；HOU 防守阵型未收缩，留出右侧空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_13 screen for DAL_25",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_13 位置接近掩护点但未完成接触，#25 已举球瞄准，属典型单打起手",
+  "counterfactual": "若 HOU_28 提前上抢，则可能迫使传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

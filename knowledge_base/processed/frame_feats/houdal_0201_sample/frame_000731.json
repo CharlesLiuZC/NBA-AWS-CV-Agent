@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000731.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣球员#10持球于右侧肘区，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位发起挡拆前奏，DAL外线紧贴+内线协防轮转",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右侧高位持球，面对DAL#32防守，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正面贴身防守HOU#10，双臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，已切入油漆区左侧，背对篮筐卡位，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于篮下左侧，面向申京，双手举起准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于己方半场左翼，面向前场，未参与当前进攻回合"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#2莱夫利），在HOU#10身后做无球掩护动作，身体侧向"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与弱侧45°开阔，HOU#7尚未落位形成空间点",
+   "gravity_hint": "HOU#10持球吸引DAL#32+潜在协防者（#25），形成局部2v2压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在右侧高位持球，HOU#28从弱侧顺下，DAL#32主防+DAL#25协防护框，即将触发挡拆后分球或中距离出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+顺下路径清晰，符合horns衍生的挡拆启动特征",
+  "counterfactual": "若DAL#25提前换防，则HOU#28将获得空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

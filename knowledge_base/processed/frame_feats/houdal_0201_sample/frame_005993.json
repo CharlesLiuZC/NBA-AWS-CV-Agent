@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005993.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:31",
+  "shot_clock": 15,
+  "score": "HOU 79-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79 vs DAL 69，第3节剩余5:31，进攻时间15秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；DAL在前场双高位站位发起挡拆，HOU四人落位半场人盯人防守",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右侧高位贴身防守DAL#32，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（阿门·汤普森？但属HOU；实为DAL#1应为欧文，但画面中该人穿蓝深1号位于右翼，疑似欧文）——置信度低，暂标DAL_1；位置右翼，面向内线移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于己方半场中线后，面向前场回追"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在左侧低位卡位，背对申京做无球掩护姿态",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼45度，向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣未辨清号码（疑似#25华盛顿），在罚球线内一步顺下，被HOU#28与另一HOU球员夹击"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7空位开阔，左底角无明显接应点",
+   "gravity_hint": "DAL#32持球吸引HOU#28主防+弱侧协防压力，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32持球于弧顶，DAL#2从左肘切出作无球掩护，HOU#28换防跟进，形成错位单打窗口",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "双高位站位+持球人面对单防+弱侧空切者，符合horns衍生的pick-and-roll启动模式",
+  "counterfactual": "若HOU提前夹击DAL#32，则可能触发外弹三分或传球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002966.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:48",
+  "shot_clock": 18,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37，DAL 35；第二节剩余 8:48，进攻时限 18 秒；画面为丰田中心现场直播（CCTV5+ESPN双屏），非回放横幅终场比分"
+ },
+ "possession": "HOU（白红球衣球员#10在篮下起跳投篮，球刚离手；进攻方向朝右篮筐）",
+ "formation": "offense: low_post_set（HOU #10低位接球后转身出手）；defense: man（DAL #2、#25、#32贴身盯防，#32协防护框）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于油漆区右侧，腾空出手投篮，脚未落地"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，紧贴HOU#10起跳封盖，双臂上举"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，站右翼45度，观察球路准备轮转"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于高位肘区，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼三分线外移动，尚未接应"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（非标准号码表，疑似马绍尔穿13号但此帧背号模糊为9，暂标out_1；实际应为DAL_13马绍尔），位于弧顶后撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森），左底角向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#7开阔，但未及时切入；右底角空虚",
+   "gravity_hint": "HOU#10吸走DAL#2与#32部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10低位接球转身中距离跳投，DAL#2起跳封盖，球在空中未触篮筐",
+  "alternatives": [
+   {
+    "option": "HOU#10传球左翼HOU#7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#10假投真传给顺下HOU#28（画面未见）",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（18秒），选择低位单打而非传导，因防守阵型未收缩至三秒区密集",
+  "counterfactual": "若DAL采用drop coverage，HOU#10可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

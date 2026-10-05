@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010203.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:58",
+  "shot_clock": "6",
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，第一节 7:58，进攻时间 6 秒；画面左上角CCTV5台标+‘体育’字样，右下角ESPN横幅含‘SATURDAY PRIMETIME’，场地为Toyota Center（红白星标+‘HOUSTON ROCKETS’字样），非回放帧"
+ },
+ "possession": "DAL（白球衣球员#28申京持球于弧顶偏左，正被DAL蓝衣球员包夹，但球权属DAL进攻方；右侧HOU#7杜兰特无球张开双臂示意要球，实际球在DAL控卫手中）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（DAL三名蓝衣球员呈horns站位：#0克里斯蒂在罚球线，#25华盛顿左肘，#2莱夫利右肘；HOU四人贴身盯防，#28申京被#0与#25协防，#7杜兰特在右翼空位未被紧贴）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京（红边白字，号码清晰），位于三分线内一步顶弧位置，双手持球，身体前倾准备突破，被DAL两名球员夹击"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（白色号码，胸前‘MAVS’清晰），左肘高位，左臂前伸干扰申京视线，右脚卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿（号码清晰），右肘低位，侧身封堵申京突破路线，左手举高"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（号码清晰），右翼45度三分线外，双臂张开要球，无人贴防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（号码清晰），站在篮下油漆区左侧，面向申京方向，准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（号码可见），左翼三分线外，面向球场中央，双手下垂观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森（号码清晰），后场中线附近，面向前场，脚步后撤"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，左底角三分线内，背对镜头，疑似#34阿尔达马"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#7杜兰特右翼wide open，是当前最大空间点",
+   "gravity_hint": "HOU#28申京持球吸引DAL#0与#25双人包夹，形成引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_0",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在horns站位下持球面对双人夹击，尚未发起挡拆，但#2莱夫利已落低位准备掩护接应，属p&r前奏阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion_pass",
+    "probability": 0.2
+   }
+  ],
+  "why": "horns阵型+双人夹击+低位中锋就位，典型p&r预备态；若申京突分给#7则转为motion",
+  "counterfactual": "若申京不等掩护直接强突，则演变为isolation，但当前防守密度高风险大"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

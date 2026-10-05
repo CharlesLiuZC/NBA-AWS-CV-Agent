@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008900.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示实时比分与时间；画面底部横幅为球员数据（弗拉格30分10板5助），非当前比分；CCTV5直播标识可见，属比赛实况帧"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation；defense: man with weak-side help (HOU #8 and #10 both in close proximity to ball handler)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，持球于罚球线内一步左侧，低重心运球突破姿态，红白队2人贴身防守"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#8泰特，背对镜头，左臂伸展干扰，位于弗拉格右前方"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，正面面向弗拉格，双臂张开封堵突破路线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#11欧文），侧身站立于左侧45度三分线外，未持球"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣（号码模糊，疑似#1阿门·汤普森），位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，out_1处于空位但未被传；右侧底角无可见接应点",
+   "gravity_hint": "DAL_32吸走两人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_8",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格在罚球线内左侧持球单打，面对HOU双人紧逼防守，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位，两名防守人直接贴身，属典型单打场景",
+  "counterfactual": "若HOU一人换防延误，弗拉格可能获得中距离空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

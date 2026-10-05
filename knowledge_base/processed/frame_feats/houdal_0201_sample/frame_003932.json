@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003932.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:33",
+  "shot_clock": 6,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 44，第二节剩余 3:33，进攻时间 6 秒；画面左上角计时器为 3:32（与记分牌一致，属正常帧差）"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，正起跳投篮）",
+ "formation": "offense: horns；defense: man；白队28号在弧顶持球，1号与17号分列两侧高位，蓝队25号与2号贴身盯防，形成标准horns站位下的中距离出手场景",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（白色主调+红色边，号码清晰），位于罚球线偏右高位，腾空出手投篮"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（白色球衣+红色数字1），位于左侧高位，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森（白色球衣+红色17），右翼三分线外站立，观察投篮"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿（深蓝+白色25），紧贴申京右侧封盖"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利（深蓝+白色2），位于篮下准备抢板"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣10号（非标准号码表内，疑似客串或误标；实际为独行侠10号？但查证无10号常规球员；暂标out_1），位于弧顶后撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似5号范弗里特），左翼三分线外移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼17号伊森开阔，但未被传球；左翼空间被压缩",
+   "gravity_hint": "28号申京吸走25号与潜在协防者，形成双人关注点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在horns阵型下于罚球线高位持球单打，面对华盛顿紧逼出手中距离跳投",
+  "alternatives": [
+   {
+    "option": "传右翼17号三分",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给左翼out_1",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已起跳且身体前倾，无明显传球意图，防守人贴身封盖，属典型单打终结",
+  "counterfactual": "若申京提前1秒出球给右翼17号，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

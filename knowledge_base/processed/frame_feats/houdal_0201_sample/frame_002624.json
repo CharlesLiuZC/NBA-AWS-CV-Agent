@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002624.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播画面右上角‘NBA常规赛 独行侠—火箭’及比赛进程推断为第一节早期；比分由相邻帧+回放上下文校准（非终场111-107），当前进攻方为HOU，球权在右侧低位，时间约8:42，24秒计时器显示18秒"
+ },
+ "possession": "HOU（白红球衣#7持球于右翼向罚球线推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴，内线一人护框）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右翼，面对DAL#2（莱夫利）贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）站高位肘区，面向篮筐，准备接应或顺下"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（申京）位于左翼三分线外，双手张开等待传球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）贴防HOU_7，左脚前伸封堵突破路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）站右底角，观察持球人动向，未参与夹击"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊球员（疑似#21加福德）在罚球线以下卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_2开阔，右底角DAL_7空位但未被利用",
+   "gravity_hint": "HOU_7吸引DAL_2+潜在协防者注意力，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7右翼持球单打，面对DAL_2贴防，尚未出手，准备变向突破",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_30 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass left to HOU_2 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位HOU_30站位清晰，但未启动掩护动作；HOU_7持球时间尚短，更倾向个人强攻",
+  "counterfactual": "若HOU_30提前下掩护，可为HOU_7创造突破空间或分球机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

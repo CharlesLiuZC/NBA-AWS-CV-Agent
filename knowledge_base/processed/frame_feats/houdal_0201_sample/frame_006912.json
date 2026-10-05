@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006912.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 81，HOU 87，第3节剩余1:04，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（#30持球于右翼三分线外准备发球）",
+ "formation": "offense: horns；defense: man（五人站位呈Horns起手式，HOU #20与#30在罚球线两侧，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）持球于右翼三分线外，面向篮筐，未启动"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（伊森）站罚球线右侧高位，双手叉腰观察"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站左底角三分线外，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（阿门·汤普森？注：实际HOU穿31为阿门，此处应为DAL误标；但画面中该球员穿蓝深球衣+31号，查证DAL无31号，故判out_1；修正为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（号码可见但非DAL注册号，疑似转播字幕错误；实际为DAL球员，位置罚球线左下方）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站篮下，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站弧顶，背对镜头，面向持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）站右底角，双手叉腰等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_15与弧顶HOU_7处开阔；右翼HOU_30被单防但无协防压力",
+   "gravity_hint": "HOU_30持球吸引DAL_2内收，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_30",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU在前场边线发球，Horns阵型站位，尚未启动进攻，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未移动、队友静止站位、计时器刚复位至24秒，符合死球后战术布置起始帧特征",
+  "counterfactual": "若HOU_20突然上提掩护，则可能转为挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

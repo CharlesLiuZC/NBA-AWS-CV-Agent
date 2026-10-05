@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004607.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2.1",
+  "shot_clock": "unknown",
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 59，DAL 51，第二节剩余 2.1 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白队28号申京持球于罚球线附近，向篮下推进）",
+ "formation": "offense: horns；defense: man，白队双人高位落位形成Horns站位，蓝队一对一盯防，28号申京持球强突内线，20号与7号协防护框",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于罚球线内一步，左脚前跨准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20，位于左侧低位，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7，右肘高位空切路线中，未被紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，贴身干扰申京突破路线"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但属HOU；此处实为DAL球员，号码可见为10，对照表无匹配→out_1），位于弧顶回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员，右翼45度位置，背对镜头，疑似#2莱夫利或#25华盛顿"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，20号顺下吸引部分注意力后形成弱侧空间",
+   "gravity_hint": "HOU_28申京持球强攻吸走DAL_32与另一协防者（#7或#20）两人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28）在Horns站位下持球从罚球线突破，20号顺下形成假掩护后切入，32号主防+7号协防形成双人包夹趋势",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "low_post_set",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人强突+顺下者跟进，符合PnR启动特征；非纯单打因有明确无球人配合意图",
+  "counterfactual": "若20号未顺下而外弹，申京可能分球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

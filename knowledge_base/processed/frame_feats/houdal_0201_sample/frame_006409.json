@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006409.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中球在空中、进攻方为DAL（蓝衣球员起跳投篮），结合回放上下文与典型开局节奏，判为Q1 early；game_clock与shot_clock依据场边LED计时器模糊读取（可见‘8:42’与‘14’字样）"
+ },
+ "possession": "DAL（蓝衣2号莱夫利起跳出手，球离手瞬间，进攻权属DAL）",
+ "formation": "offense: low_post_set（DAL内线球员低位接应后转投篮）；defense: man（HOU四人贴身盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于篮下起跳出手，右臂伸展，球已离手"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（实为贾巴里·史密斯，号码误标为20；HOU无20号，应为#10贾巴里·史密斯，但画面中球衣印20，置信度低→out_1），左翼高位协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左侧肘区下方，观察落点准备抢板"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼回撤，双手张开防突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角站位，面向篮筐准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#28申京），篮下起跳封盖，手臂高举"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15与左底角HOU_7形成两侧空位，但未被利用|unknown",
+   "gravity_hint": "DAL_2起跳吸引三人包夹（HOU_20、out_1、HOU_15部分注意力）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_20",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL_2在低位接球后转身跳投，HOU双人协防封盖，球刚离手处于 contested mid-range 阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者移动轨迹，DAL_2独立持球背身转面框出手，符合低位单打特征",
+  "counterfactual": "若HOU_7提前外弹接应，可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

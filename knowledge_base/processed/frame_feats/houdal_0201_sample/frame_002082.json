@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002082.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余37.0秒，24秒进攻时限；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（右翼持球者#4白衫球员正运球推进，面向篮筐，队友在左翼与弧顶接应）",
+ "formation": "offense: transition_early；defense: man（独行侠球员一对一退防，无明显包夹或联防迹象）",
+ "players": [
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#4（非标准号码表内，疑似临时替换或误标；位置右翼持球，黄蓝鞋）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白衫#1阿门·汤普森，站在罚球线延伸区，面向持球人"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但属HOU；实为DAL球员，号码10存疑，可能为马绍尔13号误识；暂标DAL_10），贴身盯防HOU_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，从后场回追至左翼，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，站于三秒区左侧，面向持球人方向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白衫#28申京，位于己方半场中线附近，转身回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白衫无号球员（疑似#5范弗里特），弧顶位置，面向右侧"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_4"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与弧顶开阔，HOU_1与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_4持球吸引DAL_10与DAL_2注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_4",
+   "HOU_1",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_4"
+  ],
+  "actual_action": "HOU_4右翼持球推进，HOU_1高位接应，DAL执行人盯人退防，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友处于分散跑位而非定点掩护站位，符合快攻转换初期特征",
+  "counterfactual": "若HOU_1下顺，则可能转为低位挡拆；当前选择外弹保持空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

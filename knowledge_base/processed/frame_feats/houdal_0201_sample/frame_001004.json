@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001004.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；顶部横幅为CCTV5直播NBA常规赛独行侠—火箭，非本场比分；底部CBA预告横幅与本场无关"
+ },
+ "possession": "HOU（红白球衣28号持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（双方球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，弧顶持球，身体微屈，左手控球，右臂张开护球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔，左肘高位贴身防守申京，双臂展开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（非标准号码表，疑似误标；实际应为HOU_1阿门·汤普森或HOU_10贾巴里·史密斯，但号码模糊），左翼三分线外移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，右翼低位卡位，背对篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，已切入罚球线内一步，被DAL_2（莱夫利）与DAL_21（加福德）双人围堵"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，内线协防杜兰特，左臂上举干扰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德，右侧篮下卡位，面对HOU_7"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_20区域开阔，但未接应；右翼DAL_25空位但无传球路线",
+   "gravity_hint": "HOU_7吸引双人防守形成引力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "申京弧顶持球，杜兰特顺下形成挡拆后被双人包夹，进攻停滞",
+  "alternatives": [
+   {
+    "option": "HOU_28突分左翼HOU_20三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28回传底角（画面外）",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京持球时杜兰特已完成顺下动作，DAL内线双人收缩形成典型挡拆应对",
+  "counterfactual": "若DAL不双人包夹HOU_7，则其可轻松接球上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

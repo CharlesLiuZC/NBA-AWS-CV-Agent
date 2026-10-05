@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007690.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:50",
+  "shot_clock": 18,
+  "score": "HOU 91-83 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 83 HOU 91 4TH 8:50 18；CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10贾巴里·史密斯在弧顶持球，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man（HOU双侧高位站位形成horns起手，DAL四人落位人盯人，#0克里斯蒂贴防持球人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯（红边白字）弧顶持球，身体微屈，面对DAL #0防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（白字）正面紧贴HOU #10，双手张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#30卡佩拉（红边白字）位于右肘高位，面向篮下准备顺下"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁（白字）左翼回撤，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28申京（红边白字）在罚球线内一步背身站位，面向篮筐"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（疑似马绍尔13号误标？但画面中该球员穿30号深蓝球衣，实际应为out_1；暂按可见号码标DAL_30）右翼移动中"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码球员（疑似#2莱夫利）在左肘低位做掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #30与#28形成内线牵制留出右侧三分空间",
+   "gravity_hint": "HOU #28申京在油漆区吸引DAL两名内线注意（#2与#30附近）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #10在horns站位下持球观察，#28低位卡位，#30右肘高位准备切入或外弹，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for #10",
+    "probability": 0.35
+   }
+  ],
+  "why": "弧顶双高位站位+持球人未启动突破，符合horns战术起手特征；无明显挡拆动作发生",
+  "counterfactual": "若#28上提掩护，则转为标准挡拆；当前选择观察可能因DAL协防到位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

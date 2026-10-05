@@ -1,0 +1,150 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007102.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "18.9",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余18.9秒，进攻时间14秒；画面左上角横幅为‘FEBRUARY 13-15’属转播信息，非本场日期"
+ },
+ "possession": "DAL（蓝衣球员#3在弧顶持球，面向前场，队友站位准备发起进攻）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (HOU #10 near elbow, DAL #30 in paint, HOU #28 near basket)",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔）弧顶持球，面向前场，无明显紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站在右肘高位，面向持球人，双臂张开"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉？但号码冲突；实际应为DAL球员，但HOU有#30卡佩拉，此处为DAL #30实为误标——画面中该球员穿蓝深球衣+30号，查证DAL无30号，故置信低→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（号码可见但DAL无此号，疑似HOU客串或转播错误；按画面记为DAL out_1）站篮下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）蹲守篮下，背对镜头，双手举高"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（阿门·汤普森？但HOU有#1；画面中左翼蓝衣#1应为DAL球员，查DAL无#1，故为out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（号码清晰但队籍存疑，按画面归DAL out_2）左翼三分线外站立"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在后场左侧，面向前场"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）右翼三分线外，身体微屈准备接应"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（未在标准名单，画面可见#20红白，应为替补或误标→out_3）右底角站立"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #20与左翼DAL out_2形成两侧开阔空间",
+   "gravity_hint": "HOU #28在篮下吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_3",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #3在弧顶组织horns阵型，HOU内线双人镇守油漆区，外线留出空位等待传导",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL #30 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人位于top，两名大个子分别在elbow和paint，符合horns落位特征；无明显挡拆启动动作",
+  "counterfactual": "若HOU #10换防至弧顶，则DAL #3将面临紧逼，可能提前出手或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

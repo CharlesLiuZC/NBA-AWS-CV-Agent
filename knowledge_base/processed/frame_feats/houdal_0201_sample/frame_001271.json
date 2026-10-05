@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001271.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被多重叠层遮挡（CCTV5直播横幅+League Pass广告+Emirates边线标），无法读取具体比分与时间；画面为实时比赛镜头，非回放帧"
+ },
+ "possession": "HOU（红白2号球员在篮下持球攻框，32号DAL球员贴身防守，球权归属HOU）",
+ "formation": "offense: low_post_set；defense: man（2号HOU背身低位要球后强起，32号DAL贴防，另一DAL球员（1号）从右侧协防补位）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白2号（申京）在油漆区背身持球强起上篮，左臂护球，右脚蹬地起跳"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号（弗拉格）正面贴身顶防HOU_2，双臂张开封堵出手路线"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深1号（欧文）从右侧翼快速回缩至罚球线附近，准备协防或抢板"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）位于左侧45度三分线外，面向篮筐观察局势"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似#10贾巴里·史密斯）站在高位肘区，背对篮筐卡位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼7号开阔，但未接应；油漆区拥挤",
+   "gravity_hint": "HOU_2吸走两人防守（32号主防+1号协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2在低位背身单打，面对DAL_32紧逼防守强行上篮，DAL_1从侧翼补防形成双人包夹雏形",
+  "alternatives": [
+   {
+    "option": "pass_out_to_left_wing_7",
+    "probability": 0.3
+   },
+   {
+    "option": "fadeaway_jumper",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_2已启动上篮动作且身体前倾，无明显传球意图；防守者贴身+协防到位，属典型低位强攻受阻场景",
+  "counterfactual": "若HOU_2提前分球给左翼7号，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

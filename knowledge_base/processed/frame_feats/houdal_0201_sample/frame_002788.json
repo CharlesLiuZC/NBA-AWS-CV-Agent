@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002788.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:21",
+  "shot_clock": 19,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:21，进攻时间 19 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣1号持球推进至右翼三分线外，准备组织）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人站位（1号+10号），DAL四人落位半场盯人，1号持球观察，10号低位卡位，28号申京在罚球线附近策应",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，右翼三分线外持球，面向篮筐，左手运球，无明显防守压迫"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，左肘低位背身卡位，面对DAL 25号P.J.华盛顿贴防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于油漆区左侧，面向1号方向准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，左肘低位紧贴HOU 10号，双手张开防突破"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔，弧顶站位，面向持球人，未积极上前施压"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，左翼45度位置，向底角移动中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，左底角三分线外站定，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU 7号空位开阔，右翼HOU 1号有出手空间",
+   "gravity_hint": "HOU 28号申京在内线吸引DAL 21号与潜在协防注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 1号在右翼持球，HOU 28号在罚球线策应，HOU 7号左底角空切后站定，DAL执行人盯人，尚未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (1号+28号)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (1号单打)",
+    "probability": 0.35
+   }
+  ],
+  "why": "弧顶双人站位+低位卡位是典型horns起手式，申京作为高位轴心具备挡拆/策应双重威胁",
+  "counterfactual": "若DAL提前换防或收缩，HOU 7号将获得更宽裕的三分出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

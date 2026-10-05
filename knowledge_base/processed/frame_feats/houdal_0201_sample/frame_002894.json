@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002894.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示；画面顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非实时比分"
+ },
+ "possession": "HOU（白红球衣球员#10倒地护球，球在HOU控制中）",
+ "formation": "offense: low_post_set；defense: man（独行侠球员#32贴身防守，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护球倒地",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，倒地右手护球，左膝着地，面部朝向篮筐方向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弯腰伸手干扰，右脚踩在HOU_10背部附近，头带白色发带"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（疑似#28申京），仅上半身可见于画面左侧边缘，面向球场中央"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员（背号模糊，疑似#11欧文），坐姿观众席前排后方，仅头部与肩部可见"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（仅右臂与部分躯干可见，位于画面左下角）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人；HOU_10倒地形成局部空间压缩",
+   "gravity_hint": "DAL_32单人紧贴HOU_10，未吸走协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "HOU_10倒地护球，DAL_32贴身干扰，裁判未鸣哨，属争球前僵持状态",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   },
+   {
+    "option": "turnover",
+    "probability": 0.4
+   }
+  ],
+  "why": "球权仍在HOU手中但进攻中断，无投篮动作，符合死球重置前典型场景",
+  "counterfactual": "若DAL_32提前伸手抢断成功，则可能形成快攻反击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

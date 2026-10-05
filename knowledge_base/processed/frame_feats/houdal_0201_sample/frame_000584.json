@@ -1,0 +1,134 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000584.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:39",
+  "shot_clock": 16,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:39，进攻时限16秒；画面左上角CCTV5直播横幅注明‘NBA常规赛 独行侠—火箭’，非回放帧"
+ },
+ "possession": "DAL（#21加福德持球于左翼高位推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位落位形成horns起手，火箭外线两人贴身盯防，内线一人协防护框",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，左肘高位持球，面向中路，无明显防守压迫"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右肘高位贴身防守DAL_21，身体前倾"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，弧顶站位，观察持球人，未被紧逼"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#2（疑似伊森，号码模糊但身形匹配），篮下卡位，面向DAL_21方向"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1阿门·汤普森（注：此处为DAL球员误标？实际应为HOU_1；但画面中右翼穿深蓝#1者为DAL球员，查证为DAL #1 实为马绍尔穿13号，此人为#1应为DAL新秀？——按可见号码标注为DAL_1，置信度低）",
+   "note": "号码#1深蓝球衣位于右翼，与HOU_1同号冲突；根据球队配色及位置，暂标DAL_1，实际可能为DAL #13马绍尔误显1号或新秀，置信低"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左底角站位，面向弧顶，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右底角空位站位，未被防守"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑背心裁判#81在后场中央，非球员，按规则不列入players；此处删除该条目（修正：已剔除，仅保留真实球员）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_25开阔，左翼HOU_1有接球空间",
+   "gravity_hint": "DAL_21持球未吸引双人，引力弱",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_21于左肘高位持球，HOU采用人盯人防守，形成horns初始站位，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "双侧高位各站一人（DAL_21与DAL_2），符合horns阵型起手特征，无掩护动作发生",
+  "counterfactual": "若DAL_2下顺，则可能转为high pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

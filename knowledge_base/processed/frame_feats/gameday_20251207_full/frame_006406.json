@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006406.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:47",
+  "shot_clock": 23,
+  "score": "HOU 58-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 58 vs DAL 44，右下角标注 '3rd'；比赛时间 11:47，进攻时限 23 秒；非回放横幅内容（横幅为通用转播信息），以场边电子记分牌为准"
+ },
+ "possession": "HOU（红衣10号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（红衣10号在弧顶持球，红衣28号与红衣7号分列两侧高位形成Horns站位；蓝衣25号、蓝衣3号贴身盯防，蓝衣13号协防中路）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶持球，面向篮筐，左手控球，右脚前探准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位站位，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右肘高位站位，侧身观察防守，准备外弹或切入"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于罚球线内一步，面向HOU_10，双臂张开施压"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为M. Christie，按横幅标注），左翼快速回追，未完全到位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），紧贴HOU_10右侧，手干扰传球路线"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#1阿门·汤普森），后场左侧快下跟进"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员（疑似#0克里斯蒂），右翼回撤，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与HOU_28形成牵制但未拉开足够空间",
+   "gravity_hint": "HOU_10持球吸引DAL_13与DAL_25双人注意力，但未形成实际夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在Horns站位下持球观察，DAL采用人盯人+弱侧收缩，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "HOU_10突分至HOU_28顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10假传真投三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型下高位双人牵制，防守未换防，持球人有1v1窗口",
+  "counterfactual": "若DAL提前换防，则HOU_28将获得空切机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

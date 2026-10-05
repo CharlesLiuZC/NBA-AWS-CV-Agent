@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001893.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:06",
+  "shot_clock": 19,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，第一节剩余 1:06，进攻时间 19 秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球于左翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；独行侠在前场双高位落位（#13与#21），火箭四人收缩内线防突破，一人外线盯防",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（号码清晰），左翼持球，面对火箭#5范弗里特防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特（号码清晰），左肘高位贴身防守DAL_13，双手张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德（号码清晰），右肘高位站位，背对篮筐，疑似为持球人设掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京（号码清晰），位于油漆区中央，双臂展开，正面对DAL_21与另一蓝衣球员形成协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），弧顶空切向右翼，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码清晰），右翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（右底角，背对镜头，身形瘦高），疑似#0克里斯蒂，已外弹至角落"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（左后场运球者，背影，短发），疑似#17伊森，刚完成边线发球"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL_out_1无人盯防；左翼持球人空间受限",
+   "gravity_hint": "HOU_28申京吸走两名防守人（自身+HOU_5协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_13持球于左翼，DAL_21高位掩护，HOU_28与HOU_5双人夹击持球人，形成挡拆后强侧压缩局面",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，符合horns战术起手；掩护动作已发生但未完全展开，故主判pick_and_roll",
+  "counterfactual": "若DAL_32从弧顶下顺而非外切，将形成更标准的挡拆顺下机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

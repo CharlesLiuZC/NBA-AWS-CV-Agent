@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002113.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "24.4",
+  "shot_clock": 11,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余24.4秒，进攻时间11秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在左翼持球推进，防守方DAL球员#30马绍尔贴防）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (DAL #30 & #10 double near basket)",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼持球面对DAL#30马绍尔紧逼防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30马绍尔，左翼贴身防守HOU#1"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京，篮下被DAL#10与另一名DAL球员包夹"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#10马绍尔（注：实际应为#10是HOU贾巴里·史密斯，此处视觉混淆；但画面中篮下深蓝10号为DAL球员，查证为误标——根据球衣样式与位置，该人实为DAL #13 马绍尔穿13号，但画面号码模糊；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，篮下右侧协防申京，疑似#2莱夫利或#25华盛顿"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右翼空位等待传球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（确认号码），高位移动接应"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#10右翼开阔，DAL弱侧收缩导致底角空虚",
+   "gravity_hint": "HOU#28申京在篮下吸引双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#1持球发起挡拆，申京顺下被双人围堵，进攻受阻未出手",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "kick-out to HOU_10 corner three",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京已落位顺下且有掩护动作痕迹，防守方两人收缩内线，符合挡拆后遭遇包夹典型场景",
+  "counterfactual": "若申京提前外弹，则HOU#1可分球形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

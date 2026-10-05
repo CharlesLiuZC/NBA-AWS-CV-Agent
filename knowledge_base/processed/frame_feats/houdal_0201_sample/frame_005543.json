@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005543.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:14",
+  "shot_clock": 16,
+  "score": "HOU 69-59 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 59 HOU 69，第3节 8:14，进攻时间16秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队球员#1阿门·汤普森在左侧肘区持球，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL两名防守者贴身盯防持球人与弱侧射手）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘高位持球，面对DAL #00（深蓝球衣无号码清晰可见，疑似#0克里斯蒂）贴身防守"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（号码模糊，位置与动作匹配DAL #0克里斯蒂），左肘高位紧贴HOU #1"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在弧顶，双手张开准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼45度三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右翼回撤中，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于己方半场中线附近，向右侧移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右底角站定，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #17左翼开阔，HOU #7弧顶空位；DAL弱侧收缩导致左翼空间充足",
+   "gravity_hint": "HOU #1持球吸引DAL #00+潜在协防者（#21在油漆区预备）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1在左肘高位单打DAL #00，佯装突破后观察弱侧空位，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU #17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突分至弧顶HOU #7",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于高压力单打位，但弱侧有明确空位点，战术意图偏向创造三分机会而非强攻",
+  "counterfactual": "若DAL #21提前上提夹击，则HOU #1可快速分球至底角或顺下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

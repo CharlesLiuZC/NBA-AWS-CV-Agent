@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008009.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；横幅显示‘NBA常规赛 独行侠—火箭 直播’，但未显示实时比分与时间"
+ },
+ "possession": "HOU（贾巴里·史密斯#10持球推进，面向篮筐，右脚在前，左臂护球）",
+ "formation": "offense: motion；defense: man（独行侠16号、30号贴身盯防，20号协防中路）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10 SMITH JR，持球于右腰位，面对DAL 16号防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16 MAUS，左臂伸展封堵传球路线，重心压低对位HOU_10"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#30 CISSE，背对镜头，右臂张开干扰内线，位置在罚球线内一步"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似误标；实际应为HOU球员，球衣背面可见‘20’但HOU无20号；置信度低→out_1），位于HOU_10身后偏左，黄鞋，疑似掩护后顺下"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊），位于左侧三分线外，面向球场中心，双手下垂，处于回追状态"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无DAL球员覆盖；HOU_10右侧45度有空档",
+   "gravity_hint": "HOU_10吸引DAL 16号+30号双人注意力，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_16"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在肘区持球单打，DAL 16号主防、30号弱侧协防形成夹击雏形，尚未完成出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护者到位，HOU_20位置偏后且未做挡拆动作，更符合单打起手",
+  "counterfactual": "若HOU_20提前上提作掩护，则转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

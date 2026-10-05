@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007788.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（红白1号持球于左翼高位，正做投篮假动作，队友在弧顶与右侧45°接应）",
+ "formation": "offense: horns；defense: man（HOU 1号在左肘高位持球，10号在右翼，另一红衣球员在罚球线附近策应；DAL三名蓝衣球员贴身盯防，一人协防中路）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，左肘高位持球举臂作投篮假动作，面对DAL蓝衣防守者"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，右翼45°站位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝3号（非标准号码表，疑似马绍尔穿13号但画面标3，置信低），左翼退防姿态，注视持球人"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝16号考德威尔-马丁，篮下卡位，双臂张开防突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝32号弗拉格，左肘低位贴身防守HOU 1号，身体前倾施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见者，弧顶位置，面向篮筐移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背号模糊者，后场左侧慢跑回位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，但未被传球；左底角空虚",
+   "gravity_hint": "HOU_1吸走DAL_32与潜在协防者，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号在左肘高位持球做投篮假动作，吸引DAL 32号贴身+16号内线协防，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破左路抛投",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于高威胁区域且有空间点牵制，防守重心集中于其身上，符合单打战术启动特征",
+  "counterfactual": "若HOU_10提前外弹至底角，则右底角将成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

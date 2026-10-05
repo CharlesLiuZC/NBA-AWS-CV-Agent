@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007211.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:29",
+  "shot_clock": 17,
+  "score": "HOU 82-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 82（红底白字）、DAL 59（蓝底白字），右下角标注 '3rd' 与 '2:29'，符合实时比赛画面；回放横幅未覆盖记分牌主体，可信度高"
+ },
+ "possession": "HOU（#7持球推进至右翼三分线外）",
+ "formation": "offense: transition_early；defense: switch_heavy（红队快攻推进，蓝队多人回追并尝试换防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右翼三分线外，面向篮筐，无贴身防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于右肘高位，向篮下移动"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#25（P.J. Washington 实穿25号？但根据号码表应为DAL球员；此处存疑→按视觉判：红衣25号非标准名单，暂标out_1；实际应为DAL_25，见下）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J. Washington）在油漆区顶防红衣持球人，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）从后场回追至左翼，身体前倾"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在左肘低位协防，指向持球人方向"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#10贾巴里·史密斯）于弧顶空切"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7有出手空间；左翼与底角被压缩",
+   "gravity_hint": "DAL_25在篮下形成引力点，吸引HOU_1与HOU_out_1注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "HOU_7持球推进至右翼，队友空切，DAL采用换防+协防应对快攻",
+  "alternatives": [
+   {
+    "option": "HOU_7传球给顺下的HOU_1打二打一",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7急停跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充裕（17秒），红队人数优势且蓝队尚未落位，属典型early transition",
+  "counterfactual": "若DAL_2提前补位，则HOU_7将被迫传球或回撤"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004007.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:55",
+  "shot_clock": 24,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 44，第二节剩余 2:55，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员在前场右侧持球推进方向朝左）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回防/推进姿态，无明显站位阵型）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右侧翼位，面朝篮筐，手臂微抬，无球移动中"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背影模糊球员（疑似 #1 阿门·汤普森），位于画面前景顶部，持球面向左侧"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员（号码不可辨），左侧翼位，侧身回追"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "站立观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰衣教练/工作人员（非裁判），背景中站立，非球员不计入 players，此处误标，应剔除——修正：不列入 players"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣球员（号码不可辨），高位肘区，双臂张开面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼 HOU_10 开阔，左侧被 DAL 防守压缩",
+   "gravity_hint": "HOU_out_1 持球吸引一人盯防，未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_out_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 持球人从后场推进至前场右侧，队友 HOU_10 向右翼空切，DAL 防守尚未落位",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛刚过半节，记分牌显示 2:55，双方球员仍在跑动中，无站桩阵型",
+  "counterfactual": "若 DAL 提前落位形成 zone_2_3，则 HOU 右翼空间将被压缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

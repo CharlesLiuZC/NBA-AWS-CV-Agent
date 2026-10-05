@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006919.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，HOU 87 vs DAL 81，第3节剩余1:04，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不用于当前帧"
+ },
+ "possession": "DAL（蓝衣30号持球于罚球线附近，准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球区形成对峙，DAL 30号与16号在高位，HOU 20号与5号在低位布防",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣30号（达拉斯），高个子，持球于罚球线左肘位，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣16号（考德威尔-马丁），右肘高位举手要球，面向30号"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣20号（伊森），站在30号身前一步，双臂张开防守"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣5号（范弗里特），位于左侧45度，面向球场中央"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号（鲍威尔），站右底角三分线外，未被贴防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），位于中圈顶弧，背对篮筐"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（头戴白带），位于后场右侧边线，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角7号开阔，左翼5号有空当",
+   "gravity_hint": "30号吸引HOU 20号贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_30",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_30"
+  ],
+  "actual_action": "DAL 30号在罚球线持球等待裁判哨响重启比赛，双方已落位，非进攻发起阶段",
+  "alternatives": [
+   {
+    "option": "horns set with screen imminent",
+    "probability": 0.3
+   }
+  ],
+  "why": "球未移动、计时器静止于24秒、球员站位规整，符合死球后发球前的重置状态",
+  "counterfactual": "若30号提前运球，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

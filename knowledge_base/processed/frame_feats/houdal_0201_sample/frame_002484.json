@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002484.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:37",
+  "shot_clock": 20,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第二节 11:37，20秒进攻时间；横幅标注‘NBA常规赛 独行侠—火箭 直播’，场地为Toyota Center"
+ },
+ "possession": "HOU（白球衣2号持球推进至前场右侧）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，火箭2号带球过半场，独行侠多人退防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（伊森）持球位于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）站右底角，面向中路，手臂张开接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）位于高位肘区，背对篮筐，观察持球人"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#12（亚当斯？注：实际应为独行侠无12号；画面中蓝衣12号疑似误标，实为DAL_13马绍尔穿13号但号码模糊→out_1）→修正为 out_1，蓝深球衣、12号字样可见但与DAL roster不符，暂标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣、号码似12（实非DAL注册号），站申京身前实施贴防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于左翼，回追中，双手张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于弧顶偏左，面向持球人，重心低准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）位于左翼三分线外，侧身面向篮下"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，左翼HOU_10空位；中路被压缩",
+   "gravity_hint": "HOU_28在高位吸引一人防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_2持球从右路推进，申京高位策应，阿门埋伏右底角，独行侠四人退防形成人盯人",
+  "alternatives": [
+   {
+    "option": "HOU_2突分右底角HOU_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_2传HOU_28高位单打",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于开阔右翼，进攻时间充足（20秒），且右底角空间最大，符合快攻转阵地初期选择",
+  "counterfactual": "若HOU_28提前顺下，则可能触发挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

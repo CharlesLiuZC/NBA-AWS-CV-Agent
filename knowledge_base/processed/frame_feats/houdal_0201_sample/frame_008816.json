@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008816.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:39",
+  "shot_clock": 24,
+  "score": "HOU 103-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 97，第4节 3:39，24秒进攻时间；画面为实时比赛非回放（无回放延迟特征，CCTV直播标识+球员动态姿势）"
+ },
+ "possession": "DAL（#13马绍尔在罚球线附近持球准备发球，面向前场）",
+ "formation": "offense: horns_set（两名HOU球员在罚球线两侧弯腰卡位，DAL三名球员呈Horns站位）；defense: man（HOU球员一对一盯防，无明显换防或区域迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，罚球线左侧弯腰卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，站在中圈顶弧持球，准备发边线球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，罚球线右侧弯腰卡位，面向马绍尔"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，站在油漆区边缘，面向发球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外站立，双手叉腰观察"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左翼三分线外移动中，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，底线附近退防姿态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7位置开阔，左翼DAL_32有空当",
+   "gravity_hint": "HOU_28在低位形成内线引力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #13马绍尔在中圈顶准备发边线球，HOU双人卡位防守，双方处于死球重置阶段",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.1
+   }
+  ],
+  "why": "发球前站位固定、无运球/掩护动作，符合死球重置特征",
+  "counterfactual": "若HOU提前包夹发球人，则可能触发5秒违例或抢断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.95
+}

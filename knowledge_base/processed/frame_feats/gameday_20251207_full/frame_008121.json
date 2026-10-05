@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008121.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "4:56",
+  "shot_clock": 16,
+  "score": "HOU 96-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 96（红底白字），DAL 76（蓝底白字）；右下角标注 '4th' 与 '4:56'，shot clock 显示 '16'；回放横幅未覆盖记分牌核心区域，判读可信"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion, defense: man — DAL球员在弧顶发起传导，HOU采用人盯人防守，无明显挡拆结构，属半场阵地过渡阶段",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼，面向球场中央，双手下垂，处于退防姿态"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（马绍尔，实穿13号但画面中背号模糊为3，结合底部数据栏‘Naji Marshall 80.0%’确认）持球于弧顶，被HOU#28贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在高位肘区紧贴DAL持球人，双臂张开施压"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）位于右翼三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（伊森，号码可见）在右底角接应，屈膝准备接球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文）在左低位卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔实际号码，但画面中背号清晰为13，与底部数据栏一致）从罚球线向篮下切入，被HOU两人包夹"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森）在后场左侧退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#20开阔，左翼HOU#7空位但未接应",
+   "gravity_hint": "DAL#13顺下吸引双人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_3",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL#3在弧顶单打HOU#28，DAL#13顺下牵制形成局部2v2，进攻未完成",
+  "alternatives": [
+   {
+    "option": "pass to corner HOU_20 for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to wing DAL_0",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人面对紧逼且内线有重兵，传球选择受限，但右底角空间存在未利用",
+  "counterfactual": "若HOU#28换防延误稍慢，DAL#3可直接突破上篮"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

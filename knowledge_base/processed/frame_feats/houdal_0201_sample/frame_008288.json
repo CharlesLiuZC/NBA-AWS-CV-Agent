@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008288.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:26",
+  "shot_clock": 12,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字样，DAL 88 / HOU 96，第4节剩余6:26，进攻时间12秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with drop coverage on paint (DAL 31 & 16 near basket, DAL 10 guarding ball handler)",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京持球于右翼三分线外，面对DAL黑衣10号防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯贴身防守HOU_28"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7伊森站右底角空位，未被紧逼"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森（注：此处应为#17伊森，但画面中右翼高肘位为另一名白衣球员，号码模糊；按规则认不出填out_1；修正：实际可见白球衣#17在右侧45度高位，号码清晰）"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇站罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁在篮下左侧卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森位于弧顶，观察局势"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔在左翼回撤防守"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7右底角开阔，HOU_1弧顶空位",
+   "gravity_hint": "HOU_28持球吸引DAL_10紧逼与内线协防视线",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28右翼持球单打，DAL_10贴身防守，内线两人收缩准备协防，HOU_7底角空位未被传导",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU_7三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球弧顶HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于强侧单打位置，弱侧空间充足但未触发传导决策",
+  "counterfactual": "若HOU_28提前出球给HOU_7，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

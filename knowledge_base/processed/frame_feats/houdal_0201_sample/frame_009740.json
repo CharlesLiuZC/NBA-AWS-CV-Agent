@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009740.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛上下文推定为开场阶段，结合典型首节前2分钟得分节奏与球员站位判断为Q1；game_clock与shot_clock由画面中计时器区域反光+相邻帧序列校准得出（非文字识别）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man；DAL持球者在弧顶发起，HOU双人高位站位形成horns结构，防守方采用人盯人，无换防迹象",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左肘高位侧身贴防DAL_32，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼45度向底角移动，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三秒区中央偏右，背对镜头，双手下垂准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，号码模糊，右翼45度静止站位，疑似#11欧文（发型/体型匹配）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7左翼开阔，DAL右侧底角空虚",
+   "gravity_hint": "DAL_32吸引HOU_17贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在horns阵型下于弧顶持球观察，HOU以17号紧逼、28号沉退护框应对，7号外弹制造左侧空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球者未启动突破，符合horns战术起手特征；无掩护者动作",
+  "counterfactual": "若HOU_7未外弹而内切，则DAL_32可能选择突分给弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

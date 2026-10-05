@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008565.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:33",
+  "shot_clock": "5",
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101, DAL 93；第4节剩余4:33，进攻时间5秒；画面右上角直播标识与CCTV5台标确认为实时比赛帧（非回放）"
+ },
+ "possession": "HOU（白球衣球员#17伊森在右侧底角持球，面向篮筐准备突破或分球）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (DAL #32 and #30 near basket)；HOU控球侧形成4人分散站位，DAL内线双人协防篮下",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角持球，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，篮下卡位，双臂张开防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#30（疑似马绍尔13号误标？但画面中该球员穿30号深蓝球衣，应为DAL替补；按可见号码记为DAL_30），位于罚球线左翼协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼空切路线启动"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#3（应为鲍威尔，但号码模糊；按画面清晰度暂标DAL_3），弧顶回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣无号球员（背对镜头，疑似#28申京），篮下要位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，高位策应位，正为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1与右底角HOU_17形成双空间点，中路拥挤",
+   "gravity_hint": "DAL_32与DAL_30双人收缩篮下，吸走两人防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU_17持球于右底角，面对DAL_32单防+DAL_30协防，准备突破分球或中距离出手；欧文在高位做无球掩护牵制",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于低位角落，防守方双人包夹内线，符合挡拆后持球人决策场景",
+  "counterfactual": "若HOU_1提前外弹至左翼三分线，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

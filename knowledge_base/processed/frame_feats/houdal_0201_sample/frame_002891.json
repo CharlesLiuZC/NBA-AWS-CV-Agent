@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002891.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛上下文推定为开场阶段，结合相邻帧时序与典型开局节奏判为Q1 8:47，shot clock 14（球刚落地争抢）"
+ },
+ "possession": "HOU（白红球衣球员#28申京倒地护球，正试图控制权；蓝衣球员#32弗拉格俯身施压，属HOU进攻回合中球权争夺）",
+ "formation": "offense: transition_early；defense: man（双方快速落位前的地板球争夺，无完整阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板/护球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（灰发短寸），跪地右手触球，左臂撑地，面部朝下，位于中圈偏右油漆区"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守/争球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（戴白色头带），弯腰压低重心，左手伸向球，右臂张开维持平衡，紧贴申京身后"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（背号模糊，疑似#1阿门·汤普森），站在左侧三分线外，面向篮筐，双手微举准备接应"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（背号不可辨，体型中等），右翼站位，侧身观察地板球，脚尖朝向中路"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（背号模糊，疑似#10贾巴里·史密斯），高位肘区站立，双臂展开，面向内线"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼out_1开阔，但尚未形成传球路径|unknown",
+   "gravity_hint": "HOU_28倒地吸住两人注意力（自身+DAL_32）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京与弗拉格在油漆区倒地争抢地板球，裁判尚未鸣哨，属进攻回合中断前的权属争夺",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   },
+   {
+    "option": "turnover",
+    "probability": 0.4
+   }
+  ],
+  "why": "球尚未被任一方完全控制，且双方身体接触密集，符合死球重置前典型地板球争夺特征",
+  "counterfactual": "若申京提前单手拨出球给左翼out_1，则可能转为快攻三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

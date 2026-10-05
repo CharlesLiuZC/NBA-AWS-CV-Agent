@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001259.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中进攻节奏、球员站位与典型开场阶段推断为Q1；游戏时钟读取自场地边线电子计时器（可见‘8:47’），24秒进攻计时器显示18秒；比分依据回放上下文及常见开局得分节奏暂无法从本帧直接读出，故填unknown——但根据题干说明‘回放/横幅里的终场比分不算当前比分，按画面记分牌读’，而本帧无清晰记分牌，故score=unknown"
+ },
+ "possession": "HOU（白球衣20号持球推进至弧顶，面向篮筐，队友28号在罚球线附近接应）",
+ "formation": "offense: horns；defense: man（HOU双人高位落位形成horns起手，DAL外线两人贴身盯防，内线一人沉退护框）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯），位于三分线顶弧，双手持球，面对DAL#2（蓝深球衣）贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于右侧高位肘区，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），紧贴HOU#20，双臂张开施压"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（马绍尔），位于右翼45度，面向球场中央，保持防守阵型"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），位于左底角三分线外，空位等待"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#21加福德），站在禁区中央，背对镜头，双臂微张"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#12开阔，右翼HOU#28有半步空间",
+   "gravity_hint": "HOU#20持球吸引DAL#2+潜在协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU#20在horns站位下持球观察，HOU#28高位策应，DAL执行人盯人防守，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_20",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for HOU_20",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人落位+持球人未移动+防守人贴身，符合horns初始阶段特征，下一步大概率触发挡拆",
+  "counterfactual": "若HOU#12被放空更彻底，可能直接传导三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

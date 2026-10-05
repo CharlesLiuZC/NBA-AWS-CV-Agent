@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002949.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:57",
+  "shot_clock": 16,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 35，HOU 37，第二节 8:57，进攻时间16秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#21加福德持球于罚球线附近，正被包夹，推进方向朝HOU篮筐）",
+ "formation": "offense: horns；defense: switch_heavy（HOU双人协防内线，外线收缩，形成高位夹击态势）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右翼三分线外，未参与当前对抗，观察局势"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线左侧高位，伸手干扰持球人，与#10形成双人夹击"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在油漆区左下角，封堵突破路线，面向持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）持球于罚球线偏左，被HOU #28与#10双人包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）位于左翼三分线外，空位等待传球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）刚过中线，回撤至己方半场，面向前场"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#13马绍尔）站右底角，拉开空间"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7与右底角out_1构成开阔侧翼空间",
+   "gravity_hint": "DAL_21持球吸引HOU双人包夹，形成局部重力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL #21在高位接掩护后持球，遭HOU双人夹击，尚未出球或投篮",
+  "alternatives": [
+   {
+    "option": "pass to left wing #25 for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "step-through for contested mid-range",
+    "probability": 0.5
+   }
+  ],
+  "why": "高位持球+双人夹击+弱侧空位明显，符合挡拆后阅读防守的典型场景",
+  "counterfactual": "若HOU未夹击而选择换防，则#21可顺下或分球给弱侧空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

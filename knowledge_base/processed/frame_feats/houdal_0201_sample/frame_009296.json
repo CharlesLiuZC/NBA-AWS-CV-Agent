@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009296.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 97，第4节剩余3:05，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向前场，准备组织）",
+ "formation": "offense: horns；defense: man（双方五人落位，DAL在三分线外呈Horns站位，HOU五人一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内左侧，背身面向篮筐，双手张开卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左肘低位，侧身观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在左翼三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼三分线外，双臂展开防突破路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于后场右侧，面向前场慢步回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，面对HOU#1防守，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为博格丹诺维奇），右肘高位，向底角移动中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于油漆区左侧，正从高位向篮下移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，右底角三分线外站立，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU收缩内线留出两侧三分空位",
+   "gravity_hint": "DAL_32持球吸引HOU_1贴身防守，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_out_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL在Horns阵型下由32号持球观察，1号紧贴防守，其余四人分布两翼与肘区，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 screen for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right corner out_1 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+持球人高位+两名内线球员处于可掩护/顺下位置，符合标准Horns战术起手式",
+  "counterfactual": "若HOU提前换防或协防延误，则DAL可能转为弱侧转移或突分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

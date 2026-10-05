@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001822.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:42",
+  "shot_clock": "21",
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，1st节剩余1:42，进攻时间21秒；画面左上CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#32持球于左翼推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方多球员呈快攻跟进/退防姿态，无明显站位阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于左翼三分线外，面向中线推进"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线高位退防，面向持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于弧顶空切路线，未持球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）右翼回追，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在油漆区左侧卡位，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）左底角回撤，侧身观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#17伊森）在后场边线附近退防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与HOU_1形成弱侧空间点",
+   "gravity_hint": "DAL_32持球未吸引协防，无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32持球从左翼推进，全队处于转换进攻初期，HOU五人快速回防未形成防守阵型",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "isolation",
+    "probability": 0.05
+   }
+  ],
+  "why": "持球人尚未进入半场组织区域，队友未落位掩护或清空，符合transition特征",
+  "counterfactual": "若DAL_11提前下顺，则可能转为early pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

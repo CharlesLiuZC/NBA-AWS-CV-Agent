@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005805.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:27",
+  "shot_clock": 24,
+  "score": "HOU 76-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 76 vs DAL 64，第3节剩余6:27，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（裁判将球交给HOU球员#1阿门·汤普森准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man，双方球员在罚球线附近站位等待发球",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球准备发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在右侧边线外，双手持球面向场内"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正对HOU_1，双臂张开防守发球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，背身站在罚球线内侧，面向篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，站在右侧45度三分线外，观察发球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "unknown",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在左侧肘区，身体微屈准备接应",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，站在中圈弧顶，双手叉腰"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，站在左侧底线外，面向球场"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_10与HOU_28之间有空隙",
+   "gravity_hint": "HOU_28申京在油漆区形成内线引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "裁判将球交予HOU_1执行边线发球，双方进入死球重置阶段",
+  "alternatives": [
+   {
+    "option": "HOU_1直接传给HOU_28低位要球",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1假传真投后转移至左翼HOU_10",
+    "probability": 0.35
+   }
+  ],
+  "why": "发球前站位呈典型死球重置阵型，无快攻迹象，进攻时间充足",
+  "counterfactual": "若DAL提前包夹HOU_28，则HOU_1可能转向右翼空位球员"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

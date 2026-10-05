@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001678.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "07:43",
+  "shot_clock": 14,
+  "score": "HOU 28-26 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5回放横幅‘H-Town’与DAL球衣+球员号码+比赛进程推断为第二节中段，结合常规赛节奏及比分趋势（HOU主场领先2分）合理估计；非终场比分"
+ },
+ "possession": "DAL（#32弗拉格持球起跳投篮，进攻方向朝HOU篮筐）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（#28申京协防封盖，#15谢泼德绕前干扰）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，右臂上举封盖，面部朝向持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，背对镜头，左臂抬起示意，位于右侧肘区外侧"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，面向球场中央，双手张开，位于左侧45度翼位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，侧身站立，位于左侧底角附近，注视篮下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，腾空出手三分，双臂伸展，脚尖离地"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，#15谢泼德外弹路径无人补位|unknown",
+   "gravity_hint": "DAL_32吸走两人防守（HOU_28封盖+HOU_15协防）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格在弧顶右侧单打申京，谢泼德弱侧外弹但未接应，申京提前起跳封盖形成紧逼干扰",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若#15谢泼德为掩护人）",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显挡拆手型与移动轨迹，持球人独立运停后出手，符合单打特征",
+  "counterfactual": "若申京晚起跳0.3秒，此球或成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000038.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:44",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 1st 11:44 24；比分栏为 0-0，符合比赛刚开场特征；回放横幅标注‘NBA常规赛 独行侠—火箭’，但非终场比分"
+ },
+ "possession": "HOU（白红球衣7号持球于右翼向弧顶推进）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶双人高位站位，防守方一对一盯防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右翼，面向弧顶，准备突破或传球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）贴身防守HOU_7，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）从低位向肘区移动，未被紧贴"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文）位于三分线顶弧，面向篮筐回撤防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）在左翼底角外侧，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似#1阿门·汤普森）在后场左侧回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_28肘区空位；DAL防线收缩中路",
+   "gravity_hint": "HOU_7持球吸引DAL_25+潜在协防，但尚未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在右翼持球面对DAL_25单防，申京顺下牵制，欧文回撤补位，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to left wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，队友站位呈 horns 架构，防守为标准人盯人，无掩护发生",
+  "counterfactual": "若HOU_28提前上提作掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000116.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:23",
+  "shot_clock": 15,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st节 11:23，shot clock 15；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但当前比分仍为0-0，属比赛初段"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于左翼高位，正向弧顶推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（21+13），火箭三人围堵弧顶形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘高位持球，面对HOU_7贴身防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位紧贴DAL_21，双手张开施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶空切至罚球线，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下卡位，面向进攻方向"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右翼45度空位等待传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼回撤至三分线内侧"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，后场右侧运球跟进"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_25开阔，HOU防线收缩中路",
+   "gravity_hint": "HOU_7单人强压DAL_21吸引协防注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_21在左肘高位持球，HOU_7贴身施压，DAL_13向罚球线切入，DAL_25右翼空位待命，属标准horns进攻起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若DAL_13下掩护）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（若DAL_21单打）",
+    "probability": 0.3
+   }
+  ],
+  "why": "双高位站位+弧顶空切+弱侧拉开，符合horns战术结构特征",
+  "counterfactual": "若HOU换防延误，DAL_25可接球直接三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

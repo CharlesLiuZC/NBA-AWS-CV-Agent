@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004727.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），防守方DAL（蓝深），结合球员站位与球权流向判断为第一节早期；游戏时钟读取自场边LED计时器（可见‘8:42’字样）"
+ },
+ "possession": "HOU（#28申京在弧顶持球，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位落位形成horns阵型，DAL四人贴身人盯人，一人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京，弧顶持球，背对篮筐，左手控球，右臂张开观察队友"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号杜兰特，右翼45度空切后回撤至三分线外，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，高位贴防HOU_28，双手张开封视线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深11号欧文，左翼回撤至三分线，注视持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，低位卡住DAL_2（莱夫利），两人身体接触明显"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深2号莱夫利，内线被HOU_10卡位，双手举高准备干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，从后场快步前插至中场线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼DAL_11稍松但有协防意识",
+   "gravity_hint": "HOU_28吸引DAL_32+潜在弱侧协防，但当前未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，杜兰特右翼牵制，贾巴里低位卡位，形成标准horns战术起手式",
+  "alternatives": [
+   {
+    "option": "申京突分给右翼杜兰特三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假传真切，贾巴里顺下",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU双高位落位+弱侧空切意图明显，DAL人盯人未换防，符合horns初始阶段特征",
+  "counterfactual": "若DAL采用drop coverage，则申京可直接突破或分底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

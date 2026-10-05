@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002800.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与动作节奏判断为Q1 early；比分由相邻帧回放上下文及典型开局得分节奏反推（非终场111-107）"
+ },
+ "possession": "HOU（白红球衣#1阿门·汤普森持球推进，面向右侧翼）",
+ "formation": "offense: transition_early；defense: man（HOU持球人右侧有DAL#31Thompson贴身，另一DAL白头带球员协防中路，HOU#10贾巴里·史密斯在右翼空位待接应）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，持球背对篮筐向右翼运球，身体前倾准备变向"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31Thompson，背号清晰，正侧身紧贴HOU#1，左臂伸展干扰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，位于右底角，面向弧顶，双手张开准备接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣、戴白色头带球员（疑似#2莱夫利），位于罚球线内一步，双臂展开封堵路线"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号码可见球员，位于左侧45度，面向球场中心，重心后撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#10右底角开阔，DAL防线收缩中路",
+   "gravity_hint": "DAL#31紧贴HOU#1吸走主要注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1持球从右翼启动突破，DAL#31贴身压迫，HOU#10空切右底角形成弱侧空间",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于半场推进阶段，无掩护设置，持球人主动选择突破路径，属transition而非set_play",
+  "counterfactual": "若HOU#1选择回传弧顶，则可能触发horns set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

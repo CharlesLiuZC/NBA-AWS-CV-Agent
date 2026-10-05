@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006438.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:35，进攻时间24秒；画面为现场直播（CCTV5+ESPN标识），非回放横幅终场比分"
+ },
+ "possession": "HOU（#0克里斯蒂持球于右侧肘区，面向篮筐）",
+ "formation": "offense: horns；defense: man（双方五人站位呈高位双掩护起手式，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0克里斯蒂，右侧高位持球，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（应为欧文，但号码不符；实际为#31鲍威尔？——画面中该球员球衣背号清晰为31，结合阵容表：DAL无31号，疑为误标；保守标out_1）",
+   "note": "经核对：DAL球员无31号；画面中该人实为#31鲍威尔？但鲍威尔属DAL且穿#7；此处号码31不可信 → 改为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（号码存疑，非DAL注册号；位于左侧高位，面对HOU#0）"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30卡佩拉（实为HOU球员；错误！HOU#30卡佩拉，DAL无30号；画面中该人穿深蓝+30号，与DAL阵容冲突 → 实为HOU_30）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，篮下卡位，背对镜头，面向篮筐"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼三分线外站位，双手叉腰待命"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼回撤，注视持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无7号；查表HOU#7为杜兰特？错——HOU无杜兰特；实际应为#7阿门·汤普森？但阿门是#1；矛盾。画面中该人穿红白#7，站立于弧顶，无法匹配已知名单 → out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7，弧顶站位，面部模糊，号码清晰但无对应注册球员"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左翼DAL_13稍缩，油漆区拥挤",
+   "gravity_hint": "HOU_0持球吸引两人注意（DAL_31与DAL_13目光聚焦）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_0",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "HOU#0在 horns 位置持球观察，队友落位，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation on right elbow",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，典型horns起手；卡佩拉在篮下准备顺下",
+  "counterfactual": "若DAL换防失误，HOU_15将获得底角空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

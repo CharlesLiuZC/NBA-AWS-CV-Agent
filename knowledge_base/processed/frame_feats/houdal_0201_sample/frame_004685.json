@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004685.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:49",
+  "shot_clock": 13,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 59 - DAL 51，第3节剩余11:49，进攻时间13秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队28号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（7号与28号），蓝队25号、32号、4号裁判附近形成人盯人布防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于三分线顶弧，双手持球，面向篮筐，无明显防守贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，左肘区高位，面向持球人，准备接应或切入"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，左翼45度，盯防HOU无球人（疑似#10），身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右翼三分线外，面向球场中央，未参与紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，已在三秒区左侧低位，被DAL#2莱夫利与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下左侧，正对HOU#10，双臂张开协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣（号码模糊，疑似#1阿门·汤普森），左底角高位掩护位，背身挡拆姿态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU无人占据，DAL#32站位偏松，右侧45度开阔",
+   "gravity_hint": "HOU#10在篮下吸引双人包夹，形成内线引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_32?（误，实为DAL_32但空位）"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#28持球于顶弧，HOU#10从左底角上提作掩护后顺下，DAL#2与另一蓝衣协防形成双人包夹，HOU#7在左肘高位待球",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "horns set with flare screen",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+低位顺下+协防双人包夹，符合挡拆后顺下被夹击的典型战术响应",
+  "counterfactual": "若HOU#7外弹接球，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

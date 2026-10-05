@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004147.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:02",
+  "shot_clock": 1.8,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 46；第二节剩余 2:02，进攻时间 1.8 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白红球衣球员#28申京持球于罚球线附近，正被DAL两名球员包夹）",
+ "formation": "offense: horns；defense: switch_heavy（HOU在弧顶发起挡拆，DAL采用强换防策略，两名防守人同时扑向持球人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京（高个中锋）持球于右侧高位肘区，面对两人贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（中锋）正面封堵申京，手臂高举干扰视线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防补位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿从弱侧快速收缩至禁区前沿，准备抢断或封盖"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在左翼三分线外空切后停步，等待传球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文位于弧顶，面向持球人，保持防守间距"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森在右底角三分线外站定，未被盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格在后场中线附近回追，尚未进入防守阵型"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与左翼HOU_10形成双侧开阔空间",
+   "gravity_hint": "HOU_28申京持球吸引DAL两名防守人包夹，形成局部2v1"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_2",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在高位持球遭遇双人夹击，尚未完成挡拆顺下或分球，进攻时间仅剩1.8秒，处于强压决策点",
+  "alternatives": [
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "分球右底角HOU_1三分",
+    "probability": 0.35
+   },
+   {
+    "option": "强行突破造犯规",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京作为高位策应点被重点围剿，但两侧有空位队友，战术意图是利用其牵制力创造外线机会",
+  "counterfactual": "若申京提前出球给左翼HOU_10，则可能形成更安全的三分出手窗口"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

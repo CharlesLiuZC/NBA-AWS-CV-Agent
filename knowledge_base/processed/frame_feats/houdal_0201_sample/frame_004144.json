@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004144.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:04",
+  "shot_clock": 3.4,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 46，第二节剩余 2:04，进攻时间 3.4 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#17伊森持球于右侧45度低位，面向篮筐推进）",
+ "formation": "offense: isolation / low_post_set；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右侧低位持球，面对DAL#25防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，贴身防守HOU#17，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于篮下油漆区中央，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶位置回撤，双手举高观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右底角空位站位，未参与当前攻防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左底角背身卡位，疑似#1阿门·汤普森"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35黑衣白裤，位于罚球线附近，注视持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#10与右底角DAL#32形成两侧开阔空间",
+   "gravity_hint": "HOU#17持球吸引DAL#25+潜在协防者（#2莱夫利）形成双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU#17在右侧低位持球单打DAL#25，时间仅剩3.4秒，尚未出手，防守方采用人盯人+内线沉退策略",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU#10空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "强突篮下造犯规",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间紧迫（3.4s），持球人已深入低位且防守人贴身，优先选择终结而非传导",
+  "counterfactual": "若HOU#10提前外弹接应，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

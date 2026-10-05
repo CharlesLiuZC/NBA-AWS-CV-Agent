@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006495.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:27",
+  "shot_clock": 15,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 73 - HOU 82，第3节剩余3:27，进攻时间15秒；横幅文字为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#15谢泼德在左翼持球，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位（#15左翼、#2右底角），DAL四人落位半场人盯人，#9与#24（实为DAL #9？但图中蓝衣#9为独行侠球员，查表无#9，应为out_1）协防弧顶区域",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德，左翼持球，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（阿门·汤普森？但HOU #2为阿门，确认号码清晰），右底角站位，无球等待"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（独行侠无注册#9，应为out_1；但画面清晰可见号码9，暂标DAL_9，可能为马绍尔误穿或镜头误差；按规则认不出→out_1）——修正：因HOU/DAL官方号码表均无#9，且图中蓝衣#9位于弧顶左侧，结合身型与位置，极可能是DAL #13马绍尔（实际穿13号），但号码模糊不可信，故标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（号码疑似9，但HOU/DAL无此号），弧顶左肘区，贴防HOU持球人方向"
+  },
+  {
+   "id": "DAL_24",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#24？查表无#24；图中篮下蓝衣球员背号模糊，疑似#2（莱夫利）但#2在右底角已列HOU_2冲突——重判：右底角白衣为HOU_2，篮下蓝衣为DAL #2莱夫利（背对镜头，号码不可辨），保守标out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣，篮下背身站位，号码不可辨，疑似DAL #2莱夫利"
+  },
+  {
+   "id": "HOU_9",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#9（HOU无#9；查表HOU号码含#7,28,12,10,1,17,30,8,5,15,36,31；无#9），应为out_3——修正：图中弧顶白衣球员背号清晰为9，但HOU无此号，属异常；按纪律填out_3"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#9，弧顶站位，号码清晰但HOU无注册#9，标记为out_3"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#35（DAL无#35；图中裁判背号35，非球员）——错误！该人为裁判official_1，不列入players；删除"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_2开阔，左翼HOU_15有空间启动",
+   "gravity_hint": "无明显双人包夹点，HOU_15未吸走额外防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_15在左翼持球，HOU双高位站位（#15、#out_3），DAL人盯人布防，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "弧顶与左翼形成Horns结构，但尚未有掩护动作发生，属Set Play初始阶段",
+  "counterfactual": "若HOU_2向内线空切，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

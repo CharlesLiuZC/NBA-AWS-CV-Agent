@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001827.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:39",
+  "shot_clock": 18,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，1st节 1:39，shot clock 18；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "HOU（白球衣#1持球突破中，向篮下推进）",
+ "formation": "offense: motion；defense: man，HOU在弧顶发起挡拆后分球，DAL多人贴身盯防形成局部包夹趋势",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，持球突破至罚球线内一步，左脚蹬地准备对抗上篮"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京，位于左侧低位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站右侧高位肘区，背对防守人准备抢位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，从三分线外快速回缩协防持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于左翼45度，面向球场中心观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外移动，未被紧贴"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯（号码模糊但身形与位置匹配），位于后场左侧底线附近"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU #32（未入镜）潜在空位；左翼HOU #2有短暂接球空间",
+   "gravity_hint": "HOU #1持球吸引DAL #13与#2双人注意力，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_32"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1借HOU #2掩护后突破，DAL #13补防形成双人压迫，持球人被迫减速调整",
+  "alternatives": [
+   {
+    "option": "HOU #1分球右底角空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU #2顺下接球攻筐",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护者#2已到位且防守人#13被牵制，持球人选择强突而非分球，属战术执行偏差",
+  "counterfactual": "若HOU #1提前分球右底角，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

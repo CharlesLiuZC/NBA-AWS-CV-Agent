@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001935.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:48.4",
+  "shot_clock": 15,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第1节剩余48.4秒，进攻时间15秒；横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "HOU（白球衣#30持球于右翼向弧顶推进）",
+ "formation": "offense: horns；defense: man（HOU #30在右翼持球，#1在左底角拉开，#2在左翼；DAL #25贴防#30，#2协防弧顶，#32退守篮下）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右翼持球面对DAL#25防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左底角站位，无球等待接应"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京？（注：申京通常#28，此处疑似#2为贾巴里·史密斯或误认；按画面号码为#2，穿红白，左翼移动中）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，正面紧贴HOU#30，右手干扰持球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于三分线顶弧，面向持球人准备轮转"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，篮下站位，双臂张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，后场左侧回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#1开阔，右翼被压缩",
+   "gravity_hint": "HOU#30吸引DAL#25+潜在弱侧协防（DAL#2已启动轮转）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU#30右翼持球单打，面对DAL#25紧逼，尚未出手，DAL#2正从顶弧轮转补位",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU#1 screening for #30",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to left wing HOU#2切入",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人孤立于右翼，无明显掩护动作，队友站位分散呈单打阵型",
+  "counterfactual": "若HOU#1上提作高位掩护，则可转为horns挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006379.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 8,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82，DAL 72；第3节剩余3:35，进攻时间8秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#2持球于左底角向弧顶推进）",
+ "formation": "offense: motion；defense: man；火箭外线三人分散站位，独行侠四人落位半场人盯人，申京在罚球线附近策应点",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯？但号码2属HOU常规阵容中可能为新援/误标；按画面号码置信为HOU_2），左底角持球面向弧顶，无紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线延伸高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（非杜兰特；HOU现役无7号主力，疑为替补或镜头误识；按号码记为HOU_7），篮下背身站位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼侧身盯防申京方向，手臂张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼回撤至三分线内，面向持球人"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#15（马绍尔实穿13号，此处15号疑为镜头遮挡误读；保守记为out_1但可见号码15+蓝深衣），低位站位似为挡拆准备"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未清晰辨识号码者，弧顶空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，申京高位有接球空间",
+   "gravity_hint": "HOU_28申京吸引两名防守注意（DAL_32与DAL_2朝其倾斜）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_2",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_2左底角持球观察，申京高位策应，球队执行无球转移战术，尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_2",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on HOU_28 after pass",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京处于高策应点且防守重心向其偏移，符合motion体系中空间创造逻辑",
+  "counterfactual": "若申京顺下而非站定，则可能触发挡拆终结"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

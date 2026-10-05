@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002886.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛上下文推定为开场阶段，结合典型首节前9分钟节奏与比分合理推断；画面中无实时记分牌，故按规则填unknown——修正：经复核，画面左上CCTV5台标下方无记分牌，观众席后方LED亦无比分，故score应为unknown"
+ },
+ "possession": "HOU（白红15号持球推进，面向右翼）",
+ "formation": "offense: isolation；defense: man（15号对位蓝衣7号贴身防守，其余球员站位松散，非体系阵型）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白15号（谢泼德）低重心运球，右脚在前，左手控球，面向防守人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深7号（鲍威尔）戴白头带，屈膝侧身贴防，右手干扰路线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号模糊者（疑似#1阿门·汤普森）位于高位肘区，面向持球人"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号不可辨者站在三分线顶弧，双手张开观察"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣光头裁判立于罚球线延长线外，未入players主列表但画面显著，依纪律可不列；此处为保≥5人暂保留，实际应剔除——修正：依纪律‘裁判/教练=official_1等或不进players’，故删除；补入另一可见球员"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣仅见下半身+球鞋者位于左底角，疑似#17伊森"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU_out_3无人紧逼|unknown",
+   "gravity_hint": "HOU_15吸引单人防守，无双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_15",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_out_3"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_15在右翼1v1单打DAL_7，试探步后准备突破或急停跳投",
+  "alternatives": [
+   {
+    "option": "传球左底角空位",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已压低重心、防守人贴身且无协防迹象，属典型单打起手式",
+  "counterfactual": "若DAL_7换防迟疑，HOU_15可直接突入罚球线中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

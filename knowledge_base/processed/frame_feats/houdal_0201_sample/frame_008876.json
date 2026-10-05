@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008876.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:26",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌清晰显示 HOU 105 - DAL 97，第4节剩余3:26，进攻时间24秒；画面为实时比赛非回放（CCTV5直播标识+现场观众+裁判在场）"
+ },
+ "possession": "HOU（白红球衣球员#7背对镜头持球准备发边线球，面向前场）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员列于三分线内侧，无明显战术阵型，属暂停后发球阶段）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）背对镜头站右侧边线，双手持球准备发球，位置明确"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站右肘高位，面向HOU_7，双臂张开施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#28（申京）位于罚球线内，背身面对篮筐，疑似卡位准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员站左翼，面向球场中央，姿态放松"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号码球员站弧顶，面向右侧边线，手臂微抬似要接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与弧顶开阔，HOU_28在油漆区形成内线牵制点",
+   "gravity_hint": "HOU_28（申京）在油漆区吸引至少1名DAL球员注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #7在右侧边线准备发球，申京在罚球线内卡位，弗拉格高位紧逼防守",
+  "alternatives": [
+   {
+    "option": "HOU_7直接传给HOU_28打低位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7传弧顶out_2再转移左翼",
+    "probability": 0.35
+   }
+  ],
+  "why": "发球阶段常规选择：内线高点或弧顶策应，当前申京位置利于接球强攻",
+  "counterfactual": "若DAL收缩包夹HOU_7，则可能被迫回传底线裁判"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007787.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于弧顶准备投篮）",
+ "formation": "offense: horns；defense: man，火箭双人高位掩护未完全展开，独行侠四人落位半场人盯人",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，弧顶持球举球瞄准，双脚开立，无明显防守贴身"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝3号球员（非标准号码表，疑似马绍尔穿13但画面标3？置信低），左翼侧身盯防HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，右翼45度空位站位，双手下垂待接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝16号考德威尔-马丁，右底角蹲守，面向篮筐防突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝21号加福德，高位肘区贴身干扰HOU_1出手线，双臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝32号弗拉格，篮下站位，注视持球人，准备封盖或抢板"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白3号球员（非标准表，疑似范弗里特穿5号？画面标3，置信低），后场观望"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码模糊），左肘低位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_10右翼开阔，HOU_1出手点无人紧逼",
+   "gravity_hint": "DAL_21与DAL_32双人内线收缩，吸走部分防守注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_21",
+   "DAL_32"
+  ],
+  "actual_action": "HOU_1在弧顶面对单防出手三分，DAL_21上前干扰但未封盖，HOU_10空切右翼待传导",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1假投真传给顺下的内线",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），阵型为Horns变体，持球人选择强投而非转移，属典型单打决策",
+  "counterfactual": "若DAL_16提前轮转补防HOU_10，则空间压缩，HOU_1更可能突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

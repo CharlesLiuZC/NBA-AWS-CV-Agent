@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000563.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:40",
+  "shot_clock": 18,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 8:40，进攻时间 18 秒；画面为实时比赛（非回放），CCTV5 直播标识与 ESPN 转播信息共存"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员在前场左侧列位，推进方向朝右半场）",
+ "formation": "offense: horns / low_post_set；defense: man（双方球员在罚球线附近站位，HOU内线双人低位卡位，DAL外线三人呈Horns站位，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼三分线外站立，面向篮筐，未持球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于罚球线内左侧，背身顶防HOU球员"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区侧身防守，盯防DAL持球人方向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，低位右侧卡位，面对DAL内线球员"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下屈膝防守姿态，与#17形成双人协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于弧顶持球，正被HOU#7贴身防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），右翼三分线外空切路线中，无人紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，out_1为潜在空间点",
+   "gravity_hint": "HOU_7吸走两人注意力（自身+协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球准备边线发球，DAL在前场布置Horns阵型，HOU执行人盯人防守，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静态站位，无运球或传球动作，属死球重置阶段",
+  "counterfactual": "若DAL快速发球给右翼，则可能转为transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

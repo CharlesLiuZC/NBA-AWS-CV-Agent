@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006070.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:54",
+  "shot_clock": 14,
+  "score": "HOU 82-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 vs DAL 69，第3节剩余4:54，进攻时间14秒；画面为实时比赛非回放（无回放横幅覆盖，CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "HOU（#28申京持球于弧顶发起投篮，火箭进攻）",
+ "formation": "offense: horns；defense: man（申京在弧顶双掩护位出手，独行侠2人贴身、1人协防，其余球员站位呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（高个中锋）于三分线内一步跳投，双手举球过头，身体后仰"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（疑似卡佩拉误标，实为独行侠#30？但查表无#30；更可能为#2莱夫利或#21加福德——球衣号码模糊，置信低→改out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣大个子（号码不清，约#2或#21）起跳封盖申京投篮，右臂伸展"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（确认号码）位于左肘高位，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（查表应为博格丹诺维奇，但火箭有#31？矛盾；实际画面中该人穿深蓝+31号，属DAL，接受为#31）站右翼观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右底角，未参与掩护，保持空间"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（确认号码）站左翼，面向申京方向准备轮转"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（确认）在左低位为申京做无球掩护，背对篮筐"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文（确认）刚过半场，回追慢于进攻节奏"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7与左翼DAL_13之间开阔，但申京出手时无传球路径",
+   "gravity_hint": "HOU_28吸引两人包夹（DAL_30+DAL_2），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在弧顶单打，利用队友掩护后急停中距离跳投，被DAL大个封盖干扰",
+  "alternatives": [
+   {
+    "option": "pass to corner HOU_7 for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京持球时间长、无后续掩护跟进，且防守者已到位，选择强投而非分球",
+  "counterfactual": "若申京假动作后分球右底角HOU_7，将形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

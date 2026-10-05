@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001436.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:22",
+  "shot_clock": 22,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字样，DAL 16 HOU 17，1st 4:22 22（shot clock），属比赛进行中；回放横幅‘独行侠—火箭’为赛事标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣10号持球于弧顶，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man（DAL 10号在top持球，32号与21号站高位双掩护位，HOU白衣球员一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但按号码表HOU有10号，此处应为DAL误标；实际画面中该球员穿深蓝10号，结合阵容应为DAL新援或号码冲突，暂信画面号码→DAL_10），弧顶持球，面向右翼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），左肘高位站位，面向篮筐，准备挡拆"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德），右肘高位站位，与32号形成horns阵型"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京），位于油漆区中央，面向持球人，双臂张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），右翼45度移动中，未接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#17（伊森），左底角三分线外站位，面向弧顶"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号可见球员，左底线后场回追"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员，右翼快速前插，疑似空切"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU 17号与out_2形成空间拉扯",
+   "gravity_hint": "DAL_10持球吸引HOU 28号内线收缩，但未形成double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_10",
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL 10号弧顶持球，32号上提掩护，21号同步站位形成horns，申京沉退护框，进攻尚未发起但已布阵完成",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，典型horns pick-and-roll前奏",
+  "counterfactual": "若申京换防外扩，则32号顺下将成空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

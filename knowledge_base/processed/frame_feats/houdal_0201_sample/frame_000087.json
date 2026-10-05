@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000087.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:37",
+  "shot_clock": 8,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，第一节 11:37，进攻时间 8 秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（28号申京持球于右侧45度弧顶推进）",
+ "formation": "offense: horns；defense: man；火箭双人高位站位（7号+28号），独行侠四人落位半场人盯人，1号阿门汤普森在底角无球跑动",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）位于左肘高位，面向篮筐做无球掩护姿态，身前无紧逼防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号（申京）持球于弧顶偏右位置，面对DAL 25号P.J.华盛顿单防，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）正面单防HOU 28号，重心低、手臂张开，贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号（莱夫利）位于左翼45度，面向球场中央，双手下垂处于回位状态"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号（阿门·汤普森）在右底角向罚球线方向斜切，未被盯防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深11号（欧文）位于左低位肘区，背对篮筐侧身观察持球人，未参与直接防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球员（疑似21号加福德）在三秒区中立位站立，双臂展开准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，左翼DAL_2空位但未接应",
+   "gravity_hint": "HOU_28持球吸引DAL_25单防，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，杜兰特左肘高位掩护，阿门底角空切，独行侠执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "28号持球+7号高位站位符合horns起手式，尚未触发挡拆或单打动作",
+  "counterfactual": "若7号顺下而非掩护，则转为high pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

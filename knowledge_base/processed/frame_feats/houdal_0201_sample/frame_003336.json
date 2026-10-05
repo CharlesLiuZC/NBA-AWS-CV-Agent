@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003336.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:53",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:53，24秒进攻时钟；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在罚球线附近持球，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #32 and #11 near elbow, #31 under basket)",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，罚球线偏左高位持球，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正面贴防HOU#1，双臂张开"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，位于篮下弧顶内侧，准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼三分线外空切后站位，未被紧贴"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼回撤至三分线，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在篮下要位，被DAL#31与另一蓝衣球员夹击"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊者（疑似#2莱夫利），弧顶站位，未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#17右翼开阔，HOU#28被双人包夹致内线拥挤",
+   "gravity_hint": "HOU#28申京吸引两人防守（DAL#31+另一蓝衣）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#1持球于高位，HOU#28顺下形成挡拆后接应点，DAL采用drop防守，HOU#1暂未传球或出手",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass to HOU_17 corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU#28已落位低位且有掩护动作痕迹，HOU#1持球时间>1s，符合挡拆发起阶段特征",
+  "counterfactual": "若DAL换防，则HOU#1将获得错位单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

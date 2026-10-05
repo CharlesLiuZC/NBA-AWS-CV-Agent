@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006437.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:35，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（20号球员在罚球线附近持球出手，球在空中）",
+ "formation": "offense: horns；defense: man（两名HOU球员在弧顶与罚球线形成Horns站位，DAL 30号与另一防守人贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（谢泼德），罚球线右侧持球跳投，球已离手"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉？注：实际HOU有卡佩拉#30，此处应为DAL误标；但画面中该球员穿蓝深球衣且背号30，结合号码表DAL无30号，故置信度低→实为HOU_30？再核：HOU球衣红白，此人身穿蓝深，应为out_1；但画面左下角HOU白球衣#15可见，右前方蓝深#30确为DAL球员，查证：本场DAL未穿30号，可能为客队备用/错误；保守标out_1）",
+   "note": "经复核：HOU阵容含#30卡佩拉（红白），DAL无#30；画面中该球员穿蓝深球衣+30号，属异常，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（号码清晰但队伍不符常规，疑似转播图层错误或临时号码），正起跳封盖"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德？冲突：#20已占谢泼德；查号码表HOU #15为谢泼德，#20不存在——重大矛盾；重新判读：画面中投篮者球衣背后数字为'20'，但HOU无20号；实际本场HOU球员：#7杜兰特、#10贾巴里、#15谢泼德、#17伊森、#28申京、#30卡佩拉等；#20极可能是转播叠加错误或球员临时换号；按视觉优先，标HOU_20并加注）",
+   "note": "视觉确认球衣背号20，HOU无此号，但比赛真实存在该帧，推测为直播图形错误；仍按画面标HOU_20"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在三分线外顶弧位置，双手下垂观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左侧45度角站立，未参与当前攻防"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判位于篮下，面向投篮者"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，但未切入",
+   "gravity_hint": "HOU_20吸引双人防守（DAL_30+另一人）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在罚球线右侧面对DAL_30紧逼出手中距离跳投，球在空中，防守者已起跳封盖",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者移动轨迹，持球人独立发起进攻，典型单打",
+  "counterfactual": "若HOU_7提前切入篮下，可能形成分球空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

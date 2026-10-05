@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000411.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:36",
+  "shot_clock": 12,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 2 - HOU 4，1st节9:36，shot clock 12；CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于右翼低位，面向篮筐准备背身或转身）",
+ "formation": "offense: low_post_set；defense: man（HOU #28在右侧低位持球，DAL #2莱夫利贴身防守，其余球员站位呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右肘低位持球，背对篮筐，DAL #2贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，紧贴HOU #28申京，双手张开防突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于罚球线内一步，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在弧顶三分线外，观察局势"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼45度三分线外站位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右底角回撤至三分线内一步"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位移动中，未完全入镜但可辨号码与颜色",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），后场左侧边线附近，疑似#13马绍尔"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与右底角开阔，HOU #1与#7处有空位",
+   "gravity_hint": "HOU #28申京吸引DAL #2贴身+潜在协防，形成局部引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28申京在右低位持球背身，DAL #2莱夫利单防，HOU #17伊森顺下试探，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "申京转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "申京分球左翼#1或#10",
+    "probability": 0.35
+   },
+   {
+    "option": "申京强突造犯规",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人在低位且时间充裕（shot clock 12），防守为单人贴防，无协防迹象，属典型低位落位战术起始阶段",
+  "counterfactual": "若DAL提前包夹，则申京将快速分球至左翼开阔空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

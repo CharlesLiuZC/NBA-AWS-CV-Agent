@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009212.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:14",
+  "shot_clock": 20,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 97，第四节剩余 3:14，进攻时间 20 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL（左翼球员持球准备发边线球，面向前场）",
+ "formation": "offense: dead_ball_reset；defense: man (HOU球员站位紧凑防发球)",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球准备发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#0克里斯蒂，左翼持球，面向球场中央，准备发球"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#00（实为#17伊森，球衣印00为误读？但画面清晰可见背号00，暂按画面记为HOU_00），站在罚球线内，面向DAL发球队员"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#17伊森（确认号码：背号17清晰），位于右肘高位，双手张开防突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动接应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，右翼三分线外站位，面向发球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#10贾巴里·史密斯，右底角，面向篮筐准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣未识别号码球员，位于左肘低位，背对镜头，疑似准备挡拆"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_10与HOU_17之间有空隙",
+   "gravity_hint": "HOU_17伊森在肘区形成弱侧引力，吸引部分注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_0",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "DAL在左侧边线发球，HOU四人落位防守，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "quick screen for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "backdoor cut by out_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球点左侧拥挤，右侧空间开放，常规战术倾向利用弱侧空档启动",
+  "counterfactual": "若HOU收缩内线，则DAL可直接长传右底角HOU_10身后空切"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

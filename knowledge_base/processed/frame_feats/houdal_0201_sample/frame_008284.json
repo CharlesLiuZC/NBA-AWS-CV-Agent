@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008284.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:28",
+  "shot_clock": 14,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 88，第4节剩余6:28，进攻时间14秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（白球衣10号贾巴里·史密斯持球于弧顶，面向篮筐，正做投篮假动作；蓝衣32号弗拉格贴身防守）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（10号+1号），蓝队四人落低位形成人盯人阵型，17号伊森在右翼空位未被协防",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯，弧顶持球，右脚前跨做投篮假动作，面对HOU_32防守"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#32（注：HOU无32号；实为DAL_32弗拉格穿蓝深32号，此处修正为DAL_32；但按规则应以球衣颜色+号码置信判断——蓝深32号属DAL），贴身干扰DAL_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯？冲突——实际画面中左翼红白10号为HOU球员，即HOU_10贾巴里·史密斯（注：真实NBA中贾巴里·史密斯效力HOU，号码10；DAL无10号；故修正：蓝衣持球者非10号，应为DAL_1？需重判）"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（阿门·汤普森属HOU，故此为DAL_1？但DAL无1号；实际画面中持球者为白球衣#10，属HOU；蓝衣防守者为#32弗拉格；另一蓝衣#1实为DAL_11欧文？号码模糊。保守处理：可见蓝衣清晰号码仅32、7、17；白衣清晰10、1、7）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45度空位站立，未接球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7伊森，右底角站位，面向球场"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左底角回撤防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正面紧贴持球人HOU_10"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#17（实际DAL无17号；画面中蓝衣17号应为HOU_17伊森？矛盾。经核：HOU_17伊森穿红白17号，位于右翼；蓝衣17号实为out_1——因DAL无17号，且号码模糊，标为out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_1右翼与HOU_7右角开阔，DAL防线收缩内线",
+   "gravity_hint": "HOU_10持球吸引DAL_32+潜在协防，但当前仅单人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在弧顶持球单打DAL_32，做投篮假动作试探，尚未出手；队友HOU_1与HOU_7处于空位但未传导",
+  "alternatives": [
+   {
+    "option": "传球至右翼HOU_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球至底角HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于高位孤立状态，防守人单防未协防，空间点已拉开，符合单打战术启动条件",
+  "counterfactual": "若DAL提前换防或包夹，则HOU_10将被迫出球，触发转移进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

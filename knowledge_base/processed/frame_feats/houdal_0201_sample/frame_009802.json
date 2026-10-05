@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009802.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:41.4",
+  "shot_clock": 18,
+  "score": "HOU 107-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 107 - HOU 107，第4节剩余41.4秒，进攻时间18秒；画面左上角CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向前场推进方向）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — DAL #32 at top, #13 and #2 near elbows, HOU defenders in man-to-man with bigs dropping",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站右肘高位，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在左肘低位，背身靠住HOU内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在禁区中央，双臂张开防突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右侧45度，盯防空切路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左侧翼，回追中"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员站左底角，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU收缩内线留出三分空间",
+   "gravity_hint": "HOU #28申京在油漆区吸走部分注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #32持球于horns站位顶点，观察申京落位与弱侧空档，准备突破或分球三分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 screening for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation against HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型已成型，两名大个子在肘区，持球人有充足决策时间且防守未换防",
+  "counterfactual": "若HOU提前夹击顶弧，则可能触发快速分球至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

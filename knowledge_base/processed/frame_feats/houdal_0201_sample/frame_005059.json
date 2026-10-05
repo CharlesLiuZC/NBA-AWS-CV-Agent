@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005059.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:39",
+  "shot_clock": 14,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 56，第3节剩余9:39，进攻时间14秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（28号申京在篮下持球，面向右侧底角）",
+ "formation": "offense: low_post_set；defense: drop（HOU 28低位要球，DAL 25与0号双人弱侧协防，内线收缩）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）位于左翼三分线外，未持球，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号（弗拉格）站高位肘区，盯防HOU 17号伊森"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白17号（伊森）在左肘低位卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深0号（克里斯蒂）在禁区左侧协防，贴身HOU 28号"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白28号（申京）在罚球线内持球背身，被DAL 0号与25号包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）从右侧补防至申京身前，形成双人夹击"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号（贾巴里·史密斯）站右底角空位，等待传球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球员（疑似13号马绍尔）站在弧顶，背对镜头，号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_10开阔，左翼HOU_7有空间但未切入",
+   "gravity_hint": "HOU_28吸走两人防守（DAL_0与DAL_25）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_0",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后被双人包夹，尚未出球；疑似刚完成挡拆顺下接球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "post_up_with_help",
+    "probability": 0.6
+   }
+  ],
+  "why": "申京在罚球线内持球背身，DAL 0号与25号形成夹击，符合低位挡拆后顺下接球被协防的典型模式",
+  "counterfactual": "若申京提前分球至右底角HOU_10，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

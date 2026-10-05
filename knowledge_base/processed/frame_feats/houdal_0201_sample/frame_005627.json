@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005627.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:32",
+  "shot_clock": 24,
+  "score": "HOU 62-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 62，HOU 62（红白球衣为HOU，蓝深为DAL）；横幅‘独行侠—火箭’+CCTV5直播标识确认主客队；ESPN栏显示DAL 62，右侧HOU得分区被遮挡但根据球衣颜色与对位推断HOU同分"
+ },
+ "possession": "HOU（红白1号阿门·汤普森持球于左翼推进，面向弧顶）",
+ "formation": "offense: transition_early；defense: man（HOU 1号持球推进，DAL 32号弗拉格在弧顶延阻，其余球员呈快速回防站位，无明显落位阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，持球于左侧45度区域，面向中线方向运球推进"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，位于三分线顶弧，面向HOU 1号做延阻姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京，位于罚球线内一步，背身向篮下移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球员（号码模糊），右翼退防至三分线外，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球员（号码不可辨），左底角后场位置回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 28号顺下未被协防",
+   "gravity_hint": "HOU 1号持球吸引DAL 32号顶防，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号持球从左翼发起快攻过渡，DAL 32号顶弧延阻，申京顺下形成弱侧牵制",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻尚未落位，球员仍在跑动中，无掩护/站位动作，符合transition early阶段特征",
+  "counterfactual": "若HOU 1号选择急停跳投，则可能转为isolation，但当前节奏仍属快攻延续"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

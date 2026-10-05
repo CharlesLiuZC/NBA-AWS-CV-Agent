@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005016.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:00",
+  "shot_clock": 12,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 56，第三节 10:00，进攻时间 12 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#7持球于右侧45度三分线外，正做投篮动作）",
+ "formation": "offense: horns；defense: man；HOU #7在右翼高位持球，#1与#10在罚球线两侧形成Horns站位，DAL #25、#32、#0分别对位盯防，#13（马绍尔）协防内线",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右翼持球跳投，身体后仰，无明显贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在罚球线右侧高位，面向持球人，双臂张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）位于左肘低位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）蹲守三秒区左侧，注视持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）站于弧顶，背身卡位，疑似为#7做无球掩护"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）位于左翼三分线外，回追中"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣未识别号码球员（疑似#17伊森）站右底角，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU #10与#1形成弱侧牵制",
+   "gravity_hint": "HOU #7吸引DAL #32与#25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在右翼高位面对单防出手三分，属Horns阵型下的个人单打",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #10 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护且掩护者未移动，属典型isolation而非挡拆",
+  "counterfactual": "若#10提前下顺，则可能转为low_post_set或roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

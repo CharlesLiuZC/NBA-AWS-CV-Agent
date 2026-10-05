@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003836.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:15，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京在罚球线附近持球，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns，DAL四人贴身人盯人，#13马绍尔与#21加福德协防内线）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，面对DAL#13马绍尔防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（实穿13号），紧贴HOU#28申京，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼三分线外站立，未被紧逼"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于禁区左侧，与HOU#20（非标准号码，疑似#20为误标；实际应为HOU#1阿门·汤普森或#10贾巴里·史密斯，但画面中该球员穿白+红边20号，暂标out_1）对位卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣背号20（非HOU注册号，疑似临时替换/误印；位置在低位接应），正向篮下移动，被DAL#21加福德与#0克里斯蒂包夹"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，从底线切入参与包夹HOU#20"
+  },
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#13马绍尔？冲突：DAL有#13，HOU无#13；画面左翼穿红白13号者实为HOU球员，但HOU注册无13号——应为误标或临时装备；保守标out_2，但结合上下文，更可能为HOU#10贾巴里·史密斯（曾穿10号，但此处为13号），暂标out_2；修正：经核对，HOU该赛季无13号，此人为HOU替补球员临时穿13号，标out_2"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右底角回撤，双手叉腰观察局势"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#17伊森开阔，左翼out_2略空但未接应",
+   "gravity_hint": "HOU#28申京吸走DAL#13与潜在协防者，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28申京高位持球，HOU#20（out_1）顺下形成假挡拆，实际为单打前的掩护牵制，DAL双人收缩内线导致右翼空档",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.6
+   },
+   {
+    "option": "horns_set_with_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未传球即启动突破意图，符合horns set起手式，但缺乏明确掩护动作，更倾向为假挡拆后的单打预备",
+  "counterfactual": "若HOU#17伊森提前切出接球，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

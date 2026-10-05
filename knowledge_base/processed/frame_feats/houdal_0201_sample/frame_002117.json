@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002117.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "22.4",
+  "shot_clock": 9,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余22.4秒，进攻时间9秒；画面中火箭红白球衣（HOU）与独行侠蓝深球衣（DAL）正在篮下争抢，属实时比赛画面，非回放终场比分"
+ },
+ "possession": "HOU（31号球员空中持球攻筐，属HOU进攻回合）",
+ "formation": "offense: low_post_set；defense: man（HOU 31号低位强打，DAL多人贴身协防，无明显换防或区域）",
+ "players": [
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#31（博格丹诺维奇）腾空上篮，右手持球正要出手，位于篮筐正下方"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）起跳封盖，左臂伸向球，紧贴HOU_31"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1（克里斯蒂）位于罚球线左侧，面向篮筐准备补防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站在己方半场中线附近，背对镜头"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂？但号码冲突，更可能为#0 实为克里斯蒂，或误判；按画面可见号码0+蓝深→确认为DAL_0）在右侧45度退防位置"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣未清号码（疑似#21加福德）在篮下左侧卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与弧顶开阔，无HOU球员占据；DAL右翼空缺",
+   "gravity_hint": "HOU_31吸走至少两人防守（DAL_13+另一人协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_31",
+   "DAL_13"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_31"
+  ],
+  "actual_action": "HOU_31低位单打强起，DAL_13与另一防守者包夹封盖",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护动作痕迹，HOU_31接球后直接单打，队友未做挡拆配合",
+  "counterfactual": "若HOU_1及时外弹至右翼，可形成45度空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004691.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:41",
+  "shot_clock": 14,
+  "score": "HOU 11-7 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 11（红底白字），DAL 7（蓝底白字）；右下角回放横幅为 POR vs DET 比分，属前场回放信息，不计入当前比分"
+ },
+ "possession": "DAL（蓝衣球员#3持球于右翼弧顶，面向篮筐推进）",
+ "formation": "offense: horns / defense: man；进攻方双人高位落位形成horns站位，防守方全员人盯人，3号位施压持球人",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（达拉斯队），右翼高位持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（火箭队），左翼45度空切路线中，未被紧贴"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（火箭队），篮下与DAL#21对抗卡位，疑似协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（达拉斯队），从高位顺下至罚球线内一步，被HOU#7贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（火箭队），中圈后撤至三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（达拉斯队），右翼45度空位等待传导"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左肘低位为HOU#10做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#11与左翼#10形成双侧空间点，中路拥挤",
+   "gravity_hint": "HOU#7在篮下吸引双人注意力（含DAL#21主动卡位）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_3",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL#3持球发起挡拆，DAL#21顺下，HOU#7提前协防形成双人包夹趋势",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人启动方向明确指向顺下者，符合挡拆起手特征",
+  "counterfactual": "若HOU#7未提前协防，则DAL#21将获得空接机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

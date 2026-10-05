@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000503.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:50",
+  "shot_clock": 3,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第一节 8:50，进攻时间 3 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进右翼，面向弧顶）",
+ "formation": "offense: horns；defense: man；DAL在前场双人高位落位（13号与32号），HOU四人半场落位防守，17号伊森退至罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，右翼持球，面对HOU17号伊森防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，左肘高位站位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森，位于罚球线内一步，盯防DAL13号，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左底角回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，弧顶位置，背对篮筐，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，左低位卡位，背身对DAL32号，准备抢板或接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似11号欧文），左翼移动中，身影部分遮挡"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU1号与17号间距较大形成空隙；左翼HOU28号被卡位但外线无人紧逼",
+   "gravity_hint": "DAL13号持球吸引HOU17号贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL13号在右翼持球，32号高位策应，HOU17号单防，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若32号下顺）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（13号单打）",
+    "probability": 0.5
+   }
+  ],
+  "why": "高位双人站位+持球人未启动，符合horns战术起手式；无掩护动作发生故暂不归为挡拆",
+  "counterfactual": "若32号快速下顺，则转为挡拆；若13号立即突分，则进入early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

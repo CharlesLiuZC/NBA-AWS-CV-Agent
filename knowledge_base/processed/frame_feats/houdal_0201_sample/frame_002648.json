@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002648.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:43",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示CCTV5直播，右上角文字‘NBA常规赛 独行侠—火箭’；画面中计时器显示7:43，进攻时限18秒；比分牌未直接显示，但根据回放上下文及球员位置推断为开场阶段，结合常见开场节奏与当前攻防态势，判为Q1 early；注：横幅‘距离米兰-科尔蒂纳冬奥会开幕还有5天’为叠加广告，非比赛信息"
+ },
+ "possession": "HOU",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（#28申京+另一白衣），独行侠四人落位半场人盯人，一人补弱侧协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，红边白字号码清晰，位于左肘高位，面向篮筐移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红球衣#7杜兰特，号码清晰，持球于弧顶，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，号码清晰，正面贴身防守HOU#7"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，号码可见，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，号码清晰，位于右侧45度三分线外"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，号码可见，站在左侧底角附近"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员，位于左低位，背身站位似为挡拆准备"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1开阔，左底角DAL#13空位但未接应",
+   "gravity_hint": "HOU#7吸引DAL#32+潜在协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7弧顶持球单打，DAL#32正面紧逼，其余球员落位等待突破分球或强投",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人高位单打姿态明确，无明显掩护启动动作，防守人一对一贴身，符合isolation特征",
+  "counterfactual": "若HOU#28提前上提掩护，则转为horns pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

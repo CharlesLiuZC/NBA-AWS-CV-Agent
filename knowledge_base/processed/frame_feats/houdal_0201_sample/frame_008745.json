@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008745.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；回放横幅仅显示‘NBA常规赛 独行侠—火箭 直播’，未提供实时比分与时间"
+ },
+ "possession": "HOU（红白球衣球员在篮下持球进攻，球正入筐，属HOU进攻终结阶段）",
+ "formation": "offense: low_post_set；defense: man（篮下2v2贴身对抗，其余球员站位分散，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于篮筐正下方，双臂张开护框，身体前倾封堵"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，腾空起跳争抢篮板，右手伸向球体，位置在篮筐右前方"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于篮筐左上方，左手持球正完成上篮动作，球已过篮圈"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在罚球线延伸区，右臂高举干扰投篮，面向HOU_7"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员，倒地滑行于左侧底角，疑似刚完成协防失位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，位于右侧45度三分线外，面向篮下观察"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，但无HOU球员占据；左侧底角HOU_out_1倒地形成短暂空档|unknown",
+   "gravity_hint": "HOU_7持球攻筐吸走DAL_2与DAL_32两人协防|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在罚球线内一步背身转身小勾手，球已入网；DAL_2与DAL_32双人包夹但晚一步",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者启动动作，HOU_7独立持球突破至篮下完成终结，属典型单打",
+  "counterfactual": "若DAL_2提前绕前或HOU_out_1及时补位，可能形成盖帽或干扰"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

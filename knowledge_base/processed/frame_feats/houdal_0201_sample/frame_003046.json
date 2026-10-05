@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003046.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:08",
+  "shot_clock": 11,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:08，进攻时间 11 秒；画面为实时比赛（非回放），CCTV5直播标识与现场观众、裁判、球员动态一致"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森在左翼持球推进，准备发起进攻）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（#1与#30），独行侠四人落位半场人盯人，一人退守后场",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左翼持球，面向篮筐，右脚前探准备突破"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号卡佩拉，高位肘区站位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，已在三秒区左侧卡位，被DAL #2紧贴防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，内线贴身申京，双手张开防接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，右翼回撤至三分线外，观察持球人动向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，弧顶高位移动中，未持球，处于协防位置"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，已回至己方半场右侧，面向前场"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，左底角站定，防潜在底角出手"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #30高位可外弹，但当前未拉开",
+   "gravity_hint": "HOU #28申京在油漆区吸引DAL #2贴身+潜在协防，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 1号持球于左翼，30号高位策应，28号低位要位，形成 horns 阵型起手；DAL 2号主防28号，其余人落位人盯人",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (1号与30号挡拆)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (1号单打左翼)",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合 horns 起手特征；无明显掩护动作发生",
+  "counterfactual": "若30号提前下顺而非站高位，则可能转为 pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,153 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008289.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:25",
+  "shot_clock": "11",
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN 标识，DAL 88 / HOU 96，第4节剩余6:25，进攻时间11秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣#1阿门·汤普森持球于右翼高位）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴单防，内线协防未形成包夹）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右肘高位持球，面对DAL#32弗拉格贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘高位紧贴HOU#1，双手张开施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶站位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为博格丹诺维奇），位于罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（实为杜兰特误标，应为申京？但画面中#7为红白球衣右侧翼站立者，结合号码表HOU#7为杜兰特——矛盾；按视觉：红白#7在右翼，非申京（申京#28），此处置信度低→改out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（号码可见但身份存疑，HOU无#7现役球员；可能为转播字幕错误或旧号复用，暂标out_1）"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，左翼回撤至三分线外"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位背身卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左肘低位站位，观察持球人动向"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35黑衣，位于罚球线附近，面向进攻方"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU#10弧顶空位明显",
+   "gravity_hint": "HOU#1持球吸引DAL#32+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在右肘高位单打DAL#32，HOU#10弧顶空位等待传球，进攻节奏平稳，尚未触发挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to HOU_10",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人未启动突破，队友站位呈静态Horns结构，防守为单人盯防，符合单打起手阶段特征",
+  "counterfactual": "若HOU#28提前上提掩护，则可能转为挡拆战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

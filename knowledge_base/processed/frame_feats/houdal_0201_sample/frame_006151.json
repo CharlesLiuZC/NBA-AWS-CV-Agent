@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006151.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:33",
+  "shot_clock": 14,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:33，进攻时间14秒；画面左上CCTV5直播标识、右上NBA常规赛独行侠—火箭直播横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（右侧蓝衣球员持球，HOU球员在前场组织，推进方向向左）",
+ "formation": "offense: horns / low_post_set；defense: drop（HOU中锋低位站位，外线双人高位掩护阵型初现；防守方内线后收，外线贴防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白H-Town球衣#7杜兰特，胡须浓密，位于左肘高位，面向右侧观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝衣#32弗拉格（面部部分遮挡但体型与位置匹配），蹲守篮下，手臂抬起准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣背影+红边，位于弧顶持球，被两名蓝衣球员夹击（右侧可见蓝衣臂膀+左前方模糊蓝衣头盔）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝衣侧身站立于右翼，注视弧顶持球人"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣仅见肩部与手臂，位于左底角空位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU out_3为潜在空间点",
+   "gravity_hint": "HOU_7吸引弱侧防守注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "out_1"
+  ],
+  "space_creator": [
+   "out_3"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU弧顶持球人面对双人夹击，HOU_7在左肘高位做假掩护后切出，防守方采用drop策略收缩内线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+中锋低位卡位符合horns战术起手式，非快速转换或单打",
+  "counterfactual": "若HOU_7顺下而非外切，则可能触发挡拆终结"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

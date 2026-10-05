@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009089.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:57",
+  "shot_clock": 7,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 73 - HOU 84，第3节剩余2:57，进攻时间7秒；横幅标注弗拉格得分30篮板10助攻5（非当前比分）"
+ },
+ "possession": "DAL（蓝衣30号持球于罚球线附近，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（DAL 30号与32号在高位形成双人掩护站位，HOU 7号、28号、30号呈人盯人防守阵型）",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣30号（P.J.华盛顿）位于罚球线左肘区持球，面框，右脚前探准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格）站在右肘高位，背身卡位为30号做无球掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）在三秒区左侧协防，手臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于弧顶后撤步防守，注视持球人"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）从左翼向底角移动，未接球"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣9号（马绍尔）位于右底角三分线外，空位等待传球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）在右翼回撤，双手举高防突"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_9开阔，HOU防线收缩中路",
+   "gravity_hint": "DAL_32（弗拉格）吸引HOU_7协防，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_30",
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 30号持球面对HOU 7号单防，32号在右肘高位做无球掩护，形成挡拆起手式；HOU 28号补位中路，防守尚未完全换防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "32号站位符合horns结构，30号持球未启动突破，掩护已就位但未发生实际挡拆接触，属挡拆前奏阶段",
+  "counterfactual": "若HOU 28号提前换防，则30号可直接中距离出手或分球右底角9号"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

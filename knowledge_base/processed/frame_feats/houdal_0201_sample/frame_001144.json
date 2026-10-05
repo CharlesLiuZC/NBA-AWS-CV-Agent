@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001144.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被广告横幅遮挡，仅见'TOMORROW 3:30 PM ET'及雄鹿logo，无实时比分；画面为现场实况非回放"
+ },
+ "possession": "HOU（#7持球突破向篮下，身前有DAL防守者贴防）",
+ "formation": "offense: motion；defense: man，HOU #7持球切入，DAL双人近距协防，其余球员站位分散呈动态跑动",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球左路突破进入油漆区，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）正面贴身封堵HOU_7，右臂上举干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）位于罚球线高位，面向持球人准备协防或轮转"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在三分线外回撤，双手张开保持防守姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（疑似#13马绍尔）在右侧45度角移动"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#28申京）在左侧低位背身站位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，但无HOU球员占据；左侧翼位有HOU_10但未接应",
+   "gravity_hint": "HOU_7吸引两人防守（DAL_7+DAL_32），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球从右路突破至罚球线内一步，面对DAL_7贴防与DAL_32协防，做变向试探未出手",
+  "alternatives": [
+   {
+    "option": "传球给弱侧HOU_10空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "急停后仰中投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于强侧低位，防守收缩明显，无清晰出球路径，属典型单打僵局",
+  "counterfactual": "若HOU_10提前外弹至右底角，则可形成45度-底角双空间点，缓解包夹压力"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

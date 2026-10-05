@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000666.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:00.2",
+  "shot_clock": "unknown",
+  "score": "HOU 24-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左DAL 30，右HOU 24，0.2秒，1st；横幅SCHN为转播标识，非回放"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man with drop tendency (HOU #5 on ball, #1 near paint)",
+ "players": [
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#5（独行侠）持球刚过半场，向右翼移动，号码清晰"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红球衣#5（火箭范弗里特）贴身防守DAL_5，身体前倾"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "倒地抢球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红球衣#0（火箭）俯身扑球，已触地，位置在罚球线内"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（独行侠）站高位肘区，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红球衣#1（阿门·汤普森）正对DAL_1，双臂张开"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#2莱夫利或#21加福德）右翼回撤"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣无号球员（背对镜头，疑似#10贾巴里·史密斯）位于三分线顶弧"
+  },
+  {
+   "id": "official_46",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#46黑灰衫立于罚球线附近，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_out_1无人紧逼",
+   "gravity_hint": "HOU_0倒地吸走注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_5",
+   "HOU_0"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "DAL_5推进至左翼，HOU_0扑球失误倒地，进攻时间仅剩0.2秒，未形成投篮",
+  "alternatives": [
+   {
+    "option": "HOU_0成功抢断后快攻",
+    "probability": 0.1
+   }
+  ],
+  "why": "0.2秒剩余+球权在DAL_5手中+HOU_0已倒地，属过渡末段仓促处理",
+  "counterfactual": "若HOU_0未扑球，DAL_5可直接出手压哨三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

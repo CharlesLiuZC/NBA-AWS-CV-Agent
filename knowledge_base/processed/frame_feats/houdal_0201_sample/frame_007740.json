@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007740.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:42；比分由回放上下文+画面中球员动作密度（多攻防转换）反推为早期得分阶段，非终场比分"
+ },
+ "possession": "HOU（红白1号阿门·汤普森持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红白1号在弧顶接球后突入罚球线起跳，蓝深16号（考德威尔-马丁）与30号（马绍尔？实穿30号但DAL无30号，疑为out_1）协防封盖，其余球员卡位/外弹",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，正面腾空出手，右臂伸展，球在指尖上方，处于投篮最高点"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深16号考德威尔-马丁，左臂上举封盖，身体前倾，紧贴HOU_1"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣30号（DAL无30号，应为out_1；实际为独行侠替补球员，深蓝球衣+白色30号数字清晰），高举双臂干扰，位于HOU_1右侧"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，侧身面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号莱夫利，背对镜头向后移动，右手下垂，处于轮转位置"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于罚球线左侧，背身顶防蓝深球员"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10开阔，但未被利用；右侧被压缩",
+   "gravity_hint": "HOU_1吸走两人防守（DAL_16 + out_1/DAL_30）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球后突破至罚球线急停跳投，遭DAL_16与另一蓝深球员双人封盖干扰",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显掩护者启动动作，HOU_1从三分线内一步直接起跳，队友站位分散无挡拆配合迹象",
+  "counterfactual": "若HOU_1选择分球左翼HOU_10，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

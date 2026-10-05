@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010305.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11.4",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余 11.4 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "DAL（蓝衣20号持球推进至弧顶，面向篮筐，队友在右侧翼接应）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（红衣28号与20号对位，17号协防中路，白队20号持球时蓝衣13号从弱侧补位）",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#20（马绍尔），弧顶持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左肘高位贴身防守DAL_20"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），篮下站位，注视持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔实穿13号？但20号已占马绍尔，此处疑为#13克里斯蒂或误认；保守标out_1），右翼空切路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左翼三分线外等待传球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），后场回追，背对镜头"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特），左底角附近卡位准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_13/0未被紧逼；左翼HOU_10有空位但持球人未看",
+   "gravity_hint": "HOU_28吸引DAL_20全部注意力，形成单点强压",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_20在弧顶单打HOU_28，时间仅剩11秒，选择中距离试探步出手前瞬间",
+  "alternatives": [
+   {
+    "option": "传右翼空位球员三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突分给顺下的DAL_13",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人面对强对抗且时间紧迫，优先自我终结而非传导",
+  "counterfactual": "若HOU_17提前协防，则可能迫使传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

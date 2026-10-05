@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001314.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 11 - HOU 15，第1节剩余5:22，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#15谢泼德持球于右侧三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人站位（#28申京与#10贾巴里·史密斯），#15谢泼德右翼持球，#7杜兰特左底角空切；DAL三人盯人+一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球，身体微屈准备突破或投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶左侧高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶右侧高位，被DAL#0克里斯蒂贴身防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角空位，面向球场中央"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，弧顶右侧紧贴HOU#10，双手张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，篮下站位，背对镜头，疑似卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#1阿门·汤普森），从后场向半场奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#7与右翼HOU#15形成双侧空间点，中路略拥挤",
+   "gravity_hint": "HOU#28申京在高位吸引DAL#0注意，但未明显吸走双人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以horns站位发起进攻，#15谢泼德右翼持球观察，#28与#10高位策应，#7左底角拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screening for #15",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for #15",
+    "probability": 0.4
+   }
+  ],
+  "why": "弧顶双人站位+持球人侧翼位置符合horns战术起手式，尚未发生掩护动作",
+  "counterfactual": "若#10提前下顺，则可能转为high-low配合而非当前静态观察"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

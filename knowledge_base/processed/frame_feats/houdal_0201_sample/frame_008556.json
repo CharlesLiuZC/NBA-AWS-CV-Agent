@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008556.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:37",
+  "shot_clock": 9,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101，DAL 93，第4节剩余4:37，进攻时间9秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#7鲍威尔持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；DAL在前场双人高位落位（#7与#32），HOU四人收缩内线防突破，一人外线盯防",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔持球于右翼，面对HOU#7杜兰特防守，未被包夹"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（实为申京？但号码7且红白，按题设HOU_7=杜兰特存疑；画面中该球员体型高大、无胡须，更似申京；但严格依题设号码表：HOU_7=杜兰特，此处置信度低→仍标HOU_7，备注存疑）站高位协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格位于弧顶，向左翼移动，未接球"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯蹲守篮下，背对镜头，位置清晰"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森（题设DAL无#1，应为HOU#1；但画面中左翼蓝衣球员穿#1，结合题设DAL球员列表无#1，HOU有#1阿门·汤普森→此处为HOU_1误入DAL侧？矛盾；实际画面左翼蓝衣#1应为DAL球员，但题设DAL无#1→判定为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（题设无对应，非HOU名单，暂标out_1）位于左翼，面向篮筐"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#31博格丹诺维奇在左肘低位，背身站位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿在右底角空位站立"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_25开阔，左翼out_1亦空；HOU内线拥挤",
+   "gravity_hint": "HOU_12亚当斯吸走两名DAL球员注意力（#32与#7均未强突）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_7",
+   "DAL_32",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "DAL执行horns站位，#7持球观察，#32高位策应，#25底角空切准备接应，HOU以亚当斯为轴收缩防线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_32 screen for DAL_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手式；无明显掩护动作",
+  "counterfactual": "若DAL_25提前上提至45度，则形成三分强点，HOU需轮转导致内线空虚"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001454.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:13",
+  "shot_clock": 13,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 17 - DAL 16，第1节剩余4:13，进攻时间13秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#25持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方呈半场阵地战，DAL双侧高位站位，HOU外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，弧顶持球，面向篮筐，左手控球，右脚微前"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，左肘区防守P.J.华盛顿，双臂张开，重心低"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，左翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，右翼站位，面向内线，手臂上举防传切"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#10（实为Williams，但号码可见为10），左肘低位为队友做无球掩护"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#17伊森，篮下站位，面向持球人，双手举起准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，刚过中线回撤，背对镜头，右手抬起示意"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "top",
+   "action": "裁判手势示意",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服#35，位于三分线外，右手高举示意（非球员，按规则不列入players，此处误标；应剔除）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与左底角空档开阔，DAL可转移球",
+   "gravity_hint": "DAL_25持球吸引HOU_28贴身+HOU_17内线协防，形成局部2v1压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25在horns站位下持球观察，HOU采用人盯人+弱侧收缩，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "P.J.华盛顿突分右翼贾巴里·史密斯三分",
+    "probability": 0.4
+   },
+   {
+    "option": "与左肘Williams（#10）打手递手切入",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns阵型下持球人常规选择为突分或手递手，当前防守未换防，空间尚可",
+  "counterfactual": "若HOU提前夹击，则DAL_0将获得底角wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

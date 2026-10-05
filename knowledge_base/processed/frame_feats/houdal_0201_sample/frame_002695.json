@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002695.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:54",
+  "shot_clock": "7",
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 9:54，进攻时间 7 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "DAL（蓝衣球员#32在左侧三分线外持球，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方五人落位，DAL在弧顶双掩护站位，HOU五人一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左翼持球，面对HOU#2防守，身体微侧，未启动"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森）贴身防守DAL#32，双手张开，重心低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右肘高位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站在罚球线内一步，背对篮筐，与HOU#30对位"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在油漆区右侧卡位DAL#13，双手举高"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#15（谢泼德）在右肘低位做无球掩护，面向HOU#7方向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森？但号码冲突——实为#1阿门已列，此处应为#17伊森误判；但画面中右底角穿#1红白者为阿门·汤普森，可能镜头角度致#2与#1混淆；保守标out_1）",
+   "note": "右底角红白#1疑似阿门·汤普森，但其已在左翼防守#32；更可能为#17伊森穿错号或视角误差；按可见号码标HOU_1，置信度中等"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#1开阔，右翼HOU#7有半步空档",
+   "gravity_hint": "DAL#32吸引HOU#2紧贴，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL在horns站位下由#32持球观察，#15为#7做无球掩护，HOU维持人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "DAL_32突分至右底角HOU_1空位",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_15顺下接HORN掩护后切入",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动，掩护已形成但未触发战术执行，属set_play初期阶段",
+  "counterfactual": "若HOU#7提前绕前，则DAL#15顺下将更易得球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

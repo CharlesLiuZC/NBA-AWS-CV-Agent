@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001605.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:57",
+  "shot_clock": 24,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，第一节剩余 2:57，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球突破向篮下，推进方向为左→右，进攻发起于右侧翼）",
+ "formation": "offense: transition_early；defense: man（HOU三名内线球员在油漆区围堵，申京#28与谢泼德#15协防，亚当斯#12退至篮下护框）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左侧45度三分线外，面向篮筐，未参与当前攻防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步，双臂张开封堵突破路线，正对持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站高位肘区，侧身盯防切入者，手臂干扰传球路线"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯）蹲守篮下，背对镜头，双手举高准备抢板/封盖"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）右翼持球突破，身体前倾腾空起跳，右手运球过人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#11欧文）位于右底角上方肘低位，向篮下斜插"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在左翼开阔，但未被传切利用；右侧突破区域拥挤",
+   "gravity_hint": "DAL_32吸引三人包夹（HOU_28、HOU_15、HOU_12），形成局部重兵防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球从右翼突破，HOU三人收缩内线形成协防，疑似掩护后顺下未完成，转为强突中距离",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "fast_break",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人从翼侧启动，无明显掩护人跟进，但防守阵型呈多点收缩，符合挡拆后持球人强攻特征",
+  "counterfactual": "若HOU_7及时外弹接应，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

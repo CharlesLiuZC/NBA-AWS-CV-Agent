@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009892.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:18",
+  "shot_clock": 10,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 vs DAL 22，1st节剩余1:18，进攻时间10秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员个人数据，非当前比分"
+ },
+ "possession": "HOU（右翼#10贾巴里·史密斯持球准备发球）",
+ "formation": "offense: transition_early；defense: man（双方快速落位，HOU尚未形成完整进攻阵型，DAL外线紧贴盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面向篮筐，准备发起进攻"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，低位站位，背对篮筐，与DAL#8对抗"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#8泰特，左肘低位接应，被DAL#25贴身防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左肘低位紧贴HOU#8"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，中圈附近回撤，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼向罚球线移动，准备补防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，刚过半场，向右侧45度移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_10有出手空间；左底角空虚",
+   "gravity_hint": "HOU_30在篮下吸引DAL双人注意（#30与#8对抗时DAL#2向内收缩）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU#10右翼持球观察，HOU#30低位卡位牵制，HOU#28从后场前插，形成早期转换进攻态势",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.4
+   },
+   {
+    "option": "handoff_to_center",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间尚余10秒，球队未落阵地，持球人处于转换节奏中，队友尚未完成站位",
+  "counterfactual": "若DAL提前夹击HOU#10，则可能触发HOU#28空切或HOU#8外弹三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

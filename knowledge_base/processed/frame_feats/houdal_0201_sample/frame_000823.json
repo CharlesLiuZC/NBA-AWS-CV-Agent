@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000823.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:54",
+  "shot_clock": 3,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 6 - HOU 4，1ST 7:54，shot clock 3.3→取整为3；横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣25号P.J.华盛顿持球于右翼，面向篮筐推进）",
+ "formation": "offense: motion；defense: man，DAL球员分散站位执行挡拆后转移，HOU外线紧贴、内线收缩护框",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，右翼持球，面对HOU#1阿门·汤普森贴防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼紧贴DAL#25，双臂张开施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高位肘区空切路线，HOU#28申京侧身盯防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下卡位，面向DAL#32，准备协防或抢板"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（实为马绍尔穿13号？但画面中该人穿1号蓝衣，暂标DAL_1），左翼外弹接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，弧顶回撤，观察持球人动向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，低位为#25做无球掩护后顺下趋势"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，DAL#1与#0（右底角白衫#0克里斯蒂可见）形成空间点",
+   "gravity_hint": "HOU#28申京在油漆区吸引两人注意（DAL#32与#2均在其附近）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#25持球于右翼，DAL#2从低位上提作无球掩护，HOU#28收缩护框形成双人牵制，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未突入，掩护者已到位且防守重心内收，符合挡拆启动阶段特征",
+  "counterfactual": "若HOU#1换防延误过慢，则DAL#25可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

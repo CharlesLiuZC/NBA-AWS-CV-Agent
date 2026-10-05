@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010392.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "13.7",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "左下角数字计时器显示13.7秒；记分牌被遮挡未见具体比分；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "HOU（白球衣7号持球于弧顶，面向右侧推进）",
+ "formation": "offense: horns；defense: man；白队7号与17号在高位形成双人站位，蓝队2人贴身盯防，其余球员落位三分线外",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于中圈弧顶，面对蓝衣防守者，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左肘区，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面贴防HOU_7，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站左翼三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）背身站罚球线内一步，面向篮筐，疑似准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#11欧文）站右翼，侧身面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_17与右翼DAL球员间有空档",
+   "gravity_hint": "HOU_7持球吸引双人注意，但实际仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶持球单打，面对DAL_32一对一防守，申京在油漆区卡位，伊森左肘策应",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动掩护动作，更倾向单打而非挡拆",
+  "counterfactual": "若HOU_28提上掩护，则转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

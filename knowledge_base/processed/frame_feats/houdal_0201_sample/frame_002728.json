@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002728.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:50",
+  "shot_clock": 24,
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余9:50，HOU 35-32 DAL；画面左上CCTV5直播横幅注明‘NBA常规赛 独行侠—火箭’，场地为Toyota Center"
+ },
+ "possession": "HOU（白球衣#7持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进，DAL球员回退布防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于三分线外弧顶，右脚前跨，准备突破或传球"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站右翼45度，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，背身卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身盯防HOU_7，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#6（实为马绍尔穿13号？但画面中可见号码6，暂标DAL_6；位置左翼，回追中）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员站左底角，举手要球"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在后场左侧奔跑回防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15与左底角out_1形成两侧空间点，中路稍拥挤",
+   "gravity_hint": "HOU_7持球吸引DAL_32紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球于弧顶发起快攻过渡进攻，DAL_32一对一紧逼，其余球员尚未落位形成战术阵型",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方刚过半场，无掩护动作，持球人未呼叫挡拆，属典型early transition阶段",
+  "counterfactual": "若HOU_28提前上提作假掩护，则可能转为horns set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

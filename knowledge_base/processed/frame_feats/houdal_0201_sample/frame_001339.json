@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001339.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:10",
+  "shot_clock": 12,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 11，HOU 15，1st 5:10，shot clock 12；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣2号持球于弧顶，面向篮筐，队友在左翼发起掩护）",
+ "formation": "offense: horns；defense: man（HOU 2号在弧顶持球，HOU 20号与DAL 00号在左翼形成双人掩护站位；DAL防守球员一对一贴防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣2号（贾巴里·史密斯）持球于三分线顶弧，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣20号（申京）在左翼高位为2号做无球掩护，背身对DAL 00号"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）贴防HOU 20号，手臂张开干扰掩护"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）从右侧回撤至罚球线高位，盯防HOU 2号"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（杜兰特）位于右翼45度，空切路线未启动"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣17号（欧文？但号码不符；实为DAL 17号不存在，应为out_1）→修正：认不出号码，蓝深球衣站立于篮下，疑似加福德或马绍尔，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#21加福德）站在篮下准备协防"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣12号（亚当斯）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 7号开阔，左翼因掩护形成局部拥挤",
+   "gravity_hint": "HOU 2号持球吸引DAL 2号与00号注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_2",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU 2号持球于弧顶，HOU 20号左翼上提掩护，形成挡拆起手式；DAL 00号绕掩护追防，DAL 2号收缩防突破",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "双人高位站位+持球人未启动突破，符合horns结构；掩护动作已开始，倾向pick_and_roll",
+  "counterfactual": "若HOU 20号未及时上提，则可能转为HOU 7号底角接应的horns外弹"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,134 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002091.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "35.4",
+  "shot_clock": 22,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余35.4秒，进攻时间22秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右翼球员#7持球推进，面向左侧半场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在右翼持球，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于弧顶偏左，面向持球人，双手张开防守姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步位置，背身微屈膝，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在右侧肘区，贴防HOU_28方向，重心压低"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左翼三分线外，向底角移动中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左底角站位，手臂抬起准备接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）刚过中线，回追防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员在左肘低位，背对篮筐卡位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10与右翼HOU_7之间空间开阔",
+   "gravity_hint": "HOU_28在油漆区吸引DAL_13贴防，形成局部双人注意力"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7右翼持球发起快攻过渡，申京顺下牵制，贾巴里外弹创造三分机会",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_28低位单打",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7直接干拔三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人处于开阔右翼，队友已落位形成三角结构",
+  "counterfactual": "若DAL提前收缩包夹HOU_7，则HOU_10空位三分机会更明确"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

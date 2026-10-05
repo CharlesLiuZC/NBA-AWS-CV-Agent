@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005965.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:45",
+  "shot_clock": 13,
+  "score": "HOU 79-67 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示：DAL 67 HOU 79，第3节 5:45，进攻时间13秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#10在弧顶持球推进，面向右侧翼）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，中路有协防倾向）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于三分线顶弧，双手持球，面向右翼，准备发起进攻"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在左肘区侧身面向篮筐，未被贴身防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左翼三分线外，被DAL#25紧贴防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）左翼贴防HOU#1，身体前倾施压"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）位于左底角，面向球场中央，未参与当前攻防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）在罚球线内一步，背对镜头，疑似协防护框"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在右翼三分线外空位站立，未被防守人覆盖"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在右肘低位卡位申京，背身对抗"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#7右翼wide open，左翼HOU#1被紧逼但仍有突破空间",
+   "gravity_hint": "HOU#10持球吸引DAL双人注意力（#25+中路协防者），形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在弧顶持球，HOU#7右翼空切后停住形成牵制，HOU#28左肘策应，DAL执行人盯人并局部协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_10",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on HOU_10 right side",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手式特征",
+  "counterfactual": "若HOU#7未外弹而顺下，则可能触发挡拆或内线强攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010011.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:03",
+  "shot_clock": 18,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 62，HOU 69，第3节 8:03，进攻时间18秒；底部横幅含球队战绩与日期信息，非终场比分"
+ },
+ "possession": "HOU（白红球衣17号伊森持球于右翼低位，向罚球线方向运球推进）",
+ "formation": "offense: low_post_set（伊森低位持球，申京在罚球线附近策应，亚当斯在左肘区卡位）；defense: man（独行侠三名球员贴身盯防，一人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森（确认号码清晰），右翼低位持球，面对DAL 35号防守者（非标准号码表，实为DAL #13马绍尔穿35号训练背心？但画面中该人穿黑灰35号球衣，非正式比赛服；保守标out_1），身体对抗中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），位于罚球线右侧高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯（号码清晰），左肘低位背身卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣35号（非标准号码表；实际为DAL #13马绍尔临时穿35号训练背心或误标，画面可见其为深蓝主色+灰边，号码35清晰），正贴身防守HOU_17"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利（号码清晰），站在篮下位置，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿（号码清晰），位于三分线顶弧，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（号码清晰），左翼45度空切路线启动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7空位开阔，右底角无球员；罚球线区域被申京占据形成弱侧空间点",
+   "gravity_hint": "HOU_17持球吸引两人（DAL_35紧贴 + DAL_2内收），形成局部双人包夹趋势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_28",
+   "DAL_35"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "伊森右翼低位持球背身试探，申京高位策应，亚当斯左肘卡位，独行侠采用人盯人+弱侧收缩防守",
+  "alternatives": [
+   {
+    "option": "伊森转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "伊森分球申京中距离",
+    "probability": 0.35
+   },
+   {
+    "option": "伊森击地传亚当斯顺下",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人处于低位且有掩护队友站位，符合低位战术起手式；防守未换防，说明是预设阵地战",
+  "counterfactual": "若申京外弹至三分线，则形成强侧2v2+弱侧空位，空间质量显著提升"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

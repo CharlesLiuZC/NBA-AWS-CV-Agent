@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000990.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无可见记分牌；右侧横幅为2026全明星周末预告，非本场实时比分"
+ },
+ "possession": "HOU（白队1号汤普森背身站罚球线弧顶，蓝队17号伊森持球面向其，疑似HOU发球/组织起点）",
+ "formation": "offense: horns（白队1号与17号在罚球线两侧形成双人高位站位）；defense: man（蓝队3人盯人站位，17号对位1号，5号对位17号，另一蓝衣球员弯腰防低位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，背对镜头站罚球线弧顶，双手叉腰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#17伊森，面朝篮筐持球，位于右肘高位，被蓝衣5号贴身防守"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#5（疑似马绍尔13号误标？但画面号码清晰为5），正面对位HOU_17，双手张开"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#17（实为独行侠无17号；应为out_1），红白鞋，站油漆区左侧，屈膝准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），站左翼45度，面向球场中央，未持球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，站右翼，弯腰双手撑膝，疑似刚完成回防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，右翼DAL_out_1空位但未接应",
+   "gravity_hint": "HOU_17持球吸引双人注意（DAL_5紧贴+油漆区队友协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_17",
+   "DAL_5"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU在罚球线双人高位布阵，17号持球观察，1号牵制，准备发动挡拆或转移",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_1 screening for HOU_17",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to left wing HOU_7三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型典型特征：两名进攻球员分列罚球线两侧，持球者有多种选择，当前防守为单人紧逼+弱侧协防",
+  "counterfactual": "若HOU_1向内切，则形成空切机会，但当前其站位偏外未启动"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

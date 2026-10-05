@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009298.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 DAL 97 - HOU 105，第4节剩余3:05，进攻时间24秒；回放横幅提及‘独行侠—火箭’但终场比分不用于当前帧"
+ },
+ "possession": "HOU（#10贾巴里·史密斯持球于罚球线附近准备发球）",
+ "formation": "offense: horns；defense: man；双方在前场半场站位，HOU双侧高位落位形成horns起手，DAL四人低位+一人外线盯防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，持球于右侧高位肘区，面向篮筐准备发球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于罚球线内左侧，背身卡位防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧45度三分线外，面向篮筐移动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右侧低位肘区，盯防HOU_1并协防护框"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），位于弧顶，双手下垂观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，位于右侧45度三分线外，刚完成外切"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于右底角，向翼侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_28与out_1构成双侧牵制点",
+   "gravity_hint": "HOU_10持球吸引DAL_13与DAL_32部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "裁判刚鸣哨后HOU_10在罚球线附近准备发边线球，双方进入半场阵地布阵阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.1
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未启动突破，队友站位对称且无掩护动作，符合死球后重新组织的典型horns起手",
+  "counterfactual": "若HOU_28提前切入，则可能转为low_post_set或pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

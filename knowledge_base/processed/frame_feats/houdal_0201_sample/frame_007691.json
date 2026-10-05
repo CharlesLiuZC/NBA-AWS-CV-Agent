@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007691.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:49",
+  "shot_clock": 18,
+  "score": "HOU 91-83 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 83 HOU 91，4TH 8:49 18；CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，30号与5号形成高位双掩护起手）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）位于右肘高位持球，面筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特）在三分线顶弧，正为30号做无球掩护后外弹"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）从左翼切入油漆区，被DAL #00贴身防守"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）在油漆区贴防HOU #10，双手张开"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）位于左翼三分线外，面向持球人回撤"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右翼45度空位站立，未接球"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#35（裁判，非球员）位于罚球线低位，非球员不计入players，此处误标——修正：该人为裁判official_1，不列入players；替换为out_1：蓝深球衣背号模糊者，位于左底角，动作不明"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #28开阔，左翼DAL #16回撤留出空间但未被利用",
+   "gravity_hint": "HOU #10在篮下吸引DAL #00贴防，形成局部2v2牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #30持球于右肘高位，#5完成掩护后外弹，#10顺下至油漆区，形成三威胁选择：突破/分球/中投",
+  "alternatives": [
+   {
+    "option": "HOU #30直接传右翼#28三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU #30假突真传给#10内线强打",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+顺下球员已到位，符合horns战术典型结构；DAL采用人盯人，未收缩禁区",
+  "counterfactual": "若DAL提前换防或包夹30号，则#5外弹将成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

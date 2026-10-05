@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006545.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:02",
+  "shot_clock": 13,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 73 - HOU 84，第3节剩余3:02，进攻时间13秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队#28申京持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#28、#15），蓝队#30与#15对位，#2退至底角协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，面向右侧，准备突破或分球"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左肘高位接应，面向申京"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森），右翼三分线外空位等待"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉），左肘高位贴身盯防#15"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（欧文？但号码不符；实为#1马绍尔穿13号，此处疑为#13马绍尔），篮下站位，未清晰显号，位置在油漆区左侧"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，左翼快速回位，疑似#25华盛顿"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#35（裁判背号，非球员；应排除）→修正：实际为场边工作人员/替补席人员，不计入；替换为：HOU_out_2，红白球衣无号，底线附近，疑似#17伊森，位置右底角"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#2开阔，左翼被压缩",
+   "gravity_hint": "申京持球吸引两人注意（#30+内线协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_15",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，#15高位策应，#2右翼空切外弹，形成Horns站位下的三分机会",
+  "alternatives": [
+   {
+    "option": "申京突分给#15顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "假传后自己中距离出手",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+弱侧空位明显，符合Horns战术特征；防守为盯人无换防迹象",
+  "counterfactual": "若#2未及时外弹，则申京将陷入包夹"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

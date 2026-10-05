@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000618.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:22",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:22，24秒进攻时钟；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球于罚球线附近，面向篮筐，准备传球或突破）",
+ "formation": "offense: horns；defense: man；白队7号在高位持球，两名蓝队球员（#2、#8）贴身防守，另一蓝队球员（#32）回追，红队28号在底角空切，形成Horns站位起手式",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），高位持球，左臂护球，右脚前探，面对DAL #2与#8双人近距防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），左前侧贴防HOU_7，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8（鲍威尔），位于HOU_7右侧近身干扰，身体前倾封视线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），从左侧底线向罚球区斜插，尚未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），从中线快速回撤至三分线外，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯），右翼三分线外站位，未被紧逼"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不清，疑似#11欧文），右后场快步前移，持球方向不明"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_28左底角开阔，DAL防线收缩中路",
+   "gravity_hint": "HOU_7吸走两人防守（DAL_2 & DAL_8）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7高位持球，HOU_28顺下形成假掩护后切入，DAL双人夹击7号，尚未完成挡拆发起",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "7号站位高位，28号从弱侧切入，符合Horns战术起手结构，且防守方已双人包夹持球人，典型挡拆前兆",
+  "counterfactual": "若DAL_2不协防，则HOU_7可直接中距离出手或分球左底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

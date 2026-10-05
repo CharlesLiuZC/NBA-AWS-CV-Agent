@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009078.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:02",
+  "shot_clock": 13,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 73 HOU 84，第3节剩余3:02，进攻时间13秒；画面底部横幅显示弗拉格数据（得分30 篮板10 助攻5），非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 28号在弧顶持球，15号谢泼德与2号莱夫利在罚球线两侧形成Horns站位；DAL 30号卡佩拉、15号谢泼德（误标，实为DAL 15号应为out_1，见下文）等执行人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，弧顶持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣15号谢泼德，右肘区站位，面向申京准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣30号卡佩拉，左肘区贴防HOU 15号，身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，右翼回撤，双手张开观察持球人"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣2号亚当斯？（存疑：HOU无2号；实际应为DAL 2号莱夫利穿深蓝球衣在左翼——修正：id=DAL_2）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，左翼侧身面向篮筐，准备切入"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，低位背身卡位，面对DAL 21号加福德（部分遮挡）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德，篮下蹲位防守，双臂展开"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣5号范弗里特，后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼弗拉格（DAL_32）与左翼莱夫利（DAL_2）之间底角开阔，HOU 15号外弹创造右侧空间",
+   "gravity_hint": "HOU 28号申京持球吸引DAL 30号与潜在协防者注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_30",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号申京在Horns阵型下持球观察，15号右肘外弹，30号紧贴防守，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "申京突分至右翼弗拉格空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假传真投，吸引协防后分底角",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+申京高位持球+防守人未夹击，典型半场组织起手式",
+  "counterfactual": "若DAL采用2-3联防，HOU 15号外弹将更易获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

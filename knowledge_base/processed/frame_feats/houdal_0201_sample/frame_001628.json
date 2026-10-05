@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001628.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:46",
+  "shot_clock": 24,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21，DAL 20，1st节 2:46，shot clock 24；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球于右翼，面向弧顶，队友在左侧发起掩护）",
+ "formation": "offense: horns；defense: man（HOU 7号在右翼持球，21号与另一白衣球员在罚球线两侧形成horns站位；DAL防守人一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼持球，面对DAL 10号防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但号码不符；实际应为DAL #10 克里斯蒂），右翼贴身防守HOU_7"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），站在罚球线右侧高位，面向篮下，未参与协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），弧顶位置，面向持球人，双手张开保持距离"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂？冲突；实际画面中左翼蓝衣为#0，应为克里斯蒂），向底角移动"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），右底角站立，举手要球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#28申京），在三秒区左侧背身卡位，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15开阔，左翼空虚",
+   "gravity_hint": "HOU_7吸引DAL_10紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在右翼持球单打，队友HOU_15外弹至底角，DAL执行人盯人防守未协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7持球时无明显掩护动作，队友站位分散，非挡拆结构",
+  "counterfactual": "若HOU_21从左肘切入，则可能转为horns pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

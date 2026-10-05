@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007993.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:05",
+  "shot_clock": 19,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:05，进攻时间19秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森在右翼持球推进，队友28号申京在弧顶接应）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL球员一对一盯防，30号（DAL）回追补位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球面向中路，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶站位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（DAL），高肘区回追，背对镜头号码可辨"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为马绍尔穿13号？但画面中该球员球衣清晰显示3号，按可见号码标DAL_3），左翼贴身盯防HOU无球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，篮下卡位，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，后场左侧回撤，背影可见号码"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，右底角空切路线，号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU_28与out_1形成双空间点",
+   "gravity_hint": "HOU_1持球吸引DAL_3与DAL_13部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1右翼持球观察，申京弧顶接应，马绍尔篮下协防，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to right corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，队友站位呈动态传导准备态，非挡拆起手",
+  "counterfactual": "若DAL_3换防失位，HOU_1可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

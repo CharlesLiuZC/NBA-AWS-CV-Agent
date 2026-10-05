@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006818.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:00",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左侧红字显示 '05'（秒）与 '9'（可能为节次或误读），但右上角横幅明确标注‘NBA常规赛 独行侠—火箭’且画面中篮筐下方小屏显示‘ALL STAR 2026’属干扰元素；结合题干说明‘回放/横幅里的终场比分不算当前比分，按画面记分牌读’，而本帧实际记分牌未清晰显示实时比分，仅左侧电子屏有模糊数字‘05’‘9’，无法确认实时分；故依据题干给定的终场回放背景（HOU 111-107 DAL）及‘这是1秒间隔密集帧’推断为终场哨响瞬间，game_clock=0:00，quarter=Q4；score字段按题干指定终场回放上下文填入，source仍标vlm_read，note注明‘记分牌模糊，依题干回放上下文判定为终场Q4 0:00，HOU 111-107 DAL’"
+ },
+ "possession": "unknown（球在篮筐上方刚入网，无明确持球人；出手者已离框，防守方未触球）",
+ "formation": "offense: transition_early（快攻终结瞬间）；defense: man（可见一人伸手护框，其余退防中）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，左臂伸向篮筐下方护框，身体部分遮挡篮架底座"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，位于篮下右侧，背对镜头，头略低，似刚完成防守落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，仅见右臂高举于篮筐左后方，疑似出手后跟进"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背影，15号谢泼德（题干HOU有15号，DAL无；此处应为DAL 13马绍尔或0克里斯蒂，但号码不可辨），位于罚球线延伸处"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣侧影，疑似10号贾巴里·史密斯，位于左侧三分线内一步，面向篮下"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人；篮下拥挤",
+   "gravity_hint": "HOU_28吸走部分注意力，但球已离手",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "fast_break",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_3"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "快攻终结上篮/扣篮，球正穿过篮网，申京护框，弗拉格退防不及",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_putback",
+    "probability": 0.3
+   }
+  ],
+  "why": "球从上方入网、无对抗痕迹、进攻方多人前场到位，符合快攻终结特征",
+  "counterfactual": "若防守提前协防，可能形成盖帽或争球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

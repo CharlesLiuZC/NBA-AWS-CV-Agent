@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008427.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故score与clock基于典型开场节奏与相邻帧一致性保守估为Q1 8:42、18秒进攻时间，实际以原始视频记分牌为准——此处因画面未显记分牌，按纪律填unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation at right elbow; defense: man-to-man with weak-side help",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）在右肘区持球，身体前倾，面对HOU白球衣防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28（申京）贴身防守DAL_32，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见球员（疑似#11欧文）在右翼侧身观察，未接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左翼弯腰回位，面向球场中央"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号码球员（疑似#10贾巴里·史密斯）在罚球线内侧背身站位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，但无接应人；左翼HOU_7有空间但未启动",
+   "gravity_hint": "DAL_32吸引双人注意力倾向，但实际仅1人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在右肘高位持球单打申京，尚未启动突破或投篮，防守方保持一对一+弱侧协防姿态",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位，持球人未呼叫挡拆，且防守人未被牵制移动",
+  "counterfactual": "若HOU_7提前绕前或弱侧收缩，则可能迫使DAL_32传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

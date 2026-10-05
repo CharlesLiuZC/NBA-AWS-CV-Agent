@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004695.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:46",
+  "shot_clock": 10,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 51，HOU 59，第3节 11:46，进攻时间10秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于弧顶右侧，向左翼推进）",
+ "formation": "offense: horns；defense: man；HOU双侧高位站位形成horns结构，DAL采用人盯人，25号华盛顿贴防持球人，7号杜兰特在弱侧底角空位",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（深色短发，白色球裤），弧顶右侧持球，面对DAL #25防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿（浅色短发），正面紧贴申京，双手张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（高个子，白色球裤），右底角三分线外站位，无人紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（背号清晰），右翼45度回撤，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（中等身材），篮下左侧卡位，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（高瘦），左翼45度移动中，面向篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森），弧顶高位做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#7杜兰特为显著空间点，右侧三分线开阔",
+   "gravity_hint": "HOU_28持球吸引DAL_25+潜在协防，但当前未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在horns阵型下于右肘持球单打，杜兰特落位右底角牵制，华盛顿一对一紧逼未协防",
+  "alternatives": [
+   {
+    "option": "传球右底角杜兰特三分",
+    "probability": 0.6
+   },
+   {
+    "option": "突破分球至左翼空切者",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns站位拉开空间，持球人有10秒进攻时间，防守未收缩，右底角空位明显",
+  "counterfactual": "若DAL提前换防或弱侧协防，则杜兰特接球机会消失，申京将被迫强投中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

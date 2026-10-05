@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002005.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 分、DAL 27 分，第一节剩余 37.0 秒，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，属实时比赛画面非回放"
+ },
+ "possession": "HOU（画面中独行侠球员在退防姿态，无持球人可见；结合比分与进攻时间重置为24秒，推断刚完成防守转换，HOU即将发球）",
+ "formation": "offense: transition_early；defense: man（可见球员呈快速回位站位，无明显区域联防阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠深蓝球衣#32（弗拉格），头戴白色发带，位于画面中央偏左，面朝右侧，口微张，处于退防中"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "火箭红白球衣模糊身影，位于画面左侧前景，背对镜头，仅见红色肩部与部分手臂"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠深蓝球衣模糊身影，位于画面右侧背景，侧身向左移动"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "火箭红白球衣模糊身影，位于画面左下背景，动态模糊，似持球推进"
+  },
+  {
+   "id": "out_4",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "独行侠深蓝球衣局部，位于DAL_32后方偏右，仅见肩臂与部分球衣V领"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU可能借transition创造空间点|unknown",
+   "gravity_hint": "DAL_32未被双人包夹，暂无明显引力源|unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "独行侠完成防守后快速回退，HOU即将在后场发球启动快攻过渡阶段",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间重置为24秒且无持球人可见，结合球员动态方向判断为防守成功后的转换起点",
+  "counterfactual": "若前一回合为失误而非投篮不中，则transition节奏会更快"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

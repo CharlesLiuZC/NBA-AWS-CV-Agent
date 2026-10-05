@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007791.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号持球于罚球线附近，面向篮筐，队友在弧顶与右侧翼接应）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #0 and #16 near elbow, #31 backcourt, #16 watching ball)；HOU #30 at high post with two teammates flanking, DAL defenders in tight man-to-man",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）持球于罚球线延伸区，左脚前倾，面对DAL #0与#16双人近距防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）贴身防守HOU #30，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）站位HOU #30右侧低位，封堵突破路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于三分线顶弧，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（汤普森）位于左侧45度三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右侧45度三分线外，双手张开准备接球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）站在篮下油漆区边缘，注视持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #10与#28形成两侧开阔空间，尤其右侧翼空档明显",
+   "gravity_hint": "HOU #30持球吸引DAL #0与#16双人包夹，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_0",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #30在高位持球组织，DAL双人紧逼防守，形成低位落位后的半场阵地战",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screening for HOU_30",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_30 mid-range",
+    "probability": 0.6
+   }
+  ],
+  "why": "HOU #30未移动脚步且无掩护者到位，更倾向原地组织或单打而非挡拆启动",
+  "counterfactual": "若HOU #10提前下顺，则可能转为高低位配合而非当前静态对峙"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

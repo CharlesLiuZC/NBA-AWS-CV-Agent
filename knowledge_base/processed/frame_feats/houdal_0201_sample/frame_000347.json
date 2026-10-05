@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000347.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:08",
+  "shot_clock": "17",
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 10:08，进攻时限 17 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣12号持球于弧顶，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man（双方呈对位站位，无明显换防或包夹迹象）",
+ "players": [
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣12号（亚当斯）持球于三分线外弧顶，身体微屈，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于右翼45度，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站高位肘区，背身侧对篮筐，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）贴身防守HOU_10，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）从左侧回撤至三分线内一步，盯防HOU_7方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）站罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于左底角三分线外，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_12"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1与右翼HOU_7形成双空间点，中路略拥挤",
+   "gravity_hint": "HOU_12持球吸引DAL_32与DAL_13部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_12",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "HOU_12在弧顶持球组织，HOU_10高位策应，HOU_1与HOU_7分置两翼拉开空间，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen for HOU_12",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_12",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人位于标准horns起始位置，两名内线球员分别站高位肘区与低位，符合horns战术初始站位特征",
+  "counterfactual": "若DAL提前换防或收缩，HOU_1可能获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

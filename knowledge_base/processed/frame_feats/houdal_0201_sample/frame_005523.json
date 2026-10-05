@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005523.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:24",
+  "shot_clock": 13,
+  "score": "HOU 67-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 59 - HOU 67，第3节 8:24，进攻时间13秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（多人盯人，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，右翼持球面向篮筐，准备突破或分球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，左底角站位，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣28号申京，位于油漆区中路，被DAL_25与DAL_21双人协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，高位防守申京，身体前倾施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，油漆区左侧贴身申京，形成夹击"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，油漆区右侧封堵篮下，与25号形成双人内线屏障"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，弧顶回撤，未参与当前夹击"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣（号码模糊，疑似#10贾巴里·史密斯），左肘低位接应位空切后外弹"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左底角HOU_17空位；油漆区拥挤",
+   "gravity_hint": "HOU_28申京吸走DAL_25与DAL_21两人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球右翼发起挡拆，申京提上掩护后顺下，遭DAL双人夹击，1号尚未出球",
+  "alternatives": [
+   {
+    "option": "HOU_1直接突破右路抛投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1分球左底角HOU_17三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京顺下吸引双人协防，形成弱侧空间，符合挡拆后分球逻辑",
+  "counterfactual": "若申京未顺下而外弹，则HOU_1将面对单人防守，突破路径更清晰"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

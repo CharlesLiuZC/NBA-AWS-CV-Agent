@@ -1,0 +1,119 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007591.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:30",
+  "shot_clock": 24,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示主队HOU 89分、客队DAL 82分，比赛剩余2:30，节次为第四节（Q4），进攻方为HOU（红白球衣在前场持球）；画面底部横幅为CCTV5插播的2026亚洲羽毛球赛广告，非本场信息"
+ },
+ "possession": "HOU（红白球衣12号在罚球线附近持球，面向篮筐，队友在两侧落位）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯（置信），位于罚球线右侧高位持球，身体微侧，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信），位于篮下左侧油漆区，背身卡位准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），贴身防守HOU_12，右臂张开干扰视线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（置信），位于三分线顶弧，面向持球人保持距离"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（置信），左翼45度三分线外站位，双手举高准备接球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），右底角三分线外移动中，疑似空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_12"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与右底角out_1形成两侧拉开空间点，中路开阔",
+   "gravity_hint": "HOU_12持球吸引DAL_32+潜在协防者注意，但当前仅1人紧贴",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_12",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "HOU_12在horns站位下持球观察，申京顺下牵制，贾巴里外弹制造三分机会",
+  "alternatives": [
+   {
+    "option": "HOU_12突分给申京低位单打",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_12直接干拔中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下高位持球人常规选择：外弹→三分 / 顺下→内线终结 / 自己中投，当前防守未收缩，外线空间充足",
+  "counterfactual": "若DAL采用drop coverage，则申京顺下将更易接球攻框"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

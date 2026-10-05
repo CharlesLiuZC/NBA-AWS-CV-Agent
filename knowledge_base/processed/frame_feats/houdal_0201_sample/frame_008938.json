@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008938.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；底部横幅为球员数据（弗拉格 30分10板5助），非实时比分；CCTV5台标+央视网水印，属直播/回放帧，但未显示比赛时间与比分"
+ },
+ "possession": "HOU",
+ "formation": "offense: low_post_set；defense: drop（红衣28号在篮下持球，白衫队友卡位，蓝衣2号在罚球线外退防，防守人呈下沉姿态）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于篮下正中持球，面向篮筐，右臂伸展护球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左侧低位肘区，背身面向篮筐，左臂张开卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于篮筐正后方，双臂展开封堵，身体前倾"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于右侧高位肘区，面向申京，重心降低准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见者，位于右侧45度三分线外，向底角移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人覆盖",
+   "gravity_hint": "HOU_28吸走两人防守（DAL_32贴身+DAL_2协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位持球面对弗拉格单打，莱夫利从高位协防形成双人包夹雏形",
+  "alternatives": [
+   {
+    "option": "传球右侧底角空位队友",
+    "probability": 0.6
+   },
+   {
+    "option": "转身强打上篮",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京占据油漆区核心位置，防守方已形成局部2v1，空间点在右底角未被覆盖",
+  "counterfactual": "若申京提前出球至右底角，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

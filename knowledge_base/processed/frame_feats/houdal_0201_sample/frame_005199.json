@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005199.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:21",
+  "shot_clock": "unknown",
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - 56 DAL，比赛时间 9:21，TOL各5，FLS HOU 2 / DAL 0，CC HOU 0 / DAL 1；画面左上角CCTV5直播标识及‘NBA常规赛 独行侠—火箭’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进中，红衣#28申京贴身防守，球权在DAL）",
+ "formation": "offense: transition_early；defense: man；独行侠快攻推进，火箭尚未落位，申京与另一红衣球员夹击持球人，其余红衣球员回追",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于罚球线内一步，身体前倾突破姿态，被红衣#28紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）正面贴防DAL_32，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于右侧45度退防，面向篮筐"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）在高位肘区空切路线，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）左侧翼回追，背对镜头"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）刚过半场，右手运球跟进"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#17伊森）在低位卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL_0与DAL_25形成空间点",
+   "gravity_hint": "DAL_32吸引HOU_28+HOU_1协防，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0",
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球强突内线，HOU_28贴身干扰，HOU_10补位封堵路径，进攻尚未完成",
+  "alternatives": [
+   {
+    "option": "DAL_32分球右翼DAL_0三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28抢断后快攻",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已启动突破且防守者贴身，但无明显传球视野，属典型early transition强攻尝试",
+  "counterfactual": "若HOU_10提前收缩，则DAL_32可分球右翼空位DAL_0"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

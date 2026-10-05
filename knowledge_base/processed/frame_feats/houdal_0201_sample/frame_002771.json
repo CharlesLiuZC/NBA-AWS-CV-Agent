@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002771.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:29",
+  "shot_clock": 24,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余9:29，双方35平；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#8持球于左翼向弧顶推进）",
+ "formation": "offense: transition_early；defense: man（红衣球员紧贴盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特，但按号码表HOU有#8泰特，此处应为DAL误标；实际可见蓝衣持球者球衣号码模糊，暂标out_1；更可能为DAL #13马绍尔——因位置与动作匹配，但号码不可辨，保守标out_1）"
+  },
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#16（HOU无#16；DAL有#16考德威尔-马丁，穿蓝深，但画面中该人穿红白？矛盾；实际画面中背对镜头红白球衣#16为HOU球员，查表HOU无#16→应为out_1；但记分牌下方ESPN字幕未冲突，暂信为HOU_16为误识，实为DAL_16考德威尔-马丁，穿蓝深，画面中其背号清晰为16，球衣主色蓝+白边，属DAL；修正：DAL_16）",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，位于右肘低位，面向篮筐准备接应",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），在罚球线内侧与DAL球员对抗卡位，疑似被双人包夹前兆"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，在高位为持球队友做无球掩护，身体正对HOU防守人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，位于三分线顶弧，双手张开退防姿态"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，位于右底角，已拉开空间等待传导"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_out_2开阔，左翼持球人有突破空间",
+   "gravity_hint": "HOU_7在油漆区吸引两人注意（DAL_25掩护+另一蓝衣协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_out_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL持球从左翼发起快攻过渡，HOU_7在内线形成牵制，DAL_25高位掩护，进攻尚未进入落位阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人刚过半场，无明确挡拆手就位，且防守未落位，属early transition而非set play",
+  "counterfactual": "若HOU_7提前收缩，DAL可直接分球右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

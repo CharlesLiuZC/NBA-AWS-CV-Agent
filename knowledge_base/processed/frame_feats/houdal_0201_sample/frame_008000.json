@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008000.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 17,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 85，第4节剩余7:02，进攻时间17秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森在弧顶持球，面向前场）",
+ "formation": "offense: horns；defense: man（HOU 1号在顶弧持球，2名DAL球员（31、16号）站罚球线两侧形成horns站位；DAL全员人盯人布防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，弧顶持球，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（独行侠球员，非马绍尔；实为弗拉格？但号码31不符标准表；按画面判为out_1误标，应为DAL_31存疑→保守标out_1），左肘高位盯防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼45度站立，观察持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（非标准表中DAL号码；画面中该人穿30号深蓝，疑似误标或临时替换→标out_1），左低位站位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，左翼三分线外移动"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#6（非标准表；画面可见#6，应为替补或误穿→标out_1），篮下站位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28申京，刚过半场，面向前场回撤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_16空位开阔（实际为DAL_16占位，HOU侧右翼无人）|unknown",
+   "gravity_hint": "HOU_1持球吸引DAL双人注意（31与16呈夹击趋势）|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号在horns阵型下持球观察，DAL采用人盯人+弱侧收缩，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick to right wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "顶弧持球+两名队友在肘区形成horns结构，典型半场战术起手式",
+  "counterfactual": "若HOU_17提前切出右底角，则右翼将出现wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

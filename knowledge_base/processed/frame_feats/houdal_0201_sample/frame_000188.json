@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000188.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:47",
+  "shot_clock": 13,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节剩余10:47，进攻时限13秒；回放横幅注明为独行侠 vs 火箭常规赛直播，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；火箭7号在弧顶持球，两名队友在罚球线两侧形成horns站位，独行侠外线三人贴身盯防，内线一人协防护框",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶右侧持球，身体微屈准备突破或传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左肘高位空切路线，未被紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），低位背身卡位，被DAL_25与DAL_0双人包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），内线协防申京，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），右肘低位补防，封堵申京转身路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼回撤至三分线外，盯防HOU_17方向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右底角空位等待接应，无人贴防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），左翼回追，面向持球人保持距离"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4，左侧边线站立，视线聚焦持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17开阔，左翼HOU_10有短暂空档",
+   "gravity_hint": "HOU_28在油漆区吸走两人防守（DAL_25+DAL_0）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7持球于horns位置，HOU_28上提作掩护假动作，实际未完成挡拆，仍在观察防守轮转",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，掩护者未真正落位，属horns阵型下的决策延迟阶段",
+  "counterfactual": "若HOU_28真掩护成功，HOU_7可突入或分球右底角HOU_17空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002508.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:25",
+  "shot_clock": 8,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 28 HOU 31，2ND 11:25，shot clock 8；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于罚球线附近，面向篮筐，队友在左侧翼展开）",
+ "formation": "offense: horns；defense: man（HOU白衫30号卡佩拉与28号申京在禁区两侧站位，形成双人低位防守阵型）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，持球于罚球线左肘高位，面向篮筐，无明显贴防"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于篮下右侧，面向加福德，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右下方，侧身盯防加福德，重心压低"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯，位于左翼45度，向底角移动中"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于右翼，面向进攻方向，双手前伸保持防守姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于弧顶偏左，面向加福德，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#8泰特），位于左底角三分线外，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU左翼空缺明显",
+   "gravity_hint": "DAL_21加福德持球吸引HOU双内线包夹倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_30",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德在罚球线高位持球单打，申京与卡佩拉双人协防，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 rolling",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to left wing for three",
+    "probability": 0.2
+   }
+  ],
+  "why": "加福德未启动突破，队友站位呈静态 horns，防守方收缩内线，符合单打起手特征",
+  "counterfactual": "若申京提前换防至加福德，则可能形成错位投篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001615.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:52",
+  "shot_clock": 22,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21，DAL 20，第一节剩余 2:52，进攻时间 22 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（7号白球衣球员持球于右翼三分线外）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右翼三分线外，面向篮筐，未被贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站位高位肘区，面向HOU_7施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左翼45度，向底角移动中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在三秒区边缘站位，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#10贾巴里·史密斯）于弧顶空切"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#7鲍威尔）站右底角三分线外"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU_7右侧无协防",
+   "gravity_hint": "HOU_7持球吸引DAL_32高位协防倾向，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球于右翼观察，申京顺下、弧顶队友空切，形成早期进攻空间选择",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至申京低位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7直接三分出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人处于开放位置且队友已启动无球移动，属典型early transition决策窗口",
+  "counterfactual": "若DAL提前收缩形成2-3联防，则HOU_7将被迫传球或延误出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

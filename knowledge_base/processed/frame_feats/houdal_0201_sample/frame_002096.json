@@ -1,0 +1,147 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002096.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "32.9",
+  "shot_clock": 19,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余32.9秒，进攻时间19秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于罚球线附近，面向篮筐，DAL球员贴身防守）",
+ "formation": "offense: isolation；defense: man；申京低位单打，周围无明显掩护或跑动，DAL三名球员收缩内线形成局部2v1协防态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区左侧，背身持球，左肩对抗DAL防守者"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，位于申京右侧肘区低位，伸手干扰"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，站右翼三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（注：实际应为范弗里特#5或伊森#17；但画面中左底角穿红白7号者身形较瘦、短发，更似范弗里特；然号码清晰为7，HOU无7号现役球员——疑为转播误标或旧球衣展示；按规则认不出→out_1）",
+   "note": "HOU无7号现役球员，疑似误标；保守标为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（号码清晰但队内无此号），左底角站立，未参与当前攻防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于弧顶，双手张开准备轮转"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，高位站位，面向篮下"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右底角蹲守"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "unknown",
+   "action": "monitoring",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿黑白条纹衫，站在边线附近观察",
+   "zone_raw": "left_baseline"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #7与DAL #7均无人紧逼",
+   "gravity_hint": "HOU #28申京吸引双人包夹倾向，DAL #16与另一防守者贴近",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_7(out_1)",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内一步持球背身单打，DAL #16贴身+另一人协防，尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "pass_out_to_corner",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者靠近申京，队友站位分散且无挡拆动作，属典型低位单打起手",
+  "counterfactual": "若申京提前分球至右翼空位的DAL #7，则可能形成三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

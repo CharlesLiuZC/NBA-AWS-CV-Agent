@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006740.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:25",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:25，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，属实时比赛画面非回放"
+ },
+ "possession": "HOU（红白球衣球员在前场右侧持球推进，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（两名球员贴身紧逼，无明显区域布防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，右侧翼持球，身体前倾，左臂护球，面部可见，正面对防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，紧贴HOU_28右侧，双臂张开，重心压低，侧脸可见"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背影，号码模糊，位于肘区高位，面向篮下，手臂抬起似准备协防"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣上半身可见，位于弧顶偏左，头转向右侧，疑似空切路线"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣下半身与肩部可见，位于禁区边缘，双腿微屈，面向持球人方向"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与弧顶开阔，HOU_out_2可接应",
+   "gravity_hint": "HOU_28吸引双人注意力（DAL_32+paint球员），但未形成实际夹击",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球面对弗拉格一对一，尚未启动突破，防守者贴身但未协防到位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "transition",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻时间充足（24秒），无掩护人出现，持球人独立持球观察，属典型early isolation起手",
+  "counterfactual": "若左侧队友快速外弹至底角，则可能转为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

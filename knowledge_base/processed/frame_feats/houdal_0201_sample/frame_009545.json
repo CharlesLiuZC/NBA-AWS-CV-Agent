@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009545.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:21",
+  "shot_clock": 19,
+  "score": "HOU 105-101 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 101，第4节剩余2:21，进攻时间19秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于弧顶，面向篮筐，队友在右侧翼接应）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（红衣10号贾巴里·史密斯在高位掩护位，蓝衣21号持球，红衣28号申京在罚球线附近协防）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，白色短裤，持球于三分线内一步弧顶位置，面向篮筐"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，白裤，位于罚球线右侧高位，双臂张开盯防DAL_21"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，白裤，站在DAL_21左侧高位，身体微侧似刚完成掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，红鞋，位于右侧45度三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，白裤，左翼三分线外回撤，背对进攻方向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，白袜红鞋，位于篮下左侧，面对HOU_28申京"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于后场左侧边线附近，面向前场"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "left_corner",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判，站在左侧底线外，未计入players主列表但画面可见"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_32开阔，HOU左翼收缩留出空间",
+   "gravity_hint": "HOU_28申京在罚球线形成双重牵制，吸引DAL_21与DAL_2注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_21持球于弧顶，HOU_10从左侧高位下掩护未完全完成，HOU_28提前绕前协防，DAL_21暂未传球或出手",
+  "alternatives": [
+   {
+    "option": "DAL_21突分右翼DAL_32三分",
+    "probability": 0.6
+   },
+   {
+    "option": "DAL_21假传真投中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用换防+drop策略应对高位挡拆，申京提前协防压缩突破路线，迫使持球人选择外线或中距离",
+  "counterfactual": "若HOU_10未及时上提掩护，DAL_21可直接突破至罚球线"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

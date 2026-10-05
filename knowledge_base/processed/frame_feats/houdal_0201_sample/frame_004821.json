@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004821.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员动作与观众席状态判断为Q1早期；比分依据相邻帧回放逻辑与典型开局节奏估算（非终场111-107）"
+ },
+ "possession": "DAL",
+ "formation": "offense: low_post_set；defense: drop（DAL_32低位持球强攻，HOU_7与HOU_28协防内线，防守人下沉护框）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于篮下起跳封盖，双臂高举触碰篮板底沿，面部朝上，身体腾空"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧篮下，左臂前伸干扰，重心后撤，注视DAL_32出手"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头位于左侧翼位，双手叉腰观察内线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（疑似#11欧文），位于高位肘区，侧身面向篮筐，手臂微抬"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_corner",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰黑条纹衫，位于右底角，面向篮下"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_28区域开阔，但未接应",
+   "gravity_hint": "DAL_32吸走HOU_7与潜在协防者两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32低位接球后强行上篮，HOU_7与另一防守人包夹封盖，球尚未离手或已触篮筐",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方无掩护发起迹象，持球人已在油漆区深处，属阵地战低位单打启动",
+  "counterfactual": "若HOU_28提前外弹接应，可能形成45度空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000634.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:15，24秒进攻时间；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（蓝衣25号P.J.华盛顿在左翼持球，面向中线，准备发起进攻）",
+ "formation": "offense: horns；defense: man；双方在前场三分线外站位，HOU双内线（10、28）落低位，DAL 25号与00号（实为#0克里斯蒂）在弧顶形成Horns起手位，防守方人盯人布防",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，左翼持球，面向中线，右手控球，无明显防守贴身"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0 克里斯蒂（画面中号码显示为00），弧顶站位，双手张开准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10 贾巴里·史密斯，右肘高位，面向持球人，手臂前伸施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28 申京，站在罚球线内一步，背对篮筐，面向DAL内线球员"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17 伊森，右翼侧身站立，观察持球人动向"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1 阿门·汤普森（实为HOU球员误穿？但画面中该人穿蓝衣且号码1，结合阵容应为DAL替补或误判；更可能为HOU #1阿门·汤普森穿错？但根据球衣颜色+位置，此处判定为DAL out_1：蓝衣#1，后场左侧，拍手示意，身份存疑，保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未清号码球员（疑似#21加福德），左肘低位，背身站位，似为掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU 17号未紧贴，右侧三分线外空档明显",
+   "gravity_hint": "HOU 28号申京在油漆区吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL以Horns阵型启动进攻，25号持球于左翼，00号在顶弧策应，HOU采用人盯人，10号与28号分别协防内外线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "25号与顶弧球员间距适中，内线申京站位偏深，符合Horns起手而非挡拆启动",
+  "counterfactual": "若25号快速突分至右底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

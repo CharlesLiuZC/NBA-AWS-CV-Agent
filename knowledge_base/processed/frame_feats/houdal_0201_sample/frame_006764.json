@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006764.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:13",
+  "shot_clock": 15,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:13，进攻时间 15 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（白球衣28号申京持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#32弗拉格、#13马绍尔）形成horns起手，火箭四人落位半场人盯人防守",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高位左肘区站立，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，高位右肘区站定，准备为持球人做掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，弧顶持球，面向右翼，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右翼贴防DAL#13，双手张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下背身卡位，面向申京方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣#7杜兰特，左翼三分线外移动，未被紧贴"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左底角三分线外站位，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，后场中线附近回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，右底角三分线外空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_7与out_1形成双侧空间点",
+   "gravity_hint": "HOU_28持球吸引两人注意（HOU_10+HOU_7潜在协防），但实际仅1人紧贴",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_28",
+   "DAL_13",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，弗拉格与马绍尔高位horns站位，火箭人盯人布防，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_13 screen for HOU_28",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to left wing HOU_7 for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型典型起手，持球人未启动，掩护者已就位，符合set play初期特征",
+  "counterfactual": "若申京提前传左翼杜兰特，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

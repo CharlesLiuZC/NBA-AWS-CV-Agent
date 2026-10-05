@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000724.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（前景DAL球员低头持球准备发界外球或罚球后接球，无明显运球，但球权属DAL）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员静止站位，等待发球，属死球重置阶段）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32（卢卡·东契奇），金发，低头注视手中球，位于前场中线附近"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#1（阿门·汤普森），站立于DAL_32身后右侧，目光紧盯对方"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣（号码模糊），位于左侧翼位，面向球场中央"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣（号码不可辨），右侧翼位，双手叉腰站立"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观众席背景人物",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景观众席中一穿黑衣光头男性，非球员，仅作可见人物记录"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼与底角开阔，无防守人紧贴",
+   "gravity_hint": "DAL_32吸引HOU_1贴身盯防，形成单点引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在罚球线附近持球准备发球，HOU_1贴身防守，其余球员静止站位等待重启",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示刚开场不久（8:15），24秒满格，且球员无移动趋势，属典型死球后重置",
+  "counterfactual": "若DAL_32快速传给右侧空位，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

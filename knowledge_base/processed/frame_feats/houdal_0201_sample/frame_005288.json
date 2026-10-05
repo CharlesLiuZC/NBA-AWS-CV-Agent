@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005288.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第三节 9:21，24秒进攻时间；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（球员#7站立于前场中线附近，无球但面向进攻方向，队友在后场持球推进中）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回防/推进姿态，无明显阵型落位，防守人一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，清晰可见，位于前场中线偏右顶弧位置，目光注视左侧，未持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，紧贴HOU_7右侧，右手抬起干扰视线，身体前倾施压"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣球员（背号不可辨，疑似#11欧文或#2莱夫利），位于后场左侧持球，正向前场运球"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（背号模糊，疑似#10贾巴里·史密斯），左翼退防姿态，面向后场"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣球员（仅见下半身与球鞋，坐席旁），右底角区域，蹲姿准备回位"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7顶弧吸引防守致左翼空档",
+   "gravity_hint": "HOU_7为强引力点，吸引DAL_32贴身+潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU完成防守篮板后快速推进，HOU_7落位顶弧牵制，DAL_32主动贴防形成早期攻防对位",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒）、双方未落阵地，球员分布呈快攻后分散站位特征",
+  "counterfactual": "若HOU_7向左翼切出，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

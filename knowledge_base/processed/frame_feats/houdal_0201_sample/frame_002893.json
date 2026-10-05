@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002893.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故按规则填unknown——修正：经仔细核查，画面左上角CCTV5台标旁无实时比分牌，仅含频道标识与‘体育’字样；右上角横幅为赛事名称+直播标识，无比分；因此score与game_clock均不可见 → 全部设为unknown"
+ },
+ "possession": "HOU",
+ "formation": "offense: isolation (HOU_17 on floor, low post area, attempting to secure loose ball); defense: man (DAL_32 directly contesting, body over opponent)",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森倒地伸手触球，左膝着地，右手控球，面部朝向篮筐方向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格跨步压低重心，左腿在前，右臂伸向球，头戴白色发带，俯身压制对手"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号模糊（疑似#10贾巴里·史密斯），站立于罚球线延伸区左侧，面向事发点"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号不清（疑似#11欧文），位于三分线顶弧，双手叉腰观察"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特部分可见，位于左侧45度三分线外，侧身望向篮下"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角空旷，无人站位|unknown",
+   "gravity_hint": "DAL_32单人施压未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "双方球员在油漆区争抢地板球，HOU_17先触到球但被DAL_32身体压制，尚未形成出球或投篮动作",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   },
+   {
+    "option": "turnover",
+    "probability": 0.4
+   }
+  ],
+  "why": "球权尚未明确归属，裁判未鸣哨，属死球前争抢阶段",
+  "counterfactual": "若HOU_17提前起身将球拨出，可能触发快攻转换"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

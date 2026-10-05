@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001600.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:00",
+  "shot_clock": 8,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，第一节剩余 3:00，进攻时间 8 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位发起挡拆前奏，火箭外线四人落位防突破与三分",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，面向右侧，准备启动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站左肘高位，盯防无球人并协防中路"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）从左翼向罚球线空切，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站禁区中央，面向持球人，准备换防或协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）站右底角三分线外，拉开空间"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯）站右翼，面向篮筐回撤"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#25华盛顿）站左肘低位，准备为#32做掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角鲍威尔+右翼HOU_out_1形成弱侧开阔空间|unknown",
+   "gravity_hint": "申京在油漆区吸引内线注意力，但未被双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "独行侠以 horns 阵型组织进攻，#32持球观察，#2空切、#7外弹，申京镇守篮下防突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，符合 horns set 起手特征，尚未触发挡拆",
+  "counterfactual": "若#25立即上提掩护，则转为 pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

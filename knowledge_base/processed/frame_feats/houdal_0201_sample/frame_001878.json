@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001878.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:14",
+  "shot_clock": 24,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，1st节 1:14，24秒进攻时钟；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#5范弗里特持球于右翼推进，队友向左底角与弧顶移动）",
+ "formation": "offense: motion / low_post_set；defense: man（独行侠外线紧贴，内线两人协防篮下区域）",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#5范弗里特（红边白字号码清晰），右翼持球观察，未启动突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京（号码可见），低位背身站位，被DAL #30与#13包夹"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（号码清晰），内线顶防申京，左手举高干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（号码清晰），左肘区斜插补位，封申京转身路线"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但属HOU；此处应为DAL误标→实际为DAL #11欧文？号码模糊；保守标out_1）",
+   "note": "该球员球衣深蓝+白号，位置中圈偏左，号码似11但遮挡严重 → 改为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣、号码模糊（疑似11号欧文），中圈偏左无球切入"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森（号码清晰），左底角三分线外站位等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（号码清晰），左翼回撤至三分线内一步"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1开阔，右翼HOU_5有1v1空间",
+   "gravity_hint": "HOU_28申京吸走DAL双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_5",
+   "HOU_28",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "范弗里特右翼持球，申京低位要球被双人包夹，阿门在左底角空位等待转移",
+  "alternatives": [
+   {
+    "option": "范弗里特突分左底角阿门三分",
+    "probability": 0.6
+   },
+   {
+    "option": "申京强打转身勾手",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京低位吸引双人防守形成空间，范弗里特持球时间充足且视野开阔",
+  "counterfactual": "若DAL换防延误范弗里特，则左底角空间将被压缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

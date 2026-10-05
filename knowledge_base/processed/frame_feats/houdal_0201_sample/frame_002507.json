@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002507.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:25",
+  "shot_clock": 9,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 31 - DAL 28，第二节 11:25，进攻时间 9 秒；右上角横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#30在三分线外持球，面向篮筐，准备出手）",
+ "formation": "offense: horns；defense: man（HOU #30在弧顶持球，#10与另一HOU球员形成高位双人站位；DAL球员一对一盯防，无明显协防或换防动作）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）位于弧顶持球，右脚前倾，准备投篮"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在右侧高位，面向持球人，未接应"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（马绍尔）紧贴HOU #10，手臂张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在左侧45度三分线外，未参与掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右侧翼，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员在后场左侧边线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU #28与右翼DAL球员间有空档",
+   "gravity_hint": "HOU #30持球吸引DAL #10与#2注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #30在弧顶持球面对单防，未传球，准备干拔三分",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU #28空位",
+    "probability": 0.4
+   },
+   {
+    "option": "突入罚球线假投真传",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU #30处于开阔区域且防守人未协防，符合单打起手条件",
+  "counterfactual": "若DAL #2提前上抢，则可能迫使HOU #30传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

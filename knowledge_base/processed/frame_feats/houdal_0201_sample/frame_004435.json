@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004435.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "56.1",
+  "shot_clock": 16,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 49，第二节剩余56.1秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "HOU（白球衣10号持球推进右翼，面向弧顶）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面向弧顶，未被贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区站位，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶接应位，被DAL#2紧贴防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，弧顶主防HOU#7，身体前倾施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左翼回撤，观察持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，低位卡位申京，背身站位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，左底角空切后外弹至三分线"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员，篮下站位，双臂张开准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU#10持球有传导空间",
+   "gravity_hint": "HOU#7吸引DAL#2+潜在协防，形成局部2v1牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_10",
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#10右翼持球，HOU#7弧顶强侧吸引防守，队友外弹创造三分机会",
+  "alternatives": [
+   {
+    "option": "HOU#10突分至左底角空位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#7反跑切入",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用无球掩护+外弹战术拉开空间，DAL人盯人阵型被横向牵扯出现缝隙",
+  "counterfactual": "若DAL提前换防或收缩，HOU#10将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

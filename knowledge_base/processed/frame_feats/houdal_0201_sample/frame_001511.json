@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001511.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:44",
+  "shot_clock": 10,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 18 - HOU 17，第1节剩余3:44，进攻时间10秒；画面为实时比赛直播（CCTV5+ESPN标识），非回放段"
+ },
+ "possession": "HOU（白球衣球员#15谢泼德在左底角持球，正准备传球或突破）",
+ "formation": "offense: low_post_set（多人挤在篮下争抢篮板/卡位）；defense: man（独行侠球员一对一盯防，25号华盛顿与21号加福德协同护框）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "持球观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左底角持球，面向篮筐，未出手"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（实为马绍尔穿13号？但画面中背号清晰为10，疑为误标；按可见号码记为DAL_10），篮下卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，篮下起跳封盖中"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，篮下高举双手争抢"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站在罚球线延伸区观望"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（疑似，但实际HOU无7号；HOU当前阵容无7号，应为out_1；画面中该球员穿红白、背号模糊似7，置信低）→ 改为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣、背号模糊（疑似7号），篮下混战中伸手争球"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_15处空间充足",
+   "gravity_hint": "篮下三人包夹形成引力中心（DAL_25/21/10）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "DAL_25",
+   "DAL_21",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_25",
+   "DAL_21"
+  ],
+  "actual_action": "HOU刚投篮不中，双方多人篮下争抢前场篮板，DAL_25与21协同护框，HOU_15在外围待机",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "球已离手且在篮筐附近，无持球人推进或掩护动作，属二次进攻篮板争夺阶段",
+  "counterfactual": "若HOU_15提前外弹接应，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

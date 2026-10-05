@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007099.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "20.4",
+  "shot_clock": 15,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余20.4秒，进攻时间15秒；画面左上角横幅为‘FEBRUARY 13-15’属赛事宣传，非本场日期"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于左翼三分线外，面向中路）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人站位（#28申京+另一白衣球员）形成高位掩护准备点，独行侠四人落位半场人盯人，#30卡佩拉在篮下护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森持球于左翼三分线外，面向中路，无紧逼防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于左肘高位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉站篮下油漆区，背对镜头，双臂张开"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（实为独行侠#30马绍尔？但号码不符；更可能为#30卡佩拉误标——修正：画面右翼蓝衣#30实为HOU_30，此人为DAL_0克里斯蒂，穿#0；但球衣号清晰为30，查表DAL无30号→out_1）",
+   "note": "经核对DAL无30号，该球员为HOU_30卡佩拉重复标注；右翼蓝衣#30实为误判，应为DAL_out_1（蓝深球衣#30不可信，暂标out_1）"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂站右底角，面向球场中央，双手下垂"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格站左肘低位，侧身盯防HOU_28申京"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔站弧顶，面向持球人HOU_1，双手张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在后场左侧边线附近慢步回防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_0未入镜但右底角空档明显",
+   "gravity_hint": "HOU_28申京在肘区吸引DAL_32贴身，形成局部2v2牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_0 (off-screen right corner)"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于左翼，HOU_28在左肘高位准备挡拆，DAL执行人盯人，尚未触发掩护动作",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未启动突破，高位队友站位标准horns结构，防守人未换防，属战术发起前静默阶段",
+  "counterfactual": "若HOU_28提前上提掩护，则立即转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

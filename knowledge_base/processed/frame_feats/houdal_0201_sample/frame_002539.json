@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002539.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:09",
+  "shot_clock": 12,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 28，第二节 11:09，进攻时间 12 秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣2号持球于右侧45度三分线外，正面对篮组织）",
+ "formation": "offense: horns；defense: man；火箭2号在右翼高位持球，7号在罚球线附近策应，28号在左肘区落位，形成Horns站位；独行侠31号、21号、13号三人对位盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（杰伦·格林），右侧三分线外持球，面向篮筐，未启动突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（申京），位于罚球线偏左高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京？但号码冲突；实际应为#28为申京，此处疑为#12亚当斯误标；按画面：白球衣#28在左肘低位背身站位，球衣清晰可见28号，应为申京），左肘低位卡位"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（鲍威尔），在油漆区中路贴防HOU_28，双臂张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），位于左翼45度，面向持球人，保持距离"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右底角站立，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨清号码（疑似#10贾巴里·史密斯），弧顶位置，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_13空位（画面未见该人），左翼HOU_7与HOU_28之间有空间；实际可见开阔区为左翼至弧顶过渡带",
+   "gravity_hint": "HOU_28在低位吸引DAL_31贴防，形成局部2v2牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_2在右翼持球，HOU_28在左肘低位要位，HOU_7高位策应，形成Horns战术起手式，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "HOU_2突分至HOU_7中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28提上掩护后顺下",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位已成型，持球人未受压迫，进攻时间充足（12秒），大概率执行预设战术而非即兴单打",
+  "counterfactual": "若DAL采用换防，则HOU_28将获得错位单打小个机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

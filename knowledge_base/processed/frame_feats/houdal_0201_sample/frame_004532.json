@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004532.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "30.1",
+  "shot_clock": 20,
+  "score": "HOU 56-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 56，DAL 51，第二节剩余 30.1 秒；画面左上角横幅为 'SUNDAY FEB. 1'，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#10持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；火箭在前场双高位站位发起半场进攻，独行侠四人落位人盯人",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，弧顶持球，面向右侧翼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，左肘高位接应，未持球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，右翼三分线外站位，准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下卡位防守申京"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼贴防HOU#28申京的潜在顺下路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左底角回撤至罚球线低位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号球员（疑似#1阿门），后场左侧慢速回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7空位开阔，左翼被DAL#2压缩",
+   "gravity_hint": "HOU#28申京在肘区吸引两人协防（DAL#21+DAL#2）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#10持球于弧顶，HOU#28高位策应，HOU#7右翼拉开空间，DAL双人包夹申京形成弱侧空档",
+  "alternatives": [
+   {
+    "option": "HOU#10突分右翼HOU#7三分",
+    "probability": 0.65
+   },
+   {
+    "option": "HOU#10回传HOU#28背身单打",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京高位站位引发防守收缩，右翼出现3秒以上空位窗口",
+  "counterfactual": "若DAL#2提前换防HOU#7，则右翼空间消失，进攻转为内线强打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

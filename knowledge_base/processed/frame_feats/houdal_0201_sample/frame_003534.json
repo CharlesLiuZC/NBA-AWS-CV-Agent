@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003534.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:15",
+  "shot_clock": 23,
+  "score": "HOU 44-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 44 - DAL 41，第二节剩余5:15，进攻时间23秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白红球衣28号持球于弧顶右侧，向左翼推进）",
+ "formation": "offense: horns；defense: man；白红队28号在弧顶持球，2名队友站高位双掩护位（肘区），1人顺下至罚球线，1人外弹右翼；蓝深队4人贴身盯防，1人弱侧协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣28号（申京）持球于右肘高位，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣7号（杜兰特）位于三分线顶弧，向右翼移动中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣10号（贾巴里·史密斯）在左肘低位为28号做无球掩护，背对防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）紧贴HOU_10，防止其顺下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）蹲守禁区，视线锁定持球人28号，准备协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号（鲍威尔）回撤至右翼三分线，盯防空切路线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣背号模糊者（疑似17号伊森）在后场底线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7与HOU_28之间有1.5米空档；左底角被压缩",
+   "gravity_hint": "HOU_28持球吸引2人包夹倾向（DAL_2+DAL_32），形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在 horns 阵型下持球观察，HOU_10完成掩护后外弹，HOU_7向右翼拉开空间，准备接应或突分",
+  "alternatives": [
+   {
+    "option": "HOU_28直接突破中路",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10顺下接球攻筐",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双掩护已就位，防守未换防，持球人视野开阔，符合horns战术启动特征",
+  "counterfactual": "若DAL提前换防，则HOU_28将被迫传球或急停跳投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

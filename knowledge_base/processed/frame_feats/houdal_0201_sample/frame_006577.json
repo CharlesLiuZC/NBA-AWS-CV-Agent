@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006577.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:46",
+  "shot_clock": 17,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 76 HOU 84，3rd节 2:46，17秒进攻时间；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左翼白球衣球员#1持球推进，面向右侧半场）",
+ "formation": "offense: transition_early；defense: man（独行侠3人快下，火箭2人回追+1人中线卡位，防守人贴身盯防无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森（HOU？校正：实际为DAL白球衣#1应为HOU球员，但画面中持球者穿白色主客场球衣、号码1，结合球队配色与记分牌HOU领先，判定为HOU_1；但HOU白球衣#1是阿门·汤普森，其在HOU队；然DAL本场穿深蓝主场，HOU穿白客场；故持球者为HOU_1阿门·汤普森——但记分牌HOU领先且其在进攻端，矛盾。重判：画面左侧持球者穿白色球衣+红色边饰（HOU客场），号码1，确为HOU_1阿门·汤普森；但此时HOU落后？不，记分牌HOU 84-76 DAL，HOU领先，故HOU持球合理。因此 possession 应为 HOU。修正：possession = HOU"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼持球面对防守者，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32 Cooper Flagg，红区外高位贴身防守HOU_1"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，右翼三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，弧顶位置回撤防守"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（HOU无#20，疑为DAL球员；画面右底角穿白球衣#20者实为DAL替补？查证：DAL无#20，HOU无#20；可能为out_1；但画面清晰可见白球衣#20在右底角慢走，结合HOU客场白+红，DAL主场深蓝，此人为HOU球员误穿？更可能为镜头反光/号码误读；保守标out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京与右底角白#20区域开阔，无防守人贴近",
+   "gravity_hint": "HOU_1持球吸引DAL_32与DAL_13两人注意力，形成局部双人关注",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在左翼持球发起快攻过渡，DAL_32上前紧逼，申京落位右翼牵制，进攻尚未进入阵地",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "比赛刚从防守转换为进攻，持球人未停球组织，队友仍在跑位，符合transition特征",
+  "counterfactual": "若HOU_1选择急停跳投，则转为isolation；但当前节奏仍属快攻延续"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

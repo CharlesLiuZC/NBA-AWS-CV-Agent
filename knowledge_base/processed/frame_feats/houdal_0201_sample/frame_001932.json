@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001932.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:49.9",
+  "shot_clock": 17,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第一节剩余 49.9 秒，进攻时间 17 秒；横幅文字为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧"
+ },
+ "possession": "DAL（蓝衣球员#31持球推进至右翼，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防或换防动作）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（鲍威尔）持球于右翼三分线外，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）站高位肘区，面向持球人封堵传球路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）从左翼切入罚球线内一步，无人紧贴"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）在后场向己方半场回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于左翼45度，未被贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左低位卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在弧顶，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左底角三分线外，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7与右翼DAL_31之间空间开阔",
+   "gravity_hint": "DAL_31持球吸引HOU_30协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_31",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL_31右翼持球组织快攻过渡，HOU防线尚未落位，HOU_7外弹拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余17秒，持球人未叫掩护且队友未上前挡拆，属快速推进阶段",
+  "counterfactual": "若HOU_30提前收缩，则DAL_31可能分球左底角HOU_7空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

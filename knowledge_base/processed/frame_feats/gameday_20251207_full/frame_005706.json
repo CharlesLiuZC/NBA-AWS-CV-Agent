@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005706.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:52",
+  "shot_clock": 13,
+  "score": "HOU 44-36 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 44（红底） vs DAL 36（蓝底），比赛进行至第二节 6:52，进攻时限 13 秒；底部横幅为回放信息（LAC 98 @ MEM 107），与当前画面无关，已忽略"
+ },
+ "possession": "HOU（红衣28号申京持球于左侧肘区，面向篮筐，队友在弱侧展开）",
+ "formation": "offense: horns；defense: man（红衣28号申京高位持球，10号贾巴里·史密斯与另一红衣球员形成双掩护站位；蓝衣00号克里斯蒂贴身防守申京，其余蓝衣球员一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，清晰可见，位于左肘高位持球，面对蓝衣00号防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于申京右侧肘区，身体前倾做无球掩护姿态"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于弧顶，向右翼移动中"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂，紧贴申京，右手干扰持球手"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（非标准号码表，但画面中可见蓝衣10号），位于右翼，面向进攻方向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于禁区中央，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，位于左翼三分线外，接应姿态"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_12开阔，右翼被DAL_10覆盖较紧",
+   "gravity_hint": "HOU_28吸引DAL_00+潜在协防（DAL_2已在油漆区）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28）在左肘高位持球，贾巴里·史密斯（10）为其做高位掩护，形成挡拆起手式；防守方克里斯蒂（00）紧贴，莱夫利（2）收缩护框",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "双人高位站位+持球人未启动突破，符合horns衍生的pick-and-roll初始阶段",
+  "counterfactual": "若申京选择直接转身跳投，则变为isolation；若10号顺下而申京分球，则为标准挡拆"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

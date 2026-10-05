@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005984.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:35",
+  "shot_clock": 19,
+  "score": "HOU 79-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79 - DAL 69，第3节剩余5:35，进攻时间19秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣20号持球推进至前场右侧三分线外，面向弧顶）",
+ "formation": "offense: transition_early；defense: man（独行侠球员贴身盯防，无明显换防或联防迹象）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣20号（谢泼德）在右翼持球，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣8号（泰特）位于左肘高位，面向篮筐，准备接应",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣10号（贾巴里·史密斯）在油漆区左侧，被DAL_31贴身防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣31号（马绍尔）在油漆区左位紧贴HOU_10"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）在右肘高位回撤，面向持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在弧顶位置回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京）刚过中线，向己方半场移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在右底角站位，未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20开阔，左翼HOU_8空位但未接球；油漆区拥挤",
+   "gravity_hint": "HOU_10吸引DAL_31单人紧贴，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "HOU_10",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_20持球从右翼推进，HOU_10顺下吸引防守，HOU_8空切左肘但未获球权，进攻尚未进入落位阶段",
+  "alternatives": [
+   {
+    "option": "HOU_20传HOU_8外弹三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_20突破分球至底角HOU_32（不可见）",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于转换早期，防守尚未完全落位，空间点在左肘但传球路径被DAL_25部分遮挡",
+  "counterfactual": "若HOU_10未顺下而外弹，则右翼HOU_20将面临更宽松出手环境"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

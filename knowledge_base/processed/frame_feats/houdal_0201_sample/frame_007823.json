@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007823.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:30",
+  "shot_clock": 22,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 83，第4节 8:30，22秒进攻时间；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#00持球于左翼推进，面向右侧半场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域联防或换防密集信号）",
+ "players": [
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）持球于左侧三分线外，面向中路，无贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下左侧卡位，背对镜头，面对DAL内线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）位于右肘高位，向底角移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右底角三分线外，空位待接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于弧顶后退，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#10贾巴里·史密斯）在右翼紧贴DAL#25"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（背号模糊，位置左后场）快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与右翼HOU_out_1形成双侧拉开空间；左翼DAL_00持球处开阔",
+   "gravity_hint": "HOU_28在禁区吸引潜在协防注意力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_00",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL持球从左翼发起快攻过渡，HOU以单人盯防+内线卡位应对，尚未形成战术落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球人刚过半场、队友仍在退防/跟进阶段，无掩护发起迹象，属典型early transition",
+  "counterfactual": "若HOU_28提前上提延误，则可能迫使DAL_00传球或急停"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

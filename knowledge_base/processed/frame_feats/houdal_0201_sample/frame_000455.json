@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000455.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:14",
+  "shot_clock": 16,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 9:14，进攻时间 16 秒；回放横幅注明为独行侠 vs 火箭常规赛直播，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球于弧顶偏左）",
+ "formation": "offense: horns；defense: man；火箭28号在高位持球，1号与7号分别站左右肘区形成Horns站位，独行侠2号、25号、13号贴身人盯人防守",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京持球于左肘高位，面对DAL 2号莱夫利贴防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森站右肘高位，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特站弧顶稍偏右，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣2号莱夫利紧贴HOU 28号申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣25号P.J.华盛顿守左翼，盯HOU 1号"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣13号马绍尔站右翼，防HOU 7号"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣11号欧文位于后场中线附近，刚完成回防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森在罚球线内一步卡位，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣32号弗拉格站右底角，空位待命"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL 32号开阔，HOU 1号右肘亦较空",
+   "gravity_hint": "HOU 28号申京持球吸引DAL 2号+潜在协防，但当前仅1人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号申京在Horns站位下持球观察，1号与7号分居双肘，等待突破或传球机会",
+  "alternatives": [
+   {
+    "option": "传右底角32号三分",
+    "probability": 0.3
+   },
+   {
+    "option": "28号突破中路造杀伤",
+    "probability": 0.5
+   }
+  ],
+  "why": "Horns阵型下双肘牵制，持球人有中距离选择且防守未夹击，符合set_play特征",
+  "counterfactual": "若DAL采用2-3联防，则HOU 1号/7号将获得更开阔外线空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

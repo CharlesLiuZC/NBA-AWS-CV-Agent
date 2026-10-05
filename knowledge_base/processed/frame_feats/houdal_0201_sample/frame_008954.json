@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008954.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；画面底部横幅显示弗拉格数据（得分30 篮板10 助攻5），非实时比分；根据题干为2026-02-01 HOU vs DAL全场回放帧，但本帧无记分牌读数"
+ },
+ "possession": "HOU",
+ "formation": "offense: low_post_set; defense: drop (HOU #20 near rim, DAL #32 under basket, others spaced; DAL defender #7 and #23 in paint area suggesting drop coverage)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左侧翼，面向篮筐，未持球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（申京？但号码不符；题干HOU无20号；实际应为out_1）位于油漆区中央，背身顶防DAL #32，头戴白色发带"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在篮下防守，面对HOU #20，双手张开"
+  },
+  {
+   "id": "HOU_23",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#23（题干HOU无23号；实为out_1）位于右侧翼，面向弧顶，手臂前伸似要接球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）站高位肘区，侧身观察球路"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在后场左侧，面向前场，双手叉腰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1或#10）位于右底角，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU #23与out_1形成空间点",
+   "gravity_hint": "DAL #32在篮下吸引HOU #20贴身对抗，构成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_20",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_23",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU在低位发起进攻，#20背身要位，球刚离手飞向篮筐（疑似补篮或短传出手），DAL #32护框封堵",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_contest",
+    "probability": 0.6
+   },
+   {
+    "option": "short_hook_shot",
+    "probability": 0.3
+   }
+  ],
+  "why": "球在篮筐正上方下落轨迹，HOU #20与DAL #32均起跳争抢，符合进攻篮板争抢或短距离出手后争板场景",
+  "counterfactual": "若HOU #23提前切入，可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

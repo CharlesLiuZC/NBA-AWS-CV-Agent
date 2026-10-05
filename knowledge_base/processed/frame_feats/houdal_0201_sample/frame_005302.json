@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005302.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第3节 9:21，进攻时间24秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非当前比分"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶，面向篮筐准备出手，红衣1号与28号在三分线内协防）",
+ "formation": "offense: horns；defense: man with drop coverage on shooter（蓝衣25号在弧顶持球，21号与13号站高位掩护位，红衣1号、28号、10号呈人盯人+低位收缩）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球举臂投篮姿势，双脚离地起跳中"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘区前扑封盖，右臂高举干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下左侧卡位，背对篮筐面向25号"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右肘低位侧身观察，未参与直接防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下右侧顺下至罚球线内一步，准备抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼45度空切后停步，观察投篮"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外站立，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7开阔，右翼DAL_13空切后有空间",
+   "gravity_hint": "DAL_25吸引HOU_1与HOU_28双人注意力，但未形成实际包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25在弧顶持球面对HOU_1单防起跳中距离跳投，HOU_28补防卡位，其余球员落位清晰",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_21 screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "25号无掩护动作、21号已顺下而非设掩护，属典型单打场景",
+  "counterfactual": "若HOU_1晚半步起跳，25号可能获得更开放中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.95
+}

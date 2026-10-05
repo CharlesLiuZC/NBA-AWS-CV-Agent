@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004129.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:11",
+  "shot_clock": 10,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 2:11，进攻时间 10 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶，面向前场推进方向）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织，双侧高位站位，火箭四人落位半场人盯人防守",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），弧顶持球，面向右侧，无明显紧逼"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），左翼张开手臂，面向篮筐，准备协防或轮转"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼空切路线中，未接球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（亚当斯？注：HOU号码表无20号，但画面可见红白#20，应为误标或临时替换；按规则填out_1+描述）",
+   "note": "HOU号码表无#20，实际为红白球衣#20球员，位于低位肘区，背身站位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#8泰特），篮下蹲位，双臂张开防突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），高位为#32做无球掩护后外弹"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左底角回撤，面向中场"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35黑衣，弧顶后方站立"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#13与左翼#17形成两侧拉开空间，油漆区略拥挤",
+   "gravity_hint": "DAL_32持球吸引HOU_17与HOU_20注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32弧顶持球，DAL_2高位掩护后外弹，HOU采取人盯人落位，尚未发起挡拆",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 screen for DAL_32",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns阵型典型双高位站位，#2已做完掩护动作且向外移动，#32持球观察，符合set play初期特征",
+  "counterfactual": "若HOU提前换防或夹击，则可能触发early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

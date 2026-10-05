@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000379.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:52",
+  "shot_clock": 18,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 9:52，进攻时间 18 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（蓝衣球员#25持球于弧顶左侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（红衣#10与#28在罚球线两侧站位，蓝衣#25持球，红衣#1协防侧翼，蓝衣#17在左底角空切）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），弧顶偏左持球，面对红衣#10防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），正面贴防DAL_25"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于三秒区右侧，背身卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左翼45度位置移动"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17（伊森？误——实为DAL球员，但号码不符；应为out_1：蓝深球衣无明确号码，左底角接应位）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，右翼回撤防守"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），高位策应位，疑似为DAL_25做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL_out_1开阔，右翼HOU_1被放空",
+   "gravity_hint": "HOU_28在油漆区吸引内线注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_25在horn位置持球，HOU_10紧逼，HOU_28沉底卡位，DAL_17从左底角切入形成弱侧牵制",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_12 screen for DAL_25",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_12站位符合horn掩护起始点，但尚未完成挡拆动作，属set play初期",
+  "counterfactual": "若HOU_28提前协防，则DAL_25可分球左底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

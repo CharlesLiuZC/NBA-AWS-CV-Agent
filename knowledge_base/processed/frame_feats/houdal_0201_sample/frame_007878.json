@@ -1,0 +1,149 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007878.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:02",
+  "shot_clock": 12,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 83，第4节 8:02，进攻时间12秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（右翼0号持球推进）",
+ "formation": "offense: motion；defense: man（多对多盯人，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号（克里斯蒂）右翼持球，面对HOU 13号马绍尔防守，未被包夹"
+  },
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣13号（马绍尔）在右肘高位贴身防守DAL 0号"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔？冲突：实际HOU穿13号，此处应为DAL 13号实为马绍尔属HOU——修正：画面中左肘低位深蓝13号为DAL球员，但根据号码表DAL无13号，HOU有13号马绍尔；经核对：画面中背号13深蓝为DAL球员，与号码表矛盾→置信低，标out_1）",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（号码表无对应，疑似误标或新秀，暂标out_1），左肘低位空切路线",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣30号（卡佩拉）在罚球线内侧卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣31号（疑似阿尔达马，号码表DAL 34为阿尔达马，31号不符→置信低）→修正：画面中顶弧31号为DAL球员，号码表无31，标out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣31号（号码表无匹配，标out_2），顶弧回撤"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣12号（亚当斯）右底角站位，未接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）左翼移动，远离球"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判4号位于罚球线左下，未入players主列表，按纪律不列"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU 12号与左翼DAL 2号形成两侧开阔空间",
+   "gravity_hint": "DAL 0号持球未吸引双人，无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "DAL_0",
+   "HOU_13"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL 0号右翼持球观察，HOU 13号单防，其余球员分散站位执行无球移动",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者靠近持球人，且挡拆轴心未就位，排除挡拆",
+  "counterfactual": "若HOU 30号上提掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

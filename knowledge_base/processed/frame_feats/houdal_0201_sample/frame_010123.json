@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010123.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 12 - 10 DAL，比赛时间 8:47；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1阿门·汤普森持球起跳投篮，#7杜兰特协防封盖）",
+ "formation": "offense: isolation；defense: man with weak-side help；进攻方单打，防守方人盯人+弱侧协防",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于罚球线内一步，腾空出手投篮，左手护球，右臂伸展"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（注：实际应为HOU #7为申京？但画面中该球员体型/发型不符申京；按视觉判读为疑似误标，但号码清晰为7且穿HOU红白球衣，暂标HOU_7），高举双臂封盖，位于进攻球员右侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左侧肘区后撤步，面向篮筐，双手张开准备轮转"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊球员，位于左翼三分线外，背对镜头，疑似#10贾巴里·史密斯或#17伊森"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣球员，右底角蹲姿回防，仅见下半身与红色球鞋，无法辨识号码"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无HOU球员占据；左翼out_1处有空间",
+   "gravity_hint": "HOU_1吸引两人防守（HOU_7封盖+DAL_32轮转）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在罚球线内一步持球干拔中距离，HOU_7从弱侧协防封盖，DAL_32补位延误",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者站位，进攻球员独立持球突破后急停跳投，属典型单打",
+  "counterfactual": "若HOU_7未协防，则HOU_1将获得中距离空位出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

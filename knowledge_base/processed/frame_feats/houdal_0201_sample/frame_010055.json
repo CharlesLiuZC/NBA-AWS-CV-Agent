@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010055.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "27.5",
+  "shot_clock": 22,
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 109 - DAL 107，第4节剩余27.5秒，进攻时间22秒；画面右下角有SATURDAY PRIMETIME标识，非回放横幅终场比分"
+ },
+ "possession": "DAL（蓝衣球员#31持球突破向右侧底角推进，HOU#28申京协防扑出）",
+ "formation": "offense: transition_early；defense: switch_heavy（HOU外线快速轮转换防，#7杜兰特在罚球线附近补位）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔）持球向右底角突破，身体前倾，左脚蹬地，HOU#28申京贴身干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京从右侧扑出封堵DAL#31突破路线，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特站在罚球线右侧高位，面向持球人，准备协防或抢断"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔实穿13号）在左侧三分线外移动，未持球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯站在三秒区左侧，背对篮筐卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在中圈附近回撤，双手举起准备补防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）在左底角三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU#10与#7之间有空隙",
+   "gravity_hint": "DAL#31突破吸引HOU#28与#7两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL#31持球从右翼突破至底角，HOU#28扑防形成紧逼对抗，HOU#7高位协防形成双人压力",
+  "alternatives": [
+   {
+    "option": "DAL#31分球左翼空位",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#7提前包夹导致失误",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余22秒但比赛仅剩27.5秒，DAL选择快速推进而非落位，属典型clock_pressure下的transition决策",
+  "counterfactual": "若HOU#7未上提协防，DAL#31可直接上篮或分左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

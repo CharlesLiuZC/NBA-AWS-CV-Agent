@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007247.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:23",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:23，24秒进攻时限；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（白球衣28号申京在弧顶持球，面向篮筐，队友向右侧翼移动）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（红边白字）位于三分线顶弧，双手持球，面向篮筐，准备组织"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣5号范弗里特（红边白字）在左翼45度，面向内线，手臂张开接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣31号博格丹诺维奇（白字）在左底角，侧身盯防HOU 5号"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣9号（疑似马绍尔13号误标？但画面号码清晰为9，按可见填DAL_9）在右肘高位，面对HOU 28号"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德（白字）在罚球线内一步，面向申京，准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森（红边白字）在右翼三分线外，空切后回撤接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格（白字）在右底角，背对进攻方向，观察球路"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左翼HOU_5形成双侧开阔空间",
+   "gravity_hint": "HOU_28持球吸引DAL_9与DAL_21两人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_5"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京顶弧持球，HOU双高位站位（1号右翼、5号左翼）拉开空间，DAL人盯人布防，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_1 screening for HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for HOU_28 at top",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU阵型呈Horns标准双高位，28号持球未启动，1号与5号处于理想外弹位置，防守未收缩，属典型set offense起始帧",
+  "counterfactual": "若DAL提前换防或包夹28号，则HOU可快速转移至右翼1号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

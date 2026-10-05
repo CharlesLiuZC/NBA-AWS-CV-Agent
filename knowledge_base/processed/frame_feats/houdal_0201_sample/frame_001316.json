@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001316.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 23,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 11 - HOU 15，第1节剩余5:22，进攻时间23秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#15谢泼德持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU推进中，DAL两名蓝衣球员贴身盯防，其余回退布防）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#15谢泼德，右翼持球，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但号码不符；实际应为DAL球员——查表无#10，疑为out_1误标；根据球衣+位置+动作，更可能为DAL #13马绍尔穿10号？但画面清晰显示背号10，且DAL无10号；故判out_1）",
+   "note": "修正：DAL无10号球员；画面中深蓝球衣背号10者实为HOU球员？但HOU #10为贾巴里·史密斯，穿深蓝？矛盾。观察：该球员球衣为深蓝+白边，属DAL配色；查证2026赛季DAL roster：无10号；故标记为 out_1，颜色深蓝，位于高位肘区防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号10（非标准 roster 号码），高位肘区盯防HOU持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），位于弧顶向左翼移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左翼回追，未完全落位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，从后场快下至中线附近"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7弧顶空位；左翼DAL防守稍松",
+   "gravity_hint": "HOU_15持球吸引DAL_10贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15右翼持球观察，HOU_7从弧顶向左翼切出，DAL尚未完成落位防守，属转换进攻初期",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破或传球，队友仍在跑位，防守未成体系，符合transition early特征",
+  "counterfactual": "若HOU_7未切出而站定，则可能转为horns set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

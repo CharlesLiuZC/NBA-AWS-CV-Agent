@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004545.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "23.5",
+  "shot_clock": 13,
+  "score": "HOU 56-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 56，DAL 51，第二节剩余 23.5 秒，进攻时间 13 秒；画面为实时比赛非回放（CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "DAL（蓝衣32号在左翼持球推进，面向前场）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（32、0），火箭内线收缩防突破，外线盯人明确",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼三分线外持球，身体微侧向右，准备组织"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼45度空切后停步，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位贴身盯防DAL_0，手臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘低位站定，背对篮筐准备挡拆"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，刚过中线回撤，低头观察前场"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，弧顶位置移动，疑似接应点"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与DAL_0之间有1.5米空隙，右底角开阔",
+   "gravity_hint": "HOU_10在油漆区形成内线引力，吸引DAL_21站位偏移",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL_32在左翼持球，等待高位掩护启动，HOU采用人盯人+内线收缩应对",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21",
+    "probability": 0.6
+   },
+   {
+    "option": "swing ball to right wing for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL双高位站位（32+21）是典型horns起手式，申京镇守篮下迫使对手不敢轻易突入",
+  "counterfactual": "若HOU换为2-3联防，DAL可快速转移至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

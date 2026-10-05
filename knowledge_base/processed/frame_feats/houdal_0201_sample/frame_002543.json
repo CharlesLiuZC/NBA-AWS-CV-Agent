@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002543.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:07",
+  "shot_clock": 10,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 33 - DAL 28，第二节 11:07，进攻时间 10 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于右侧低位，面向篮筐，被HOU 30号卡佩拉与1号阿门·汤普森包夹）",
+ "formation": "offense: low_post_set；defense: double_team + help_rotation（HOU双人包夹低位持球人，其余球员站位协防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，身着白色球衣，位于油漆区右侧，贴身防守DAL 21号"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白30号卡佩拉，白色球衣，油漆区左侧，正面封堵DAL 21号持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝21号加福德，持球于右侧低位，背身转面框，被双人包夹"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号杜兰特，位于左肘低位，面向篮下，准备接应或切入"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝13号马绍尔，背对镜头站在后场中线附近，观察前场局势"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京，位于弧顶偏左，双手张开准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（疑似#11欧文），位于右翼三分线外，未持球"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判身穿黑白条纹衫，位于篮下右侧，注视包夹区域"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左肘低位HOU_7与弧顶HOU_28形成开阔空间点",
+   "gravity_hint": "DAL_21持球吸引HOU双人包夹，是当前引力源",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "HOU_30",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 21号低位持球，HOU 30号与1号双人包夹，形成低位强对抗局面，可能触发分球或强行出手",
+  "alternatives": [
+   {
+    "option": "DAL 21号假动作后分球至右翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU 7号顺下接应形成2v1",
+    "probability": 0.3
+   }
+  ],
+  "why": "低位持球+双人包夹是典型挡拆终结阶段特征，且HOU内线收缩明显，外线留有空间",
+  "counterfactual": "若HOU仅单人防守，则DAL 21号可轻松转身投篮或直接上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

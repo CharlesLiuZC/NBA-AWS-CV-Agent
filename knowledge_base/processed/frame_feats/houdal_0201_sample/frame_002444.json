@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002444.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:56",
+  "shot_clock": 5,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第一节剩余 5.8 秒（画面底部计时器为 5.8，但比赛计时器为 1:56；按常规逻辑，底部为节末倒计时，主计时器为 1:56；此处 game_clock 取主计时器 m:ss 格式；shot_clock 显示为 5"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森在弧顶无球，持球者为HOU_28申京在右侧肘区接球准备组织）",
+ "formation": "offense: horns / motion；defense: man with switch_heavy tendency（HOU双人高位策应，DAL外线紧贴+内线协防轮转）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶站位，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球组织",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右肘高位持球，面对DAL_32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘贴身防守HOU_28"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，左翼三分线外站位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼回撤防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下卡位准备协防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，右底角站位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_30与HOU_out_1形成弱侧空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_32+潜在协防，但未形成double",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_30",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在右肘高位持球，HOU_1与HOU_30分置弧顶与左翼，DAL执行人盯人并局部夹击倾向，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_28传右底角三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_28突破中路造杀伤",
+    "probability": 0.45
+   }
+  ],
+  "why": "HOU采用高位双掩护起手式（horns），申京持球观察，防守未完全收缩，存在中距离或分球机会",
+  "counterfactual": "若DAL提前换防，则HOU_1可切入篮下形成错位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

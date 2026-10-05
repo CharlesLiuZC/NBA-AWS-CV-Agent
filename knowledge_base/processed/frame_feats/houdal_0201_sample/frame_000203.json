@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000203.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:39",
+  "shot_clock": 19,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0，DAL 2；左下角 ESPN 数据栏标注 DAL 2 - HOU 0，1st 10:39，shot clock 19；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "HOU（#7白球衣持球于右翼三分线外，面向弧顶）",
+ "formation": "offense: horns / motion；defense: man with drop coverage on paint (DAL #13 & #2 near elbow, #25 low, #7 backcourt)；HOU #7持球，#28在罚球线附近策应，其余球员分散站位",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右翼持球，面对DAL#25，身体微侧准备突破或投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线右侧高位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在罚球线左侧高位，盯防HOU#28，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在弧顶偏右，贴身防守HOU#7"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在左翼三分线外回撤，观察持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）在后场中线附近，面向前场，未参与当前防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯）在油漆区左侧背身卡位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU#7有出手空间；左底角空虚",
+   "gravity_hint": "HOU#28在高位形成牵制，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU#7右翼持球，HOU#28高位策应，DAL执行人盯人+低位收缩，尚未触发挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友站位呈 horns 分布而非挡拆起手，防守未协防内线，属半场阵地组织初期",
+  "counterfactual": "若HOU#28上提至高位掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

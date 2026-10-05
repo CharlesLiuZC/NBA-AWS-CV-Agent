@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002887.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌，依据相邻帧与回放上下文判为Q1 8:42，shot clock 14（球刚脱手/抢断后重置）"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — 火箭球员低位协防延阻，独行侠持球人推进至弧顶左侧，防守者贴身施压",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（马绍尔），头戴白带，左臂伸展抢球，身体前倾在弧顶左侧积极施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护球+低重心对抗",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），右膝触地滑步护球，左手试图拨球，右脚蹬地维持平衡"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号模糊（疑似#32弗拉格），位于左翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号不可辨，站在高位肘区，双臂张开封堵传球路线"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判站立于边线后方，注视争球区域"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，但持球人被紧逼无出球路径",
+   "gravity_hint": "HOU_28 吸引两人注意力（DAL_10主防 + 另一HOU协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_10在弧顶抢断后试图夺回控球权，HOU_28倒地护球形成争球局面",
+  "alternatives": [
+   {
+    "option": "defensive_rebound_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "球已脱离双方控制且贴近地面，属过渡期争球而非进攻终结",
+  "counterfactual": "若HOU_28提前收球起身，可快速发动反击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

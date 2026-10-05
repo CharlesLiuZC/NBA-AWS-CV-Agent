@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007654.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:08",
+  "shot_clock": 24,
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 83 HOU 89，4TH 9:08 24；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣#7持球突破中，篮下有倒地球员）",
+ "formation": "offense: motion；defense: man，HOU在弧顶发起挡拆后分球至左侧45度，DAL多人收缩协防致一人倒地",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于左肘高位，身体前倾突破姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于罚球线内一步，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在篮下与倒地球员争抢位置，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）倒地滑行中，左手撑地，右臂伸向球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）从右侧回追至左翼，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）向右底角移动，未接球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#0克里斯蒂）在后场右侧运球跟进"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，但未被利用；左翼因倒地形成短暂空档",
+   "gravity_hint": "HOU_7持球吸引三人注意（HOU_10、DAL_32、DAL_7）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7左肘持球强突，DAL_32扑防倒地，HOU_10顺下但未接球，进攻未终结",
+  "alternatives": [
+   {
+    "option": "HOU_7分球右底角HOU_1三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_7回传弧顶HOU_30策应",
+    "probability": 0.25
+   }
+  ],
+  "why": "HOU_7面对单人贴防选择强突而非分球，导致对抗激烈且倒地球员干扰节奏",
+  "counterfactual": "若HOU_7提前分球右底角HOU_1，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

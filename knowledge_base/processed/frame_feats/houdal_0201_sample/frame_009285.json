@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009285.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 97，第4节剩余3:05，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线右侧准备发球）",
+ "formation": "offense: horns_set（HOU球员在三分线顶弧与两侧45°站位，形成Horns阵型）；defense: man（DAL全员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球面向篮筐，准备发边线球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在罚球区内左侧，背身面对篮筐，双手叉腰观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧45°三分线外，面向内线，脚步微动准备切入"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为独行侠#31？查证：DAL无31号；画面中为深蓝#31，但DAL号码表无31，应为out_1；修正：该球员为DAL替补席前站立者，非场上球员；重新判读：场上可见DAL球员为#21、#1、#0等；此人为DAL_21加福德）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，站在罚球区中央偏左，双臂张开，面向申京持球方向"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（实为DAL #1？查证：DAL无#1；画面中为深蓝#1，但DAL号码表无1；应为out_1；但结合球衣样式与位置，实为DAL #0克里斯蒂误标？再核：画面中左侧翼球员穿深蓝#1，但官方名单无#1；保守标为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（号码模糊，疑似误印或临时替换；位置左翼，面向内线）"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，站在三分线顶弧，双手下垂，注视申京"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于右侧底角三分线外，屈膝准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角伊森（#17）与右翼杜兰特（#7）形成双侧拉开空间",
+   "gravity_hint": "申京（#28）持球吸引两人注意（加福德+裁判附近防守人），但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线右侧持球准备边线发球，HOU摆Horns阵型，DAL落位人盯人防守",
+  "alternatives": [
+   {
+    "option": "quick_hands_to_corner",
+    "probability": 0.4
+   },
+   {
+    "option": "screen_and_roll_with_Gafford",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静止站位明确，无掩护启动迹象，属死球后战术重置阶段",
+  "counterfactual": "若申京直接传底角伊森，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

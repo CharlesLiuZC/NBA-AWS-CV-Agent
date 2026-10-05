@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006937.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:04，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员背对镜头持球/护球，面向前场方向，疑似准备推进或组织）",
+ "formation": "offense: transition_early；defense: man（背景模糊观众席，前景HOU球员侧身持球，无清晰阵型但有快速移动模糊拖影，符合转换初期特征）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球护球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，侧脸可见，背对镜头，肩部与球衣条纹清晰，位于画面中央偏左，疑似控球推进"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色球衣模糊身影，位于画面左侧背景，轮廓似DAL球员，正向后场移动"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣右肩局部可见，位于画面右侧边缘，运动模糊明显"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色外套观众误判？不，背景中一戴帽模糊人影，无法确认为球员，暂列out_3仅因位置在后场区域且轮廓似球员；实际可能为观众——但按纪律：读不出→unknown，此处修正为不列入；重查：仅确认1名清晰HOU球员+2模糊背景人影不可靠，故仅保留1人+2 out_x谨慎标注"
+  },
+  {
+   "id": "out_4",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "未知",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "画面底部极模糊红白色块，疑似另一HOU球员下肢，无法辨识号码与动作"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_28持球处顶部空间尚可",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "申京持球于前场顶部，刚完成防守转换，尚未发起战术，处于early transition阶段",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示24秒进攻时间刚满，且球员移动模糊拖影强烈，符合抢发底线球后快速推进特征",
+  "counterfactual": "若申京选择回传，则可能形成Horns落位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

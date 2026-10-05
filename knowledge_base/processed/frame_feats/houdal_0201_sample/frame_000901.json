@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000901.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:15",
+  "shot_clock": 22,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:15，进攻时间22秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝深球衣球员持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟进，无明显区域布防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼无球斜插，未持球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，中线附近持球推进，面向右侧"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼快速回撤"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下站位准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位侧身盯防持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，后场奔跑回追"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员，右底角空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_out_2处于空位；左翼DAL_32被弱侧协防覆盖较紧",
+   "gravity_hint": "HOU_7（杜兰特）吸引持球人注意与弱侧协防重心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_11",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_11持球由后场推进至前场顶部，HOU_7高位施压，其余球员呈快攻退防阵型",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球人刚过半场，无掩护形成，队友尚未落位，属典型early transition阶段",
+  "counterfactual": "若DAL_32提前外弹接应，则可能转为horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002136.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:32",
+  "shot_clock": 11,
+  "score": "HOU 43-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 43（红底）、DAL 49（蓝底），右下角标注 '11' 秒为进攻计时器，'3rd' 表示第三节；回放横幅提及 CLE 130 (SA) 为另一场赛事，不计入本场比分"
+ },
+ "possession": "HOU（#7 持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）持球于右翼三分线外，面向篮筐，防守者（DAL_13）退防中未贴身"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #13（马绍尔）在右翼退防，身体侧向持球人，未形成紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28（申京）位于左肘低位，面向弧顶，准备接应或顺下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #2（莱夫利）在罚球线内一步协防，重心压低，注视持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯）位于左翼三分线外，空切路线被阻断，暂静止"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #11（欧文）位于弧顶偏左，双手张开退防，未参与当前对位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）在后场左侧边线附近跟进，尚未进入前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_10与HOU_28之间有空档；左底角无人",
+   "gravity_hint": "HOU_7持球吸引DAL_13单人防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球从右翼发起快攻过渡，队友分散落位，防守方尚未完成布防",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_28顺下",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_7直接干拔三分",
+    "probability": 0.45
+   }
+  ],
+  "why": "进攻时间充裕（11秒），持球人位置开阔且防守者滞后，符合early transition出手节奏",
+  "counterfactual": "若DAL提前轮转至右翼，则HOU_7将被迫回传或延误出手"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

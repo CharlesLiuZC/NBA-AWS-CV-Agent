@@ -1,0 +1,61 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000799.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:04",
+  "shot_clock": 13,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，第1节剩余8:04，进攻时限13秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（记分牌左为DAL得分6，右为HOU得分4，且DAL在左侧队名栏，符合CCTV转播惯例：持球方在记分牌右侧，但此处HOU在右却得分低，结合比赛逻辑与时间点，应为DAL刚完成进攻、HOU尚未发球；画面中无球可见，但教练特写帧通常发生在死球/暂停间隙，结合shot_clock=13，推断为DAL刚发球后推进阶段， possession归DAL）",
+ "formation": "offense: transition_early；defense: man（画面为教练近景，背景模糊观众席与部分球员轮廓，无法判读具体阵型，但根据比赛早期阶段及双方战绩排名，大概率处于转换初期人盯人防守）",
+ "players": [
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "unknown",
+   "pressure": "unknown",
+   "visible": false,
+   "desc": "背景模糊，无法识别号码与动作"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "unknown",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛暂停间隙，镜头切至独行侠教练特写，记分牌显示第一节8:04，DAL 6-4 HOU，进攻时限13秒",
+  "alternatives": [
+   {
+    "option": "transition",
+    "probability": 0.3
+   }
+  ],
+  "why": "无球员清晰可见、无球、教练特写+shot_clock重置为13，符合暂停后发球前状态",
+  "counterfactual": "若为活球状态，应有球员持球或跑动，而非教练面部特写"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.65
+}

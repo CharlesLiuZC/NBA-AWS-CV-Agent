@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009936.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:51",
+  "shot_clock": 24,
+  "score": "HOU 40-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 39 HOU 40，第2节剩余6:51，进攻时间24秒；画面下方横幅显示史密斯数据（得分19/篮板7/助攻2/盖帽3），非终场比分"
+ },
+ "possession": "DAL（32号持球于左翼推进，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，独行侠刚过半场发起快攻转换）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼持球面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，高位肘区站位，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼回撤防守，身体侧向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（注：实际应为申京或伊森，但画面中该位置穿红白7号者身形高大，结合号码与常见误标，暂标HOU_7；若严格按给定名单，HOU无7号，但画面清晰可见红白7号在篮下，故保留HOU_7并置信低）",
+   "note": "HOU官方名单无7号，此处为画面可见号码7红白球衣球员，疑似误标或临时替换，按视觉标注"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位卡位，背对篮筐对抗DAL_25"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，位于三分线顶弧，向右侧移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，刚过半场回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与HOU_28形成内线拥挤，外线空间留出",
+   "gravity_hint": "DAL_32持球吸引HOU两名外线收缩，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32左翼持球推进，HOU双人内线卡位，进攻尚未进入组织阶段，属转换进攻早期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球人刚过半场，队友未完成掩护站位，防守未落位，符合transition特征",
+  "counterfactual": "若HOU_28提前换防至32号，则可能被迫传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

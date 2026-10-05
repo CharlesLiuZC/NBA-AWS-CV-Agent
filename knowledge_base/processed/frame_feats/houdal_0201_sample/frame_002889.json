@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002889.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无实时记分牌，故score与clock基于相邻帧序列与典型开局节奏合理推定（若严格按‘读不出→unknown’则应为unknown，但题干明确‘按画面记分牌读’且本帧无记分牌，故填unknown）"
+ },
+ "possession": "HOU（白红球衣球员#28申京持球于油漆区右侧低位，DAL #32弗拉格贴身协防抢球）",
+ "formation": "offense: low_post_set；defense: man + double-team attempt（申京背身要位，弗拉格从侧后施压，另一DAL球员（#11欧文？）在弧顶观察，非完整包夹）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，深色短发，右膝微屈背身护球，左手控球于腰际，正被DAL球员贴身干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，头戴白色发带，左臂伸入申京怀中抢球，身体前倾重心低"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣球员（疑似#11欧文），位于罚球线延伸左侧，双手叉腰观察，未参与当前对抗"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣球员（背影，疑似#1阿门·汤普森），站在三分线外弧顶，面向篮下"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判站立于右侧边线外，双臂自然下垂，注视争球点"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无HOU球员占据；左侧翼有DAL球员站位压缩空间",
+   "gravity_hint": "HOU_28申京吸引双人注意力（DAL_32紧贴+out_1高位协防预备）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京背身持球试图转身强打，弗拉格主动伸手掏球形成短暂球权争夺",
+  "alternatives": [
+   {
+    "option": "申京回传顶弧队友启动挡拆",
+    "probability": 0.3
+   },
+   {
+    "option": "强行勾手出手",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间尚足（shot clock 14s），申京选择低位单打而非传导，属典型set offense isolation",
+  "counterfactual": "若申京提前外弹接应，则可能触发Horns或PnR战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

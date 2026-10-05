@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001664.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；横幅显示‘NBA常规赛 独行侠—火箭 直播’，但未显实时比分与时间"
+ },
+ "possession": "HOU（白红球衣28号持球推进）",
+ "formation": "offense: isolation / defense: man；28号在右翼持球单打，左侧1号协防补位，21号与5号形成双人侧翼夹击态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，右翼持球，身体前倾突破姿态，左脚蹬地，右手控球"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#1（马绍尔），头戴白带，左翼伸手干扰，重心压低贴身"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于肘区偏左，双手张开观察持球人"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#5（实为#5？但DAL无#5；疑似#32弗拉格误标，臂有纹身，右臂高举封盖预备态），位于篮下右侧，右臂上扬"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特（置信度中），位于弧顶，面向持球人，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与弧顶开阔，HOU_7为潜在空间点",
+   "gravity_hint": "HOU_28吸引三人注意力（1、21、5号）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_1"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球面对马绍尔单打，加福德协防，弗拉格（#5误标）篮下预备封盖",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若身后有掩护者未入镜）",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，持球人独立运球变向，防守呈一对一+弱侧协防结构",
+  "counterfactual": "若申京传球至弧顶杜兰特，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

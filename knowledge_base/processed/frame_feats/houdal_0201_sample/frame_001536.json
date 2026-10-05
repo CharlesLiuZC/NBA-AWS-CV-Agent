@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001536.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:32",
+  "shot_clock": 14,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 19 - DAL 18，第1节剩余3:32，进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白衣球员#17伊森持球于罚球线附近，面向篮筐，DAL球员#32弗拉格贴身防守）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位发起挡拆前奏，DAL全员人盯人落位，无换防迹象",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于罚球线左肘区，右手持球，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，紧贴HOU#17，双手张开施压"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特，位于三分线顶弧，向右侧翼移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，站右翼45度，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于禁区左侧，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于己方半场中线后，回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码，右底角站立，疑似#0克里斯蒂"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#10与顶弧HOU#8形成双空间点，右翼稍拥挤",
+   "gravity_hint": "HOU#17持球吸引DAL#32+潜在协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU#17在罚球线左肘持球，DAL#32贴身防守，HOU#10左翼外弹、HOU#8顶弧牵制，即将发动挡拆或突破",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "双高位站位+持球人面对单防，符合horns体系下pick-and-roll启动前典型姿态",
+  "counterfactual": "若DAL提前换防或收缩，HOU#10将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

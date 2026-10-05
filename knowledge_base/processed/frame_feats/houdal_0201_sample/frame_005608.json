@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005608.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:41",
+  "shot_clock": 12,
+  "score": "HOU 71-62 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 62 HOU 71，3rd节 7:41，12秒进攻时间；顶部横幅为CCTV直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在左翼持球推进，面向弧顶，队友向右侧转移）",
+ "formation": "offense: horns；defense: man（红衣5人呈半场落位，2名内线站罚球线两侧，外线3人盯防；蓝衣32号持球于左翼，2名队友在弧顶与右翼形成Horns起手）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左翼持球，面向弧顶，身体微侧，无明显防守贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在左肘高位，面向持球人，双臂张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），位于三分线顶弧，向右翼移动中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28（申京），位于油漆区中央偏左，背对镜头，双臂展开准备协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），右翼三分线外，面向篮筐，脚步启动中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左低位卡位，面对蓝衣#25（P.J.华盛顿，可见但号码模糊）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣，背号不可辨，位于后场左侧底线附近，正回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU右底角空缺；左翼持球人有空间但受弱侧协防牵制",
+   "gravity_hint": "HOU_7（杜兰特）吸引左肘区域注意力，使DAL_32突破路线受限",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL执行Horns阵型，32号持球于左翼观察，11号向右翼拉开，7号在左肘高位形成强侧牵制点",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若莱夫利下顺）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（32号单打）",
+    "probability": 0.3
+   }
+  ],
+  "why": "阵型对称、双内线站位明确，符合Horns起手特征；无挡拆发起动作，尚未进入PnR阶段",
+  "counterfactual": "若HOU_28提前换防至弧顶，则DAL可借掩护快速切入"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

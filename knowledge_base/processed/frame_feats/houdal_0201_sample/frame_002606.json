@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002606.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:36",
+  "shot_clock": 19,
+  "score": "HOU 35-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 30，第二节 10:36，进攻时间 19 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#16持球于弧顶，面向前场推进）",
+ "formation": "offense: horns；defense: man（DAL #16在top持球，HOU双人高位站位形成horns起手，防守方呈人盯人阵型）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，弧顶持球，面向篮筐，无明显紧逼"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左肘高位贴身防守DAL #16"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，左翼45度空切路线中，未被贴身"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，右翼回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#8鲍威尔，右底角三分位空位站定"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#5范弗里特，后场左侧回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL #8开阔，左翼DAL #21有切入空间",
+   "gravity_hint": "HOU #28申京在禁区形成内线引力，吸引潜在协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_8"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #16在horns站位下持球观察，申京镇守油漆区，加福德与鲍威尔分置两侧翼形成空间拉扯",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screen for DAL_16",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to DAL_8 corner three",
+    "probability": 0.5
+   }
+  ],
+  "why": "horns站位典型特征：两名大个子高位落位（此处HOU双人高位），持球人弧顶决策；当前无掩护发生，属set_play初期",
+  "counterfactual": "若HOU收缩内线，则DAL #8将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

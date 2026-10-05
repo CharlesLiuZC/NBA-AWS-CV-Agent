@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006621.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:24",
+  "shot_clock": 24,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示DAL 76 - HOU 84，第3节剩余2:24，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（火箭持球推进方向未见球，但比分领先且防守方独行侠球员退防姿态，结合记分牌‘BONUS’标识在DAL侧，推断HOU刚完成进攻或正组织下一攻）",
+ "formation": "offense: transition_early（独行侠32号退防中，背景观众席与摄像机位显示比赛仍在进行，无明确落位）；defense: man（可见球员分散站位，无区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠深蓝球衣32号（弗拉格），短发微乱，张口呼气，双手叉腰姿态，位于前场中线附近"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "火箭白红球衣28号（申京），背影部分可见，位于左侧三分线外，面向篮筐方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "火箭红白球衣7号（杜兰特），侧身可见，位于右侧翼位，手臂抬起似要接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "独行侠深蓝球衣，号码模糊，位于高位肘区，面向球场中央"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "火箭红白球衣，仅肩部与头可见于左下角摄像机后方，疑似控卫持球推进"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与左翼HOU_28形成两侧拉开空间点，中路开阔",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "独行侠32号退防中，火箭双翼拉开准备发起快攻或半场初段组织",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset after defensive rebound",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示进攻时间满24秒，且球员无落位阵型，符合转换进攻起始阶段特征",
+  "counterfactual": "若DAL_32提前协防中路，则HOU外线空间将被压缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

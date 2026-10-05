@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004612.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "0:00",
+  "shot_clock": "unknown",
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余0.0秒，HOU 59分，DAL 51分；画面中球在油漆区弹跳，进攻方刚完成出手或失误，非终场比分"
+ },
+ "possession": "unknown（球在空中/地面弹跳，无明确持球人；HOU刚结束进攻回合）",
+ "formation": "offense: transition_early（攻防转换初期，HOU球员已退防，DAL球员正组织二次进攻或发球）；defense: man（双方多为一对一盯防姿态，无明显联防阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区左侧，身体前倾准备抢板或接应"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，站在罚球线延伸处，面向篮筐观察球路"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外回撤，手臂张开保持防守位置"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（号码模糊，疑似#32弗拉格或#34阿尔达马；按可见号码暂标out_1但此处依位置与颜色推为DAL_3，实际应为out_1；保守起见改标out_1）",
+   "note": "修正：该球员球衣号码不可辨，深蓝+白色边，左底角弯腰准备接球，标为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号可见，左底角弯腰准备接发球，疑似DAL后卫"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，油漆区右侧背身顶申京，双手张开护框"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶位置回撤，面向后场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，低位协防申京，屈膝重心低"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU外线防守收缩内线，DAL左底角out_1有空位接球可能",
+   "gravity_hint": "HOU_28申京在油漆区吸引两人（DAL_25与DAL_2），形成双人包夹引力",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "第二节结束哨响瞬间，球落地弹跳，双方球员停止对抗，准备半场休息或发球重启",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_contest",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示0.0秒且无进攻动作延续，球员姿态为收势/退防，符合死球重置特征",
+  "counterfactual": "若球未出界而是被HOU_28点拨入网，则为压哨得分，但画面中球未触篮筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

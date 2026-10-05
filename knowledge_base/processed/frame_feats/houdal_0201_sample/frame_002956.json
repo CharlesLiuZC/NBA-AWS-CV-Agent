@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002956.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:53",
+  "shot_clock": 23,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:53，23秒进攻时间；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#3持球推进过半场，向右侧翼转移）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域或换防阵型）",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔）持球于中线附近，面向右侧翼，无紧逼防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右侧45度退防位置，未贴身"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左侧翼空切路线，防守人稍滞后"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左肘高位协防持球人方向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）从罚球线内侧向篮下移动，疑似掩护后切入"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在己方半场回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#7鲍威尔）站右底角空位"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#17伊森）在左底角准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼有开阔空间，尤其右底角out_1无人紧逼",
+   "gravity_hint": "DAL_11（欧文）向内线移动吸引HOU_10注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_3",
+   "DAL_11",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "DAL持球推进至前场，欧文切入吸引协防，马绍尔观察右底角空位",
+  "alternatives": [
+   {
+    "option": "DAL_3传球右底角out_1三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_3突破分球至左翼DAL_32",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（23秒），持球人未急停，队友处于动态跑位，属典型early transition阶段",
+  "counterfactual": "若HOU_10不协防而盯死DAL_32，则右底角空间将更开阔，但当前协防已压缩其接球路径"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

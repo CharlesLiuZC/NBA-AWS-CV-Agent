@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001175.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:52",
+  "shot_clock": 19,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13 - DAL 8，第一节剩余 5:52，进攻时间 19 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球在罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man；HOU 在弧顶双人高位站位发起挡拆前奏，DAL 外线紧贴盯防，内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京（红边白底，号码清晰），位于罚球线右侧高位，持球面对防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（号码清晰），正对申京施压，左脚前倾防守姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯（号码清晰），位于篮下左侧，背身卡位准备抢板"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（号码清晰），站在三分线顶弧，观察局势"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#12亚当斯（号码可见），位于左翼45度，刚从内线拉出"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿（号码清晰），右翼回撤至三分线外"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣球员（号码模糊，疑似#1阿门·汤普森），左底角空切中"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU 两名外线球员处于空位",
+   "gravity_hint": "HOU_28申京持球吸引两人注意（DAL_32+内线协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_12",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在高位持球，亚当斯从弱侧向篮下顺下，形成高低位联动假掩护，实际为阅读防守后准备突破或分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_roll",
+    "probability": 0.6
+   }
+  ],
+  "why": "申京站位与亚当斯移动轨迹符合 horn set 中的 high-low 配合，且 DAL 防守未换防，说明是预设战术而非随机单打",
+  "counterfactual": "若申京选择直接传给左底角空位球员，则可能形成 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

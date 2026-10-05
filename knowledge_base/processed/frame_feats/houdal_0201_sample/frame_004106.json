@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004106.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:23",
+  "shot_clock": 12,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 2:23，进攻时间 12 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森持球于左翼向弧顶推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队四人落位人盯人，1号持球试探，00号与25号在罚球线两侧协防",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼持球，面向弧顶，未被贴身"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑为伊森或替补，号码清晰），弧顶站位，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼回撤，背对进攻方向"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00（非标准号码，实为#0克里斯蒂，球衣印00？但画面清晰为00号），高位协防1号持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，罚球线右侧卡位，面向内线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，篮下站位，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#28申京），篮下背身要位，部分遮挡"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，但未接应；弧顶HOU_20有空间但未启动",
+   "gravity_hint": "HOU_1持球吸引DAL_00与DAL_13注意力，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_1",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在左翼持球观察，DAL_00上前施压，HOU_20与HOU_10站位形成horns结构，尚未发起掩护或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_20 screen for HOU_1",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for HOU_1",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，符合horns初始形态，防守人未换防表明尚未触发挡拆",
+  "counterfactual": "若HOU_20提前下顺，则可能转为early transition或roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004005.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:56",
+  "shot_clock": 24,
+  "score": "HOU 43-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 44 - HOU 43（HOU 红白球衣在右，DAL 蓝深球衣在左；ESPN 字幕中 DAL 44 对应左侧，HOU 43 对应右侧；‘44’旁有红色高亮块，符合HOU客场红白配色逻辑）"
+ },
+ "possession": "HOU（贾巴里·史密斯背身持球面向篮筐，左手控球，正准备转身或传球；左侧可见DAL球员快速退防）",
+ "formation": "offense: isolation / low_post_set；defense: man（史密斯在左肘低位单打位，身后无明显掩护，DAL防守人贴身站位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯背对镜头，左臂持球，右臂张开，位于左肘低位，纹身清晰可见"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格正面贴防HOU_10，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深11号欧文站在三分线顶弧，面向球场，双手叉腰，刚完成回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白28号申京部分可见于画面左下角，背影+头盔式发型，位于篮下区域"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球员（疑似#7鲍威尔）穿蓝色长袖训练服站在场边替补席前，非比赛状态，但属可见人物；按规则计入players"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_28未被协防形成弱侧空间点|unknown",
+   "gravity_hint": "HOU_10吸引DAL_32单人紧贴，未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在左肘低位持球单打DAL_32，尚未出手，处于试探阶段",
+  "alternatives": [
+   {
+    "option": "pass to weak-side HOU_28顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间充足（24秒），防守为单人盯防，无协防迹象，符合低位单打启动特征",
+  "counterfactual": "若DAL提前换防或收缩，HOU_10将被迫传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008203.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:49",
+  "shot_clock": 24,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 85，第4节剩余6:49，进攻时间24秒；画面为实时比赛非回放（CCTV5直播标识+现场观众动态+裁判在场）"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，正起跳投篮）",
+ "formation": "offense: horns；defense: man（双方球员呈高位双掩护站位，申京中路接球出手，防守人贴身但未协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，腾空出手投篮，面部清晰可见"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，位于右肘低位，盯防HOU_7"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣疑似#10（号码模糊），位于篮下右侧，举手干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左翼45度，已拉开空间"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于右翼，背身卡HOU_7"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，右底角无人",
+   "gravity_hint": "HOU_28吸引两人包夹意图明显（DAL_10与DAL_31均向其移动）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线接球后直接中距离跳投，防守人贴身封盖但未触球",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_1三分",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给顺下HOU_7",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京处于高位孤立点，队友已拉开，防守收缩但未协防到位，选择强投合理",
+  "counterfactual": "若申京选择分球左翼HOU_1，将形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

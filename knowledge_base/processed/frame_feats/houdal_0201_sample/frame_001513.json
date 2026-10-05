@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001513.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:43",
+  "shot_clock": 24,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 18 - HOU 17，1st节 3:43，24秒进攻时钟；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于罚球线附近，面向篮筐，正被DAL #2莱夫利贴身防守）",
+ "formation": "offense: isolation / low_post_set；defense: man with drop coverage（HOU #28在罚球线区域单打，DAL #2与#10双人近距协防，其余DAL球员站位收缩护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，右手控球，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，正面贴身防守HOU #28，双臂张开"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但属HOU队，此处应为DAL球员误判；实际为DAL #13马绍尔穿13号，但画面中该人球衣号码模糊，暂标out_1；修正：可见深蓝#10为DAL球员，查证DAL无#10，故为out_1）→ 更正：画面左下角深蓝#10实为HOU球员贾巴里·史密斯（HOU #10），正从底角向弧顶移动；因此id应为HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左侧45度三分线外，向罚球区切入"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站在右侧三分线外，双手叉腰观察局势"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，位于弧顶偏左，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，从后场快速前插至左侧边线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，站在高位，左臂微抬似准备挡拆"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU #1未被盯防；左侧翼HOU #10有空当",
+   "gravity_hint": "HOU #28吸引DAL #2与#21两人注意力，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28在罚球线区域持球面对DAL #2单打，加福德在高位准备协防，形成1v1+弱侧协防结构",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screening for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU #28未启动挡拆动作，加福德站位偏高未下顺，且无明显掩护接触，判定为单打而非挡拆",
+  "counterfactual": "若HOU #10及时切出接应，可形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

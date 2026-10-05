@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001736.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节 1:57，shot clock 17；回放横幅为‘NBA常规赛 独行侠—火箭’直播画面，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球于左翼三分线外，准备发球或组织）",
+ "formation": "offense: horns / low_post_set；defense: man（HOU三名白衣球员在罚球区附近站位，DAL蓝衣球员一对一盯防，21号加福德在篮下护框）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼三分线外持球，面向球场中央"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，高位肘区站立，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，低位靠近篮筐，背身面对DAL 21号"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，篮下防守HOU 10号，双臂张开"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，右肘低位观察持球人"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右底角站立，未参与当前攻防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，坐在替补席前排，非场上球员（误判？实际为场边坐席），应剔除；修正：可见场边坐席人员不计入players；替换为：out_1（红白球衣#12亚当斯？位置模糊，仅见背影于替补席后方）→ 改为 out_1，描述：红白球衣背影#?，替补席后方，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 30号空位；左翼持球人有空间启动",
+   "gravity_hint": "HOU 10号在低位吸引DAL 21号贴身，形成局部双人牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU 1号在左翼持球，10号在低位要位，15号高位策应，形成Horns站位；DAL以人盯人应对，21号沉退护框",
+  "alternatives": [
+   {
+    "option": "isolation_on_left_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll_with_10",
+    "probability": 0.4
+   }
+  ],
+  "why": "1号未立即突破，10号已落低位且背身，15号占据高位，符合Horns战术起手结构",
+  "counterfactual": "若1号直接突破左路，则可能触发换防或协防收缩，改变空间分布"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

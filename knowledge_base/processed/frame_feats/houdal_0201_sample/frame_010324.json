@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010324.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余1.9秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，但本帧为实时比赛画面（非回放段），观众席活跃、球员在场移动"
+ },
+ "possession": "HOU（白球衣球员在后场发球，推进方向朝前场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻退防/追防阵型，无明显站位组织）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左后场边线附近，面向前场，双手持球准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于中圈偏右高位肘区，面向篮筐，未持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于中圈顶弧，背对镜头向己方半场移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于右翼三分线外，侧身回追"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼三分线外，面向前场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于罚球线内一步，面向后场"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森）位于左底角，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与out_1形成两侧牵制点",
+   "gravity_hint": "HOU_28在高位吸引注意但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7在后场边线准备发球，比赛剩余1.9秒，进攻时间未启动，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示Q4剩1.9秒且无进攻计时器亮起，球员尚未进入进攻组织，属发球前死球状态",
+  "counterfactual": "若裁判未鸣哨，HOU可能直接开球打最后一攻，但当前为死球重置"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.95
+}

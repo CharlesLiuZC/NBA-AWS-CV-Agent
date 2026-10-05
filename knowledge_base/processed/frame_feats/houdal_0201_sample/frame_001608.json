@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001608.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:56",
+  "shot_clock": 24,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 18 - HOU 21，1ST 2:56，shot clock 24；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#30白红球衣球员持球推进至右翼，正做投篮动作）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进，DAL球员回追形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在右翼持球跳投，身体腾空，球已出手"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）背身站于罚球线内，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左后场，双手张开退防姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）从高位向右翼补防，手臂前伸干扰投篮"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在左翼回追，未参与当前防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#11欧文）在弧顶快速移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_30出手时无人贴身",
+   "gravity_hint": "HOU_28在油漆区吸引一名DAL球员卡位，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_30",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_30右翼接应后快速出手三分，DAL_32延迟补防未形成封盖",
+  "alternatives": [
+   {
+    "option": "HOU_30假投真传给顺下的HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻节奏快、无战术站位痕迹，属转换进攻中个人终结",
+  "counterfactual": "若DAL_13提前协防右翼，则HOU_30可能被迫传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002726.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:51",
+  "shot_clock": 24,
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35，DAL 32；第二节剩余 9:51，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1 阿门·汤普森持球于右侧翼，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU 在弧顶双人高位站位（#1 和 #30），#15 谢泼德底角外弹，DAL 三人贴身盯防形成人盯人阵型",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，右侧45度持球，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #30 卡佩拉，高位肘区站位，面向持球人，未被紧贴"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #15 谢泼德，右底角三分线外站位，空位等待"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，左侧翼回撤中，背对镜头，号码清晰"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #6（非标准号码表内，实为马绍尔穿13号但此帧疑似误标或替补；按可见号码记为 out_1 但此处因号码清晰暂标 DAL_6），弧顶协防卡佩拉"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似 #2 莱夫利），篮下蹲位护框，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 #15 谢泼德开阔，HOU 右侧空间充足",
+   "gravity_hint": "HOU #1 持球吸引 DAL 两人注意力（#6 与另一侧翼防守者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_30",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1 在右侧翼持球，面对单防，高位卡佩拉与底角谢泼德形成三角牵制，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至底角 #15 三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球至高位 #30",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns 阵型下持球人有高位掩护选项与底角空位，防守未夹击，进攻节奏平稳",
+  "counterfactual": "若 DAL 收缩内线，则 #15 将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

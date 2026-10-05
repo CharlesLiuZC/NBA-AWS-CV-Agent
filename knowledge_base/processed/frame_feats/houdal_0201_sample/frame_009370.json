@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009370.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:51",
+  "shot_clock": 10,
+  "score": "HOU 105-99 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 99，第4节剩余2:51，进攻时间10秒；画面为实时比赛非回放（CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "DAL（蓝衣00号持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #00 at top, HOU #28 near elbow low, HOU #17 backcutting, DAL #32 and #13 screening/spacing)",
+ "players": [
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）持球于三分线顶弧，身体正对篮筐，左手控球，右脚微前探"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站左肘低位，双臂张开防突破，盯防DAL_00"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）位于左翼45度，面向篮筐，准备接应或空切"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）从右侧向篮下切入，背对镜头，左臂抬起护球姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）站右翼三分线外，双手叉腰观察，未参与掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）位于后场中线附近，面向前场，双手下垂"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）站右肘高位，背身顶防DAL球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU内线收缩留出侧翼空间",
+   "gravity_hint": "HOU_28（申京）在低位形成强引力点，吸引DAL双人注意倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_00",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_00在horns站位持球观察，HOU采用drop coverage，申京沉退护框，弗拉格与马绍尔分置两翼拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_32 screen for DAL_00",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_00 against HOU_28",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型典型双高位站位已形成，但无明显挡拆启动动作，更倾向观察型set play",
+  "counterfactual": "若HOU换防，则DAL_00可突分至底角空位射手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

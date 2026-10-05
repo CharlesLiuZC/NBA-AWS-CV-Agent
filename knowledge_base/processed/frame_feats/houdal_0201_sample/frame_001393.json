@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001393.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:43",
+  "shot_clock": 22,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17，DAL 14，第1节剩余4:43，进攻时间22秒；画面顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进过半场，方向朝HOU篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多球员快速回位，无明显区域布防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于中线附近，面向前场推进"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右侧高位肘区，面向持球人退防"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（疑似马绍尔，但号码与表不符；按画面判为out_1，位置左翼）→修正：实际为DAL #20 不存在于给定号码表，应为 out_1；但画面中该球员穿蓝深球衣、背号20清晰可见，与已知DAL号码冲突，故标 out_1；谨慎起见仍列：out_1（蓝深#20，左翼无球跑动）"
+  },
+  {
+   "id": "HOU_26",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#26（非表中HOU号码；HOU无26号，应为 out_2）→查证：画面中该球员穿红白球衣背号26，HOU官方名单无26号，故标 out_2（红白#26，右翼退防）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）位于油漆区左侧，背身卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在己方后场左侧回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于右底角，向弧顶移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防守尚未落位",
+   "gravity_hint": "DAL_32持球吸引HOU中路两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球推进至前场，队友分散站位，HOU处于退防阶段，尚未形成阵地战",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻方已过半场但未形成明确终结意图，防守未完全落位，属早期进攻过渡阶段",
+  "counterfactual": "若HOU提前夹击中路，DAL_32可能分球至右底角DAL_13形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

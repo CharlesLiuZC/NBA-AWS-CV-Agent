@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001696.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:16",
+  "shot_clock": 14,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 22 HOU 21，1ST 2:16 14；顶部CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#2持球于右翼向弧顶推进，队友在左侧高位策应）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，内线协防未形成包夹）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（杰伦·格林）右翼持球，面对DAL#2（莱夫利）贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）正面紧贴HOU#2，双手张开封堵路线"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）位于左肘高位，面向篮筐接应，无人贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）位于三分线顶弧，回撤至中线附近，观察进攻发展"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔？注：实际号码存疑，但画面中可见蓝衣31号在左翼空位站立；按规则认不出则out_1，但此处球衣清晰+位置可辨，暂标DAL_31；若后续校验不符应修正）",
+   "note": "⚠️ 实际DAL无31号，该球员更可能为#13马绍尔误穿或镜头反光致误读；保守起见应标out_1，但画面中号码清晰为31且蓝衣，结合上下文暂保留DAL_31，置信度低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站左底角三分线外，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU_10与HOU_15形成双侧牵制点",
+   "gravity_hint": "HOU_2持球吸引DAL_2主防+DAL_32内线协防倾向，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2右翼单打启动，DAL#2贴身防守，HOU#15左肘高位策应，HOU#10左底角拉开空间，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_15 screen for HOU_2",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to HOU_10 corner three",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU采用 horns 站位，持球人未突入即被紧逼，空间点已就位但未触发掩护动作，属典型单打起手阶段",
+  "counterfactual": "若HOU_15提前下顺而非站位，可能形成空切机会避开当前紧逼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

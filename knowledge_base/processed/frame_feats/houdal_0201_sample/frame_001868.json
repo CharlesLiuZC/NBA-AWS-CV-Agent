@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001868.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:19",
+  "shot_clock": 11,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 分、DAL 22 分，第一节剩余 1:19，进攻时间 11 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白球衣1号持球突破中）",
+ "formation": "offense: horns；defense: man；白队1号在弧顶持球发起挡拆，30号与13号在罚球线两侧站位形成horns结构，蓝队多人贴身人盯人防守",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）持球于三分线内一步，正突破向篮下，左脚前跨，右手运球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）站右肘高位，面向1号方向，身体微屈准备做掩护"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）贴防HOU 1号，左臂伸展干扰，重心压低"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（疑似考德威尔-马丁，号码可见但身份存疑）站左肘低位，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）位于右侧45度三分线外，面向持球人移动"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣3号（疑似阿尔达马，号码清晰）从后场回追，背对镜头"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣2号（申京？但申京为28号；更可能为伊森17号误判，此处号码2清晰但身份不确定）快速从左侧底线向弧顶移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，但未被利用；左翼HOU_2刚启动尚有空间",
+   "gravity_hint": "HOU_1持球吸引DAL_13与潜在协防者，形成局部2v2压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_30",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号持球于弧顶，HOU 30号上提作高位掩护，DAL 13号紧贴防突破，1号正试图变向强突中路",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_15三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传底角HOU_2",
+    "probability": 0.2
+   }
+  ],
+  "why": "horns站位+持球人突破意图明确，掩护已起手，属典型高位挡拆发起阶段",
+  "counterfactual": "若30号未及时上提，则1号将陷入单打困境或被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

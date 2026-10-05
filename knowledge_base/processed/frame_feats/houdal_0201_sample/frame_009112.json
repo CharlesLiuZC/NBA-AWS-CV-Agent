@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009112.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:27",
+  "shot_clock": 12,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 76 - HOU 84，第3节剩余2:27，进攻时间12秒；回放横幅显示弗拉格数据（非当前比分）"
+ },
+ "possession": "DAL（蓝衣球员#32弗拉格在左翼持球组织，面向篮筐，队友在弧顶与右侧翼接应）",
+ "formation": "offense: horns；defense: man（DAL双人高位站位形成horns起手，HOU四人落位半场人盯人，申京在罚球线附近协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（确认号码），左翼持球，面对HOU#28申京防守，身体微侧准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京（确认号码），站在罚球线左侧高位，正对弗拉格施压，双手张开"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔，实穿13号但画面中为9号？——注：画面中该球员穿9号，但DAL无9号常规球员；结合CCTV字幕及常见转播错误，暂标DAL_9；位置右翼，头戴白带，向底角移动）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯（确认号码），位于油漆区左侧，背身顶防DAL内线"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（鲍威尔？但DAL无31号；画面中该球员穿31号，实际应为#7鲍威尔误标或客串；保守标DAL_31），右底角站立，等待空切机会"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森（确认号码），弧顶位置，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（确认号码），位于罚球线右侧低位，正为弗拉格做无球掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU收缩内线导致外线空档",
+   "gravity_hint": "弗拉格持球吸引申京+史密斯双人注意，形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_9",
+   "DAL_31"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格左翼持球，欧文从右侧低位上提作无球掩护，申京被迫换防，形成错位或三分出手机会",
+  "alternatives": [
+   {
+    "option": "弗拉格突分至右翼空位球员",
+    "probability": 0.4
+   },
+   {
+    "option": "史密斯协防失位导致内线空虚，弗拉格直接突破",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下高位双人站位+持球人强侧发起，典型挡拆前奏；防守人未夹击，空间充足",
+  "counterfactual": "若申京提前绕前，则弗拉格被迫回传，进攻节奏中断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

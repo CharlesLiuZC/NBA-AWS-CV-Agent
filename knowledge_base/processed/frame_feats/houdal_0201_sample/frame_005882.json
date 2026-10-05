@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005882.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:26",
+  "shot_clock": 24,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 64，第3节剩余6:26，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（红白球衣20号持球突破篮下，进攻方向朝右篮筐）",
+ "formation": "offense: low_post_set（20号低位背身接应，25号与另一蓝衣球员协防包夹）；defense: switch_heavy（蓝衣25号与2号换防跟进）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#20（杰伦·格林？号码清晰可见）在油漆区背身持球强突，被两名蓝衣球员包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）右前侧伸手干扰，脚位封堵突破路线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）从弱侧补防至篮下，高举双手护框"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（申京？但申京通常28号；此处号码7清晰，疑为范弗里特穿7？但范弗里特常规5号；保守标HOU_7）在左翼观望，未参与当前攻防"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号可见者（疑似#13马绍尔或#0克里斯蒂）站在弧顶，面向持球人"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见者（短发、蓝鞋）站右底角，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_out_2无人盯防",
+   "gravity_hint": "HOU_20吸走两人防守（DAL_25与DAL_2）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU #20低位背身单打，遭DAL #25与#2双人包夹，尚未出手",
+  "alternatives": [
+   {
+    "option": "pass to right corner",
+    "probability": 0.4
+   },
+   {
+    "option": "step-through floater",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于强对抗区域且无明显传球视野，但右底角空间未被利用",
+  "counterfactual": "若HOU_20提前分球至右底角空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

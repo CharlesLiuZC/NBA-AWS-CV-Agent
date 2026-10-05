@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006728.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:31",
+  "shot_clock": 6,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 78 - HOU 87，第3节剩余1:31，进攻时间6秒；横幅文字为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 28号高位持球，7号与5号分列两侧肘区形成Horns站位；DAL 32号、15号等贴身人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线偏左高位，双手持球，面对DAL 32号防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（应为阿门·汤普森），位于右侧肘区，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，位于油漆区左侧，被DAL 32号与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，紧贴HOU 28号申京，右臂前伸施压"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#15（应为P.J.华盛顿），位于篮下左侧，双臂张开防突破"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识号码球员（疑似#10贾巴里·史密斯），位于右翼45度，空位等待"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识号码球员（疑似#0克里斯蒂），位于左底角回撤中"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU out_1处于wide open位置",
+   "gravity_hint": "HOU 28号吸走DAL 32号+协防者，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号申京在Horns站位下持球观察，面对DAL 32号紧逼，尚未出球或突破，队友5号被双人包夹，右翼有空位但未传导",
+  "alternatives": [
+   {
+    "option": "传球右翼out_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "28号中距离干拔",
+    "probability": 0.35
+   },
+   {
+    "option": "向5号做假传后突破",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns阵型已落位，进攻时间尚余6秒，持球人选择权高但防守压迫强，空间点存在但传导风险大",
+  "counterfactual": "若5号未被双人夹击，则28号可分球内线形成错位单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

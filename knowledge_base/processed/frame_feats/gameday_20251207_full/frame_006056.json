@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006056.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:24",
+  "shot_clock": 16,
+  "score": "HOU 54-38 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 54（红底白字）、DAL 38（蓝底白字），右下角标注 '2nd' 与 '3:24'，shot clock 显示 '16'"
+ },
+ "possession": "DAL（#3 持球于右翼推进）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）位于右翼三分线外，面向持球人，未被紧逼"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #3（欧文）持球于右翼弧顶偏右，面对防守者准备突破或传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯）位于罚球线左侧低位，面向进攻方向"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #7（鲍威尔）切入油漆区，背对篮筐，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28（申京）在左翼协防，贴身盯防 DAL #13（马绍尔，实穿13号但画面中号码模糊，暂标 out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣（疑似 #13 马绍尔，号码模糊）在左翼被 HOU #28 紧逼防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32（弗拉格）位于弧顶靠上位置，双手张开准备补位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 HOU #7 开阔，左翼被压缩；油漆区 DAL #7 有切入空间",
+   "gravity_hint": "DAL #3 持球吸引 HOU #28 协防，形成局部双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_3",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_3"
+  ],
+  "actual_action": "DAL #3 持球从右翼发起快攻过渡，HOU 防守阵型尚未落位，多人退防中",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻方刚过半场，无掩护动作，持球人未停球组织，防守方仍在回追，符合 transition 特征",
+  "counterfactual": "若 HOU #28 提前夹击，则可能触发 early pick-and-roll 或传球至弱侧空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

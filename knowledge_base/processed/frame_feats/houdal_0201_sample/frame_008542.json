@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008542.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:44",
+  "shot_clock": 16,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101 vs DAL 93，第4节剩余4:44，进攻时间16秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣25号持球于右侧肘区，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，25号与28号形成高位策应点）",
+ "players": [
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#25（P.J.华盛顿）在右侧高位持球，面对DAL 31号贴身防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）紧贴HOU 25号，左臂前伸施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步准备接应，无明显防守人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）位于右侧45度，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左侧翼位移动，未被贴身"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）站在弧顶偏左，视线朝向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站右底角三分线外，空位待命"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17开阔，左侧翼HOU_7有半步空间",
+   "gravity_hint": "HOU_25持球吸引DAL 31+潜在弱侧协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_25"
+  ],
+  "actual_action": "HOU 25号在右侧高位持球，申京顺下，伊森外弹，形成三威胁选择：突破、分球或中投",
+  "alternatives": [
+   {
+    "option": "传给顺下的申京打2分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传底角伊森投三分",
+    "probability": 0.35
+   },
+   {
+    "option": "自己中距离跳投",
+    "probability": 0.25
+   }
+  ],
+  "why": " horns站位下25号为发起点，申京顺下牵制内线，伊森外弹拉开空间，符合当前攻防节奏",
+  "counterfactual": "若DAL提前包夹25号，则申京将获得空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003781.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "3:58",
+  "shot_clock": 16,
+  "score": "HOU 91-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 91（红底白字），DAL 82（蓝底白字）；右下角标注 '4th' 与 '3:58'，shot clock 显示 '16'；横幅含 'League Pass' 与 'NBAStore.com.ph'，非回放帧"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐，右侧有防守者）",
+ "formation": "offense: isolation + weak-side spacing；defense: man-to-man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，持球于罚球线内一步，左脚前倾，面对 DAL #13 防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #13 马绍尔（实穿13号），贴身防守 HOU_28，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，位于左侧45度三分线外，面向篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #25 P.J.华盛顿，站右翼三分线外，注视持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #15 谢泼德，位于右底角，手持毛巾，疑似刚替换上场"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，站在弧顶，双手叉腰观察局势"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #7 鲍威尔，位于左肘高位，背对篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_15 与左翼 HOU_10 开阔；罚球线区域拥挤",
+   "gravity_hint": "HOU_28 吸引双人注意（DAL_13 主防 + DAL_7 协防倾向）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28 在罚球线内持球单打，DAL_13 紧贴防守，弱侧两人拉开空间等待分球或突破",
+  "alternatives": [
+   {
+    "option": "HOU_28 传球左翼 HOU_10 三分出手",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_28 突破至篮下对抗上篮",
+    "probability": 0.55
+   }
+  ],
+  "why": "进攻时间充足（shot clock 16s），持球人处于高使用率位置，防守未包夹但贴身压迫强",
+  "counterfactual": "若 DAL 改为 zone_2_3，HOU_10 与 HOU_15 将获得更开阔三分机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006773.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:08",
+  "shot_clock": 10,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第3节剩余1:08，进攻时间10秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白队28号在弧顶持球，两名蓝队球员（#32、#2）在罚球线两侧形成horns站位；蓝队防守为人盯人+内线球员下坠护框",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（白色主调+红色边，号码清晰），位于罚球线右侧高位持球，面朝篮筐，左脚前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（深蓝主调+白号），位于罚球线左侧高位，双臂张开贴防申京，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（深蓝+白号），站在三秒区中偏右，面向申京，双手举起准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（白色球衣+红边，号码清晰），位于左翼45度三分线外，举手要球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（深蓝+白号），右翼三分线外向底角移动，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森），位于弧顶靠上位置，向右侧空切"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "left_corner",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判35号黑灰条纹衫，左底角举右手示意"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼10号与弧顶out_1形成双空间点，右侧底角开阔",
+   "gravity_hint": "HOU_28吸引DAL_32与DAL_2两人注意力，形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在horns站位下持球观察，10号外弹、out_1空切，蓝队32号紧贴、2号沉退护框，尚未发起最终出手或传球",
+  "alternatives": [
+   {
+    "option": "申京突分至左翼10号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假投真传给顺下的out_1",
+    "probability": 0.35
+   },
+   {
+    "option": "申京后撤步中距离",
+    "probability": 0.25
+   }
+  ],
+  "why": "horns阵型下持球人有双侧掩护选择，且防守方采用drop策略留出中距离/三分空间",
+  "counterfactual": "若DAL_2提前上提夹击，则申京可直接分球左翼wide-open三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

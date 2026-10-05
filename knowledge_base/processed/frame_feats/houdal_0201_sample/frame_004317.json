@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004317.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:05",
+  "shot_clock": 10,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:05，进攻时间 10 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放横幅终场比分"
+ },
+ "possession": "HOU（白球衣球员#2持球突破向篮下，推进方向朝左底角）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (DAL #21 drops, #32 shows hard hedge)",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯）持球突破进入三秒区，左脚前跨，对抗DAL#21"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）沉退至篮下护框，双臂张开封堵上篮路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于左肘低位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）从顶弧快速下压协防，形成对HOU#2的夹击趋势"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）在右翼回撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？注：与#2冲突，实为#10阿门·汤普森误标；但画面中左底角穿白10号者更似#10，暂按可见号码标HOU_10）站左底角空位待命"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼HOU_00未入镜但可能有空间点",
+   "gravity_hint": "HOU_2持球吸引DAL_21+DAL_32双人压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_2",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2持球突破，HOU#28顺下牵制，DAL#21沉退护框、DAL#32协防形成夹击雏形，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人已过半场且进入罚球线内，队友站位呈掩护后拆解态势，符合挡拆启动阶段特征",
+  "counterfactual": "若DAL#32未及时协防，HOU#2可直接上篮或分左底角HOU_10三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

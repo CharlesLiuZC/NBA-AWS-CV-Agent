@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001151.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:04",
+  "shot_clock": 16,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13, DAL 8, 1st Q, 6:04, shot clock 16；横幅‘ROCKETS 7-0 RUN IN LAST 1:27’为回放补充信息，不影响当前比分判读"
+ },
+ "possession": "HOU（白球衣28号持球推进至弧顶，面向右侧翼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于三分线外弧顶，面向右翼，未被紧逼"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左肘高位贴身防守HOU_28"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45度空切后站位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼回撤至三分线外"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，已切入罚球线内一步，无人贴防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左底角肘区卡位防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，后场左侧快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与油漆区HOU_10形成双空间点，右侧开阔",
+   "gravity_hint": "HOU_28持球吸引DAL_7紧贴，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "HOU_1",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球于弧顶观察，HOU_1右翼空切、HOU_10顺下，形成三威胁开局过渡进攻",
+  "alternatives": [
+   {
+    "option": "HOU_28突分右翼HOU_1",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28直接三分出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 16），持球人未受压迫，队友已落位形成空间三角",
+  "counterfactual": "若DAL提前收缩或换防，则HOU_10顺下将被协防封堵"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

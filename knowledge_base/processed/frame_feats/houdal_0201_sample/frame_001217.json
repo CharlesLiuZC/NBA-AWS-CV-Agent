@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001217.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:31",
+  "shot_clock": 6,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余5:31，进攻时间6秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（DAL在弧顶双人高位站位，HOU四人落位防守，1号位对位、2号位协防内线）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，面向篮筐，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站右翼45度，面向持球人，双手张开施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于右肘高位，侧身观察，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步卡位，面对DAL#2（莱夫利），两人贴身对抗"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）从右侧切入至油漆区，与申京形成对位卡位"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8（泰特）位于左翼三分线外，面向球场中央，保持防守阵型"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在左肘低位，背身站位，疑似为欧文做掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）在后场左侧边线附近慢速回撤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼伊森（#17）与左翼泰特（#8）之间有开阔空间；油漆区拥挤",
+   "gravity_hint": "申京（#28）吸引双人包夹，形成内线引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL在horns站位下由#32持球组织，#11与#25提供高位策应，申京与莱夫利在篮下卡位争抢位置",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（#32与#25挡拆）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（#32单打）",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手式特征",
+  "counterfactual": "若申京提前换防外扩，则#32可直接三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

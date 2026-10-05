@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009223.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:14",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 97，第4节剩余3:14，进攻时间24秒；回放横幅标注‘独行侠—火箭’但非终场比分"
+ },
+ "possession": "DAL（右底角球员持球准备发边线球）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场快速落位，无明显阵型，防守人一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球准备发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，右底角持球，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#28申京，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#11欧文，左肘区站位，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#10贾巴里·史密斯，左翼侧身盯防欧文"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣未识别号码球员，位于三分线顶弧，背对镜头"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣未识别号码球员，右翼向底角移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，左翼与顶弧有空档",
+   "gravity_hint": "申京在篮下形成内线引力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL在右底角边线发球，HOU已落位半场防守，尚未形成进攻发起点",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_elbow",
+    "probability": 0.4
+   },
+   {
+    "option": "delay_for_shot_clock_reset",
+    "probability": 0.6
+   }
+  ],
+  "why": "发球前双方均未完成进攻阵型部署，属死球后重新启动阶段",
+  "counterfactual": "若申京提前上提至罚球线，则可能迫使发球人改传顶弧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

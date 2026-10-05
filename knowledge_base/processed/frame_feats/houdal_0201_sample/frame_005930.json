@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005930.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:02",
+  "shot_clock": 22,
+  "score": "HOU 77-67 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 67，第三节剩余 6:02，进攻时间 22 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣31号持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻跟进与退防阵型，无明显落位）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #31（克里斯蒂）持球位于左翼三分线外，面向篮筐推进"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白球衣 #7（杜兰特）位于右翼快速回撤，未贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白球衣 #28（申京）在高位肘区向内线移动，未接球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #0（克里斯蒂？但号码冲突；实际应为 #0 克里斯蒂已在记分牌标注，此处疑为 #13 马绍尔或误判；保守标 out_1）→ 修正：根据记分牌‘MAX CHRISTIE 9 PTS’且其穿蓝深#0，此人为 DAL_0，位于弧顶空切路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #32（弗拉格）从弱侧向篮下顺下，无人紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白球衣 #10（贾巴里·史密斯）在左底角回追"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #7（鲍威尔）站右底角，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU 白球衣无号球员（疑似 #1 阿门·汤普森）在后场奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与DAL_7形成空间点",
+   "gravity_hint": "DAL_32顺下吸引HOU内线注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_31",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_31持球推进，DAL_32顺下，HOU全员退防，尚未形成战术落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，队友仍在跑位，属快攻转换初期阶段",
+  "counterfactual": "若DAL_32提前卡位，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

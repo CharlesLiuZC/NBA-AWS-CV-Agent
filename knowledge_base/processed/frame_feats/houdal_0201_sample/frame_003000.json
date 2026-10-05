@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003000.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:31",
+  "shot_clock": 15,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:31，进攻时间 15 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（9号球员持球于弧顶左侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织，双人高位站位（#9与#13），火箭四人落位防守，一人协防中路",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣9号（马绍尔）持球于三分线外弧顶偏左，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔？但号码重复，实为#13马绍尔已占9号，此处应为#16考德威尔-马丁或误判；保守标out_1）→ out_1",
+   "note": "画面中9号持球者为马绍尔（13号实际未见清晰号码），另一深蓝高个在左肘区，号码模糊，暂标out_1"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣4号裁判？不，4号为火箭球员——查表无HOU_4；实为裁判背号4，不应入players；修正：可见HOU球员有#30（卡佩拉）、#10（贾巴里·史密斯）、#1（阿门）、#28（申京）等"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）站罚球线内一步，面向持球人，双手张开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）在左底角上提至左肘低位，盯防无球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在左翼三分线外，面向球场中央，保持防守间距"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格）在右翼三分线外，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣11号（欧文）在后场中线附近回追，身体前倾"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼弗拉格（#32）空位开阔，左底角被压缩",
+   "gravity_hint": "DAL_9持球吸引两人注意（HOU_30+HOU_10），形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_9",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_9"
+  ],
+  "actual_action": "DAL 9号在horns站位持球，观察防守阵型，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #13 (out_1) screen",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on left side",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动，典型horns起手式，等待掩护或阅读防守",
+  "counterfactual": "若HOU收缩内线，则DAL_32可接外弹三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001319.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:20",
+  "shot_clock": 22,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15 - DAL 11，第1节剩余5:20，进攻时间22秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但画面为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至前场右侧，红衣#15退防中）",
+ "formation": "offense: transition_early；defense: man（红衣三人呈半包夹趋势，蓝衣#32运球推进，无明显战术阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（Cooper Flagg）持球于右翼三分线外，面向篮筐，准备组织"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）在右翼贴身防守DAL_32，身体前倾"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员（疑似#11欧文）位于高位肘区，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（背对镜头，疑似#1阿门·汤普森）位于弧顶后撤"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#35裁判背号误标？实为裁判official_1（黑衣35号），非球员；但画面中确有一红衣球员在罚球线内侧卡位——修正：该球员为HOU_out_2，红白球衣、短发、无清晰号码，位于油漆区左侧，动作似卡位；因无法确认号码，标out_2"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（远端左翼，背影）向底角移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU防线收缩中路",
+   "gravity_hint": "DAL_32持球吸引HOU_15紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球推进至右翼，HOU_15一对一紧逼，其余球员尚未落位，属快攻转阵地初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人刚过半场，无掩护者到位，防守未形成体系，符合transition特征",
+  "counterfactual": "若蓝衣#11快速下顺，则可能转为挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

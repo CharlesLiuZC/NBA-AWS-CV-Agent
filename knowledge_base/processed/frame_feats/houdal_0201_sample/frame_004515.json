@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004515.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "34.4",
+  "shot_clock": 20,
+  "score": "HOU 54-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 51，第二节剩余 34.4 秒，进攻时间 20 秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号贾巴里·史密斯空中持球准备上篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: man（多名防守人一对一贴防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯腾空上篮，右手持球，身体前倾，位于篮下油漆区中央"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德在篮下起跳封盖，左臂伸展，正对HOU_10"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（实为#0克里斯蒂，号码清晰可见）站在罚球线左侧低位，面向篮筐观察"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森，号码清晰）站在左侧45度三分线外，未参与当前攻防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿站在右侧翼侧，背身面向篮筐，疑似准备抢板"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门·汤普森已列，此为另一人）在高位挡拆位，背对镜头"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（疑似#13马绍尔）在弧顶后退，双手张开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_20无人紧逼",
+   "gravity_hint": "HOU_10吸引两人协防（DAL_21+另一人），形成局部重兵",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10接球后快速突破至篮下，在DAL_21封盖下强行上篮，属快攻终结阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻发起于后场推进，无明显挡拆手站位，且持球人直接冲击篮筐，符合transition特征",
+  "counterfactual": "若HOU_20提前外弹接应，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

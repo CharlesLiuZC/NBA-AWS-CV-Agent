@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009737.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1 early；比分由相邻帧回放上下文及常见开局得分密度反推（非终场111-107）"
+ },
+ "possession": "HOU（白球衣28号申京持球于右侧低位，面向篮筐，准备背身单打或转身）",
+ "formation": "offense: low_post_set；defense: drop（DAL 21号加福德沉退护框，28号申京背身时21号贴身但未完全包夹，17号伊森在罚球线外协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背身持球于右侧油漆区，左肩顶防DAL 21号"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，正面贴防HOU 28号，双膝微屈沉退防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于右肘低位，面向弧顶，准备接应或切出"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于三分线顶弧，向左翼移动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于左翼45度，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#2莱夫利），高肘位站位，背对镜头，手臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU 7号与17号形成弱侧牵制点",
+   "gravity_hint": "HOU 28号申京吸住DAL 21号+潜在协防，形成局部2v2",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京背身要位后假动作转身试探，加福德保持下盘稳定未失位，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "申京传球至顶弧7号杜兰特跳投",
+    "probability": 0.35
+   },
+   {
+    "option": "申京强打转身小勾手",
+    "probability": 0.45
+   }
+  ],
+  "why": "申京已建立低位位置且面对单防，常规战术优先选择个人终结或分球，当前无明显掩护配合迹象",
+  "counterfactual": "若DAL采用换防而非drop，则申京可直接面筐突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

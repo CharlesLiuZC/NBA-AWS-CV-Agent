@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001381.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:49",
+  "shot_clock": 16,
+  "score": "HOU 15-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15 - DAL 14，第一节 4:49，进攻时间 16 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#15谢泼德在右翼持球，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#20与#15），DAL四人落位半场人盯人，一人协防内线",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#15谢泼德，右翼持球，面对DAL蓝衣防守者，身体微侧准备突破或传球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#20（阿门·汤普森？号码可见但身份存疑；按规则填HOU_20），弧顶站位，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位，贴身盯防HOU内线切入路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，篮下卡位，双臂张开准备封盖或抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#28申京，左低位接应，被DAL两名球员包夹（#32+另一蓝衣）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，左翼回撤，背对镜头，疑似#13马绍尔或#0克里斯蒂"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35黑衣立于罚球线附近，未入players主列表但画面清晰，按规则可列；此处保留因需≥5人且其位置关键"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左底角空虚",
+   "gravity_hint": "HOU_28申京吸走两人防守（DAL_32+另一蓝衣）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU执行Horns战术，#15持球于右翼，#28低位要球被双人包夹，#20弧顶牵制，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "pass_to_cutting_HOU_20",
+    "probability": 0.3
+   },
+   {
+    "option": "step_back_three_by_HOU_15",
+    "probability": 0.4
+   }
+  ],
+  "why": "Horns阵型下高位双人站位拉开空间，申京低位吸引协防形成弱侧机会",
+  "counterfactual": "若DAL不包夹申京，则HOU_28可轻松接球转身投篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001716.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:37",
+  "shot_clock": 23,
+  "score": "HOU 39-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 39（红底）、DAL 41（蓝底），右下角标注 '2nd' 与 '3:37'，shot clock 显示 '23'；横幅回放信息不计入当前比分"
+ },
+ "possession": "HOU（红衣球员#7持球突破向篮下，推进方向为右→左半场）",
+ "formation": "offense: isolation + help rotation；defense: man with switch on screen (one defender drops, one rotates)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球强突至罚球线内一步，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（马绍尔，实穿13号但画面标3）贴身绕前防守HOU_7，左臂伸展干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站高位肘区，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼45度，拉开空间"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）回撤至右翼，观察持球人动向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于弧顶，准备切入或接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔，实际号码13，画面中背号清晰）在低位卡位申京"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼#10与弧顶#1形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_7吸走两名防守（DAL_3+DAL_13协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球从右路突破至罚球线内一步，面对DAL_3紧逼与DAL_13协防，准备急停跳投或分球",
+  "alternatives": [
+   {
+    "option": "分球给高位申京做策应",
+    "probability": 0.4
+   },
+   {
+    "option": "强行上篮造犯规",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（shot clock 23），HOU选择核心单打而非传导，防守方采用1-2夹击策略",
+  "counterfactual": "若申京提前顺下，则可能形成空切机会，但当前其站位偏高未启动"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

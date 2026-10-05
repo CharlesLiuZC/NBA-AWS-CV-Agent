@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006178.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:23",
+  "shot_clock": 3.7,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:23，进攻时间3.7秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白球衣球员#2在右侧持球推进，防守方DAL球员#32贴防）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#2与#20），DAL四人落位半场人盯人，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#2（杰伦·格林）右翼持球，面对DAL#32紧逼防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）右翼贴身防守HOU#2，双手张开封堵路线"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（谢泼德）位于弧顶，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔）左肘高位站位，观察持球人动向，未参与夹击",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）已在三秒区左侧低位卡位，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）右底角回撤，面向篮筐准备协防护框"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森）左翼空切路线中，未被镜头清晰捕捉号码"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU#20与out_1形成弱侧牵制点",
+   "gravity_hint": "HOU#28在油漆区吸引内线注意，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_20",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#2右翼持球单打DAL#32，申京顺下至油漆区形成二打一潜在机会，但未传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "swing to left wing for open three",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人未启动挡拆，高位双人站位未形成有效掩护动作，属典型单打起手式",
+  "counterfactual": "若HOU#20提前外弹至左底角，可拉开空间迫使DAL收缩，提升申京顺下效率"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009451.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:37",
+  "shot_clock": 24,
+  "score": "HOU 105-99 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部ESPN横幅显示DAL 99 HOU 105，4TH 2:37 24；顶部Tissot计时器同步显示2:37/24"
+ },
+ "possession": "DAL（#21加福德持球于罚球线附近准备发球）",
+ "formation": "offense: low_post_set（DAL球员在罚球线与篮下区域集结，HOU多人卡位护框）；defense: drop（HOU内线球员后撤防突破，外线紧贴）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼站立，双手叉腰，面向罚球线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，背对篮筐持球于罚球线内，准备发底线球"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂，右肘低位弯腰卡位，面对HOU防守人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#10贾巴里·史密斯），右肘高位伸手干扰"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#34阿尔达马，右底角微屈膝准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左底角背身顶防HOU球员"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#28申京），篮下蹲姿护框，面向加福德"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角阿尔达马开阔，但未被传球；左翼伊森空位但远离进攻轴心",
+   "gravity_hint": "加福德持球吸引三人围拢（HOU两人+DAL一人协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_21",
+   "HOU_out_2"
+  ],
+  "space_creator": [
+   "DAL_34"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德在罚球线内持球准备发底线球，双方球员在三秒区密集卡位，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "球未发出、无掩护动作、无运球推进，符合死球发球前站位特征",
+  "counterfactual": "若加福德快速传右底角阿尔达马并立即顺下，则可能转为low_post_set配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010043.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:59",
+  "shot_clock": 15,
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 83，第4节 8:59，进攻时间15秒；回放横幅为2026-02-01比赛，但本帧为实时比赛画面（非回放）"
+ },
+ "possession": "HOU（白球衣球员#30在右侧三分线外持球推进，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位发起战术，DAL四人落低位防挡拆",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右翼三分线外持球，面向篮筐，未启动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位接应位，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在油漆区背身卡位，被DAL #21与#16协同防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，内线协防申京，贴身"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，左底角侧翼卡申京下盘"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂，弧顶回撤至三分线内一步，盯防HOU #7"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼45度空位等待传导"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右底角回追，未参与当前防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#15谢泼德），后场左侧向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #1左翼开阔，DAL弱侧收缩致右翼空间压缩",
+   "gravity_hint": "HOU #28申京吸走两人防守（DAL #21 + #16）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #30持球于右翼，申京低位要位吸引双人包夹，杜兰特高位策应，形成 horns 战术初始站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (申京提上掩护)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (#30单打)",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+低位强点吸引协防，符合 horns 体系启动特征",
+  "counterfactual": "若申京未进内线，则HOU将转为快速传导至左翼空位#1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

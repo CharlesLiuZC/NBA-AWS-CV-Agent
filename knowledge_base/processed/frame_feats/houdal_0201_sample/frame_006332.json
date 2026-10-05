@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006332.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:57",
+  "shot_clock": 9,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:57，进攻时间9秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶向右侧突破，推进方向指向右翼）",
+ "formation": "offense: horns；defense: man；独行侠双人高位掩护启动，火箭外线紧贴单防，内线收缩护框",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，右脚前跨突破姿态，面对HOU_28防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）正面贴防DAL_32，左臂张开封堵突破路线"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑似马绍尔，号码模糊但位置与身型匹配）在左翼45度空切后回撤"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（伊森）位于右翼底角附近，面向篮筐回追"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左肘低位为DAL_32做无球掩护，身体侧向申京"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号81裁判（非球员），误标；实际可见HOU球员#10（贾巴里·史密斯）在罚球线附近卡位，应为HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在三秒区左侧卡位，面向篮筐准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_2未及时补位形成弱侧空档",
+   "gravity_hint": "DAL_32吸引HOU_28+HOU_10两人注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_30"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球从顶弧发起挡拆，DAL_11上前掩护，HOU_28绕掩护追防，申京协防延误，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "掩护者明确站位且持球人路径受阻后变向，符合挡拆启动特征",
+  "counterfactual": "若HOU_10提前换防，则DAL_32可分球右翼空位DAL_30形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

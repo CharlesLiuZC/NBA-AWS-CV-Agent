@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004569.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11.5",
+  "shot_clock": "unknown",
+  "score": "HOU 56-51 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 56 - DAL 51，第二节剩余11.5秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右侧底角球员#2持球准备投射，进攻方向朝左篮）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL外线一对一盯防，内线协防未形成包夹）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（疑似范弗里特）在右底角持球，身体侧向篮筐，准备投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京在罚球线高位，面向持球人，未接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在弧顶回撤，双手张开防守姿态"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00（实为#0克里斯蒂）在左翼贴身盯防HOU#7"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在三秒区左侧与DAL#00对抗卡位，背身站位"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#12莱夫利在罚球线以下区域蹲守篮下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_2无人紧逼；左翼被压缩",
+   "gravity_hint": "HOU_7在油漆区吸引DAL#00+潜在协防，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#2在右底角持球面对开放三分机会，HOU#7在内线牵制防守人，形成1v1终结选择",
+  "alternatives": [
+   {
+    "option": "HOU_2传球给HOU_28中距离出手",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_2突破造犯规",
+    "probability": 0.2
+   }
+  ],
+  "why": "计时器仅剩11.5秒且进攻时间充足，持球人处于高效率三分区且防守者未封堵，符合孤立单打特征",
+  "counterfactual": "若DAL提前换防或收缩，HOU_2可能被迫传球导致进攻停滞"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

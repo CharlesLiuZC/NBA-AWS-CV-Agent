@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000865.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:33",
+  "shot_clock": 24,
+  "score": "HOU 6-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 6，DAL 6，第一节 7:33，24秒进攻时间；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "HOU（右翼持球推进，#10贾巴里·史密斯持球面向篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进中，DAL球员回退形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面向篮筐，准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼快速前插，处于空位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高位协防申京，身体前倾"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，从后场回追至弧顶，未完全到位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左底角回撤中，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#17伊森），后场左侧高速前插"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼阿门·汤普森空位开阔，右底角无HOU球员",
+   "gravity_hint": "申京在油漆区吸引DAL#32协防，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#10持球右翼发起快攻，申京顺下牵制，阿门左翼空切形成三威胁",
+  "alternatives": [
+   {
+    "option": "HOU_10突分左翼HOU_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10直接突破上篮",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（24秒），申京高位吸引协防，左翼出现明显空档",
+  "counterfactual": "若DAL#32不协防申京，则HOU_10突破路径更通畅但可能遭遇包夹"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

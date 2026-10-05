@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000202.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:40",
+  "shot_clock": 20,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节剩余10:40，进攻时间20秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于左翼高位，面向篮筐组织）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（28+7），蓝队四人半场落位呈人盯人，13号马绍尔在弧顶协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位持球，面对DAL_13防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但号码与已知HOU名单不符；按画面判为HOU_7），右翼三分线外空切后停步"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶贴身防守HOU_28，双手张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在三秒区左侧，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯），左翼三分线外接应位置"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背对镜头，疑似#7鲍威尔），刚过中线回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与左翼out_1形成两侧拉开空间",
+   "gravity_hint": "HOU_28持球吸引DAL_13紧逼，未明显吸走第二人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在左肘高位持球，HOU_7从右翼向罚球线空切，DAL_13单防未协防，进攻尚未发起投篮或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_28",
+    "probability": 0.6
+   }
+  ],
+  "why": "阵型为标准horns站位，持球人未启动挡拆动作，防守为单人盯防，暂无掩护发生",
+  "counterfactual": "若HOU_7提前下顺，则可能触发挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

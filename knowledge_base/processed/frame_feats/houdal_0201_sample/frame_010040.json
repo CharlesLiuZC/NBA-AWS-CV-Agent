@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010040.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:00",
+  "shot_clock": 17,
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 83 HOU 89，4th 9:00 17；回放横幅未覆盖记分牌，以实时记分牌为准"
+ },
+ "possession": "HOU（#10持球跳投，进攻方向朝右篮筐）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（两名DAL球员协防内线，#12与#10对位，#30在罚球线附近补位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于油漆区中偏左，起跳投篮，双臂伸展"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#12亚当斯，正起跳封盖HOU_10，右手高举，身体前倾"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左肘高位，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30卡佩拉，位于右肘低位，背身站位，盯防篮下"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧45度三分线外，双手张开准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于弧顶后退一步，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左侧翼侧，向底角移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU_7与HOU_1形成牵制点",
+   "gravity_hint": "HOU_10持球吸引DAL_12与DAL_30双重注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_12"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在油漆区中距离跳投，DAL_12起跳封盖，形成强对抗出手",
+  "alternatives": [
+   {
+    "option": "HOU_10传球至右翼HOU_7空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_10假投真传给顺下的HOU_28",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_10处于高位单打位置，队友已拉开空间，但防守人贴身且协防到位，选择强投是即时决策",
+  "counterfactual": "若DAL_30提前收缩，则HOU_10可分球右翼HOU_7获得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

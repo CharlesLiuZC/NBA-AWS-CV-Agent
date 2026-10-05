@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008116.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅‘NBA常规赛 独行侠—火箭 直播’为直播标识，非终场比分"
+ },
+ "possession": "HOU（红白球衣22号持球于右侧肘区，面向篮筐，队友在弧顶与左翼接应）",
+ "formation": "offense: horns；defense: man；火箭22号在右肘高位持球，1号与0号分别位于弧顶与左翼形成Horns站位，独行侠16号、30号、0号三人贴身人盯人防守",
+ "players": [
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣22号（杰伦·格林）在右肘高位持球，身体微侧，面对DAL_16防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在三分线顶弧，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣0号（范弗里特）在左翼45度三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣16号（考德威尔-马丁）贴身防守HOU_22，双手张开"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣30号（马绍尔）从右翼向罚球线移动，准备补防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣0号（克里斯蒂）在三秒区边缘卡位，面向篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（背影，号码不可辨）在后场左侧退防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_22"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_0开阔，右底角空虚；HOU_1在顶弧有接球空间",
+   "gravity_hint": "HOU_22吸引DAL_16+潜在弱侧协防（DAL_30移动中），但尚未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_22",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_0"
+  ],
+  "gravity_creator": [
+   "HOU_22"
+  ],
+  "actual_action": "HOU_22在右肘高位持球观察，HOU_1与HOU_0分居顶弧与左翼，DAL执行人盯人，暂无掩护发生",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.6
+   }
+  ],
+  "why": "Horns站位已成形但无挡拆动作，持球人尚未启动突破或传球，属半场阵地组织初期",
+  "counterfactual": "若HOU_1下顺或HOU_0切内线，则可能触发挡拆或空切战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

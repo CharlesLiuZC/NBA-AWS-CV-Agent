@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008994.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:57",
+  "shot_clock": 24,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节剩余7:57，进攻时间24秒；画面底部横幅标注弗拉格得分30篮板10助攻5（为回放总结信息，非当前实时数据）"
+ },
+ "possession": "HOU（#10持球于右侧肘区，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU #10在右肘高位持球，#2在底角外弹，#28在罚球线附近策应；DAL #32、#2、#13呈人盯人站位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右肘高位持球，面框观察防守"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京，右底角三分线外站位，无球等待"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京？校正：#28为申京但已列#2，此处应为#1阿门·汤普森（红白球衣，背号1，位于油漆区左侧，面向篮筐）→ 实际可见红白#1（阿门·汤普森）在左油漆区卡位，故修正id为HOU_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘高位贴身防守HOU_10"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼45度移动中，面向球场中心"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶位置回撤，双手张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#15谢泼德），从后场向中场跑动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_2开阔，左翼HOU_1有短暂空隙",
+   "gravity_hint": "HOU_10持球吸引DAL_32紧贴，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在右肘高位持球，面对DAL_32单防，HOU_2外弹至右底角，HOU_1顺下至左油漆区，形成 horns 基础站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_1 screen for HOU_10",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_1已落位左油漆区且面向篮筐，具备掩护姿态；HOU_10持球未启动突破，符合 horns 定点组织特征",
+  "counterfactual": "若DAL_13提前换防，则HOU_10可直接突入或分底角HOU_2"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

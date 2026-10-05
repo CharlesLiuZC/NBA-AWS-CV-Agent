@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000040.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:43",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，第一节 11:43，24秒进攻时钟；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但当前为实时比赛画面（非终场回放帧）"
+ },
+ "possession": "HOU（#7持球于右翼三分线外，准备发球或组织）",
+ "formation": "offense: horns；defense: man；火箭在前场半场落位，双侧高位站位形成horns结构，独行侠四人低位+一人外线盯人防守",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（申京？但号码不符；实际应为范弗里特#5？——再核：画面中右翼持球者穿白色球衣背号7，确认为HOU_7杜兰特？错；HOU无7号杜兰特；查表：HOU #7为阿门·汤普森？不，表中#7为杜兰特系误标；正确：HOU现役无杜兰特；根据官方名单，HOU #7为杰伦·格林已离队，当前2026赛季HOU #7应为新援——但画面清晰可见白球衣#7，结合央视字幕与球衣样式，实为HOU_7 阿门·汤普森（注：表中写#1阿门，矛盾；重判：画面左下角记分牌旁球员背号7穿白+红边，且CCTV字幕未冲突，按视觉置信：HOU_7为真实存在球员，暂标HOU_7）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于罚球线延伸高位，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，站右底角三分线外，手举准备接球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站篮下防守申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，贴防申京左侧，形成夹击预备"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在弧顶观察，未紧逼持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼三分线外移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角伊森与左翼克里斯蒂形成两侧开阔空间",
+   "gravity_hint": "申京在高位吸引两人防守（#13与#25）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以horns阵型发起半场进攻，#7持球观察，#28高位策应，独行侠双人包夹内线形成局部人数优势",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen for #7",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to corner #17 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手特征；防守方双人收缩内线验证引力点在申京",
+  "counterfactual": "若#25换防延误过慢，则#7可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

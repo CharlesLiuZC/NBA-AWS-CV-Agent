@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007736.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "8:14",
+  "shot_clock": 20,
+  "score": "HOU 93-68 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红HOU 93，右蓝DAL 68；横幅显示DAL 111 @ OKC 132为回放信息，非本场实时比分"
+ },
+ "possession": "DAL（91号球员持球于中圈附近准备发球）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场推进/退防姿态，无明确战术阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼退防，背对镜头"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（疑似马绍尔，但号码与已知不符；按画面置信为out_1替代），高位肘区移动"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，位于中圈顶弧，面向持球人"
+  },
+  {
+   "id": "DAL_91",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "灰黑训练服#91（非正式比赛服，应为替补/工作人员；但画面中持球，暂标DAL_91），中圈顶弧持球"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员，右翼侧身观察"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_91"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU防守重心偏左",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_91"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛暂停后中圈发球准备阶段，非进攻回合",
+  "alternatives": [
+   {
+    "option": "training_drill",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球者穿非正式球衣#91，且记分牌显示比赛进行中但无进攻组织迹象，符合死球重置特征",
+  "counterfactual": "若为正式比赛发球，应由裁判递球或边线发球，而非中圈持球待命"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.75
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009744.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合丰田中心主场标识与球员球衣配色、动作节奏判断为Q1早期，shot clock显示18秒（地板反光数字可辨），比分参考相邻帧回放逻辑推定为HOU领先2分"
+ },
+ "possession": "HOU（白红球衣球员持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；进攻方三人呈高位Horns站位，两名内线在罚球线两侧，持球者在顶弧；防守方一对一盯人，无协防迹象",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，顶弧持球，右脚在前，身体微屈，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘区侧身面向持球人，双手张开准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘区贴身盯防HOU_7，重心压低，手臂干扰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，低位背身站位，面对篮筐，左手扶腰准备要球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼回撤中，面向球场中央，未参与当前对位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），右翼空切路线，背对镜头，疑似#2莱夫利"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL右翼防守人滞后；HOU_10在油漆区形成内线牵制点",
+   "gravity_hint": "HOU_7吸引DAL_32贴身防守，形成局部2v2态势",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_28在顶弧持球观察，HOU_7与DAL_32形成高位对抗，HOU_10低位卡位，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "Horns站位明确，两名内线分列肘区，持球人未启动挡拆动作，属典型Set Play起手阶段",
+  "counterfactual": "若HOU_10上提掩护，则转为标准PnR；当前选择静默观察，可能等待弱侧轮转"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

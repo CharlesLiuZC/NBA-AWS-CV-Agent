@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010259.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:12",
+  "shot_clock": 24,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11（红字） vs DAL 8（白字），1ST，6:12，24秒进攻时钟；回放横幅未覆盖记分牌，以实时记分牌为准"
+ },
+ "possession": "HOU（红白球衣球员在前场持球/组织，背对镜头者为DAL球员，HOU球员面朝篮筐方向）",
+ "formation": "offense: horns / defense: man；HOU球员在弧顶附近形成双掩护站位雏形，DAL球员一对一贴防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，面部清晰可见，汗珠明显，正面对DAL防守人，右手持球准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（背影+后脑辫子特征），紧贴HOU_7左侧，左臂抬起干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（仅后脑及肩部可见，发型为网格状编发），位于HOU_7右前方高位肘区"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（仅右肩与部分手臂可见，袖口红白条纹），位于画面左翼，疑似等待接应"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景模糊观众席前排一人戴黑帽，非球员，但因画面边缘可见且易误判，暂标out_3；实际应为观众，但按规则‘视角外不进players’，此处仅列明确球员；修正：本帧可见球员共3人（HOU_7、DAL_32、out_1编发者），其余为观众/裁判遮挡，故只列3人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7右侧无DAL球员紧逼，但out_1在肘区形成潜在协防点|unknown",
+   "gravity_hint": "HOU_7吸走DAL_32单人强贴，未见双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶持球面对DAL_32单防，尚未启动突破，处于观察决策阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass",
+    "probability": 0.4
+   }
+  ],
+  "why": "无掩护人到位，队友站位分散，属典型单打起手式",
+  "counterfactual": "若右翼HOU球员提前外弹至45度空位，则可能转为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

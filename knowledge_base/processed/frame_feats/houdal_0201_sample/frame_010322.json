@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010322.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第4节剩余2.9秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，但画面为实时比赛帧（非回放界面）"
+ },
+ "possession": "DAL（蓝衣球员#0在右翼持球推进，面向前场，队友已落位）",
+ "formation": "offense: horns；defense: man（双方球员呈半场阵地站位，DAL双后卫高位发牌，HOU四人收缩篮下防突）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，双手举起示意要球，未被紧贴"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左翼贴防DAL#0，身体前倾施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）右翼持球，面对HOU#1防守，低头观察"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于弧顶，向左翼移动，空切路线未被封堵"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）在左底角三分线外站定，无人贴防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）背身顶住DAL#2（莱夫利），占据篮板位置"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）与HOU#28对位卡位，位于篮下左侧"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL#32开阔，右翼HOU#1紧贴但留出中路突破缝隙",
+   "gravity_hint": "HOU#28申京在篮下吸引两人注意（自身+DAL#2），形成局部重力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_0",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#0右翼持球面对HOU#1单防，时间仅剩2.9秒，尚未出手，可能选择突破或急停跳投",
+  "alternatives": [
+   {
+    "option": "传球至左底角DAL#32空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "强行后撤步中距离",
+    "probability": 0.55
+   }
+  ],
+  "why": "比赛剩余时间极短，进攻方优先选择高把握度终结，且DAL#0处于强侧单打位，队友空间虽有但风险高于自主终结",
+  "counterfactual": "若HOU提前包夹DAL#0，则可能触发传球至DAL#32的空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

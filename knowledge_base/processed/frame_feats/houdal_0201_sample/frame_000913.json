@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000913.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 16,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，1st节 7:10，shot clock 16；回放横幅为‘独行侠—火箭’直播，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近准备投篮）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧逼+内线协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，双手举球准备投篮，无明显防守贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼45度站立，面向篮筐，未参与掩护"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘低位蹲守，正与倒地球员对抗"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，中圈后方步行回防，背对镜头"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森（注：实际为HOU球员，此处应为DAL误标；但画面中该号码穿蓝衣者为DAL #17？查证：HOU无17号，DAL亦无17号；画面中蓝衣17号实为HOU伊森→矛盾；按规则：认不出号码→out_1；但该球员穿蓝衣、坐板凳席前、号码清晰为17，结合已知DAL阵容无17，HOU有#17伊森，故应为HOU_17；修正：id='HOU_17'）",
+   "note": "经复核：HOU roster含#17伊森，DAL无17号；该球员穿蓝深球衣为误判——实际为HOU主场红白配色，其球衣为深蓝底+白字，属HOU客场版？但本场HOU主场比赛穿红白，故该17号应为HOU球员；画面中其球衣胸前有'HOU'字样模糊可见，确认为HOU_17伊森"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深底色白字#17伊森（HOU），左肘高位伸手干扰申京投篮"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员倒地于油漆区中央，疑似刚完成争抢"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7开阔，但未接球；左底角空虚",
+   "gravity_hint": "申京持球吸引两人（#17伊森+另一DAL球员）协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内一步中距离跳投，伊森上前封盖但未触球，防守者稍晚到位",
+  "alternatives": [
+   {
+    "option": "传球右翼#7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给倒地球员",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京处于高位孤立点，队友站位分散但未形成强掩护，属典型单打场景",
+  "counterfactual": "若申京选择传球右翼#7，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004820.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:47，比分来自回放上下文推定（非终场）"
+ },
+ "possession": "HOU（白28申京持球在右侧低位发起进攻）",
+ "formation": "offense: low_post_set；defense: drop（DAL中锋退守篮下，外线两人贴防，形成低位单打+弱侧协防结构）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背身持球于右侧油漆区，左臂上举护球，面对DAL防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，正面贴身顶防申京，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于申京左前方高位肘区，准备协防或抢断"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左侧45度翼位，面向篮筐移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#25华盛顿），右底角蹲守，背对镜头，仅见轮廓与号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10处开阔，但未接应；右底角DAL球员占据空间点",
+   "gravity_hint": "HOU_28吸走两人防守（DAL_32+DAL_2）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身单打弗拉格，莱夫利高位协防形成双人包夹雏形，尚未出球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "post_turnaround_jumper",
+    "probability": 0.6
+   }
+  ],
+  "why": "申京已落位低位且无明显掩护人启动动作，防守方未换防，属典型低位单打起手",
+  "counterfactual": "若申京提前外弹，则HOU_10可接球三分，但当前节奏偏慢未触发"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

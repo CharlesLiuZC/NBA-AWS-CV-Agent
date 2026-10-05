@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008743.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter!": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；横幅仅显示‘NBA常规赛 独行侠—火箭 直播’，未提供实时比分；按规则不采信终场回放信息"
+ },
+ "possession": "DAL（#32持球起跳投篮，进攻方向朝HOU篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #2 under basket, HOU #28 contesting)；HOU双人协防内线，DAL高位双掩护站位初现",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打/跳投",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）腾空出手，右脚在前，左手护球，位于罚球线内一步"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守/封盖尝试",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）起跳封盖，右手伸向球，身体正对DAL_32"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框/卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）蹲守篮下，面向篮筐，准备抢板"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动/观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在左肘区外侧，双手叉腰，注视篮下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#1阿门·汤普森）位于右侧45度三分线外，背对镜头后退"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹/等待",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，位置左底角）静止站立，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU外线收缩导致弱侧空档；DAL_2在篮下形成引力点但未被包夹",
+   "gravity_hint": "DAL_32持球吸引HOU_28+DAL_2间接形成双人关注（HOU_28封盖、DAL_2卡位），但非典型双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在罚球线内一步面对HOU_28单防起跳中距离投篮，DAL_2卡位篮下，HOU其余球员收缩防突",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若DAL_2此前为掩护者）",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作轨迹，DAL_32独立持球发起，且DAL_2已落位篮下而非刚完成掩护",
+  "counterfactual": "若HOU_7提前换防至DAL_32，则可能形成更早夹击或迫使传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

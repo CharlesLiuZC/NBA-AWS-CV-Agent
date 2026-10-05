@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010231.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示实时比分；画面底部横幅显示杜兰特数据（13分5板7助），属比赛进行中回放片段，非终场比分"
+ },
+ "possession": "HOU（红白球衣7号杜兰特持球起跳投篮）",
+ "formation": "offense: isolation；defense: man with double-team attempt on shooter (DAL_7 and DAL_25 contesting)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（杜兰特）在罚球线内一步起跳投篮，双手举球过头"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔（鲍威尔）高举双臂封盖，正对杜兰特出手点"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿（华盛顿）从右侧补防，右臂上扬干扰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（贾巴里·史密斯）站在左肘区观望"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣1号球员（疑似马绍尔穿13号但此处为1号？号码模糊→按可见编号暂标DAL_1）位于弧顶后撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似阿门·汤普森或伊森）在左翼伸手要球"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判背号4号（Emirates赞助）位于篮下正前方"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，无协防球员",
+   "gravity_hint": "HOU_7吸走两人防守（DAL_7 + DAL_25）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特在罚球线内一步面对双人封堵强行中距离跳投",
+  "alternatives": [
+   {
+    "option": "传球至左翼空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步至三分线外出手",
+    "probability": 0.2
+   }
+  ],
+  "why": "防守者已贴身且协防到位，但进攻方未启动挡拆或转移，选择强投",
+  "counterfactual": "若HOU_10提前下顺，可形成错位攻框机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

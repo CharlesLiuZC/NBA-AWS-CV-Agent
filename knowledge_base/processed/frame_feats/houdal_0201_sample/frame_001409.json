@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001409.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:35",
+  "shot_clock": "unknown",
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17 - DAL 14，第一节剩余 4:35；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（蓝衣20号持球于左翼高位，面向中线推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位发起挡拆前序，火箭外线两人盯人+内线协防站位",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（非标准号码表，疑似马绍尔穿13号误标为20，或临时替换球员），左肘高位持球，面对HOU_28防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位贴身防守DAL_20，身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于己方半场中线附近，面向进攻方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外空切至罚球线延伸区"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，右底角站定，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于三秒区左侧边缘，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码（疑似#13马绍尔），弧顶位置做无球掩护动作"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与右底角DAL_25之间有开阔空间",
+   "gravity_hint": "HOU_28申京吸引DAL_20注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_20在左肘高位单打HOU_28，尚未启动突破或传球，队友处于静态站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护且掩护者尚未完成挡拆动作，属单打预备阶段",
+  "counterfactual": "若DAL_20向右转身切入，将触发HOU_28换防+内线收缩，形成中距离对抗"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

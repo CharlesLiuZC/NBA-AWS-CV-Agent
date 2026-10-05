@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003200.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:01",
+  "shot_clock": "11",
+  "score": "HOU 40-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 40，DAL 39；第二节剩余7:01，进攻时间11秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "HOU（红白球衣10号持球于右侧翼，正向弧顶推进）",
+ "formation": "offense: horns；defense: man；红白10号在右翼持球，28号申京在罚球线附近作高位掩护姿态，1号阿门·汤普森顺下至左肘区，蓝衣32号弗拉格贴防10号，蓝衣1号（疑似马绍尔13号误标？但球衣为1号深蓝）协防中路，防守为盯人为主、局部弱侧收缩",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，右翼持球，面对蓝衣32号贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京，位于罚球线偏右高位，双臂张开呈掩护姿态，面向10号方向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，从左侧底角向左肘低位移动，无球跑动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，紧贴HOU_10，右手干扰持球手，重心压低"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深1号（非标准号码，实为马绍尔13号误穿1号？但画面清晰为1号深蓝球衣），站位弧顶偏左，观察持球人与顺下者"
+  },
+  {
+   "id": "DAL_36",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深36号斯玛特，位于左底角，面向球场中央，双手张开准备轮转"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白30号卡佩拉，站在篮下左侧，背对镜头，疑似卡位抢板预备"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_36空位开阔，但未被利用；右翼HOU_10被紧逼",
+   "gravity_hint": "HOU_28申京高位掩护吸引DAL_1注意，形成局部双人牵制",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_36"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10持球于右翼，HOU_28提上作高位挡拆掩护，DAL采用换防倾向，1号准备绕过掩护追防，10号可能突破或分球左底角",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.5
+   }
+  ],
+  "why": "28号已落位高位且肩部朝向10号，10号持球节奏稳定非快攻，符合horns set下的pick-and-roll启动特征",
+  "counterfactual": "若28号未及时上提，则10号将陷入单打强投或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

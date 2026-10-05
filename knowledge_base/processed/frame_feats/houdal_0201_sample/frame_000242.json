@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000242.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:20",
+  "shot_clock": "21",
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，比赛进行至第一节 10:20，进攻时间 21 秒；回放横幅标注为独行侠—火箭常规赛直播，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（HOU持球人右侧推进，DAL两名防守人贴身跟进，其余球员快速落位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京持球于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在右肘高位侧身盯防申京，双手张开保持距离"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在左翼三分线外空切后停步，面向持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文位于罚球线内一步，面向申京方向准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号码球员（疑似#1阿门·汤普森）从后场向半场回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_7处于wide-open位置",
+   "gravity_hint": "HOU_28持球吸引DAL_32与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球推进，杜兰特左翼空切拉开空间，形成早期进攻选择",
+  "alternatives": [
+   {
+    "option": "申京直接突破分球给左翼杜兰特",
+    "probability": 0.6
+   },
+   {
+    "option": "申京急停中距离出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于开放状态且队友已占据弱侧空位，符合transition early阶段典型决策路径",
+  "counterfactual": "若DAL采用2-3联防，HOU_7将更难获得空位，申京可能被迫提前出手或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

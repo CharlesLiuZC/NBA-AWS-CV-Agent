@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007512.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:30",
+  "shot_clock": 10,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 89 - DAL 82，第4节 9:30，进攻时间10秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#5范弗里特持球于左翼，准备发边线球）",
+ "formation": "offense: dead_ball_reset（边线发球前站位）；defense: man（双方球员一对一卡位站位，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，左翼持球，面向球场中央，准备发边线球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，站在罚球线内左侧，面对HOU#10防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，与DAL#21对位，位于油漆区左侧"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（应为#1阿门·汤普森误标？但画面中号码清晰为20，查表无HOU#20；实际为out_1：红白20号球员，位于高位肘区，背身侧向篮筐）"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为独行侠#31克莱伯？但表中无；查画面为#31，非标准名单，暂标DAL_31），位于三分线顶弧，双手叉腰观察"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右翼三分线外站立，未参与掩护"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（表中为芬尼-史密斯？但已离队；画面号码9清晰，暂标DAL_9），右底角站位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，从后场向中场移动，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU#30与DAL#9之间无紧逼",
+   "gravity_hint": "DAL#21加福德在篮下形成内线引力，吸引HOU双人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_5",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "HOU#5准备边线发球，双方在罚球线附近完成站位，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "quick screen for shooter",
+    "probability": 0.3
+   },
+   {
+    "option": "inbound to post",
+    "probability": 0.4
+   }
+  ],
+  "why": "边线球阶段，进攻方尚未启动战术，防守方保持人盯人站位，属死球重置阶段",
+  "counterfactual": "若HOU选择快速发给右翼#30，则可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

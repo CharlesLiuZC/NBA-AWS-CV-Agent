@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001341.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:09",
+  "shot_clock": 24,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 11，第一节 5:09；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球于右翼向弧顶推进）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶双人高位站位，防守方一对一盯防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双臂张开卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），右翼持球，面对HOU_28，准备突破或传球"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯（注：实际为HOU球员，此处应为误判；画面中该位置为DAL #2莱夫利，但号码模糊；保守标out_1）",
+   "note": "修正：该球员球衣为蓝深、背号模糊，疑似DAL #2莱夫利，但无法100%确认，故暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，背号不可辨，位于油漆区左侧，正从底线向篮下移动"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，左翼外线，面向弧顶，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于三分线顶弧，双手下垂退防姿态"
+  },
+  {
+   "id": "HOU_36",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#36斯玛特，位于左肘低位，面向持球人，手臂举起干扰"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35，黑灰条纹衫，位于罚球线内，举手示意"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右45度三分线外开阔，HOU_30与HOU_28形成弱侧空间点",
+   "gravity_hint": "DAL_13持球吸引HOU_36协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_28",
+   "HOU_36"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL在horns阵型下由#13马绍尔持球于右翼组织，HOU以申京+斯玛特进行高位延阻，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_10 screening for DAL_13",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_13",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起始阶段特征",
+  "counterfactual": "若HOU_28提前换防，则DAL_13可直接突分至左底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

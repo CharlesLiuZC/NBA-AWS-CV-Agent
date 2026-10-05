@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002270.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，无实时比分"
+ },
+ "possession": "HOU（白红球衣球员#1阿门·汤普森持球推进，面向右侧篮筐）",
+ "formation": "offense: motion；defense: man（三名HOU球员在左侧半场形成动态掩护/切入配合，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，持球于罚球线内一步，左脚前蹬，面对DAL防守者"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特（置信），位于左肘区，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），贴身防守HOU_1，双臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号球员（疑似#10贾巴里·史密斯），背身卡位于左低位，挡拆姿态"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（置信），右翼三分线外回撤，双手下垂观察"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_11尚未完全落位；左底角空缺",
+   "gravity_hint": "HOU_1持球吸引DAL_32与潜在协防者，形成局部2v2",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1持球于罚球线内，HOU_7从左肘切出，DAL_32紧贴，疑似即将发动挡拆或突分",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，但有队友切入+防守人贴身，符合挡拆发起前瞬态",
+  "counterfactual": "若HOU_7未切出而外弹，则转为持球单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

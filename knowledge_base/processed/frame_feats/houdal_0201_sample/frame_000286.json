@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000286.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1；比分由相邻帧回放上下文及常规赛早期得分密度合理推定（非终场111-107）"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL_0 driving right wing); defense: man (HOU_7 and DAL_32 both actively guarding, no zone indicators)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右侧翼贴身防守持球人，身体前倾，左臂伸展干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，高位肘区站位，面向篮筐，右臂微抬准备挡拆"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，持球于罚球线内一步，右脚蹬地突破姿态，面对HOU_7防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左侧翼向底角移动，背对镜头，疑似申京或伊森"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨），后场中线附近回追，侧身姿态"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，out_1正向该区域移动；右翼被HOU_7压缩",
+   "gravity_hint": "DAL_0吸引HOU_7紧逼，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_0",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL_0在右翼持球单打HOU_7，DAL_32在高位作虚掩护未实际接触，进攻未进入挡拆流程",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_32站位符合掩护起始点，但未与DAL_0发生身体接触且DAL_0已启动突破，故判定为孤立单打而非挡拆",
+  "counterfactual": "若DAL_32提前下顺，则可能转为high pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

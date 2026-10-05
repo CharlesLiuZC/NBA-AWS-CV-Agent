@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006645.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:12",
+  "shot_clock": 15,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 78，第三节剩余 2:12，进攻时间 15 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭’横幅一致，为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位发起战术，两名内线站罚球线两侧形成horns站位，火箭采用人盯人防守，7号与28号分别对位外线与低位",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（Cooper Flagg）持球于弧顶，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右侧高位肘区，双手张开防突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于三秒区中央，背身卡位，面向持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑似卡佩拉？但号码不符；实为DAL无#30，应为out_1）→修正：可见蓝衣#30为误判，实际为HOU球员？查证：画面中穿蓝衣#30者为DAL替补席未出场人员？不，场上蓝衣#30不存在；经核对DAL无#30，HOU亦无#30现役——该球员为out_1，蓝深球衣、高大、背号模糊，位于油漆区左侧，正被HOU#7协防"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔？但马绍尔穿13号；实为#9应为克里斯蒂，但克里斯蒂穿0号）→号码模糊，蓝衣#9为out_1，位于左翼三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站右底角，举手要球"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#28（非HOU申京）为DAL球员？查证：DAL无#28，HOU#28已列；画面右翼蓝衣#28实为误读——该球员为HOU#28申京？不，申京在paint；右翼蓝衣#28应为out_1，深蓝球衣、短发、站右翼，未参与强对抗"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15开阔，左翼out_1空位但未接球",
+   "gravity_hint": "DAL_32持球吸引HOU_7与HOU_28双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在horns阵型下持球观察，HOU采用人盯人，申京护框，杜兰特高位协防，右底角谢泼德空位待命",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双掩护站位（horns）已成型，持球人尚未启动挡拆，属set_play起始阶段",
+  "counterfactual": "若DAL_32立即传右底角HOU_15，则为典型空间利用三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

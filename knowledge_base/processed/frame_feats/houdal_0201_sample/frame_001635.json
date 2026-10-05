@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001635.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:42",
+  "shot_clock": 11,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 20，第1节剩余2:42，进攻时间11秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京在罚球线附近持球，正被DAL蓝衣2人包夹）",
+ "formation": "offense: horns；defense: switch_heavy（HOU双掩护站位，DAL采用强换防策略，2名防守者贴身轮转）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色主调+红色数字），位于罚球线右侧高位，双手持球，面对两名DAL防守者"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（蓝色主调+白色数字），左翼切入至禁区前沿，伸手干扰申京视线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（蓝色主调+白色数字），位于申京左侧低位，身体卡位形成弱侧协防支撑"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（白色主调+红色数字），站在弧顶三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文（蓝色主调+白色数字），右翼45度位置回撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（白色主调+红色数字），左底角三分线外站位，未被盯防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（蓝色主调+白色数字），后场中线附近准备接应传球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯），内线靠近篮下，背身顶防DAL中锋"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17与弧顶HOU_7形成双空间点，右侧被压缩",
+   "gravity_hint": "HOU_28申京持球吸引双人包夹，成为主要引力源",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在高位持球，弗拉格从弱侧上提作假掩护后切出，申京选择突破而非传球，遭遇双人围堵",
+  "alternatives": [
+   {
+    "option": "传弧顶杜兰特三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "回传底角伊森空位三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京被双人紧逼且无明显错位优势，但队友处于开放空间，战术本应优先转移球",
+  "counterfactual": "若申京提前0.3秒出球给弧顶杜兰特，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

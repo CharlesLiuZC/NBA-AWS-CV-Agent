@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001858.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:24",
+  "shot_clock": 16,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 22 HOU 23，1ST 1:24 16；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于右翼，向左路推进）",
+ "formation": "offense: horns；defense: man（DAL双人高位站位，HOU外线15/2号分别盯防，内线28号申京在罚球线附近协防）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白15号谢泼德，左翼站立观察，未接球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白2号伊森，右肘低位贴身盯防DAL 10号贾巴里·史密斯",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝13号马绍尔，右翼持球，左手运球，抬头观察"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝10号贾巴里·史密斯，右肘高位为13号做无球掩护，被HOU 2号紧贴",
+   "zone_raw": "right_elbow_high"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白28号申京，站在三秒区中央，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝2号莱夫利，中圈后撤，双手张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（疑似7号鲍威尔），左底角空切路线未完成"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_15与左底角out_1之间有开阔空间",
+   "gravity_hint": "DAL_10掩护吸引HOU_2贴身，形成局部2v1牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_10",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL 13号持球，10号上提作无球掩护，HOU 2号换防跟进，申京内线收缩，进攻尚未发起投篮或传球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "10号未真正挡拆，而是静态掩护站位，13号仍在观察，属PnR预备阶段",
+  "counterfactual": "若10号顺下而非站定，则转为标准PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

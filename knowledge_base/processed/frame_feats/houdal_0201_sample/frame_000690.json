@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000690.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:15，进攻时间24秒；画面为比赛实时直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL（DAL球员#32持球于罚球线附近准备发球）",
+ "formation": "offense: horns；defense: man；双方球员在三分线内呈对称站位，HOU四人弯腰防守姿态，DAL持球者居中，两侧各一掩护位预备",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站立于左翼，双手叉腰，未参与当前发球阵型"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球区左侧低位，弯腰屈膝，面向篮筐准备护框"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）右翼弯腰防守姿态，盯防DAL右侧球员"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于右肘高位，身体侧向，疑似为队友设掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在中圈顶弧持球，准备发球或组织"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左肘高位，面向持球者，准备接应",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站右底角，身体前倾，观察持球者动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（背号模糊）位于后场左侧，双手撑膝喘息"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_2与左翼HOU_7形成两端开阔空间",
+   "gravity_hint": "DAL_32持球吸引HOU三人视线但未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "比赛暂停后 DAL 在中圈顶发球，双方列阵准备下一回合",
+  "alternatives": [
+   {
+    "option": "horns set with screen for DAL_11",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球者站顶弧、两名队友分置双肘，符合horns起手式，但尚未启动挡拆",
+  "counterfactual": "若HOU提前换防，则DAL_11可能直接切入而非等待掩护"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

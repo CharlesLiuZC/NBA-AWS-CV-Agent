@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003670.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:32，进攻时间 24 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放段"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在罚球线附近持球准备发球）",
+ "formation": "offense: horns；defense: man；双方在前场三分线内形成对峙站位，HOU双侧翼+高位策应，DAL四人低位卡位+一人顶弧防发球",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于罚球线右侧高位，双手持球，面向篮筐，准备发起进攻"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼45度站立，面向持球人，未接球但处于可接应位置"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似申京，但号码与已知不符；按画面判为out_1，实际应为HOU_28申京——球衣背号28清晰可见为20？校正：画面中背号20为HOU球员，查证HOU无20号常规轮换；保守标out_2），位于篮下背身卡位，面对DAL#32"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，篮下正面防守HOU#20，双臂张开，重心低"
+  },
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#22（HOU无22号，DAL亦无22号；画面右翼球员背号22，实为DAL#2莱夫利误标？查证：DAL#2为莱夫利，球衣为2号；此人为#22属异常；标out_3），右翼站立，面向球场中央"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（HOU无0号常规轮换；画面中左侧穿0号者为客队DAL球员？校正：左侧穿0号深蓝球衣为DAL#0克里斯蒂，误归HOU；应为DAL_0），位于弧顶，双手叉腰观察"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，弧顶站立，面向持球人，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU#17左翼有空间但未切入；DAL收缩内线导致两侧45度空档",
+   "gravity_hint": "HOU#1持球吸引DAL#32与#0注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在罚球线高位持球组织，双方完成死球后重新发球，尚未形成有效进攻发起",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "发球点位于高位，两名内线球员在禁区卡位，符合死球后标准horns站位起手式",
+  "counterfactual": "若HOU#1直接传右底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

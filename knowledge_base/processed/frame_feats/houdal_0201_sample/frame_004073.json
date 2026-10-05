@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004073.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:39",
+  "shot_clock": 8,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 44，第二节剩余 2:39，进攻时间 8 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#2在弧顶持球推进，面向篮筐，队友向右侧翼移动）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位发起挡拆前奏，火箭外线两人贴身盯防，内线一人协防护框",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在三分线顶弧持球，左脚在前，准备启动突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站高位左侧肘区，面向持球人，双手张开防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在三秒区内背对镜头，双臂展开准备协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）在右侧低位弯腰做无球掩护姿态，面向申京方向"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（伊森？号码存疑；实际应为#17伊森但画面中为20号，按可见填HOU_20）在右翼45度空切路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在左翼三分线外横向移动，远离持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在后场左侧回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20与左翼DAL_13形成两侧拉空，油漆区略拥挤",
+   "gravity_hint": "DAL_2持球吸引HOU_10与HOU_28双重注意，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_2",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL_2在顶弧持球，DAL_21从右侧低位上提作无球掩护，HOU_10紧贴，HOU_28内线协防，尚未完成挡拆交球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人与低位队友呈经典高位-低位呼应结构，且防守人站位符合防挡拆预判",
+  "counterfactual": "若HOU_28提前换防，则可能形成错位单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

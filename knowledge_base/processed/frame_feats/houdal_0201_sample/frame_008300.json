@@ -1,0 +1,134 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008300.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:20",
+  "shot_clock": 6,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 88，第4节剩余6:20，进攻时间6秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织，双侧高位站位，火箭四人落位防守，1人退防补位",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），弧顶持球，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁），右翼45度空切路线中"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），右底角三分线外站位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），左肘高位协防，手臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#35（裁判误标？实际为HOU球员，但号码35未列于表；结合画面应为#12亚当斯或#28申京之一，穿红白+35号不可信→改out_1），内线卡位护框，面对DAL#31"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔实穿13号？但画面清晰为31号，疑为客队替补；按可见号码记DAL_31），低位背身卡位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼45度向罚球线移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "重复项已合并，此处删"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7与右翼DAL_16之间有开阔空间",
+   "gravity_hint": "DAL_32持球吸引HOU_17协防，形成局部2v1"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在弧顶持球，HOU_17协防，DAL_7右底角空位，DAL_16右翼切入，形成 horns 阵型下的多点选择",
+  "alternatives": [
+   {
+    "option": "DAL_32突分右底角DAL_7三分",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_32假投真传给DAL_16顺下",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU采用人盯人且弱侧收缩，右底角留出空间，DAL利用高位双掩护结构制造错位机会",
+  "counterfactual": "若HOU_7不外弹而提前协防弧顶，则DAL_32将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

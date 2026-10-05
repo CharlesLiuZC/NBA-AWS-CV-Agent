@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000912.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 16,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间16秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU在弧顶双人高位站位，DAL四人落位人盯人，一人倒地未参与防守）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，浅色短裤，持球于右侧高位肘区，面向篮筐，左脚前倾"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在右侧45度三分线外，双手叉腰观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于油漆区左侧，背身面对篮筐，防守者在其身前"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在三分线顶弧，双手张开，面向持球人"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#17（注：DAL无17号，应为误识；实际为#13马绍尔穿13号但画面中号码模糊，暂标out_1），位于左肘低位，贴身防守HOU_17"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员倒地于罚球线内，号码不可辨，疑似与HOU_28对抗后失衡"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左侧45度三分线外，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU_7处于空位；左侧因倒地球员略拥挤",
+   "gravity_hint": "HOU_28持球吸引两人注意（DAL_32顶防+DAL_out_1协防），形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU在horns阵型下由申京持球观察，队友站位拉开，倒地球员造成短暂混乱，尚未发起进攻动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_28",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破/传球，符合horns战术起始阶段特征",
+  "counterfactual": "若倒地球员未失位，HOU可更从容执行挡拆或转移"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,142 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000495.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:54",
+  "shot_clock": 7,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:54，进攻时间7秒；回放横幅标注为2026-02-01火箭vs独行侠全场回放，但本帧为实时比赛画面（非回放段），因有CCTV直播标识、实时裁判与观众反应"
+ },
+ "possession": "HOU（右翼#7持球准备发边线球）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场落位，HOU右侧发起边线球，DAL三人就近盯人，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在右翼边线外持球，面向球场，准备发球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）贴身防守HOU_7，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左底角，面向篮筐等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站高位肘区，背对HOU_10，疑似防挡拆"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在高位为HOU_28做无球掩护，面对DAL_2"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）从罚球线向篮下移动，被DAL_21（加福德）贴身防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）在三秒区顶申京，双手举起"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）位于弧顶后撤，观察边线球局势"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左翼45度移动，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17与左翼HOU_1开阔，DAL防线收缩中路",
+   "gravity_hint": "HOU_28（申京）吸引DAL_21+潜在协防，形成内线引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU边线球发球前站位，申京顺下吸引防守，伊森与阿门拉开空间，属死球后进攻组织起始阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若申京接球后与贾巴里挡拆）",
+    "probability": 0.4
+   }
+  ],
+  "why": "边线球尚未发出，进攻未启动，属死球重置阶段；球员站位符合常规边线球战术部署",
+  "counterfactual": "若HOU_7直接传给HOU_28顺下，则可能触发低位单打或分球三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

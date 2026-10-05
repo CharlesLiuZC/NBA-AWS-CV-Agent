@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005204.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": "unknown",
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - 56 DAL，比赛时间 9:21；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣28号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: low_post_set（28号申京低位持球，2号阿门·汤普森在左侧肘区掩护位）；defense: man（独行侠球员一对一贴防，21号加福德协防内线）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（深色短裤+白色上衣），背身持球于油漆区左侧，面对DAL_21防守"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣2号阿门·汤普森（白色上衣+粉色短裤），站左肘高位，为28号做无球掩护"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德（深蓝上衣+浅灰短裤），贴身防守HOU_28，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（深蓝上衣+浅灰短裤），右翼回撤，注视持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森？校正：实为1号阿门·汤普森已列，此为1号应为范弗里特？但画面中顶弧穿1号红白者为阿门·汤普森（号码清晰），故此处疑为重复；重新判读：顶弧站立者为HOU_10贾巴里·史密斯（白色上衣+红边，号码10可见），修正为out_1（因号码模糊）→ 改为：红白球衣顶弧球员号码不清，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣顶弧球员，号码模糊（疑似10号贾巴里·史密斯），面向篮下移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（深蓝上衣+浅灰短裤），左底角滑倒后起身，刚完成抢断/争球动作"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号克里斯蒂（深蓝上衣+浅灰短裤），右底角回追，身体前倾"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与顶弧开阔，HOU_10/out_1处无人紧逼",
+   "gravity_hint": "HOU_28低位持球吸引DAL_21+潜在协防，形成双人注意力焦点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10/out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身要球后转身试探，加福德贴身防守未失位，阿门·汤普森在肘区准备二次掩护",
+  "alternatives": [
+   {
+    "option": "HOU_28传球给顶弧out_1三分出手",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28强打转身勾手",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充裕（9:21），低位持球+掩护人就位，属典型阵地战低位单打起手",
+  "counterfactual": "若DAL_2放弃协防，则HOU_28可直接转身勾手，命中率提升"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

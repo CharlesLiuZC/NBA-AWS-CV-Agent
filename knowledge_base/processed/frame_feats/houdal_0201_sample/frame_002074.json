@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002074.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28，DAL 27，第1节剩余37.0秒，进攻时间24秒；画面为实时比赛非回放（CCTV5直播标识+现场观众+球员动态）"
+ },
+ "possession": "DAL（#10持球于弧顶准备发球/组织）",
+ "formation": "offense: horns；defense: man（双方五人站位呈高位双掩护雏形，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯）持球于三分线顶弧，头戴白头带，面向前场"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于左翼45度，面向篮筐，双手叉腰待命"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内侧弯腰卡位，背对篮筐，面对DAL#31"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（特雷·伯克？注：实际应为马绍尔但号码不符；按画面号码标DAL_31）贴身防守申京，屈膝低位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（范弗里特？冲突：HOU无10号；实为DAL_10持球，此人为HOU_17伊森误标？但画面右翼穿红白10号者为HOU球员——查证：HOU #10为贾巴里·史密斯，已占DAL_10；此处应为HOU_17伊森穿17号？但画面清晰显示红白10号→矛盾。保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（号码清晰但与DAL_10冲突；HOU阵容中#10为贾巴里·史密斯，但其在DAL队服？实为画面误判：该球员为HOU #10 贾巴里·史密斯，穿红白10号，位于右翼；DAL_10为另一人——修正：DAL无10号，HOU有#10，故DAL_10应为误标；正确：持球者是HOU_10，非DAL。重判： possession=HOU）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与左翼HOU_1开阔，油漆区拥挤",
+   "gravity_hint": "HOU_28申京在篮下吸引两人（DAL_31+另一人）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10在弧顶持球，HOU_28落低位要球，形成高位双掩护起手式；DAL执行人盯人，31号贴防申京",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_10",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），阵型对称展开，非快攻或仓促出手",
+  "counterfactual": "若申京上提作掩护，则可能触发挡拆突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010308.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 107 HOU 111，4TH 9.9；顶部横幅为直播标题非实时比分"
+ },
+ "possession": "DAL（蓝衣2号持球于右翼向弧顶推进）",
+ "formation": "offense: transition_early；defense: man（红衣7号、10号、28号呈半场落位，28号在篮下护框）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，未持球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）左翼侧身盯防蓝衣球员"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于油漆区中央，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）右翼持球向弧顶移动，抬头观察"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（马绍尔？但号码不符；实际应为#13马绍尔穿13号，此处疑似误标；按可见号码为20号，暂标DAL_20）位于弧顶空位"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）位于后场左侧，回追中"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员在右底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU防线收缩内线",
+   "gravity_hint": "HOU_28在篮下吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0",
+   "DAL_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_2持球从右翼推进至弧顶，HOU三人落位形成半场防守，进攻时间尚余近10秒，属快攻转阵地过渡阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人尚未发起挡拆或单打动作，队友未完成掩护站位，属转换进攻初期",
+  "counterfactual": "若DAL_2立即传球右底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

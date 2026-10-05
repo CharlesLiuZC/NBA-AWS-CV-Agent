@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005448.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 24,
+  "score": "HOU 66-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 66 - DAL 57，第3节 8:55，24秒进攻时限；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "DAL（蓝衣球员#25在弧顶持球，面向篮筐，队友掩护站位，推进方向指向右侧）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #25 at top, HOU #28 near right elbow, DAL #13 and #25 setting screen, HOU defenders in close man-to-man)",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在弧顶持球，身体微屈，左脚前探，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "unknown",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右肘区贴身防守DAL #25，双臂张开，重心压低",
+   "zone_raw": "right_elbow"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在左肘区为#25做无球掩护，背对HOU防守人",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在罚球线内侧卡位，面向篮筐，准备抢板或接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左翼三分线外移动，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右底角空位站定，手已抬起准备接球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯）在后场左侧回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL #32开阔，左翼HOU #1亦有空间",
+   "gravity_hint": "DAL #25持球吸引HOU #28贴身+另一HOU后卫协防倾向明显",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL #25在弧顶持球，#13为其做高位掩护，HOU #28挤过掩护紧贴，形成标准horns pick-and-roll起手式",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者站位与持球人距离符合挡拆启动特征，且防守人采取挤过策略而非换防，确认为挡拆",
+  "counterfactual": "若HOU选择换防，则#28将对位#13，#1可能被迫收缩协防，释放右底角空间更大"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

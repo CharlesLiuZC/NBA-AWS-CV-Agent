@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001000.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无可见记分牌；横幅为CBA预告，非本场比分；NBA直播标题仅显示‘独行侠—火箭’，未提供实时分数"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man — DAL #13 (马绍尔) 持球于弧顶，HOU #17、#1、#7 三人呈Horns站位防守，DAL #7 鲍威尔与HOU #12亚当斯在罚球线两侧对位卡位",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）持球于三分线外弧顶，面向篮筐，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）位于左肘高位，双臂张开贴防DAL #13"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）站左翼45度，面向内线观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站右翼，背身面对DAL #7鲍威尔，双手张开准备抢板"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣7号（鲍威尔）在右肘低位与HOU #7对抗卡位，重心压低"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣12号（亚当斯）在三秒区中央，双臂展开封堵篮下"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德）坐于替补席前排，非场上球员，但画面可见；按规则应排除；修正：实际场上可见第7人是DAL #2（莱夫利）在右侧底线附近弯腰准备协防，但号码模糊→out_1"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #7与DAL #7缠斗，左翼HOU #1空位开阔；油漆区拥挤",
+   "gravity_hint": "HOU #12亚当斯在篮下形成强引力，吸引DAL #21（画面中坐席者非场上）注意力，但当前场上无双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_12"
+  ],
+  "actual_action": "DAL #13在Horns阵型下持球观察，HOU以1-4落位进行人盯人防守，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_12 screening for DAL_13",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on DAL_13",
+    "probability": 0.6
+   }
+  ],
+  "why": "HOU #12站位偏弱侧且未移动，DAL #13未呼叫掩护，更倾向单打试探",
+  "counterfactual": "若HOU #17提前绕前，则DAL #13可能转向右路启动突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

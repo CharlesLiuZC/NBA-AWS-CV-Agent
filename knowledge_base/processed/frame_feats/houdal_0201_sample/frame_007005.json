@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007005.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:54.3",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余54.3秒，进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#20持球于右侧肘区，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在罚球线附近形成双人高位站位，独行侠外线收缩防突破，内线两人协防护框",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（申京），位于右侧高位肘区，双手持球，面朝篮筐，无明显防守贴身"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（马绍尔），位于油漆区左侧，面向HOU_20，双臂张开施压"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），位于左侧高位肘区，背身站位，观察持球人"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（莱夫利），位于篮下中央，屈膝准备封盖，盯防HOU_20方向"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4（非球员），位于中圈弧顶，背对镜头，不计入球员列表；修正：实际可见球员含HOU_20、HOU_30、DAL_3、DAL_9、DAL_1（深蓝#1？模糊），但#1不可靠→改列out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#11欧文），位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，短发黑人），位于左底角三分线外，静止等待"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼有开阔空间，HOU_20可分球",
+   "gravity_hint": "HOU_20持球吸引DAL_3与DAL_9双人注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在右侧高位持球，DAL采用人盯人+内线协防，形成 horns 阵型下的半场组织阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_20",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合 horns 定义；防守方无换防迹象，非挡拆触发",
+  "counterfactual": "若HOU_30提前下顺，则可能转为低位挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

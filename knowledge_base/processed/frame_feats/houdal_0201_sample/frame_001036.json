@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001036.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:55",
+  "shot_clock": "9",
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余6:55，进攻时间9秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣28号申京空中持球准备上篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: man（多人贴身盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京腾空持球上篮，位于罚球线内一步，正对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格起跳封盖，位于申京右侧，手臂伸展"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森位于左肘区，面向篮下"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森在后场中线附近回追"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1（疑似马绍尔13号误标？但画面可见号码为1，按图判为out_1更稳妥；此处依规则：认不出→out_1）位于左低位协防，实际应为out_1；修正：id='out_1', desc='蓝深球衣号码模糊（疑似1或13），左低位协防'"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣号码模糊（疑似1或13），左低位协防申京"
+  },
+  {
+   "id": "official_81",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#81位于罚球线弧顶，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_17尚未到位形成空间点",
+   "gravity_hint": "HOU_28吸走两人防守（DAL_32+out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京接球后快速推进至篮下，面对弗拉格与另一防守人双人包夹强行上篮",
+  "alternatives": [
+   {
+    "option": "传球右翼空位队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京启动快攻，防守未落位，但选择强攻而非分球导致高对抗出手",
+  "counterfactual": "若申京提前分球右翼，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

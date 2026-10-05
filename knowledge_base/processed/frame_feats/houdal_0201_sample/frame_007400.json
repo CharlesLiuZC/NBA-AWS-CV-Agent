@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007400.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:24",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 10:24，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#28持球突破向篮下，推进方向朝左翼→油漆区）",
+ "formation": "offense: transition_early；defense: man with drop coverage on paint（HOU持球人突入，DAL两名内线后撤护框，外线紧贴无球人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京持球强突，左脚蹬地起速，身体前倾，面对DAL#32与#2协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格从右侧补防，双臂张开封堵上篮路线，位置在申京右前方"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利蹲位卡位，双手举高准备封盖，位于篮下正中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在左翼三分线外空切后回撤，未被盯防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔从后场回追，位于弧顶偏右，尚未到位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森站右底角，面向球场，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（疑似#25华盛顿）在左肘低位卡申京身位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#1开阔，左翼HOU#10短暂空位但未接球",
+   "gravity_hint": "HOU#28吸走DAL#32与#2两人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28持球从右路突破，DAL#32绕前延误+DAL#2下沉护框形成双人夹击，进攻受阻未出手",
+  "alternatives": [
+   {
+    "option": "HOU#28分球右底角HOU#1三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU#28对抗上篮造犯规",
+    "probability": 0.45
+   }
+  ],
+  "why": "申京启动时右翼有空间点且防守重心压向中路，符合挡拆后分球逻辑；但其选择强突导致被双人围堵",
+  "counterfactual": "若HOU#10提前外弹至左翼45度，申京可出球形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

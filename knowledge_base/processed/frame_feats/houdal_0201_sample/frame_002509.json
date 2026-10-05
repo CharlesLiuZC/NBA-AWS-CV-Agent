@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002509.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:24",
+  "shot_clock": 8,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 28 HOU 31，2ND 11:24 8（秒表），与顶部CCTV直播横幅‘独行侠—火箭’一致；非终场比分"
+ },
+ "possession": "HOU（白球衣球员#30持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU #30在弧顶持球，#28申京在罚球线附近高位策应，#10贾巴里·史密斯在左翼，DAL #21加福德与#32弗拉格分别对位；防守方呈人盯人站位，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉（置信），白色短裤，持球于三分线内一步弧顶，面向篮筐准备组织"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信），位于罚球线右侧高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（置信），左翼45度三分线外，未被紧贴"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德（置信），低位卡位申京，双臂张开施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），站在篮下三秒区边缘，注视持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（置信），右翼三分线外回撤，面向进攻方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），右底角三分线外，背身面向球场"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨），后场中线附近向己方半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU #10与out_1形成弱侧牵制点",
+   "gravity_hint": "HOU #28申京在高位吸引DAL #21加福德贴身防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #30持球于弧顶发起horns战术，#28申京高位策应，#10贾巴里·史密斯外弹至左翼，DAL人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_30",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on HOU_30",
+    "probability": 0.2
+   }
+  ],
+  "why": "弧顶双人高位站位+持球人未启动突破，符合horns经典起手式；防守人未协防说明尚未触发挡拆",
+  "counterfactual": "若HOU #28提前下顺，则可能转为high pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

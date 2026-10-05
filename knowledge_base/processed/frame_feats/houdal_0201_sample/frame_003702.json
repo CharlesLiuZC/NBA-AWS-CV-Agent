@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003702.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 46 - DAL 41，第二节剩余 4:32，进攻时间 24 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "DAL（蓝衣球员#5持球于弧顶，准备发球；红衣#28申京在罚球线附近防守）",
+ "formation": "offense: horns；defense: man；双方在罚球区两侧站位呈Horns阵型，独行侠双人高位掩护准备启动，火箭采用人盯人防守",
+ "players": [
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#5（鲍威尔），弧顶持球，面向篮筐，双手持球准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），罚球线右侧高位，屈膝防守鲍威尔，手臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），站在篮下左侧，背身卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔？但号码冲突；实为#7应为鲍威尔，此处疑为#13马绍尔误认；保守标out_2），罚球线左下方弯腰准备切入"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（贾巴里·史密斯），左翼三分线外回撤，头转向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），右翼三分线外站立，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右底角三分线外站定，手举准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7与左翼HOU_0形成两侧开阔空间",
+   "gravity_hint": "DAL_5持球吸引HOU_28贴身防守，未明显吸走双人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_5",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_0"
+  ],
+  "gravity_creator": [
+   "DAL_5"
+  ],
+  "actual_action": "比赛暂停后重新发球阶段，DAL在前场边线发球，双方进入阵地战初始站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人尚未启动，无掩护动作，裁判站立于篮下侧方，符合死球后发球重置特征",
+  "counterfactual": "若DAL_5直接传右底角HOU_7，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

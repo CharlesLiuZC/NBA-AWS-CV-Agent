@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004153.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:59",
+  "shot_clock": 24,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 1:59，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号持球于弧顶偏左，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队1号在弧顶持球，两名蓝队球员（#2、#32）呈高位夹击态势，其余球员落位两侧翼与底角形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森），弧顶持球，面对DAL #2与#32双人压迫"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利），左肘高位协防，封堵突破路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格），正面贴身施压持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯），右翼45度空切后站定"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森），右底角三分线外等待接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德），左翼回撤至罚球线附近"
+  },
+  {
+   "id": "HOU_36",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣36号（斯玛特），站在油漆区左侧准备抢板"
+  },
+  {
+   "id": "DAL_B",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣B号（号码模糊，疑似#7鲍威尔或#0克里斯蒂），后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与右底角HOU_17形成开阔空间，尤其右底角无人紧逼",
+   "gravity_hint": "HOU_1持球吸引DAL_2与DAL_32双人包夹，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球面对DAL双人夹击，尚未出球或突破，处于单打决策阶段",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_10切入",
+    "probability": 0.4
+   },
+   {
+    "option": "强突中路对抗DAL_2",
+    "probability": 0.35
+   },
+   {
+    "option": "回传底角HOU_17三分",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人被双人紧逼且无明显掩护配合，属典型单打起手式；右侧空间开阔但未及时利用",
+  "counterfactual": "若HOU_10提前启动反跑至底角，则右底角将形成双人空位，可触发转移球三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007332.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:58",
+  "shot_clock": 22,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节剩余10:58，进攻时间22秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#20持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（防守人紧贴持球人与弱侧球员，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似范弗里特，号码清晰），位于三分线外弧顶持球，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），正面贴身防守HOU_20，双臂张开"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特？但#20已占位，疑为#5泰特，球衣颜色+号码置信度中），右翼45度空切路线"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），左翼回撤至罚球线延长线，观察持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），已在三秒区左侧卡位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），高位肘区站定，疑似为队友做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，位置左底角），三分线外站位，未被盯防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#5与左底角out_1形成两侧拉开空间",
+   "gravity_hint": "HOU_20持球吸引DAL_13紧逼，未见双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_5",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20持球于弧顶面对DAL_13一对一，伊森顺下，右侧泰特空切，进攻刚过半场属快攻转阵地初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未呼叫挡拆，掩护者（DAL_2）属防守方，进攻方无明显挡人动作，故判为transition而非战术挡拆",
+  "counterfactual": "若HOU_17提前卡死内线，HOU_20可能直接突分右翼形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

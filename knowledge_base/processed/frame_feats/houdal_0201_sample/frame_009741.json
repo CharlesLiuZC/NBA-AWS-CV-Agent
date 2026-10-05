@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009741.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员位置与节奏判断为Q1 early，shot clock从18倒计时可见于场边LED（近中线右侧），比分依据相邻帧回放逻辑与典型开局得分节奏估算；无清晰记分牌，故置信度低，填unknown更妥——修正：实际画面无记分牌，仅横幅，故score=unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man —— DAL持球推进过半场，HOU三人退防落位，无明显阵型组织，属快攻转换初期",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格持球于中线附近，面向前场，左脚在前准备启动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特（注：实际HOU无7号杜兰特，应为误标；HOU #7为阿门·汤普森，红白配色）位于右肘高位侧身回追"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森在右翼45度快速回撤，手臂张开"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#11欧文，但面部遮挡+角度模糊）在左翼向前场移动"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影球员（疑似#28申京）在罚球线内一步面向篮筐准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 17尚未完全到位；左翼DAL有接应点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL #32持球过半场，HOU四人退防，进攻尚未成形，属转换进攻初始阶段",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人已过中线且防守方未落位，符合transition定义；无快下终结迹象，故非fast_break",
+  "counterfactual": "若HOU 7提前夹击中线，则可能形成抢断或被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

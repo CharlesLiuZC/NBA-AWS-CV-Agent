@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009179.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:40",
+  "shot_clock": "17",
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 95 - HOU 103，第4节 3:40，剩余进攻时间17秒；左上角CCTV5台标与‘体育’字样为直播标识，非回放横幅"
+ },
+ "possession": "HOU（红白球衣32号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护站位，DAL球员一对一盯防，无明显换防或联防迹象）",
+ "players": [
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣32号（实为HOU球员？但号码表中HOU无32号；视觉上为红白配色、32号，疑似误标；结合DAL号码表，32号为弗拉格→应为DAL_32，此处按视觉+号码判为DAL_32；修正：该球员穿蓝深球衣，32号，属DAL）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），位于罚球线右侧高位持球，面对HOU两名防守者"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯），在篮下与DAL 21号（加福德）对抗卡位"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德），内线与HOU 10号争抢位置"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京），位于左侧45度三分线外，未参与当前攻防核心"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文），站在右侧翼，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森），在弧顶协防DAL 32号"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号（鲍威尔），站右底角空位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左底线后场退防球员"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_7开阔，但未被利用；左翼HOU_28空位但远离球",
+   "gravity_hint": "DAL_32吸走HOU两人包夹（1号+另一名未编号红衣）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号在高位持球面对HOU双人紧逼，尚未出球或投篮，处于单打决策阶段",
+  "alternatives": [
+   {
+    "option": "传球右底角DAL_7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至HOU_10身后顺下",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人被双人贴身，无直接出手空间，但弱侧有空位射手，战术选择受限于防守压迫",
+  "counterfactual": "若HOU不包夹32号，则其可直接中距离出手或突入"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

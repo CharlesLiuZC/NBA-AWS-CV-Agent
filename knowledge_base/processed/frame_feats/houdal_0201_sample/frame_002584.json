@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002584.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:47",
+  "shot_clock": 8,
+  "score": "HOU 33-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 30，第二节 10:47，进攻时间 8 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣2号持球突破，向篮下推进）",
+ "formation": "offense: motion；defense: man；白队2号持球切入，蓝队2号（莱夫利）协防内线，其余球员呈人盯人站位，无明显挡拆发起",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（贾巴里·史密斯）持球强突篮下，身体前倾，左脚在前，对抗蓝队防守者"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）贴身封堵HOU_2，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）站右翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）站高位肘区，侧身观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于左底角，背对篮筐，手臂微举示意"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格）回撤至弧顶，双手下垂，未参与当前防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）从弱侧低位向罚球线移动，准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣11号（欧文）站右底角，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15与右底角DAL_11之间有开阔空间",
+   "gravity_hint": "HOU_2持球突破吸引DAL_2与潜在协防者，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2持球从右侧45度突破至罚球线内一步，面对DAL_2贴身防守强行出手中距离",
+  "alternatives": [
+   {
+    "option": "HOU_2分球给右翼HOU_15空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_2回传HOU_28低位要球",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人已深入三秒区且无明显掩护配合，防守人一对一紧贴，属典型单打场景",
+  "counterfactual": "若HOU_7提前上提至高位作假掩护，可能制造DAL_2换防错位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

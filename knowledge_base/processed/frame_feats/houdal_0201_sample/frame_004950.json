@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004950.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；横幅仅显示‘NBA常规赛 独行侠—火箭 直播’，未提供实时比分与时间"
+ },
+ "possession": "DAL（蓝衣球员持球推进，面向HOU篮筐方向）",
+ "formation": "offense: isolation；defense: man（持球人被红衣高个球员一对一紧逼，其余球员呈分散站位，无明显掩护或协防结构）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），持球于罚球线内一步左侧，身体前倾突破姿态，右脚在前"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），正面贴身防守DAL_32，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于左肘低位，背对镜头，左臂微抬似准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣模糊身影，位于左翼三分线外，动态模糊，疑似马绍尔或克里斯蒂"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影，位于后场左侧边线附近，号码不可辨，疑似范弗里特或泰特"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无DAL球员占据；HOU内线收缩致左翼稍拥挤|unknown",
+   "gravity_hint": "HOU_7单人强压持球人，未见双人包夹，gravity集中在paint|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_32在罚球线内左侧持球面对HOU_7一对一防守，做试探步准备突破或中距离出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位，防守人未换防/协防，属典型单打场景",
+  "counterfactual": "若HOU_28提前上提协防，则可能形成double team迫使传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001266.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未显示；回放横幅仅标‘NBA常规赛 独行侠—火箭 直播’，无实时比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球起跳准备投篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: man（白衫球员贴身防守持球人，其余白衫球员卡位/退防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在罚球线内持球起跳投篮，身体前倾，双手举球过头"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京）位于篮下正前方，双臂张开试图封盖"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯）站高位肘区，面向持球人，未贴身"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，位于左侧45度翼侧，屈膝准备接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣球员滑倒在地于左底角，右手撑地，头朝篮筐方向"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣球员位于右侧翼侧，背对镜头奔跑回防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，但持球人被紧逼；左底角倒地球员未形成空间点",
+   "gravity_hint": "DAL_32吸走HOU_28与HOU_10部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在罚球线内持球强突后急停跳投，HOU_28正面封盖干扰",
+  "alternatives": [
+   {
+    "option": "pass_to_left_wing队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未做假动作或传球选择，直接出手，属单打终结",
+  "counterfactual": "若HOU_10提前协防，则可能形成双人夹击迫使失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

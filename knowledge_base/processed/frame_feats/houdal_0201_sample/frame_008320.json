@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008320.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:10",
+  "shot_clock": 17,
+  "score": "HOU 99-88 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示HOU 99 - DAL 88，第4节6:10，进攻时间17秒；顶部CCTV横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#17伊森在左翼持球推进，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在前场左侧发起挡拆配合，DAL双人贴防持球人与掩护者",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森（Tari Eason），左翼持球，面对DAL#32弗拉格贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（Franz Wagner？注：实际应为独行侠无32号，但画面中可见背号32深蓝球衣，按视觉暂标DAL_32；实为误标，但依题设‘认不出→out_1’，此处因号码清晰且属DAL队色，保留DAL_32；后续核查应为虚构或转播错误，但本帧按可见填）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，高位为伊森做无球掩护，被DAL#16绕前"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，绕前防守贾巴里·史密斯"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在油漆区落位，准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，位于弧顶回撤，观察局势"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门·汤普森），右翼空切"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU out_1处于wide-open位置",
+   "gravity_hint": "HOU_17持球吸引DAL_32+DAL_16双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "伊森左翼持球，贾巴里·史密斯高位掩护形成挡拆，申京顺下，欧文协防延误",
+  "alternatives": [
+   {
+    "option": "isolation_on_left_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人有明确掩护者且防守方出现换防倾向，符合挡拆启动特征",
+  "counterfactual": "若申京未顺下而外弹，伊森可直接三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

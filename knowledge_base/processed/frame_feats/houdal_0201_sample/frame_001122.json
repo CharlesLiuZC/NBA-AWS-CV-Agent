@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001122.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:12",
+  "shot_clock": 24,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11, DAL 8，第一节 6:12，24秒进攻时限；回放横幅‘独行侠—火箭’为赛事标题，非终场比分"
+ },
+ "possession": "DAL（32号弗拉格持球于左翼低位，面向篮筐，准备突破或分球）",
+ "formation": "offense: low_post_set；defense: man（DAL 32在左低位持球，DAL 1（阿门·汤普森？但球衣深蓝+白边疑似DAL 13马绍尔）协防内线，HOU 28申京护框站位，其余球员呈人盯人站位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，背身靠左低位持球，面对HOU 28申京防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京，红白配色，站罚球线内一步护框，正对DAL 32"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），位于左肘高位，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特（红白配色，号码可见），右翼回撤至三分线外"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣、号码模糊者（疑似11号欧文），位于弧顶，面向左侧持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣、号码不可辨（疑似10号贾巴里·史密斯），左底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU 7与HOU_out_1未被紧逼",
+   "gravity_hint": "DAL 32吸引HOU 28贴身防守，形成单点引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32在左低位持球观察，HOU 28沉退护框，尚未发起进攻动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若DAL 13下掩护）",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人在低位且无明显掩护启动迹象，防守人一对一贴防，属阵地战低位单打前奏",
+  "counterfactual": "若DAL 13快速下顺，则转为挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

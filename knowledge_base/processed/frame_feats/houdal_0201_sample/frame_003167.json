@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003167.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:18",
+  "shot_clock": 17,
+  "score": "HOU 37-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 39 - HOU 37，第二节 7:18，进攻时间 17 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号持球于右翼三分线外，面向篮筐准备突破或传球）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#28申京与#1阿门·汤普森），#10贾巴里·史密斯右翼持球，#17伊森左底角，#7杜兰特中线附近无球跑动；DAL四人贴身盯防，#32弗拉格对位#10，#13马绍尔对位#28，#11欧文协防弧顶",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣10号（贾巴里·史密斯）右翼持球，面对DAL #32弗拉格贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京）高位肘区接应，DAL #13马绍尔贴防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森）在罚球线内侧卡位，背对篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于弧顶偏左，向右侧移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）主防HOU #10，身体前倾施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）对位HOU #28申京，手举干扰"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）位于弧顶偏右，观察持球人动向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）左底角回撤，未参与当前攻防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号（伊森）左底角空位等待，无人紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17开阔，右翼HOU_10被紧逼",
+   "gravity_hint": "HOU_28申京高位吸引DAL双人注意（#13+潜在协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU执行Horns阵型，#10右翼持球试探，#28高位策应，#17左底角拉开空间，DAL采用人盯人并局部协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (HOU_28 screen for HOU_10)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (HOU_10单打)",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合Horns战术起手式；无明显掩护动作但申京位置利于挡拆发起",
+  "counterfactual": "若HOU_17提前上提至45度，则右翼空间压缩，可能迫使HOU_10提前出球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

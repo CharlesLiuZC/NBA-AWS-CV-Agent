@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002785.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:22",
+  "shot_clock": 19,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:22，进攻时间 19 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#1与#28），蓝队四人落位半场人盯人，一人退守底线",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶右侧持球，身体微前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位站位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼45度三分线外站位，未被紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘低位卡位申京，手臂张开施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼回撤至三分线内，注视持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下站位，双手举起准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，右底角三分线外空位站位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与右翼开阔，HOU_7与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28申京在肘区吸引DAL_32贴身防守，构成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1在弧顶持球观察，申京高位策应，杜兰特与底角球员拉开空间，准备突破或分球三分",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至申京顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1直接干拔三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（19秒），阵型为标准horns，持球人视野开阔且无强对抗压力",
+  "counterfactual": "若DAL收缩内线，则HOU_7或out_1将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

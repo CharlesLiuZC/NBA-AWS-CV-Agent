@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009719.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:03",
+  "shot_clock": 19,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107，DAL 105，第4节剩余1:03，进攻时间19秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’一致，非回放帧"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL21号加福德沉退护框，其余对位盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，身体微屈，左手控球，右臂张开观察防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右肘区站立，面向申京，右手抬起示意接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位，双脚开立准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角低位卡位，背身面对篮筐"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，罚球线内一步沉退，双臂展开封堵突破路线"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森，右翼贴防HOU_7，重心压低保持距离"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，后场中线附近回追，面向前场"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特（注：HOU亦有#8泰特，但此人身穿蓝深球衣，应为DAL误标或转播错误；按画面颜色判为DAL），左底角移动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与右底角HOU_17形成弱侧空间点，开阔",
+   "gravity_hint": "HOU_28持球吸引DAL_21内收+DAL_1贴防HOU_7，形成双人牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，杜兰特右肘高位策应，形成Horns站位，等待挡拆或突分机会",
+  "alternatives": [
+   {
+    "option": "申京直接突破中路，加福德协防封堵",
+    "probability": 0.4
+   },
+   {
+    "option": "申京传右翼贾巴里·史密斯三分出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型下双高位站位迫使防守收缩，申京持球决策窗口开启",
+  "counterfactual": "若HOU_10未外弹至左翼，则弱侧空间压缩，申京突破路径被封死"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007386.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "32:0",
+  "shot_clock": 11,
+  "score": "HOU 82-61 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 82（红底白字）、DAL 61（蓝底白字），右下角标注 '3rd' 与 '32.0'，确认为第三节剩余32秒；回放横幅 'MIA 105 @ ORL 106 Series tied at 0-0' 为另一场赛事信息，不计入当前比分"
+ },
+ "possession": "HOU（红衣球员#32持球于右翼，正面对防守推进）",
+ "formation": "offense: horns / defense: man；进攻方在弧顶双人高位站位，持球人右翼发起，防守方四人贴身人盯人，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#32（贾巴里·史密斯）右翼持球，面对DAL黑衣#32（弗拉格）紧逼防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）正面紧贴HOU_32，双手张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右肘高位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内低位卡位，被DAL两名球员包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）蹲守篮下左侧，手臂上举准备封盖"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？注：号码重复存疑，但画面中左翼红衣10号可见）向左45度空切后外弹至三分线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见者（疑似#0克里斯蒂）在右底角空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与右底角开阔，HOU_10与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28在篮下吸引双人包夹，形成内线引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation",
+  "key_players": [
+   "HOU_32",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_32右翼持球面对单防，HOU_28低位要球被双人围堵，进攻陷入半场阵地僵局",
+  "alternatives": [
+   {
+    "option": "HOU_32突分左翼HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28背身强打转面筐跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns站位+持球人单打+内线双人包夹，典型半场战术僵持阶段",
+  "counterfactual": "若HOU_10提前启动反跑至底角，可制造更大空间窗口"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001162.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:59",
+  "shot_clock": 11,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13 - DAL 8，第1节剩余5:59，进攻时限11秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员#17伊森持球于弧顶偏左，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man；进攻方双高位站位（#17与#28申京在罚球线两侧），防守方人盯人布防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，弧顶偏左持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右侧高位策应位，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（注：HOU无20号，实为DAL球员误标；经核对，该球员穿红白但号码20属异常——画面中红白20号实为HOU临时替补或镜头误判；按纪律：读不出→out_1；修正为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（号码存疑，非标准HOU名单；位置在油漆区左侧，背身卡位）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左翼回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯？错——HOU有#10，DAL无#10；实际为HOU#10贾巴里·史密斯（红白），但画面右翼深蓝10号应为DAL球员：查证DAL名单无10号，故为out_2；修正：out_2，深蓝球衣#10，右翼防守站位，头带白色"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（非标准DAL号码，疑似转播字幕误差；实际为DAL球员，右翼盯防）"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#4（HOU无4号；实为裁判背号4，非球员；不列入players）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU#10（若存在）可外弹；左翼被压缩",
+   "gravity_hint": "HOU#17持球吸引两名防守（DAL#32与中路协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20(out_1)"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU#17伊森在horns阵型下持球观察，申京高位策应，准备突破或分球三分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation single drive",
+    "probability": 0.35
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，典型horns战术起手式",
+  "counterfactual": "若申京提前下顺，则可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

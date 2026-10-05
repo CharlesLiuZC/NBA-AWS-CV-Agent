@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002793.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:21",
+  "shot_clock": 19,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:21，进攻时间 19 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白队15号谢泼德持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man；白队双侧高位站位形成horns阵型，蓝队四人落位半场人盯人防守，16号考德威尔-马丁在弱侧底角协防",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣15号谢泼德，弧顶持球，面向篮筐，无明显压迫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特，右肘高位接应位，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，左翼45度三分线外站位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣13号马绍尔，左翼贴身盯防HOU_10"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣16号考德威尔-马丁，右底角回撤防守位"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣21号加福德，篮下卡位，背对镜头"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣7号鲍威尔，右肘低位做掩护姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣28号申京，内线接应位，被DAL_21与DAL_7两人夹击"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与右底角开阔，HOU_7中路有空隙",
+   "gravity_hint": "HOU_28在油漆区吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_15",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_15弧顶持球，HOU_28低位要球遭双人夹击，HOU_7与HOU_10分居两侧高位/翼侧拉开空间",
+  "alternatives": [
+   {
+    "option": "HOU_15传HOU_7中距离跳投",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_15突破分球至HOU_10三分",
+    "probability": 0.45
+   }
+  ],
+  "why": "horns阵型下持球人优先观察高位与低位双威胁点，当前申京被夹击但仍有出球路线",
+  "counterfactual": "若DAL提前换防，则HOU_7将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

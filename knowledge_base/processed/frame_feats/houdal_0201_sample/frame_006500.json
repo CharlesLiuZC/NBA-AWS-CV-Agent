@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006500.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:25",
+  "shot_clock": 13,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 73 - HOU 82，第3节剩余3:25，进攻时间13秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（白红球衣球员#5范弗里特在左翼持球推进，面向右侧半场）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位（#7与#28），DAL四人落位半场人盯人，#9（DAL）在罚球线附近协防",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#5范弗里特，左翼持球，面向中路，无紧逼防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，右肘高位站位，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#28申京，低位背身卡位，被DAL #32与#9两人夹击"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔实穿13号？但画面号码清晰为9），肘区协防申京，身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，内线贴身申京，右手举高干扰"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#6（非标准号码表，疑似误标；实际为#13马绍尔但号码模糊，暂标out_1；但画面可见深蓝#6背影，位置顶弧，暂保留DAL_6）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号球员（疑似#10贾巴里·史密斯），右翼空位等待传球"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU out_1开阔，左底角空虚",
+   "gravity_hint": "HOU_28申京吸走DAL #9与#32双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_5",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "范弗里特左翼持球，申京低位要球形成挡拆雏形，弗拉格与马绍尔（#9）双人夹击申京，进攻未出手",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_5",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass right wing for three",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京站位与范弗里特间距符合PnR起手位，且DAL双人收缩验证其为战术重心",
+  "counterfactual": "若申京不卡位而顺下，范弗里特可直塞形成上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

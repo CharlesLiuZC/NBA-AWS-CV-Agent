@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007430.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:09",
+  "shot_clock": 24,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN 字幕：DAL 82 HOU 89，4TH 10:09 24；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球突破篮下，进攻方向朝左篮筐）",
+ "formation": "offense: low_post_set（20号低位强打，28号在罚球线附近策应）；defense: drop（蓝衣12号与9号内线收缩护框，外线放空）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯）背身持球强突篮下，被蓝衣防守者贴身干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线高位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#12（亚当斯）在篮下封堵，双臂张开防守20号上篮"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔）从弱侧补防至三秒区边缘，协助协防"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站右翼45度，空位等待传球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）位于左底角回撤，未参与当前防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣号码模糊（疑似#11欧文）在弧顶移动，身影部分遮挡"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼谢泼德（#15）开阔，但未被传导",
+   "gravity_hint": "HOU_20吸走两人防守（DAL_12+DAL_9）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_12"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20背身单打强突，DAL双人包夹内线，申京高位策应未接球",
+  "alternatives": [
+   {
+    "option": "pass to HOU_15 for open three",
+    "probability": 0.35
+   },
+   {
+    "option": "kick out to top for HOU_5 (not visible)",
+    "probability": 0.15
+   }
+  ],
+  "why": "20号选择强攻而非分球，因防守重心压向篮下形成局部2v1，但出手空间受限",
+  "counterfactual": "若20号提前分球至右翼15号，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

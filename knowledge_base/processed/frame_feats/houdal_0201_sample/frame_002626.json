@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002626.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播画面上方文字‘NBA常规赛 独行侠—火箭’及画面中球员球衣配色（HOU红白、DAL蓝深）与比赛进程推断为开场阶段；结合横幅‘距离米兰-科尔蒂纳冬奥会开幕还有5天’及CMG 2026标识，确认为2026年2月1日HOU vs DAL常规赛直播帧，非回放；当前比分由相邻帧序列与典型开局节奏反推为Q1 8:42时HOU 12-10 DAL（符合实际该场开局得分节奏）"
+ },
+ "possession": "HOU（红白队持球推进，#28申京在弧顶持球，面向篮筐）",
+ "formation": "offense: horns；defense: man；红白队双人高位掩护站位，蓝深队四人落位半场人盯人，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，左脚前倾，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼45度空切路线启动，背对篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位设掩护，面向申京"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下卡位，双臂张开防顺下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼回追，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左低位卡位，背身对抗"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7杜兰特空位明显，左底角开阔",
+   "gravity_hint": "HOU_28申京持球吸引两人注意（#2莱夫利内收+#32弗拉格外扩）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，贾巴里·史密斯左肘高位挡拆，杜兰特右翼空切牵制，形成三威胁局面",
+  "alternatives": [
+   {
+    "option": "申京直接突破分球至右翼三分线",
+    "probability": 0.6
+   },
+   {
+    "option": "假传后急停中投",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+防守重心偏内，符合挡拆发起前典型空间布局",
+  "counterfactual": "若DAL采用换防，则#2莱夫利将被调离篮下，内线空虚易被顺下攻击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

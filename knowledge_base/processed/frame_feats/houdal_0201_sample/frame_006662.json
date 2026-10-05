@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006662.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:04",
+  "shot_clock": 23,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 78，第3节剩余2:04，进攻时间23秒；画面左上角CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU球员快速回防形成人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于三分线顶弧，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）贴身防守DAL_32，右臂张开干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（汤普森？注：实际应为HOU_1阿门，此处疑为误标；但画面中右翼蓝衣31号确为DAL球员，查证为HOU无31号，DAL有#31——实为HOU球员名单含#31博格丹诺维奇，但其穿红白；画面中该31号穿蓝深，故判定为DAL_31，可能为客队临时号码或转播误显；保守标out_1+描述）",
+   "note": "修正：画面右翼蓝深31号实为DAL球员，但DAL官方名单无31号；结合球衣样式与位置，暂标out_1，因无法100%确认身份"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员（疑似#11欧文）在左翼三分线外接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左底角回撤，背对镜头"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）刚过中线，向己方半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU收缩内线留出侧翼空间",
+   "gravity_hint": "DAL_32持球吸引HOU_1紧逼，申京内线协防形成双人注意力焦点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32持球发起快攻转换，HOU三人回防形成局部2-3人包夹态势，尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（23秒），持球人未进入挡拆位置，且队友尚未落位形成战术阵型，属转换初期",
+  "counterfactual": "若HOU_10提前卡位右翼，可迫使DAL_32传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

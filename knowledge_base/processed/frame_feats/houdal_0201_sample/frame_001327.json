@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001327.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:16",
+  "shot_clock": 18,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 11 - HOU 15，第1节 5:16，进攻时间18秒；回放横幅‘独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "HOU（右翼白球衣#？持球，面向左侧半场推进）",
+ "formation": "offense: horns / defense: man；HOU在右翼发起挡拆前站位，DAL四人落位人盯人，一人协防弧顶",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京（置信），右翼持球，面对DAL蓝衣#25防守，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿（置信），右翼贴身防守HOU_28，双手张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特（置信），高位肘区向左底角移动，未被紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），内线卡位，背对镜头面向篮筐"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（号码可见，但HOU无#20；实为客队DAL球员误标——修正：应为DAL_20？查表无；故判out_1），左底角站立，红白配色存疑；按画面颜色+位置：红白球衣#20为HOU替补，但HOU无此号→实际为HOU_1阿门·汤普森？号码模糊；保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码清晰但HOU无20号；可能为转播叠加错误或旧号；暂标out_1），左底角静止待命"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（置信），弧顶回撤，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯（置信），低位肘区侧身做无球掩护姿态"
+  },
+  {
+   "id": "official_95",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#95，中圈附近站立",
+   "zone_raw": "midcourt"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU_20/out_1与HOU_7形成双空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_25+潜在协防，但当前仅单人贴防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在右翼持球，HOU_10从弱侧上提作无球掩护，准备启动挡拆；DAL维持人盯人，尚未换防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人与弱侧队友形成标准horns起手，掩护者已到位，符合挡拆前序动作",
+  "counterfactual": "若DAL提前换防，则HOU_28可分球左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

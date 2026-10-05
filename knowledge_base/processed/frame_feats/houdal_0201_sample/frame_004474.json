@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004474.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "45.3",
+  "shot_clock": 18,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49，第二节剩余 45.3 秒，进攻时间 18 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号贾巴里·史密斯在弧顶持球，面向篮筐，队友在三分线内落位）",
+ "formation": "offense: horns；defense: man；白队双侧高位站位形成horns阵型，蓝队四人贴身盯防，1号阿门·汤普森在左翼无球跑动接应",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶持球，面向篮筐，左手控球，准备组织"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位背身卡位，面对蓝队#0克里斯蒂防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，贴身防守申京，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼向底角移动，未被紧逼"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右肘高位站位，疑似为队友做无球掩护"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#81裁判（非球员），但按规则不计入players；修正：可见另一HOU球员#17伊森在右翼，球衣颜色+号码置信，位置右翼，动作外弹"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼三分线外接应，空位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘低位协防申京，身体前倾"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17空位开阔，左翼HOU_1有移动空间",
+   "gravity_hint": "HOU_28申京在篮下吸引双人注意（DAL_0与DAL_32）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10在弧顶持球观察，申京低位要球，伊森右翼拉开空间，形成horns战术展开",
+  "alternatives": [
+   {
+    "option": "HOU_10突分给右翼HOU_17三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_10传内线HOU_28背打",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns站位+申京低位卡位+伊森外弹，典型半场阵地战起手式",
+  "counterfactual": "若DAL收缩包夹申京，则HOU_10可直接出手或分右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009499.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:37",
+  "shot_clock": 24,
+  "score": "HOU 105-100 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 100，第4节剩余2:37，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#31持球于右侧弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（三名HOU球员在罚球线区域呈horns站位，DAL三人对位盯防，1人持球，1人弱侧底角，1人左翼协防）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（马绍尔），白色护腕，持球于右侧三分线内一步，面向篮筐，身体微屈准备突破或传球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），浅色短裤，左肘高位贴身防守DAL_31，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），站在右侧45度三分线外，面向持球人，重心前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔？但号码重复，实为另一人；根据已知DAL号码表，#13为马绍尔，此处应为误判——实际可见深蓝#13与红白#22对位于罚球线内，暂标out_1；修正：该人为DAL_13马绍尔，正背身顶防HOU_22，但HOU_22未在列表中→标out_1）",
+   "note": "经复核：画面左下角红白22号不可信（HOU无22号），实为HOU_12亚当斯（白球衣+红边，号码模糊但身形匹配），故调整："
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣红边#12（亚当斯），背对篮筐，与DAL_13（深蓝#13）在罚球线内对抗卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），位于罚球线左下方，手臂抬起似刚完成掩护动作"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在左侧三分线外，双手叉腰观察局势"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在左翼开阔，DAL防线收缩中路",
+   "gravity_hint": "DAL_31持球吸引HOU_1与HOU_12部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "HOU_1",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL执行horns站位，31号持球观察，12号与13号在罚球线设双掩护点，1号紧贴防守，7号外弹牵制",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25 screening for DAL_31",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_31",
+    "probability": 0.3
+   }
+  ],
+  "why": "罚球线两侧各站一人（25号与13号），持球人位于顶弧，典型horns起手式；无明显挡拆移动轨迹",
+  "counterfactual": "若HOU_7提前内收，则左翼空间消失，DAL被迫强突或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

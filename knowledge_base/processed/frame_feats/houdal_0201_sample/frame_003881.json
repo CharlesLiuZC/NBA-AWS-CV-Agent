@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003881.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:58",
+  "shot_clock": 6,
+  "score": "HOU 47-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 41，第二节剩余 3:58，进攻时间 6 秒；画面为实时比赛（非回放），CCTV5直播标识与ESPN比分条一致"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于弧顶，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man；DAL在三分线外双人高位站位（13号+11号），HOU四人收缩内线防突破，20号申京与17号伊森协防护框",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），弧顶持球，身体微屈，右脚前探，准备突破或传球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文（号码清晰），左肘区站立，面向持球人，手部张开准备接应"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣20号申京（号码清晰），篮下卡位，双臂展开，盯防内线空切路线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森（号码清晰），左底角上提至罚球线低位，封堵中路突破路径"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（号码清晰），右翼45度回撤，手臂举起干扰视线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（号码清晰），左翼三分线外移动，试探接球空间"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协防指挥",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣81号裁判（非球员，但画面显著），举右手示意，位于持球人前方"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1位置开阔，但未被利用；左翼DAL_2有空位但持球人未传导",
+   "gravity_hint": "HOU_20申京在篮下形成强引力，吸引两名防守者（自身+HOU_17）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "DAL 13号马绍尔在horn位置持球观察，HOU采用人盯人+内线收缩，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_11 screening for DAL_13",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_13",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人未启动，掩护者（DAL_11）站位偏高且未下顺，属典型horn初始站位等待信号",
+  "counterfactual": "若DAL_11提前下掩护，可能形成13号突破或2号空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

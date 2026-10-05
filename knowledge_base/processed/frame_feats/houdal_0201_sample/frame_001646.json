@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001646.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:37",
+  "shot_clock": 5,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 20 HOU 21，1ST 2:37，SHOT CLOCK 5；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球于罚球线附近，面向篮筐，队友在左侧高位策应）",
+ "formation": "offense: horns；defense: man（红衣28号申京与20号球员在篮下卡位，红衣17号伊森外线盯防蓝衣17号，蓝衣21号持球组织，蓝衣12号坐地未参与当前攻防）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，罚球线偏左高位持球，身体正对篮筐，右臂前伸护球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在篮下左侧，背身顶住蓝衣21号，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似阿门·汤普森），左翼45度向底角移动，未持球"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "坐地未参与",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#12（疑似莱夫利），坐在罚球区左侧地板上，未起身"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼三分线外盯防蓝衣17号（白球衣），双手举高"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#17（疑似马绍尔或考德威尔-马丁），右翼被HOU_17紧贴防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见者，位于弧顶后撤步退防位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_17外扩导致右侧45度空档；左翼HOU_20移动中形成短暂空间",
+   "gravity_hint": "DAL_21持球吸引HOU_28+HOU_20双人注意，但未形成实际包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21在高位持球观察，HOU_28低位卡位，HOU_20向左底角切出，尚未触发掩护或传球",
+  "alternatives": [
+   {
+    "option": "DAL_21突分至左底角HOU_20",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_21中距离跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位已成形，持球人有足够时间决策，防守未收缩，进攻节奏平稳",
+  "counterfactual": "若HOU_20未切出，则DAL_21将面临更紧密的单防，出手选择受限"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

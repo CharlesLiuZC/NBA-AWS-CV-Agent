@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002535.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:11",
+  "shot_clock": 14,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33，DAL 28，第二节 11:11，进攻时间 14 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（31号持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（DAL 31号在弧顶持球，两名队友站高位形成horns站位；HOU防守人一对一贴防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣31号（博格丹诺维奇）弧顶持球，面对HOU 7号防守，身体微屈准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站左肘高位，面向持球人，手臂张开施压"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）站在罚球线内一步，面向持球方向，准备协防"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣8号（泰特？但属HOU；实际应为DAL球员——号码模糊，暂标out_1；位置右翼，穿深蓝，背对镜头）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，疑似13号马绍尔或0号克里斯蒂），右翼三分线外站位，等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）左翼45度，面向篮筐移动中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于后场左侧，刚完成回防，未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU收缩内线导致侧翼空档",
+   "gravity_hint": "HOU 7号（杜兰特）吸引部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 31号在horns阵型下持球观察，HOU采用人盯人防守，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "两名高位队友站位呈horns结构，持球人未启动挡拆，防守人未换防，属典型set offense初期",
+  "counterfactual": "若HOU 30号提前上提协防，则可能迫使31号分球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

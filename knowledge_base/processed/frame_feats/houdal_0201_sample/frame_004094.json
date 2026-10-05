@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004094.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:29",
+  "shot_clock": 18,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 46，第二节剩余 2:29，进攻时间 18 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右翼#28持球推进，面向左侧半场）",
+ "formation": "offense: motion；defense: man（HOU球员在右翼发起传导，DAL多人贴身盯防，无明显挡拆或低位站位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼持球，面对DAL#32防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼紧贴HOU#28，双臂张开施压"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘低位空切路线，未被贴防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于篮下区域，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似伊森/泰特，号码模糊但位置与#20常见站位一致），左底角三分线外静止等待"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，中圈附近回撤，背对镜头，姿态为快速退防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，约#21或#25），左肘高位侧身卡位，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#20开阔，右翼被压缩",
+   "gravity_hint": "HOU#28吸引DAL#32+潜在协防，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28右翼单打DAL#32，佯突后观察左路空切的HOU#1与底角HOU#20，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至左肘HOU#1顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "强突中距离出手",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于半场组织点，防守人贴身但协防未到位，进攻方有2个弱侧空间点",
+  "counterfactual": "若DAL#11提前轮转至左肘，则HOU#1接球威胁下降，可能被迫回传或强投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

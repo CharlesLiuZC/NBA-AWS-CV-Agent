@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000481.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:01",
+  "shot_clock": 14,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 9:01，进攻时间14秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣11号持球突破，向篮下推进）",
+ "formation": "offense: motion；defense: man（红衣28号与1号协防内线，蓝衣00号底角站位，蓝衣32号高位策应）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼站立观察，未参与当前攻防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，油漆区正面防守蓝衣11号突破路线，身体对抗中"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，持球从右肘低位突破，左脚蹬地起速，面对申京防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶站位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右底角三分线外静止站位，未被贴防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣号码模糊（疑似#10贾巴里·史密斯），右肘高位补位，手臂张开"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣号码不清（疑似#2莱夫利），左底角回撤，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_00开阔，左翼HOU_1空位但未切入",
+   "gravity_hint": "DAL_11吸走HOU_28与HOU_out_1双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_00"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "欧文低位持球单打申京，未传球，准备强突或急停跳投",
+  "alternatives": [
+   {
+    "option": "传右底角克里斯蒂三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传弧顶弗拉格再组织",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京沉退+HOU_1未协防弱侧，欧文选择1v1而非分球",
+  "counterfactual": "若HOU_1提前切向底角，则克里斯蒂将被覆盖，欧文更可能分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

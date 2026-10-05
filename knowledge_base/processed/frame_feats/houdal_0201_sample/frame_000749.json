@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000749.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:11",
+  "shot_clock": 20,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，第1节 8:11，20秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（加福德背身持球面向篮筐，位于左翼低位，火箭球员阿门·汤普森正对其施压）",
+ "formation": "offense: low_post_set；defense: drop + man（加福德低位要球，阿门·汤普森单防+协防者在罚球线附近形成drop coverage）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，卷发，位于罚球线左侧高位，面向加福德方向移动"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，戴白色头带，背身持球于左低位，面对HOU_1防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#28申京，部分可见于画面右后方，站位右翼，观察低位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背影，号码模糊，位于左翼三分线外，疑似#13马绍尔"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "unknown",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿灰蓝条纹衫，位于画面最左侧，佩戴耳麦",
+   "zone_raw": "left"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，申京与out_1之间有空隙",
+   "gravity_hint": "加福德低位持球吸引阿门·汤普森贴身+潜在协防，形成局部引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德低位背身要球后试图转身强打，阿门·汤普森保持前顶+手干扰，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球右翼申京",
+    "probability": 0.35
+   },
+   {
+    "option": "回传弧顶组织者",
+    "probability": 0.25
+   }
+  ],
+  "why": "加福德处于低位且有身体对抗优势，但防守者未失位，故选择强打而非分球",
+  "counterfactual": "若申京提前上提至肘区接应，可形成高低位联动破drop"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004021.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:49",
+  "shot_clock": 18,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 44，第二节剩余 2:49，进攻时间 18 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员在左翼持球推进，白队退防）",
+ "formation": "offense: horns / defense: man；DAL在前场左侧组织，HOU四人落位半场人盯人，申京站罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（实为马绍尔13号误标？但画面号码清晰为20，暂标out_1；位置左翼持球，面向中路）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在高位左肘区，面对DAL持球人施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于三秒区右侧，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂），右底角空位站立，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，刚过中线向己方半场移动，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶位置，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左低位卡位，背身对HOU内线"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#00与弧顶#32形成双侧空间点，左翼持球人有突破通道",
+   "gravity_hint": "HOU #10贾巴里·史密斯吸引部分防守注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_20",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_00",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL #20在左翼持球观察，HOU以人盯人布防，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 at elbow",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to corner",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于 horns 阵型起始位，两名队友分别在肘区与底角拉开空间，符合 Horns 定义",
+  "counterfactual": "若HOU换防延误，则可能触发快速转移至右翼三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

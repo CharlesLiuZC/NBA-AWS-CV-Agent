@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008368.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:46",
+  "shot_clock": 15,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99，DAL 91，第4节剩余5:46，进攻时间15秒；画面左上角CCTV5直播横幅标注‘独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队7号在弧顶持球，28号在左翼无球，17号右翼，10号在罚球线附近策应；蓝队32号、30号、31号、10号（DAL）呈人盯人站位，32号贴防7号",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶右侧持球，面对DAL_32防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左翼三分线外站位，面向篮筐观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼三分线外，双手张开准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），罚球线附近，背身卡位蓝队球员"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），正面紧贴HOU_7，双臂张开施压"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉），站在三秒区左侧，注视持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（鲍威尔），左肘低位，盯防HOU_28方向"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（马绍尔），右底角回撤，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），位于油漆区中路，背对镜头，疑似申京或伊森错位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与左翼HOU_28形成双侧开阔空间",
+   "gravity_hint": "HOU_7持球吸引DAL_32+潜在协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶持球面对DAL_32单防，队友拉开至两侧三分线，准备一对一突破或急停跳投",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_10 screen for HOU_7",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to HOU_17 corner three",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_7持球时间充足（15秒进攻时间），队友站位标准horns结构，无明显掩护动作，属典型单打起手",
+  "counterfactual": "若DAL_30提前上提协防，则HOU_7可能分球至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

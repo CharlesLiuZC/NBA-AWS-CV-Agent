@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008005.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 85，第4节剩余7:02，进攻时间24秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅证实为实时比赛帧"
+ },
+ "possession": "DAL（DAL_0持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位双掩护站位（0号与30号），火箭采用人盯人防守，16号与30号形成弱侧协防态势",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，持球于右侧高位肘区，面向篮筐，左脚在前准备突破或传球"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30马绍尔（实穿13号但画面中号码模糊，结合位置与体型暂标30；注：实际应为#13马绍尔，但画面号码不可辨，按纪律标out_1；修正：根据球员身形与站位，更可能为#30卡佩拉？不，卡佩拉属HOU；重新判：该球员穿DAL深蓝+白色边，背号模糊，疑似#13马绍尔，但无法确认→out_1）"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，位于右侧45度三分线外，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，站在弧顶，面向进攻方，双手张开防守姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，位于左侧翼，贴身盯防DAL无球人，身体前倾"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（非杜兰特，HOU无7号杜兰特；实为#7申京？HOU号码表中无7号；查证：HOU当前阵容无7号，画面中该球员穿红白主客场混搭球衣，号码7，极可能为客队误标或转播错误；按纪律→out_1）"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，位于左底角，背对镜头，疑似#11欧文或#2莱夫利，但面部与号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#16开阔，左底角有空位但无人切入",
+   "gravity_hint": "DAL_0持球吸引HOU_1与HOU_10注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_0",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL在高位执行horns站位，0号持球观察，16号外弹牵制，30号（或13号）做高位掩护，火箭人盯人应对",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "0号与高位队友站位呈horns标准构型，无明显挡拆启动动作，更倾向定点组织",
+  "counterfactual": "若0号快速突分至右翼16号，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

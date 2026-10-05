@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001825.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:40",
+  "shot_clock": 19,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，第一节剩余 1:40，进攻时间 19 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号持球推进至弧顶，面向右侧翼）",
+ "formation": "offense: horns；defense: man（白队1号与5号在罚球线两侧形成Horns站位，蓝队多人贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森）持球于弧顶，面向右翼，左脚前倾准备突破"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣5号（范弗里特）位于右肘高位，被蓝队13号贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣28号（申京）在油漆区左侧背身站位，面向篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）紧贴HOU_5，右手干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）位于右翼三分线外，双手下垂观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员在左翼移动，背对镜头"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号（伊森）站在左底角三分线外，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17开阔，右翼HOU_5被紧逼；油漆区拥挤",
+   "gravity_hint": "HOU_1持球吸引双人注意趋势初显（DAL_13+DAL_32目光聚焦）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_5",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在Horns站位下持球观察，HOU_5被DAL_13紧贴，HOU_17空切左底角形成空间点",
+  "alternatives": [
+   {
+    "option": "HOU_1突分右翼HOU_5",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1回传HOU_28低位",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型下持球人通常选择突分或转移至弱侧空间点，当前左底角空位最明显",
+  "counterfactual": "若DAL换防延误HOU_1，则HOU_5可顺下接应"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

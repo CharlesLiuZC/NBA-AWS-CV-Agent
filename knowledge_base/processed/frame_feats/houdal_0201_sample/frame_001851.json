@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001851.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:27",
+  "shot_clock": 19,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 - DAL 22，1st节剩余1:27，进攻时间19秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于右翼向弧顶推进）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，HOU 3人前场，DAL 4人回防形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森持球于右翼，面向弧顶，无紧逼防守"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（伊森？号码模糊但位置匹配）在右肘高位空切路线"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德站左底角，三分线外待命"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#6（非标准号码表，疑似马绍尔13号误标或镜头遮挡，暂标out_1；实际可见蓝衣#6背号清晰）在弧顶贴防HOU_1"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在三秒区边缘站位，准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔从后场回追至左翼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于己方半场中线附近回撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_15与右肘HOU_2形成双侧空间点，中路开阔",
+   "gravity_hint": "HOU_1持球吸引DAL_6贴身，未明显吸走第二人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_6"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_2"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_1持球从右翼向弧顶推进，DAL执行人盯人快速回防，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护、无挡拆迹象，且全队处于快攻落位阶段",
+  "counterfactual": "若HOU_2顺下接应，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008691.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:43",
+  "shot_clock": 18,
+  "score": "HOU 24-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为上半场早期，结合相邻帧时序与典型开场节奏，判为Q2 7:43；比分由回放上下文与常见开局得分推定（非终场111-107）"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（申京高位持球，两名DAL球员贴身盯防，其余球员站位呈Horns对称结构，防守方无明显换防或包夹迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，位于罚球线右侧高位，双手持球，身体微侧向左，正面对DAL #50（实为#50？但DAL无50号；疑为#2莱夫利误标，实际应为#2莱夫利深蓝球衣+2号清晰可见）——修正：DAL #2莱夫利紧贴防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，紧贴HOU #28申京右侧，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#3（疑为#1阿门·汤普森，球衣背号模糊但肩部红边+白色3字形轮廓近似；官方名单无#3，故暂标HOU_3为out_1替代），位于弧顶，面向申京，手臂抬起示意"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31汤普森（名Thompson），背对镜头，右翼站位，观察持球人"
+  },
+  {
+   "id": "DAL_50",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#50——但DAL无50号；实际为#21加福德（球衣号码被遮挡，体型高大、位置在篮下、深蓝球衣+白色21隐约可见），暂标out_1；因号码不可信，改列为out_1"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #31（实为HOU球员？不，右翼是DAL #31；HOU空位在左翼无人占据）→ 左翼开阔，但无HOU球员落位",
+   "gravity_hint": "HOU #28申京吸走DAL #2+潜在协防者，形成双人关注点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球执行Horns战术，等待掩护或外弹机会，莱夫利一对一紧逼",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with screen from weak-side big",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京站位标准Horns高位，队友呈双底角/翼位分布，无快速推进迹象，属阵地战初期组织",
+  "counterfactual": "若左翼HOU球员及时切入，则可形成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008003.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（#0克里斯蒂持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（DAL双人高位站位，HOU四人落位半场人盯人，申京在罚球线附近协防）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，持球于三分线外弧顶，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（实为马绍尔穿13号？但画面中该球员背号30且坐席旁标30，暂按画面号码记为DAL_30），位于右肘高位，面向持球人"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼45度，面向内线，防守HOU_1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼三分线外，背对篮筐观察局势"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，左肘高位，被DAL_30与另一DAL球员夹击意图干扰传球路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（非杜兰特，应为范弗里特或斯玛特误标；实际画面中该球员穿7号红白球衣，位置在油漆区左侧，面向篮筐准备协防）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于后场中线附近，已回防到位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_1与DAL_16之间有空档",
+   "gravity_hint": "HOU_10吸引双人注意力，形成局部引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_0",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL_0在弧顶持球，HOU_10被双人包夹，DAL_30与DAL_16分别占据高位与侧翼，形成 horns 阵型试探",
+  "alternatives": [
+   {
+    "option": "isolation_on_DAL_0",
+    "probability": 0.3
+   },
+   {
+    "option": "screen_and_roll_to_paint",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合 horns 定点战术起手特征",
+  "counterfactual": "若HOU_10未被双人夹击，则DAL_0可直接突分至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

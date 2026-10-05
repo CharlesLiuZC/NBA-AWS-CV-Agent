@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002401.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31，DAL 28，第一节剩余 10.5 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员在前场右侧列位，进攻方向指向左翼）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场对位站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外站立，面向篮筐，未接球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区侧身盯防DAL_32，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在罚球线内一步，面向裁判方向"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左底角三分线外，背对镜头"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，中圈附近向后移动，面向己方半场"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右底角靠近边线，侧身观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯），低位肘区弯腰姿态，似为队友做掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，DAL_0与DAL_32形成两侧牵制点",
+   "gravity_hint": "HOU_7（杜兰特）吸走部分防守注意力，但本帧未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_0",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球于中圈偏右位置，准备将球交给DAL前场球员重启进攻；双方完成死球后布阵",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示比赛仍在进行且时间充足，裁判持球属典型死球重启场景，无挡拆启动迹象",
+  "counterfactual": "若裁判已将球交出并开始运球推进，则进入early_offense阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

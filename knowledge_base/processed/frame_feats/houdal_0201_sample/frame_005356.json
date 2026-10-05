@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005356.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:00",
+  "shot_clock": 10,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节剩余9:00，进攻时间10秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（左翼持球球员穿蓝深球衣运球推进，面向右侧半场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防密集迹象）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于罚球线左下方，双臂张开贴身防守HOU持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在弧顶偏左位置，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼持球运球，身体前倾向右侧转移"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三秒区左侧边缘，背身面对篮筐"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特（注：实际为HOU球员#8泰特，但本帧中该号码属DAL？校验：画面右翼站立者球衣为蓝深+8号，结合阵容表DAL无#8，HOU有#8泰特；但其站位在防守侧且球衣颜色为蓝深，疑为误标或镜头反光干扰；保守标out_1）",
+   "note": "此处存疑：蓝深#8非标准DAL号码，HOU#8为泰特但应穿红白；暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码，右底角站立，面向球场中央"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于罚球线右侧高位，手臂抬起似作掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU#7在顶弧无人紧逼",
+   "gravity_hint": "HOU#28申京在油漆区吸引至少1名DAL防守人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_2",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL从后场快速推进至前场左翼，HOU落位防守，尚未形成固定战术阵型",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   },
+   {
+    "option": "isolation_DAL_2",
+    "probability": 0.2
+   }
+  ],
+  "why": "球刚过半场、进攻时间充足（10秒）、球员尚未完成落位，符合转换进攻初期特征",
+  "counterfactual": "若DAL_2选择直接突破而非观察，可能触发HOU收缩协防导致失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

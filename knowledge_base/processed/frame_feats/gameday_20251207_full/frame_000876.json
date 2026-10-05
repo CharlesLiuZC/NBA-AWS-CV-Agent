@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000876.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:09",
+  "shot_clock": 16,
+  "score": "HOU 19-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 19（红底）、DAL 20（蓝底），比赛时间 1:09，节次为 1st；回放横幅未覆盖记分牌核心区域，以物理记分牌为准"
+ },
+ "possession": "HOU（#30卡佩拉空中持球准备上篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set（卡佩拉在罚球线内接球起跳攻框）；defense: drop（DAL #5 防守者后退护框，#32 未完全协防到位）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉腾空上篮，球在右手，高度接近篮筐，置信高"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#5（马绍尔实穿13号？但画面中该球员背号为5，按视觉编号标DAL_5）贴身防守卡佩拉，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于右侧45度三分线外，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特在左侧低位卡位，背对篮筐，对抗DAL球员"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔在左侧翼侧退防，身体前倾，注视篮下"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔在后场中线附近，双手叉腰观察局势"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在左底角三分线外，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京（#28）与左底角杜兰特（#7）形成双空间点，油漆区拥挤",
+   "gravity_hint": "卡佩拉（#30）吸引DAL #5贴身+潜在协防，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_5"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "卡佩拉接球后直接起跳小抛投，DAL #5贴身封盖尝试",
+  "alternatives": [
+   {
+    "option": "传球给右翼申京三分出手",
+    "probability": 0.3
+   },
+   {
+    "option": "回传底角杜兰特强突",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻已落位，卡佩拉处于高位策应后切入位置，选择终结而非分球符合其角色定位",
+  "counterfactual": "若DAL #5提前协防，则卡佩拉可分球申京空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

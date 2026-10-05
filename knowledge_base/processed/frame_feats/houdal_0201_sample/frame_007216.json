@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007216.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:38",
+  "shot_clock": 20,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:38，20秒进攻时间；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣21号背身持球，红衣10号伸手干扰，推进方向朝右翼）",
+ "formation": "offense: low_post_set；defense: man with tight fronting on post player",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘低位伸手干扰蓝衣21号背身持球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，背身靠打，头戴白色发带，持球于腰腹位置"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，头戴白色发带，站在21号身后稍偏右高位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影可见#?（号码模糊），左翼侧身回追"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣一人坐替补席前排，仅下半身可见，非场上球员；实际场上可见共4人，第5人为画面左侧边缘仅手臂入镜者，无法辨识，暂不列"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无HOU球员站位",
+   "gravity_hint": "DAL_21吸走HOU_10贴身防守，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德在低位背身要球后持球单打，贾巴里·史密斯贴身前顶防守，克里斯蒂在高位观察接应",
+  "alternatives": [
+   {
+    "option": "quick pass to weak-side corner",
+    "probability": 0.3
+   },
+   {
+    "option": "turn and face-up for mid-range",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻时间充足（20秒），21号已建立低位位置且防守者单人应对，符合低位单打启动条件",
+  "counterfactual": "若HOU提前协防，则可能触发传球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

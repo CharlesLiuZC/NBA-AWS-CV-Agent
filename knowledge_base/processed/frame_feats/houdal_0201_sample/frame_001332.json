@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001332.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:14",
+  "shot_clock": 15,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 11 - HOU 15，第1节5:14；右上角直播横幅为‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（右翼白衣球员#？持球推进，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防站位）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（申京？但申京通常#28；号码清晰为20，HOU无20号常规轮换，暂标HOU_20；左翼站立观察）"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#35裁判？不，裁判背号35，非球员；应排除。修正：可见球员中无#35球员，此为裁判official_1，不列入players"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右底角，未参与当前攻防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁在高位侧身防守持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森站在三分线顶弧，面向进攻方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔在篮下与HOU球员对抗"
+  },
+  {
+   "id": "HOU_unknown",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无清晰号码（疑似#1阿门·汤普森或#5范弗里特），右翼运球突破中，被DAL#16贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在罚球线附近做无球掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_20开阔，右底角HOU_7空位",
+   "gravity_hint": "右翼持球人吸引DAL_16+潜在协防者两人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_unknown",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_unknown"
+  ],
+  "actual_action": "HOU右翼持球人面对DAL#16单防，试图突破第一步，尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "无明显挡拆手到位，持球人独立启动突破，属单打起手阶段",
+  "counterfactual": "若左翼HOU_20提前切出，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

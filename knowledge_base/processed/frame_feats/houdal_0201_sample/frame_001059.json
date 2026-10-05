@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001059.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:44",
+  "shot_clock": 15,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 9 分、DAL 8 分，第一节剩余 6:44，进攻时间 15 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#28申京在罚球线附近持球，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man（HOU 以高位双掩护起手，申京持球观察；DAL 外线两人贴身，内线一人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，身体微屈准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特），位于弧顶，面向申京，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，紧贴申京左侧，手臂张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在篮下三秒区边缘，注视持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站右翼45度三分线外，空位等待"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左翼盯防HOU无球人，重心低"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，左底角三分线外，背对篮筐移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#10贾巴里·史密斯与左底角out_1形成双侧开阔空间",
+   "gravity_hint": "HOU_28申京持球吸引DAL_32与DAL_2双重注意，但未实际双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，7号在弧顶做假掩护后外切，形成Horns结构下的决策点；DAL采用人盯人+弱侧收缩应对",
+  "alternatives": [
+   {
+    "option": "申京突分右翼#10贾巴里·史密斯三分",
+    "probability": 0.45
+   },
+   {
+    "option": "申京回传弧顶#7后启动挡拆",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京处于高位且有充足进攻时间（15秒），队友站位呈标准Horns，无紧迫防守压力，属典型半场组织起手",
+  "counterfactual": "若DAL提前换防或收缩禁区，则申京将更倾向分球而非强攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

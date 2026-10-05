@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000305.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 24,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第1节 10:15，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（1号阿门·汤普森在罚球线附近持球，面向篮筐，队友17号伊森在右侧低位卡位）",
+ "formation": "offense: horns；defense: man；火箭双人高位站位（1号与12号），伊森低位接应，独行侠四人落位防守，13号马绍尔与7号鲍威尔分别盯防1号与12号",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于罚球线右侧高位，双手持球，身体微前倾，准备突破或传球"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，位于罚球线左侧高位，面向1号，手臂张开准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，背身顶住DAL 0号克里斯蒂于右侧油漆区，右臂伸展护框"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站在HOU 1号右侧一步，双手张开施压"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，被HOU 17号伊森卡位于右侧油漆区边缘，重心后撤"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，站在三分线顶弧，观察持球人动向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右侧45度三分线外，向底角移动中"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔（弗拉格移动路径未被封堵），左侧高位略拥挤",
+   "gravity_hint": "HOU 1号吸引两人防守（13号+潜在协防者），形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_17",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号在horns站位持球观察，17号低位卡位，12号高位策应，尚未发起进攻动作",
+  "alternatives": [
+   {
+    "option": "1号突分给17号顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "1号假投真传至右侧底角空位",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下高位持球人通常优先阅读低位与弱侧空间，当前17号已卡位成功，弱侧32号移动中留出空档",
+  "counterfactual": "若13号提前换防12号，则1号可直接中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

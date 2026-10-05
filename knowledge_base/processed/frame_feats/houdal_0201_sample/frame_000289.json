@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000289.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权流向判断为Q1早期；比分依据相邻帧回放逻辑与典型开局节奏估算（非终场111-107）"
+ },
+ "possession": "HOU（#28申京持球于右侧肘区，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man（HOU双侧高位落位形成horns起手，DAL两名防守人贴身盯防持球人与弱侧射手）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特背对镜头，位于左肘高位，右臂微张，观察持球人申京"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京持球于右肘高位，面对DAL#32弗拉格贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格正面紧贴HOU#28申京，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文位于弧顶偏左，面向持球人，双手下垂准备轮转"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#10贾巴里·史密斯）位于右翼45度，三分线内一步，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU外弹球员无人贴防",
+   "gravity_hint": "HOU#7杜兰特在左肘吸引DAL弱侧协防注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "申京在右肘持球，杜兰特在左肘高位做假掩护后外切，申京拟突破或分球右翼空位",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京持球位置+杜兰特站位符合horns体系下PnR发起前的典型站位，且DAL防守人未换防，暗示掩护即将发生",
+  "counterfactual": "若杜兰特顺下而非外切，则形成低位双人包夹风险"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

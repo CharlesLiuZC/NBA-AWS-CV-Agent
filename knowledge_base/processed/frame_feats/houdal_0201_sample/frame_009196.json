@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009196.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "32:1",
+  "shot_clock": 19,
+  "score": "HOU 11-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示CCTV5体育，红底白字数字‘11’（HOU）与‘10’（DAL），上方小屏显示比赛剩余时间32:1，右侧计时器显示进攻时限19秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’为赛事标识，非比分"
+ },
+ "possession": "HOU（白球衣#28申京持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位形成horns起手，蓝队四人落位人盯人，#32弗拉格在右翼协防压迫",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色主调+红色边，号码清晰），位于三分线顶弧，右手运球，面向右翼，防守者贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，白色球衣+红色号码，位置右翼45度），正从底角向罚球线方向斜插"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（号码清晰），右翼外线紧贴HOU_7，身体前倾封堵路线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文（号码可见），站在右肘高位，面向篮筐，左手微举防切入"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#17伊森（号码清晰），已切入三秒区左侧，被DAL_2与DAL_21两人夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（号码清晰），在油漆区左下侧，双臂张开封堵伊森接球路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德（号码清晰），位于左肘低位，协助包夹HOU_17"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（号码清晰），左翼45度空位站立，未被贴防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10开阔，右翼被压缩；油漆区双人包夹致内线拥挤",
+   "gravity_hint": "HOU_28持球吸引DAL_11与DAL_32注意力，但未形成双人夹击",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在顶弧持球，HOU_17从左底角顺下，形成挡拆后顺下路径，DAL双人收缩护框，HOU_28暂未传球或出手",
+  "alternatives": [
+   {
+    "option": "HOU_28突分左翼HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28假传真突中路",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_17已启动顺下且处于双人夹击中，HOU_28持球时间尚余，战术意图明显为挡拆衍生进攻",
+  "counterfactual": "若DAL_11换防延误失败，则HOU_17将获得空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

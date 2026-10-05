@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009329.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 98，第四节剩余 3:05，进攻时间 24 秒；画面左上角为全明星周末预告横幅（非本场内容），右上角标注‘NBA常规赛 独行侠—火箭 直播’"
+ },
+ "possession": "DAL（蓝衣球员#31持球于右侧45度三分线外准备投篮，HOU防守阵型已落位）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶双掩护站位启动，防守方一对一盯人+弱侧协防轮转",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）右翼三分线外起跳投篮，红白球衣防守者未贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于罚球线高位，面向持球人封堵传球路线"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但属HOU；此处应为DAL误标，实际为HOU_10穿红白，画面中该人穿红白#10，故修正为HOU_10）→ 更正：红白#10为HOU_10（贾巴里·史密斯），位于弧顶，双手张开防突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站弧顶，观察持球人与弱侧"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）左翼45度空切后回撤，处于弱侧底角方向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在三秒区左侧卡位，背对篮筐准备抢板"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）站右底角三分线外，等待传导"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_7与左翼DAL_25形成两侧拉开空间，油漆区HOU_28单人卡位开阔",
+   "gravity_hint": "DAL_31持球吸引HOU_1贴身+HOU_10弱侧协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_31",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_7",
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL_31在右翼面对HOU_1单防出手三分，HOU_10与HOU_28分别负责弱侧协防与篮下卡位",
+  "alternatives": [
+   {
+    "option": "pass_to_right_corner DAL_7",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick to left wing DAL_25",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于开阔三分位且防守人未封盖出手点，符合单打三分战术选择",
+  "counterfactual": "若HOU_10提前收缩，则DAL_31可能选择突破分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

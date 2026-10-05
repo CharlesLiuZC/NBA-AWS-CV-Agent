@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001477.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:01",
+  "shot_clock": 24,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 16 - HOU 17，第1节剩余4:01，进攻时间24秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#25持球突破中，推进方向朝HOU篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU球员贴身盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）持球突入油漆区，左脚在前，身体前倾，对抗中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站高位肘区，面向持球人，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左侧翼，回追中，未参与当前防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）在低位肘区空切路线，观察持球人动向"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站右侧翼，面向篮下，手臂微举防切入"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员坐于右底角地板，疑似刚摔倒，未参与攻防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）在后场三分线外跟进，双手叉腰观望"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔（HOU_15与倒地球员间有空档），但无人接应",
+   "gravity_hint": "DAL_25持球突破吸引HOU_7协防，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25持球从右路突入油漆区，HOU_7上前协防，HOU_17尚未到位，形成短暂2v1突破机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者就位，持球人自主启动突破，属快攻转换阶段典型early transition",
+  "counterfactual": "若HOU_7延迟协防，则DAL_25可直接上篮或分右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

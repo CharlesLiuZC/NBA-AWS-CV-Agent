@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008815.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:39",
+  "shot_clock": 24,
+  "score": "HOU 103-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 97 - HOU 103，第4节 3:39，24秒进攻时限；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白红球衣球员#7持球于罚球线右侧准备发球）",
+ "formation": "offense: dead_ball_reset（罚球线附近站位，双方球员静止等待发球）；defense: man（各对位站位，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站立于罚球线右翼持球，面向己方半场，身体微前倾准备发球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）背身贴防HOU_10，位于罚球区内左侧"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）与DAL_13对位，弯腰低位卡位"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）站于左肘高位，双手下垂观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右肘低位，侧身面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站在右翼三分线内一步，双手叉腰观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门·汤普森）位于左底角，屈膝准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_28与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_7持球吸引DAL_21与DAL_13部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_13",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在罚球线右侧持球准备发界外球，双方球员完成站位卡位，无进攻动作启动",
+  "alternatives": [
+   {
+    "option": "HOU_7直接传给HOU_28顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_7假传真投试探防守",
+    "probability": 0.2
+   }
+  ],
+  "why": "比赛剩余3分39秒、分差6分，HOU控球权且进攻时限满格，属典型死球重置阶段",
+  "counterfactual": "若DAL提前包夹HOU_7，则可能迫使回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.95
+}

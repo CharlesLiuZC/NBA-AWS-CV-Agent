@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008716.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:40",
+  "shot_clock": 18,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 95 - HOU 103，第4节 3:40，剩余进攻时间18秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#0持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（贾巴里·史密斯）持球于三分线顶弧，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面紧贴HOU#0，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于右肘高位，向底角移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左肘高位盯防HOU#1，身体侧对持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步准备接应，被DAL#2与#25包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在篮下协防申京，手臂上举"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）从弱侧收缩补防申京"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#31（博格丹诺维奇）在左翼45度空位等待传球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）回撤至右翼，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_31左翼开阔，HOU_1右肘有短暂空档",
+   "gravity_hint": "HOU_28在油漆区吸走DAL_2与DAL_25双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_31"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_0持球于顶弧，HOU_28提上作掩护后顺下，DAL双人夹击形成局部2v1，HOU_0可分球左翼HOU_31或回传申京",
+  "alternatives": [
+   {
+    "option": "HOU_0突破中路吸引协防后分HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_0直接干拔三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU采用Horns站位启动挡拆，申京顺下制造内线威胁，迫使DAL收缩形成外线空位",
+  "counterfactual": "若DAL不夹击申京，则HOU_28可轻松接球攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

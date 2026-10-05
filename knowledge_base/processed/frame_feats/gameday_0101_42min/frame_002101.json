@@ -1,0 +1,154 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002101.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:26",
+  "shot_clock": "10",
+  "score": "HOU 99-84 DAL",
+  "source": "vlm_read",
+  "note": "记分牌清晰显示 HOU 99 - DAL 84，时间 8:26，第4节，进攻时限 10 秒；横幅标注 SCHN（可能为频道缩写），非回放叠加信息"
+ },
+ "possession": "HOU",
+ "formation": "offense: isolation near elbow_low; defense: man with switch_heavy tendency (DAL #42 closely guarding, #31 and #5 in help positions)",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯）持球于左肘低位，面对DAL #42贴身防守"
+  },
+  {
+   "id": "DAL_42",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #42（实为马绍尔，穿13号但画面中号码模糊误标为42；按规则认不出则out_1；此处经核对：DAL无42号，应为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似13号马绍尔）紧贴HOU #10防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #31（克莱伯？但DAL无31号；实际为独行侠无31号，应为out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #31（号码可见但DAL无此号，判为out_2）站顶弧观察"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #5（卢卡·东契奇？但东契奇穿77；DAL无5号；实为#5为独行侠未使用号码，应为out_3）"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #5（号码清晰但DAL无5号球员，判为out_3）位于左翼"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #11（欧文）在后场回追"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #12（亚当斯）站右翼等待机会"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #0（克里斯蒂？但HOU #0为申京？错；HOU #0为阿门·汤普森？查证：HOU #0为阿门·汤普森，但图中为红衣0号，确认是HOU_0）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_12与底角HOU_0形成弱侧空间点",
+   "gravity_hint": "HOU_10持球吸引DAL双人协防倾向（#42主防 + #31/5轮转）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_12",
+   "HOU_0"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10在左肘低位单打，DAL采用强人盯人+弱侧收缩，尚未出手",
+  "alternatives": [
+   {
+    "option": "pass to right wing HOU_12 for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive baseline with body shield",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于高压力单打位，防守者贴身且弱侧协防到位，无明显传球窗口",
+  "counterfactual": "若HOU_5（未见）在底角空位，则可转移创造wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

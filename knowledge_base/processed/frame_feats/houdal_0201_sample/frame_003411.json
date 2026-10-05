@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003411.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余5:30，进攻时间24秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员#28申京弯腰持球于罚球线内，面向篮筐，队友在弧顶与左侧翼准备接应）",
+ "formation": "offense: low_post_set（申京低位要位，两名独行侠球员贴身协防）；defense: man + double_team on paint（DAL两人包夹申京，其余人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京（深色卷发），位于罚球区底部弯腰持球，被两名DAL球员围堵"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔（黑人，短发），左肘低位贴申京右侧，右手前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（浅棕发，侧脸可见），右肘高位封堵申京传球路线"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（背对镜头，仅见后背+号码轮廓），站在三分线顶弧"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但体型不符；更可能为#7阿门·汤普森？——号码清晰为7，红白配色，右翼站立观望）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（金发，背影），左翼站位，双手叉腰"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，但未被利用；顶弧DAL_0空位但远离球",
+   "gravity_hint": "HOU_28吸走两人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位持球被双人包夹，尚未出球或转身，进攻停滞中",
+  "alternatives": [
+   {
+    "option": "申京回传顶弧队友再分右翼",
+    "probability": 0.4
+   },
+   {
+    "option": "强行转身小勾手",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京处于油漆区中心，两名DAL球员形成夹击三角，无明显传球窗口，属典型低位僵局",
+  "counterfactual": "若申京提前外弹至罚球线，则可拉开空间并触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

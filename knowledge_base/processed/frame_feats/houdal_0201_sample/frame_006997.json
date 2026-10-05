@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006997.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:54.3",
+  "shot_clock": 13,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余54.3秒，进攻时间13秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（球在篮下附近，HOU #28申京刚完成罚球或发球，正向右翼移动；裁判手势示意继续比赛，无明确持球人但进攻方为HOU）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint — HOU球员在罚球线两侧站位，DAL内线双人低位卡位，外线盯人",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防后接应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，白色短裤，头戴白色发带，位于右侧三分线外，面向球场中央"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，站在左侧罚球线延伸区，双手叉腰观察",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（实为DAL球员，但号码表中无30号；结合画面应为客队穿30号者，可能为误标或临时号码；暂按可见号码记为DAL_30），站在篮下左侧，面对HOU进攻方向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在右侧底角，面向弧顶"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，站在弧顶偏左，手臂张开防守姿态"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，站在左侧高位，背身对DAL #30"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，位于左侧45度，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角HOU_1开阔，左侧高位被压缩",
+   "gravity_hint": "DAL_30在篮下吸引两人注意（HOU_15与潜在切入者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_30"
+  ],
+  "actual_action": "罚球结束/死球后重新发球阶段，HOU准备边线发球，DAL布防低位与高位夹击",
+  "alternatives": [
+   {
+    "option": "low_post_set with screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示进攻时间13秒且无运球动作，裁判手势指向边线，符合死球后发球前站位",
+  "counterfactual": "若HOU选择快速发球给右底角HOU_1，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

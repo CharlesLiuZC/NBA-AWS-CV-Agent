@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002764.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:32",
+  "shot_clock": 10,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余9:32，比分35-35；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "DAL（蓝衣2号持球突破中，进攻方向朝篮筐）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with help rotation from paint",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）持球强突内线，左脚蹬地起速，对抗HOU_28"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协防封堵",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）正面贴身防守DAL_2，双臂张开封路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于左肘低位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（威廉姆斯？注：实际应为DAL无10号；画面中10号为HOU贾巴里·史密斯，但球衣色为蓝深→误判；修正为out_1）",
+   "note": "此处号码冲突：HOU有10号贾巴里·史密斯（红白），但画面中该球员穿蓝深球衣，故判定为识别错误 → 改为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（号码可见但身份无法匹配DAL roster，暂标out_1），位于弧顶回撤"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号（考德威尔-马丁）站右翼三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）左翼移动，未被紧贴"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_16与左翼HOU_1形成两侧开阔空间",
+   "gravity_hint": "DAL_2持球吸引HOU_28+潜在弱侧协防，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_16",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL_2持球从右路突破至罚球线附近，申京正面封堵，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "pass to right wing DAL_16",
+    "probability": 0.3
+   },
+   {
+    "option": "急停跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人已深入三秒区但未完全摆脱，防守人贴身，选择有限",
+  "counterfactual": "若HOU_7提前绕前，则DAL_2可能被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005884.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:25",
+  "shot_clock": 24,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77，DAL 64；第3节剩余6:25，进攻时间24秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非回放帧"
+ },
+ "possession": "DAL（右翼球员#25持球，面向篮筐，准备突破或传球）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (HOU #20 near basket, DAL #25 ball-handler, others spacing)",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，右翼持球，身体前倾，面对HOU防守人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似申京，但号码不符；实际应为HOU #20不存在于给定名单，置信低→out_1），位于油漆区中央，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，高位肘区侧身面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见，左翼快速回撤，背对镜头"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号，弧顶位置，面向篮筐，双手张开"
+  },
+  {
+   "id": "HOU_out_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员从后场向中场奔跑，蓝鞋，身形瘦高"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼持球人开阔，左翼与底角空位明显",
+   "gravity_hint": "HOU #20在篮下形成内线引力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25"
+  ],
+  "space_creator": [
+   "DAL_out_2",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "DAL #25右翼持球单打，HOU一人贴防，其余四人站位分散，未形成协防压力",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者靠近持球人，且队友站位呈拉开单打阵型，非挡拆启动态",
+  "counterfactual": "若HOU收缩内线，则DAL可分球至左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

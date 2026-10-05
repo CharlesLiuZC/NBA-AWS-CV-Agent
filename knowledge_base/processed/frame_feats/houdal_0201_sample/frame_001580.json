@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001580.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:10",
+  "shot_clock": "unknown",
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，第一节 3:10；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队28号在弧顶持球，17号与10号分别位于左右翼，蓝队32号、13号、25号呈人盯人站位，21号在罚球线附近协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶右侧持球，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼45度空切后停步，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼三分线外站位，双手举高准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位贴身盯防HOU_17，身体前倾",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于三秒区左侧，双臂张开封堵内线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右肘低位侧身盯HOU_28，手干扰传球路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于罚球线附近，面向持球人保持距离"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，左翼HOU_17被DAL_32紧贴；罚球线区域拥挤",
+   "gravity_hint": "HOU_28持球吸引DAL_25与DAL_13部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在弧顶持球，HOU_10右翼空位，HOU_17左翼被贴防，DAL采用人盯人+弱侧收缩，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to HOU_10",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人处于标准horn站位起始点，两名翼侧球员一空一防，符合战术发起前静态构型",
+  "counterfactual": "若DAL_25换防延误，则HOU_10将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

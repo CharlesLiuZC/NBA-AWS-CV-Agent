@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004154.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:58",
+  "shot_clock": 24,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 1:58，24 秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球起跳投篮）",
+ "formation": "offense: horns；defense: man；白队1号在罚球线附近持球出手，2名蓝队球员（#2莱夫利、#7鲍威尔）贴身协防，其余球员站位呈Horns对称结构",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于罚球线内一步起跳投篮，双脚离地，右手出手"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，正面贴防HOU_1，双臂张开封盖"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔，位于右侧肘区，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，右翼三分线外静止观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森，右底角站位，面向弧顶"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，左翼回撤至三分线内，注视持球人"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判背号35，位于弧顶后方，非球员；按规则不计入players，此处误标，应剔除——修正：实际可见第6名球员为DAL_0（克里斯蒂），蓝衣0号位于左侧底线附近，退防姿态"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号克里斯蒂，左底角退守，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与右底角HOU_17形成弱侧空间开阔",
+   "gravity_hint": "HOU_1持球吸引DAL_2与DAL_7双人近距施压",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在罚球线内一步面对DAL_2单打出手，DAL_7协防补位，属典型低位隔离终结尝试",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_10 screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护动作发生，持球人独立运停后直接出手，队友未切入或挡拆",
+  "counterfactual": "若HOU_10提前上提掩护，则可能转为挡拆后分球或顺下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

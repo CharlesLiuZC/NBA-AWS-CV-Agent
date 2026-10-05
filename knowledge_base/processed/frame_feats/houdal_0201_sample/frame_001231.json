@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001231.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:24",
+  "shot_clock": 9,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第1节剩余5:24，进攻时间9秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（#32持球推进至弧顶左侧）",
+ "formation": "offense: horns；defense: man（DAL双人高位掩护发起，HOU外线1-2-2站位盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于弧顶偏左，面对HOU#28防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线左侧贴身防守DAL_32，双手张开封堵路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）从左底角向罚球线空切，未被紧贴"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在右翼三分线外，面向持球人观察阵型"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左肘低位为DAL_32做无球掩护，背对镜头仅见轮廓与号码"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站右底角三分位，双手下垂待接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（疑似#2莱夫利）在篮下卡位，背对镜头，仅见深色球衣与体型"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17与左翼DAL_25形成双侧空间点，中路拥挤",
+   "gravity_hint": "DAL_32持球吸引HOU_28+潜在协防者，但当前仅1人紧贴",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_25",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球于弧顶，DAL_11完成低位掩护，HOU_28单防未换防，进攻尚未触发出手或传球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.6
+   }
+  ],
+  "why": "掩护者DAL_11站位在肘区低位而非高位，且DAL_32未立即顺下或外弹，符合 horns 阵型中低位掩护启动特征",
+  "counterfactual": "若HOU提前换防，则DAL_11可顺下接球攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

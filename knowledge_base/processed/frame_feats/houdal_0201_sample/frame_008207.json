@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008207.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:49",
+  "shot_clock": 24,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 85 HOU 96 4TH 6:49 24；画面为丰田中心现场直播，非回放段"
+ },
+ "possession": "HOU（白队28号申京持球于中圈附近，准备发球）",
+ "formation": "offense: horns；defense: man；双方在中圈附近站位，HOU双内线（7、28）高位落位，DAL外线三人包夹中路，形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左肘高位，背身面向篮筐，双手叉腰站定"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在中圈顶弧，双手持球，面向裁判准备发球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘低位贴防HOU_7，身体前倾施压"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯（注：此处应为DAL球员误标；实际画面中该位置为DAL #13马绍尔，但号码模糊；按规则认不出→out_1），右翼站立，观察发球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码球员，左翼后撤步站位，手臂张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，从后场向中场快跑，已过半场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在罚球线内一步，面向申京，准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_1正切入右侧空档",
+   "gravity_hint": "HOU_28持球吸引三名DAL球员注意力（2、32、13方向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在中圈顶弧持球等待裁判鸣哨发球，双方完成死球重置站位",
+  "alternatives": [
+   {
+    "option": "horns set with screen from HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒进攻时间重置，裁判立于中圈，球员未启动进攻动作，属典型死球发球前静止阶段",
+  "counterfactual": "若申京快速发球给HOU_1，则可能形成early transition机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

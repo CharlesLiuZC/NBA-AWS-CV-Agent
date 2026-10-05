@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003141.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:31",
+  "shot_clock": 15,
+  "score": "HOU 37-37 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余7:31，比分37-37；回放横幅标注‘NBA常规赛 独行侠—火箭’，但当前为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣25号持球推进至弧顶，面向右侧进攻方向）",
+ "formation": "offense: horns；defense: man；独行侠双人高位掩护启动，火箭外线两人盯人+内线协防站位",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿持球于弧顶，面向右翼，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（非杜兰特，应为申京或范弗里特误标；实际号码模糊，置信低→out_1）在左肘高位贴防DAL_25"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔在左翼45度空切后停步，接应姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京在罚球线内一步卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格在右翼三分线外站位，未被贴身"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯在左底角上提至左肘低位作掩护"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔在后场中线附近回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨）在右底角空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，DAL_32与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28在油漆区吸引内线注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "DAL_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_25持球于弧顶，DAL_7从左翼切入，HOU_10上提掩护，形成Horns站位下的突破/分球选择",
+  "alternatives": [
+   {
+    "option": "DAL_25直接干拔三分",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_7顺下接掩护后攻筐",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型已成型，持球人有足够空间决策，防守未换防亦未收缩",
+  "counterfactual": "若HOU提前换防，则DAL_7切入路线将被封堵，被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

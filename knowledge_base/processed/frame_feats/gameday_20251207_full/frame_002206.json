@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002206.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:22",
+  "shot_clock": 23,
+  "score": "HOU 45-52 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 45 vs DAL 52，右下角标注 '3rd' 与 '10:22'；回放横幅含 'POR 116 @ DET 122' 为另一场赛事，不计入本场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进至前场左侧，面向右侧弧顶）",
+ "formation": "offense: transition_early；defense: man（红衣7、10、28呈半场落位，蓝衣25、13、另一蓝衣球员在前场形成快攻三角）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，未贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在罚球线内一步卡位，面对蓝衣25号"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右翼三分线外，双手张开退防姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）持球于左翼三分线外，正向弧顶移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在左肘低位为13号做无球掩护"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#32弗拉格）位于弧顶，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，背对镜头）在后场中线附近退防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京（HOU_28）区域开阔，无近身防守",
+   "gravity_hint": "HOU_10在油漆区吸引双人注意（DAL_25贴身+另一蓝衣协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL 13号持球快攻推进，HOU 10号在罚球线内卡位，28号右翼拉开空间，进攻尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "isolation_on_left_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll_with_HOU10_screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，无掩护完成，队友尚未落位，属典型early transition阶段",
+  "counterfactual": "若HOU_28提前落底角，则右翼空间压缩，DAL可能改走左路突破"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

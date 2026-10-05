@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004649.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:49",
+  "shot_clock": 13,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 59 - DAL 51，第三节 11:49，进攻时间 13 秒；画面左上角CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于右翼，准备发球；白队已落位防守）",
+ "formation": "offense: set_play（DAL在前场组织，多人站位等待发球）；defense: man（HOU五人分散站位，一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手张开准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在三秒区左侧边缘，面向篮筐防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左侧低位，贴身盯防蓝衣#21"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右翼持球，面对HOU#17，准备发球或突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于篮下左侧，正为倒地球员做掩护姿态（实际倒地球员为DAL#13马绍尔）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#13马绍尔），躺在左侧油漆区地板，手臂伸展，刚完成争抢"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "灰黑裁判服#4（非球员），位于弧顶，背对镜头；按规则不计入players，但因画面显著且编号清晰暂列，实际应剔除——修正：此人为裁判，不列入players；替换为：DAL_0（深蓝#0克里斯蒂）在右底角可见，但模糊；保守起见仅列5名高置信球员"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU#17与#28之间有空隙；左底角因倒地球员形成短暂真空",
+   "gravity_hint": "DAL#32持球吸引HOU#17注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "DAL_21",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#13倒地后比赛暂停，DAL#32在右翼准备边线发球，HOU全员落位防守，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.1
+   }
+  ],
+  "why": "倒地球员位于进攻方一侧油漆区，无明显争抢篮板动作，裁判未鸣哨抢板，更符合死球发球前状态",
+  "counterfactual": "若倒地球员为HOU，则可能触发进攻篮板争夺，但画面明确为DAL球员倒地"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

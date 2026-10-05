@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008672.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:46",
+  "shot_clock": 24,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 vs DAL 95，第4节剩余3:46，进攻时间24秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（阿门·汤普森#1持球推进方向朝右，申京#28无球前场左侧跟进）",
+ "formation": "offense: transition_early；defense: man（独行侠球员#32在后场退防，HOU双人前场快下，无明显阵型布位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白H-Town球衣#28申京，浅胡须，张口呼气，位于左侧三分线外向篮下移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白H-Town球衣#1阿门·汤普森，卷发，右手持球，正从中线向右侧运球推进"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，背对镜头站立于中线后方，面向前场"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（疑似#11欧文），仅右半身可见，位于右侧45度退防姿态"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿黑卫衣印‘WOLVES’男子蹲坐，非球员；画面最右仅见深蓝球衣臂部，号码不可辨，暂标out_2"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧翼申京#28开阔，右侧HOU推进路径有DAL#32滞后补位但未封堵",
+   "gravity_hint": "HOU_1持球吸引注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1持球快速推进，申京#28左侧空切，独行侠尚未落位形成完整防守阵型",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   },
+   {
+    "option": "set_play_initiation",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间满24秒且双方均未完成落位，符合转换进攻早期特征",
+  "counterfactual": "若DAL#32提前横移至罚球线，则HOU_1可能被迫回传或急停"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

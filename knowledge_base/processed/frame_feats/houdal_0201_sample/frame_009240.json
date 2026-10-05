@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009240.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:07",
+  "shot_clock": 17,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 97 - HOU 105，第4节 3:07，进攻时间17秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #21 and #17 near basket, #31 guarding top)；HOU控球侧形成双掩护站位",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（红白配色，号码清晰），位于三分线外弧顶，双手持球面向右侧翼"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森（红白配色，号码清晰），位于右翼45度，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森（红白配色，号码清晰），左翼站立，观察防守阵型"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣31号博格丹诺维奇（号码清晰），左翼贴身盯防HOU_1"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德（号码清晰），位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣17号（号码清晰，非HOU伊森），位于右肘高位，面向篮下"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯（号码清晰），位于后场中线附近回追"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号克里斯蒂（号码清晰），右底角空切路线启动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，DAL_0尚未到位形成弱侧空间点",
+   "gravity_hint": "HOU_28吸引DAL_21与DAL_17双人注意力，但未实际包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在horns站位下持球观察，右翼HOU_17空切未被封堵，DAL采用人盯人+低位drop防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screen for HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on right wing after pass",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双高位站位（horns）+持球人未突入，符合set offense起手阶段特征",
+  "counterfactual": "若DAL_31换防至HOU_28，则HOU_17将获得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

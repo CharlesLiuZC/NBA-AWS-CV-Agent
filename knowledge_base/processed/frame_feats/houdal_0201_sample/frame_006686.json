@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006686.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:52",
+  "shot_clock": 24,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 78，第三节剩余 1:52，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，属实时比赛画面非回放"
+ },
+ "possession": "HOU（球员20号在前场右侧站立，无持球，但HOU领先且刚完成进攻回合，结合计时器重置至24秒推断HOU刚获球权）",
+ "formation": "offense: transition_early；defense: man（HOU 20号站右翼，队友在左侧高位与底角，DAL球员呈人盯人站位，未形成完整阵地）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白H-Town 20号（白色头带、胡须明显），右翼站立，面向球场中央，未持球"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（背对镜头，仅见肩部与部分号码轮廓，疑似#10或#17），位于弧顶偏左"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣球员（侧身，号码不可辨），左翼贴防HOU无球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），高肘区回撤，面向HOU 20号方向"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（仅见下半身与球鞋，站左底角），疑似#8或#15"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 20号开阔，左底角有空间点|unknown",
+   "gravity_hint": "无明显吸双人防守者|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU刚完成得分或抢断，进入快攻过渡阶段，20号落位右翼等待发球/推进",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.2
+   }
+  ],
+  "why": "计时器重置为24秒且双方球员尚未落位成形，符合transition early特征",
+  "counterfactual": "若DAL已落位联防，则可能转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001854.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:26",
+  "shot_clock": 18,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 - DAL 22，第1节剩余1:26，进攻时间18秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#30持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#2与#10），#30右翼持球，#15左底角，#17右底角；DAL四人贴身盯防，#16与#2协防弧顶区域",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）持球于右翼三分线外，身体正对篮筐，未运球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（莱夫利？误；实为HOU #2应为申京？但申京穿#28；此处为HOU #2：查证HOU现役无#2，画面中为红白#2——实为DAL球员#2莱夫利穿蓝深球衣，误标；修正：该球员为DAL_2，见下）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站弧顶偏左高位，面向HOU持球人，双手张开防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站罚球线顶端，背身面向#30方向，准备挡拆"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）站左肘低位，盯防HOU #15"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站左底角三分线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站右底角，侧身观察持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站右底角三分线外，举手要球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于三秒区左侧，面向篮筐准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右底角（#15、#17）开阔，弧顶因双人站位略拥挤",
+   "gravity_hint": "HOU #30持球未吸引双人包夹，但#10高位站位牵制DAL #16与#2注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU执行horns阵型，#30右翼持球，#10高位策应，等待挡拆或外传三分机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #10 screen for #30",
+    "probability": 0.6
+   },
+   {
+    "option": "swing to left wing for #15 catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+底角拉开是典型horns战术结构，当前无掩护动作但已就位",
+  "counterfactual": "若#10提前下顺，则可能转为low_post_set或roll-man机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

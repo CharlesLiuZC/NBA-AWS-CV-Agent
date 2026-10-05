@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003557.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:04",
+  "shot_clock": 24,
+  "score": "HOU 44-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 44 - DAL 41，第二节剩余5:04，进攻时间24秒；画面中无回放横幅干扰，为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#7持球推进右翼，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻跟进与退防姿态，无明显阵型布位）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球位于右翼三分线外，面向篮筐，准备组织"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#1（鲍威尔）位于高位肘区，面向持球人，防守姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站在弧顶，观察局势"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在左翼退防，背对镜头"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，面向篮筐准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员在右底角站位"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在后场左侧退防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_28在油漆区形成内线牵制点",
+   "gravity_hint": "HOU_7持球吸引DAL_1贴身防守，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球从右翼推进，申京顺下至罚球线内，独行侠四人退防落位，尚未形成完整防守阵型",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_7",
+    "probability": 0.3
+   },
+   {
+    "option": "handoff_to_HOU_28",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人处于转换初期、进攻时间充足，且队友尚未完成落位，属典型early transition阶段",
+  "counterfactual": "若HOU_28提前卡位更深，则可能触发挡拆或内线强打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

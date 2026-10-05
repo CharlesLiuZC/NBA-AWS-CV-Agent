@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002536.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:11",
+  "shot_clock": 13,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 28 分，第二节剩余 11:11，进攻时限 13 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣31号持球推进至弧顶，面向右侧半场）",
+ "formation": "offense: horns；defense: man；独行侠在前场弧顶双人高位站位（31号+另一蓝衣），火箭三人收缩内线防突破，外线留空但有协防准备",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号（鲍格达诺维奇）持球于三分线外弧顶，面向右侧，未被贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站右肘高位，面向持球人，双臂张开施压"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）位于篮下油漆区中央，背对镜头，准备协防"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣6号（马绍尔？注：实际马绍尔穿13号，此处疑为误标；按画面号码6+蓝深+右翼→暂标DAL_6）向底角移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于左翼三分线外，回追姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未清号码球员（疑似13号马绍尔）在左肘低位做无球掩护"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未清号码球员（背影，位置左后场）快速回撤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL_6正向该处移动；左翼HOU_1身后有空档",
+   "gravity_hint": "HOU_28与HOU_30形成内线双塔引力，吸引DAL持球人犹豫",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_6"
+  ],
+  "gravity_creator": [
+   "HOU_28",
+   "HOU_30"
+  ],
+  "actual_action": "DAL_31在弧顶持球观察，HOU双内线收缩，DAL右翼6号空切底角，形成弱侧三分机会",
+  "alternatives": [
+   {
+    "option": "DAL_31突分给右底角6号",
+    "probability": 0.6
+   },
+   {
+    "option": "DAL_31自己干拔三分",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns阵型下持球人通常选择突分或中距离，当前防守重心内收，弱侧空间打开",
+  "counterfactual": "若HOU外线轮转更快，则DAL_6将被封堵，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

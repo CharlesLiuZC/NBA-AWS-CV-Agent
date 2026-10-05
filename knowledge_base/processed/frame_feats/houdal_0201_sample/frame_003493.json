@@ -1,0 +1,134 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003493.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 43-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 43 - DAL 41，第二节剩余5:30，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号持球于右侧三分线外准备投篮）",
+ "formation": "offense: horns；defense: man；白红队28号在右翼高位持球，两名队友（7号、18号）在罚球线两侧形成Horns站位，蓝深队三人贴身盯防，一人协防弧顶",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣28号（申京），右翼三分线外持球举球瞄准，无明显防守紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣7号（杜兰特），左肘高位面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "HOU_18",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣18号（号码可见但未匹配标准名单，疑似替补或误标；位置左肘高位，背身对抗DAL 32号）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），左肘高位贴身防守HOU 18号"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号（克里斯蒂），左翼快速回撤至三分线内"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿），位于油漆区中央，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣20号（号码可见，非标准名单；右底角空位站立，手臂抬起示意）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），弧顶位置，面向持球人移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU 20号开阔，左翼HOU 7号有半步空间",
+   "gravity_hint": "HOU 28号持球未吸引双人包夹，防守重心偏左肘",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_shot",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 28号在右翼Horns阵型下执行中距离跳投准备，防守为单人盯防+弱侧协防",
+  "alternatives": [
+   {
+    "option": "传球至左肘HOU 7号切入",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传右底角HOU 20号",
+    "probability": 0.4
+   }
+  ],
+  "why": "Horns站位拉开空间，持球人视野良好且无紧逼，符合set play中高效率出手选择",
+  "counterfactual": "若DAL 0号提前绕前，则HOU 28号可能被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

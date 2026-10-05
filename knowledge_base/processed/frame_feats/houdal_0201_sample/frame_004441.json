@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004441.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "0:53.1",
+  "shot_clock": 13,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49，第二节剩余53.1秒，进攻时间13秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’为赛事标识，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在左侧低位持球，面向篮筐，队友在弧顶与右侧翼站位，推进方向向右）",
+ "formation": "offense: low_post_set；defense: man（DAL #32低位背身持球，HOU #10、#81等多人贴身协防；HOU内线收缩，外线保持人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左侧油漆区背身持球，左肩对抗HOU#10，身体微屈准备转身"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）正面贴防DAL#32，双臂张开封堵转身路线"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服#81（裁判）位于罚球线底角，非球员，但画面中显著；按规则不计入players，此处误标，应剔除——修正：此人为裁判，不列入players"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站在右侧高位肘区，面向篮下，双手举高准备抢板"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）在三分线顶弧移动，远离持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在右侧45度三分线外站定，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左侧翼侧回撤，手臂前伸防突破"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼与顶弧开阔，HOU外线收缩导致弱侧空档",
+   "gravity_hint": "DAL#32吸走HOU#10+潜在协防者（#28在肘区预备），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_13",
+   "DAL_00"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32背身单打HOU#10，申京在高位准备协防抢板，进攻未出手，处于强对抗僵持阶段",
+  "alternatives": [
+   {
+    "option": "传球至右侧翼DAL#13空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "转身跳投或勾手",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人低位强占位置且防守人贴身，无明显传球窗口，但弱侧空间存在，战术倾向终结而非分球",
+  "counterfactual": "若HOU#28提前绕前，则DAL#32将被迫回传顶弧，进攻节奏延缓"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

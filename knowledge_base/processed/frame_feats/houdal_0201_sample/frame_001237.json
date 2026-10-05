@@ -1,0 +1,139 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001237.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 7,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余 5:22，进攻时间 7 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白队28号申京在篮下持球准备出手，红队7号杜兰特站罚球线附近策应）",
+ "formation": "offense: low_post_set（申京低位要位，伊森17号底角外弹，鲍威尔7号协防护框）；defense: drop（独行侠内线收缩，外线保持单防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背身靠打，右脚在前，左手控球，位于罚球线内一步油漆区"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在右侧高位肘区，面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于右侧底角三分线外，面向弧顶，准备接应传球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，贴身防守申京，左臂上举干扰，双脚张开卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，站左侧45度翼侧，盯防HOU 1号方向（画面中1号未完全入镜）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于左侧低位肘区，背对镜头，疑似准备抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在中圈弧顶，面向前场，双手叉腰观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于己方半场中线后，面向前场，已回防到位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角伊森17号开阔，但申京被包夹致空间压缩",
+   "gravity_hint": "申京28号吸走鲍威尔7号与潜在协防者（莱夫利2号位置暗示协防意图）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京28号低位背身单打鲍威尔7号，伊森17号底角牵制，杜兰特7号高位策应，形成三威胁局面",
+  "alternatives": [
+   {
+    "option": "申京转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "分球底角伊森三分",
+    "probability": 0.35
+   },
+   {
+    "option": "回传杜兰特中距离",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京已建立低位优势且防守人单防，但协防者已在视野内，故选择高概率终结或转移",
+  "counterfactual": "若申京提前出球给伊森，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

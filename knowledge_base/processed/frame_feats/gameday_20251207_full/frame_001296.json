@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001296.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 25-34 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红HOU 25，右蓝DAL 34；下方显示‘2nd’与‘8:42’；横幅为MEM vs LAC回放信息，非本场实时比分"
+ },
+ "possession": "HOU（#7持球于弧顶准备发球）",
+ "formation": "offense: horns；defense: man（HOU #7在弧顶持球，#15在右侧翼接应，DAL #31站左侧翼防守，裁判持球待发）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，清晰可见，位于三分线外弧顶持球，双臂交叉准备发球"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，背对镜头，右翼伸手要球，位置明确"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（克莱·汤普森？但按题设为DAL球员），站立于左翼，面向HOU #7，防守姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "sideline",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见球员，站在左侧边线附近，背对镜头，疑似#2莱夫利或#25华盛顿"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "持球待发",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿黑白条纹衫，持球于HOU #7前方，准备开球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #15右翼开阔，DAL #31专注盯防#7导致弱侧空档",
+   "gravity_hint": "HOU #7吸引DAL #31单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球于弧顶，HOU #7准备接球发起进攻，属死球后重新发球阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "记分牌显示比赛进行中且有计时，但裁判持球、双方站位静止，符合死球重发特征",
+  "counterfactual": "若HOU #7直接运球突破，则转为early_offense"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

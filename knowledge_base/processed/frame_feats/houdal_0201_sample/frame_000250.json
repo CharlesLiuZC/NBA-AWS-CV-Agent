@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000250.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:16",
+  "shot_clock": "17",
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第一节剩余 10:16，进攻时间 17 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1 阿门·汤普森空中持球上篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: man（HOU 快攻推进，DAL 2号莱夫利与00号球员（实为DAL #0 克里斯蒂）就近补防，其余防守人回位中）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森腾空上篮，右手持球，左脚起跳，身体前倾接近篮筐"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（号码误显为00）在篮下起跳封盖，右臂伸展，面向HOU_1"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利站在罚球线附近观察，双手张开准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格位于弧顶偏左，面向篮下，未参与当前攻防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（注：实际应为#7申京，但画面中该球员体型与申京吻合；HOU #7为申京，非杜兰特）位于右侧45度，向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在左底角站位，背对镜头，疑似#10贾巴里·史密斯"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员在后场左侧快步回追，疑似#7鲍威尔"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与out_1形成弱侧牵制点",
+   "gravity_hint": "HOU_1吸走DAL_00与DAL_2两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "fast_break",
+  "key_players": [
+   "HOU_1",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1接前场传球快速突破上篮，DAL_00起跳封盖形成对抗",
+  "alternatives": [
+   {
+    "option": "HOU_1分球右翼HOU_7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1假投真传给顺下队友",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻发起于后场抢断/长传，节奏快，防守尚未落位，属典型快攻上篮",
+  "counterfactual": "若DAL_2提前卡位或DAL_00延迟起跳，则HOU_1可能完成无对抗上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

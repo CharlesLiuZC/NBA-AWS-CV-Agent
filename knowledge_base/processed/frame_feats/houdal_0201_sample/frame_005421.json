@@ -1,0 +1,119 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005421.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 24,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节 8:55，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1在罚球线附近持球，面向篮筐，队友在两侧落位，无明显推进动作，属set offense起始）",
+ "formation": "offense: horns；defense: man（HOU #1居中高位持球，#28与#17分列两侧肘区，DAL #32、#13、#0呈人盯人站位，#13贴防#28，#0守右翼）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），卷发，站在罚球线顶弧持球，面向篮筐，双手控球，无防守紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），站在左肘区，被DAL #13（马绍尔）贴身防守，身体微侧向内线",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼三分线内一步，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在中圈后方，观察持球人，未直接参与贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），左肘区紧贴HOU #28，双臂张开，重心压低",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），右翼三分线外，面向HOU #17，保持距离"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #17开阔，左肘HOU #28被紧逼；底角空虚但无球员",
+   "gravity_hint": "HOU #1持球吸引DAL #13协防至左肘，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #1高位持球组织，HOU #28在左肘被DAL #13紧贴，HOU #17右翼空位待命，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to HOU_17 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型下高位持球+双侧肘区落位，典型Set Play起手式，尚未触发掩护或出手",
+  "counterfactual": "若HOU #28提前顺下而非卡位，则可能形成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

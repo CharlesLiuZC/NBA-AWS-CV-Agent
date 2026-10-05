@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008156.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "4:21",
+  "shot_clock": 16,
+  "score": "HOU 99-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 99（红底）、DAL 76（蓝底），4:21 剩余时间，16 秒进攻时限；横幅中火箭 49.3%、灰熊 46.3%、活塞 46.3% 为其他场次数据，非本场实时比分"
+ },
+ "possession": "HOU（红衣球员#20持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: isolation / defense: man（HOU #20单打，DAL #5（黑衣）贴身防守；其余球员分散站位，无明显掩护或战术跑动）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（芬尼-史密斯？但号码不符；实际应为HOU #20——查表无#20，疑为游戏建模错误或out_1；红衣+20号+右翼持球，置信度低）"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#5（疑似游戏建模角色，DAL无#5现役球员；位置在HOU_20身前贴防，动作明确）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于罚球线延伸右侧，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），位于三秒区左侧边缘，背对镜头"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无KD；查表HOU无#7，疑为游戏建模错误→out_1；红衣+7号+左翼回撤）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），位于弧顶偏左，观察持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（左底线附近，背对镜头，疑似#10贾巴里·史密斯或#17伊森，号码模糊）"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（右底角，蹲姿准备接应）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_20单打区域被压缩",
+   "gravity_hint": "HOU_20吸引DAL_5紧贴，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_5"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU #20右翼持球面对DAL #5单打，未启动突破或传球，处于观察阶段",
+  "alternatives": [
+   {
+    "option": "传右底角空位",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间尚余16秒，持球人未受协防压力，但防守人贴身，选择单打合理",
+  "counterfactual": "若DAL采用2-3联防，HOU_20将被迫传球，空间点（右底角）可能获得三分机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.72
+}

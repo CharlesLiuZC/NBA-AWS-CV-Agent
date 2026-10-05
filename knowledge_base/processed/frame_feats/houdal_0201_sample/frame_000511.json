@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000511.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:46",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 8:46，24秒进攻时钟；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set；defense: drop（内线球员下压防突破，外线保持间距）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#21加福德，红区中央起跳投篮，双手举球过头，身前有HOU白1号贴防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#1阿门·汤普森，紧贴DAL#21封盖姿态，双臂上举"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝#25P.J.华盛顿，左肘高位侧身观察，未参与掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#10贾巴里·史密斯，左翼回撤，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝#32弗拉格，后场右侧行进中，持球准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#17伊森，右底角站位，面向弧顶"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白球衣号码模糊（疑似#30卡佩拉），左低位背身卡位，面对DAL替补席方向"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#17开阔，但未被利用；左翼HOU#10空位但远离球",
+   "gravity_hint": "DAL#21吸走HOU#1与潜在协防者，形成2v1局部强点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL#21在罚球线内一步持球面框中距离出手，HOU#1贴身干扰，其余球员落位常规攻防阵型",
+  "alternatives": [
+   {
+    "option": "pass_out_to_corner_HOU_17",
+    "probability": 0.3
+   },
+   {
+    "option": "fake_and_drive_to_rim",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），选择低位强打而非传导，反映战术意图为消耗+制造犯规或高效率终结",
+  "counterfactual": "若HOU#10提前换防至DAL#21，则可能迫使传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

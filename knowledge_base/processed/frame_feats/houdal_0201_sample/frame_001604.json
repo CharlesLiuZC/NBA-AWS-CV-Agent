@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001604.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:58",
+  "shot_clock": 6,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，1st节剩余2:58，进攻时间6秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在右侧底角起跳投篮，球刚离手；红衣28号申京与29号（应为HOU_29？但HOU无29号，实为HOU_15谢泼德误标29？见下文）在篮下协防，进攻方向由右向左）",
+ "formation": "offense: transition_early（快攻尾声/半转换），defense: man（红衣28、15、29三人盯人围堵篮下，7号退守弧顶）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于三分线外弧顶，背对篮筐，未参与当前攻防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下左侧，双臂张开封盖，正对投篮者"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）实际穿29号？画面中该球员球衣印29但HOU无29号；结合号码表，应为误标，实为#15谢泼德（常见转播错误），位于篮下右侧举手干扰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球投篮",
+   "pressure": "contested",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右侧底角起跳出手，身体后仰，球已离手"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在罚球线左下方，面向篮筐准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左翼三分线外，背身观察，未参与当前回合"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_7无人紧逼；右底角被包夹",
+   "gravity_hint": "DAL_32吸引三人防守（HOU_28、15、29）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32右底角急停跳投，HOU三人收缩护框，属转换进攻末段出手",
+  "alternatives": [
+   {
+    "option": "pass_out_to_left_wing_HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间仅6秒，且DAL_32已起跳，无足够时间传导；防守重心全压篮下形成强 Contest",
+  "counterfactual": "若HOU_7提前落位左翼空位，DAL_32可分球制造wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002762.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:33",
+  "shot_clock": "11",
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余9:33，进攻时间11秒，双方35平；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号持球在篮下出手，球在空中）",
+ "formation": "offense: low_post_set；defense: drop（HOU 30号低位背身单打，DAL 13号与21号双人协防内线，10号退至罚球线附近形成drop coverage）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，背身持球于油漆区左侧，正起跳投篮，球已离手"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，贴身防守HOU_30，左臂上举干扰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于篮下右侧，准备协防封盖"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7范弗里特，站在罚球线延伸位，观察落点"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯，位于三分线顶弧，面向篮筐回撤"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，站右翼45度，未参与当前防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左底角三分线外，刚完成掩护后外切"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森，位于后场中线附近，面向前场"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），站右底角，疑似#15谢泼德"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_28与out_1处有空位",
+   "gravity_hint": "HOU_30低位持球吸引DAL 13+21双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_13",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30低位背身单打，DAL双人协防，球已出手为中距离受干扰投篮",
+  "alternatives": [
+   {
+    "option": "HOU_30传球给外弹的HOU_28三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_30假投真传给弱侧底角out_1",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_30占据低位且有身体对抗优势，但DAL提前协防形成双人夹击，迫使仓促出手",
+  "counterfactual": "若HOU_30早半秒传球，HOU_28将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

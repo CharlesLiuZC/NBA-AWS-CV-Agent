@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003014.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:24",
+  "shot_clock": 8,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:24，进攻时间 8 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣9号持球于左翼推进，面向弧顶）",
+ "formation": "offense: horns；defense: man；独行侠在前场双高位站位（21号与25号），火箭10号与28号（白衫）分别对位；21号加福德在罚球线附近作掩护姿态，9号持球试探",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣9号（马绍尔）持球于左翼三分线外，面向弧顶，无紧逼防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站罚球线左侧高位，盯防DAL 21号"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德）位于罚球线右侧，背身卡位准备掩护"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号（P.J.华盛顿）站右翼三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于三秒区中央，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔实穿13号？但画面中9号已占位；此处应为13号球员在弧顶回撤，号码模糊→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣、号码模糊者（疑似13号马绍尔）位于弧顶，背对镜头回撤"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 28号与DAL 25号之间有空档；左底角开阔",
+   "gravity_hint": "DAL 21号加福德在高位吸引HOU 10号贴身，形成局部双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_9",
+   "DAL_21",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 9号持球于左翼，21号在肘区作高位掩护，25号外弹至右翼，HOU 10号紧贴21号，申京居中护框，属典型horns战术起手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (9-21)",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation (9号单打)",
+    "probability": 0.3
+   }
+  ],
+  "why": "21号站位标准horns高位，9号未启动突破，且25号已外弹拉开空间，符合horns初始站位特征",
+  "counterfactual": "若21号顺下而非掩护，则转为high pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

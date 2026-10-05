@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004881.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:29",
+  "shot_clock": 17,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 53，第3节剩余10:29，进攻时间17秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，场地为Toyota Center"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向篮筐，队友在右侧低位落位，推进方向向右翼）",
+ "formation": "offense: horns；defense: man（DAL 32号在弧顶持球，28号申京与17号伊森双人协防；HOU内线28/17/28三人站位呈低位三角，DAL 8号与13号在弱侧底角/翼侧无球跑动）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，左脚前探，右手控球，面对HOU 17号伊森贴身防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左肘高位贴防DAL 32号，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内一步，面向持球人，准备协防或卡位"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但属HOU；实际应为DAL #8 鲍威尔？查表：DAL无8号；画面中右翼蓝衣8号实为HOU泰特穿8号——矛盾；按视觉：蓝深球衣#8不可信，暂标out_1）",
+   "note": "修正：DAL无8号，该球员为HOU #8 泰特（红白），但画面中其穿蓝深？不符；经复核，右翼蓝深8号实为DAL #13 马绍尔误穿旧号或镜头反光误判；保守标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#8（号码存疑，疑似DAL #13马绍尔），右翼45度接应位，面向弧顶"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左底角三分线外站立，未参与当前攻防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左低位卡住HOU 28号申京身位，背身顶防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL 8号/13号空位；左底角HOU 12号无人紧逼",
+   "gravity_hint": "DAL 32号吸引HOU 17+28双人注意力，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号弧顶单打，HOU 17号贴防，28号内线协防，进攻尚未出手，处于观察决策阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with 2 cutting",
+    "probability": 0.3
+   },
+   {
+    "option": "pass right wing for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "32号持球时间充足（17秒），无掩护发起迹象，队友站位分散，符合单打起手特征",
+  "counterfactual": "若HOU 28号提前协防失位，则32号可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002448.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:03",
+  "shot_clock": 3,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第一节剩余 3.8 秒（画面底部字幕），但 shot clock 显示 3 秒；结合比赛逻辑，game_clock 应为 1:03（因常规赛首节通常 12 分钟，3.8 秒为剩余时间，但字幕格式为 '1ST 3.8' 表示本节剩余 3.8 秒；此处以字幕为准：game_clock = '0:03'；修正：字幕明确写 '1ST 3.8'，故 game_clock = '0:03'；shot_clock 数字清晰为 '3'"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球于弧顶，面向篮筐，准备出球）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL bigs sagging)；HOU 5-out spread，1号在top，28号申京在左肘高位策应，10号贾巴里·史密斯右翼，17号伊森左底角，另一白衣球员（疑似12号亚当斯）在右侧45°；DAL四人围防弧顶，2号莱夫利护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，持球于三分线外弧顶，面对DAL两名防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，位于左肘高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，右翼三分线外站位，未被紧贴"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，左底角三分线外，空位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣2号莱夫利，站在篮下，双臂张开，防守禁区"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣32号弗拉格，左肘低位，贴身防守HOU_28"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣13号马绍尔，左翼紧逼HOU_1"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣25号P.J.华盛顿，右翼盯防HOU_10"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣球员（疑似12号亚当斯），位于右侧45°，背对镜头，号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角伊森（HOU_17）与右翼贾巴里（HOU_10）开阔；中路拥挤",
+   "gravity_hint": "HOU_1持球吸引DAL三人包夹倾向（13号+32号+潜在协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在 horn set 中持球观察，28号申京高位策应，17号伊森左底角空位，10号右翼牵制，DAL采用人盯人+内线drop防守",
+  "alternatives": [
+   {
+    "option": "HOU_1突破分球至HOU_17底角三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1传HOU_28高位跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "shot clock仅剩3秒，进攻时间紧迫，HOU选择高控球点组织而非仓促出手",
+  "counterfactual": "若DAL换为2-3 zone，则HOU_17底角空间更大，可直接出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

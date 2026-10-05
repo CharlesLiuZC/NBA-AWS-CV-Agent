@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000518.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:43",
+  "shot_clock": 20,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第1节 8:43，进攻时间20秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣32号持球推进中，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，属快攻转换初期）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于中圈偏左，双手持球向前推进，姿态低重心"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左侧高位肘区，面向持球人回追"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼45度快速回撤"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼向底角移动，背对镜头但号码清晰"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯），位于罚球线内侧，背身站位"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（后场右侧），正从己方半场回追"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_corner",
+   "action": "跑动跟随",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#81，右底角奔跑跟进"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防守尚未完全落位",
+   "gravity_hint": "DAL_32持球吸引HOU_17与HOU_1注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球由后场推进至前场中圈，HOU四人回防，进攻尚未成型，属转换进攻早期阶段",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人已过半场但未发起攻击，队友尚未形成接应三角，防守未完全到位，符合transition定义",
+  "counterfactual": "若HOU_17提前绕前逼抢，可能迫使DAL_32回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

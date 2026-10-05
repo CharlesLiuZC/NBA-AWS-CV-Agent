@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001634.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:43",
+  "shot_clock": 11,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 20，第1节剩余2:43，进攻时间11秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#25持球于弧顶向右侧推进，红衣#28申京退防中）",
+ "formation": "offense: horns；defense: man；DAL在弧顶双掩护站位启动，HOU四人落位半场人盯人，申京贴防持球人，伊森（#17）协防弱侧底角",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球，身体前倾准备突破，被红衣#28紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，高肘区贴身防守持球人，左臂张开干扰视线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼45度空切后回撤至三分线外，无人贴防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，篮下背身卡住DAL#21加福德（可见部分），准备护框"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，从弱侧顺下至罚球线，被HOU#10与#17伊森双人夹击"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，低位斜插补防加福德，右手举高封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼三分线外接应点位，HOU无人贴防"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，底线附近回追，面向前场观察局势"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#13马绍尔开阔，左翼#2莱夫利亦有空间",
+   "gravity_hint": "申京（#28）吸引持球人全部注意力，形成单点强压",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#25持球于horns站位发起挡拆，#21加福德提上掩护后顺下，HOU#28换防+伊森协防形成双人包夹",
+  "alternatives": [
+   {
+    "option": "DAL#25直接干拔中距离",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL#25分球右翼#13空位三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "horns阵型下掩护人顺下是标准响应，且申京换防暴露内线空隙，触发协防压缩空间",
+  "counterfactual": "若HOU采用drop coverage，则加福德将获得空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

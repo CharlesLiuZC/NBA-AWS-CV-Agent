@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008092.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 - DAL 85，第4节剩余7:02，进攻时间24秒；画面为实时比赛非回放（无回放横幅覆盖球场）"
+ },
+ "possession": "DAL（球在空中向左翼弹跳，DAL球员32号站立观察，HOU球员弯腰准备抢断/卡位，无明确持球人；结合前帧推断刚完成防守篮板或界外发球，当前为死球过渡期，暂判dead_ball_reset前瞬间，但按可见动作倾向DAL将获球权）",
+ "formation": "offense: unknown；defense: man（双方球员分散站位，无明显战术阵型，属暂停后重新组织前的散点站位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "站立观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，站立于三分线外弧顶，双手自然下垂，注视球方向"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "弯腰准备",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#0克里斯蒂，右翼弯腰，双手撑膝，面向球场中央"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "弯腰卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#7杜兰特（注：实际HOU无7号，此处应为误标；根据号码与球衣颜色，更可能为HOU #1阿门·汤普森或#10贾巴里·史密斯；但画面中该球员穿红白、号码模糊似7，保守标out_1）",
+   "note": "号码辨识存疑，HOU无7号，疑似#1或#10，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "弯腰护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣无清晰号码，位于油漆区左侧弯腰，背对镜头，疑似内线球员"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣，仅见背部与短裤，位于底线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，DAL 32号无人紧逼",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_out_1"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [],
+  "actual_action": "暂停后双方球员归位，球在地面弹跳，尚未发球，处于死球重置阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_contest",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示比赛进行中，但场上无持球人、多人弯腰准备，符合暂停/犯规后发球前状态",
+  "counterfactual": "若球被HOU球员抢先触到，可能形成快攻反击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

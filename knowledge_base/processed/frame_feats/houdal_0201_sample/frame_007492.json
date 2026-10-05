@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007492.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:38",
+  "shot_clock": 18,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 9:38，进攻时间18秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#32持球于右翼三分线外准备投射）",
+ "formation": "offense: horns；defense: man（DAL #32在右翼高位持球，#9与#30站底角/侧翼，HOU三人贴身盯防形成人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）右翼三分线外持球，身体微屈准备出手，被HOU防守者紧贴"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）站高位肘区，面向持球人，双臂张开协防"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔）位于右底角，空位等待传导"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）位于弧顶后撤步位置，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）左翼45度移动中，未接球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（疑似#2莱夫利）低位掩护位，背对镜头，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#9开阔，但持球人未传导；左翼#28空位但距离远",
+   "gravity_hint": "DAL_32吸走HOU两名防守者（#30+另一人），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL #32右翼持球面对HOU双人包夹前的单打决策瞬间，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至右底角#9空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破至罚球线急停跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于高压力单打位，防守者已形成夹击趋势，但尚未完全合围，存在出球窗口",
+  "counterfactual": "若HOU提前换防或收缩，#9将更空，但当前防守策略为强侧锁死持球人"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001403.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:38",
+  "shot_clock": "unknown",
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 14 HOU 17，1ST 4:38；横幅文字‘NBA常规赛 独行侠—火箭’确认对阵双方"
+ },
+ "possession": "HOU（白球衣球员#15谢泼德持球于弧顶，面向右侧推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德持球于三分线顶弧，面向右翼，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特站右翼45度，未被贴防，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在左翼低位蹲守，面对HOU#15方向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在高位为队友做无球掩护，身体侧向HOU#15"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京在罚球线内一步顺下，被DAL#2与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员蹲守左底角，背对镜头"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣未识别号码球员站右底角，手臂张开准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7与右底角HOU_out_1形成双空间点，开阔",
+   "gravity_hint": "HOU#28申京顺下吸引双人协防，为外线创造空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#15谢泼德持球发起高位挡拆，HOU#28申京顺下，DAL#2莱夫利换防后协防形成双人包夹",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_15",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京顺下路线明确且触发两人防守，符合挡拆核心特征",
+  "counterfactual": "若DAL不换防而选择沉退，则申京将获得空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

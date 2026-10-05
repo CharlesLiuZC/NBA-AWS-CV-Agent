@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002992.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:35",
+  "shot_clock": 19,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:35，进攻时间 19 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员#15谢泼德持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双掩护站位发起战术，DAL四人落位人盯人，一人协防内线",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，弧顶持球，面向篮筐，左手控球准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区左翼，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右侧45度三分线外，空位等待传导"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，右底角蹲守，盯防HOU右翼球员"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（实穿13号），篮下卡位，与队友形成双人协防内线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左肘低位，正为队友做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左侧45度三分线外移动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左翼out_1形成两侧开阔空间",
+   "gravity_hint": "HOU_28申京在高位吸引DAL内线收缩，形成引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以 horns 阵型发起进攻，#15谢泼德持球观察，#28申京高位策应，#1阿门外弹制造三分机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_15",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation on HOU_15 at top",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双人站位+高位中锋+侧翼拉开，典型 horns 起手式，非快攻亦非死球",
+  "counterfactual": "若DAL提前换防，则HOU_15可直接突分至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

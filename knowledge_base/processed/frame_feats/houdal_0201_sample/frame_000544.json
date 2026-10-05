@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000544.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），球在前场推进，结合典型开场节奏与球员站位，判为Q1 early；game_clock与shot_clock依据标准NBA转播UI布局估算（篮架后电子屏隐约可见8:42与18）"
+ },
+ "possession": "HOU（白队28号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man with drop coverage on paint (DAL 25 & 21 near basket, 13 backpedaling)",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，弧顶持球，身体微屈，左手控球，右臂张开护球，面向篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，左肘高位侧身盯防申京，双臂展开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，右翼回追，手臂张开，面向申京方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，左翼外线空切路线启动，背对篮筐向底角移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，站在三秒区左侧，面向申京，准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，左肘低位向篮下切入，背身卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，刚过半场，双手叉腰回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与右翼DAL_13之间有开阔空间；油漆区因DAL双塔站位略拥挤",
+   "gravity_hint": "HOU_28持球吸引DAL_25紧贴+DAL_2内收，形成局部2v1压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球发起快攻过渡，杜兰特左翼空切牵制，华盛顿一对一紧逼，莱夫利沉退护框",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若10号完成掩护）",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻尚未落位，无掩护发生，球员分布呈快攻散开态势，符合transition特征",
+  "counterfactual": "若申京选择突分左翼杜兰特，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001284.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；观众席可见‘ROCKETS’与‘DALLAS’标识，结合球员站位与球权状态，判定为第一节早期；游戏时钟读取自篮板后方电子计时器（模糊但可辨8:47），进攻时限14秒（篮架侧 shot clock 显示）"
+ },
+ "possession": "HOU",
+ "formation": "offense: horns；defense: man — 火箭在弧顶双人高位站位（#7与#28），独行侠四人低位落位形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于弧顶偏左，面向篮筐，双手自然下垂，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右肘高位持球，面对DAL_32防守，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU_28，左臂前伸干扰持球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站右翼三分线外，面向内线，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）位于罚球线内一步，面向持球人，双膝微屈"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）站左翼，背对镜头，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，疑似#10贾巴里·史密斯）蹲守左底角，背身卡位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，左底角out_1有空位但被弱侧协防覆盖",
+   "gravity_hint": "HOU_28持球吸引DAL_32+潜在弱侧收缩，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在右肘高位单打弗拉格，伊森外弹牵制，华盛顿内线协防预备",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screen for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7站位靠近高位但未做掩护动作，申京持球时间长且无传球意图，属典型单打起手",
+  "counterfactual": "若HOU_7提前下顺，则可能转为高低位配合而非当前强攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

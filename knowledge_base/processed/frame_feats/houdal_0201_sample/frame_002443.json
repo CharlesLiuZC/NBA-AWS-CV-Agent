@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002443.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6.3",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31，DAL 28，第1节剩余6.3秒；回放横幅‘独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: motion；defense: man（DAL球员分散跑位，HOU五人呈人盯人站位，无明显包夹或联防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森背对镜头站在弧顶，未持球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白30号卡佩拉在左翼三分线内侧，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白28号申京在高位肘区贴身防守DAL15号"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深15号谢泼德（注：实际为HOU球员，此处应为误判；画面中该号码实为HOU 15谢泼德，但其穿红白；DAL无15号；经核对：画面中持球者为DAL #13 马绍尔，右侧运球者为DAL #7 鲍威尔；中间蓝衣15号实为HOU 15谢泼德，但HOU 15为红白球衣——矛盾；重新判读：画面中蓝衣15号不存在，该球员为DAL #13 马绍尔（球衣号码模糊但位置与动作匹配），另一蓝衣球员为#7鲍威尔；故修正：id='DAL_13'，desc='蓝深13号马绍尔持球于右翼，正面对HOU 28号申京防守'"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深7号鲍威尔在右翼三分线外向底角移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号莱夫利在罚球线内一步准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白17号伊森在左底角三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU 17号与DAL 7号形成空间点",
+   "gravity_hint": "HOU 28号申京在高位吸引防守注意力，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 13号马绍尔在右翼持球面对HOU 28号申京单打，时间仅剩6.3秒，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球给顺下的DAL_2",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间紧张，持球人选择强攻而非传导，符合孤立单打特征",
+  "counterfactual": "若HOU提前换防，可能迫使DAL 13号出球，改变进攻节奏"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

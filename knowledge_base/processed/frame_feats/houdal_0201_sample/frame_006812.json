@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006812.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:06",
+  "shot_clock": 19,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示2:06/19，无比分；回放横幅标‘NBA常规赛 独行侠—火箭’，但未提供实时比分"
+ },
+ "possession": "HOU（红白球衣球员28号申京正上篮，球在篮筐上方，进攻方为HOU）",
+ "formation": "offense: low_post_set；defense: drop（申京低位持球攻框，防守者后退护筐，另一HOU球员17号伊森在左侧伸手干扰）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": " rim_attempt",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头起跳上篮，右手持球接近篮筐"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左侧伸手干扰，疑似误判为协防实为进攻方队友卡位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#2莱夫利或#21加福德），在篮下举臂封盖申京上篮"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（背影，短发，疑似#1阿门·汤普森），位于左肘低位观望"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣远端球员（仅见背影与部分球衣），位于底线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人",
+   "gravity_hint": "HOU_28吸走两人防守（自身+DAL护框者）",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_out_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球转身小勾手，DAL中锋下蹲护框形成对抗",
+  "alternatives": [
+   {
+    "option": "pass_out_to_corner",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已起跳且无传球意图，防守者贴身封盖，属典型低位单打终结",
+  "counterfactual": "若申京提前分球至右底角空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

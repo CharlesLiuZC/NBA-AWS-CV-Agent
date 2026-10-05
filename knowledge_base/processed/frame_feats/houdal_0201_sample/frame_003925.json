@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003925.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:36",
+  "shot_clock": 10,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 44 HOU 47，2nd 3:36 10；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#11持球于左翼高位推进）",
+ "formation": "offense: horns；defense: man；火箭双侧高位站位形成horns起手，独行侠四人落位人盯人，一人弱侧协防",
+ "players": [
+  {
+   "id": "HOU_11",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#11（贾巴里·史密斯）持球于左肘高位，面向篮筐，右脚前探准备突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）贴身防守HOU_11，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站右翼三分线外，无球跑动后停驻，观察持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）位于弧顶，双手下垂，回撤至防守位置"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？注：与#11冲突，实为#10伊森？但画面中#10为白球衣+红边，应为贾巴里·史密斯 Jr. 或误标；按可见号码填HOU_10）站右底角，面向球场"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）位于左翼45度，向底线移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#1阿门·汤普森）从左侧低位向篮下切入"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28与右底角HOU_10形成双侧开阔空间",
+   "gravity_hint": "HOU_11持球吸引DAL_21紧贴+DAL_32内线协防，形成局部2v1引力"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_11",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_11"
+  ],
+  "actual_action": "HOU_11在左肘高位持球面对DAL_21单防，尚未启动，队友拉开形成单打空间",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass right to HOU_28 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU采用horns站位，持球人未掩护发起，防守为纯人盯人，符合isolation起手特征",
+  "counterfactual": "若DAL换防或包夹，则可能触发快速转移至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

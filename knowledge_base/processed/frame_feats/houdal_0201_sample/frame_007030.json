@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007030.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "54.3",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余54.3秒，进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球于右翼，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#20与#1），蓝队四人半场落位呈人盯人，一人退防底线",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（范弗里特）持球于右翼三分线外，面对蓝队9号防守，身体微侧准备突破或传球"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣9号（克里斯蒂）贴身防守HOU_20，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于高位肘区，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）站在罚球线内一步，面向篮筐，双臂展开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于左底角三分线外，背对篮筐，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）站在弧顶附近，面向己方半场，手臂下垂"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于左翼45度，向篮下斜切中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）在左低位卡位，背对HOU_28方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#10贾巴里·史密斯）在后场左侧边线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_28与左翼HOU_7形成双空间点，右侧被压缩",
+   "gravity_hint": "HOU_20持球吸引DAL_9紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_1",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在右翼持球，HOU_1高位策应，HOU_28左底角拉开，形成Horns阵型下的三分机会",
+  "alternatives": [
+   {
+    "option": "HOU_20突分至HOU_1高位跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_20假突真传左底角HOU_28三分",
+    "probability": 0.5
+   }
+  ],
+  "why": "Horns站位+防守人未协防底角，持球人有充足决策时间与空间选择",
+  "counterfactual": "若DAL_13提前轮转至左底角，则HOU_28将被严防，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

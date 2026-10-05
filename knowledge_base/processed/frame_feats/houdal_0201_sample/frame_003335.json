@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003335.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:54",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:54，24秒进攻时钟；横幅文字‘NBA常规赛 独行侠—火箭 直播’及CCTV5标识确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在篮下接球准备出手，进攻方向朝左翼）",
+ "formation": "offense: low_post_set；defense: drop（HOU #1低位持球，DAL #32与#9双人协防内线，#31在罚球线附近沉退）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，红白配色，位于油漆区左侧，双手持球起跳准备上篮"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，高举双臂封盖，正对HOU#1，位置在篮筐正下方"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#9（疑似马绍尔13号误标？但画面中号码清晰为9，暂按可见号码记为DAL_9），位于HOU#1右后方，伸手干扰"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇穿DAL球衣？矛盾；但画面中该球员穿深蓝31号，属DAL替补席同款，暂记DAL_31），站在罚球线右侧，观察篮板"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣球员（号码模糊，背影，疑似#5范弗里特或#8泰特），在后场左侧回追"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码不可辨，位于左底角），面向篮筐准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，但未被利用；左底角out_2空位",
+   "gravity_hint": "HOU_1吸走DAL_32与DAL_9两人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1在油漆区左侧持球强起，DAL #32与#9双人封堵，形成高对抗中距离出手",
+  "alternatives": [
+   {
+    "option": "HOU_1传球右翼HOU_17三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1回传底角out_2",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充裕（24秒），HOU选择低位强攻而非传导，因内线有体型优势且防守收缩明显",
+  "counterfactual": "若HOU_1提前分球右翼，则可能获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

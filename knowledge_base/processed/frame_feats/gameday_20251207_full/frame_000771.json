@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000771.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:49",
+  "shot_clock": 10,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 17（红底白字），DAL 18（蓝底白字）；比赛时间 1:49，节次为 1st；回放横幅未覆盖记分牌核心区域，以现场LED为准"
+ },
+ "possession": "HOU（红衣8号持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #32 and #13 near elbow, #3 under rim)；HOU双人高位策应，申京（#28）在弱侧低位卡位",
+ "players": [
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特，持球于右侧高位肘区，面对DAL#3防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（实为马绍尔穿13号？但画面中该球员背号清晰为3，结合底部信息栏‘13’对应马绍尔，此处冲突；按画面号码判为DAL_3，可能为误标或游戏建模错误），起跳封盖，位于篮下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧底角外线，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站右侧高位肘区，盯防HOU#8，手臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于弧顶，向右翼移动，未被紧贴"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（底部信息栏确认），位于右翼三分线外，回撤防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左翼，正为申京做无球掩护"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，位于后场中线附近，持球准备发球或过渡"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_8"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角申京（#28）与弧顶杜兰特（#7）形成双空间点，右侧被压缩",
+   "gravity_hint": "HOU#8持球吸引DAL#3与#32双人注意，但未形成实际夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_8",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_8"
+  ],
+  "actual_action": "HOU#8在高位持球单打，面对DAL#3一对一防守，申京在左底角牵制，杜兰特弧顶拉开；无明显挡拆发起",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_1 screening for HOU_8",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU#1已到位左翼，但尚未完成掩护动作，且HOU#8未启动突破路线，更倾向原地观察决策",
+  "counterfactual": "若申京内切，HOU#8可分球形成空切上篮机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

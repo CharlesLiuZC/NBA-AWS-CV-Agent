@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002652.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 16,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示'10:15'与'Shot Clock 16'，无比分；画面为直播实况（CCTV5+央视网标识），非回放横幅内容（横幅为米兰冬奥会倒计时广告）"
+ },
+ "possession": "HOU（白球衣30号卡佩拉在罚球线持球，面向篮筐，队友4号裁判举手示意未吹罚）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴，内线1人护框）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号卡佩拉，白色短裤，站在罚球线偏左高位持球，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，深色短裤，位于三秒区左侧，被DAL 2号莱夫利贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，浅色短裤，正贴防HOU 28号申京，身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，站在右侧肘区低位，面向持球人，未被盯防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，站在右翼45度三分线外，双手张开准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，位于弧顶后撤步位置，背对镜头，疑似刚完成协防回位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左底角三分线外站立，未被防守"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼7号与左底角out_1形成双侧空间点，中路拥挤",
+   "gravity_hint": "HOU 30号卡佩拉持球吸引DAL 2号与另一内线协防，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU 30号卡佩拉高位持球，28号申京顺下，7号杜兰特外弹，DAL采用人盯人+弱侧收缩防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (30→28)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (30号单打)",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+顺下路径清晰，符合horns战术起手式；无明显掩护动作故非标准挡拆",
+  "counterfactual": "若30号选择直接传右翼7号，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

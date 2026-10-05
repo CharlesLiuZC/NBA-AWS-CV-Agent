@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007427.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:11",
+  "shot_clock": 14,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 10:11，进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#20持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白红20号在弧顶持球，两名蓝深球员（#32、#13）贴身防守，另一蓝深球员（#11）协防弱侧，红白#15与#17在底角/罚球线附近站位",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯）弧顶持球，面对蓝深#32与#13双人压迫"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面紧贴HOU_20，左臂张开干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）从右侧补防，封堵突破路线"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）右翼三分线外空位等待"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）左底角接应位置，未被盯防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）左翼回撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？注：号码重复存疑，但画面中确有另一红白10号在篮下卡位；按可见置信填HOU_10）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）低位蹲守，准备协防内线"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15与左底角HOU_17形成双侧开阔空间",
+   "gravity_hint": "HOU_20持球吸引DAL_32+DAL_13双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在弧顶持球面对双人紧逼，尚未出球或出手，处于单打决策阶段",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_15三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球底角HOU_17",
+    "probability": 0.35
+   },
+   {
+    "option": "强突中路对抗上篮",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人被双人贴身，但两侧有空位队友，战术选择依赖阅读防守",
+  "counterfactual": "若DAL_11提前轮转至右翼，则HOU_15将被覆盖，空间消失"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000918.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 16,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间16秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员在罚球线附近持球组织，红衣28号申京在篮下卡位，无明显运球推进，属死球后发球/重新组织阶段）",
+ "formation": "offense: horns；defense: man；双方在罚球区密集站位，DAL双后卫+中锋在高位形成Horns起手，HOU四人内线区域协防盯人",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），位于罚球线内左侧，背身卡申京"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），篮下右侧，与13号对位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利（号码清晰），站在右肘高位，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（号码清晰），位于三分线顶弧，面向篮筐"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔（号码清晰），右翼45度，准备接应"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯（号码清晰），左翼，双手叉腰观察"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣11号欧文（号码清晰），左肘低位持球，低头看队友站位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（左底角外侧，背对镜头，仅见红白短裤与白色球鞋）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼7号鲍威尔与顶弧1号汤普森之间有开阔空间",
+   "gravity_hint": "28号申京在篮下吸引两人注意（13号与另一蓝衣球员贴身）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_11",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "死球后DAL在前场边线发球，欧文持球于左肘组织Horns阵型，双方完成站位尚未启动战术",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球后尚未发生掩护或突破动作，所有球员静止站位，符合dead_ball_reset特征",
+  "counterfactual": "若申京提前上提至罚球线，则可能触发Horns挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

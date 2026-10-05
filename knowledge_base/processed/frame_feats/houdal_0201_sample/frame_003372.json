@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003372.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:35",
+  "shot_clock": 17,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:35，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球于罚球线附近，面向篮筐，队友在弱侧拉开）",
+ "formation": "offense: horns；defense: man；红白队在弧顶双掩护站位发起半场阵地进攻，蓝深队四人落位人盯人，一人协防内线",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）持球于右侧高位肘区，面对DAL#32防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU#10，双手张开封堵突破路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右侧45度三分线外，举手要球，防守者稍退"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）站在三秒区边缘，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在左侧低位背身站位，与DAL#2（莱夫利）对位",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在申京身后贴防，双手置于其腰腹位置"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于弧顶后撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯）在左侧翼45度空位站立，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7与HOU_12形成两侧开阔空间，尤其右翼三分线外无人紧逼",
+   "gravity_hint": "HOU_10持球吸引DAL_32+潜在协防（DAL_25），但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10在右侧高位持球面对DAL#32单防，申京低位卡位，杜兰特右翼牵制，形成标准Horns站位下的中距离试探",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_7投三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突分至底角（画面外）",
+    "probability": 0.2
+   }
+  ],
+  "why": "Horns阵型下高位持球人常选择中距离终结或分球给弱侧射手，当前防守未收缩，右翼空间充足",
+  "counterfactual": "若DAL提前换防或双人夹击HOU_10，则可能被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

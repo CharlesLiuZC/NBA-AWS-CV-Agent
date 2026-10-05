@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003310.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:06",
+  "shot_clock": 18,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余6:06，进攻时间18秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于右翼三分线外）",
+ "formation": "offense: horns / defense: man；HOU在弧顶双人站位（#28申京+另一白衫球员），#1持球右翼发起；DAL四人落位半场人盯人，#25华盛顿贴防#1，#32弗拉格协防中路",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外持球，面对#25华盛顿贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶高位接应位置，未被紧逼"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右翼贴防#1，身体前倾施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（非标准号码表，疑似#9马绍尔误穿13号？但画面清晰为#9），左翼回撤至三分线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于中圈顶附近，向右侧移动"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#3（非标准表，可能为#34阿尔达马或误识），左肘低位站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与弧顶开阔，#28申京处为潜在空间点",
+   "gravity_hint": "HOU_1持球吸引#25+潜在协防者，形成局部引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1在右翼持球单打，面对DAL #25紧逼，申京在弧顶待接应，弗拉格内线协防预备",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #28 screening for #1",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to #28 at elbow for mid-range",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人孤立于右翼，队友未形成掩护阵型，防守人一对一贴身，符合isolation特征",
+  "counterfactual": "若#28提前下顺，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

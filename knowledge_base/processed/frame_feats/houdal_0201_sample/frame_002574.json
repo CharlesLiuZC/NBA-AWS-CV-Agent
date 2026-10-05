@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002574.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:52",
+  "shot_clock": 13,
+  "score": "HOU 33-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 30 分，第二节剩余 10:52，进攻时限 13 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣2号持球推进至右翼，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（独行侠全员盯人退防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯）在右翼持球，面对DAL_13，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）贴身防守HOU_2，身体前倾"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15（谢泼德）位于弧顶，空位接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯？注：HOU #10为贾巴里·史密斯，但画面中该人位置与#2重复存疑；更可能为#1阿门·汤普森误标，但号码清晰为10，暂信HOU_10）站左肘高位，无人贴防",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）在篮下卡位，背对镜头"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）在右底角回撤，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）在后场左侧，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_15弧顶开阔，HOU_10左肘空位；右翼HOU_2有突破空间",
+   "gravity_hint": "无明显吸双人球员；DAL_21在篮下形成潜在协防引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_2",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "HOU_2右翼持球观察，HOU_15弧顶空位，进攻初段过渡阶段，尚未发起挡拆或强突",
+  "alternatives": [
+   {
+    "option": "HOU_2突分至HOU_15三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_2单打右路突破",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充裕（13秒），持球人未受压迫，队友处于理想空间点，符合early transition决策逻辑",
+  "counterfactual": "若DAL提前夹击HOU_2，则可能被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010077.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "16.5",
+  "shot_clock": "unknown",
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 107, HOU 109, 第4节剩余16.5秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但当前为实时比赛画面（非终场回放）"
+ },
+ "possession": "HOU（白球衣17号伊森在右底角持球准备发边线球，进攻方向朝左半场）",
+ "formation": "offense: transition_early（快攻启动阶段，HOU球员已过半场推进）；defense: man（DAL球员一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，右底角持球，面向球场中央，准备发球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，高位肘区向左翼移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣28号申京，篮下背身卡位，被DAL两名球员夹击"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣31号博格丹诺维奇，低位协防申京"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣8号泰特（注：实际应为DAL球员，但号码8属HOU泰特；此处疑为DAL #13马绍尔误穿或视角混淆；按可见号码标DAL_8，置信低）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未清号码球员，左翼空切路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（疑似），后场接应位置，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与弧顶开阔，HOU 10号与7号形成双空间点",
+   "gravity_hint": "HOU 28号申京吸走两人防守（DAL 31号+另一名DAL球员）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 17号伊森在右底角持边线球，申京篮下卡位吸引双人包夹，其余球员拉开空间等待发球",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_elbow",
+    "probability": 0.4
+   },
+   {
+    "option": "delay_and_reset_offense",
+    "probability": 0.6
+   }
+  ],
+  "why": "比赛剩16.5秒、HOU领先2分，需稳控节奏避免失误，边线球战术优先保障安全发球",
+  "counterfactual": "若申京未被包夹，则可直接吊传内线强打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

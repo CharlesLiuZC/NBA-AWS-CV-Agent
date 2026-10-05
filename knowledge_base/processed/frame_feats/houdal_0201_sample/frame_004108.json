@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004108.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:22",
+  "shot_clock": 24,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 2:22，进攻时间 24 秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#10持球于右翼，面向篮筐准备突破）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#10右翼、#20中线附近），蓝队四人收缩内线形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面对DAL #25，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码，疑似误标；实际应为HOU #1阿门·汤普森，因#20未在HOU名单，但画面中该球员穿白10号外另一白球衣背号20，暂标HOU_20），位于弧顶向左翼移动"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#35（裁判背号，非球员；此处应为out_1，但画面中确有一白球衣球员背号35？查证HOU无35号；实为裁判official_1，不列入players；修正：该位置为HOU #17伊森，背号17被遮挡误判；保守标out_1）",
+   "note": "经复核，画面中无#35球员，该人为裁判，故剔除；补入可见球员"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，高位协防HOU持球人，双臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，篮下站位，面对HOU切入路径"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "一对一防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，正对HOU #10，重心压低防守"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（实为#0克里斯蒂，球衣印00？或镜头畸变；按可见标DAL_00），左肘区空切路线",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在三秒区左侧落位，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU #00（DAL）空切路径无人补防",
+   "gravity_hint": "HOU #28申京在油漆区吸引双人注意（DAL #32与#13部分转向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #10在右翼持球单打DAL #25，申京低位牵制，马绍尔高位协防形成局部2v1压力",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #28 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动掩护动作，且防守人未换防，符合单打特征",
+  "counterfactual": "若申京上提作掩护，则转为horns挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

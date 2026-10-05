@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002750.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:39",
+  "shot_clock": 17,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 35 HOU 35，2nd 9:39 17；CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣#7持球于左翼高位，正面对DAL#13马绍尔防守，推进方向向右）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双掩护站位，DAL四人落位半场人盯人，一人退守篮下",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）左肘高位持球，面对DAL#13贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）紧贴HOU#7，双手张开施压"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）右翼45度空位站立，未接球"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉？但HOU有卡佩拉，此处应为DAL误标；实际为DAL#2莱夫利，穿30号？画面中该球员穿白色30号球衣属HOU，矛盾→修正：此人为HOU_30卡佩拉，红白球衣，位于油漆区左侧卡位）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在油漆区左下角卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站在三分线顶弧，观察持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）右底角空位站立，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）左翼回撤至罚球线延长线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#11欧文）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_1与HOU_15形成两侧底角/翼开阔空间",
+   "gravity_hint": "HOU_7持球吸引DAL_13+潜在协防者（DAL_2已准备移动）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在左肘高位单打DAL#13，尚未出手，队友拉开两侧空间等待突破或分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU阵型呈Horns站位，但当前无明显掩护动作，持球人独立应对防守，属典型isolation起手",
+  "counterfactual": "若DAL提前夹击，则HOU_15可接转移球投三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009808.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:38.4",
+  "shot_clock": 15,
+  "score": "HOU 107-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 107 HOU 107，第4节剩余38.4秒，进攻时间15秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "DAL（蓝衣28号申京被防守，球在DAL 31号博格丹诺维奇右翼持球准备发起）",
+ "formation": "offense: horns / defense: man；DAL在弧顶双人站位（31+13），HOU28与22（应为DAL 22？但画面无22号，实为HOU28申京被DAL13马绍尔贴防），HOU10贾巴里·史密斯在左翼外弹，HOU7杜兰特在左底角，DAL31博格丹右翼持球，DAL13马绍尔在罚球线附近协防，HOU12亚当斯在篮下卡位",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角站立，面向球场中央，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外，面向弧顶"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，篮下背身卡DAL球员，位置清晰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位持球，被DAL13马绍尔贴身防守，身体对抗中"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，紧贴HOU28申京，右手干扰持球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，右翼三分线外持球，观察局势"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，弧顶附近移动，未明确接球意图"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员，后场左侧退防，身形模糊"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU7左底角开阔，HOU10左翼空位；DAL右翼31号持球区域有空间",
+   "gravity_hint": "HOU28申京高位持球吸引DAL13+潜在协防，形成局部双人压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_31",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL31博格丹右翼持球，HOU28申京高位被DAL13马绍尔紧逼，HOU10与HOU7拉开空间，DAL尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "DAL31传HOU28做高位策应",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL31直接出手三分",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL2从顶弧切入接应",
+    "probability": 0.2
+   }
+  ],
+  "why": "比赛剩38秒平分，进攻时间充足，DAL选择控节奏的horns站位而非仓促出手",
+  "counterfactual": "若HOU28提前顺下，则DAL内线将失位，可能触发转换"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

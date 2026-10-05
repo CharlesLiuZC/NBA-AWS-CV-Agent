@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003931.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:33",
+  "shot_clock": 7,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 44，HOU 47，第二节 3:33，进攻时间 7 秒；横幅文字‘NBA常规赛 独行侠—火箭’确认对阵"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐，队友在弱侧拉开）",
+ "formation": "offense: horns；defense: man（HOU 28 在高位持球，2 名队友在弧顶/肘区形成 H 阵型；DAL 多人贴身盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，浅肤色，持球于罚球线左肘区，面对 DAL #13 马绍尔防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，黑人，正面贴防 HOU #28，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，站右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #5（疑似马绍尔队友，但号码模糊；实际应为 #2 莱夫利？——画面中篮下穿5号者非标准名单，暂标 out_1；更可靠：篮下穿 #2 蓝衣者为莱夫利，但位置偏左；此处保守标 out_1）→ 改为：out_1，蓝深球衣，矮壮体型，位于油漆区左侧，背对镜头，疑似 #2 莱夫利"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，站弧顶，双手举高准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，位于左翼三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，左底角站立，观察局势"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #17 右翼开阔，#1 左底角空位；DAL 防守重心压向中路",
+   "gravity_hint": "HOU #28 吸引两人注意（#13 盯防 + #2 协防倾向）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28 在高位持球单打，面对 DAL #13 一对一防守，尚未出手，队友拉开空间等待突破或分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京持球位置与队友站位符合 horn set 起手，但当前无掩护动作，属 isolation 前奏",
+  "counterfactual": "若申京选择突分至右翼伊森，可能形成 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

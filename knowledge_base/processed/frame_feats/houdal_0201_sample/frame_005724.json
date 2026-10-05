@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005724.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:43",
+  "shot_clock": 14,
+  "score": "HOU 76-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 76 - DAL 64，第3节剩余6:43，进攻时间14秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣#10贾巴里·史密斯持球于罚球线附近，面向篮筐，队友#7申京在左侧低位卡位，#28申京？校正：#28为申京但已离篮下；实际#28申京在左翼退防姿态，#7申京在右侧低位准备接应，球权属HOU）",
+ "formation": "offense: horns_set（#10居中持球，#7与#28分列两侧高位/低位形成Horns站位）；defense: man（DAL球员#25、#7、#13等一对一盯人，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于罚球线延伸点高位，双手持球，面对防守者，身体微屈准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7申京，位于右侧油漆区边缘，背身面向篮筐，左臂张开卡位，准备接应或抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（注：实际为申京，号码确认无误），位于左翼45度，向底角移动中，未持球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在右底角三分线外，面向球场中央，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于左肘低位，贴身防守HOU #7申京，双臂展开施压"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，位于弧顶偏右，面向持球人#10，处于半退防半协防姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左底角，背对镜头，面向球场，处于回防站位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），位于后场左侧边线附近，奔跑中，疑似刚完成转换防守"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，左翼HOU_28有空档；油漆区拥挤",
+   "gravity_hint": "HOU_7申京在低位吸引DAL_25贴身防守，形成局部2v1牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU执行Horns战术，#10持球于高位，#7在右侧低位卡位，#1埋伏右底角，DAL以人盯人应对，暂未形成强投机会",
+  "alternatives": [
+   {
+    "option": "pass to HOU_1 for corner three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to HOU_28 on wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人视野开阔，弱侧空间充足，且防守重心被低位申京吸引，具备传导条件",
+  "counterfactual": "若DAL提前换防或包夹#10，则HOU可能被迫仓促出手或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

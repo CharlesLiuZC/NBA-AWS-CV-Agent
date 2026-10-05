@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005954.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:50",
+  "shot_clock": 18,
+  "score": "HOU 79-67 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示：DAL 67，HOU 79，第3节剩余5:50，进攻时间18秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球推进至右翼，面向弧顶）",
+ "formation": "offense: motion；defense: man（DAL球员32号右翼持球，1号与另一白衫球员在罚球线附近形成双人掩护位，HOU多人贴身盯防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼持球，面对HOU白衫1号防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位协防DAL_32，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（马绍尔？号码模糊但位置匹配13号常见站位，暂标DAL_1），弧顶空切向左肘区"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下背身卡位，面向右侧防守者"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，左翼回撤，双手张开防突破"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，后场左侧慢速跟进"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#35，罚球线左下方站立观察攻防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU外线收缩导致右翼32号有短暂空间",
+   "gravity_hint": "HOU_28在篮下吸引内线注意力，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32右翼持球单打HOU_1，申京在内线卡位牵制，队友弱侧空切但未接球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若DAL_1上前掩护）",
+    "probability": 0.3
+   }
+  ],
+  "why": "32号持球时间长、无传球意图，防守人贴身且无协防轮转迹象，属典型单打起手",
+  "counterfactual": "若HOU_1提前换防或协防延误，可能迫使32号出球触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

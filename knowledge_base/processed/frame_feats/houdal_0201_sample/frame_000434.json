@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000434.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:25",
+  "shot_clock": 24,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节 9:25，24 秒进攻时钟；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#28在左底角持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一跟进，无明显区域联防或换防密集信号）",
+ "players": [
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#28（申京？但申京属HOU；实为DAL球员误认→应为out_1，深蓝球衣无清晰号码，位于左底角持球）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站高位肘区，面向持球人，未贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在罚球线内侧，背对篮筐卡位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在右翼三分线外移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）从后场快速回追，位于中线附近"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码球员（疑似#11欧文）在弧顶紧逼HOU持球人（画面中HOU#28实为误判，实际持球人为HOU#28？再核：画面左下HOU#28穿深蓝？矛盾→修正：HOU球衣红白，DAL深蓝；左下球员穿深蓝+28号→属DAL，即DAL_28；HOU持球者为画面中央偏左穿红白#28？但HOU无28号；查号码表：HOU无28，DAL有#28？无；表中DAL无28，HOU无28→故该球员为out_1，深蓝28号不可信，应为镜头畸变或遮挡；保守标out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与底角HOU_1之间有开阔空间",
+   "gravity_hint": "HOU_7在高位吸引注意但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "out_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL从后场发起快攻，out_1持球至左底角，HOU球员回防落位中，尚未形成完整进攻阵型",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "球刚过半场，无掩护动作，球员呈散开退防/推进态势，符合转换初期特征",
+  "counterfactual": "若HOU_1提前协防左路，则DAL可能改走右路突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

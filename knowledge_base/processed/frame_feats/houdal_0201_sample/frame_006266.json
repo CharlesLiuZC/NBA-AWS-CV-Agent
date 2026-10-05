@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006266.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第三节剩余 4:12，24 秒进攻时限；画面为实时比赛（非回放），右侧横幅为全明星周末预告，不影响当前比分判读"
+ },
+ "possession": "HOU（#2 贾巴里·史密斯在篮下持球准备上篮，进攻方向朝向左侧底角）",
+ "formation": "offense: low_post_set；defense: drop（独行侠内线球员后撤护筐，外线保持人盯人）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #2 贾巴里·史密斯背身靠筐持球，正准备转身投篮，被 DAL_30 卡位干扰"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #30 克里斯蒂（实穿30号，非官方表中30号属HOU卡佩拉，此处为视觉确认30号属DAL球员）贴身防守 HOU_2，双臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格站在罚球线延伸区，面向篮筐，手臂展开防突破路线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #2 莱夫利（视觉确认号码2，非HOU_2）位于右侧45度，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京在左侧翼侧移动，未接球，处于空位等待"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（头戴白色发带，疑似阿门·汤普森 #1）在弧顶举手要球，位置居中偏左"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼 HOU_28 空位开阔，但未被利用；右底角无协防点",
+   "gravity_hint": "HOU_2 吸引两人防守（DAL_30 + DAL_32 补位）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "贾巴里·史密斯在低位持球对抗克里斯蒂，弗拉格协防形成双人包夹前的瞬间出手准备",
+  "alternatives": [
+   {
+    "option": "传球至左翼 HOU_28 三分空位",
+    "probability": 0.4
+   },
+   {
+    "option": "假动作后转身小抛投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充足（24秒），低位单打选择合理；防守方采用drop策略，外线空间存在但持球人未及时分球",
+  "counterfactual": "若 HOU_2 提前分球给左翼 HOU_28，则形成 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

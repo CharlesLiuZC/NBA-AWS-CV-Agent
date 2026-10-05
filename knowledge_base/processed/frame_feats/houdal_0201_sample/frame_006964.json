@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006964.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 81，HOU 87，3RD节，1:04，24秒进攻时限；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#20持球于罚球线附近，面向篮筐，队友在弧顶与左侧翼接应）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #31 and #10 near basket, #20 guarded by DAL #31)",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似范弗里特，号码清晰）持球于右侧肘区高位，面对DAL #31防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）贴身防守HOU #20，双手张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼45度，面向内线"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在篮下与DAL #2（莱夫利）对抗卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在篮下与HOU #30对位，双臂展开护框"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于右翼三分线外，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于弧顶后撤，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（背影，靠近中线）正向半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #1开阔，左翼HOU #10有空当；油漆区拥挤",
+   "gravity_hint": "HOU #30在篮下吸引DAL #2+潜在协防，形成双人牵制",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_20",
+   "HOU_30",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #20持球于右肘，HOU #30从低位上提作掩护假动作，DAL #2沉退护框，HOU #20暂未出手，处于阅读防守阶段",
+  "alternatives": [
+   {
+    "option": "isolation at elbow",
+    "probability": 0.4
+   },
+   {
+    "option": "handoff to HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU #30站位与移动轨迹符合挡拆发起前的掩护预备姿态，且DAL内线收缩明显，符合PnR典型触发条件",
+  "counterfactual": "若HOU #30提前顺下而非停顿，则可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

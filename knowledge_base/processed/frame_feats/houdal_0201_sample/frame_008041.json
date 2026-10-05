@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008041.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；横幅显示‘NBA常规赛 独行侠—火箭 直播’，但未显示实时比分与时间"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man（一名DAL球员倒地争球，HOU球员围抢，属攻防转换中混乱阶段）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地争球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）仰卧地板，双臂上举争球，号码可见置信"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位/护球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#2莱夫利或#25华盛顿），左膝跪地贴近倒地球员，白色紧身裤+深蓝短裤"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板/争球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右脚踩在DAL倒地球员小腿附近，黄黑配色球鞋，身体前倾"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协防/卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯），穿白袜+黄黑鞋，左腿跨过倒地球员腰部"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（仅见下半身），白袜+纯白球鞋，站位右侧三分线内"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，但无人切入；油漆区拥挤|unknown",
+   "gravity_hint": "DAL_32倒地吸引多人围抢，形成局部重力中心|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL球员#32倒地后与HOU球员争抢 loose ball，裁判尚未鸣哨，属死球前混乱争夺",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   }
+  ],
+  "why": "球员已失去控球能力且倒地，球未被任一方明确控制，符合dead_ball_reset前兆",
+  "counterfactual": "若球被HOU_7先触到并起身运球，则转为fast_break"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

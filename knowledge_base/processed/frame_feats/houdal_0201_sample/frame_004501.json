@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004501.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "38.4",
+  "shot_clock": 11,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49，第二节剩余 38.4 秒，进攻时间 11 秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐，准备出手或分球）",
+ "formation": "offense: low_post_set（申京低位接应，队友站位分散；defense: drop（#21加福德沉退护框，#28申京身后有协防压力）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京在油漆区持球，面对 DAL #21 加福德防守，身体前倾准备投篮"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #21 加福德贴身防守申京，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯在右侧高位空切后停步，观察球权"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #2 莱夫利在左侧低位卡位，面向申京方向"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（疑为阿门·汤普森，但号码不符；实际画面中该球员穿20号红白球衣，HOU无20号注册球员，故标out_1）站在左翼，背对进攻方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在右底角蹲位，手臂举起准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格在弧顶回撤，双手举高防三分"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU out_1 处于wide-open位置",
+   "gravity_hint": "HOU_28 吸引两人防守（DAL_21 + 潜在协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在油漆区持球面对加福德单打，右底角队友空位待命，防守方采用drop策略限制突破",
+  "alternatives": [
+   {
+    "option": "申京假投真传至右底角空位",
+    "probability": 0.6
+   },
+   {
+    "option": "强行中距离出手被封盖",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京处于低位且有空间点牵制，防守收缩但未包夹，符合低位单打战术逻辑",
+  "counterfactual": "若申京提前分球至右底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008025.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:04",
+  "shot_clock": 8,
+  "score": "HOU 83-89 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 HOU 83 - 89 DAL，比赛时间 1:04，节次为 Q1；右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（红白球衣1号球员空中持球攻筐，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: switch_heavy（多人起跳协防，30号与20号同步封盖，1号突破后无明显站位阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）腾空右手持球上篮，身体前倾，正对抗封盖"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣30号（卡佩拉）起跳封盖，左手伸向球，位置居中偏左"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣20号（马绍尔，实穿13号但画面中号码模糊，暂按20号标注；注：实际DAL无20号，应为out_1；但画面中可见深蓝13号马绍尔在右侧封盖，此处修正为out_1）"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣3号（斯玛特）落地后屈膝准备抢板，位于篮下右侧"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣16号（考德威尔-马丁）面向篮筐回撤，双手张开"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣12号（亚当斯）站在右侧三分线内一步，观察落点"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号（鲍威尔）位于左侧底角，背对镜头回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，但进攻已进入终结阶段无空间利用",
+   "gravity_hint": "HOU_1吸走两人防守（DAL_30与out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_30"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1快攻接球后突入篮下强起，遭DAL双人封盖干扰",
+  "alternatives": [
+   {
+    "option": "HOU_1传球给右侧空位HOU_3",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于转换阶段，1号持球推进未遇延误直接攻筐，防守方快速轮转形成双人包夹",
+  "counterfactual": "若1号提前分球至右翼HOU_12，则可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

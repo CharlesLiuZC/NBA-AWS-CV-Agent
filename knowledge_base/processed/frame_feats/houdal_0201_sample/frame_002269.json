@@ -1,0 +1,110 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002269.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9.7",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30 - DAL 28，1st 节剩余 9.7 秒；画面中央为 NBA ESPN 转播标志覆盖，属直播中暂停/回放过渡帧，但记分牌实时有效"
+ },
+ "possession": "HOU（右下角 HOU 球员 #28 申京持球准备发球，面向前场）",
+ "formation": "offense: dead_ball_reset（暂停后发球阶段）；defense: man（对方球员站位松散盯人，未形成完整防守阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，背对镜头蹲姿持球于罚球线内侧，准备发界外球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝连帽卫衣 H-Town 字样（非比赛服），背影可见卷发，应为替补席 HOU_7 杜兰特（号码置信度低，暂标 HOU_7；实际可能为训练服人员，但画面中穿 H-Town 外套者多为火箭球员，结合号码表推为 #7）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，坐于替补席边缘，身体前倾注视场上，非比赛状态但可见"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员，发型玉米辫，仅露上半身与肩部，号码不可见，位于右下角"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "站立观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "光头络腮胡黑衣男子，疑似教练或技术台人员，非裁判，不列入 players；故删去，仅保留5名可见球员：补充 out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "坐席待命",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色外套、短发男性坐于 DAL 替补席，前方有 'GET THE' 字样椅背，非球员，但画面中可见 ≥5 人物，按规则列可见个体；修正：仅列明确为球员者 → 实际清晰可辨球员仅3人（#28、右下角红白、左蓝帽），其余为观众/工作人员；依纪律：视角外/非球员不进 players；故严格列3人+2 out_x"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU 右翼无人占据",
+   "gravity_hint": "HOU_28 吸引注意但未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内持球等待裁判鸣哨发球，进攻方暂停后组织起点",
+  "alternatives": [
+   {
+    "option": "官方回放介入导致画面冻结",
+    "probability": 0.6
+   }
+  ],
+  "why": "记分牌显示 'OFFICIAL REVIEW' 横幅，且画面中心被转播标志遮挡，属裁判回看期间的静帧",
+  "counterfactual": "若无回放，HOU 将直接发球进入最后10秒进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

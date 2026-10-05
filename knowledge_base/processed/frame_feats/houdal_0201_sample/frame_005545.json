@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005545.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:13",
+  "shot_clock": 15,
+  "score": "HOU 69-59 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 59 HOU 69，第3节8:13，进攻时间15秒；顶部横幅为直播标题非实时比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man，HOU双人高位站位形成掩护结构，DAL外线紧贴、内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于罚球线右侧高位，持球面对防守者，身体前倾准备启动"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#25泰特，左翼三分线外站位，未被紧逼，观察持球人"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#00申京（注：实际应为#28申京，但画面中该球员背号模糊似00；按可见号码暂标HOU_00），在油漆区低位卡位，被DAL两名球员包夹"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，正对HOU_17施压，手臂张开干扰传球路线"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于篮下左侧，与队友协防HOU_00，重心低准备封盖"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右翼回撤至三分线，盯防HOU弱侧球员"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶位置，向右侧移动，试图摆脱防守接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_25开阔，但持球人未传导；左底角空虚但无人切入",
+   "gravity_hint": "HOU_00（申京）吸走两人防守，形成局部2v1优势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "HOU_00"
+  ],
+  "space_creator": [
+   "HOU_25"
+  ],
+  "gravity_creator": [
+   "HOU_00"
+  ],
+  "actual_action": "HOU_17在高位持球，HOU_00从弱侧提上作掩护后顺下，DAL双人包夹导致持球人被迫分球或强突",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion_set",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+顺下路径清晰，符合挡拆起手特征；防守方明确针对内线球员形成夹击",
+  "counterfactual": "若HOU_25提前切出接球，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

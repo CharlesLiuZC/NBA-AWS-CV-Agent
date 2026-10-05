@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006107.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:36",
+  "shot_clock": 15,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:36，进攻时间15秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，场地为Toyota Center"
+ },
+ "possession": "HOU（白球衣1号持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队1号在弧顶持球，2号在左翼接应，7号在罚球线高位策应；蓝队双人贴身盯防1号与2号，形成标准horns起手位对位人盯人",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶持球，面对蓝队#13马绍尔贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），正面紧贴HOU_1，双手张开"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京，左翼45度空切后站定，未被贴防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼盯防HOU_2，间距约1.5米"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，罚球线高位背身站位，疑似为1号做高位掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，低位卡住HOU_7身前，防止顺下"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，但可见白20号，疑为替补或误标；按规则记为out_1），右底角空位站定"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，右翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判背号35，位于罚球区下方中立位置"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_20开阔，左翼HOU_2有半步空间",
+   "gravity_hint": "HOU_1持球吸引双人注意力（DAL_13+DAL_32协防倾向）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球，HOU_7高位掩护启动，DAL_13紧贴，DAL_32提前换防准备，属典型horns衍生的挡拆起手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "1号持球+7号高位站位+防守人换防意图明显，符合挡拆发起特征",
+  "counterfactual": "若HOU_7未提上掩护，则可能转为HOU_2底角接应的isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

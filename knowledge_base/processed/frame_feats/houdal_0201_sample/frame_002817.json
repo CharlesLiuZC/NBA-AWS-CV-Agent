@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002817.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:14",
+  "shot_clock": 12,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37，DAL 35，第二节 9:14，进攻时间 12 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于左翼三分线外，面向弧顶推进）",
+ "formation": "offense: horns / motion；defense: man with switch_heavy tendency（DAL双人高位掩护启动，HOU外线紧贴，内线收缩防突）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），左翼持球，面对HOU 2号防守者"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣2号（疑似阿门·汤普森，号码清晰），高位协防马绍尔，右臂前伸"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德（号码清晰），弧顶空切向罚球线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣28号申京（号码清晰），篮下卡位，背对镜头"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣10号贾巴里·史密斯（号码清晰），右翼三分线外站位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森（号码清晰），右底角准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿（号码清晰），左肘低位为马绍尔做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣未识别号码球员，后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与右底角开阔，DAL_10未被紧逼",
+   "gravity_hint": "DAL_21在弧顶吸引HOU内线注意，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 13号持球，21号从弧顶下顺，25号左肘掩护，形成高低位联动；HOU 2号绕掩护延误，申京镇守篮下",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_13",
+    "probability": 0.3
+   },
+   {
+    "option": "handoff to DAL_25",
+    "probability": 0.2
+   }
+  ],
+  "why": "掩护者25号已落位、顺下者21号启动明显，符合挡拆典型结构",
+  "counterfactual": "若HOU 2号不换防而挤过，则DAL 13号可直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

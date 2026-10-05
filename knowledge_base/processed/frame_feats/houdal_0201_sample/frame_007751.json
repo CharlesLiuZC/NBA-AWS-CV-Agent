@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007751.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:00",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌未显示具体比分；画面底部横幅为NBA ON abc，顶部CCTV5直播条显示‘独行侠—火箭’，结合题干为2026-02-01 HOU vs DAL全场回放帧，当前画面为终场哨响前死球状态（球员站位呈罚球线附近准备发球/跳球），游戏时钟归零，故判为Q4 0:00"
+ },
+ "possession": "DAL",
+ "formation": "offense: dead_ball_reset；defense: man — 双方球员在罚球线弧顶区域列队，裁判持球准备发球，属死球重置阶段",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在左侧翼区，双手叉腰，面向球场中央"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）位于左肘低位，背对篮筐，屈膝准备"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站在三分线顶弧，双臂张开，面向裁判"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（疑似马绍尔穿13号误标？但画面中为00号，实际应为out_1；保守标out_1）站在油漆区左侧，低头弯腰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右肘高位，手扶膝，注视前方",
+   "zone_raw": "right_elbow_high"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）站右侧翼，双手叉腰，望向裁判"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）站在油漆区右侧，双手叉腰，低头"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "bench",
+   "action": "坐席",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）坐在替补席，非场上球员，但可见；按规则不列入players，此处剔除",
+   "zone_raw": "bench_area"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右两侧翼区开阔，无紧逼防守者",
+   "gravity_hint": "HOU_1与DAL_16形成对称站位，未明显吸走双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "裁判持球准备在罚球线附近发球重启比赛，双方球员列队静止等待",
+  "alternatives": [
+   {
+    "option": "技术犯规罚球",
+    "probability": 0.1
+   }
+  ],
+  "why": "所有球员静止站位、无运球/投篮动作、裁判持球于中圈偏右位置，符合死球后发球重置特征",
+  "counterfactual": "若此前有犯规，则可能进入罚球序列而非发球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

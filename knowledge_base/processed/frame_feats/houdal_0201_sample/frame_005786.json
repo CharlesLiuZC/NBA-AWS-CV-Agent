@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005786.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合帧序号≈5786秒（即约1h36min）与终场HOU 111-107 DAL反推本帧为第一节早期；现场观众密集、球员动作连贯，非回放画面"
+ },
+ "possession": "HOU（白球衣#7持球跳投，进攻方向朝篮筐）",
+ "formation": "offense: isolation；defense: man with drop coverage on paint (DAL #32 and #25 near elbow, #10 and #21 in help positions)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）高举篮球准备跳投，位于罚球线延伸区左侧，无贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）面向持球人，双臂张开站位在罚球线右侧，防守姿态积极"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）背对镜头，位于篮下左侧，手臂微抬准备协防"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（马绍尔）位于右侧45度三分线外，面向篮筐移动中"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）位于左底角附近，侧身回追，未参与当前防守"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL防线收缩内线导致外线空档",
+   "gravity_hint": "HOU_7吸引DAL_32与DAL_25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_10",
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在罚球线左上方执行无掩护干拔三分，DAL采用人盯人+弱侧收缩防守",
+  "alternatives": [
+   {
+    "option": "传球至右翼DAL_10空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至底角DAL_21",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于开放投篮位置且防守者未封盖起跳，符合孤立单打特征",
+  "counterfactual": "若DAL_25提前上提协防，则可能迫使HOU_7传球或急停中投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

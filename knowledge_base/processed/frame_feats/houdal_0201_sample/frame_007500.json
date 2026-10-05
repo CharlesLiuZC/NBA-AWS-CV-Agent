@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007500.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:34",
+  "shot_clock": 14,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 - HOU 89，第4节 9:34，进攻时间14秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（右翼球员#31持球准备发球/推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场快速落位，无明显阵型，独行侠刚完成防守转换，火箭退防中）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（马绍尔），右翼三分线外持球，面向前场，无紧逼防守"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（贾巴里·史密斯），高位肘区站位，面向持球人，双手张开"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（博格丹诺维奇），左翼三分线外移动，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），篮下站立，背对镜头，双臂微张"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔？但#31已占位，疑为#11欧文误判；实际为#11欧文，白头带+深蓝球衣，顶弧站位）",
+   "note": "修正：顶弧球员为白头带+深蓝球衣，结合号码轮廓与身形，应为DAL_11（欧文），故id改为DAL_11"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右底角三分线内侧，面向球场中央"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），左底角，背身面向篮筐，双手叉腰"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_31开阔，左翼HOU_7空位但未接应；油漆区HOU_28单人镇守",
+   "gravity_hint": "HOU_28在篮下形成引力，但当前无双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_31在右翼持球组织过渡进攻，HOU全员退防落位，尚未形成明确战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "quick_pass_to_top",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于开阔区域且时间充裕（14秒），但队友尚未形成掩护或切入路线，属典型过渡初期",
+  "counterfactual": "若HOU_20提前绕前，则DAL_31可能被迫回传顶弧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

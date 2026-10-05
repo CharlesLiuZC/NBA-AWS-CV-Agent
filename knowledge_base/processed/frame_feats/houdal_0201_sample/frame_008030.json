@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008030.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "04:03",
+  "shot_clock": 15,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示主队（红白球衣）12分，客队（蓝深球衣）10分；比赛时间04:03，进攻时限15秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白10号持球刚出手，球在空中；蓝深30号倒地未参与争球，HOU控球权未失）",
+ "formation": "offense: horns；defense: man；HOU 10号在弧顶持球出手，13号（DAL）与另一DAL球员在罚球线两侧站位，HOU 28号在左侧肘区卡位，DAL 30号倒地未构成防守干扰",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号（贾巴里·史密斯）背对镜头于弧顶刚完成投篮出手，球已离手"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深13号（马绍尔）面向HOU 10号，右臂前伸施压，位于罚球线左上角"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白28号（申京）位于左侧低位，背身面对篮筐，双臂张开卡位"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深30号（克里斯蒂）坐于油漆区右侧地板，左腿伸直，右手撑地，未参与当前攻防"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深00号（疑似0号克里斯蒂重复？但画面中另有一名蓝深00号——实为#0克里斯蒂球衣印00？按图判为DAL_0，但号码模糊；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（深蓝+白边），号码不可辨，位于左侧45度三分线外，面向篮筐移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号（阿门·汤普森）在后场左侧三分线外回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无DAL球员驻守；HOU 1号在后场形成纵深空间点",
+   "gravity_hint": "HOU 10号出手吸引DAL 13号贴身+另一DAL球员协防倾向，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU 10号在弧顶面对DAL 13号单防出手三分，球已离手，DAL 30号倒地未影响攻防连续性",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者上前挡拆动作，10号独立运停后出手，属典型单打",
+  "counterfactual": "若DAL 30号未倒地而及时补位，则可能形成弱侧协防，提升 contest 等级"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

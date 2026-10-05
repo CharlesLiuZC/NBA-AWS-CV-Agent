@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001712.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:08",
+  "shot_clock": 6,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余2:08，进攻时间6秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#2持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU持球人右侧有DAL#10贴身防守，其余球员分散站位，无明显挡拆结构）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#2（阿门·汤普森）持球于右翼三分线外，面对DAL#10防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（P.J.华盛顿）贴身防守HOU#2，身体前倾"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）位于弧顶，面向持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）站高位肘区，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）位于罚球线内一步，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左翼回撤，未参与当前对位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣背号模糊球员（疑似#1阿门替补或误判，实际为#2已列；此处为另一名白球衣后卫，位置后场左侧）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU#10与#28形成弱侧牵制点",
+   "gravity_hint": "HOU#2持球吸引DAL#10+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2在右翼持球面对DAL#10单防，未启动突破或传球，处于观察阶段",
+  "alternatives": [
+   {
+    "option": "pass to HOU_10 at top",
+    "probability": 0.4
+   },
+   {
+    "option": "drive right baseline",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于半场组织位，防守者单人贴防，无掩护发起迹象，属典型单打前奏",
+  "counterfactual": "若HOU#28提前顺下至篮下，可能触发弱侧空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

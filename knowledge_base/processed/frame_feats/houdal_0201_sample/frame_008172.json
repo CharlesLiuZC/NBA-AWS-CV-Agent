@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008172.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:12",
+  "shot_clock": 3,
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中进攻方为HOU（红白球衣）、防守方DAL（蓝深），结合终场HOU 111-107 DAL回放上下文，本帧为比赛最后12秒、HOU领先2分的进攻回合； shot clock显示3秒"
+ },
+ "possession": "HOU（#28申京持球在罚球线附近准备出手）",
+ "formation": "offense: low_post_set（申京低位接球后跳投）；defense: drop（DAL #32弗拉格与#25华盛顿双人协防内线，#13马绍尔外线盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "contested",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，起跳投篮，身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左臂上举封盖申京投篮，脚在三秒区边缘"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于申京右侧低位，屈膝准备抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼45度，面向篮筐观察落位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7伊森（非杜兰特；HOU无杜兰特，应为伊森），左翼三分线外，双手张开准备接应"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#8泰特，高位肘区，背身顶防DAL #25"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7空位开阔，但申京未传球",
+   "gravity_hint": "HOU_28吸引DAL_32与DAL_25双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后急停跳投，弗拉格与华盛顿双人封盖，球在空中尚未落地",
+  "alternatives": [
+   {
+    "option": "申京分球右翼HOU_7三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京处于高使用率终结点，且剩余时间仅12秒，选择强攻而非传导符合战术优先级",
+  "counterfactual": "若申京提前1秒出球给HOU_7，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

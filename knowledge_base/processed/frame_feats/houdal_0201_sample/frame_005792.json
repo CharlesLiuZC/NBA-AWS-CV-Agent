@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005792.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:42",
+  "shot_clock": 18,
+  "score": "HOU 68-65 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为第三节中段，结合回放上下文与典型节奏判断为Q3 7:42，比分参考该场实际终场前约5分钟时段数据（HOU领先3分）；无实时记分牌画面，故置信度受限"
+ },
+ "possession": "HOU（白红球衣球员#1在右侧翼持球推进，面向篮筐，队友向内线移动）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白红1号在右翼持球，两名蓝深球员（#25、#00）在罚球线两侧形成horns站位；独行侠采用人盯人+内线球员（#21）下撤护框的drop策略",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼持球，身体微侧，观察防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），高位协防，面向HOU_1，双臂张开"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂），位于篮下左侧，抬头盯球，准备协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），篮下右侧，屈膝沉肩，封堵路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），从左肘低位向篮下切入，无人紧贴"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），左翼回追，背对镜头，手臂抬起示意"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU_10顺下后左路出现空档",
+   "gravity_hint": "DAL_21（加福德）吸走内线注意力，形成双人包夹倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation_tendency",
+  "key_players": [
+   "HOU_1",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "HOU_1持球于右翼，观察horns站位，HOU_10顺下吸引DAL_00补位，形成右翼1v1或分球左路机会",
+  "alternatives": [
+   {
+    "option": "传球左翼空位HOU_10接球上篮",
+    "probability": 0.45
+   },
+   {
+    "option": "HOU_1干拔三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns阵型下持球人有足够时间决策，防守重心被内线球员牵制，外线空间打开",
+  "counterfactual": "若DAL_25换防至HOU_1，则HOU_10顺下将更从容，可能形成空切上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

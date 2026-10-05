@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001426.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:27",
+  "shot_clock": 8,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，HOU 17 分、DAL 14 分，第一节剩余 4:27，进攻时间 8 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣23号球员持球突破，向篮下推进）",
+ "formation": "offense: motion；defense: man，HOU 多人无球跑动牵制，DAL 采用人盯人防守，21号加福德在篮下协防",
+ "players": [
+  {
+   "id": "HOU_23",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣23号（疑似伊森#17误标？但号码清晰为23，HOU无23号；实际应为out_1：白红球衣23号，位置篮下强突，面部可见）"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣5号范弗里特，左肘低位接应位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣17号伊森，站在三分线外观察"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣20号（HOU无20号，实为out_2：白红球衣20号，左翼张开空间）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，篮下封堵23号突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，高位协防23号"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，右翼回撤"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣10号（DAL无10号，实为out_3：蓝深球衣10号，后场观望）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_23"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼20号与右翼2号之间开阔，HOU 5号在肘区形成弱侧威胁点",
+   "gravity_hint": "HOU 23号突破吸引DAL 21号+25号双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_23",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_5",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_23"
+  ],
+  "actual_action": "HOU 23号持球从右路突破至罚球线内一步，DAL 21号与25号合围，23号准备对抗上篮",
+  "alternatives": [
+   {
+    "option": "传球给左肘5号范弗里特跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "回传底角空位队友（画面未见）",
+    "probability": 0.2
+   }
+  ],
+  "why": "23号已深入三秒区且无后续掩护跟进，属单打终结阶段",
+  "counterfactual": "若25号未协防，则23号可轻松上篮得手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

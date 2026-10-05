@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007275.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:14",
+  "shot_clock": 15,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 87 - DAL 82，第4节 11:14，进攻时间15秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10在篮下持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set；defense: man with drop coverage on paint (DAL #21 and #13 near paint, #7 and #20 in help positions)",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在油漆区起跳投篮，身体腾空，右手出手"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）垂直起跳封盖，双臂上举，正对HOU#10"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）站高位肘区，面向篮下观察"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）位于左底角向罚球线移动，未接球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）在左侧45度退守，背对镜头"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（伊森？注：HOU无20号，实为#17伊森误标；但画面中该球员穿白20号，应为out_1）→修正为 out_1",
+   "note": "HOU无20号球员，此人为白球衣#20，身份未知，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（号码清晰但HOU无此号），右翼三分线外站位，双手张开准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）站在弧顶后撤，观察攻防转换"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#20开阔，但未被利用；左翼被DAL#13覆盖",
+   "gravity_hint": "HOU#10吸引DAL#21与#7协防，形成2v1内线压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#10低位背身转面框后急停跳投，DAL#21起跳封盖，球尚未离手",
+  "alternatives": [
+   {
+    "option": "HOU#10传球右翼#20三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#10假投真传给顺下#1",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（15秒），HOU选择低位强打而非传导，因内线有体型优势且防守收缩",
+  "counterfactual": "若HOU#10提前分球右翼#20，可能获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

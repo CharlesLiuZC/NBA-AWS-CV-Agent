@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008478.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:16",
+  "shot_clock": 24,
+  "score": "HOU 91-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 91 - HOU 91（HOU 红白球衣在右，DAL 蓝深球衣在左；ESPN 字幕栏标 DAL 91 左、K（HOU）右，结合球衣颜色与主场标识确认 HOU 为红白队；横幅‘独行侠—火箭’顺序不反映比分顺序）"
+ },
+ "possession": "DAL（右底角球员持球准备发边线球，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，DAL 持球人刚接球，HOU 防守人贴身盯防）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #13（马绍尔）右底角持球，面向球场中央，准备发边线球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU 白色球衣 #1（阿门·汤普森）站在罚球线内，面向篮筐，双臂张开防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #25（P.J.华盛顿）位于右侧肘区，向弧顶移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白色球衣 #28（申京）从左侧三分线外回撤至罚球线延长线附近"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #32（弗拉格）站在弧顶，背对持球人，面对 HOU 防守者"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白色球衣 #17（伊森）从后场向中场奔跑，左手抬起示意"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL 蓝深球衣（号码模糊，疑似 #7 鲍威尔）右翼贴身防守 HOU 无球队员"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 防守重心偏中路",
+   "gravity_hint": "HOU #1 在油漆区吸引两人注意（#25 与另一 DAL 球员在其附近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "DAL 边线球发球前站位阶段，HOU 防守尚未完全落位，属死球重启进攻起点",
+  "alternatives": [
+   {
+    "option": "transition",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未出手、未运球，处于边线发球静止状态，裁判站立篮下未鸣哨但已就位，符合 dead_ball_reset 特征",
+  "counterfactual": "若 DAL 13 号直接长传快攻，则转为 fast_break"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

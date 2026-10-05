@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004700.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:43",
+  "shot_clock": 7,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 51 HOU 59，3RD 11:43 7（shot clock），与画面中计时器一致；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "HOU（白球衣#7持球于左翼向弧顶推进）",
+ "formation": "offense: horns / motion；defense: man（HOU双人高位站位，DAL外线紧贴盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（阿门·汤普森）左翼持球，面向弧顶，无明显防守压迫"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右肘高位，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）右翼外弹，远离防守人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于己方半场底线附近，背对镜头"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）在三秒区边缘，面向持球人，手臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）右底角回撤，未参与当前防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森？疑重号，但画面中另有一名白7，此人为#1阿门·汤普森可能性低；更可能为#10贾巴里·史密斯或#12亚当斯——号码模糊，暂标out_1）位于弧顶，疑似为#7做掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_17与DAL_32之间空档大",
+   "gravity_hint": "HOU_28在肘区吸引DAL_25注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7持球从左翼向弧顶移动，HOU_28高位策应，HOU_17外弹拉开空间，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_7",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_28站位靠近高位掩护点且面向持球人，符合horns起手位；无明显挡拆接触动作，暂判为set motion",
+  "counterfactual": "若HOU_28下顺而非站定，则转为low_post_set或roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005599.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:46",
+  "shot_clock": 16,
+  "score": "HOU 71-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 71 - DAL 62，第3节剩余7:46，进攻时间16秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣10号持球推进右翼，向左侧转移）",
+ "formation": "offense: motion；defense: man；DAL右侧三人轮转协防，HOU内线双人卡位准备护框",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但HOU有#10，此处应为DAL球员——实为DAL #10？查表无#10；结合号码与位置，更可能为DAL #0 克里斯蒂误标，但画面清晰显示‘10’白字蓝底，HOU #10为红白球衣，故判定为DAL out_1：蓝衣10号，非标准号码，暂标out_1；置信低，但号码可见→out_1"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#25（HOU无#25；查表HOU无25，DAL有#25 P.J.华盛顿；画面中该球员穿红白球衣，背号25，矛盾；再核：HOU主场红白，DAL客场蓝深；此人身穿红白+25 → 应为HOU球员误标？但HOU名单无25；极可能为镜头反光/污渍致25误读，实际为#17伊森或#8泰特；保守标out_2：红白球衣25号（疑似误读），位置低位防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于罚球线内侧，面向篮筐卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1 阿门·汤普森，左翼外线移动接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0 克里斯蒂，位于三分线顶弧回撤"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（HOU无#7；查表HOU无7，DAL有#7鲍威尔；画面中该球员红白球衣+7号，应为HOU #7？但名单无；极可能为#17伊森球衣反光误判；保守标out_3：红白7号，右底角站位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13 马绍尔，左底角空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU右底角开阔，DAL左翼收缩留出右侧空间",
+   "gravity_hint": "DAL #25在油漆区吸引HOU双人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "DAL_10",
+   "DAL_25",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 10号持球右翼组织，25号低位卡位牵制，1号左翼拉开空间，形成弱侧三分机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，但25号站位接近挡拆起手位，若10号突分则可转为挡拆终结",
+  "counterfactual": "若HOU 25号（实为out_2）提前换防，则DAL 10号将失去右侧突破通道"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

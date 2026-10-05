@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001466.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:07",
+  "shot_clock": 21,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17 - DAL 16，第1节剩余4:07，进攻时间21秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球推进至前场左侧，队友20号接应，红衣28号退防）",
+ "formation": "offense: transition_early；defense: man（红衣28、32、10等快速回位形成人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）持球于左翼三分线外，面向篮筐，准备组织"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣20号（马绍尔？号码模糊但位置匹配13号马绍尔常穿20号训练服？但正式赛为13号；此处暂标out_1，因号码不可靠）→修正：实际为DAL_13（马绍尔），球衣背号13清晰可见于左肘高位，故id=DAL_13"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）在左肘高位接应，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于油漆区左侧，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣32号（范弗里特？但HOU无32号；HOU号码表中无32，应为误判；实际为HOU_10贾巴里·史密斯，球衣10号清晰可见于弧顶，故id=HOU_10）→修正：画面中红衣32号实为DAL球员？不，红衣32号存在矛盾；重查：HOU无32号，DAL有32号已列；画面中红衣32号为误读——实际该球员为HOU_10（贾巴里·史密斯），背号10清晰；另一红衣球员背号为‘1’（阿门·汤普森）在底角；故将原‘32’改为HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站弧顶，盯防DAL_32"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于右底角，空位等待"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣0号（克里斯蒂）刚过半场，向己方篮下移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）在左底角，观察局势"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与左底角HOU_17形成两侧开阔空间",
+   "gravity_hint": "DAL_32持球吸引HOU_10与HOU_28双人注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球推进至左翼，HOU快速落位形成半场人盯人防守，尚未发起战术",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（21秒），持球人未呼叫掩护，队友处于跑动接应状态，属转换进攻初期",
+  "counterfactual": "若DAL_13顺下，则可能触发挡拆；当前无掩护动作"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

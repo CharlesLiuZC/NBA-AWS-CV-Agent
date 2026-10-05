@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000732.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；回放横幅标注‘独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（#28申京持球于右侧低位，面向篮筐，准备背身或转身）",
+ "formation": "offense: low_post_set；defense: man（HOU 28低位持球，DAL 32与10贴身防守，其余球员站位紧凑防突破）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于右侧油漆区，背对篮筐持球，左肩顶防DAL #10"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯，正面贴身防守HOU #28，双臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左肘高位，观察持球人，未参与协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左侧45度三分线外，空位等待"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，从后场快速前插至弧顶附近，尚未进入前场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于左低位，面向HOU内线，疑似准备抢板或协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），位于右底角，静止站位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU #1与右底角out_1形成两侧空间点，中路拥挤",
+   "gravity_hint": "HOU #28吸引DAL #10与潜在协防者（#2）双重关注",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28在右侧低位持球背身，DAL #10正面紧逼，#32在肘区观望，进攻尚未发起投篮或分球",
+  "alternatives": [
+   {
+    "option": "背身转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "向左肩传球给HOU #1",
+    "probability": 0.35
+   },
+   {
+    "option": "假动作后强突篮下",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间充足（24秒），低位持球人未受包夹，优先选择个人终结或分球",
+  "counterfactual": "若DAL #32提前协防，则HOU #1将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

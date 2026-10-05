@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003711.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:38",
+  "shot_clock": 24,
+  "score": "HOU 89-80 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示红队89、蓝队80；下方横幅‘DAL Blocks’为实时统计，非回放；比赛进行中，非回放/演播室帧"
+ },
+ "possession": "HOU（红15号谢泼德站罚球线准备发球，HOU控球权）",
+ "formation": "offense: dead_ball_reset（罚球前站位）；defense: man（双方球员分散站位，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红15号谢泼德背对篮筐站罚球线，双手持球准备发球，号码清晰可见"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红7号杜兰特弯腰站右翼，面向篮筐，球衣红白配色+7号清晰"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝32号弗拉格站左肘高位，双臂张开盯防HOU 15号，号码清晰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝2号莱夫利站左翼，双手叉腰，球衣深蓝+2号可辨"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红28号申京站左底角，侧身面向篮下，28号部分可见（肩部+背影），红白球衣确认HOU"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝衣球员（疑似#21加福德）蹲守篮下，背对镜头，仅见深蓝球衣与体型"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼DAL_2未紧贴",
+   "gravity_hint": "HOU_15发球吸引三人视线，但无双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_15",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 15号谢泼德执行罚球前发球准备，双方球员按规则站位等待",
+  "alternatives": [
+   {
+    "option": "技术犯规罚球",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示24秒重置且无进攻计时器动作，结合球员站位符合死球发球场景",
+  "counterfactual": "若HOU 7号提前切入，则可能触发early offense transition"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

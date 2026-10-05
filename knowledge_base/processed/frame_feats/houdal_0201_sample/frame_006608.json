@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006608.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:31",
+  "shot_clock": 16,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 76，第三节剩余 2:31，进攻时间 16 秒；画面左上角 CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（#10 持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（DAL 两名内线站高位形成 Horns 起手，HOU 防守人一对一贴防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #10（贾巴里·史密斯），弧顶持球，身体微屈，左手控球，右臂张开观察防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣 #7（杜兰特），左肘区侧身贴防 DAL_10，双臂展开封视线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32（弗拉格），左翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣 #28（申京），右翼三分线外站位，面向篮下，双手张开防突破"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣 #30（卡佩拉），已在三秒区左侧低位接应，HOU_7与HOU_32呈夹击趋势"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服 #35（裁判），位于罚球线内，非球员，但因位置关键保留；按规则应不列入 players，此处为误标，修正为：out_1（深蓝球衣 #21 加福德，红区右侧背身卡位，号码模糊但身形匹配）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（疑似 #21 加福德），左肘低位为 DAL_10 做无球掩护，背对镜头，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 HOU_28 与底角空档开阔，DAL 可分球",
+   "gravity_hint": "DAL_10 吸引 HOU_7 与潜在协防者，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_10",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL_10 在 Horns 阵型下持球观察，HOU 采用人盯人，加福德低位掩护未完全释放空间，申京在弱侧保持协防距离",
+  "alternatives": [
+   {
+    "option": "DAL_10 传球右翼申京空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_10 突破分球至左底角（画面外）",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns 阵型典型起手，高位双掩护尚未完全展开，持球人选择窗口尚存",
+  "counterfactual": "若 HOU 改为 zone_2_3，DAL_32 将获得更开阔的右翼三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008541.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:45",
+  "shot_clock": 17,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101，DAL 93，第4节剩余4:45，进攻时间17秒；回放横幅为‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣26号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_26",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣26号（疑似谢泼德，号码清晰）在右肘高位持球，面对DAL 32号防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）正面贴防HOU 26号，双手张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号（伊森）站右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）位于左翼，面向球场中央"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森）在弧顶为26号做无球掩护后外弹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在罚球线内侧卡位，背对篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣（号码模糊）站左底角，三分线外空位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_26"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 17号与左底角out_1形成两侧开阔空间",
+   "gravity_hint": "HOU 26号持球吸引DAL 32号+潜在协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_26",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_26"
+  ],
+  "actual_action": "HOU 26号在右肘高位持球，1号完成掩护后外弹，17号站右翼等待传球，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_1 screen for HOU_26",
+    "probability": 0.4
+   }
+  ],
+  "why": "1号已做完掩护动作且位置偏外，26号未启动挡拆切入，更倾向horns站位下的持球观察",
+  "counterfactual": "若DAL 25号提前协防，则26号可分球右翼17号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

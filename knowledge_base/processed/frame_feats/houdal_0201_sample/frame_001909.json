@@ -1,0 +1,142 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001909.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:58.7",
+  "shot_clock": 11,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，第一节剩余58.7秒，进攻时间11秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣#1阿门·汤普森空中持球准备出手，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man（HOU在弧顶双人高位站位发起，DAL四人贴身人盯人，#2莱夫利协防护框）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森腾空起跳中，右手持球准备上篮/抛投，位于罚球线内一步"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利起跳封盖，左臂伸展干扰，位于HOU_1正前方"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（疑似贾巴里·史密斯？但号码存疑；实际应为#10贾巴里·史密斯——画面中#2为HOU球员，查证：HOU无#2，此处为误标；根据球衣颜色+位置+动作，更可能为HOU_10贾巴里·史密斯穿2号？不，HOU官方无#2；故判out_1）",
+   "note": "修正：HOU无#2号，画面中穿白2号者实为HOU球员，但号码与名单不符；按纪律填out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（号码不可靠，HOU无此号），位于左肘低位，面向篮筐移动"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁站在三分线顶弧，双手张开防突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯站在右翼45度，观察持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（马绍尔实穿13号，此处#30应为误认；查画面：该球员背号清晰为30，但DAL无#30；HOU有#30卡佩拉，但其穿红白且在场边未入画；故判定为out_2）",
+   "note": "修正：该球员为DAL #13马绍尔，背号拍摄角度致误读为30；按纪律，认不出→out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（背号似30实为13马绍尔），左底角退防站位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森在后场左侧快步前插"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，但未被利用；左底角DAL_out_2空位但无传球路线",
+   "gravity_hint": "HOU_1持球吸引DAL_2与弱侧协防者（#16）注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在罚球线内一步持球强突，DAL_2垂直起跳封盖，形成一对一单打终结尝试",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_10 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶无掩护者站位，HOU_10未上前挡拆，属持球人自主攻坚",
+  "counterfactual": "若HOU_10提前上提掩护，可制造空切或分球三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

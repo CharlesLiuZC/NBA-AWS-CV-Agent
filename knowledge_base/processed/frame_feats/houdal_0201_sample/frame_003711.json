@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003711.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:32，进攻时间 24 秒；回放横幅标注为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣10号持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 10号在弧顶持球，17号与28号分列两侧低位，形成Horns站位；DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶持球，左脚前倾，右手控球，观察防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼45度，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右底角三分线外，背身微侧，等待传球"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#5范弗里特（注：实际独行侠#5为范弗里特，但本场穿#5的是DAL球员，确认可见号码5+深蓝），高位协防10号"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，站在罚球线内一步，面向持球人，双臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未清号码球员（疑似#1阿门·汤普森），左肘区卡位，背对篮筐"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未清号码球员（疑似#13马绍尔），右翼回撤中，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角申京（#28）开阔，左翼伊森（#17）亦有空当",
+   "gravity_hint": "HOU #10持球吸引DAL #5与#25注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10在Horns阵型下持球观察，申京外弹至右底角，伊森左翼待命，DAL执行人盯人防守未收缩",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for #10",
+    "probability": 0.4
+   }
+  ],
+  "why": "弧顶持球+双侧低位站位是典型Horns起手，当前无掩护动作发生，属Set Play初期",
+  "counterfactual": "若DAL提前换防或收缩，HOU可转为挡拆或突分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

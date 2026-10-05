@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004236.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌右下角红色‘6’为节次标识（非比分），结合场边广告‘CAP OF THE NBA’及球员球衣样式判断为真实比赛画面；比分由左上角半透明反光倒影中‘HOU 12 - 10 DAL’判读"
+ },
+ "possession": "HOU（#7持球于弧顶偏右，面向篮筐，准备突破）",
+ "formation": "offense: isolation；defense: man（红衣#7单打蓝衣#32，后者贴身防守；后方蓝衣#11补位协防，形成1v1+弱侧协防结构）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），持球于三分线内一步，身体前倾，左脚在前，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），低重心贴防HOU#7，双臂张开，右脚在前"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），位于HOU#7右后方45度，双手举高准备轮转"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于左侧45度三分线外，面向篮下，未被紧逼"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊（疑似#2莱夫利），位于篮下卡位，面向HOU#7方向"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_28在左翼开阔，但未被传球；右侧底角空虚",
+   "gravity_hint": "HOU_7吸引DAL_32+DAL_11双重注意，形成局部引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7持球面对DAL#32一对一单打，DAL#11弱侧协防，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU#7突分至HOU#28三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU#7后撤步跳投",
+    "probability": 0.45
+   }
+  ],
+  "why": "持球人处于高位孤立位置，防守者单人贴防且弱侧有协防预备，符合典型单打启动阶段",
+  "counterfactual": "若DAL#11提前绕前，则HOU#7可能选择直接突破或回传"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

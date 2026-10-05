@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004496.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "41.0",
+  "shot_clock": 13,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49，第二节剩余 41.0 秒，进攻时间 13 秒；画面为实时比赛直播（CCTV5+ESPN标识），非回放"
+ },
+ "possession": "HOU（白球衣13号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位发起战术，DAL四人落位人盯人防守",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于左肘高位，正为持球人做无球掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，右肘高位，背身卡位准备接应"
+  },
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣13号马绍尔（实际穿13号），弧顶持球，被DAL 21号贴防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，正面紧贴HOU 13号持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔？——冲突：HOU已有一名13号；此处实为DAL 13号马绍尔（确认号码可见），位于罚球线内一步协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，右翼45度空切后回撤"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左翼三分线外等待传球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，底线附近退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼阿门（HOU_1）与右底角开阔；HOU双高位拉开空间",
+   "gravity_hint": "HOU_28申京在左肘高位吸引内线注意，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_13持球于弧顶，HOU_28上提作高位挡拆掩护，DAL 21号换防跟进，形成中距离持球突破机会",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "双高位站位+持球人面对单防+掩护者顺下意图明显，符合horns pick-and-roll特征",
+  "counterfactual": "若DAL选择换防延误而非紧贴，则HOU_13可直接出手或分球左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

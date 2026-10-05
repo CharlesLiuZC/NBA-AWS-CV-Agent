@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000759.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:06",
+  "shot_clock": 15,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 DAL 6 - HOU 4，第1节 8:06，进攻时间15秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐，队友向右侧翼拉开）",
+ "formation": "offense: horns；defense: man；白队28号在弧顶持球，17号伊森左底角站位，7号杜兰特右翼外弹，28号身后有蓝队00号（实为DAL #0 克里斯蒂）贴身防守，蓝队25号P.J.华盛顿协防中路，形成标准horns起手位对位人盯人",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京（号码清晰），位于罚球线偏右高位，双手持球，面对DAL #0防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特（号码清晰），右翼三分线外侧身观察，未被紧逼"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森（号码清晰），左底角站定，面向弧顶"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣0号克里斯蒂（号码清晰），正面紧贴HOU_28，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣25号P.J.华盛顿（号码清晰），位于三秒区左侧，面向持球人"
+  },
+  {
+   "id": "DAL_23",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣23号？——实际为DAL #25已列，此人为#21加福德？但画面中该位置球员背号模糊，暂标out_1；蓝衣深色，位于中圈后方退防位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣背号模糊（疑似13或11），左翼移动中，面部不可见"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左底角HOU_17有空间",
+   "gravity_hint": "HOU_28吸引DAL_0+DAL_25部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在horns站位下持球观察，DAL执行人盯人，25号弱侧协防护框，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to HOU_7 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "弧顶持球+两侧翼站位符合horns初始形态，无掩护发生前的决策窗口期",
+  "counterfactual": "若HOU_17提前上提掩护，则可能触发挡拆并迫使DAL换防或收缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

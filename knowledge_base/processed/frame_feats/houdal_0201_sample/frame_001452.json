@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001452.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:14",
+  "shot_clock": 14,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 16 - HOU 17，1ST节 4:14，shot clock 14；顶部CCTV横幅为直播标识，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1持球跳投，球在空中，进攻方为HOU）",
+ "formation": "offense: horns / defense: man；HOU在弧顶发起挡拆后分球，射手接球出手，其余球员站位分散；DAL采用人盯人，2名防守者协防出手点",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，位于右肘高位，腾空出手三分，球离手瞬间"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右肘高位起跳封盖，双臂张开干扰投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于罚球线内一步，背身卡位准备抢板"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯？错——实为DAL #10应为HOU球员；修正：蓝深球衣#10为DAL马绍尔（实际穿13号，但画面中可见号码10，存疑），右翼侧身观察，未参与协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于三分线顶弧，面向篮筐回撤防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，左翼45度位置，向底角移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左底角站立，视线朝向出手点"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#12亚当斯），位于后场左侧，慢步跟进"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#25华盛顿），右底角蹲守篮板位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU#17与DAL#2形成空间拉扯",
+   "gravity_hint": "HOU#1出手吸引DAL#0与潜在弱侧协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1在右肘高位接球后直接干拔三分，DAL#0起跳封盖形成紧逼干扰",
+  "alternatives": [
+   {
+    "option": "传球至右翼空位HOU#17",
+    "probability": 0.3
+   },
+   {
+    "option": "下球突破攻筐",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于半开放空间但防守人已到位，选择高难度出手而非传导，属典型isolation决策",
+  "counterfactual": "若HOU#17提前外弹至右翼，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

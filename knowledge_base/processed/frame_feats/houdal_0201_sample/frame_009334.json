@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009334.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 98 - HOU 105，第4节 3:05，24秒进攻时间；左上角CCTV5为全明星周末预告（非本场内容），不影响当前比赛判读"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至右翼，面向篮筐，队友向弧顶移动）",
+ "formation": "offense: transition_early；defense: man（HOU球员一对一紧贴，无明显协防或换防动作）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于右翼三分线外，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防+盯人",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右侧高位肘区，面向DAL_32，双臂张开防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在弧顶空切向左翼，未被紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28（申京）在罚球线内侧背身站位，面向篮筐，疑似准备护框"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#11欧文）位于左翼三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，短发黑人）在后场左侧边线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与弧顶开阔，DAL_13与DAL_out_1形成弱侧空间点",
+   "gravity_hint": "HOU_7（杜兰特）吸引部分注意力但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_32持球从右翼发起快攻过渡，HOU全员退防尚未落位，形成early offense局面",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者靠近持球人，且防守阵型松散未形成set defense，符合transition特征",
+  "counterfactual": "若HOU_28提前补到右翼，则DAL_32将被迫传球或急停"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

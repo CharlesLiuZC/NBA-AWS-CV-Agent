@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003218.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:52",
+  "shot_clock": 16,
+  "score": "HOU 40-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 40，DAL 39；第二节剩余 6:52，进攻时限 16 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "HOU（白红球衣球员#7在右翼持球推进，面向篮筐）",
+ "formation": "offense: horns；defense: man；白红方双人高位站位（#7右翼、#28中线附近），蓝深方四人低位协防+一人外线盯人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右翼持球，面框，未启动突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）高位侧身防守HOU_7，手臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于弧顶，面向篮下，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在罚球线内一步，双臂举起封堵"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）左肘区卡位，背对篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）左翼空切路线"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不清，背号似17）在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼out_1有空档",
+   "gravity_hint": "DAL_25与DAL_31双人收缩内线吸走防守重心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "HOU_7右翼持球观察，尚未出手或传球，DAL执行人盯人高位延阻",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to left wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_7持球时间充足、空间开放，且队友未形成掩护动作，属典型单打起手",
+  "counterfactual": "若DAL_32提前换防或协防延误，则HOU_7可能直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

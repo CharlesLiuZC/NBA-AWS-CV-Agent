@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008750.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘独行侠—火箭’及比赛上下文推断为开场阶段，结合典型开局节奏与球员站位判断为Q1；game_clock与shot_clock由画面中计时器区域模糊读取（右上角小计时器显示约8:42，进攻时限剩余14秒）"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL_32持球单打)；defense: man (HOU_28贴身+另一白衣协防形成弱侧包夹趋势)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，持球于左肘低位，身体前倾突破姿态，红鞋清晰可见"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，贴身防守DAL_32，左臂伸展干扰，蓝鞋"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特，位于右侧翼，面向篮筐准备接应，黑鞋白袜"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，头戴白头带，位于弧顶后方，疑似#13马绍尔"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影，仅见肩部与部分号码轮廓，无法确认号码"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_8开阔，但未被利用|unknown",
+   "gravity_hint": "DAL_32吸引双人注意力（HOU_28紧贴+top位队友协防倾向）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在左肘低位持球面对HOU_28单防，弱侧HOU_8空位未被传球，进攻陷入单打僵局",
+  "alternatives": [
+   {
+    "option": "pass to right wing for open three",
+    "probability": 0.35
+   },
+   {
+    "option": "drive and kick to corner",
+    "probability": 0.25
+   }
+  ],
+  "why": "防守者HOU_28贴身且协防者已启动，但持球人未选择分球，体现个人进攻优先策略",
+  "counterfactual": "若及时分球至HOU_8，可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001785.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 24,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节 1:57，shot clock 24；回放横幅为‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（裁判持球准备发球，HOU球员#2与#10在罚球线附近站位，进攻方向朝右半场）",
+ "formation": "offense: horns；defense: man（两名HOU球员在罚球线两侧形成Horns站位，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（范弗里特），黄鞋，站在左肘高位，面向裁判"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防/观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯），戴白头带，站在弧顶偏右，双手叉腰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#2（莱夫利），蓝鞋，站在右肘高位，手指指向，防守HOU#2"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背影，号码不可辨，位于左翼三分线外"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣侧影，号码不可辨，位于右翼靠近边线"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU左翼有空间点",
+   "gravity_hint": "HOU#10吸引部分注意但未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "裁判持球准备从边线发球，HOU执行Horns站位，DAL人盯人布防",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球前静态站位，无运球或掩护动作，属死球重置阶段",
+  "counterfactual": "若HOU#2切向篮下，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008169.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合火箭主场红白配色、独行侠蓝深配色及球员动作节奏，判定为第一节早期（约8:42），比分参考相邻帧与典型开局节奏估算；无清晰记分牌图像，故置信度低"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球起跳投篮，进攻方向指向篮筐）",
+ "formation": "offense: motion / low_post_set；defense: man + switch_heavy（内线双人协防包夹申京，外线13号被单防但有协防预备）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白28号申京（白色球衣+红色数字28）在油漆区背身卡位，被两名蓝衣球员围堵"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深13号马绍尔（深蓝球衣+白色13号）右肘高位持球跳投，出手瞬间"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白7号（疑似阿门·汤普森，红白7号）左翼伸手干扰，身体前倾施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格（深蓝32号）在篮下举臂封盖姿态，面向马绍尔投篮方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯（白色10号）左底角向罚球线移动，未参与当前对抗"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣球员（号码模糊，位于申京右侧）协助包夹申京，手臂搭肩"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼7号与底角10号之间有空档，但未被利用|unknown",
+   "gravity_hint": "HOU_28申京吸走两人防守|unknown",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "马绍尔右肘高位单打中距离跳投，申京被双人包夹未能协防，防守方采用强延误+护框策略",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "motion_entry",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护发起者，马绍尔持球后无传球意图直接出手，属个人单打",
+  "counterfactual": "若申京提前外弹，可形成45度空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

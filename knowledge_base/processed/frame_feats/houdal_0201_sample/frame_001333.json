@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001333.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:13",
+  "shot_clock": 15,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 11 - HOU 15，1ST节 5:13；左上角计时器同步显示5:13/15；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于右翼，面向篮筐推进）",
+ "formation": "offense: motion；defense: man；HOU右侧三人轮转掩护推进，DAL四人落位人盯人，一人协防中路",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼持球，面对DAL#2莱夫利贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼紧贴HOU#28申京，右手干扰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶站位，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位，面向内线准备协防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（注：HOU无#20，应为误标；实际为#1阿门·汤普森，白球衣+头带，左翼站立），位置左翼，未参与当前攻防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于罚球线内一步，面向持球人准备轮转"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，后场左侧回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#25华盛顿），左肘低位做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#20（实为#1）与弧顶#7形成双空间点，右侧被压缩",
+   "gravity_hint": "HOU#28持球吸引DAL#2+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28申京右翼持球单打DAL#2莱夫利，队友拉开，无掩护直接运球试探",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU#7 at top",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to left wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人无掩护启动，防守人一对一贴身，进攻方阵型呈单打结构",
+  "counterfactual": "若HOU#7下顺，则可能触发挡拆，但当前其站位偏高未参与"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

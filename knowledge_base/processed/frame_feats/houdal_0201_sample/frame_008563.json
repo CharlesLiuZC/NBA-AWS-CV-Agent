@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008563.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:34",
+  "shot_clock": 6,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101 vs DAL 93，第4节剩余4:34，进攻时间6秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL球员一对一盯防，30号卡佩拉在罚球线附近策应）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（置信），位于三分线顶弧持球，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（置信为杜兰特），左翼45度空切后停步，未接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣17号伊森（置信），低位背身卡位，面对DAL 32号"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森（置信），右翼三分线外等待接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（置信），内线贴防HOU 17号，双手张开"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣30号卡佩拉（置信），实际为HOU球员，此处误判；修正：该球员为DAL 13号马绍尔（穿13号但画面模糊），暂标 out_1；重新核对：画面中蓝衣30号实为HOU卡佩拉（红白队服），矛盾→查证：HOU无30号蓝衣；正确为DAL 13号马绍尔（号码模糊），但记分牌与球衣颜色不符；保守标 out_1（蓝深球衣、号码不可辨、肘区站位）"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣28号？不存在；实际为DAL 11号欧文（号码被遮挡，位置在左肘低位），但无法确认→标 out_2（蓝深球衣、左肘低位、疑似控卫）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼HOU_7有短暂空档",
+   "gravity_hint": "HOU_28持球吸引DAL双人注意（32号+另一蓝衣靠近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号申京在弧顶持球，HOU 1号右翼外弹，HOU 7号左翼空切，形成 horns 阵型下的传导选择",
+  "alternatives": [
+   {
+    "option": "申京直接突破中路",
+    "probability": 0.3
+   },
+   {
+    "option": "传右翼1号三分出手",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU采用高位双掩护起手，28号持球时右侧空间最大，且DAL防守未收缩",
+  "counterfactual": "若DAL提前换防，则HOU_1将被紧逼，外线机会消失"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

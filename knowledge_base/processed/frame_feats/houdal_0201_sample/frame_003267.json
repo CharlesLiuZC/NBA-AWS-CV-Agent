@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003267.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:28",
+  "shot_clock": 14,
+  "score": "HOU 42-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 39，第二节剩余 6:28，进攻时间 14 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于右侧肘区，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #32 and #25 near paint, #2 backpedaling)；HOU #10 at right elbow, #28 near left block, #7 at top, #1 and #17 spacing wings",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右侧高位持球，面对 DAL #32 防守，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，贴身防守 HOU #10，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，位于左侧油漆区边缘，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，站位左油漆区，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，站在弧顶三分线外，观察局势"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，位于右侧45度，回追至三分线附近"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，左侧45度空位站立，手已举起准备接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，右底角三分线外，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，位于后场中线附近，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼 HOU #1 与右底角 HOU #17 形成双侧空间点，油漆区相对拥挤",
+   "gravity_hint": "HOU #10 持球吸引 DAL #32 主防 + #25 协防倾向，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10 在右肘区持球，HOU #28 从左低位上提作掩护假动作，实际为单打试探；DAL 采用人盯人+内线收缩，未形成真实挡拆",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.6
+   },
+   {
+    "option": "horns set with fake screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护且掩护者未完成接触，更接近单打试探阶段；但阵型为 horn 设置，故归为 pick_and_roll 前奏",
+  "counterfactual": "若 HOU #28 提前一步完成掩护并顺下，则可转为标准挡拆攻框"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

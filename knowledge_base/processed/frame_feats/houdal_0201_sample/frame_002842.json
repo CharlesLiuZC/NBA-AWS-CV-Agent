@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002842.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:04",
+  "shot_clock": 22,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:04，进攻时间 22 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员倒地后球权未明确转移，但白队30号已退防、蓝衣15号起身持球准备发界外球，结合倒地球员为DAL且裁判靠近，推断死球后DAL将发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无明显战术阵型，属死球后重置阶段）",
+ "players": [
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "起身持球准备发界外球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（马绍尔），位于罚球线内左侧，刚从地上起身，双手持球面向边线"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见，位于左肘低位，背对镜头，疑似#2莱夫利或#21加福德"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），站在右肘高位，面向篮筐，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在左侧45度三分线外，面向球场中央"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号，位于弧顶，面向篮下，手臂抬起"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号，位于后场左侧三分线外，正向前场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_28外弹形成空间点",
+   "gravity_hint": "HOU_30在高位吸引注意但未被包夹，无明显引力源",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_15",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL球员#15倒地后起身持球，裁判介入，即将执行边线发球；HOU球员完成退防布位",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.1
+   }
+  ],
+  "why": "倒地球员为DAL，球未出界，裁判靠近但未吹罚，符合死球重置特征而非争抢篮板",
+  "counterfactual": "若球已出界，则为界外球发球；若裁判判罚犯规，则进入罚球阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

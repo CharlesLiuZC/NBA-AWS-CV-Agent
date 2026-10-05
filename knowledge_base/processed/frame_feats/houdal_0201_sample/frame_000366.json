@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000366.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:59",
+  "shot_clock": 20,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 9:59，进攻时间 20 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣球员#17在篮下持球准备出手，进攻方向朝右底角）",
+ "formation": "offense: low_post_set；defense: man（多名防守人贴身盯防内线持球者，无明显换防或区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森在篮下持球，双臂张开对抗，正面对两名DAL防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在篮下伸手封盖，与队友形成双人包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利站在罚球线延伸区，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯站在右侧45度三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文位于弧顶后撤步位置，观察内线局势"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#1阿门·汤普森）在左侧翼快速切入"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "!蓝深球衣（号码模糊，疑似#25华盛顿）在己方半场回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU_10处于空位",
+   "gravity_hint": "HOU_17吸走两人防守（DAL_32 + 另一蓝衣球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在油漆区背身持球强打，DAL_32与另一防守者形成双人协防封堵",
+  "alternatives": [
+   {
+    "option": "传球至右翼HOU_10三分",
+    "probability": 0.3
+   },
+   {
+    "option": "转身勾手",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间充足（20秒），且HOU_17已深入禁区，选择强攻而非分球符合低命中率高风险偏好",
+  "counterfactual": "若HOU_10提前启动切出，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

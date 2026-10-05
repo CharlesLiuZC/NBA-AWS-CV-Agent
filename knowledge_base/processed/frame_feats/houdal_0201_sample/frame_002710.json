@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002710.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:54",
+  "shot_clock": "unknown",
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示：DAL 32，HOU 35，2ND 9:54；右上角直播横幅为‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#31博格丹诺维奇在罚球线附近持球，面向篮筐，队友#7杜兰特在右侧45°三分线外站位，进攻方向朝左翼）",
+ "formation": "offense: horns；defense: man（HOU双人高位落位形成horns站位，DAL球员一对一盯防，#30卡佩拉在篮下卡位，#10贾巴里·史密斯在左侧肘区协防）",
+ "players": [
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#31博格丹诺维奇，深色短裤，持球于罚球线偏左位置"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，站在右侧三分线外，面向持球人"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#30卡佩拉，背身顶防篮下，面对DAL蓝衣球员"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯，位于左侧45°，双手张开防守姿态"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，站右侧底角，盯防HOU空切路线"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为马绍尔穿13号？但画面中该人球衣数字模糊，暂标DAL_31为误识；更可能为DAL_13马绍尔，但号码不可靠→改out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣、号码模糊（疑似13号），在罚球线内侧为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角HOU_7与右翼开阔，DAL防线收缩内线",
+   "gravity_hint": "HOU_30卡佩拉在篮下吸引两人注意（DAL_10与另一蓝衣球员夹击倾向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_31",
+   "HOU_7",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU执行horns站位，博格丹诺维奇持球观察，杜兰特右侧牵制，卡佩拉低位要位准备顺下或接应",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen for HOU_31",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to HOU_7三分出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，典型horns战术起手式，防守方未换防表明非挡拆主导",
+  "counterfactual": "若DAL提前换防，则HOU_7将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

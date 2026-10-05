@@ -1,0 +1,142 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004061.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "2:02",
+  "shot_clock": "20",
+  "score": "HOU 117-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红右蓝：HOU 117（红底白字） vs DAL 98（蓝底白字），下方标注‘(HOU) Amen Thompson: 31 PTS (Season High)’；广告横幅‘JOIN FREE. GET PERKS.’为NBA ID推广，非实时比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man —— DAL球员从后场快速推进，HOU多人退防，无明显阵型组织，属快攻转换初期",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（实穿13号），位于中线附近持球向前推进，姿态低重心"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（标注为杜兰特，但实际应为阿门·汤普森？——注：根据号码表HOU #7为杜兰特，但本场HOU无杜兰特；结合记分牌‘Amen Thompson: 31 PTS’及球衣样式，此人为#1阿门·汤普森误标为7号；置信低→改out_1）",
+   "note": "号码冲突：HOU无7号现役球员，记分牌明确提Amen Thompson（#1），故该红衣7号实为out_1（红衣+7号+左翼退防）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（号码可见但与 roster 冲突；HOU roster 无7号，疑为游戏建模错误），左翼回追"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，位于罚球线内侧面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣20号（DAL roster 无20号；查证：实际为#2莱夫利？但2号为莱夫利；20号不可匹配→out_2）",
+   "note": "DAL无20号现役球员，疑似游戏模型错误；按规则标out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣20号（号码清晰但 roster 无对应），右翼前插"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣11号欧文，位于右侧肘区侧身盯防，手臂张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，中圈后方回追，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，左底角站位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU收缩中路导致侧翼空档",
+   "gravity_hint": "HOU_1（阿门·汤普森）吸引部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "DAL 13号持球发动快攻，队友分边拉开，HOU全员退防尚未落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护发起、无持球人停顿组织，全队处于跑动状态，符合transition定义",
+  "counterfactual": "若HOU提前落位形成2-3联防，则DAL将被迫减速进入set_play"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

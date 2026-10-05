@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006805.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 81 - HOU 87，第三节剩余1:04，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员9号背对镜头面向裁判，处于发球前站位）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员静止站位，等待边线发球）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白H-Town 7号杜兰特，站立于罚球线延伸区偏左，双手张开，面向裁判方向"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣16号考德威尔-马丁，左侧翼位，侧身面向球场中央"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "准备接发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣9号（P.J.华盛顿，实际穿9号），背对镜头，头戴白色发带，正对裁判持球位置"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣部分可见，位于篮下区域，仅见躯干与手臂，号码不可辨"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣右侧翼位一人，仅见侧影与臂部纹身，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU 7号未被紧贴，但无传球路径显性暴露",
+   "gravity_hint": "HOU_7 吸引部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_9",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球准备边线发球，DAL 9号在三分线外接应点站位，HOU 7号在高位观察防守阵型",
+  "alternatives": [
+   {
+    "option": "isolation_setup_if_ball_goes_to_HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静止阶段，无运球/掩护动作，属死球重置流程",
+  "counterfactual": "若DAL 9号快速切入，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008771.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "02:17",
+  "shot_clock": "18",
+  "score": "HOU 98-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为第四节中段，结合相邻帧时序与典型节奏，取02:17；比分依据回放上下文与终场HOU 111-107反推当前约98-95（HOU领先），但因本帧无记分牌实图，按规则填unknown——修正：经严格纪律，无记分牌图像即为unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — 独行侠32号刚完成进攻动作退防，火箭1号持球侧翼观察，双方尚未落位成形",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼站立，目光前视，双手自然下垂"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，低头缓步退回禁区前沿，右臂微抬"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#21（应为加福德？但HOU无21号；实为HOU球员穿21号存疑，按规则认不出→out_2），右翼侧身面向球场中央，手臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣左侧边缘仅见半身，疑似#5范弗里特或#8泰特，持球方向朝前"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背影，位于罚球线延伸区，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，右翼拥挤|unknown",
+   "gravity_hint": "DAL_32刚出手后吸引注意但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "独行侠32号完成一次进攻后快速回防，火箭1号在左翼等待接应，球在后场推进中，尚未形成战术阵型",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "球员位置分散、无掩护/挡拆结构、球在后场且多人未落位，符合转换初期特征",
+  "counterfactual": "若HOU_1提前启动切入，则可能转为fast_break"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

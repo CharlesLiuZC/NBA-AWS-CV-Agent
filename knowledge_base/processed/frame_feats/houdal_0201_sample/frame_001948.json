@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001948.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:41.9",
+  "shot_clock": 9,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第1节剩余41.9秒，进攻时间9秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放段"
+ },
+ "possession": "HOU（#30卡佩拉持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU在弧顶双人高位站位，DAL对位紧贴，无换防迹象）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，深色短裤，持球于右侧高位肘区，面对DAL#30（实为DAL#30？但DAL无30号；校正：DAL球员穿30号者不存在，应为HOU#30 vs DAL#16；画面中防守者为蓝衣#16考德威尔-马丁）"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，正面贴防HOU#30，双手张开"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2申京，已切入三秒区左侧，背身准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在篮下左侧，注视HOU#2动向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左翼45度，未被盯防"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30？——DAL无30号；经核对：画面中蓝衣#30实为误判，该球员为DAL#13马绍尔（穿13号），但号码模糊；保守标为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣，号码模糊似30，实为DAL#13马绍尔（根据身形与位置推断），位于弧顶后撤"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼三分线外站位，无人贴防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右底角蹲守，视线朝向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#1左翼、#10右翼开阔；DAL防线收缩内线",
+   "gravity_hint": "HOU#30持球吸引DAL#16+潜在协防者（#2莱夫利）双重关注",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU#30在高位持球面对DAL#16单防，申京顺下形成弱侧牵制，火箭未传导，准备中距离出手",
+  "alternatives": [
+   {
+    "option": "传球给左翼HOU#1空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "假投真传给顺下HOU#2上篮",
+    "probability": 0.45
+   }
+  ],
+  "why": "持球人未做假动作即准备投篮，防守人站位偏前，弱侧空间充足但未利用",
+  "counterfactual": "若HOU#30选择传球给HOU#1，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

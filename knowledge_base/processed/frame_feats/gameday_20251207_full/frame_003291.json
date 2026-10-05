@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003291.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "10:11",
+  "shot_clock": 24,
+  "score": "HOU 75-70 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 75（红底白字）、DAL 70（蓝底白字）；右下角横幅含 'GS 100 @ CLE 98' 为回放信息，不计入当前比分"
+ },
+ "possession": "HOU（#1 红衣球员持球于右翼准备投篮）",
+ "formation": "offense: isolation；defense: man（红衣#1单打，其余四人分散站位；蓝衣三人在罚球线附近呈人盯人防守阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼持球举球准备投篮，无贴身防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），位于罚球线左下方，背对篮筐面向防守人"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔），位于罚球线右侧高位，面向持球人施压"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#5（克里斯蒂），位于底线右侧向中场移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在篮下区域，双膝微屈准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码，位于罚球线左侧低位，面向篮筐"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码，位于三分线顶弧位置"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1无人紧逼；左翼与底角空间被压缩",
+   "gravity_hint": "HOU_1吸引1人防守，无明显双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU #1在右翼持球面对单人防守，准备干拔三分",
+  "alternatives": [
+   {
+    "option": "传球给低位卡佩拉",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至底角",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（24秒），持球人处于开阔区域且防守人未协防，符合单打战术启动条件",
+  "counterfactual": "若蓝衣#3提前绕前或协防，则可能被迫传球或失误"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

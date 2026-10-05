@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000034.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:46",
+  "shot_clock": "10",
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st节 11:46，进攻时间10秒；回放横幅为2026-02-01全场回放，但本帧为比赛实时画面（非终场比分）"
+ },
+ "possession": "HOU（白球衣10号贾巴里·史密斯持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（28+10），蓝队四人收缩内线防投/协防，1号阿门·汤普森在底角空位未被盯防",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右肘高位持球跳投，身体腾空，出手瞬间"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，站在罚球线内左侧，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，左翼三分线外站立，未参与掩护"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣#0克里斯蒂，贴身干扰HOU_10投篮，起跳封盖"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣#11欧文，左肘低位回撤，观察球路"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣#2莱夫利，右翼侧身面向篮下，准备协防护框"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣深色#13马绍尔（号码模糊但位置与身形匹配），弧顶后退一步"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7开阔，右底角无人；HOU_10出手点被两人包夹",
+   "gravity_hint": "HOU_10吸走DAL_0与DAL_2协防，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在高位面对DAL_0单打跳投，DAL_2协防封盖，申京卡位准备冲抢",
+  "alternatives": [
+   {
+    "option": "horns pick_and_roll with HOU_28 screen for HOU_10",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_28站位未移动且无接触，非掩护动作；HOU_10独立持球出手，属单打",
+  "counterfactual": "若HOU_7提前切入底角，HOU_10可分球形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

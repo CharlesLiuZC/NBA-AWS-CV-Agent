@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000215.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:33",
+  "shot_clock": 13,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0，DAL 2；比赛进行至第一节 10:33，进攻时限 13 秒；画面为实时直播（CCTV5+央视网标识），非回放"
+ },
+ "possession": "HOU（#28申京在左翼低位持球，面向篮筐，准备背身单打或策应）",
+ "formation": "offense: low_post_set；defense: man（HOU #28低位持球，DAL #21加福德贴身防守，其余球员站位呈人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧油漆区，背对篮筐持球，右脚在前，面对DAL #21防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，紧贴HOU #28申京，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于右侧高位肘区，面向弧顶，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右侧45度三分线外，双手举高准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于左侧45度，面向球场中央，脚步后撤"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于弧顶偏左，面向篮筐，双手自然下垂，准备切入"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于己方半场中线附近，面向前场"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧底角三分线外，侧身面向球场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角HOU #7与右翼HOU #1形成双空间点，油漆区拥挤",
+   "gravity_hint": "HOU #28申京低位持球吸引DAL #21+潜在协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28申京低位背身要球后持球，观察防守站位，尚未发起动作；DAL #21单防，其余球员保持人盯人轮转位置",
+  "alternatives": [
+   {
+    "option": "申京转身勾手",
+    "probability": 0.4
+   },
+   {
+    "option": "申京回传弧顶HOU #17再分右翼HOU #1",
+    "probability": 0.35
+   }
+  ],
+  "why": "低位持球+防守未包夹+队友处于开放空间，典型低位战术起始阶段",
+  "counterfactual": "若DAL提前协防，则申京大概率外传空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

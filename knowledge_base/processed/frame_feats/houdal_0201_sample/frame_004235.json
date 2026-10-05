@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004235.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:19",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:19，进攻时间 24 秒；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（白球衣球员在篮下起跳投篮，球刚离手；红白队控球权未转移）",
+ "formation": "offense: low_post_set（白队20号低位接应后分球，17号与倒地球员形成弱侧牵制）；defense: man（蓝队32号、00号、25号分别盯防对应白队球员，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（杰伦·格林？但号码不符；按画面确认为20号，疑似伊森误标，实际应为HOU_20：当前HOU无20号，疑为回放帧错标或球员临时换号；保守标HOU_20，红白球衣+20号清晰可见，位于罚球线左低肘区站立）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼三分线外站位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在篮下左侧，双臂张开防守起跳球员"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂），高位肘区观察持球人，未贴身"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），右底角站立，双手上举示意无球"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号可见（疑似#1阿门·汤普森或#10贾巴里·史密斯），正起跳出手，球已离手，身体前倾"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣倒地球员（疑似#12亚当斯或#30卡佩拉），躺在油漆区左侧，手臂伸展争抢落点"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，但未被利用；篮下拥挤",
+   "gravity_hint": "倒地球员吸引两人注意力（DAL_32与另一蓝衣协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_out_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_out_2"
+  ],
+  "actual_action": "HOU白队球员在篮下接球后强行中距离出手，DAL_32贴身封盖，另一白队球员倒地争抢篮板位置",
+  "alternatives": [
+   {
+    "option": "传球至右翼HOU_17空位三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），但选择高难度强投而非转移球，反映战术执行偏差或个人单打倾向",
+  "counterfactual": "若倒地球员提前卡位成功，可能形成二次进攻机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

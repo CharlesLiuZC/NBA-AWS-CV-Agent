@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003996.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:01",
+  "shot_clock": 2,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 3:01，进攻时间 2.3 秒（四舍五入为 2）；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（右翼球员#4持球推进，面向篮筐）",
+ "formation": "offense: motion；defense: man（多对多盯人，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#4（疑似谢泼德，但号码模糊；按可见数字4暂标HOU_4），右翼持球，面向弧顶"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（伊森？但HOU无20号；实为HOU #17伊森穿17号，此处应为out_1；谨慎标out_1），左底角站位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右肘低位，面向内线",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下防守，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，高位盯防持球人方向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，弧顶回撤，未贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下接应，被DAL #2与另一防守者夹击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼空切路线中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_4"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_4开阔，左底角out_1有空间",
+   "gravity_hint": "HOU_28申京吸走两人防守（DAL_2+另一人）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_4",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_4"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU右翼持球组织，申京顺下吸引双人包夹，形成弱侧空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京在篮下位置引发协防，持球人未发起挡拆但有顺下意图，属动态传导中的motion体系",
+  "counterfactual": "若申京未顺下而外弹，HOU_4可直接三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

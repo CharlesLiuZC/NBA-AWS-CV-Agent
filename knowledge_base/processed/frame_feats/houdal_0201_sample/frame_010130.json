@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010130.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被广告板遮挡，仅见'TOMORROW 3:30 PM'及ESPN/Boston Celtics/Milwaukee Bucks logo；画面为直播实况非回放（右上角'直播'标识），故按比赛帧处理"
+ },
+ "possession": "HOU（#7杜兰特持球起跳投篮）",
+ "formation": "offense: isolation；defense: man with weak-side help (DAL_32 and DAL_13 both in paint area, one contesting, one rotating)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（姓名清晰可见），持球跳投，身体腾空，右臂伸展"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（姓名+号码清晰），正面贴身封盖，双臂上举"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（姓名+号码清晰），位于篮下右侧，准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（背号模糊，体型中等），位于左侧45度，面向篮筐"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "unknown",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "光头裁判穿灰白衬衫，左臂前伸指向，未入players主列表但画面显著",
+   "zone_raw": "left_baseline"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，无DAL球员站位|unknown",
+   "gravity_hint": "HOU_7吸走两人防守（DAL_32紧贴+DAL_13弱侧协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特在高位面对弗拉格一对一强投，马绍尔弱侧协防护框",
+  "alternatives": [
+   {
+    "option": "pass to right corner空位队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "防守者贴身+弱侧协防形成2v1压迫，但持球人未观察到右翼开阔空间",
+  "counterfactual": "若杜兰特假动作后分球右翼，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002591.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:43",
+  "shot_clock": 24,
+  "score": "HOU 33-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 30 分，第二节剩余 10:43，进攻时间 24 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#10贾巴里·史密斯在左翼持球推进，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU 多人无球跑动牵制，DAL 五人站位呈人盯人，#16与#21协防弧顶区域）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，左翼持球，身体微侧向内线，准备突破或传球"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，高位协防，双臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，站在罚球线内一步，面向持球人，准备协防或抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，右翼三分线外站位，未被紧贴，观察持球人动向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于后场中线附近，面向前场回追"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，右底角空切后停步，处于弱侧空位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#1阿门·汤普森），左肘低位卡位，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京与右底角欧文形成双侧开阔空间",
+   "gravity_hint": "加福德在油漆区吸走潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "HOU #10持球于左翼，观察防守阵型，申京外弹、欧文空切形成弱侧牵制，加福德镇守篮下形成防守重心",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显掩护发起者，持球人未启动挡拆动作，更符合动态传导中的motion体系",
+  "counterfactual": "若#16换防失位，则#10可直接突破至罚球线形成中距离机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

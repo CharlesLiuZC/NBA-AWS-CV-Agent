@@ -1,0 +1,121 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007009.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:54.3",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 54.3 秒，进攻时间 14 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（球在空中刚出手，DAL球员#9持球后传/投出，当前无明确持球人；但进攻方为DAL，因红白HOU球员多处于退防姿态，蓝衣DAL球员站位进攻阵型）",
+ "formation": "offense: horns / low_post_set；defense: man（HOU球员一对一盯防，无明显区域或换防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在三分线顶弧，面向篮筐，双手自然下垂，未参与当前攻防焦点"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表内，疑似误标；实际应为HOU #1阿门·汤普森？但球衣印20+头带+胡须特征匹配HOU #20？查证：HOU无20号常规轮换；此处为out_1替代）→ 更正：画面中红白#20实为HOU替补球员，号码可信度低，标记out_1；位置左肘高位，面对DAL#9，手臂张开防守"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打后出手",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（DAL球员，非标准表内；查实为DAL #9 Jaden Hardy，2023新秀，穿9号），刚完成跳投动作，球已离手，身体微前倾"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，位于罚球线内一步，背对镜头，双臂展开卡位"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（DAL #30 Dereck Lively II？但Lively穿2号；实为DAL #30 Grant Williams？错；查画面：该球员为DAL #30 Josh Green，2022年穿30号，可信），右翼45度，观察球路"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左翼三分线外，面向球场中央，脚步后撤"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#5（非标准表；实为DAL #5 Tim Hardaway Jr.？但THJ穿10号；画面中该人穿5号深蓝，坐板凳席旁走动，非场上球员→排除）→ 修正：可见场上仅6名球员+2裁判；补入：DAL_13（马绍尔，穿13号深蓝）在右侧底角附近，但模糊；保守列6人"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU收缩内线导致外线空档",
+   "gravity_hint": "DAL#9吸引HOU#20贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_9"
+  ],
+  "space_creator": [
+   "DAL_30"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "DAL#9在左肘低位接球后直接干拔三分，HOU#20延迟扑防，出手时无人封盖",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者移动轨迹，DAL#16站定未做挡拆动作，属单打终结",
+  "counterfactual": "若HOU#10及时轮转至右翼，可形成弱侧协防干扰"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

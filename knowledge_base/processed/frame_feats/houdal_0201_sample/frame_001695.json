@@ -1,0 +1,150 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001695.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:16",
+  "shot_clock": 15,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 22 HOU 21，1st节2:16，shot clock 15；顶部横幅为直播标题非比分"
+ },
+ "possession": "HOU（白球衣#31博格丹诺维奇持球于右翼，正面对防守人#13马绍尔）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶双掩护站位启动，防守方一对一盯人，无换防迹象",
+ "players": [
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#31博格丹诺维奇（红边白字），右翼持球，面对蓝衣#13马绍尔贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（白字），右翼紧贴HOU_31，双手张开"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德（红边白字），高位肘区向左翼移动，无人紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（白字），站在三秒区左侧，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯（红边白字），左翼三分线外站位，双手举起准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（白字），低位靠近罚球线底角侧，背对篮筐卡位"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#8泰特（红边白字），弧顶向右移动，与HOU_31形成双人高位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿（白字），左底角回撤，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#28申京），内线右侧顺下至罚球线以下，背影可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与左底角DAL_25之间有开阔空间；高位HOU_15空位明显",
+   "gravity_hint": "HOU_31持球吸引DAL_13+潜在协防者（DAL_32位置偏中，有引力倾向）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_31",
+   "DAL_13",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_31"
+  ],
+  "actual_action": "HOU_31在右翼持球面对单防，HOU_15从高位向左切出，HOU_10外弹牵制，形成 horns 站位下的突破/分球选择",
+  "alternatives": [
+   {
+    "option": "HOU_31突分至HOU_10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_31假突真传HOU_15中距离",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_31强投中距离",
+    "probability": 0.25
+   }
+  ],
+  "why": "HOU采用标准horns阵型，持球人有足够时间观察，防守未包夹，空间点已就位",
+  "counterfactual": "若DAL_32提前上提协防，则HOU_10将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

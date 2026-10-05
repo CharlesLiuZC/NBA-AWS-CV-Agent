@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002528.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:15",
+  "shot_clock": 17,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 28 分，第二节剩余 11:15，进攻时间 17 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣球员#7持球于弧顶向右侧推进）",
+ "formation": "offense: horns；defense: man；HOU 以#7在顶弧持球发起，#28在罚球线附近落位，#10从左侧底角向中路移动；DAL 多人贴身盯防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于三分线顶弧持球，面向篮筐，身体微侧准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线右侧高位接应，双手张开准备要球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）从左侧45度向罚球区斜插，尚未完成切入"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）站位右侧45度，盯防HOU无球人，重心压低"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码存疑；实际应为DAL #8非标准阵容，更可能为#2莱夫利误判；因号码模糊标out_1）→修正为 out_1：蓝深球衣、短发、位于左肘低位，疑似#2莱夫利，正面向篮筐卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣、背号模糊（疑似#13马绍尔），位于油漆区左侧，背身顶防HOU内线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在后场左侧回追，手臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU #10切入路径未被封堵；左翼有空当",
+   "gravity_hint": "HOU #7吸引DAL两名外线注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在顶弧持球组织Horns战术，#28落高位策应，#10从左翼切入制造空间，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for #7",
+    "probability": 0.4
+   }
+  ],
+  "why": "顶弧双人高位站位+无挡拆启动动作，符合Horns初始阵型特征",
+  "counterfactual": "若DAL提前换防，则#10切入将更易接球出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

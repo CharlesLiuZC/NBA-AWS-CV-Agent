@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002706.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:54",
+  "shot_clock": 7,
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 9:54，进攻时间 7 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "DAL（加福德背身持球准备低位单打，面向篮筐方向）",
+ "formation": "offense: low_post_set；defense: drop（裁判在右侧观察，防守人未完全入镜但可见其站位偏后，符合drop策略）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号21加福德，白色头带，背对镜头于油漆区持球，右手举球准备投篮或转身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "灰白条纹裁判服女性裁判（非球员），但按规则不计入players；实际可见HOU球员仅1人：右侧穿灰白条纹裁判服者为裁判official_1，非球员；HOU可见球员为#7杜兰特？——画面中无HOU球员清晰可见号码，仅右侧裁判与背景观众；故HOU球员不可辨识→out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰白条纹裁判服女性（实为裁判），但严格按指令：裁判不进players；重新核查：画面中除DAL_21外，仅可见一名HOU球员部分躯干（右下角红白袖边+黑短裤），无法辨识号码→out_1，球衣红白配色，位于paint右侧"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背影，仅见肩部与后颈，位于加福德左后方高位肘区，疑似#11欧文或#2莱夫利，号码不可辨"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排戴黑帽男子，非球员；修正：可见第5人——左下角女性观众非球员；实际可见球员仅DAL_21 + 1名HOU红白袖边球员 + 1名DAL高位球员 → 补足至5人需含模糊者：out_3为左后方深蓝球衣侧影（#25或#13），zone left_wing"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人覆盖",
+   "gravity_hint": "加福德低位持球吸引潜在协防，但当前无双人包夹迹象",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_21"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德在油漆区背身持球，准备转身跳投或假动作后强攻，防守方尚未形成包夹",
+  "alternatives": [
+   {
+    "option": "传球外弹三分",
+    "probability": 0.3
+   },
+   {
+    "option": "转身勾手",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间尚余7秒，处于半场阵地战，加福德低位要位成功且防守未紧贴，典型低位单打起手",
+  "counterfactual": "若防守提前上抢，则可能被迫传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

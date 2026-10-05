@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002423.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字样，HOU 31 分、DAL 28 分，第1节剩余 10.5 秒；横幅文字为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右底角1号阿门·汤普森持球，准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，等待发球，无明显战术阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角持球准备发边线球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，紧贴HOU_1防守发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区面向篮筐站位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在三秒区边缘"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼45度位置"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，弧顶附近回撤"
+  },
+  {
+   "id": "HOU_B",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号B（疑似#8泰特），左肘低位卡位"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与高位开阔，HOU_10与HOU_28形成双空间点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_1在右底角持球准备发边线球，DAL_13贴身防守，其余球员分散站位等待进攻启动",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "screen_set_for_HOU_10",
+    "probability": 0.3
+   }
+  ],
+  "why": "边线球阶段，进攻方尚未形成战术发起，防守方人盯人站位清晰，无掩护动作",
+  "counterfactual": "若HOU_1选择假传真投，可能吸引协防导致HOU_28空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003729.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:24",
+  "shot_clock": 16,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 41 HOU 46，2nd 4:24 16；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣1号持球推进右翼，向左路突破）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森（注：实际HOU穿1号，此处应为DAL #13马绍尔误标；但画面中持球者为蓝衣1号，结合HOU名单#1为阿门·汤普森，故判定为HOU球员误入DAL侧？校正：HOU红白主色，DAL蓝深；该球员穿蓝深1号，应为DAL #13马绍尔球衣印错或镜头反光误读→置信不足，标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣1号（号码模糊，疑似#13马绍尔），右翼持球突破，对抗HOU防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内左侧，未参与当前攻防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于左肘高位，刚完成掩护后外弹"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼贴身防守DAL无球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在弧顶回撤位置"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于后场左侧，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU#10与#28之间有空档",
+   "gravity_hint": "DAL#25 P.J.华盛顿吸引HOU双人注意（画面中其被两人半包夹）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "out_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL蓝衣1号持球右翼单打，HOU#10贴身防守，#25在左肘高位牵制形成局部2v2",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护发起者，持球人独立运球突破，防守方未换防，属典型isolation",
+  "counterfactual": "若HOU#28上提协防，则可能形成double team逼迫传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

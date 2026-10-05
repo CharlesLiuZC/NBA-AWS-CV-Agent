@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004716.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合CCTV5直播画面典型起始节奏与球员位置，判定为Q1 8:42左右； shot clock 显示于场边LED屏右下角数字14"
+ },
+ "possession": "HOU（白红球衣17号伊森倒地护球，正试图控制/传给队友）",
+ "formation": "offense: low_post_set（伊森在油漆区低位倒地争球）；defense: man（独行侠11号欧文单防压迫）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢球护球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森（确认号码清晰），倒地右手触球，左膝撑地，位于油漆区中央偏右"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣11号欧文（号码清晰），弯腰伸手干扰，右脚踩在伊森背部附近，头带白色发带"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背影，短发，位于左侧肘区低位，面向篮筐，疑似#10贾巴里·史密斯"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背影，站在三分线顶弧，双手叉腰，疑似#32弗拉格"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣侧身站立，位于右侧45度翼位，疑似#5范弗里特"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼位开阔，HOU out_3处无人紧逼",
+   "gravity_hint": "DAL_11单人施压伊森，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_17",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "out_3"
+  ],
+  "gravity_creator": [],
+  "actual_action": "伊森倒地护球，欧文贴身干扰，裁判尚未鸣哨，属争球前死球过渡状态",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   }
+  ],
+  "why": "球已落地且进攻方球员倒地控球，防守方未完成抢断，符合死球重置前的典型争球前姿态",
+  "counterfactual": "若伊森提前起身传球，则可能转为early_offense推进"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

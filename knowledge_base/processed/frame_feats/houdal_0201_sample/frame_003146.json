@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003146.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:28",
+  "shot_clock": 12,
+  "score": "HOU 37-37 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余7:28，比分37-37；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（红白球衣1号阿门·汤普森持球突破至罚球线附近，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — HOU 1号持球，10号贾巴里·史密斯在右侧肘区策应，DAL 7号鲍威尔与25号P.J.华盛顿分别盯防；防守方采用人盯人+内线沉退策略",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（号码清晰），位于罚球线右翼，持球面对DAL 7号鲍威尔防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（号码清晰），左肘高位空切接应位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码可见），已在三秒区低位卡位，被DAL 25号与另一防守者夹击"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔（号码清晰），正面紧贴HOU 1号施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（号码清晰），在篮下协防申京"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（号码清晰），位于右侧45度退防位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊球员（疑似13号马绍尔），位于弧顶区域"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU 10号左肘高位开阔，但未及时外弹；右底角空虚",
+   "gravity_hint": "HOU 28号申京吸引双人包夹，形成局部引力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 1号持球与28号申京执行高位挡拆，申京顺下遭双人围堵，1号被迫中距离强投准备",
+  "alternatives": [
+   {
+    "option": "传球给左肘10号空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传底角空位队友（画面外）",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京顺下引发防守收缩，1号突破受阻后选择中距离出手路径最短",
+  "counterfactual": "若10号提前外弹至左翼45度，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

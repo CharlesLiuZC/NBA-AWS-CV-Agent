@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009680.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:22",
+  "shot_clock": "11",
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107 - DAL 105，第4节剩余1:22，进攻时间11秒；回放横幅标注‘独行侠—火箭’但非终场比分"
+ },
+ "possession": "DAL（左翼持球者为DAL蓝衣球员，正向右推进）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL center near free-throw line, HOU bigs low)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，左翼持球，面对HOU白衣防守者"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#1阿门·汤普森，高位协防，贴身盯防DAL持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#17伊森，右底角站位，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣#13马绍尔，弧顶设掩护，背对镜头"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "HOU白球衣#28申京，篮下卡位，被DAL#2莱夫利贴身对抗"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#2莱夫利，从弱侧向篮下移动，申京正对其卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣（号码模糊，疑似#10贾巴里·史密斯），右翼三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17与右翼out_1形成双空间点，右侧开阔",
+   "gravity_hint": "DAL_32持球吸引HOU_1高位协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation_element",
+  "key_players": [
+   "DAL_32",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在左翼持球，HOU_1高位协防，DAL_2顺下，HOU_28篮下卡位，形成 horns 布局下的单打试探",
+  "alternatives": [
+   {
+    "option": "pass to DAL_2 rolling",
+    "probability": 0.4
+   },
+   {
+    "option": "pull-up three from left wing",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于开阔左翼，防守未夹击，且顺下球员已启动，符合 horns 阵型中 isolation + roll 的典型选择",
+  "counterfactual": "若HOU提前换防或收缩，DAL_32将被迫传球或急停"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

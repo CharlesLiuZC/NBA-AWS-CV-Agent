@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004294.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:17",
+  "shot_clock": 22,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:17，进攻时间 22 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（防守人紧贴持球者与侧翼）",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL 蓝深球衣 #7（鲍威尔），持球于弧顶偏右，面部清晰，正观察防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU 白红球衣 #10（贾巴里·史密斯），背对镜头，左翼贴防持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 蓝深球衣模糊身影，位于右肘高位，未见号码，疑似 #11 或 #25"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU 红白球衣背影在篮下，体型较大，疑似 #28 申京 或 #12 亚当斯"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL 蓝深球衣后场模糊身影，仅见肩部与部分背号轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无明显协防人",
+   "gravity_hint": "DAL_7 持球吸引 HOU_10 单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_7",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_7"
+  ],
+  "actual_action": "DAL_7 弧顶持球推进，HOU_10 左翼贴身防守，进攻尚未落位，属快攻转半场初期",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护、队友未形成站位，且比赛节奏快（22秒进攻时间尚余充足），符合 transition 特征",
+  "counterfactual": "若右翼球员提前外弹接应，则可能转为 early horns set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

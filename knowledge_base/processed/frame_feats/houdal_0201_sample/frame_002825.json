@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002825.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:10",
+  "shot_clock": 8,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37，DAL 35，第二节 9:10，进攻时间 8 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#7鲍威尔持球于左翼推进，面向弧顶）",
+ "formation": "offense: transition_early；defense: man（火箭五人落位半场，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左翼持球，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），高位侧身盯防DAL持球人方向，手臂张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，弧顶向右翼移动，未接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼回撤，面向篮筐"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右底角站位，观察持球人"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#35（裁判误标？实际为官方35号裁判），非球员，但画面中可见其背影位于后场中央；按规则不计入players，此处为误判修正：应为 out_1 — 蓝深球衣#2莱夫利在罚球线附近退防，号码模糊但身形匹配，置信中低 → id: 'out_1', desc: '蓝深球衣疑似#2莱夫利，罚球线附近退防，号码模糊'"
+  },
+  {
+   "id": "HOU_B",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特（B为背号缩写），左底角站定，面向内线"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_10与DAL_16之间有空档",
+   "gravity_hint": "HOU_7（杜兰特）吸引部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_7",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL持球从左翼发起快攻过渡，HOU七人已基本落位半场，尚未形成完整防守阵型",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，无掩护者上前，队友分散站位，属典型early transition",
+  "counterfactual": "若HOU_30提前沉底，则右翼空间压缩，可能迫使DAL改走中路"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

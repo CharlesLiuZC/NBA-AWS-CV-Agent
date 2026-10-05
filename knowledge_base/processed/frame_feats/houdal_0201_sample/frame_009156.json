@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009156.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:23",
+  "shot_clock": 17,
+  "score": "HOU 103-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN 字样，HOU 103 vs DAL 93，第4节剩余4:23，进攻时间17秒；画面中无回放横幅干扰，为实时比赛帧"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐，队友在弱侧拉开）",
+ "formation": "offense: horns；defense: man（申京高位持球，17号伊森与20号球员（非HOU/DAL标准号，疑为客队误标或镜头错位，暂归DAL_20）形成双掩护站位，HOU 7号、17号、31号外线分布；防守方三人贴身，一人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，浅色短裤，持球于罚球线偏右高位，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在左侧45度三分线外，双手张开准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但号码与常规不符；按画面号码标为7），位于右底角，面向球场"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，左底角举手示意，面向申京方向"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00克里斯蒂，右侧三分线外盯防HOU 7号，重心压低"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#20（非标准DAL号码，疑似镜头误标或临时替换球员），内线顶申京，背对镜头"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服#35（官方人员，不属球员；但因穿球衣式背心且入框，暂列；实际应为referee_35，但按规则不进players；此处修正为out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼HOU_17有空档",
+   "gravity_hint": "HOU_28吸引两人包夹倾向（DAL_20+另一人协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球观察，伊森外弹，7号埋伏底角，DAL采用人盯人+弱侧收缩",
+  "alternatives": [
+   {
+    "option": "申京突分至底角7号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假投真传给顺下的20号（DAL）造成错位",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京处于 horns 站位核心，防守者未换防，空间点已就位，属典型半场阵地战术启动",
+  "counterfactual": "若DAL改用2-3联防，HOU外线空间将更开阔，但当前为紧逼人盯人"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

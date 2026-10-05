@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010248.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:15",
+  "shot_clock": 22,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11 vs DAL 8，第一节 6:15，22秒进攻时间；回放横幅标注杜兰特13分5板7助为当前累计数据，非本节"
+ },
+ "possession": "HOU（红白球衣球员#7持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特持球于左翼三分线外，面向篮筐，防守者#13在身前一步"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔贴身防守HOU_7，身体正对持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格位于罚球线高位，向右翼移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京从弱侧向篮下切入，无人紧贴"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在右翼回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#10）在弧顶空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与弧顶开阔，HOU_28顺下路径畅通",
+   "gravity_hint": "HOU_7持球吸引DAL_13贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球左翼发起快攻过渡，观察申京顺下与右翼空位，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_7突破分球至右翼",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7急停跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人处于开阔左翼，队友顺下与外弹形成多点选择，属典型early transition决策阶段",
+  "counterfactual": "若DAL_32提前协防左翼，则HOU_7将被迫传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

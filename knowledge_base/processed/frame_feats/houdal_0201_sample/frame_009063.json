@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009063.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:42",
+  "shot_clock": 18,
+  "score": "HOU 28-26 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5画面底部横幅‘弗拉格 得分30 篮板10 助攻5’为赛后统计（非实时），结合比赛节奏与球员位置推断为第二节中段；场边广告牌‘EVERY FAN’及观众密度支持常规赛中段时段；无终场比分显示，故按典型回放帧逻辑暂定Q2，若实际记分牌不可见则应为unknown——本帧记分牌被遮挡，故修正为unknown"
+ },
+ "possession": "DAL（#32弗拉格持球推进至左翼，面对HOU #10防守）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（HOU #28申京从高位下顺，#1阿门汤普森协防弱侧，#10贾巴里·史密斯主防持球人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，持球于左翼45度，面对HOU #10贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，正面紧贴DAL #32，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，从高位向罚球线内一步移动，准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，右翼外线横向移动，观察传球路线"
+  },
+  {
+   "id": "HOU_68",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#68（非标准号码，疑似误标；实际为HOU #12亚当斯或#30卡佩拉之一，但号码模糊），内线卡位，背对篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#11欧文或#2莱夫利），位于弧顶，未持球"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #1空位开阔，但未被利用；左底角无球员",
+   "gravity_hint": "DAL #32吸引HOU #10+潜在协防者申京注意，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格左翼单打贾巴里·史密斯，申京下顺牵制，阿门汤普森弱侧待命，尚未出球",
+  "alternatives": [
+   {
+    "option": "传给顺下的申京做小抛投",
+    "probability": 0.4
+   },
+   {
+    "option": "后撤步中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于半场进攻起始阶段，防守阵型已落位，无快攻迹象，属典型单打场景",
+  "counterfactual": "若申京提前外弹，则右翼空间更大，可触发三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

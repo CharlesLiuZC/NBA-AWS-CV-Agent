@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008924.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": "unknown",
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 8 - HOU 15，第1节剩余5:22；横幅标注弗拉格得分30篮板10助攻5为回放总结，非当前实时数据"
+ },
+ "possession": "HOU（球员HOU_7在罚球线附近持球，进攻方向朝右翼）",
+ "formation": "offense: horns；defense: man（双方五人站位呈高位双掩护起手式，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在罚球线右侧高位持球，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于篮下左侧，背身顶防DAL_7，被两名防守者夹击倾向明显"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左肘低位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左翼三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，与申京对位，贴身协防，手臂张开"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于右底角，面向球场中央，处于回防姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，位于弧顶，向右侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与弧顶开阔，弗拉格与out_1形成空间点",
+   "gravity_hint": "申京在篮下吸引双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7在高位持球观察，申京低位卡位吸引协防，弗拉格向底角拉开空间，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_7",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to out_1 at top for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位持球+低位大个子站位+翼侧空切倾向，典型horns战术起手结构",
+  "counterfactual": "若申京提前顺下而非卡位，则可能转为early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

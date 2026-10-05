@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008437.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:42",
+  "shot_clock": 11,
+  "score": "HOU 17-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示主队HOU得分17、客队DAL得分11；右上角Tissot计时器显示6:42， shot clock为11；回放横幅‘独行侠—火箭’为赛事标识，非实时比分"
+ },
+ "possession": "HOU（白红球衣球员#1阿门·汤普森刚出手三分，球在空中；#17伊森位于左侧翼准备冲抢，进攻方向朝右篮）",
+ "formation": "offense: motion（多点无球跑动+外线出手）；defense: man（各对位紧贴，#00 DAL球员盯防持球人后撤步防守）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，刚完成三分出手，身体后仰，球已离手"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左底角向罚球线移动，准备冲板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，内线卡位对抗DAL#2莱夫利"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，高位协防，手臂举起干扰"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（号码清晰），位于弧顶后退，面向出球方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外站位，未接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下与HOU#10对抗，双手张开准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7空位开阔，但未参与本次出手；左底角HOU#17有前场篮板空间",
+   "gravity_hint": "HOU#10在内线吸引DAL#2和潜在协防，形成局部2v2",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU#1阿门·汤普森在左翼接球后快速出手三分，DAL#0与#00形成双层干扰但未封盖，球在空中飞行",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "出手前无明显挡拆动作，且持球人直接干拔，属无球掩护后的快速出手（motion分支）",
+  "counterfactual": "若HOU#7提前切入，可能形成空切上篮机会而非三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

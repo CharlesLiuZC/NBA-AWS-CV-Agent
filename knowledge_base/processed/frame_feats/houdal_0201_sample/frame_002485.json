@@ -1,0 +1,134 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002485.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:36",
+  "shot_clock": 20,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第二节 11:36，20秒进攻时间；画面为实时比赛直播（CCTV5+ESPN双流），非回放"
+ },
+ "possession": "HOU（右翼持球推进，白球衣球员#2运球）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（范弗里特）右翼持球，面向篮筐，未被贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）高位肘区站位，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）盯防申京，身体前倾"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）左翼回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码不符；实际应为#2莱夫利——白球衣#2持球时其身后穿蓝深#2者为莱夫利，此处视觉混淆；保守标 out_1）",
+   "note": "修正：画面中 paint 区蓝深球衣背号模糊，疑似 #2 莱夫利，但与 HOU_2 同侧易误判；因无法100%确认号码，改标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（背号不清，位于油漆区，疑似#2莱夫利）卡位准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）后场回追，背对镜头"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）弧顶移动，未接球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，申京高位空位；左翼拥挤",
+   "gravity_hint": "HOU_2持球吸引弱侧注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_2右翼持球推进，申京高位策应，独行侠四人退防落位，尚未形成完整进攻阵型",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_init",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未停球组织，队友仍在跑位中，符合转换早期特征",
+  "counterfactual": "若申京提前下顺，可能形成快攻终结"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

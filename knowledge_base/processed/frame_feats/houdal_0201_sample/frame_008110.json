@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008110.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；画面为现场直播（CCTV5+ESPN双屏），非回放横幅终场比分"
+ },
+ "possession": "HOU（#0持球于弧顶准备组织）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂）持球于三分线外弧顶，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）贴身防守HOU_0，身体前倾，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右翼45度，面向持球人，未被紧逼"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）贴防HOU_1，侧身卡位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步，被DAL_32与DAL_2双人包夹倾向明显"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在申京左侧做无球掩护姿态，膝盖微屈"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）从弱侧收缩至油漆区，与DAL_32形成双人限制申京"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）位于左翼，面向球场中央，处于轮转预备位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站左底角三分线外，无人盯防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼HOU_1有半空位",
+   "gravity_hint": "HOU_28吸引双人防守形成引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_roll_threat",
+  "key_players": [
+   "HOU_0",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_0持球于弧顶，申京在罚球线内被双人协防，左底角贾巴里·史密斯空位待接应，属典型Horns战术起手式",
+  "alternatives": [
+   {
+    "option": "HOU_0突分给HOU_10三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_0传HOU_28顺下攻筐",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京高位策应能力吸引防守收缩，左底角空间未被填补，符合Horns战术设计逻辑",
+  "counterfactual": "若DAL不双人包夹申京，则HOU_28可直接面框单打或分球右翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

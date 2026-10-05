@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004324.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 8,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:03，进攻时间 8 秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球在罚球线附近准备投篮，红衣2号防守贴身）",
+ "formation": "offense: isolation；defense: man（红衣2号紧贴持球人，其余红衣球员站位防突破与传球路线）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于罚球线内一步，双手持球起跳投篮中"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（疑似亚当斯或伊森，号码清晰为2），正贴身封盖DAL_21投篮"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在左侧低位，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（实为#0克里斯蒂，球衣印00误读？但画面清晰为00号，按可见填DAL_00），站在弧顶观察"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左翼三分线外，面向球场中心"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右底角站立，手臂张开"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#35（非标准号码，疑似误印或替补；实际应为#34阿尔达马或#13马绍尔，但画面显示35，暂标DAL_35），位于后场边线附近"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_10开阔，但未被利用；左翼HOU_28空位但远离球",
+   "gravity_hint": "DAL_21持球吸引HOU_2贴身+HOU_1协防，形成双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21在罚球线内一步中距离跳投，HOU_2全力封盖，HOU_1卡位准备冲抢",
+  "alternatives": [
+   {
+    "option": "pass to HOU_10 corner three",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人选择强投而非分球，因防守人未协防底角，但出手时机受压",
+  "counterfactual": "若DAL_21假投真传至右底角HOU_10，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

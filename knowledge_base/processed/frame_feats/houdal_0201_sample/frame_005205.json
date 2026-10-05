@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005205.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": "unknown",
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示火箭65、独行侠56，比赛时间9:21；横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣21号持球突破，进攻方向朝右底角）",
+ "formation": "offense: motion；defense: man，独行侠21号持球切入，火箭17号与10号协防包夹，申京28号在罚球线附近延误",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "延误",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线高位，面向持球人做防守延误"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，篮下贴身封堵蓝衣21号，双臂张开施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼45度位置补位，盯防空切路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，持球强突篮下，被伊森17号与史密斯10号围堵"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#17（非标准号码，疑似误标；实际应为#13马绍尔或#25华盛顿，但画面中该人穿17号深蓝球衣，暂标DAL_17），左翼等待接应"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2阿门·汤普森，后场回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，无人站位；左翼HOU_10稍离三分线留出空间",
+   "gravity_hint": "DAL_21吸走两人防守（HOU_17+HOU_10）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德21号低位单打，伊森17号主防+史密斯10号协防形成双人包夹，未出球",
+  "alternatives": [
+   {
+    "option": "pass_out_to_left_wing DAL_17 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人被紧逼且无明显传球视野，选择强行攻筐而非分球",
+  "counterfactual": "若HOU_10提前收缩，则DAL_21可分球左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

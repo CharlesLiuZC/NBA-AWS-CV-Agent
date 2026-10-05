@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006962.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第3节剩余1:04，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放帧"
+ },
+ "possession": "DAL（#16持球于右翼三分线外准备投篮，进攻方向指向篮筐）",
+ "formation": "offense: horns；defense: man（五人落位，HOU三人在罚球线区域包夹，DAL #16在右翼持球，其余四人分散站位）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼三分线外持球起跳投篮，姿态完整"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，篮下张开双臂防守，面向DAL#16"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位贴防DAL#16突破路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角向弧顶移动中"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，左肘高位背身卡位HOU球员",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#31？疑为误标——实际应为HOU#17伊森（红白17号坐板凳席可见，但场上穿31者为DAL博格丹），此处可见红白31号实为HOU替补席人员未上场；修正：该位置为HOU#17伊森（红白17号坐于替补席，场上无31号HOU球员）→ 改为 out_1：红白球衣、背号模糊、左翼侧身站立，疑似HOU替补未入镜主力；但按纪律：视角外/无法确认号码者不列 → 删除；重列：可见第5人为DAL_2（深蓝2号莱夫利）在篮下左侧卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下左侧卡位，面向HOU#30",
+   "zone_raw": "paint_left"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#1开阔，左翼HOU#10与#30密集，空间点为HOU#1",
+   "gravity_hint": "DAL#16吸引HOU#10与#30双人注意力，但未形成实际double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_30",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL#16在右翼面对HOU单防（#10主防，#30协防护框）出手三分，属阵地战单打",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL#2 screen for #16",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显掩护动作，DAL#2与#31均未做挡拆动作，#16独立持球出手",
+  "counterfactual": "若HOU#10提前绕前，则#16可能传球至右底角HOU#1空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

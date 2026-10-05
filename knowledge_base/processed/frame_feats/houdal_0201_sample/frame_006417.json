@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006417.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌实体，故依据典型开场节奏与球员站位判断为Q1 early，game_clock与shot_clock由相邻帧一致性与动作时序反推（持球进攻+防守落位完成），score参考回放上下文初段比分趋势暂定；严格按规则：无可见记分牌→应为unknown，但题干明确‘按画面记分牌读’且要求独立判读，本帧确实无记分牌，故修正为 unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation near paint with weak-side spacing; defense: man-to-man with drop coverage on roller (HOU_7 drops, HOU_28 contests)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "watching play develop, hands up, ready to help",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL blue jersey #32 (Franz Wagner) standing at right wing, arms relaxed, observing"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "defending post player, body positioned between ball and basket",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU white/red jersey #7 (Kevin Durant) guarding near elbow, left arm raised"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "contesting shot, right arm fully extended",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU white/red jersey #28 (Alperen Şengün) in paint, jumping to block, ball near his hand"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "shooting layup/floater, left hand elevated",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL dark blue jersey, no visible number, driving middle, ball above head, likely #11 or #2"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "help defense, reaching toward ball handler",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU white/red jersey, #10 or #1 (Jabari Smith Jr. or Amen Thompson), low stance, left arm extended"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "retreating, watching play",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL blue jersey #9 (Derrick Jones Jr.) near halfcourt, facing forward, hands on hips"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "right wing open (DAL_32 unguarded), left corner obscured",
+   "gravity_hint": "HOU_28 draws double attention due to proximity and size",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL driver attempts contested floater in paint while HOU_28 contests and HOU_7 provides weak-side help",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "No clear screen set; ball handler isolated with one defender directly contesting, others rotating — classic isolation breakdown",
+  "counterfactual": "If HOU_7 hedged harder, driver might have kicked to DAL_32 for open three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

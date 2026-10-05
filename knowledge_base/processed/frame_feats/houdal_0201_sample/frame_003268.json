@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003268.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:27",
+  "shot_clock": 14,
+  "score": "HOU 42-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 39，第二节 6:27，进攻时间 14 秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号持球突破中，向篮下推进）",
+ "formation": "offense: motion；defense: man，多人贴身盯防，10号突破时32号与另一DAL球员形成协防夹击趋势",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于罚球线内一步持球突破，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右肘高位贴身干扰HOU_10，左臂伸展封堵路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼三分线外空切后停步，观察持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，右翼回撤至三分线，面向持球人保持距离"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶位置向右侧移动，准备接应或掩护"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，位于左低位卡位，背对篮筐"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#28申京），刚过半场回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，但未及时切入；右翼HOU_7被弱侧协防牵制",
+   "gravity_hint": "HOU_10持球吸引DAL_32+另一防守人双人关注，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在罚球线内持球强突，DAL_32正面紧贴并有协防意图，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_1空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.55
+   }
+  ],
+  "why": "持球人处于高压力单打状态，防守阵型已收缩，无明显挡拆发起迹象，属典型 isolation 场景",
+  "counterfactual": "若HOU_7提前下顺至篮下，可制造3v2机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

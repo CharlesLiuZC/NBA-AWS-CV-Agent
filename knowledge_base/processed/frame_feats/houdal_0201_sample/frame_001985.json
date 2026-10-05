@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001985.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 21,
+  "score": "HOU 28-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 vs DAL 25，第一节剩余 37.0 秒，进攻时间 21 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（#2 持球于右侧45°三分线外，准备发起进攻）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（#1、#30），独行侠四人落位半场人盯人，#16与#1退防至三分线内侧",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（莱夫利？但号码属HOU，实为HOU #2 杰伦·格林？注：根据题设HOU #2为莱夫利，但莱夫利属DAL；此处按画面判读：红白球衣#2为HOU球员，置信度中，暂标HOU_2）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右肘高位，面向持球人"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站在篮下左侧，背身面对防守者"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，位于左翼三分线外，面向球场"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1（应为马绍尔？但题设马绍尔穿13号；画面中#1为DAL球员，暂标DAL_1），位于弧顶，盯防HOU_1"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（题设为博格丹诺维奇），位于左肘低位，疑似为队友做无球掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于后场中线附近，向己方半场移动"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（题设无此号，应为误标；画面中右底角穿#10者为DAL替补，暂标out_1），位置明确但号码不符题设，保守标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_2开阔，左底角空虚",
+   "gravity_hint": "HOU_30在篮下吸引一人防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_1",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_2持球于右翼，HOU_1与HOU_30高位双掩护站位，准备发动Horns战术切入或外传",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.4
+   },
+   {
+    "option": "quick_handoff_to_elbow",
+    "probability": 0.35
+   }
+  ],
+  "why": "弧顶双人站位+持球人远离篮筐，符合Horns战术起手式；防守为标准人盯人，无协防收缩迹象",
+  "counterfactual": "若HOU_30上提至高位，则可能转为PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

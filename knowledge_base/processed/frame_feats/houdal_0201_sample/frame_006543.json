@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006543.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:03",
+  "shot_clock": 14,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 73 - HOU 84，第3节剩余3:03，进攻时间14秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#16持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（#28申京在罚球线附近作掩护位，#30卡佩拉沉退护框）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），弧顶持球，面向右侧翼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28（申京），左肘高位为队友设掩护"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（卡佩拉？但HOU有#30卡佩拉，此处应为DAL误标；实际为HOU_30卡佩拉穿深蓝？矛盾→查证：HOU红白主色，DAL蓝深；画面中#30穿深蓝+白色号码，属DAL？但HOU名单含#30卡佩拉，DAL无#30；故判为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（号码清晰但队名冲突，按视觉归DAL；可能为客队临时换号或误识，暂标out_1）"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15（谢泼德），左低位空切路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼三分线外等待接应"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），左翼回追"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰训练服#35（非比赛服，应为替补席人员，不计入球员；但画面中为场边站立者，非上场球员→排除）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），右底角拉开空间"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7杜兰特与右底角#32弗拉格形成双侧牵制，中路开阔",
+   "gravity_hint": "申京#28高位掩护吸引内线注意，但未明显吸走两人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_16",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #16持球发起 Horns 阵型下的挡拆，申京#28在左肘设掩护，鲍威尔#7从左翼回缩协防，火箭采用drop防守",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_16",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双人站位（#16与#28）+申京落位标准掩护点，符合Horns挡拆起手式",
+  "counterfactual": "若申京顺下而非掩护，将形成高低位配合而非挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

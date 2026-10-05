@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002376.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，1st 节剩余 10.5 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员#31背对篮筐站罚球线附近，HOU球员#28在三分线内侧防守，进攻方向指向左侧半场）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，尚未形成进攻阵型，属死球后重新发球阶段）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，浅肤色，站在罚球线左下方，面向裁判，双手自然下垂"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "等待发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，背对篮筐站立于罚球线右侧，头微侧向裁判"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，站在中圈弧顶，面向篮筐，双手叉腰"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（疑似#13马绍尔），站在左侧45度三分线外，面向球场中央"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "持球发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿黑白条纹衫，持球站立于罚球线延长线，面向DAL球员#31"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "official_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧底角与右翼开阔，HOU#28与DAL#31之间有空隙",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_31"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "裁判持球准备从边线发球给DAL#31，双方球员尚未进入攻防阵型",
+  "alternatives": [
+   {
+    "option": "技术犯规罚球前准备",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示比赛进行中（Q1 10.5s），但场上无进攻动作，裁判持球且球员站位静态，符合死球重置特征",
+  "counterfactual": "若裁判已将球发出，则进入early_offense phase"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

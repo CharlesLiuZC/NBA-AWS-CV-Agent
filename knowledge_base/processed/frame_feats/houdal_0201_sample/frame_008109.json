@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008109.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#0持球于弧顶准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球线区域形成对位站位，HOU双人高位掩护阵型初现，DAL四人低位收缩防突",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（贾巴里·史密斯）持球于三分线外弧顶，面向篮筐，准备发起进攻"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右翼45度，未被紧贴"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯？冲突：#0已占#10号位；实际应为#10申京？但画面中#10穿红白+深色短裤，位置在左肘高位弯腰掩护姿态；置信度低→暂标out_1）"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）盯防HOU #1，双手张开站位"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（克里斯蒂）站左翼，背对镜头，号码可见"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）蹲守左肘低位，面对HOU #10方向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于油漆区左侧，被DAL两人包夹意图封堵"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站篮下右侧，双臂展开准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #1开阔，左翼被压缩",
+   "gravity_hint": "HOU #28吸走两人防守（DAL #2 + #13）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_0",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #0持球于弧顶，HOU #28在罚球线内侧要位，DAL双人夹击形成，进攻尚未启动",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to right wing #1 for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用高位双掩护阵型（horns），#28落位吸引双人协防，为外线创造空间",
+  "counterfactual": "若DAL不夹击#28，则HOU可轻松执行挡拆后中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

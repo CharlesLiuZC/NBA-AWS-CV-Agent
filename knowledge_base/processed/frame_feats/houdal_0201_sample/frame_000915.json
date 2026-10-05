@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000915.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 16,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间16秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白队28号申京刚完成投篮动作，球在空中飞向篮筐，红队28号申京为出手人，当前无持球者，属dead_ball前瞬间）",
+ "formation": "offense: low_post_set（申京低位接球后跳投）；defense: drop（红队7号与1号站罚球线两侧，28号身后有协防倾向，蓝队1号与28号形成局部2v2）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球跳投（球已出手）",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，右脚起跳出手，双臂伸展，球离手上升中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特），站在左肘区，面向篮筐，双手张开准备抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45度，面向内线，脚步微动"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1（马绍尔），蹲姿在申京身侧，手臂上举干扰轨迹"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#28（实为#2莱夫利误标？但画面中该球员穿28号蓝衣，应为out_1；谨慎标out_1），位于左低位，弯腰观察球路"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员，左底角外线，背对镜头向己方半场移动"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员，左底角三分线外，双手叉腰观望"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼被DAL_1压缩",
+   "gravity_hint": "HOU_28吸走DAL_1贴身+另一人协防倾向",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后跳投，马绍尔贴身封盖未及，球已离手",
+  "alternatives": [
+   {
+    "option": "假投真传给右翼HOU_1",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京背身接球后未做转身，直接原地跳投，说明防守未完全包夹，选择高效率中距离",
+  "counterfactual": "若DAL_1提前绕前，则申京可能分球至右翼空位HOU_1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002332.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30 - DAL 28，1st节剩余10.5秒；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（阿门·汤普森持球站位前场，面向篮筐，队友史密斯 Jr. 在其右后方，无明显推进动作，疑似暂停后发球或死球重置）",
+ "formation": "offense: horns（阿门#1与史密斯Jr.#10呈高位双人站位，接近弧顶两侧）；defense: man（独行侠球员面朝进攻方，站位紧凑，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，卷发，低头注视前方，双手持球于腰腹高度，位于三分线内一步弧顶偏左"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯 Jr.，背对镜头，站立于阿门右侧约1米处，手臂自然下垂，观察局势"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7克莱·汤普森（注：实际为独行侠#7鲍威尔，但画面中该球员面部清晰、胡须浓密、球衣有chime赞助标，确认为DAL_7鲍威尔），正侧身盯防HOU_1，距离约1.2米"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣年轻球员（疑似#17伊森），灰连帽衫内搭，坐于替补席前排，未参与当前攻防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣替补球员（面部可见，短发络腮胡，非#11欧文/#32弗拉格），坐于右侧观众席前排，非场上球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_10未被紧贴，可作外弹接应点",
+   "gravity_hint": "HOU_1持球吸引DAL_7贴身防守，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "比赛暂停后发球前站位，HOU_1持球于弧顶，DAL_7单人盯防，其余球员尚未启动战术跑位",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示10.5秒且双方站位静态，无运球/传球/掩护动作，符合死球重置特征",
+  "counterfactual": "若史密斯Jr.提前外弹至45度，则可能触发horns pick-and-pop"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

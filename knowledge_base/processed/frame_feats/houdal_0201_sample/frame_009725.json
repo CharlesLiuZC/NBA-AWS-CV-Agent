@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009725.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:03",
+  "shot_clock": "19",
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107 - DAL 105，第4节剩余1:03，进攻时间19秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员背对镜头持球/准备发球，面向篮筐方向为HOU进攻侧）",
+ "formation": "offense: isolation / defense: man；HOU 10号与DAL 31号近距离对位，其余球员站位松散，无明显战术阵型，属死球后重新组织阶段",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球待发",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号10（贾巴里·史密斯 Jr.），位于高位肘区，背对镜头，左臂有护具，正与DAL 31号对峙"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号31（汤普森），正面面对HOU 10号，身体前倾施压，右臂有纹身"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号17（伊森），左侧翼站立，面向球场中央，表情专注"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "bench",
+   "action": "观战",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色球衣坐于替补席，面部可见但号码模糊，疑似DAL球员",
+   "zone_raw": "bench_area"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "bench",
+   "action": "观战",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣教练/工作人员坐于右侧替补席，光头，表情激动，非球员不编号",
+   "zone_raw": "bench_area"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU 17号未被紧贴",
+   "gravity_hint": "HOU 10号吸引DAL 31号单人强防，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "死球后HOU 10号准备边线发球，DAL 31号贴身防守，其余球员尚未落位",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示比赛仍在进行且进攻时间充足，但球员静止对峙、无运球/传球动作，符合死球重置特征",
+  "counterfactual": "若HOU 10号快速发球给右侧翼HOU 17号，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

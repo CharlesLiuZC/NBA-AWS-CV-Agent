@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007317.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，shot clock 18（进攻方刚过半场）"
+ },
+ "possession": "HOU（#10贾巴里·史密斯持球突破右路，向篮下推进）",
+ "formation": "offense: transition_early；defense: man（独行侠2人紧贴持球人与弱侧协防者，其余落位退防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯持球突破至罚球线内一步，右脚蹬地起跳准备上篮"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深13号马绍尔贴身封堵HOU_10，左臂高举干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京位于右侧高位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深32号弗拉格在左侧45度退防，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森从后场快下至中线附近"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球员（疑似#0克里斯蒂）位于右底角退防，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与高位肘区开阔，申京（HOU_28）为潜在空间点",
+   "gravity_hint": "HOU_10吸引双人包夹趋势（DAL_13贴身+弱侧协防者逼近）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10右路1v1突破，DAL_13正面强对抗封盖，进攻尚未完成",
+  "alternatives": [
+   {
+    "option": "HOU_10分球HOU_28中距离跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_10抛投造犯规",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入三秒区且无明显传球窗口，防守人贴身到位，属典型单打攻坚场景",
+  "counterfactual": "若HOU_28提前外弹至45度，HOU_10可出球形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

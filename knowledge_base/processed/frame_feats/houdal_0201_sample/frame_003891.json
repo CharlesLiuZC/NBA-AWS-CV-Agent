@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003891.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:53",
+  "shot_clock": 24,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 44，第二节剩余 3:53，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号背身持球面向篮筐，队友在左侧翼准备接应）",
+ "formation": "offense: horns；defense: man；双方在前场弧顶区域形成对峙，HOU 28号在高位持球，DAL 32号与另一蓝衣球员贴身防守，其余球员站位分散但未明显协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京背对镜头持球于高位肘区，头戴白色发带，正面对DAL蓝衣防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格正面贴防HOU 28号，张口呼喊，身体前倾"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文（置信度中）位于弧顶偏左，侧身观察持球人，未参与直接防守"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣34号阿尔达马（号码模糊但身形匹配）站在左翼三分线外，双手下垂，面向球场中心"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（号码部分可见）位于右翼，面向内线，手臂微抬准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_out_1处开阔，左翼DAL_out_2空位但未被利用",
+   "gravity_hint": "HOU_28吸引双人注意力（DAL_32紧贴+后方蓝衣球员补位倾向）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号在高位持球面对单防，尚未启动突破或传球，处于决策阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "pass_to_right_wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未移动脚步，防守者未失位，无掩护迹象，属典型低位单打起手姿态",
+  "counterfactual": "若DAL_32提前绕前，则HOU_28可能被迫回传或转向弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

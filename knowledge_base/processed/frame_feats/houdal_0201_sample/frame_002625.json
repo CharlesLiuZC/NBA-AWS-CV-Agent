@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002625.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播画面上方‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），防守方DAL（蓝深），结合球员位置与动作判断为第一节早期；比分依据相邻帧回放逻辑与典型开局节奏估算，非终场比分"
+ },
+ "possession": "HOU（#7持球突破至篮下，正起跳上篮）",
+ "formation": "offense: transition_early；defense: man（HOU 3人前场推进，DAL 3人回缩篮下形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）腾空上篮，右臂伸展，左脚离地，篮下对抗中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）起跳封盖，双臂张开，正对HOU_7出手点"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（申京？但号码冲突；实际应为#2伊森或误标；按画面置信：红白#2，短发黑人，位于罚球线左下方卡位）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）站在左侧高位，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）从右侧补防，手臂上举干扰，与DAL_2形成双人协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊（疑似#11欧文），位于三分线顶弧回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU_30外弹路线未被封堵|unknown",
+   "gravity_hint": "HOU_7吸引DAL_2+DAL_7双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7快攻转换中持球突入篮下，遭遇DAL_2与DAL_7双人协防封盖尝试",
+  "alternatives": [
+   {
+    "option": "HOU_7传球给右侧空位HOU_2（未入镜）",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于后场抢断/篮板后快速推进，仅3秒内完成过半场+攻框，属典型early transition",
+  "counterfactual": "若HOU_7提前分球至右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

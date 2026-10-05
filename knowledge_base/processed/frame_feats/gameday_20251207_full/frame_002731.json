@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002731.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:04",
+  "shot_clock": 18,
+  "score": "HOU 52-63 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 52（红底），DAL 63（蓝底），当前为第3节，比赛时间4:04，进攻时限18秒；横幅回放信息不计入实时比分"
+ },
+ "possession": "HOU（红衣10号持球于罚球线延伸区，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / defense: man；红衣10号在高位持球，红衣7号左翼接应，红衣15号右翼外弹，蓝衣32号与另一蓝衣球员贴身盯防10号，其余蓝衣球员落位协防",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，高位持球，双臂张开护球，面对蓝衣防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32 Cooper Flagg，紧贴HOU_10右侧，双手上举干扰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（标注为杜兰特但实为申京？按题设号码表应为申京#28误标；但画面中该人穿7号红衣，题设HOU_7为杜兰特→矛盾；保守标out_1）",
+   "note": "题设HOU_7为杜兰特，但NBA无杜兰特穿7号火箭球衣；实际应为申京#28或伊森#17等；画面可见红7号，暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7，左翼三分线外站位，面向持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15 Naji Marshall，右翼45度空位等待接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（Levilly），篮下卡位，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（题设马绍尔实穿13号），弧顶回撤防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，后场左侧跟进，未入镜头中心但可见下半身与球衣"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左翼HOU_out1稍有空间；内线被DAL_2压缩",
+   "gravity_hint": "HOU_10吸引双人注意（DAL_32+另一蓝衣协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在高位持球单打，面对DAL_32紧逼，尚未出手，队友拉开空间等待突破分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "pass_to_right_wing_three",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人无掩护动作，队友站位分散呈单打阵型，防守方未换防或包夹形成挡拆结构",
+  "counterfactual": "若HOU_7从左翼切入，则可能转为handoff或roll"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

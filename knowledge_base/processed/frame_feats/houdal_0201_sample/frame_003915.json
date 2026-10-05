@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003915.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:41",
+  "shot_clock": 15,
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 44 HOU 47，2ND 3:41 15；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#17伊森持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man；火箭双人高位站位（#28申京+另一白衫球员在罚球线两侧），独行侠四人落位防守，一人退至底线",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼持球，面对独行侠#2莱夫利防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位左肘区站位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，贴身防守HOU_17，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，站在三秒区中央，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶位置，向右侧移动，拉开空间"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼回撤中，面向球场中心"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#81（实际为裁判背号，非球员；应剔除）→修正为 out_1：红白球衣未辨识号码球员，位于底线左侧，蹲姿观察"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1与HOU_17形成弱侧双人牵制；左底角空虚",
+   "gravity_hint": "HOU_28申京高位站位吸引内线注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_17持球于右翼，申京高位策应，火箭执行Horns战术，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_17",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to HOU_1 at top for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合Horns战术起手特征；防守为盯人，无换防迹象",
+  "counterfactual": "若HOU_28提前下顺，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

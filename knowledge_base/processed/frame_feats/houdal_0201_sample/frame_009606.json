@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009606.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:54",
+  "shot_clock": 24,
+  "score": "HOU 107-103 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107 - DAL 103，第4节剩余1:54，进攻时间24秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（汤普森背身持球面向篮筐，位于右侧翼，准备组织或单打）",
+ "formation": "offense: isolation；defense: man（汤普森单打位，独行侠31号球员正面贴防，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森背对镜头，右手持球于右翼，左臂微屈准备突破"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（独行侠31号为鲍威尔？但号码匹配存疑；按画面可见号码31+深蓝+ beard + white sleeve，实为独行侠#31应为非现役球员；结合号码表，DAL无31号，故置信度低→out_1；但画面清晰显示号码31、深蓝球衣、胡须、白色护腕，暂标DAL_out31）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见者，位于弧顶后方，面向前场，疑似裁判后方球员"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_high",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿灰黑条纹衫，站于汤普森右后侧，未入players主列表但画面存在；按纪律不进players，此处仅作备注——实际players中不包含"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣边缘可见一人，仅肩部与手臂，位置左翼，无法辨识号码"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU侧无协防人",
+   "gravity_hint": "HOU_1吸引单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_out31"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "阿门·汤普森在右翼持球面对单防，准备突破或中距离出手",
+  "alternatives": [
+   {
+    "option": "传球至左翼空位",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），防守为一对一盯人，无协防信号，符合单打战术启动条件",
+  "counterfactual": "若汤普森选择突分，左翼可能形成三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

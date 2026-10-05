@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001956.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "39.5",
+  "shot_clock": 24,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26 - DAL 25，第一节剩余 39.5 秒，24 秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣2号球员持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 2号在弧顶持球，两名队友分别位于左右肘区形成Horns站位；DAL防守人一对一贴防，无明显协防或换防迹象）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣2号（贾巴里·史密斯），弧顶持球，黄鞋，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利），左肘高位，正对HOU_2，双臂张开防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森），左翼三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），右翼快速回撤，背对镜头"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号（伊森），左低位肘区，背身面向篮筐，与DAL球员对抗"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），油漆区内，面向篮筐，双臂举起准备封盖"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨），后场右侧快步前插，疑似跟进"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1与右翼DAL_32之间有开阔空间；油漆区拥挤",
+   "gravity_hint": "HOU_2持球吸引DAL_2正面防守，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU 2号在Horns阵型下持球观察，左翼1号外弹创造空间，尚未发起挡拆或投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick to left wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位已成型，持球人视野开阔，防守为单人盯防，符合半场阵地战初期特征",
+  "counterfactual": "若DAL提前换防或收缩，HOU_2可能直接突破或分球至底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

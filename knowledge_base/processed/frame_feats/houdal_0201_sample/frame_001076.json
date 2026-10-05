@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001076.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:35",
+  "shot_clock": 17,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部ESPN横幅显示DAL 8 HOU 9，1ST 6:35 17；CCTV5左上角亦显示18秒倒计时（Tissot计时器），与shot_clock=17一致"
+ },
+ "possession": "HOU（白红球衣球员#7在罚球线附近持球，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man（HOU #7持球于弧顶偏右，两名DAL内线（#13、#7）贴身防守，其余球员站位呈Horns对称结构；DAL采用人盯人，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右侧肘区高位持球，身体微侧，面对DAL #13与#7双人近距防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）在罚球线内一步贴防HOU #7，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔）从左侧绕前补位，封堵HOU #7突破路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站在右侧45度三分线外，无人紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）位于左侧翼侧，面向进攻方向，双手张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下背身卡DAL #2（莱夫利），位置靠近篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）被申京卡位，位于篮下左侧"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门）在后场右侧边线附近移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #10右翼开阔，DAL弱侧仅1人回缩",
+   "gravity_hint": "HOU #7吸引两人防守（DAL #13与#7）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_13",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在Horns站位下持球面对双人紧逼，尚未出手，处于单打决策阶段",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU #10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破中路对抗上篮",
+    "probability": 0.35
+   },
+   {
+    "option": "回传底角再转移",
+    "probability": 0.15
+   }
+  ],
+  "why": "Horns阵型下持球人被双人贴防，弱侧空间打开，但进攻时间尚足（shot_clock=17），倾向观察后决策",
+  "counterfactual": "若DAL改用2-3联防，则HOU #10将更空，但当前为man-to-man"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

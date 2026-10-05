@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004386.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:03，进攻时限 24 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放横幅终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔在左侧三分线外持球，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man；独行侠在弧顶双人高位站位（13号+0号），火箭10号贾巴里·史密斯与1号阿门·汤普森分别对位，其余球员落位两侧翼与底角，防守为盯人为主，无明显换防或联防迹象",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），左翼三分线外持球，身体微侧，右手控球，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（背号清晰），高位肘区正面防守13号，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号克里斯蒂（号码可见），弧顶站位，双手叉腰观察，未接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（背号清晰），右翼45度防守0号，手臂前伸干扰视线"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣20号（号码清晰，疑似加福德？但加福德常规穿21号；此处按可见号码记为DAL_20），低位肘下卡位，背身面向内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京（背号清晰），站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号可见球员，左底角站立，双手叉腰，位置开阔"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，右底角站立，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左底角开阔，尤其右角HOU_out_2无人紧逼",
+   "gravity_hint": "HOU_10贾巴里·史密斯吸引13号主要注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL 13号在左翼持球，HOU 10号高位紧逼防守，其余球员落位标准horns阵型，尚未启动挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若0号下掩护）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（13号单打10号）",
+    "probability": 0.5
+   }
+  ],
+  "why": "弧顶双人站位+持球人未移动，符合horns战术起手式；无掩护动作发生，故暂判set_play",
+  "counterfactual": "若0号快速下顺，则转为挡拆；若13号突分右底角，则成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

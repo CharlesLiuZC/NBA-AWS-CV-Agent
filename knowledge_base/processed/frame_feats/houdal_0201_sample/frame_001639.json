@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001639.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:40",
+  "shot_clock": 9,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部ESPN栏显示DAL 20 HOU 21，1ST 2:40 9；顶部CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#20在左底角举手要球，持球者为HOU #15谢泼德右翼运球推进）",
+ "formation": "offense: motion；defense: man，HOU多点外弹牵制，DAL四人收缩篮下防突破",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（谢泼德？但号码冲突；更可能为HOU #20非现役，实为#15谢泼德右翼持球，#20应为HOU #20已退役，此处疑为#1阿门·汤普森误标；保守标out_1）→修正：可见白球衣#20举手，结合HOU现役无#20, 应为镜头误差或旧球衣展示，标out_1"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德右翼持球，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#28申京在罚球线内一步，被DAL两名球员包夹"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）在高位协防申京"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔蹲守篮下，双臂张开防申京上篮"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿在三分线顶弧回位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森左翼45度空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU #1和左底角out_1开阔，DAL收缩中路",
+   "gravity_hint": "HOU #28申京吸走两人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #15持球发起挡拆，申京#28提上掩护后顺下，DAL双人夹击形成抢断机会",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_15",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已落位掩护位置且身体前倾，#15持球向其方向移动，符合挡拆启动特征",
+  "counterfactual": "若申京未顺下而外弹，HOU可获得底角wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

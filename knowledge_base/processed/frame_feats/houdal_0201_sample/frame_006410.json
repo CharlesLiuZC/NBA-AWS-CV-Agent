@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006410.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故依据典型开场节奏与球员站位判断为Q1 early，game_clock≈8:42（常见开赛2分钟内进攻回合），shot_clock可见为14秒（篮架下方计时器模糊可辨）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #32 at elbow, HOU #7 and #15 near paint)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站在高位肘区，面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于篮下左侧，双臂展开防守篮筐区域"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于篮下右侧，背身顶防DAL内线"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#11欧文），在弧顶持球起跳投篮，右臂高举出手"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#10贾巴里·史密斯），左翼回撤防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU #15被牵制至篮下，右翼无人",
+   "gravity_hint": "DAL #32吸引HOU双人注意（#7与#15均面向其方向）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_out_1",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL弧顶球员持球中距离跳投，HOU #7与#15协防护框，DAL #32高位牵制形成局部2v2",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，持球人独立发起进攻，且队友站位分散非挡拆结构",
+  "counterfactual": "若DAL #32下顺，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

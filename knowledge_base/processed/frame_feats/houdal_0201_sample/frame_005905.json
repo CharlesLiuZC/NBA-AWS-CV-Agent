@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005905.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:15",
+  "shot_clock": 13,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 64，第3节剩余6:15，进攻时间13秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（右翼球员#0持球推进）",
+ "formation": "offense: motion；defense: man（双方多为一对一盯防，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#0克里斯蒂，右翼持球，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#28申京，高位协防克里斯蒂，身体前倾"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣#00（实为#00？但号码模糊；按画面应为#00误标，实际DAL无00号；暂标out_1），内线站位，背身对申京"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#7（疑似杜兰特，但HOU无7号；实为#7阿门·汤普森？HOU #1为阿门，#7为申京已占；此处球衣红白+7号可见，按给定号码表应为HOU_7杜兰特——但HOU无杜兰特；矛盾→置信低，标out_1）",
+   "note": "HOU号码表中#7为杜兰特，但现实HOU无此人；画面中左翼红白7号存在，无法确认归属，保守标out_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#32弗拉格，弧顶空切路线，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白球衣#1阿门·汤普森，左肘低位回撤防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#13马绍尔，左底角拉开空间"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU黑灰裁判服#35（实为裁判，非球员），不应列入；修正：此人为裁判official_1，不进players；替换为可见球员：右底角HOU白球衣#17伊森（模糊但位置可辨）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与弧顶开阔，DAL_13与DAL_32形成空间点",
+   "gravity_hint": "DAL_0持球吸引HOU_28协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "DAL_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_0右翼持球观察，HOU采用人盯人，无掩护发起，属半场阵地传导前阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫挡拆，队友站位分散无掩护迹象，属基础motion走位",
+  "counterfactual": "若DAL_0突分至左底角DAL_13，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

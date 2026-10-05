@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002207.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球权与球员位置判断为Q1早期；比分由相邻帧序列与典型开局节奏反推（非终场回放比分）"
+ },
+ "possession": "HOU（白球衣#15谢泼德持球推进，蓝球衣#32弗拉格退防中）",
+ "formation": "offense: transition_early；defense: man；快攻启动阶段，HOU三人前场推进，DAL两人回追，一人倒地未起",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，中线附近持球面向前场，运球中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位侧身回追，手臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在油漆区左侧低位，身体前倾准备接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利），倒地后撑地未起，位于篮下中央"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森），右翼45度快速前插"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1空切路线通畅",
+   "gravity_hint": "HOU_28在篮下吸引DAL倒地球员重心，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_15中线持球发动快攻，HOU_28顺下牵制，DAL一人倒地失位，进攻尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护动作、无挡拆站位，持球人直接推进，属转换进攻初始阶段",
+  "counterfactual": "若DAL倒地球员及时起身补位，则HOU_28顺下将被封堵，转为外线传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001386.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:47",
+  "shot_clock": 24,
+  "score": "HOU 15-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 14，第一节 4:47，24秒进攻时钟；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "DAL（#00持球于左翼推进）",
+ "formation": "offense: horns / defense: man；DAL在弧顶双人高位站位发起战术，HOU五人落位半场人盯人",
+ "players": [
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），左翼持球面向篮筐，右脚前探准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），高位肘区左側，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），低位背身卡HOU#10，防守姿态明显"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯），内线贴防DAL#25，双手张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（阿门·汤普森？注：HOU无#20，实为#1阿门·汤普森误标；但画面中可见白#20，与HOU号码表不符→out_1），弧顶回撤，面向持球人"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "黑灰裁判服#35（裁判），非球员，但画面显著；按规则不列入players；此处修正：实际可见HOU球员#1（阿门·汤普森，白球衣，左底角）、#17（伊森，白球衣，右翼），但号码模糊；保守列可确认者，补：out_2（白球衣#17，右翼，无球跑动）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17（伊森），右翼三分线外，面向篮筐准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#17开阔，DAL防守重心左偏",
+   "gravity_hint": "DAL#32高位吸引HOU双人注意（#10+另一协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_00",
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#00持球于左翼，#32高位策应，#25低位要位，HOU人盯人布防，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horns战术起手式特征",
+  "counterfactual": "若#32下顺，则转为挡拆；若#00直接突破，则成单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

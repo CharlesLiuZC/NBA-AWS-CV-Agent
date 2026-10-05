@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002799.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:42，shot clock 18（裁判刚鸣哨后重置）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat. DAL sets high screen near top, HOU defenders hedge then recover.",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（Thompson），白头带，位于弧顶持球，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（Williams），背对镜头，右翼三分线外站位，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（Durant），高个子，站在罚球线延伸处，双臂张开防突破路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10（Jabari Smith），蹲低位，面对DAL内线球员，准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（Lively），位于左侧肘区低位，身体侧向Thompson，做无球掩护姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左翼回追，手臂抬起示意沟通"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼Williams空位开阔，但持球人未传球；左底角无HOU球员覆盖",
+   "gravity_hint": "HOU_7（Durant）吸引双人注意，尤其DAL_2在掩护时被其牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_31",
+   "DAL_2",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "Thompson持球于弧顶，Lively从左肘下提上作无球掩护，HOU_7提前绕前干扰，形成短暂1v1对峙",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "掩护者Lively未完全完成挡拆动作，持球人未启动突破或传球，属战术启动初期",
+  "counterfactual": "若HOU_7换防延误失败，Thompson可突入中路或分球右翼Williams空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

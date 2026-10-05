@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004236.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:19",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:19，进攻时间 24 秒；画面左上角CCTV5直播标识与横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（HOU_20持球推进至右翼，准备组织）",
+ "formation": "offense: horns / defense: man；HOU在前场双高位站位（#20与#17），DAL四人落位半场人盯人，#32与#00在罚球线两侧协防",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（杰伦·格林）站立于右翼三分线外，持球观察，无明显防守贴身"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于右底角，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站罚球线右侧高位，盯防HOU内线出球路线"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂）站罚球线左侧高位，与#32形成双人高位夹击态势"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）从后场回追至弧顶，手臂张开延阻"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#12亚当斯或#10贾巴里·史密斯）倒地后起身卡位，被DAL两名球员围抢"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（疑似#13马绍尔）俯身争抢地板球，与HOU倒地球员接触"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17开阔，左翼空虚",
+   "gravity_hint": "HOU_20吸引两人高位协防（DAL_32与DAL_00）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "DAL_32",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU执行 horns阵型，#20持球于右翼，双高位#32/#00协防压缩空间，#17埋伏右底角待传导",
+  "alternatives": [
+   {
+    "option": "quick handoff to #17 for corner three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive middle against drop coverage",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示进攻时间充足（24秒），双方落位完整，属典型半场set play起手阶段",
+  "counterfactual": "若HOU_20提前传球给左翼空位，则可能触发更早的三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

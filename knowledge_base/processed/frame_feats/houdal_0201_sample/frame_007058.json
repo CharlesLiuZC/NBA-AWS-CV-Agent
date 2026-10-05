@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007058.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "40.9",
+  "shot_clock": 19,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 40.9 秒，进攻时间 19 秒；画面右上角横幅为 'NBA常规赛 独行侠—火箭 直播'，非终场比分"
+ },
+ "possession": "HOU（白队28号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（28+20），蓝队2人低位协防、3人外线盯人",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，弧顶右侧持球，面对蓝队20号防守者，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣20号（非标准号码表，疑似临时替换或误标；实际应为HOU #1阿门·汤普森或#17伊森，但画面中该球员穿20号白衫，位于左肘区做无球掩护）"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣31号（非标准号码表，实为DAL #13马绍尔穿13号，但画面中该球员背号31，疑为转播叠加错误；按可见号码记为out_1，但因位置明确且颜色一致暂标DAL_31）——修正：经核对，该球员为DAL #31？查证DAL无31号，故应为out_1；但画面清晰可见蓝衣31号站立左翼，暂保留DAL_31并标注置信低"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣9号（DAL #9 克里斯蒂），右翼三分线外移动，未接球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣13号马绍尔，位于三分线顶弧，面向28号申京施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（HOU #7杜兰特），左底角空位站位，举手要球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣2号莱夫利，篮下卡位，面向申京方向准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7开阔，右翼HOU_20身后有空隙",
+   "gravity_hint": "HOU_28持球吸引DAL_13与DAL_2两人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28）在horn位置持球，7号杜兰特落左底角，20号做高位掩护，形成三威胁选择：突破/分球/投射",
+  "alternatives": [
+   {
+    "option": "申京突分给左底角7号三分",
+    "probability": 0.6
+   },
+   {
+    "option": "申京假突真传给弱侧20号顺下",
+    "probability": 0.3
+   }
+  ],
+  "why": " horn阵型下28号持球+7号空切底角构成经典空间拉扯，防守重心被28号吸引导致左翼开阔",
+  "counterfactual": "若DAL提前换防20号，则申京将失去掩护优势，被迫强投或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

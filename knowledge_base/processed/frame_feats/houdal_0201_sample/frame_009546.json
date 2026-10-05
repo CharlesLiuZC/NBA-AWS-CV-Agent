@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009546.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:20",
+  "shot_clock": 19,
+  "score": "HOU 105-101 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 105 - DAL 101，第4节 2:20，进攻时间19秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（右翼球员持球推进，红白球衣，号码疑似10号贾巴里·史密斯）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint — 火箭右翼持球，中路双人掩护站位，独行侠外线紧逼、内线沉退防顺下",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右翼持球，面对DAL#25防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），右翼贴身防守HOU#10，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），高位肘区接应，面向持球人，左脚在前准备策应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），篮下卡位，双臂展开防申京顺下，身后有HOU#1跟进"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左底角上提至低位为申京做无球掩护",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），弧顶回撤，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#17伊森），左底角空位等待传球"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服#35，位于三分线外中路，注视攻防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_out_1与高位申京形成双空间点，右侧被压缩",
+   "gravity_hint": "申京(HOU_28)吸引DAL#2+HOU#1双人注意力，构成引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#10持球右翼发起挡拆，HOU#1为HOU#28做无球掩护，申京顺下接应，DAL#2沉退护框形成双人夹击态势",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未直接突破，而是等待掩护完成且中路有高大内线接应，符合挡拆启动特征",
+  "counterfactual": "若申京未顺下而外弹，则可能转为HOU#10单打或传左底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001216.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:32",
+  "shot_clock": 7,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余5:32，进攻时间7秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶偏左，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；白队双侧高位站位形成horns阵型，蓝队四人贴身人盯人，17号伊森底角空位未被协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（红边白字号码清晰），弧顶持球，面向篮筐，左手控球，右脚前探"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森（号码清晰），右底角三分线外站立，无防守人紧逼"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣20号（疑似阿门·汤普森，但号码20非标准HOU配置；HOU无20号主力，可能为客串或误标；置信低→out_1），左翼45度缓慢移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（号码清晰），高位左肘区贴身申京，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（号码清晰），篮下卡位，面对申京方向，与28号形成潜在夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（号码清晰），右翼回撤中，面向申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（号码清晰），左低位卡申京队友，背身顶防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17开阔，左翼HOU_20有半空位",
+   "gravity_hint": "HOU_28申京吸引两人（32+13号）包夹倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_28",
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，17号伊森落右底角，32号弗拉格高位延误，13号马绍尔内线协防，形成horns战术初始站位",
+  "alternatives": [
+   {
+    "option": "申京突分右底角伊森三分",
+    "probability": 0.6
+   },
+   {
+    "option": "申京假传真投中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京持球时间充足（7秒），17号空位明显，且防守未收缩至三分线内，符合horns体系第一选择",
+  "counterfactual": "若17号被贴身，则申京大概率转为低位单打或传20号左翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

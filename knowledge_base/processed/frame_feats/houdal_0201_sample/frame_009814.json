@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009814.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "35.4",
+  "shot_clock": 12,
+  "score": "HOU 107-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 107 HOU 107，4th 35.4，12秒进攻时间；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于弧顶左侧，向右突破）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with help rotation from paint",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，持球于三分线外弧顶偏左，正突破防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，贴身防守HOU_1，身体前倾施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深11号欧文，位于罚球线内一步，准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，站右翼三分线外，空位待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号莱夫利，位于左底角，面向球场中央回撤"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白17号伊森，位于左肘低位，背身面对篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深25号P.J.华盛顿，刚过中线，回追防守"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，弱侧有传导空间",
+   "gravity_hint": "HOU_1持球吸引双人注意（DAL_32紧贴+DAL_11协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶1对1强突DAL_32，DAL_11已启动协防，进攻时间剩余12秒，处于关键回合压力期",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_10投三分",
+    "probability": 0.4
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人选择突破而非分球，因弱侧空间虽存在但时间尚余，且防守者未完全封堵突破路线",
+  "counterfactual": "若DAL_11延迟协防，则HOU_1可直接上篮或分球HOU_10空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

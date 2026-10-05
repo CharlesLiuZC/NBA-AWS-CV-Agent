@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009114.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:26",
+  "shot_clock": 24,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 76 HOU 84，第3节剩余2:26，24秒进攻时钟；底部横幅提及弗拉格得分30篮板10助攻5（为回放总结信息，非当前实时数据）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: man —— DAL在弧顶双人高位站位（#32与#2），HOU四人收缩内线防突破，#7（HOU）持球推进中被包夹前瞬间",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#32弗拉格（实为DAL蓝深球衣#32，画面中穿白色客场球衣带红色边，号码清晰），位于三分线顶弧，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在右肘高位，身体侧向，为持球人做高位掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（HOU杜兰特），深色球衣+7号清晰可见，正贴身防守持球人（#17伊森？但画面中持球者为#17蓝衣，疑为DAL球员误判；重判：持球者为蓝衣#17，属DAL，故HOU_7为协防者）"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森（DAL），持球于罚球线内一步，被HOU_7与HOU_28包夹，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘低位，伸手干扰持球人运球路线，脚位封堵突破路径"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于己方半场中线附近，面向前场观察局势"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼45度三分线外，空切姿态待命"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7鲍威尔与底角空位开阔，HOU收缩内线留出外线空间",
+   "gravity_hint": "DAL_17持球吸引双人包夹，形成局部2v1优势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_17",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_17"
+  ],
+  "actual_action": "DAL_17持球于罚球线内，DAL_2高位掩护后顺下，HOU双人夹击致其被迫分球或强突",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_roll",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位双人站位+掩护者顺下轨迹明显，符合horns衍生的挡拆结构",
+  "counterfactual": "若HOU不夹击，DAL_17可直接中距离出手或分右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000666.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:18",
+  "shot_clock": 15,
+  "score": "HOU 17-13 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 17、DAL 13；右下角显示 1st 和 3:18，shot clock 显示 15；非回放横幅内容（如‘STATS. HIGHLIGHTS.’）不计入比分"
+ },
+ "possession": "HOU（#7持球于左翼推进）",
+ "formation": "offense: horns / defense: man；红队双人高位站位（#7与#28），蓝队四人低位收缩防突破，#32在罚球线附近协防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于左翼，面对DAL #32贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）紧贴HOU #7，右手干扰持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站高位肘区，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于篮下油漆区，面向进攻方向"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站右翼三分线外，空位等待"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂？但属DAL；此处应为HOU误标——实际为DAL #0，见下方修正）"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）位于弧顶，回撤至防守位置"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但属HOU；实为DAL #10 阿尔达马）站左底角肘下，背身卡位"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯）从弱侧向篮下移动，处于油漆区边缘"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#15与弧顶#0形成双空间点，左侧拥挤",
+   "gravity_hint": "HOU #7吸走DAL #32+潜在协防者（#13在篮下预备）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7左翼持球单打，面对DAL #32紧逼，申京高位策应，其余球员拉开空间",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to #15 corner three",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，队友站位呈经典horns结构，防守人未换防，符合单打前观察阶段",
+  "counterfactual": "若#28提前下顺，则可能转为挡拆攻筐"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

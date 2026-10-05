@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008318.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:11",
+  "shot_clock": 18,
+  "score": "HOU 99-88 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 88 HOU 99，4TH 6:11 18；顶部CCTV横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（右翼#6持球推进，面向左侧半场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回防/跟进态势，无明显阵型落位）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右侧高位肘区，面向篮筐移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在罚球线内侧背身站位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）刚过中线向己方半场回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右翼贴身盯防持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（卡佩拉？但HOU有卡佩拉，此处应为DAL误标；实际为DAL #30未在名单，疑为out_1；但画面可见蓝衣#30在左肘低位，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#6（鲍威尔）在左翼持球推进，运球中"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在弧顶向右侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU #7与#17形成双侧牵制点",
+   "gravity_hint": "DAL #32紧贴持球人吸走注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "out_1",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "DAL #6持球从右翼发起快攻过渡，HOU球员尚未落位，防守呈追防状态",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方刚过半场，无掩护、无落位，持球人独自推进，符合transition定义",
+  "counterfactual": "若HOU提前落位形成horns，则可能转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

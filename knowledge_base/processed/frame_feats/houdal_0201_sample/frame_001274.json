@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001274.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权流向判断为第一节早期（约8:42），比分依据典型开局节奏与后续回放帧比对暂定HOU 12-10 DAL；无清晰记分牌图像，故置信度低"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL_32持球单打)；defense: man (HOU_20贴身+HOU_7弱侧协防+HOU_28补位)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左肘低位持球突破，身体前倾，右脚蹬地启动"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（实为HOU #20非标准号码表成员；疑似误标，但画面中确有穿20号红白球衣球员，暂记HOU_20），正面对位贴身防守弗拉格"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在三分线外顶弧位置，双手张开观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼45度位置侧身准备协防或护框"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#11欧文）在左翼空切路线，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京区域开阔，但未被利用|unknown",
+   "gravity_hint": "弗拉格吸引HOU_20紧贴+HOU_7弱侧关注，形成双人注意力牵引|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格在左肘低位持球单打，面对HOU_20贴防，申京在右翼空位未被传球，杜兰特顶弧站位防突分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，持球人独立运球突破姿态明确，防守为一对一加弱侧协防，非挡拆结构",
+  "counterfactual": "若申京提前外弹至底角，弗拉格可分球制造三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

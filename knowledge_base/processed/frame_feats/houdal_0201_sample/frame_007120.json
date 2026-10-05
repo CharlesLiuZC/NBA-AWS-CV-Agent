@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007120.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9.9",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余9.9秒；横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#20持球突破篮下，进攻方向朝右篮筐）",
+ "formation": "offense: low_post_set；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似贾巴里·史密斯，但号码与已知HOU名单不符；HOU无20号常规球员，可能为客串/误标，暂标HOU_20）在罚球线内持球强突，对抗中起跳上篮"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（确认号码）贴身防守HOU_20，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为独行侠无此号；HOU有#31博格丹诺维奇穿深蓝？矛盾；画面中该人穿深蓝+31号，但HOU主色红白，故应为DAL误穿或镜头混淆；结合位置与动作，更可能为HOU_31博格丹诺维奇穿客场深蓝球衣，属正常客场配色）站高位观察，未参与直接协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（确认号码）在右侧45度三分线外等待接应"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#20（DAL无20号常规球员；画面中该人穿深蓝+20号，位于左肘低位，疑似替补或误标，暂标DAL_20）面向篮筐卡位准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（背对镜头，短发，体型中等）从左侧向底角移动"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4黑灰条纹衫站在左侧边线外，未入players主列表但可见"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_10无人紧逼；左翼被压缩",
+   "gravity_hint": "HOU_20吸走DAL_13+潜在协防者，形成2v1局部优势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20持球从罚球线内一步强突，DAL_13正面封盖，身体接触明显，疑似造犯规或上篮受阻",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "offensive_rebound_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者启动动作，持球人独立运球切入，防守方一对一跟进，符合isolation特征",
+  "counterfactual": "若HOU_20选择分球右翼HOU_10，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

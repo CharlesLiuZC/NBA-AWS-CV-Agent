@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008016.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示实时比分与时间；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标及‘GOLDEN NUGGET LAKE CHARLES’广告可见，但无实时计时/比分信息"
+ },
+ "possession": "HOU（红白球衣球员#1贾巴里·史密斯 Jr. 正持球上篮，进攻方向朝篮筐）",
+ "formation": "offense: isolation / low_post_set；defense: man（两名DAL球员贴身封盖，一人协防补位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号1（贾巴里·史密斯 Jr.），位于罚球线内一步起跳上篮，右手持球，面部朝篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号2（莱夫利），右臂高举封盖，身体正对HOU_1，脚在合理冲撞区边缘"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号32（弗拉格），左侧伸手干扰，位于HOU_1左后方，双臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，位于HOU_1左后侧高位，手臂下垂，面向篮下"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣部分可见，仅肩部与手臂，位于画面左翼，朝篮下移动趋势"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，无DAL球员站位",
+   "gravity_hint": "HOU_1吸走两人防守（DAL_2与DAL_32）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_2"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在罚球线内一步持球强突，面对DAL_2正面封盖与DAL_32侧翼协防完成中距离出手",
+  "alternatives": [
+   {
+    "option": "pass to right wing空位队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_1选择强攻而非分球，因右侧空间虽存在但无明确接应人入镜，且防守重心集中于其本人",
+  "counterfactual": "若HOU_1提前1帧传球至右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

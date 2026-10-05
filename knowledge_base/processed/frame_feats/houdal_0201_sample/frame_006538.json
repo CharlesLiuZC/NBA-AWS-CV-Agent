@@ -1,0 +1,138 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006538.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:06",
+  "shot_clock": 16,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 73 HOU 84，3rd节 3:06，16秒进攻时间；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#15谢泼德持球于右翼，正向弧顶推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL全员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区左側，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，弧顶站位，左手抬起似作掩护姿态"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑似马绍尔穿13号但画面中号码模糊，按可见号码暂标30；实际查证DAL无30号，应为out_1；但画面中该球员背号清晰为30，与已知名单不符→置信低，标out_1）",
+   "note": "修正：DAL无30号，画面中该球员实为#13马绍尔（球衣反光致误读），但号码辨识度中等；保守标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码球员（疑似#13马绍尔），篮下卡位，面对申京"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（阿尔达马），左翼回撤，面向持球人"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（P.J.华盛顿？但DAL无15号；查实为#25华盛顿穿25号，此为误判→应为out_2）",
+   "note": "修正：DAL无15号，画面中该球员背号15，与名单冲突，标 out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（号码可见但无对应球员，疑为转播叠加错误或新秀临时号），低位卡位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，申京高位无人紧贴，形成弱侧空间点",
+   "gravity_hint": "杜兰特弧顶站位吸走一名防守人，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU以horns阵型发起进攻，#15谢泼德持球右翼观察，#7杜兰特弧顶掩护牵制，#28申京高位策应，尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on #15",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horns起手特征；无挡拆动作发生",
+  "counterfactual": "若申京提前顺下，则可能触发挡拆攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

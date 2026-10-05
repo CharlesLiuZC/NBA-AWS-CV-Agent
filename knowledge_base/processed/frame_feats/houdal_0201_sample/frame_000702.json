@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000702.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 4 HOU 4，1ST 8:15 24；顶部大屏回放为历史画面，不计入当前比分"
+ },
+ "possession": "DAL（#25持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在前场半场落位，DAL双侧高位站位形成horns起手，HOU四人低位/翼侧协防，1人退至三分线外",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，左肘高位，双臂张开盯防DAL持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝25号P.J.华盛顿，右肘高位持球，面向篮筐，观察队友"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白17号伊森，站在篮下左侧，背身顶防DAL内线"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝2号莱夫利，位于篮下右侧，刚从高位下顺，接应姿态"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白8号泰特，右翼三分线外站位，未被贴防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员，左底角三分线外，面向球场"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号码球员，弧顶位置，疑似为25号做掩护后外拆"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼泰特与左底角HOU球员形成两侧空间点，中路拥挤",
+   "gravity_hint": "DAL_25持球吸引HOU_10与HOU_17两人注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_25",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_8",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 25号在horns阵型下持球观察，莱夫利顺下，HOU 10号与17号分别对位协防，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 and DAL_25",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_25",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未移动+顺下者已启动，符合horns起手向挡拆过渡的典型阶段",
+  "counterfactual": "若HOU_10提前换防，则可能演变为DAL_25单打或传内线空切"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

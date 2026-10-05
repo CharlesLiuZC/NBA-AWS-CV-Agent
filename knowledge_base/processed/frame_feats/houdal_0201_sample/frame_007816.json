@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007816.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:33",
+  "shot_clock": 15,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 83 HOU 94，4TH 8:33 15；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣30号持球推进右翼，向左路突破）",
+ "formation": "offense: transition_early；defense: man with drop coverage on paint (HOU #28 near basket, #10 at elbow)",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（马绍尔）持球于右翼，左脚前跨突破，面对HOU#1防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）贴身防守DAL#30，身体前倾封堵路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于高位肘区，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站篮下油漆区，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站左肘高位，盯防内线空切路径"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）落左底角三分线外，等待转移球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊者（疑似#15谢泼德）在弧顶回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL#7开阔，HOU防线收缩中路",
+   "gravity_hint": "HOU#28在篮下形成引力点，吸引潜在协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_30",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#30右翼单打HOU#1，申京蹲守篮下形成威慑，弗拉格高位策应，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至左底角DAL#7空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球给高位DAL#32跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人选择强突而非分球，因防守人贴身且协防未完全到位，属高风险单打决策",
+  "counterfactual": "若HOU#1提前绕前，则DAL#30可能被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001559.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:20",
+  "shot_clock": 20,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 18，HOU 19，1ST，3:20，shot clock 20；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白7号持球推进至右翼，准备发起进攻）",
+ "formation": "offense: horns；defense: man（红白7号在右翼持球，两名蓝衣球员贴身防守，其余球员站位呈Horns对称结构；防守方为人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白7号（杜兰特）在右翼持球，面对蓝衣防守者，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深32号（弗拉格）在篮下卡位，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白28号（申京）在油漆区接应，被两名蓝衣球员包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深2号（莱夫利）在高位协防申京，手臂举起干扰传球路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号（贾巴里·史密斯）在左翼空切后外弹，无人紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深13号（马绍尔）从后场回追至弧顶，姿态未完全落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（疑似1号阿门·汤普森）在左肘低位为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10开阔，右底角空虚",
+   "gravity_hint": "HOU_28在篮下吸引双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7持球于右翼，HOU_28提上作掩护后顺下，形成挡拆配合，DAL双人包夹申京，7号面临中距离强投或分球选择",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京提上掩护后立即顺下，7号持球方向与申京移动轨迹构成标准挡拆路径，且防守方已形成双人围堵",
+  "counterfactual": "若申京外弹而非顺下，则7号可直接三分出手，空间更优"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

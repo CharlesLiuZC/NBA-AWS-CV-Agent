@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005769.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:26",
+  "shot_clock": 15,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 8:26 和 15（Tissot shot clock），未显示比分；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员持球突破，推进方向朝右底角）",
+ "formation": "offense: motion；defense: man with switch_heavy (DAL #25 and #21 both engaged on ball-handler, likely switching)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站左翼，双手叉腰观察，未参与当前攻防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）持球在罚球线内一步，被DAL #25与#21双人贴身防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）左臂伸展封堵传球路线，身体前倾施压"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）右脚前跨，低重心封堵突破路径，头戴白色发带"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）站右翼，面向篮筐，准备协防或补位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，但未被利用；右底角空虚",
+   "gravity_hint": "HOU_28吸走两人防守（DAL_25 & DAL_21）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内持球面对双人夹击，尚未出球或投篮，处于强对抗单打起手阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "pass_to_left_wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "无明显掩护者到位，两名防守人主动贴身而非被挡拆牵制，符合单打特征",
+  "counterfactual": "若HOU_7提前外弹接应，可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

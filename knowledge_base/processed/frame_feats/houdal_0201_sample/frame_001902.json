@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001902.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:02",
+  "shot_clock": 15,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，1st节剩余1:02，进攻时间15秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣31号持球于左翼高位，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方呈半场阵地战，DAL双人高位站位，HOU外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号（博格丹诺维奇）在左肘高位持球，面对HOU白10号防守，身体微侧，未被包夹"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）正面贴防DAL 31号，双手张开，重心低"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）站右翼45度，面向内线，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在罚球线内一步卡位，背对篮筐，面向DAL 32号"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）位于左底角三分线外，举手要球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）站在弧顶偏右，观察局势，未参与直接对抗"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似7号鲍威尔）站右底角，面向中路"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，DAL 13号与out1形成弱侧空间点",
+   "gravity_hint": "DAL 31号持球吸引HOU 10号贴防，但未引发协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_31",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13",
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL 31号在左肘高位持球，HOU 10号单防，申京卡位内线，马绍尔与另一蓝衣球员分置两侧翼，形成标准horns站位等待传导",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若申京上提掩护）",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation（若31号强突）",
+    "probability": 0.4
+   }
+  ],
+  "why": "阵型对称、无明显掩护动作、持球人观察时间充足，符合horns战术起始阶段特征",
+  "counterfactual": "若申京提前上提，则可能转为挡拆，但当前其脚位未移动，仍处低位卡位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

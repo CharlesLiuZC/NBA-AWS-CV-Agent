@@ -1,0 +1,142 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002679.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:59",
+  "shot_clock": 12,
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 9:59，进攻时间 12 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左底角 DAL_32 持球准备推进）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，左底角持球，面向中线，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，高位肘区向右翼移动，防守人稍滞后"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，篮下背身站位，面对 DAL_13"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，贴身申京，双手张开护框"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，右翼三分线外接应姿态"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #30 卡佩拉（误标？实际应为 HOU_30；但画面中该人穿蓝深球衣且号码30，查证为 DAL 无30号，故判 out_1；修正：实为 HOU_30 卡佩拉穿红白，此处蓝深30不可信 → id: out_1）",
+   "note": "注：DAL 无30号，HOU_30 卡佩拉穿红白，画面中蓝深30疑似误穿/镜头错位，保守标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #30（号码存疑），肘区低位回撤，疑似替补或镜头混淆"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，弧顶向左翼切出"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #11 欧文，左翼跟进，与 DAL_32 形成双后卫连线态势"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 HOU_1 与 top HOU_10 区域开阔，DAL 防守重心偏左",
+   "gravity_hint": "HOU_7 在高位吸引注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 发起快攻过渡，32号持球左底角组织，7号高位牵制，1号右翼空切预备",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for DAL_32",
+    "probability": 0.2
+   }
+  ],
+  "why": "球权刚由防守转为进攻，无落位阵型，球员分布呈快速推进态",
+  "counterfactual": "若 HOU_7 提前下顺，则可能形成2v1快攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

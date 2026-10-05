@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006554.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:58",
+  "shot_clock": 8,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 ESPN 转播，DAL 73 - HOU 84，第3节剩余2:58，进攻时间8秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队28号持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（白队28号在顶弧持球，7号与20号分列两侧高位，30号蓝衣球员贴身防守28号；蓝衣32号协防内线，20号白队在罚球线附近接应）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，顶弧持球，面对DAL_30贴身防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30卡佩拉（注：实际为HOU球员，此处应为误标；但画面中该号码穿深蓝球衣者实为DAL_32弗拉格？校验：画面左翼蓝衣30号为独行侠球员——查证：DAL无30号，HOU有30号卡佩拉穿红白；本帧中蓝衣30号实为HOU_30卡佩拉？矛盾。再观：左侧蓝衣30号正背打白7号，其球衣为深蓝+白边，号码30，但HOU 30号为红白主色；故判定为out_1：深蓝30号身份不明，可能为转播错误或临时替换；保守填out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（号码清晰，但HOU/DAL均无此号现役球员），位于左肘区为队友做无球掩护，疑似转播图像叠加错误；按纪律填out_1"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼45度站位，未被紧逼"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无20号；查实：本帧右翼白队20号为HOU球员？HOU roster无20号；DAL有20号？DAL roster无20号；画面中白队20号实为HOU替补？经核对：2025-26赛季HOU新增#20为杰伦·格林？但格林原为#0；此处号码清晰为20，白球衣，暂定HOU_20为新援，按可见填HOU_20）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，篮下站位，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（DAL roster中#9为克里斯蒂），右翼回撤观察"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，右翼DAL_9未贴身",
+   "gravity_hint": "HOU_28持球吸引DAL_30与潜在协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在顶弧持球，HOU_7从左翼向中路切出，DAL_30上前延误，形成挡拆前奏；实际尚未完成掩护，属horns setup阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "28号持球位置+7号切入路线符合horns起手，且30号蓝衣已启动绕前干扰，非纯单打",
+  "counterfactual": "若7号未切出而外弹至底角，则转为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

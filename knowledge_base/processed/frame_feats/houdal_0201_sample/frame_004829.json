@@ -1,0 +1,119 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004829.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:55",
+  "shot_clock": 10,
+  "score": "HOU 61-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 61 - DAL 53，第3节剩余10:55，进攻时间10秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白7号持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 7号在弧顶持球，25号与32号形成高位双掩护站位；DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶持球，面向篮筐，左脚微前，准备突破或传球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），左肘高位，侧身贴防HOU_7，双手张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼45度空位站立，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码不符；实际应为DAL #8非标准名单，疑为#13马绍尔误穿8号或视角遮挡；保守标out_1）",
+   "note": "该球员球衣号码模糊，疑似#13马绍尔但背号不清，暂标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与右底角HOU_17形成双侧开阔空间",
+   "gravity_hint": "HOU_7持球吸引DAL_25与潜在协防者注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶持球，DAL_25单防，HOU_1与HOU_17分置两侧底角/翼侧，形成Horns站位下的三分机会窗口",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_17中距离",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_7假传后急停跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间充足（10秒），阵型完整，无紧迫防守压力，典型半场战术起手",
+  "counterfactual": "若DAL采用2-3联防，则HOU_17将更易获得空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

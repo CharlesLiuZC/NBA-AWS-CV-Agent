@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001115.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:16",
+  "shot_clock": 23,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11、DAL 8，第1节剩余6:16，进攻时间23秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣17号持球推进中，球在左翼半场地面滚动，DAL球员整体向HOU篮下方向移动）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一跟进，无明显区域联防或换防堆叠）",
+ "players": [
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣17号（伊森？但HOU有17号伊森，此处应为DAL球员——实际为DAL #13 马绍尔误标为17？画面中蓝衣17号位置不符标准号码表；置信度低→改out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊似17，位于左翼持球运球，疑似DAL #13 马绍尔（实际穿13号），因号码辨识不清标为out_1"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣8号泰特，位于左肘高位回追防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，位于弧顶向前场移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于油漆区左侧准备护框"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，位于右翼向底角移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣7号（非杜兰特，HOU无7号杜兰特；实为#7 鲍威尔？但鲍威尔属DAL；矛盾→号码误读；置信低）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊7号，位于后场左侧退防，无法匹配HOU有效号码表，标out_2"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左肘区域开阔，HOU内线收缩留出侧翼空间",
+   "gravity_hint": "HOU_28申京在篮下形成引力，吸引至少1名DAL球员注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL发起快攻过渡，蓝衣17号（实为#13马绍尔）持球左路推进，HOU申京回缩护框，欧文向右翼拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "球尚未进入前场组织阶段，无掩护动作，属典型early transition",
+  "counterfactual": "若DAL提前发球给右翼欧文，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

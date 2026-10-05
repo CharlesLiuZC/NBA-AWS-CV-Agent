@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002017.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，无实时比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球突破右路）",
+ "formation": "offense: transition_early；defense: man with switch_heavy tendency（右侧两名红衣球员协防包夹持球人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），头戴白色发带，持球向右底角突破，身体前倾"
+  },
+  {
+   "id": "HOU_14",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#14（非标准号码表内，疑似误标或新秀；位置右翼贴身防守DAL_32）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），位于弧顶偏右，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼回撤，手臂张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利），位于罚球线内侧，背身卡位"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（左后场边缘，仅见背影与部分球衣）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7区域开阔，但未及时外弹；右底角被压缩",
+   "gravity_hint": "DAL_32持球吸引双人包夹（HOU_14+潜在协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_14"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32右路持球单打，HOU_14主防+HOU_7弱侧协防形成局部2v1压迫",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU_7空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "急停中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人已深入三秒区边缘，防守收缩明显，强突路径受阻，更可能选择急停或分球",
+  "counterfactual": "若HOU_7提前外弹至左底角，则形成45°空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

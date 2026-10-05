@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005975.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:40",
+  "shot_clock": 24,
+  "score": "HOU 79-67 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79 - DAL 67，第3节剩余5:40，24秒进攻时限；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非回放帧"
+ },
+ "possession": "HOU（白红球衣#7持球于弧顶偏左，面向篮筐，队友在右侧翼与底角展开）",
+ "formation": "offense: horns；defense: man（HOU #7在弧顶持球，#10与#17分列两侧高位形成horns站位；DAL两名蓝衣球员贴身盯防，其余协防站位清晰，为典型人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（范弗里特）位于三分线顶弧偏左，持球观察，无明显防守压迫"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左肘高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在右翼45度三分线外，空位等待"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在左低位，贴身防守HOU #10，身体前倾"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在左翼三分线外回撤，面向持球人保持距离"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在右底角，背对篮筐卡位"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#28申京）在罚球线内一步向篮下移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #17开阔，左翼DAL #11稍退让留出空间",
+   "gravity_hint": "HOU #7持球吸引DAL #32与#11部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在horns阵型下持球观察，HOU #10高位策应、#17外弹拉开空间，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen for HOU_7",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on HOU_7",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU #10站位符合horns高位掩护起手位，但尚未启动挡拆动作，属set play初期",
+  "counterfactual": "若DAL选择换防，HOU #10将获得错位单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

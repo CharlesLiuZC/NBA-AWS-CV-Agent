@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003220.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:51",
+  "shot_clock": 24,
+  "score": "HOU 40-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 40，DAL 39；第二节剩余 6:51，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "DAL（#32持球于左翼高位，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（DAL在弧顶双人站位呈horns起手，HOU四人落位防守，1号阿门·汤普森贴防持球人，32号弗拉格持球未启动）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位持球，面对HOU_1贴防，身体微侧准备突破或传球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，紧贴DAL_32，双手张开施压，重心低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于罚球线内一步，背身卡HOU内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在篮下三秒区中央，双臂展开准备协防"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（实为马绍尔穿13号？但画面中该人穿1号蓝深球衣，暂标DAL_1），右翼45度空切路线启动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，左底角三分线外站位，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于弧顶偏右，与DAL_32形成双人高位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_17与DAL_1形成两侧牵制点",
+   "gravity_hint": "DAL_32吸走HOU_1单人强压，未见双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "DAL_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL执行horns阵型，32号持球于左肘高位，1号贴防，申京镇守篮下，队友分置两侧等待传导",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破/传球，符合horns初始形态；无掩护动作发生",
+  "counterfactual": "若DAL_25上提作掩护，则转为挡拆战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

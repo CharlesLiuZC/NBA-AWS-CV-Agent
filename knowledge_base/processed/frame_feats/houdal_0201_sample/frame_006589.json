@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006589.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:40",
+  "shot_clock": 11,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 76，第三节剩余 2:40，进攻时间 11 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；白队28号在弧顶持球，22号（HOU）与30号（DAL）在罚球线两侧形成Horns站位，蓝队16号、30号、20号（HOU？疑为20号杰伦·格林但球衣不符，实为HOU 20号未列于表→out_1红白）呈人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，弧顶持球，面向篮筐，左手控球，右脚前探"
+  },
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣22号（HOU），左肘高位站立，面向申京，准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣30号（DAL），右肘高位贴防HOU 22号，双臂张开"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号考德威尔-马丁，右翼45度回撤，注视持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（HOU），右底角三分线外站位，双手下垂待接球"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣20号（DAL，非标准号码表内，疑似客串或误标；实际为HOU 20号未列，但球衣色为蓝→暂标DAL_20），篮下卡位，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），左翼45度移动中，短发，体型中等"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判35号，黑灰条纹衫，位于罚球线延长线，举右手示意"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼out_1有空当",
+   "gravity_hint": "HOU_28持球吸引DAL_30与DAL_16部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_22",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，Horns站位启动，22号与30号（DAL）在肘区对位，7号埋伏右底角，进攻节奏平稳，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "申京传球右底角7号投三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京与22号手递手后突破",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型下持球人视野开阔，右底角空间充足，且防守未收缩，符合传切优先逻辑",
+  "counterfactual": "若DAL采用2-3联防，则HOU_7将更难接球，申京可能被迫强突"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

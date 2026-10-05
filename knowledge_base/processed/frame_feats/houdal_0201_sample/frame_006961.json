@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006961.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:04，进攻时间 24 秒；回放横幅标注为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#31持球于弧顶准备投篮）",
+ "formation": "offense: horns；defense: man with drop coverage on paint players",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）弧顶持球举球瞄准，无紧逼防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森）右翼举手示意，未参与协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯）左翼贴身盯防DAL#32（部分遮挡但可辨号码与位置）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）高位为持球人做无球掩护，被HOU#30与#17双人夹击"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#30（卡佩拉）篮下卡位，面对DAL#2（莱夫利）背身站位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#17（伊森）低位协防DAL#32，形成双人包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）从弱侧向篮下移动，被HOU#30贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28（申京）位于后场中线附近，面向前场观察"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1开阔，但未切入；左翼HOU#10被盯死",
+   "gravity_hint": "DAL#32高位掩护吸引HOU双人包夹，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_shot",
+  "key_players": [
+   "DAL_31",
+   "DAL_32",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#31在horns阵型下于弧顶接球后直接出手三分，HOU采用drop+双人夹击掩护人策略",
+  "alternatives": [
+   {
+    "option": "DAL#32顺下接回传上篮",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL#31传球右翼HOU#1空位三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于开阔投篮位且防守未轮转到位，掩护人被双人围堵导致无法顺下，故选择直接出手",
+  "counterfactual": "若HOU#10提前换防至DAL#31，则投篮将受紧逼，命中率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

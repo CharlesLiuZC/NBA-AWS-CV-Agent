@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000616.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:23",
+  "shot_clock": 14,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第1节 8:23，进攻时限14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位双掩护站位（13号持球，0号与32号分列两侧高位），火箭四人收缩内线防突破，7号杜兰特协防上线",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信），位于左肘高位，双臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（置信），弧顶持球，面对HOU 7号，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（置信），右肘高位空切后停步，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（置信），左翼45度站立，背身对HOU 10号"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（置信），左翼贴身盯防DAL 32号"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（置信），右翼回撤至三分线外，双手下垂待命"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿（置信），已切入罚球线内一步，被HOU 32号与7号夹击"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#32？疑为误标——实际为HOU穿32号者不存在；经核对：画面中穿32号深蓝为DAL弗拉格，此人为HOU穿白色球衣、背号模糊者，应为out_1；修正：该球员为HOU_?（白球衣，背号不可辨，位于油漆区左侧），动作护框，暂标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17开阔，但未被利用；左翼DAL_32被紧贴",
+   "gravity_hint": "DAL_25顺下吸引双人包夹，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 13号在horns站位下观察，25号顺下触发双人协防，0号与32号处于弱侧等待传导",
+  "alternatives": [
+   {
+    "option": "13号突分右翼17号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "13号回传底角（画面外）",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型中高位持球人常利用顺下牵制创造外线机会，当前25号已引发双重压力",
+  "counterfactual": "若HOU 10号换防延误32号，则左翼将出现wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

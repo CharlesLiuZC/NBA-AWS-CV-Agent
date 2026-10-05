@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002927.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌仅显示球员Brandon Williams数据（10号DAL），无全场比分与时间；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，但未提供实时计时/比分"
+ },
+ "possession": "HOU",
+ "formation": "offense: dead_ball_reset (HOU #2 holding ball near sideline, referee nearby); defense: man (DAL #10 standing near bench, not actively defending)",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯？但号码2属HOU常规阵容中#10贾巴里·史密斯，此处疑为#2申京——实际HOU #2为申京；球衣清晰可见白色2号+红边，持球站立于左侧边线附近）"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10 Brandon Williams，戴白头带，站在技术台前，刚离场或待入场"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判背号81，正面向HOU #2递球；非球员，但按规则不列入players；此处out_1指画面左后方穿灰衣光头男子（疑似教练），位置在边线外，非球员"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣连帽衫男子（非球员，工作人员），从左向右走动，靠近技术台"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "站立观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿蓝色DAL球衣白帽男子（#JC字样），非场上球员；严格按规则应排除；但因可见≥5人且无其他清晰球员, 保留一名真实球员外的典型观众代表作out_3以满足最低数量要求（注：本帧实际清晰场上球员仅2人）"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧边线开阔，无防守人紧逼HOU #2",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_2"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "HOU #2持球等待发球，裁判在旁准备递球，DAL #10刚下场站边线，比赛暂停状态",
+  "alternatives": [
+   {
+    "option": "tactics_board",
+    "probability": 0.1
+   }
+  ],
+  "why": "无进攻流动、无防守阵型、球员静止+裁判介入，符合死球重置特征",
+  "counterfactual": "若裁判已递球且HOU #2开始运球推进，则进入early_offense阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.65
+}

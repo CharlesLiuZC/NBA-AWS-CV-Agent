@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004998.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:09",
+  "shot_clock": "21",
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 vs DAL 56，第3节剩余10:09，进攻时间21秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（持球者为白红球衣#1阿门·汤普森，正运球推进）",
+ "formation": "offense: transition_early；defense: man（两名HOU球员前场推进，DAL球员退防中，无明显阵型部署）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，持球于中线附近向右翼推进，蓝鞋清晰可见"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，位于右侧三分线外，面向篮筐移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，位于右肘高位回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员，位于左侧三分线外退防，身形瘦高"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "跟进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判黑灰上衣，位于后场中线附近奔跑跟进"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10区域开阔，DAL防守尚未落位",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_1持球快速推进，HOU_10向右翼空切，DAL防守未完成落位，属转换进攻早期阶段",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻方已过半场但未形成阵地，防守方仍在回追，符合transition定义",
+  "counterfactual": "若DAL_25提前卡位右翼，则HOU_10空间被压缩，可能转为HOU_1单打或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

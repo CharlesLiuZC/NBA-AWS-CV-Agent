@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002830.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:08",
+  "shot_clock": "unknown",
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37，DAL 35，第二节 9:08；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#7持球突破至罚球线附近，进攻方向朝篮筐）",
+ "formation": "offense: motion；defense: man；HOU多点无球跑动牵制，DAL外线紧贴、内线协防收缩",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于罚球线右侧高位，面对DAL#21防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）正面贴防HOU#7，双臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）从弱侧向篮下切入，位于三秒区左侧边缘"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）右翼45度外线站位，手臂上举示意要球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）左底角三分线外站位，面向球场中央观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）刚过中线向己方半场回撤，背对镜头"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？注：实际应为DAL无#10；但画面中可见深蓝#10，疑似误标；按视觉暂标DAL_10，位置中圈弧顶）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣未识别号码球员右底角站位，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#16与左角#28形成两侧拉开空间；罚球线区域拥挤",
+   "gravity_hint": "HOU#7持球吸引DAL#21主防+弱侧协防倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在罚球线右侧持球单打DAL#21，佯突后观察弱侧空切的HOU#1，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球给顺下的HOU_1",
+    "probability": 0.4
+   },
+   {
+    "option": "急停跳投",
+    "probability": 0.35
+   },
+   {
+    "option": "回传外线HOU_28",
+    "probability": 0.25
+   }
+  ],
+  "why": "HOU#7处于强侧高位孤立点，防守人贴身但弱侧有空切路径，符合单打决策窗口",
+  "counterfactual": "若DAL提前包夹，则HOU#1顺下将更易接球上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

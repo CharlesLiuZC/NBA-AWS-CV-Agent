@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001150.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:30",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌未显示具体比分，仅可见'3:30 PM ET'时间戳；CCTV5+央视网水印表明为实况转播帧"
+ },
+ "possession": "HOU（红白球衣球员在篮下持球强攻，多人围抢，进攻方向指向篮筐）",
+ "formation": "offense: low_post_set；defense: switch_heavy（多名防守者贴身轮转，内线密集包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在罚球线内持球背身对抗，左臂张开护球，面部朝向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面贴防HOU_7，双臂展开封堵出手路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右侧高位肘区，面向篮下观察局势"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在左侧低位卡位，背对镜头，手臂架起防抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左翼45度三分线外站位，双手举高准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#25华盛顿）从弱侧切入篮下形成第二层防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10处开阔，但未被利用；篮下拥挤",
+   "gravity_hint": "HOU_7吸走至少两人防守（DAL_32 + out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在罚球线内背身单打，面对DAL_32正面紧逼与弱侧协防，试图转身强上",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_10空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传高位HOU_28策应",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚足（3:30），阵型已落位，非快攻阶段，且HOU_7占据低位主动权",
+  "counterfactual": "若HOU_7提前分球左翼，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

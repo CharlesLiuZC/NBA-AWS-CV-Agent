@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000961.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": 24,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间24秒；画面为实时比赛（非回放），CCTV5直播标识与丰田中心场地标志佐证"
+ },
+ "possession": "DAL（13号马绍尔持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（13号+00号），火箭三人低位协防+一人外线盯人",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），位于罚球线内一步持球，左臂张开观察防守"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣00号克里斯蒂（号码清晰），站右肘高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（疑似杜兰特，但按给定号码表应为HOU_7属虚构或误标；实际画面中该球员穿红白7号，按规则填HOU_7），左翼贴身盯防DAL_00"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰），位于篮下左侧，双臂张开准备协防13号突破"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（背对镜头，短发，右翼站立），疑似#7鲍威尔或#25华盛顿，位置右翼待接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（侧身，粉色球鞋），站右底角，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_out_1处有空位；左翼HOU_7紧贴无空间",
+   "gravity_hint": "DAL_13持球吸引HOU_28与另一内线注意，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "马绍尔在罚球线持球，执行horn set战术，申京协防护框，右侧翼留出空位等待传球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，符合horn set初始阶段特征；无掩护动作发生",
+  "counterfactual": "若申京提前上提，则可能形成open three给右翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

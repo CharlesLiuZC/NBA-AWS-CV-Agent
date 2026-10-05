@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001130.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:12",
+  "shot_clock": 24,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11、DAL 8，第一节剩余 6:12，进攻时间 24 秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员持球于高位，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（双方球员呈高位双掩护站位，防守人一对一贴身）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（高辨识度面部+发型+臂纹），位于弧顶持球，左臂抬起护球，口型张开似呼喊战术"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（背影+辫子发型+肩部号码轮廓清晰），正对KD贴身施压，右臂前伸干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（背影+体型+球衣侧边红条），位于罚球线内一步，面向KD方向准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（侧脸+短发+球衣号码可见），位于左翼45度，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（仅见右臂与肩部），位于右翼三分线外，手臂展开准备接球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼外弹球员处开阔，左翼欧文被弱侧协防牵制稍显拥挤|unknown",
+   "gravity_hint": "HOU_7 吸引双人注意力（DAL_32紧贴 + 防守轮转预备）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "KD在弧顶持球面对弗拉格单防，申京顺下、欧文弱侧牵制，形成1v1强侧攻坚局面",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with申京",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已落位罚球线内但未做掩护动作，KD持球时间长且无传球意图，属典型单打起手",
+  "counterfactual": "若申京提前上提作掩护，则可能转为挡拆攻框"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

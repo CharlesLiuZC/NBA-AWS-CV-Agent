@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005778.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示主队HOU 12，客队DAL 10；比赛时间8:42，节次为第一节（Q1）； shot clock 显示14秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（红白球衣#7球员持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红白7号在罚球线高位持球出手，两名独行侠内线（#21、#2）收缩护框，其余外线人盯人站位",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线偏右高位，腾空出手投篮，球已离手"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）在篮下起跳封盖，双臂张开，正对出手点"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）紧贴HOU_7右侧，与#21形成双人干扰区域"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）站在右侧45度三分线外，观察落点"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于左侧翼，面向篮筐回撤"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左底角三分线外站定，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼DAL_0空位但未切入",
+   "gravity_hint": "HOU_7吸引双人协防（DAL_21+DAL_2）",
+   "contest": "contested_mid"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在horn位置单打，面对DAL_21与DAL_2双人干扰中距离跳投",
+  "alternatives": [
+   {
+    "option": "传球左底角HOU_10三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至右翼空切人",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_7选择强投因防守收缩且无明显空切路线，出手点在罚球线附近属典型iso mid-range",
+  "counterfactual": "若DAL_2提前换防延误，HOU_7可更早出球至左底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

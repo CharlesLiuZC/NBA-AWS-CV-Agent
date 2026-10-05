@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006617.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:26",
+  "shot_clock": 11,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 76，第三节剩余 2:26，进攻时间 11 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；红衣三人在油漆区形成低位站位，蓝衣三人外线布防，13号在弧顶持球，28号申京与20号（非HOU标准号码，疑为客队误标或镜头反光干扰，实际应为DAL球员，但球衣白底红字+20号不符HOU常规配置，暂判为out_1）在右侧45度，15号谢泼德在左翼三分线外无球跑动",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区左侧，背身面对篮筐，双臂张开卡位"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于左翼三分线外，面向持球人移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶持球，抬头观察，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼贴防红衣#20（实为HOU球员？但画面中该人穿白底红字20号，HOU无20号；结合HOU名单，疑为镜头反光/转播叠加错误，保守标为out_1；此处DAL_2正对位其身前红衣20号）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无此号，疑似转播图层错误或临时球衣；位置在油漆区右侧，被DAL_2与另一蓝衣球员包夹）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于后场中线附近，面向前场回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼谢泼德（#15）开阔，右底角空虚",
+   "gravity_hint": "油漆区红衣#28与#20吸引两人防守，形成局部重兵"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "actual_action": "DAL 13号在horns站位持球，观察申京与20号在内线形成的双掩护/牵制点，准备突破或分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation at elbow",
+    "probability": 0.35
+   }
+  ],
+  "why": "弧顶持球+两侧高位站位符合horns结构，且无明显挡拆启动动作",
+  "counterfactual": "若申京提前外弹，则左翼空间更大，可直接传射"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

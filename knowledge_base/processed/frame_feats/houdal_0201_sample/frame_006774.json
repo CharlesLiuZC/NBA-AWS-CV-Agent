@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006774.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:08",
+  "shot_clock": 10,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:08，进攻时间 10 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白28号在弧顶持球，蓝32、蓝30、蓝13三人呈人盯人+内线收缩防守姿态",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号（申京）位于罚球线右侧高位，双手持球，面对蓝30号贴身防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣30号（马绍尔）紧贴HOU_28，左臂前伸干扰持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝球衣32号（弗拉格）在三秒区左侧卡位，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（杜兰特）在右侧45度三分线外空切后站定，未被紧贴"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣13号（马绍尔？注：号码存疑，但画面中蓝13号在左翼盯防HOU无球人）—— 实际应为DAL_13马绍尔，但该帧中左翼蓝衣13号位置清晰，正侧身观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣背号模糊者（疑似#10贾巴里·史密斯）在弧顶上方移动，未持球"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣深色背号不清者（疑似#2莱夫利）在篮下右侧卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在右翼开阔，是主要空间点；左翼HOU无球人被弱侧防守覆盖较紧",
+   "gravity_hint": "HOU_28持球吸引蓝30+蓝32双人注意力，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在弧顶持球，HOU_7从右底角上提至翼侧形成牵制，DAL采用人盯人+内线收缩应对，疑似即将发起挡拆或突分",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion offense entry",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于高位且有掩护者潜在站位（HOU_7上提），防守阵型压缩内线，符合挡拆启动前典型态势",
+  "counterfactual": "若HOU_7未及时上提，则HOU_28将陷入单打强投或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

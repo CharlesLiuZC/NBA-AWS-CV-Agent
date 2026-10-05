@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008414.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭 直播’及比赛进程推断为开场阶段，结合球员站位与动作节奏（低速推进、无快攻迹象）及常见开场时间分布，判为Q1 8:42左右；shot clock从画面右下角隐约可见数字‘18’"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — 火箭三人前场紧逼，独行侠持球人右侧低位启动突破，形成1v1+协防态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼侧身观察，未参与当前防守对位"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（实为独行侠Gerald Green旧号，但本场应为马绍尔穿13号；此处号码模糊，按画面文字‘30’暂标DAL_30，但置信低；实际可能为out_1），高位背身卡位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，内线贴防持球人，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，位于弧顶后撤，双手张开准备轮转"
+  },
+  {
+   "id": "DAL_unknown",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码（疑似#11欧文，但面部遮挡+角度问题无法确认），右翼运球突破，右手控球，正面对HOU_10防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU_28未被盯防，但无传球路径",
+   "gravity_hint": "HOU_10吸引持球人注意力并压缩突破空间",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_unknown",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "独行侠右翼持球人1v1强突，贾巴里·史密斯沉退协防形成双人压迫，尚未出球或投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位#30有掩护姿态但未完成挡拆接触，持球人独立启动突破，属典型isolation开局",
+  "counterfactual": "若HOU_28快速切至底角接应，可形成弱侧空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

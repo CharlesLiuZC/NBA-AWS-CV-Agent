@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003103.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:50",
+  "shot_clock": 16,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间7:50，进攻时限16秒；画面为实时比赛（非回放），底部横幅为CCTV5网球赛事预告，属叠加字幕，不影响比赛状态判读"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man，DAL在弧顶持球组织，HOU双人高位夹击持球人，其余球员站位呈Horns结构",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝白球衣#11欧文，位于三分线顶弧，右手持球，面对HOU两名防守者"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位贴身干扰欧文"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于左侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右侧45度三分线外接应位置，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角回撤至防守位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于右肘低位，背身卡位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL 25号与1号形成弱侧空间点",
+   "gravity_hint": "DAL_11欧文吸走两人防守（HOU_10与另一HOU球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_11",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_25",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "欧文在顶弧持球，HOU双人包夹，DAL_25向右翼外弹，疑似即将发动挡拆或分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人被双人紧逼，队友外弹且无明显掩护人启动，更倾向为Horns阵型下的持球突破试探而非标准挡拆",
+  "counterfactual": "若HOU不双人夹击，则欧文可直接干拔或突入"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

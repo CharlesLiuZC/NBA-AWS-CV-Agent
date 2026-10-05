@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007318.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:11",
+  "shot_clock": 14,
+  "score": "HOU 21-19 DAL",
+  "source": "vlm_read",
+  "note": "记分牌右上角显示 '2:11' 倒计时，红底白字比分牌部分可见 HOU 21-19 DAL；横幅为 'NBA常规赛 独行侠—火箭 直播'，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#7在篮下起跳投篮，持球进攻）",
+ "formation": "offense: transition_early；defense: man（独行侠#0倒地协防，其余球员盯人退防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）腾空出手，右脚离地，左臂护球，位于篮筐正下方"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）滑倒于篮下右侧，伸手干扰，头带白色发带"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于左侧低位肘区，面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）从左侧三分线外回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#13马绍尔）在后场中线附近奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人；HOU_28在左肘低区有接应空间",
+   "gravity_hint": "HOU_7吸引两人防守（DAL_0倒地+另一人逼近）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球突破至篮下急停跳投，DAL_0滑铲补防形成紧逼干扰",
+  "alternatives": [
+   {
+    "option": "HOU_7传球给左肘HOU_28顺下",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 14），但HOU_7选择强攻而非分球，属个人单打决策",
+  "counterfactual": "若HOU_7未强行出手而传给HOU_28，可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

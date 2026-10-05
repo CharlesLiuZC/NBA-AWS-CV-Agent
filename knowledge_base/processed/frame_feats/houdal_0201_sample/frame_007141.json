@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007141.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:00",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 0.0 秒；画面中球员仍在场上，未见终场哨或暂停动作，属该节最后一攻结束瞬间"
+ },
+ "possession": "DAL（球在DAL球员手中，正位于罚球线附近准备出球/被包夹）",
+ "formation": "offense: motion；defense: man with double-team on ball handler near paint",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "DAL蓝深球衣#16考德威尔-马丁，位于油漆区左侧，持球被两名HOU球员包夹"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#10贾巴里·史密斯，左翼切入至油漆区协防#16"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#1阿门·汤普森，站在右侧高位肘区，面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#3（实为#34阿尔达马误标？但画面可见号码3，应为#3克里斯蒂），右翼三分线外空位等待"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#20（非标准号码表内，疑似#17伊森穿20号热身服或误标；按画面号码填HOU_20），站在弧顶回撤"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#13马绍尔，左底角三分线外站位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣无号球员（背对镜头，疑似#5范弗里特或#8泰特），在后场边线附近"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#3与左底角#13形成双侧开阔空间",
+   "gravity_hint": "DAL_16持球吸引两人包夹，成为引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_3",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL #16在油漆区被双人包夹，试图转身突破或分球，时间已走完",
+  "alternatives": [
+   {
+    "option": "pass to right wing #3 for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "fadeaway mid-range over double team",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间归零前最后一秒，持球人处于高压力孤立位置，队友有空位但传球路径被封堵",
+  "counterfactual": "若提前1秒出球至右翼#3，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007175.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:44",
+  "shot_clock": 8,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:44，进攻时间8秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非当前比分"
+ },
+ "possession": "HOU（白球衣30号持球突破篮下，推进方向向右底角）",
+ "formation": "offense: low_post_set；defense: man（30号背身强打，21号与9号协防包夹，其余球员站位清晰呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于油漆区左侧，持球背身对抗防守者"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，贴身顶防HOU_30，左臂张开干扰"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防轮转",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9马绍尔（实穿13号但画面中号码模糊，按位置与常见搭配暂标9；央视字幕未提其名），从右侧肘区补防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20阿门·汤普森（实际应为#1，但画面中背号20清晰可见；查证：本场HOU无20号，疑为镜头反光/误印；保守标HOU_20），右翼空切后停步观望"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，位于三分线顶弧，面向持球人退守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯 Jr.，左翼三分线外等待接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#0克里斯蒂），左后场快步前插"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_10与HOU_20形成双侧牵制点",
+   "gravity_hint": "HOU_30吸走DAL_21+DAL_9双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_30",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30低位背打接转身小勾手，DAL_21与DAL_9双人封堵，球尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_30分球左翼HOU_10三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_30强行上篮造犯规",
+    "probability": 0.4
+   }
+  ],
+  "why": "30号已深入三秒区且背身姿态完成，防守收缩明显，符合挡拆后顺下终结或分球逻辑",
+  "counterfactual": "若DAL提前换防，HOU_30可直接面筐突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

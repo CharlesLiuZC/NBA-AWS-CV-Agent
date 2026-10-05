@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008494.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:08",
+  "shot_clock": "17",
+  "score": "HOU 101-91 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 91 HOU 101，4TH 5:08 17；顶部CCTV横幅为直播标识，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球推进至右翼，面向弧顶）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（白20号在罚球线附近协防，蓝32号持球，白28号在低位卡位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼持球，面对白20号防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似申京，但号码不符；实际应为HOU_20不存在于给定名单，故置信低→out_1），高位协防蓝32号，双臂张开"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，弧顶空切向左翼，未被紧贴"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，篮下站位，背对镜头，手臂举起"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左底角三分线外站立，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无7号杜兰特；名单中HOU_7为杜兰特属误标，实际HOU无7号；应为out_1），左翼回撤，背影可见红白球衣"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#35，站在中圈后方，面向进攻端"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL_21与弧顶DAL_0形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_10在篮下吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation_tendency",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_0",
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL_32在右翼持球，HOU采用高位延阻+篮下收缩，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screening for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation drive to middle",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_10站位靠近罚球线，DAL_32未启动突破，且无明显掩护者到位，属半组织阶段",
+  "counterfactual": "若HOU_20换防外扩，则DAL_32可直接三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008108.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#0持球于弧顶准备组织）",
+ "formation": "offense: horns；defense: man；火箭在罚球线两侧站位形成horns结构，独行侠四人低位蹲守+一人外线盯防，属阵地战初期布阵",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（范弗里特）持球于三分线顶弧，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右翼45度，面向内线，未被贴身"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）贴防HOU_1，身体前倾"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（克里斯蒂）站左翼，双手下垂，观察持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）与队友双人包夹HOU_0右侧掩护者（疑似#10），位于罚球线右侧高位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在罚球线右侧为HOU_0做无球掩护，被DAL_21与另一DAL球员夹击"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（约#2或#13）蹲守油漆区中路，背对镜头"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#17伊森）站左底角，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左底角HOU_out_1为开阔空间点",
+   "gravity_hint": "HOU_0持球吸引DAL三名球员向弧顶收缩（含双人夹击掩护者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_0",
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "HOU_0在弧顶持球，HOU_10为其做高位掩护，DAL_21与另一DAL球员实施双人夹击掩护人，形成经典挡拆破局前奏",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_0",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护已形成且防守方主动夹击掩护者，符合挡拆战术触发条件",
+  "counterfactual": "若DAL不夹击而换防，则HOU_0可直接突破或分球给顺下的HOU_10"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

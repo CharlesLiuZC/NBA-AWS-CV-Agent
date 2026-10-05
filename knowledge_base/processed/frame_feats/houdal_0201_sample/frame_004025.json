@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004025.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:49",
+  "shot_clock": 18,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 44；第二节剩余 2:49，进攻时限 18 秒；横幅标注 'SUNDAY FEB. 1' 与 'NBA常规赛 独行侠—火箭 直播'"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶，面向前场推进方向）",
+ "formation": "offense: horns；defense: man；双方在三分线内呈对称站位，DAL 25号持球，HOU 17号与28号在罚球线两侧形成双人高位掩护阵型雏形",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿持球于弧顶，面向右侧，无明显防守贴身"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森站左肘高位，面向DAL 25号，手臂张开防突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京站右肘高位，侧身盯防DAL 25号，与17号形成夹击预备姿态"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号贾巴里·史密斯（注：此处为DAL误穿？但画面中该球员穿蓝深10号，实际应为HOU 10号；因画面可见蓝深10号在左翼，按视觉判读为DAL_out_1，但号码冲突→保守标out_1）",
+   "note": "视觉上蓝深10号存在，但HOU才应有10号；可能为转播字幕错误或球员临时换号，无法确认归属，故暂归out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（身份存疑），位于左翼三分线外，面向篮筐"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（非标准名单；HOU无20号，应为观众席误入或镜头反光干扰；但画面清晰可见红白20号在右翼，暂标out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号，位置右翼，背对镜头，号码清晰但不在HOU官方名单，疑似转播叠加或旧球衣复用，按规则标out_2"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣00号克里斯蒂站右底角，双手下垂准备接应"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣81号（非标准名单；HOU无81号；实为裁判背号81，不应列入players；修正：剔除，仅保留真实球员）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL 00号开阔，左翼out_1空位；HOU内线收缩留出弧顶空间",
+   "gravity_hint": "HOU 28号申京在高位吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_00"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 25号在horns站位持球观察，HOU双人高位协防未失位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL 10 screening for 25",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on DAL 25",
+    "probability": 0.6
+   }
+  ],
+  "why": "25号持球时间长、队友站位对称且无明显掩护启动动作，更倾向horns下的观察决策阶段",
+  "counterfactual": "若HOU 17号提前绕前，则25号将被迫传球至右底角00号，形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

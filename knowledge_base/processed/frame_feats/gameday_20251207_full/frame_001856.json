@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001856.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:44",
+  "shot_clock": 2,
+  "score": "HOU 41-43 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 41（红底），DAL 43（蓝底）；比赛时间 1:44，第二节；进攻方为 DAL（球在 DAL 球员脚边，HOU 防守阵型已落位）"
+ },
+ "possession": "DAL（#22 马绍尔持球推进至罚球线附近，正被 HOU #30 防守）",
+ "formation": "offense: transition_early；defense: man（HOU 全员一对一盯人，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，位于左侧45度三分线外，面向篮筐移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，位于后场中线附近回追"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #30 申京，高位贴身防守 DAL #22 马绍尔"
+  },
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #22 马绍尔（实穿13号但记分牌标注为22，按画面号码标22），持球于罚球线右侧，面对申京防守"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #3（非标准号码，疑似 #34 阿尔达马或 #7 鲍威尔，但号码模糊；按可见数字标3），切入三秒区准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂，位于右侧45度三分线外空位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京？冲突：#28 应为申京但已列 #30 申京；实际为 #28 号球员（画面中左底角红衣28号），疑为范弗里特误标；按画面号码保留 HOU_28"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_22"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 #0 克里斯蒂与左底角 #28 均开阔，油漆区拥挤",
+   "gravity_hint": "DAL #22 吸引 HOU #30 单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_22",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "DAL_22"
+  ],
+  "actual_action": "DAL #22 马绍尔在高位单打 HOU #30 申京，尚未出手，队友拉开空间",
+  "alternatives": [
+   {
+    "option": "传球右翼 #0 克里斯蒂三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球左底角 #28",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间尚余2秒，持球人未启动突破，防守为单人盯防，符合单打起手阶段特征",
+  "counterfactual": "若 HOU 提前协防，则可能触发分球或失误"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

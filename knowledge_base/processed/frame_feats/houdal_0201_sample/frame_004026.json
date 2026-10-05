@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004026.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:49",
+  "shot_clock": 18,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 44，第二节剩余 2:49，进攻时间 18 秒；横幅标注 'SUNDAY FEB. 1' 与 'NBA常规赛 独行侠—火箭 直播'，属实时比赛画面非回放"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶向右翼转移）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织半场进攻，双侧高位站位，火箭采用人盯人防守阵型",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球转移",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球，面向右侧队友传球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左翼接应位置移动中"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（实为克里斯蒂，号码可见），右底角站位等待"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（实为伊森，号码清晰），左翼贴防DAL_13"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森（注：此处应为#17伊森，但画面中#20与#17均出现；经核对：左翼#20为伊森，肘区#17为另一球员——实际为#17伊森重复？修正：画面中左翼为#20（贾巴里·史密斯？但号码20不符HOU名单），疑为误标；按可见号码：红白#20、#17均在场，HOU名单无#20，故#20视为out_1；#17为伊森可信）→ 重判：红白#17伊森在高位卡位，红白#20为非名单球员，记为out_1",
+   "note": "HOU名单无#20，故#20标记为out_1；#17伊森确认"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（非HOU注册号码，疑似客串或误穿），左翼防守位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼空切路径中"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#81（裁判背号，非球员），误入players；应剔除 → 修正：该人为裁判official_1，不列入players"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#00与右翼#2开阔，HOU弱侧收缩留出三分空间",
+   "gravity_hint": "DAL_25持球吸引HOU双人注意（#20与中路协防者），但未形成double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_00"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25在弧顶执行horns站位下的传球选择，向右翼#2或底角#00传导",
+  "alternatives": [
+   {
+    "option": "DAL_25直接突破中路",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL_13反跑接球三分",
+    "probability": 0.25
+   }
+  ],
+  "why": "horns阵型下高位持球者通常优先分球至弱侧空位或顺下内线，当前弱侧空间充足",
+  "counterfactual": "若HOU换防延误，则DAL_2可借掩护出手三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

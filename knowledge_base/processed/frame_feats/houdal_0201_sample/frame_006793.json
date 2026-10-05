@@ -1,0 +1,107 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006793.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:04，进攻时间 24 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（球员#2 申京持球站位，#7杜兰特伸手触球似交接或掩护配合，无明显运球但处于进攻组织起始态）",
+ "formation": "offense: horns / low_post_set；defense: man（两名火箭球员在罚球线附近形成双人高位站位，独行侠防守人贴身盯防，裁判在侧翼观察）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球组织/准备发起战术",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣 #2 申京，正面站立于罚球线右侧高位，双手持球，面向队友杜兰特"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同要球/掩护准备",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣 #7 杜兰特，弯腰伸手触申京持球手，位于申京左前方，身体前倾呈接应姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守/盯防申京",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，站在申京正前方半步距离，双臂张开防守姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见球员，位于三分线顶弧，背对镜头，疑似 #11 欧文或 #2 莱夫利"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "观察判罚",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服 #1 号裁判，侧身走向右侧边线，未介入当前互动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，但无球员切入；高位双人密集导致中路压缩",
+   "gravity_hint": "HOU_7 吸引防守注意力，弗拉格主防申京但目光随杜兰特移动",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "申京高位持球，杜兰特上前做假掩护/要球配合，弗拉格一对一紧贴申京，尚未启动挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "两人站位符合 horn 阵型起手式，无下顺迹象且防守未换防，暂未触发挡拆",
+  "counterfactual": "若申京直接传底角空位，则转为 space_out 三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

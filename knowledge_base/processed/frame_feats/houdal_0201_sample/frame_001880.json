@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001880.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:13",
+  "shot_clock": 24,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 22 HOU 23 1ST 1:13 24；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣20号持球于左翼推进，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号20（疑似马绍尔，但号码模糊；按可见数字20暂标DAL_20），左翼持球面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣背号28申京，站在罚球线内一步，面向持球人，双臂张开防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号10（贾巴里·史密斯？但属HOU；此处应为DAL球员误判——实际为HOU球员#10贾巴里·史密斯穿深蓝？矛盾；画面中该人球衣为深蓝+白边，号码10，结合球队配色应为DAL球员，但DAL无10号；故置信低→out_1），高位肘区站位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣背号1阿门·汤普森，右翼回追，面向球场中央"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，位于三分线顶弧，向右侧移动"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无清晰号码，左底角三分线外站位，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号7鲍威尔，刚过半场，转身回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU两名外线球员未被紧贴",
+   "gravity_hint": "DAL_20持球吸引HOU_28协防倾向，但尚未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL持球人左翼启动推进，HOU申京提前卡位护框，其余球员处于转换落位阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人尚未呼叫掩护，队友未完成挡拆站位，属快攻转阵地初期",
+  "counterfactual": "若DAL_20选择急停跳投，则可能形成open_mid，但当前节奏仍属transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

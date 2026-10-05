@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001104.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:21",
+  "shot_clock": 13,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11, DAL 8，第一节 6:21，进攻时间 13 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（白队7号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队7号在弧顶持球，28号申京与20号（非标准号码，疑似误标；实际HOU无20号，应为out_1红白球衣中锋位）在罚球线两侧形成Horns站位，蓝队32号、13号等四人贴身人盯人防守",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于弧顶，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京位于右肘高位，被DAL 32号紧贴防守"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无此号，实为out_1：红白球衣中锋，位置左肘高位，被DAL 26号与另一蓝衣球员夹击）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格贴防HOU 28号于右肘"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔站右翼，观察持球人"
+  },
+  {
+   "id": "DAL_26",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#26（DAL无26号，实为out_2：蓝深球衣前锋，左肘低位参与包夹out_1）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森在左翼空切路线，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，右底角无人",
+   "gravity_hint": "HOU_7持球吸引三人注意（28、20、13号视线集中）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号在Horns阵型下持球观察，28号与out_1作双掩护牵制，1号左翼空切待球",
+  "alternatives": [
+   {
+    "option": "7号突分给1号三分",
+    "probability": 0.45
+   },
+   {
+    "option": "7号假投真传给顺下out_1",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+持球人视野开阔+弱侧空间充足，典型半场组织起手式",
+  "counterfactual": "若DAL采用换防而非夹击20号，则HOU_28将获得空位中投机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

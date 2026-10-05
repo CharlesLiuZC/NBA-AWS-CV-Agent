@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000004.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:42",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未显示比分，但比赛刚开球（跳球中），结合CCTV5直播标识与丰田中心场地标志，判定为开场跳球阶段；回放横幅‘TAP INTO THE GAME’为广告，非实时比分"
+ },
+ "possession": "unknown（跳球瞬间，球在空中，尚未归属）",
+ "formation": "offense: unknown；defense: unknown（跳球站位，双方球员围绕中圈准备争抢）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "跳球争抢",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于中圈左侧，起跳争球，姿态清晰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "跳球争抢",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）位于中圈右侧，起跳对位HOU_7，号码清晰"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）左肘低位站位，双手张开准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左翼三分线外，面向中圈观察"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防预备",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）右翼站立，身体前倾准备启动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）高位肘区站位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，疑似#11欧文）弧顶位置，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右两翼开阔，尤其右翼HOU_1侧无紧逼防守",
+   "gravity_hint": "HOU_7与DAL_21跳球形成双人聚焦，吸走中圈全部注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7",
+   "DAL_21"
+  ],
+  "actual_action": "裁判执行开场跳球，HOU_7与DAL_21同时起跳争抢空中球",
+  "alternatives": [
+   {
+    "option": "跳球后HOU获球发起early offense",
+    "probability": 0.5
+   }
+  ],
+  "why": "跳球是死球重置起点，双方核心内线争抢决定首攻归属",
+  "counterfactual": "若DAL_21抢先触球，则DAL将获得首次进攻权并可能快速推转换"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

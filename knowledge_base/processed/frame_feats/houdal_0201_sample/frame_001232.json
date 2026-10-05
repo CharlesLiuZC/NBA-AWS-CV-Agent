@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001232.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:24",
+  "shot_clock": 9,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余 5:24，进攻时间 9 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，场地为Toyota Center"
+ },
+ "possession": "DAL（蓝衣32号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（DAL双人高位掩护启动，HOU四人落位半场人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）持球于三分线顶弧，左脚在前，准备突破或分球"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣20号（马绍尔实穿13号？但画面中号码清晰为20，疑为误标；按可见号码记为DAL_20）在右肘高位为32号做无球掩护"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（莱夫利）贴身绕前防守DAL_20，手臂张开干扰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号（鲍威尔）位于左翼45度，向底角移动"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号（亚当斯）站右翼三分线外，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（背对镜头，短发）在后场左侧退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_12与DAL_7之间有空隙；左翼DAL_7刚启动，空间待形成",
+   "gravity_hint": "DAL_32持球吸引HOU_2与HOU_7注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_20",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在顶弧持球，DAL_20上提作高位挡拆掩护，HOU_2换防跟进，HOU_7收缩内线准备协防，进攻尚未完成发起",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "掩护者已到位且持球人未突入，符合挡拆起手阶段特征",
+  "counterfactual": "若HOU_7提前挤过掩护，则可能迫使DAL_32急停跳投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

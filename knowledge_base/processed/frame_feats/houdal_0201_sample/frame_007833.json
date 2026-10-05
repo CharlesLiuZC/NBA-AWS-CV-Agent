@@ -1,0 +1,143 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007833.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:25",
+  "shot_clock": "17",
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 83，第4节 8:25，回合数 17；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球推进至右翼三分线外）",
+ "formation": "offense: motion；defense: man；进攻方多点无球跑动牵制，防守方一对一盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，贴身防守HOU_10，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区向罚球线移动，未接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在三秒区边缘，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左底角三分线外站位，举手要球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，中圈附近回撤，背对镜头"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，后场左侧快下跟进，未入半场"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，右底角蹲守，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），低位从罚球线向篮下切入"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1与高位HOU_28形成双空间点，右侧被压缩",
+   "gravity_hint": "HOU_10持球吸引DAL_13紧逼，但未引发协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_10在右翼面对DAL_13一对一单打，尚未出手，队友拉开空间等待突破或投篮选择",
+  "alternatives": [
+   {
+    "option": "传球给高位HOU_28做策应",
+    "probability": 0.3
+   },
+   {
+    "option": "突分至左底角HOU_1",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于开阔区域且防守者单人应对，无协防迹象，符合单打战术启动条件",
+  "counterfactual": "若DAL提前换防或收缩，HOU_10将被迫传球或急停跳投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009706.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:09",
+  "shot_clock": 22,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107，DAL 105，第4节剩余1:09，进攻时间22秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于右侧低位，面向篮筐，准备突破或分球）",
+ "formation": "offense: low_post_set；defense: drop + switch_heavy（HOU内线收缩，外线协防轮转明显）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32弗拉格，位于罚球线以下右侧油漆区，背身持球，左肩顶防HOU白17号伊森"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#17伊森，贴身防守DAL_32，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#13马绍尔，站右肘高位，观察持球人，准备接应"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白球衣#35（疑似斯玛特，号码模糊但位置与体型匹配），位于弧顶后撤，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#31（疑似博格丹诺维奇），站左翼三分线外，空位等待"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#7（杜兰特），位于右底角，背对篮筐，面向内线，疑似准备抢板"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣#2莱夫利，位于左肘低位，身体侧向，似为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU外线收缩导致弱侧空间大",
+   "gravity_hint": "DAL_32持球吸引HOU双人包夹倾向（伊森+35号逼近）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation_with_help_defense",
+  "key_players": [
+   "DAL_32",
+   "HOU_17",
+   "HOU_35"
+  ],
+  "space_creator": [
+   "DAL_31",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在右侧油漆区背身单打，HOU伊森主防+35号协防形成局部2v1，马绍尔高位策应，弱侧弗拉格与杜兰特空位待命",
+  "alternatives": [
+   {
+    "option": "DAL_32转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_32分球至右底角HOU_7（误判为DAL空位）",
+    "probability": 0.2
+   },
+   {
+    "option": "HOU提前包夹致失误",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于低位且时间充裕（22秒），防守方未完全包夹但已形成压迫，属典型阵地战单打起手",
+  "counterfactual": "若HOU_35不提前上抢而保持弧顶延误，则DAL_32可更从容转身或分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

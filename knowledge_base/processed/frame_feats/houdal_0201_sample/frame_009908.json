@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009908.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:22",
+  "shot_clock": "21",
+  "score": "HOU 37-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 39 - HOU 37，第二节剩余7:22，进攻时间21秒；回放横幅提及史密斯数据（非当前比分）"
+ },
+ "possession": "HOU（白球衣10号持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方多球员快速落位，无明显区域布防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯持球于右翼三分线外，面向篮筐，防守者稍退"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在高位协防，盯防HOU_10右侧路径"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京从左翼向罚球线内侧顺下，无人贴身"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在左翼回追，背对镜头"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森在弧顶空切至左侧45度"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔在左底角站位，面向内线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣未识别号码球员在右底角接应，手臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU_1与out_1形成双空间点",
+   "gravity_hint": "HOU_10持球吸引DAL_32协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球右翼发起快攻过渡，申京顺下、阿门空切，形成三威胁局面",
+  "alternatives": [
+   {
+    "option": "HOU_10突分给HOU_28内线",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10直接三分出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（21秒），持球人处于开放位置且队友已落位，属典型early transition决策点",
+  "counterfactual": "若DAL提前收缩，HOU_10可能提前分球至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

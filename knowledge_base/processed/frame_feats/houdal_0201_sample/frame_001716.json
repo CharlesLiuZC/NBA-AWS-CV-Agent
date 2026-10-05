@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001716.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:06",
+  "shot_clock": 4.5,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 22 - HOU 21，1st节 2:06，shot clock 4.5；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#15在篮下持球起跳上篮，进攻方向朝向左侧篮筐）",
+ "formation": "offense: low_post_set；defense: man with drop coverage on paint (DAL #13 and #10 near elbow, #3 near paint)",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）在篮下腾空上篮，右手持球，身体前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）左肘区起跳封盖，右臂伸展"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（身份不确定，疑似阿尔达马或考德威尔-马丁）在篮下卡位准备抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站在右侧三分线外观察"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左底角附近卡位"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（身份不确定，非已知名单，可能为替补）在左翼回撤"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（伊森？但HOU无#2；更可能为out_1误标，实际为HOU #17伊森穿#17，此处号码模糊→out_1）在后场持球推进，黄鞋显眼"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU #10无人紧逼",
+   "gravity_hint": "HOU #15吸引DAL #13与#3双人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_15",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU #15低位背身转面框强起上篮，DAL #13起跳封盖，#3内线协防护框",
+  "alternatives": [
+   {
+    "option": "pass_out_to_right_wing HOU_10 for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间尚余4.5秒，HOU选择低位终结而非传导，因防守收缩集中于篮下",
+  "counterfactual": "若HOU #15提前分球至右翼HOU #10，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

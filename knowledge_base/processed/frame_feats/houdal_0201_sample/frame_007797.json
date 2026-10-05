@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007797.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns / defense: man；HOU 三人前场站位呈 horn 形状（#10顶弧、#28低位、#1右侧翼），DAL 四人落位盯人，#0与#13分别对位#10与#1",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右翼三分线外持球，身体微侧向左，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，低位肘区左侧，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，右底角三分线内一步，面向球场中央"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂，紧贴 HOU_10 右侧，手臂张开施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，守 HOU_1 位置，身体前倾防突"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #8 泰特（误：实为 DAL 无 #8；应为 out_1），画面中该球员穿蓝深球衣、背号模糊，位于高位肘区，疑似 #25 P.J.华盛顿 或 #16 考德威尔-马丁，暂标 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码球员，位于罚球线内一步，面向持球人，双臂展开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，左翼三分线外回撤，未参与当前防守阵型"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_1 开阔，左翼 HOU 无人但距球远",
+   "gravity_hint": "HOU_10 持球吸引 DAL_0 与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10 在右翼持球，申京低位策应，阿门底角拉开空间，形成 Horns 定点进攻起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_10",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on HOU_10",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_28 位于低位且面向持球人，具备挡拆发起条件；但尚未接触，属预设站位阶段",
+  "counterfactual": "若 DAL 改为 zone_2_3，HOU_1 底角将成强弱侧转移关键接球点"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

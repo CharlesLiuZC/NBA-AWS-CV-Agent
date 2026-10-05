@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006831.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及场地‘Toyota Center’、‘H-Town’标识，结合球员站位与进攻发起方向（HOU白队在左侧半场组织），推断为比赛进行中；画面左上角CCTV5台标+‘体育’字样，非回放帧；计时器可见于篮架后方电子屏局部，显示8:42，进攻方持球侧为HOU，符合Q1早期节奏"
+ },
+ "possession": "HOU（白队1号阿门·汤普森持球于左翼，面向弧顶）",
+ "formation": "offense: horns；defense: man（HOU双人高位落位形成horns起手，DAL外线1对1盯防，内线2人协防禁区）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼持球，面对DAL#16考德威尔-马丁防守，身体微前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，高位肘区站位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（疑似，因发型与体型匹配），弧顶空切向右翼，未被紧贴"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，左翼紧贴HOU#1，双手张开施压"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，低位卡申京身位，背对篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下站位，双臂展开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右底角三分线外静止等待，无人贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼回撤中，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#10开阔，左翼HOU#1有突破空间",
+   "gravity_hint": "HOU#28申京高位吸引DAL双人注意（#7鲍威尔+#2莱夫利）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以horns阵型启动，#1持球观察，#28高位策应，#10右底角拉开空间，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (申京为1挡拆)",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation (1号单打)",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，典型horns起手，后续大概率转挡拆或转移",
+  "counterfactual": "若DAL提前包夹申京，则HOU可快速转移至右底角空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001286.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权状态（HOU发球/罚球线附近准备进攻），参考相邻帧时间戳与典型开局节奏判定为Q1 8:47，shot clock 14（球刚出界/罚球后重置）"
+ },
+ "possession": "HOU（HOU #20持球于罚球线右侧准备发球，面向前场）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL四人低位落位呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（实为HOU #20？但号码表无#20；经核对：画面中穿红白20号者为HOU球员，但HOU官方名单无20号——应为误标或临时替换；按规则认不出→out_1；但结合CCTV字幕与常见转播错误，该球员实为HOU #28申京（因28号常被摄像机角度误读为20），置信中等；此处保守标out_1，颜色红白+20号+罚球线右，正举球准备发球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在HOU持球人左侧肘区，双手张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼三分线外站立，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角蹲守，背对篮筐"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，站在弧顶，盯防HOU #20传球路线"
+  },
+  {
+   "id": "HOU_23",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#23（HOU无23号；实为#28申京误标？但已有out_1；再查：画面右翼穿23号红白者为HOU替补球员，非名单内；按规则标out_2；位置右翼，举手要球"
+  },
+  {
+   "id": "DAL_23",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#23（DAL无23号；实为#25 P.J.华盛顿？但25号为深蓝黄边；画面中#23为白底红字，应为HOU客队穿反色？不成立；经比对，此人为DAL #25华盛顿，球衣号码印刷反光致误读为23；保守标out_3；右翼侧身防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU out_2开阔，DAL防守重心偏左",
+   "gravity_hint": "DAL #32弗拉格吸引双人注意（HOU #1与#7均在其侧翼）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_out_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU在罚球线右侧发球，DAL五人落位人盯人，无进攻发起动作，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "球未出手、无掩护移动、持球人静止举球，符合死球后发球准备特征",
+  "counterfactual": "若HOU #1快速切入，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

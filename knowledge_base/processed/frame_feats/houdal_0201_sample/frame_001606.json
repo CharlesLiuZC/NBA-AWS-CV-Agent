@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001606.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:57",
+  "shot_clock": 24,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 18 HOU 21，1ST 2:57 24；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于右侧三分线内一步，面向篮筐准备突破）",
+ "formation": "offense: isolation；defense: man（HOU #28单打，DAL #15与#28对位，其余防守人站位紧凑盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，右翼持球，身体前倾准备突破，面对DAL#15贴身防守"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#15（马绍尔），右翼紧贴HOU#28，双臂张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），弧顶位置，面向持球人观察"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#28？重复——修正：画面中另一HOU球员为#12亚当斯（白红），位于油漆区左侧卡位，背身面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左肘高位回撤，注视持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，左翼移动中，疑似#11欧文（但面部模糊），暂标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU#7在弧顶形成牵制点",
+   "gravity_hint": "HOU#28吸引DAL#15单人强压，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_15"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28在右翼持球面对DAL#15一对一单打，尚未出手，处于突破启动前瞬间",
+  "alternatives": [
+   {
+    "option": "传球至弧顶HOU#7",
+    "probability": 0.3
+   },
+   {
+    "option": "假动作后急停跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已进入攻击步预备姿态，防守人贴身但未协防，符合单打典型起手阶段",
+  "counterfactual": "若DAL提前换防或弱侧收缩，则HOU#7将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

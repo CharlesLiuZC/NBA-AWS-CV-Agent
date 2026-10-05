@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004001.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:58",
+  "shot_clock": "unknown",
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 2:58；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于罚球线附近，面向篮筐，队友在弱侧落位，推进方向指向右侧）",
+ "formation": "offense: horns；defense: man；独行侠在弧顶双人高位站位（25号+0号），申京（28号）与贾巴里·史密斯（10号）在油漆区卡位，火箭外线球员收缩防突破",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，持球于右肘高位，面对HOU_28防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，正面贴防DAL_25，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于三分线顶弧，向左翼移动接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，背身卡DAL_21（未完全可见），位于左侧油漆区边缘"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在左翼45度三分线外，举手要球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似误标；实际为HOU替补球员，球衣白底红字20号），位于篮下右侧，面向进攻方"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣，号码模糊，位于右底角三分线外，手臂上举示意"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，DAL_32与out_1形成双侧牵制点",
+   "gravity_hint": "DAL_25吸走HOU_28一对一强防，未见协防包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "P.J.华盛顿在右肘高位持球单打申京，队友拉开空间，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_0 screening for DAL_25",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_0位于顶弧但未下掩护动作，DAL_25独立持球且无挡拆迹象，属典型单打起手",
+  "counterfactual": "若申京换防延误，DAL_25可突分至左翼弗拉格空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

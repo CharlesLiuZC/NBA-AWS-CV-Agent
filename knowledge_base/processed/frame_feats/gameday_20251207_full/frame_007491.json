@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007491.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "11:38",
+  "shot_clock": 16,
+  "score": "HOU 87-61 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 87（红底） vs DAL 61（蓝底），右下角横幅显示 'NY 146 @ NY 112' 为另一场回放信息，非本场；当前比赛为火箭 vs 独行侠"
+ },
+ "possession": "HOU（红衣球员#5持球于弧顶，面向篮筐，DAL #22紧贴防守）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（红衣#5在弧顶持球，两名红衣队友分别位于左右肘区形成horns站位；DAL防守人一对一盯防，#22贴身、#5（DAL）协防弱侧）",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特）持球于三分线弧顶，面对DAL #22防守，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#22（马绍尔）贴身防守HOU #5，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右肘高位，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#5（莱夫利）站左肘高位，面向篮筐，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼45度三分线外，举手要球姿态"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文）位于右翼，面向球场中央，处于回防位置"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）切入罚球线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#34阿尔达马）在后场左侧边线附近慢跑回防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU #7开阔，右翼DAL #11未贴身；油漆区HOU #10有短暂空隙",
+   "gravity_hint": "HOU #5持球吸引DAL #22+潜在协防者（#5 DAL），但尚未形成double",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_5",
+   "DAL_22"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_5"
+  ],
+  "actual_action": "HOU #5在弧顶持球面对DAL #22单防，HOU #7左翼空位等待传导，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU #28 screen for #5",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass左翼HOU #7三分出手",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，队友站位呈horns结构，防守为单人盯防，符合isolation起手阶段特征",
+  "counterfactual": "若DAL #5提前换防，则HOU #5可直接突分至左翼空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

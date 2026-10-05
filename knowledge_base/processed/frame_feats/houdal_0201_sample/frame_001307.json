@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001307.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15 - DAL 10，第一节 5:22，24秒进攻时间；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#32 弗拉格持球于弧顶，面向篮筐准备投射）",
+ "formation": "offense: horns；defense: man；独行侠在三分线外高位发起挡拆前站位，火箭四人收缩内线防突破与顺下",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，弧顶持球举臂投篮姿势，双脚开立，无明显防守贴身"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #5 范弗里特，左翼向底角移动，未参与当前防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，右肘低位贴身盯防 DAL #25，双臂张开",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，右肘低位被 HOU #17 紧逼，背身对抗"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（号码存疑，疑似 #20 非标准 roster；实际应为 #1 阿门·汤普森？但球衣清晰显示 20），右底角回撤，面向球场"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，已在三秒区接应，被 HOU #28 与另一白衫球员夹击"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，油漆区正面封堵 DAL #2，双臂高举"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，左底角空位站立，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角 out_1 与右翼 HOU_5 处开阔；油漆区拥挤",
+   "gravity_hint": "DAL_32 吸引 HOU 防守注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL #32 弗拉格弧顶干拔三分，HOU 防守未换防也未协防，属个人单打出手",
+  "alternatives": [
+   {
+    "option": "传给左底角空位队友",
+    "probability": 0.6
+   },
+   {
+    "option": "突分至油漆区莱夫利",
+    "probability": 0.3
+   }
+  ],
+  "why": "弗拉格处于开阔区域且防守者未贴身，选择直接出手符合其战术角色",
+  "counterfactual": "若 HOU 提前换防或弱侧协防，则此投篮将变为 contested_mid 或 forced drive"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

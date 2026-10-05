@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000298.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 24,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第一节 10:15，24 秒进攻时限；画面为实时比赛（非回放），CCTV5 直播标识与丰田中心场地标志佐证"
+ },
+ "possession": "HOU（#7 持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU #7 在弧顶持球，两名 DAL 防守者分别站位两侧，其余球员呈对称站位，属典型 Horns 起手阵型；防守方为人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特），位于三分线内一步顶弧位置，双手持球，身体微屈准备突破或投篮"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格），左翼45度位，侧身面向持球人，双臂张开施压"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #0（克里斯蒂），右翼45度位，面向篮筐，重心前倾似准备切入"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17（伊森），右底角三分线外，屈膝准备接应"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #7（鲍威尔），左肘高位，背身面对篮筐，疑似防低位接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森），篮下左侧油漆区，半蹲姿态面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），后场左侧底线附近弯腰喘息，疑似刚完成回防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU_17 与右翼 DAL_0 之间有开阔空间",
+   "gravity_hint": "HOU_7 吸引 DAL_32 与 DAL_0 注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7 在 Horns 阵型下持球观察，尚未发起挡拆或出手，防守方保持人盯人站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with screen from HOU_1 (paint)",
+    "probability": 0.4
+   },
+   {
+    "option": "drive to middle against single coverage",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人位于顶弧标准 Horns 起手位，两名低位队友（#1 和另一名未完全可见）呈对称站位，符合 Horns 定义；无明显掩护动作发生",
+  "counterfactual": "若 DAL 改为 zone_2_3，HOU_17 右底角将成强点空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

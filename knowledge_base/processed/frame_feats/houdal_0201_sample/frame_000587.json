@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000587.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:37",
+  "shot_clock": 15,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节剩余8:37，进攻时间15秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣21号持球推进至左翼三分线外，面向篮筐）",
+ "formation": "offense: horns / defense: man；独行侠21号与13号在弧顶形成双人高位站位，火箭1号与28号分别对位；防守方呈人盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左翼持球，身体微侧，右手控球，面对火箭#1防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，贴身防守DAL_21，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶空切向右侧肘区移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在右肘高位，背对篮筐，面向DAL_13方向"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#11欧文），右翼回撤至三分线内一步"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#10贾巴里·史密斯），位于油漆区左侧边缘"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL_13向右肘移动创造空间点",
+   "gravity_hint": "HOU_28在高位吸引潜在协防注意力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_21在左翼持球观察，HOU_1紧贴防守，DAL_13从顶弧向右肘空切，申京站高位准备接应或协防",
+  "alternatives": [
+   {
+    "option": "DAL_21突分至右翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_21中距离跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（15秒），阵型为典型horns站位，持球人未受强压迫，优先选择阅读防守后决策",
+  "counterfactual": "若HOU_28提前下顺，则DAL_13可反跑底角形成三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

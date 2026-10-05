@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007967.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:18",
+  "shot_clock": 11,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:18，进攻时间11秒；回放横幅‘独行侠—火箭’为赛事标题，非当前比分"
+ },
+ "possession": "DAL（蓝衣16号持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（DAL双后卫在弧顶形成Horns站位，HOU外线2-3人贴身盯防，13号与00号协防轮转）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼持球，身体微侧向内线，无明显防守压迫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，高位肘区蹲守，左臂前伸干扰DAL16号视线"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，弧顶空切至罚球线，未被紧贴"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28申京，篮下卡位，背对镜头，双手张开准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼45度接应位，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，低位肘区做无球掩护姿态，面向右侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，后场中线附近回追，背影可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU收缩内线留出三分线外空间",
+   "gravity_hint": "HOU_7杜兰特高位站位吸走两名DAL球员注意（00号与13号均朝其方向移动）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_00",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 16号在右翼持球，HOU 7号高位协防，00号与13号分别占据弧顶与左翼形成Horns结构，等待突破或转移",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_13 screening for DAL_16",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on DAL_16",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未启动挡拆动作，队友站位呈静态Horns而非动态掩护序列",
+  "counterfactual": "若HOU 10号提前上提延误，则DAL 16号可能直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

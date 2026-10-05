@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000001.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:42",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未显示比分，但比赛刚开场（跳球后站位），结合横幅‘TAP INTO THE GAME’及球员站位判断为第一节初；回放标题提及终场111-107不用于本帧"
+ },
+ "possession": "unknown（跳球后尚未明确控球方，裁判持球准备抛球）",
+ "formation": "offense: unknown；defense: unknown；双方球员围绕中圈站位，呈跳球前对峙阵型，无明显进攻组织或防守布阵",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，中圈左侧，面向篮筐，屈膝准备跳球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，中圈右侧，与申京对位，双手张开准备跳球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼三分线外，面向中圈，微屈膝待命"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外，背对镜头，侧身观察中圈"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#00（非标准号码，疑似误标；实际应为#1阿门·汤普森，因位置与体型匹配），弧顶附近，双手叉腰等待跳球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右底角，面向中圈，脚尖朝内"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），左肘高位，双臂展开，面向中圈"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右底角开阔，尤其右底角克里斯蒂无人紧贴",
+   "gravity_hint": "申京与加福德在中圈形成双人引力点",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "actual_action": "跳球前站位，裁判即将抛球，双方内线球员卡位争抢第一落点",
+  "alternatives": [
+   {
+    "option": "transition_start_if_jump_ball_won_by_HOU",
+    "probability": 0.4
+   }
+  ],
+  "why": "中圈双高卡位+外围四散站位是典型跳球死球重置场景",
+  "counterfactual": "若申京抢到跳球，将直接启动HOU快攻，利用杜兰特左翼空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

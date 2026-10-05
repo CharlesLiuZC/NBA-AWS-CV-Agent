@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003169.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:17",
+  "shot_clock": 16,
+  "score": "HOU 37-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 39 - HOU 37，第二节 7:17，进攻时间 16 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于罚球线附近，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（DAL 25号与9号在高位形成双人掩护站位，HOU 4号裁判居中，HOU 1号、17号、10号分别盯防；防守方呈人盯人阵型，无明显换防或联防迹象）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，持球于右侧高位肘区，面对HOU 4号裁判前方的防守者（白球衣28号申京），身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京，正面贴防DAL 25号，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣9号（非标准号码表内，疑似马绍尔穿13号但画面显示9号，置信度低→out_1），站在弧顶为25号做高位掩护，背对篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，位于右侧45度三分线外，面向篮下观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，位于左侧45度，双手叉腰回撤至三分线内一步"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣3号（非标准表内，疑似鲍威尔穿7号但画面显示3号→out_2），站左底角三分线外，未被紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，位于油漆区左侧，背身顶防潜在抢板者"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 1号开阔，左底角DAL 3号空位；高位拥挤",
+   "gravity_hint": "DAL 25号吸引HOU 28号+潜在协防（HOU 10号已内收）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 25号持球于高位，9号做掩护，28号紧贴防突破，进攻尚未发起，处于挡拆起手阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球者面对防守者+掩护者静止，符合挡拆战术初始构型",
+  "counterfactual": "若9号提前顺下而非站定，则更倾向标准挡拆；当前掩护未完成移动，属半挡拆状态"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

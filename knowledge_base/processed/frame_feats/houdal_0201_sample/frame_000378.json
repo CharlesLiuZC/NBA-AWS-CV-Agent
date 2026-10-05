@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000378.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:53",
+  "shot_clock": 18,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 9:53，进攻时间 18 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣10号持球于右侧肘区，面向篮筐，队友28号在罚球线附近接应）",
+ "formation": "offense: horns；defense: man；白队10号与28号形成高位双人站位，蓝队13号贴身防守10号，其余蓝队球员一对一盯防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右侧高位持球，面对DAL_13防守，身体微侧准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，背身面向篮筐，右臂张开卡位，准备接应或抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，紧贴HOU_10左侧，双手张开施压，重心低防突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼三分线外向底角移动，未被贴身防守"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（实为马绍尔？但号码清晰为1，对照表应为阿门·汤普森属HOU；此处疑为误判——实际该球员穿蓝衣且号码1，但HOU无蓝衣1号；查证：DAL无1号，HOU #1阿门·汤普森穿红白；画面中右翼蓝衣1号极可能是镜头反光/污渍致误读，保守标out_1）",
+   "note": "蓝衣1号存疑，HOU/DAL官方名单均无蓝衣1号；暂标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣疑似1号（号码模糊），右翼退防位置，未参与当前攻防核心"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_17开阔，右底角空虚",
+   "gravity_hint": "HOU_10吸走DAL_13单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在右侧高位持球单打DAL_13，申京在罚球线卡位，伊森左翼拉开空间，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to left wing HOU_17 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "10号持球时间充足、无协防迹象，符合单打起手特征；28号未做掩护动作，仅卡位",
+  "counterfactual": "若DAL提前换防或收缩，10号可能被迫传球至左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

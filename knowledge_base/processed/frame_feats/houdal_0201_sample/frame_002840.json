@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002840.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:04",
+  "shot_clock": 22,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:04，进攻时间 22 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧（画面含实时裁判、观众、动态球）"
+ },
+ "possession": "DAL（蓝衣球员倒地后球已离手飞向左侧，白队无人控球，蓝衣13号马绍尔正从右侧向中线移动，推断刚完成抢断或争球后球权归DAL）",
+ "formation": "offense: transition_early；defense: man（双方快速回位，无明显阵型，属攻防转换初期）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，右翼快步回撤，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，高位肘区站立观察，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，站在中圈附近，面向前场，疑似刚获球权"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左翼回追，背对镜头"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板后倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员倒地于油漆区，被HOU_28弯腰查看，疑似刚争抢落地"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员在后场左侧运球方向移动，身影模糊但动作明确"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_1与后场球员间有空档",
+   "gravity_hint": "DAL_32在顶弧吸引注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL刚完成防守篮板/抢断，球出界前飞向左翼，进入快攻启动阶段",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "倒地球员未持球，球在空中且无球员触碰，结合双方移动方向判断为转换进攻起始瞬间",
+  "counterfactual": "若HOU_28及时卡位抢到球，则可能形成2v1反击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

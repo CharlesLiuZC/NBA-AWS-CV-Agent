@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003461.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 43-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 43 - DAL 41，第二节剩余5:30，进攻时间24秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员背对镜头持球/准备发球，面向篮筐方向，右侧手臂伸展，疑似控球后卫在前场组织）",
+ "formation": "offense: horns；defense: man（前景HOU球员背身站位，后景DAL球员正面盯防，两人间距约1.5米，无协防迹象，属标准人盯人开局阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背影，卷发浓密，球衣后背可见红色'7'字样（高置信），位于弧顶偏右位置"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣+白色头带+胡须，正面模糊但面部特征匹配DAL #32弗拉格，位于HOU_7左前方肘区高位，双臂张开防守姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣侧影，仅见左肩与部分背部，位于画面左侧翼位，未见号码"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣右臂入镜，位于画面右侧边缘，仅见手臂与肩部，未见号码"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣后脑勺局部，位于画面最左下角，仅见发际线与球衣领口"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU out_2 无人紧贴；左翼HOU out_1 有DAL球员潜在协防压力|unknown",
+   "gravity_hint": "HOU_7 吸引DAL_32 单人紧逼，未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7 在弧顶持球，DAL_32 高位单防，其余球员尚未落位，属战术启动初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7 位置与姿态符合horns起手式，无掩护者入镜，暂无挡拆动作",
+  "counterfactual": "若右翼out_2外弹接应，则可能转为wide-open three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

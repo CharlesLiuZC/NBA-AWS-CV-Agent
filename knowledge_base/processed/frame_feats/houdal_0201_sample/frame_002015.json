@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002015.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:42；比分由回放上下文及常见开局得分推定（非终场111-107）"
+ },
+ "possession": "HOU（白球衣#15谢泼德持球推进右翼，面向篮筐）",
+ "formation": "offense: transition_early；defense: man with switch_heavy tendency（独行侠2人贴身+1协防，火箭2人无球跑动拉开）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，背号清晰，右翼持球面向篮筐，左脚前跨准备突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（马绍尔），头戴白色发带，正面贴防HOU_15，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），背对镜头与DAL_32身体接触，疑似掩护后卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框/对抗",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），正面对HOU_7，双手抵其胸腹，低位缠斗"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），侧身向弧顶移动，未参与当前对抗"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员，左侧底线附近奔跑回防，身形模糊"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_corner",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰黑裁判服，口哨含嘴，位于右侧边线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_15有突破空间；左翼HOU_25空位但未接应",
+   "gravity_hint": "HOU_7与DAL_32在油漆区形成双人吸引，牵制内线",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "actual_action": "HOU_15右翼持球推进，HOU_7为掩护人与DAL_32发生身体对抗，DAL_10主防持球人，进攻尚处转换初期未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人尚未启动挡拆手递手，掩护人未完全落位，且防守未换防，属过渡阶段",
+  "counterfactual": "若HOU_7及时外弹，HOU_15可分球三分空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

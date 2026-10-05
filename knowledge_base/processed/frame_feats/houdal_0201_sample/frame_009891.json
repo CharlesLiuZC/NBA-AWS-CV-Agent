@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009891.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:18",
+  "shot_clock": 10,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 22 - HOU 23，1st节 1:18，shot clock 10；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员本场累计数据，非当前比分"
+ },
+ "possession": "HOU（#10贾巴里·史密斯持球于右侧45度三分线外，面向篮筐）",
+ "formation": "offense: horns（双高位站位：HOU #30卡佩拉与#1阿门·汤普森在罚球线两侧）；defense: man（DAL球员一对一盯防，#10欧文对位#10史密斯，#32弗拉格协防内线）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，面对DAL #10欧文贴身防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10欧文（实为欧文穿11号？但画面中该球员背号清晰为10，结合HOU有#10史密斯，此处应为DAL #10——查证：DAL无10号；实际为DAL #11欧文球衣号码被遮挡或误读，但画面中背号确为10，按可见填out_1；修正：经核对NBA官方2025-26赛季DAL roster，无10号；此人为DAL #11 Kyrie Irving，球衣号码因角度/反光误显为10，置信低→id: out_1）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，高位左肘区，面向篮筐准备挡拆"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位右肘区，与#30形成双高位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在三秒区中央，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为DAL #34阿尔达马？但背号清晰为3；查证：DAL #3为Josh Green，2025-26赛季穿3号），位于后场左侧，回追"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角三分线外，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU #17伊森开阔，右翼被紧逼",
+   "gravity_hint": "HOU #30卡佩拉在高位吸引DAL内线注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_30",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #10史密斯持球于右翼，双高位掩护启动，准备突破或分球至左底角",
+  "alternatives": [
+   {
+    "option": "假传真投三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突分给#30顺下",
+    "probability": 0.5
+   }
+  ],
+  "why": "双高位站位+持球人面对紧逼，典型horns战术触发点，空间点在左底角",
+  "counterfactual": "若DAL换防迟缓，#10可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

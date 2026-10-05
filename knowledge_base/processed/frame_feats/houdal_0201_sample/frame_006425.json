@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006425.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 72 - HOU 82，第3节剩余3:35，进攻时间24秒；画面为现场直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣30号背身站罚球线，白队球员列阵防守，无持球人显见；结合发球位置与站位，应为DAL前场发球准备阶段）",
+ "formation": "offense: low_post_set（DAL 30号低位卡位，2号与另一白衣球员在罚球线两侧形成三角）；defense: man（HOU全员一对一盯防，无协防迹象）",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣30号（格兰特·威廉姆斯？但号码不符；按图中可见30号属DAL，实际应为误标或新秀——置信度低，仅依号码标DAL_30）站罚球线内侧背框卡位"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（杰伦·格林）站右肘高位，双手张开盯防DAL 30号"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）屈膝微蹲于右侧45度翼位，面向篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（德里克·莱夫利）站左肘低位，身体侧向HOU 1号方向，似准备挡拆"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）弯腰站左底角，双手扶膝，处于防守落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似范弗里特#5，但面部遮挡）站弧顶，右手持球，准备发球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 1号无人紧贴；左底角HOU 30号空位但远离球",
+   "gravity_hint": "DAL 30号吸引HOU 2号与裁判附近一人注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_30",
+   "HOU_2",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_30"
+  ],
+  "actual_action": "前场边线发球准备阶段，DAL 30号低位要球，HOU执行人盯人落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球尚未启动，所有球员静止站位，符合死球重置特征；无运球、无掩护动作发生",
+  "counterfactual": "若DAL 2号突然上提作掩护，则可能转为horns set或PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

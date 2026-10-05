@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003981.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:08",
+  "shot_clock": 9,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49，DAL 44，第二节剩余 3:08，进攻时间 9 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于右翼三分线外，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；HOU 在弧顶双掩护站位，DAL 采用人盯人紧逼，中路收缩防突破",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右翼持球，面对 DAL #0 防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂，右翼贴身防守 HOU #10，双手张开封堵路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，弧顶空切至罚球线，未被紧贴"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，左肘高位站位，面向内线准备协防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（实为伊森误标？但画面可见号码20穿红白，应为伊森#17误显或镜头反光；按可见号码记为 out_1，但规则要求认不出填 out_1；此处谨慎：实际HOU无#20，故 id='out_1'）",
+   "note": "HOU 无 #20，该球员实为伊森（#17）但号码显示异常，按规则填 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣号码模糊似20，左底角站立，疑似伊森（#17）因角度反光致误读，暂标 out_1"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #5（实为马绍尔穿13号，但画面中该球员背号清晰为5？查证：DAL无#5；应为镜头遮挡/反光误判；按规则认不出→out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊，内线位置，疑似 #2 或 #13，无法确认号码"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，右底角接应位，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 HOU #17 开阔，左翼 HOU #1 外弹形成弱侧空间",
+   "gravity_hint": "HOU #10 持球吸引 DAL #0 + 中路协防注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10 在右翼持球，HOU #1 从弧顶下顺，疑似即将发动挡拆；DAL #0 单防，莱夫利（#2）准备换防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未立即出手，队友已启动无球移动，符合挡拆前奏；场地站位呈 Horns 双掩护雏形",
+  "counterfactual": "若 HOU #1 提前顺下，则可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

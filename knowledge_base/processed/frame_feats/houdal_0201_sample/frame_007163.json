@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007163.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:50",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 82 - HOU 87，第4节 11:50，进攻时间14秒；回放横幅提及终场 HOU 111-107 DAL，但本帧以实时记分牌为准"
+ },
+ "possession": "HOU（白球衣球员#15谢泼德持球于左翼推进）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德，左翼持球，面向中路，未被紧逼"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防+盯人",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，左肘高位侧身盯防HOU_15",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（非标准号码表，疑似误标或替补；位置右底角，空位站位）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，弧顶位置，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，已在油漆区接应，被DAL_2与DAL_6（疑似#2莱夫利）双人包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，篮下协防贾巴里·史密斯"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但HOU无7号；更可能为#7申京误认；实际应为#7申京？但HOU申京为#28；此处号码存疑→按可见置信：白球衣背号7，位于后场左侧，退防中）"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_20开阔，左翼HOU_15有空间启动",
+   "gravity_hint": "HOU_10在篮下吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion_offense",
+  "key_players": [
+   "HOU_15",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_15左翼持球观察，HOU_10顺下吸引双人包夹，HOU_20空切右底角形成三分机会",
+  "alternatives": [
+   {
+    "option": "HOU_15突分至HOU_10强打",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_15直接三分出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（14秒），HOU采用多点牵制战术，篮下引力强致外线空位",
+  "counterfactual": "若DAL提前换防，则HOU_20将被补防，三分机会消失"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

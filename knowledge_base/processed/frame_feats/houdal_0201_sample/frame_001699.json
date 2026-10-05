@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001699.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:14",
+  "shot_clock": 13,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余2:14，进攻时间13秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#2持球推进至右翼，面向篮筐，队友在弧顶与左翼接应）",
+ "formation": "offense: motion；defense: man（HOU球员#2右翼持球，#10左底角站位，#16中路跟进；DAL #16、#2、#7三人分别盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#2（谢泼德），右翼持球，身体微侧，面对DAL#16防守，未被紧逼"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），右翼贴身但非紧逼防守HOU#2"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯），左底角站定，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），高位肘区向右翼移动，准备补位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），弧顶空切路线待命，未被盯死"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），内线站位，背对镜头，疑似卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣（号码模糊），左翼回撤，疑似#17伊森或#8泰特"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#10与弧顶HOU#1形成双空间点，右翼持球人开阔",
+   "gravity_hint": "无明显引力点；DAL防守分布均匀，未双人包夹任何球员",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_2",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU#2右翼持球观察，HOU#10左底角牵制，HOU#1弧顶策应，DAL执行人盯人未换防，属阵地战初期传导阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护发起迹象，持球人未启动突破，队友站位分散呈流动阵型，符合motion特征",
+  "counterfactual": "若HOU#1下顺，则可能转为low_post_set或handoff"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

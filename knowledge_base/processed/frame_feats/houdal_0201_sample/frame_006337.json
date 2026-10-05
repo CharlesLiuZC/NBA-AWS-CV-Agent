@@ -1,0 +1,121 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006337.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:55",
+  "shot_clock": 7,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:55，进攻时间7秒；画面为实时比赛非回放（CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "HOU（白球衣球员#28申京在篮下持球，队友#2在底角，进攻方向朝右翼）",
+ "formation": "offense: low_post_set（申京低位背身接球，两名DAL防守者包夹）；defense: switch_heavy（DAL 32号与28号形成换防协作，2号退至三分线外协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色短裤+红色上衣），背身持球于罚球线内一步，被DAL 32号与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（深蓝上衣+浅灰短裤），正面贴身顶防申京，左臂张开干扰"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（白色短裤+红色上衣），位于右侧底角三分线外，无球等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（深蓝上衣+浅灰短裤），站在右侧45度三分线附近，面向篮筐观察"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（白色短裤+红色上衣），位于左肘高位，向篮下切入"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（深蓝上衣+浅灰短裤），站在弧顶，身体侧对申京方向似作掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #2开阔，但未被传球；左侧肘区有空当但无接应点",
+   "gravity_hint": "HOU #28申京吸走两人防守（DAL 32+另一蓝衣）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后背身强打，DAL双人包夹形成对抗，尚未出手",
+  "alternatives": [
+   {
+    "option": "申京转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "分球右底角HOU #2",
+    "probability": 0.35
+   },
+   {
+    "option": "强行上篮被封盖",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京已深入油漆区且有双人贴防，符合低位挡拆终结阶段特征；队友站位呈典型PnR后续空间分布",
+  "counterfactual": "若申京提前分球给右底角#2，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007085.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "27.4",
+  "shot_clock": 22,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余27.4秒，进攻时间22秒；画面右上角横幅为'NBA常规赛 独行侠—火箭 直播'，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#31持球推进至前场弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#31与#9），火箭三人低位协防，申京#28在罚球线附近准备协防",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站立，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，罚球线右侧高位，双臂张开盯防DAL#9"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，弧顶持球，面对HOU#28与#10夹击前的短暂空档"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#9（非标准号码表内，疑似马绍尔13号误标或临时换号；按画面编号记为#9），左肘区为#31做无球掩护"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，篮下卡位，背对镜头，准备防突破"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，右翼三分线外移动，疑似#0克里斯蒂"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU#10与#28之间有中距离空隙",
+   "gravity_hint": "HOU#28申京吸引两人注意（DAL#9掩护+自身站位），形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#31在弧顶持球，DAL#9从左肘上提做掩护，HOU#28被迫换防，HOU#10收缩协防，右翼出现空位机会",
+  "alternatives": [
+   {
+    "option": "DAL_31突分右翼空位",
+    "probability": 0.6
+   },
+   {
+    "option": "DAL_31急停中投",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型下高位双人站位+掩护触发防守轮转，右翼空间被释放",
+  "counterfactual": "若HOU#10不收缩，则右翼空位更大，但可能放空篮下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

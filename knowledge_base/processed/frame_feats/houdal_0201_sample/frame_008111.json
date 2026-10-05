@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008111.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 85 - HOU 95，第4节剩余7:02，进攻时间24秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#0持球于弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（三名DAL球员在罚球线附近形成低位协防阵型，HOU双侧翼站位拉开）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂），弧顶持球，身体微屈准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左肘高位贴身盯防HOU_0"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁），右翼站立，手搭HOU_1肩部似沟通防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼接应位，面向持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂？冲突：HOU已有#0；实为DAL #0 应为克里斯蒂，但HOU#0已占；此处疑为DAL #13马绍尔误标，因画面中该位置穿蓝深#13者更符合——但按规则认不出则out_1；保守填out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣未清号码，位于油漆区左侧，弯腰准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左底角站位，背对镜头"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），左翼回撤，双手张开"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左底角HOU_28形成两侧开阔空间",
+   "gravity_hint": "HOU_0持球吸引DAL_32+内线协防两人，形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_0",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "HOU_0在horn位置持球观察，DAL三人收缩内线，HOU两侧翼空位待命，属典型半场阵地战起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for HOU_0",
+    "probability": 0.4
+   }
+  ],
+  "why": "罚球线两侧各站一人（horns），持球人弧顶，防守人贴身但无夹击，符合horns战术初始构型",
+  "counterfactual": "若DAL采用2-3联防，则HOU外线空间将被压缩，需快速转移球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

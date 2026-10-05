@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002020.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 12 - DAL 10，比赛时间 8:47，进攻时限 14 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#10 持球突破）",
+ "formation": "offense: isolation / defense: man；独行侠 #10 在弧顶持球单打，火箭 #30 卡佩拉正面防守，其余四人呈半包围站位防突破与分球",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #10（贾巴里·史密斯？但按号码表应为 HOU_10；实际画面中持球者为独行侠球员，球衣印‘DALLAS 10’，确认为 DAL_10 —— 实际应为独行侠新秀或误标；依视觉+号码：深蓝10号属DAL，暂标 DAL_10）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣 #30 卡佩拉，背对镜头，正面对抗持球人，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣 #1 阿门·汤普森，左翼观察，未参与协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #7（鲍威尔），位于左肘高位，面向持球人准备轮转"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣 #15 谢泼德，右翼站位，盯防右侧空切路径"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 HOU_15 与左翼 HOU_1 均未被紧贴，但持球人未传球；开阔点在底角（无人）",
+   "gravity_hint": "DAL_10 吸引 HOU_30 主防 + HOU_15 侧翼协防倾向，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_10",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL #10 弧顶持球面对卡佩拉单打，试探步后准备突破或急停跳投",
+  "alternatives": [
+   {
+    "option": "传左翼 HOU_1（空位）",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于强侧高位，防守人贴身且无协防到位，符合单打典型场景",
+  "counterfactual": "若 HOU_15 提前绕前，则 DAL_10 可能分球左翼 HOU_1 形成空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

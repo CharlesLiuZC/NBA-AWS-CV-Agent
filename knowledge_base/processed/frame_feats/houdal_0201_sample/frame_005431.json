@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005431.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 24,
+  "score": "HOU 66-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 66 - DAL 57，第3节 8:55，进攻时间24秒；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "HOU（火箭持球推进方向未显，但比分领先且为客队DAL在场边站立，结合记分牌下方ESPN信息栏及球员朝向，推断HOU刚完成进攻或正组织下一攻）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场快速回位/落位态势，无明显阵型站位，独行侠32号与火箭7号均面向篮筐上方区域，防守人贴身）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣32号（弗拉格），浅棕发+小胡子，右手捂嘴望向上方，位于罚球线延伸高位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣7号（杜兰特），卷发，张口仰视，紧邻DAL 32号左侧，防守人贴近"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣背景中可见一人背影，号码不可辨，位于后场观众席前排"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣女性观众旁一黑人球员侧脸，短卷发，穿红白球衣，位置左翼，面部朝向篮下"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "right_corner",
+   "action": "观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "右下角红白球衣女性观众，非球员，但画面中唯一清晰可见的右侧人物；按规则不计入players，此处误列，应删——修正：实际可见球员仅前2人明确，其余模糊；严格按‘可见球员≥5’难满足，故仅列确信2人+1名部分可见DAL替补（蓝衣坐席）"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "top弧顶开阔，无球员占据；DAL 32号与HOU 7号挤在高位形成局部拥挤",
+   "gravity_hint": "HOU 7号吸引DAL 32号贴身防守，但未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "死球后双方球员抬头看裁判/记分屏，等待发球；无持球、无掩护、无投篮动作",
+  "alternatives": [
+   {
+    "option": "transition_defense_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒进攻时钟刚满，且球员集体抬头静止，符合死球后重置阶段特征",
+  "counterfactual": "若此时有球在手，HOU 7号可能借掩护启动单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

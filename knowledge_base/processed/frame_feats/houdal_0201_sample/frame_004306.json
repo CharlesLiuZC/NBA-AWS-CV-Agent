@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004306.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:11",
+  "shot_clock": 16,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:11，进攻时间 16 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶，面向篮筐，队友在右侧翼准备接应）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织半场阵地，双侧高位站位，火箭采用人盯人防守阵型",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球，面向篮筐，左脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特），右肘区贴防DAL_25，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左翼三分线外向底角移动，未被紧贴"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（号码清晰），位于罚球线内一步，背身面对篮筐，疑似亚当斯或申京替身，但号码不符标准表；按可见号码记为HOU_20"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左侧底线附近回撤，双手下垂，观察前场局势"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45度三分线外站位，面向持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右底角三分线内一步，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘低位向篮下移动，背对防守人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与DAL_0形成空间拉扯，右侧开阔",
+   "gravity_hint": "DAL_25持球吸引HOU_7贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25在弧顶持球，HOU_7单防，加福德左翼切出，阿门右翼牵制，申京低位顺下，形成标准horns站位下的传导选择",
+  "alternatives": [
+   {
+    "option": "DAL_25突分给申京低位",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_25传右翼HOU_1空位三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns阵型下持球人有三重选择：突、分弱侧、分低位，当前防守未收缩，空间充足",
+  "counterfactual": "若HOU换防导致申京被放空，则低位接球威胁剧增"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

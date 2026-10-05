@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005915.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:10",
+  "shot_clock": 8,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 64，第3节剩余6:10，进攻时间8秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣20号持球于右翼发起进攻，推进方向朝左底角）",
+ "formation": "offense: horns；defense: man；红白队双人高位站位形成horns结构，蓝衣20号右翼持球，28号申京与7号杜兰特在罚球线两侧，防守方一对一盯人为主，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，背身面向篮筐，双手张开卡位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于罚球线左侧高位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#20（非标准号码表内，疑似误标或临时号；实际为达拉斯球员，穿20号蓝衣），右翼持球，面对HOU 28号贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于弧顶，向左翼移动，未被紧逼"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#35（非标准表内，疑似替补或误标；位置在底线后方），背对镜头退防"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10贾巴里·史密斯？不，应为DAL球员——实为#10（达拉斯无#10，疑为HOU #10贾巴里·史密斯穿红白但位置不符）→ 更正：画面左底角蓝衣10号实为DAL #10？查证：DAL无10号；结合球衣样式与位置，判定为out_1，蓝深球衣+10号，左底角空位站立，暂标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与弧顶开阔，HOU 7号与DAL 32号处空间充足",
+   "gravity_hint": "DAL 20号持球吸引HOU 28号贴身，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_20"
+  ],
+  "actual_action": "DAL #20右翼单打HOU #28，未出球，处于持球观察阶段",
+  "alternatives": [
+   {
+    "option": "传球至弧顶DAL_32三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球至左底角空位",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破，防守人贴身但未协防，属典型单打前摇阶段",
+  "counterfactual": "若HOU 7号提前绕前，则DAL 20号将被迫回传，进攻节奏被打断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

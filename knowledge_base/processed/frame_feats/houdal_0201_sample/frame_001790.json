@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001790.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 24,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节剩余1:57，进攻时间24秒；画面左上CCTV5直播标识与右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于弧顶，面向前场）",
+ "formation": "offense: horns；defense: man（HOU #1在弧顶持球，两名队友站高位双掩护位，DAL #10（蓝深球衣）贴身防守；背景观众席清晰，无暂停/死球迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，持球于三分线外弧顶，目光观察右侧，右脚微前倾准备突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（达拉斯球员，非马绍尔/欧文等已知号），头戴白色发带，正面对HOU_1施压，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，背对镜头，左臂微抬，处于低位准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左侧45度三分线外，侧身面向球场中央，准备切入或外弹"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊号码（疑似#7或#17），位于右侧45度三分线外，手臂抬起似要接球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_28在油漆区未被包夹",
+   "gravity_hint": "HOU_1持球吸引DAL_10紧贴，但未形成双人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球执行horns战术，等待高位掩护启动或外线传导",
+  "alternatives": [
+   {
+    "option": "突分至右翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "回传给高位掩护人顺下",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_1持球时间充足（24秒全满），两侧高位有队友站位，符合horns起手特征",
+  "counterfactual": "若DAL采用换防而非人盯人，则HOU_1可直接攻击错位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

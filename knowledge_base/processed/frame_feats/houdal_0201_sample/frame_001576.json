@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001576.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:12",
+  "shot_clock": 20,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，1st节 3:12，shot clock 20；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣10号持球于弧顶，面向右侧进攻方向）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (HOU #17 and #7 near elbow, DAL #21 and #25 engaged in screen/roll)",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但HOU有#10，此处应为DAL球员；实际画面中该球员穿蓝深10号，结合号码表DAL无10号，疑为误标或新秀——按规则认不出填out_1；但画面清晰可见蓝衣10号持球，暂标DAL_out_1）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站位右肘高位，盯防DAL掩护人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），左肘低位，面向篮下准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），在罚球线内侧接掩护后切入，被HOU #28与#17夹击"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），中锋位蹲守篮下，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），左翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），位于己方半场底线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU #1未入镜但右翼无人；左翼DAL #21空位但未被传",
+   "gravity_hint": "HOU #28在篮下吸走两人（#25与#17），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_out_1",
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 10号持球发起挡拆，25号上提掩护后顺下，HOU 28号沉退+17号协防形成双人包夹，10号暂未出球",
+  "alternatives": [
+   {
+    "option": "10号外弹三分",
+    "probability": 0.3
+   },
+   {
+    "option": "10号分球左翼21号空位",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护已成形，顺下受阻，持球人视野开阔且左翼有空位，战术意图倾向分球或再调",
+  "counterfactual": "若HOU 17号不协防而换防，则25号将获得空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

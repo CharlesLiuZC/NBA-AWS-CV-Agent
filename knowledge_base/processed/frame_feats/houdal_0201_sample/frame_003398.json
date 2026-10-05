@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003398.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:30，24秒进攻时钟；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白1号阿门·汤普森持球/发球姿态，面向右翼队友）",
+ "formation": "offense: horns / defense: man；白1号在弧顶准备发球，蓝1号（P.J.华盛顿？）正面贴防，另一蓝衣球员侧翼协防，观众席前排有工作人员弯腰动作干扰视线",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，卷发，白色主调+红色数字1，位于弧顶，双手前伸似准备传球或运球启动"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#1（背号清晰），应为P.J.华盛顿（实际穿13号？但画面背号为1，存疑；按可见号码标DAL_1），正面对HOU_1施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊侧影，黑衣外套+灰内衬，左翼弯腰前倾，疑似替补席人员误入镜头，非场上球员（但占据画面显著位置，暂标out_1）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣右侧背影，仅见肩部与部分后颈，无法辨识号码，位置在HOU_1右前方"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但火箭无7号杜兰特；实为申京？申京是28号；此处应为误认——火箭当前无7号主力；结合号码表，HOU #7不存在，故更可能为out_1误标；重新判：左侧观众席前穿黑衣戴眼镜者非球员；真正可见球员仅HOU_1、DAL_1、及右后方一名HOU深色短袖球员，但号码不可见）"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1右侧无紧逼球员",
+   "gravity_hint": "HOU_1吸引双人注意（DAL_1正面+右后方一人伸手）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "比赛暂停后HOU_1在中线附近准备发球，DAL_1贴身防守，尚未形成进攻发起",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒完整，无运球动作，球员站位静态，符合死球后发球阶段特征",
+  "counterfactual": "若HOU_1选择快速传右翼，则可能触发early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

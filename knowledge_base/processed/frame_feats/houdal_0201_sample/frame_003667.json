@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003667.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46，DAL 41，第二节剩余 4:32，进攻时间 24 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（20号球员背身站罚球线附近准备发球，队友列阵前场）",
+ "formation": "offense: low_post_set（HOU 20号在罚球线发球，1号、17号、28号等站高位与底角）；defense: man（DAL球员一对一盯防，32号弗拉格对位1号汤普森）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，背对镜头站左肘区，双手叉腰待命"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左翼站立，面向篮筐，右臂微抬"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似临时替换或误标；实际应为申京#28？但球衣清晰显示20），背对篮筐站罚球线，双手持球准备发球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，正对HOU_1，双臂张开防守姿态"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，站在三秒区边缘，侧身观察"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右底角弯腰准备接应，球衣号码清晰"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，右翼站立，面向发球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_28开阔，左翼HOU_17有空当",
+   "gravity_hint": "HOU_20发球吸引DAL内线收缩，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_20",
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU 20号在罚球线发球，双方完成死球重置站位，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "low_post_entry",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球人位于罚球线，队友呈高低位分布，符合死球后战术布置起始态",
+  "counterfactual": "若HOU_20直接传右底角HOU_28，则可能触发空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

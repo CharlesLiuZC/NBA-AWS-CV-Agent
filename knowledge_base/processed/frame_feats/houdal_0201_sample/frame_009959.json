@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009959.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:59",
+  "shot_clock": 0.2,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 vs DAL 44，第二节剩余 2:59，进攻时间 0.2 秒；回放横幅显示史密斯数据（非当前比分）"
+ },
+ "possession": "HOU（白球衣球员#10在右翼持球准备出手，HOU控球）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护站位，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，身体前倾准备投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下背身卡位，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，低位贴身防守申京"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似阿门·汤普森，号码模糊但位置与身形匹配），左肘低位移动",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，位于弧顶后撤步退防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员，右底角空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_out_1为潜在空间点",
+   "gravity_hint": "HOU_28申京吸走DAL_32+另一协防者（画面中可见第二人逼近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10右翼持球面对单防，申京低位吸引协防形成局部1v1机会",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen for HOU_10",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京站位高位且有双人包夹倾向，但10号未启动挡拆，更倾向单打决策",
+  "counterfactual": "若申京提前顺下，可能触发空切上篮而非三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006776.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:07",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 81，HOU 87，第3节剩余1:07，24秒进攻时限；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球推进至右侧底角，另一白球衣球员倒地刚起，红白队控球）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进中，DAL多人回追形成人盯人防守阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，右底角持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，位于罚球线内一步，被DAL #31贴身防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔），紧贴HOU #7，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在左侧肘区，面向持球人观察"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（实为#2莱夫利误标？但画面可见号码20，暂标DAL_20），位于弧顶后撤步位置，疑似替补或号码识别误差；按可见号码记为out_1更稳妥→修正为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（号码清晰但不在标准名单，疑为临时替换或镜头误差），左翼回追"
+  },
+  {
+   "id": "HOU_out",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（倒地刚起），位于右侧底线外，疑似#1阿门·汤普森，动作未完成"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU #28有突破空间；左翼空虚",
+   "gravity_hint": "HOU #7吸引DAL #31与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #28右底角持球启动突破，#7在罚球线内吸引双人注意，DAL以人盯人快速回防形成局部2v2",
+  "alternatives": [
+   {
+    "option": "isolation_on_right",
+    "probability": 0.3
+   },
+   {
+    "option": "quick_pass_to_paint",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于边角且防守者未包夹，符合transition early阶段单点发起特征",
+  "counterfactual": "若DAL提前收缩禁区，则HOU #28可能分球至左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

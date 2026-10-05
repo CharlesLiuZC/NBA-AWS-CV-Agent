@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001158.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:01",
+  "shot_clock": "13",
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13，DAL 8，第一节剩余 6:01，进攻时间 13 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#20 持球于弧顶偏右，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU 两名内线站高位形成双掩护阵型，DAL 防守人一对一贴防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（范弗里特），弧顶偏右持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特），位于罚球线内一步，被 DAL #32 贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格），紧贴 HOU #7，双手张开封堵路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯），右翼45度空位站定，未接球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔），左肘低位蹲姿，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28（申京），位于己方半场中线附近，回追姿态"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #0（克里斯蒂），左底角移动中，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 HOU #10 开阔，左翼被压缩",
+   "gravity_hint": "HOU #7 吸引 DAL #32 与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #20 在 horn 位持球，HOU #7 从高位顺下吸引防守，HOU #10 外弹至右翼空位，尚未出球",
+  "alternatives": [
+   {
+    "option": "HOU_20 突入中路分球 HOU_7",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_20 直接传右翼 HOU_10 三分",
+    "probability": 0.35
+   }
+  ],
+  "why": " horns 阵型下高位双人站位制造错位机会，防守人集中于油漆区，弱侧空间打开",
+  "counterfactual": "若 DAL 改为 zone 2-3，HOU #10 将更难获得空位，需更多传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

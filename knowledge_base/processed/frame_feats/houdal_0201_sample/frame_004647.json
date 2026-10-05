@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004647.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:50",
+  "shot_clock": 14,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 59 - DAL 51，第三节 11:50，进攻时间 14 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣21号加福德刚完成争抢倒地，球权未明确归属；但白衫28号申京持球站位高位，红队处于防守姿态，结合倒地球员位置及后续推进方向，推断DAL刚失球、HOU即将发球或已获球权；保守判为unknown，但根据画面中白衫28号申京持球+红队全员退防态势，更倾向HOU possession）",
+ "formation": "offense: low_post_set（白衫28申京持球于罚球线附近，1号阿门汤普森在底角，17号伊森在弱侧45°，形成低位策应结构）；defense: man（蓝衣21加福德倒地，其余蓝衣球员如13马绍尔、32弗拉格、21加福德（倒地）、1号？等呈人盯人站位，无明显区域联防痕迹）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，持球站立于罚球线延伸区高位，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，位于右侧底角三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#17伊森，站位右侧45°三分线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板后倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，仰卧于油漆区左侧，刚完成拼抢动作"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，站位申京身前一步，双臂张开施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于弧顶偏左，面向己方半场回撤"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于左侧45°三分线外，观察局势"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣未识别号码球员，位于后场左侧边线附近，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角HOU_1开阔，无防守人贴近",
+   "gravity_hint": "HOU_28申京持球吸引DAL_13贴身+DAL_21倒地牵制，形成局部2v1压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球组织，伊森与阿门分置两侧拉开空间，加福德倒地后独行侠防线尚未完全落位，属阵地战初期布阵阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "加福德倒地位置靠近篮下，但球未在空中且无争抢动作延续，更可能是前一回合结束后的重新组织",
+  "counterfactual": "若申京选择直接突破而非观察，可能遭遇马绍尔协防封堵"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

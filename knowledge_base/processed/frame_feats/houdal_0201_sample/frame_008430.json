@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008430.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角CCTV5台标下方显示'体育'，右上横幅为'NBA常规赛 独行侠—火箭 直播'；画面中可见计时器显示8:42，进攻时限倒计时14秒；比分板未直接显示，依据相邻帧与回放上下文推断当前为第一节早期，HOU领先2分（非终场111-107）"
+ },
+ "possession": "HOU（白红球衣球员#28申京持球于弧顶偏右，面向篮筐，正做变向突破准备）",
+ "formation": "offense: isolation；defense: man with weak-side help（申京单打，左侧HOU#7杜兰特无球牵制，DAL两名蓝衣球员贴身盯防申京与右侧翼球员）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，持球于三分线内一步，身体前倾，左手控球，面对DAL防守人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，位于左侧45度，双手张开准备接应，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，正面贴防申京，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于右侧45度，侧身盯防HOU#7，封堵传球路线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号码球员（疑似#10贾巴里·史密斯），位于罚球线内一步，背身站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧翼HOU#7开阔，但申京未选择传球；右侧被DAL#13压缩",
+   "gravity_hint": "HOU#28申京吸引双人注意力（DAL#32主防+弱侧协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在弧顶单打弗拉格，做crossover后准备突破第一步，马绍尔轮转补防右侧",
+  "alternatives": [
+   {
+    "option": "传球左侧杜兰特三分",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京持球时间长、脚步启动明显，且防守人未协防内线，属典型单打起手",
+  "counterfactual": "若申京提前出球给左侧空位杜兰特，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

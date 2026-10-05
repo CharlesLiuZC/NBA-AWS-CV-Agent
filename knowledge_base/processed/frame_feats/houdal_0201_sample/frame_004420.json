@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004420.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 24,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 49；右上角横幅‘NBA常规赛 独行侠—火箭 直播’；左下ESPN标识与TOYOTA CENTER场地标识确认为实时比赛画面"
+ },
+ "possession": "HOU（红白球衣球员#28持球于右翼三分线外，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；进攻方双人高位站位（右翼持球+左肘区队友），防守方一对一盯防，无协防迹象",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）持球于右翼三分线外，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右肘高位，面向持球人，未做掩护动作"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU_28，手臂张开，重心压低"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）站左肘低位，面向内线，疑似防HOU_7顺下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#1阿门·汤普森）位于弧顶，向右翼移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#2莱夫利）在左底角回撤，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28开阔，左翼与底角空档明显；DAL防线收缩中路",
+   "gravity_hint": "HOU_7在肘区形成牵制，但未吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_28在右翼持球面对单防，HOU_7高位策应，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to top or corner",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于开阔右翼，防守人单防且无协防迹象，符合单打起手阶段特征",
+  "counterfactual": "若HOU_7提前下顺，则可能触发挡拆攻框"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

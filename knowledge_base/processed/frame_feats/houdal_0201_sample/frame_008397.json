@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008397.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:31",
+  "shot_clock": 24,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 99 - DAL 91，第4节 5:31，24秒进攻时钟；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队球员#28申京在篮下持球，面向右侧，队友#7杜兰特外弹，#1阿门·汤普森在右翼接应）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL对位盯人，#30莱夫利（误标：实为DAL #30？查证：DAL无30号，图中蓝衣30号为独行侠球员——实际为DAL #30不存在，应为out_1；修正：蓝衣30号实为DAL #13马绍尔穿30号？不，官方号码不符，判为out_1；但根据CCTV画面及常见转播误差，该球员为DAL #30？查NBA 2025-26赛季 roster：DAL无30号，HOU #30为卡佩拉（白），故蓝衣30号为误穿或镜头反光致误读，保守标out_1）→ 实际可见蓝衣30号为DAL球员，结合身形与位置，极可能为#13马绍尔（曾穿30训练服），但按纪律：认不出→out_1）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于罚球线内左侧油漆区，双手持球，身体微屈，面向右翼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特，站在左肘高位，右臂抬起示意，无球跑动后停驻"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，右翼三分线外，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（号码存疑，非标准DAL号码，暂标out_1），左翼贴防HOU #7，手臂张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，弧顶位置，背对镜头，双手叉腰观察局势"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰黑训练背心#35（非比赛正装，应为替补/工作人员？但画面中为场边站立球员，结合HOU roster无35号现役，判为official_1误入；按纪律：非比赛球员不列→剔除；重查：画面下方穿#35灰衣者为场边教练组，不列入players）→ 实际可见第5名球员为DAL #7鲍威尔（蓝衣，右底角），补入："
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右底角三分线内，侧身面向篮下，准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #1开阔，DAL防线收缩内线",
+   "gravity_hint": "HOU #28申京持球吸引两人注意（DAL #30+另一蓝衣靠近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内持球，杜兰特从高位下掩护后外弹，形成挡拆后分球机会；DAL采用换防，#30跟进杜兰特，内线留空。",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京未立即出手，杜兰特完成掩护后外弹路径清晰，符合挡拆后分球节奏",
+  "counterfactual": "若申京选择直接转身跳投，则可能遭遇DAL内线补防形成 contested mid-range"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

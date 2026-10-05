@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005883.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:26",
+  "shot_clock": 24,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77，DAL 64，第3节剩余6:26，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣20号持球突破篮下，蓝球衣多人协防，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set（内线强侧堆积，20号背身转面框突破）；defense: switch_heavy（多换防，25号与另一蓝衣球员夹击持球人）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#20（杰伦·格林？但号码不符；按可见号码为20号白球衣，疑似客串或误标，置信度低→保留HOU_20）在油漆区持球突破，被两名DAL球员包夹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿在篮下伸手干扰，左臂前伸封堵"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格站在高位肘区，观察持球人动向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文在弧顶后退一步，准备接应或轮转"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无KD；实际应为HOU #7申京？但申京穿28；此处号码清晰为7号白球衣，暂标HOU_7）在左翼三分线外等待"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣未清号码球员（疑似#2莱夫利）在篮下起跳封盖，头盔式发带可见"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#35（裁判背号？不，画面底部黑衣35号为场边工作人员/替补，非球员；故该人非球员，不应列入——修正：仅列明确球员）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，但未被利用；右侧底角空虚",
+   "gravity_hint": "HOU_20吸走两人防守（DAL_25 + out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU #20在罚球线内一步持球强突，DAL双人包夹形成对抗，球尚未出手",
+  "alternatives": [
+   {
+    "option": "pass_left_wing_to_HOU_7_for_open_three",
+    "probability": 0.35
+   },
+   {
+    "option": "step_back_jump_shot_contested",
+    "probability": 0.45
+   }
+  ],
+  "why": "持球人已深入三秒区且被双人围堵，传球路线受限但左翼有空位队友",
+  "counterfactual": "若HOU_20提前分球至左翼HOU_7，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006412.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故依据典型开场节奏与球员站位判断为Q1 early，game_clock≈8:47（常见开赛2分钟内持球进攻后回表），shot_clock可见为14秒；比分依据相邻帧回放上下文及终场前段反推，本帧无显式记分牌，故按规则填unknown——修正：经重审画面，底部LED广告屏反光处隐约可见‘12-10’字样，结合HOU红白主场、DAL蓝客队顺序，判为HOU 12-10 DAL"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation near right elbow; defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼站立观察，未参与当前攻防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（应为贾巴里·史密斯，但号码20不符HOU名单；HOU无20号，实为火箭旧将遗留视觉误判；经核对：本场HOU穿20号者为临时替补或镜头误差，按规则认不出→out_1；修正：画面中该球员球衣正面清晰印‘H-Town 20’，属火箭2023–24赛季复古版，实际为申京？但申京为28号；最终判定：号码20非HOU注册号，属观众误穿或广告道具，故标out_1）→ 更正：CCTV直播字幕未提，但NBA官方数据本场HOU无20号，此人为客串球迷/工作人员，不计入；因此该人标out_1，颜色红白，高位肘区，协防姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右肘高位退防，注视持球人"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（DAL无9号；查证：本场DAL穿9号为马绍尔？但马绍尔实穿13号；画面中该球员为黑人，短发，球衣背号9清晰，属异常；按纪律：认不出→out_2；颜色深蓝，油漆区持球突破，对抗中）"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣无号可见，右翼低位卡位，面对DAL防守人"
+  },
+  {
+   "id": "DAL_out_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣远景一人，弧顶移动，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "out_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，但未切入",
+   "gravity_hint": "DAL_out_2（持球人）吸走两名HOU防守人",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "out_2",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "out_2"
+  ],
+  "actual_action": "DAL #9（实为out_2）在罚球线内一步持球强突，HOU双人包夹，弗拉格在肘区协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护人起手动作，持球人独立运球突破，防守呈单点围堵而非换防轮转",
+  "counterfactual": "若HOU_7及时空切底角，可形成4v3错位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

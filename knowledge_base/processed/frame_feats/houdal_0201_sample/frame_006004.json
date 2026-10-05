@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006004.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:25",
+  "shot_clock": 23,
+  "score": "HOU 79-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79，DAL 69；第3节剩余5:25，进攻时间23秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’"
+ },
+ "possession": "HOU（白球衣球员持球推进至前场右侧三分线外）",
+ "formation": "offense: transition_early；defense: man（独行侠两名球员回追，一人贴身、一人协防中路）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京（红鞋），持球于右侧翼，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，从左侧回追至高位肘区，盯防申京"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利），位于油漆区中央，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（背对镜头，短发），位于弧顶，向右侧移动"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（长发，侧身），位于左翼，向篮下收缩"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与弧顶开阔，HOU_out_1为潜在空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_32紧贴，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球推进至右翼，弗拉格一对一退防，进攻尚未落位，属快攻转半场初期",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人已过半场但未进入战术站位，防守方仍在回追，符合transition特征",
+  "counterfactual": "若申京提前分球至弧顶空位，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

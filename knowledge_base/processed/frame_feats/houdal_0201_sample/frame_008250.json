@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008250.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:45",
+  "shot_clock": 20,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 96 - DAL 85，第4节 6:45，20秒进攻时间；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号持球于右翼，面向弧顶推进）",
+ "formation": "offense: motion；defense: man（火箭外线紧贴，内线收缩防突破）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）持球于右翼三分线外，面对HOU_10防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）贴身防守DAL_13"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣3号（克里斯蒂）位于右肘高位，空切路线被HOU_17封堵"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）站位篮下，面向DAL_3"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号（考德威尔-马丁）位于弧顶，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）回撤至左翼，未参与当前对位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）在左肘低位卡位，准备抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号（申京）从弱侧向篮下移动，被DAL_2与DAL_32协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在篮下协助DAL_2包夹HOU_28"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU_1未及时轮转；右翼拥挤",
+   "gravity_hint": "HOU_28吸引双人包夹，形成弱侧空间",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_13右翼单打HOU_10，申京顺下吸引双人协防，形成弱侧空档但未出球",
+  "alternatives": [
+   {
+    "option": "传左底角HOU_1空位三分",
+    "probability": 0.6
+   },
+   {
+    "option": "突分给弧顶DAL_16",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人选择强侧单打而非利用申京引力创造的弱侧空间，属个人进攻倾向",
+  "counterfactual": "若DAL_13及时分球至左底角HOU_1，将形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

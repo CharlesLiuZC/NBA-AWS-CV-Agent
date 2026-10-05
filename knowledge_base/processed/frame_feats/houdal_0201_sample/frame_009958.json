@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009958.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:59",
+  "shot_clock": 0.8,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 vs DAL 44，第二节剩余 2:59，进攻时间 0.8 秒；画面底部横幅为史密斯数据（非当前比分）"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐准备出手或分球）",
+ "formation": "offense: horns；defense: man（双方在三秒区密集站位，HOU 28号与1号形成高位双人掩护结构，DAL 32号弗拉格贴身防守28号）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于罚球线右侧高位，双手持球，面对DAL 32号防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，紧贴HOU 28号，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于申京身后左侧，身体卡位为掩护姿态"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（实为贾巴里·史密斯，号码误标为20？但画面中该球员穿20号白球衣，HOU无20号常规球员；按可见号码记为out_1，但结合横幅‘史密斯’及位置，暂标HOU_20存疑；保守起见改为out_1）",
+   "note": "修正：HOU无20号，画面左翼白球衣球员号码模糊，实际应为HOU_10贾巴里·史密斯（常见误读），但帧中清晰显示‘20’字样，属异常；按纪律填out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣号码20（非HOU注册号），左翼三分线外，面向篮下移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森，右底角站立，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，篮下站位，双臂张开准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17开阔，左翼out_1有空位但未接球",
+   "gravity_hint": "HOU_28吸引DAL_32+潜在协防者（DAL_2已内收），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，阿门·汤普森完成掩护后顺下意图不明显，申京选择中距离出手或分球",
+  "alternatives": [
+   {
+    "option": "传右底角HOU_17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分左翼out_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护后防守人未换防，申京处于半开放中距离区域，且 shot clock仅0.8秒迫使快速决策",
+  "counterfactual": "若DAL采用换防，申京可直接攻击错位小个子"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

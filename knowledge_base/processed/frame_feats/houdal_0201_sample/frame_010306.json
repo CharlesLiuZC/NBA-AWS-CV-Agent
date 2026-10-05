@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010306.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 107 HOU 111 4TH 10.9；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "HOU（白球衣28号申京在篮下持球起跳，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set；defense: drop（HOU 28号低位背身，DAL 13号马绍尔与20号球员协防内线，其余防守人收缩）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（白色主调+红色边，号码清晰），位于罚球线内左侧油漆区，腾空起跳准备勾手"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），正对申京起跳点，双臂张开封盖"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（疑似杜兰特，号码清晰），站在右侧高位肘区，面向篮下观察"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣20号（号码清晰），位于左低位肘区，侧身堵申京下盘"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣0号（号码清晰），站在左侧45度三分线外，双手张开准备接应"
+  },
+  {
+   "id": "DAL_4",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣4号（号码清晰），位于右侧翼位，面向己方半场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼0号开阔，但未被利用；右翼4号空位但远离进攻轴心",
+   "gravity_hint": "HOU_28吸走两人（DAL_13与DAL_20）包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_0"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身接球后转身勾手，马绍尔与20号双人协防封盖",
+  "alternatives": [
+   {
+    "option": "HOU_28传球左翼0号三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28假动作后强突篮下",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已深入油漆区且时间仅剩10.9秒，选择高效率终结而非传导",
+  "counterfactual": "若申京提前分球左翼0号，可能形成wide_open_three，但牺牲进攻时间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

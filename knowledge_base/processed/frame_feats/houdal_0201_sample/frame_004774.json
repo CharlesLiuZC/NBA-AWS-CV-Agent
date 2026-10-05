@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004774.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:14",
+  "shot_clock": 9,
+  "score": "HOU 61-51 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 51 - HOU 61，第3节 11:14，进攻时间9秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在篮下持球出手，红衣防守者围堵，属DAL进攻回合）",
+ "formation": "offense: low_post_set；defense: man with double-team on paint",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在油漆区起跳投篮，被两名红衣球员封盖"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）起跳封盖，位于篮筐左侧"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站在罚球线左下方准备抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于左侧45度角外线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在右侧三分线内侧回撤"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）站在弧顶观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#28申京）在篮下右侧协防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_17与DAL_13之间无紧密协防",
+   "gravity_hint": "DAL_32吸走两人防守（HOU_10 + out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在油漆区背身转面筐中距离跳投，遭HOU_10与另一红衣球员双人封盖",
+  "alternatives": [
+   {
+    "option": "pass_out_to_corner",
+    "probability": 0.3
+   },
+   {
+    "option": "drop_step_and_layup",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余9秒，阵型已落位，选择强攻内线而非传导",
+  "counterfactual": "若提前分球至右翼HOU_17空位，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

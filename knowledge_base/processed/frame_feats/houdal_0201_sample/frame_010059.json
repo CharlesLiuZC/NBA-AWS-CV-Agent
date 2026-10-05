@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010059.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "25.5",
+  "shot_clock": 20,
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 109 - DAL 107，第四节剩余 25.5 秒，20 秒进攻时限；画面中火箭红白球衣进攻，独行侠蓝深球衣防守"
+ },
+ "possession": "HOU（#7 起跳上篮，球在篮筐上方，属进攻延续）",
+ "formation": "offense: low_post_set（内线强攻），defense: drop（中锋后撤护框，外线紧贴）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球上篮",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）腾空右手挑篮，球已离手接近篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔）站在左侧三分线外观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17（伊森）站罚球线左下角准备抢板"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #3（疑似阿尔达马，号码模糊但位置匹配）右翼收缩协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28（申京）位于后场中线附近未参与当前攻防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似 #2 莱夫利）起跳封盖 HOU_7 上篮"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似 #10 贾巴里·史密斯）站高位准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU_17 与 HOU_28 之间有空档",
+   "gravity_hint": "HOU_7 吸引两人防守（DAL_13 未及时补位，但 paint 内两人围堵）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7 在罚球线内一步单打强起上篮，被 DAL 内线球员封盖干扰",
+  "alternatives": [
+   {
+    "option": "pass_out_to_corner",
+    "probability": 0.3
+   },
+   {
+    "option": "fadeaway_jumper",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余20秒，但HOU选择核心单打而非传导，因空间压缩且对手drop防守形成局部1v1",
+  "counterfactual": "若HOU_7传球给右底角空位队友，可能获得三分出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

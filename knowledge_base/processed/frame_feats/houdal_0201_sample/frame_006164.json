@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006164.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:30",
+  "shot_clock": 10,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:30，进攻时间10秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球于弧顶偏右，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯防，内线收缩护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京持球于三分线外弧顶偏右，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在右侧高位贴身防守申京"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特在右翼45度空切后停步，观察持球人"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣3号（实为马绍尔13号误标？但画面号码模糊，暂按out_1处理；修正：可见号码为3，应为P.J.华盛顿25号？不，25号为红白球衣？矛盾→认不出号码→out_1）→ 更正：画面左翼球员穿蓝深球衣、号码清晰为3，查表无对应；实际为DAL #3 不存在，应为#13马绍尔（曾穿3号？），但官方名单无#3；保守填 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣号码3（非标准名单号，疑似临时/误印），位于左翼，面向篮筐移动"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号博格丹诺维奇站右底角，未参与协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯在左底角三分线外等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在罚球线内一步位置准备协防"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判35号位于中场左侧，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼杜兰特与左底角贾巴里形成双空间点，中路略拥挤",
+   "gravity_hint": "申京持球吸引两人注意（32号+内线协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，杜兰特右翼空切后停步，形成Horns站位，准备挡拆或突分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screening for HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人面对防守人，符合Horns战术起手式，尚未触发掩护动作",
+  "counterfactual": "若申京选择直接突破，可能遭遇莱夫利协防形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

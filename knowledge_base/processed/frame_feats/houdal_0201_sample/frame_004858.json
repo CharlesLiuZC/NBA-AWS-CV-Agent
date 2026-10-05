@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004858.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:40",
+  "shot_clock": 17,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 53，第三节 10:40，进攻时间 17 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣17号伊森持球于罚球线附近，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man；红白队在弧顶双人高位站位发起战术，蓝深队四人贴身盯防，17号被21号加福德+32号弗拉格协防压迫",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，持球于右侧高位肘区，身体前倾准备突破，被两名DAL球员包夹"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，贴身防守HOU_17左侧，左臂张开干扰传球路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于篮下三秒区边缘，右臂举起封堵可能的上篮"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左侧45度三分线外，无球跑动后站定等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在中圈弧顶位置，观察持球人动向，未参与当前包夹"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧底角三分线外，正向翼侧移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），位于左侧底角，背对篮筐卡位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角HOU_7与左侧翼HOU_10形成双空间点，但被DAL弱侧收缩压缩",
+   "gravity_hint": "HOU_17持球吸引2名DAL防守者（21+32），形成局部2v1优势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "DAL_21",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在高位持球面对DAL_21单防+DAL_32弱侧协防，疑似刚完成挡拆后持球决策阶段，尚未出手或分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_with_roll",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人被双人压迫，符合horns起手+挡拆后续特征；无明显掩护人动作但有潜在挡拆后持球选择",
+  "counterfactual": "若DAL_32不协防，则HOU_17可直接中距离跳投或分给底角HOU_7空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

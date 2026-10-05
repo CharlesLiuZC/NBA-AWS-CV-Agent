@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007705.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 19,
+  "score": "HOU 91-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 91 - DAL 83，第4节 8:42，进攻时间19秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员在篮下出手，球在空中接近篮筐，HOU控球权刚完成投篮动作）",
+ "formation": "offense: transition_early（快攻尾声，多人冲抢篮板）；defense: man（贴身防守为主，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线内左侧，双臂张开准备抢板，未起跳"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁）背身顶HOU_7，位于篮下右侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站在左肘区，面向篮筐观察落点"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下右侧起跳争球，被DAL_16与另一DAL球员夹击"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（疑似#2莱夫利）在篮筐正下方跳起封盖/干扰"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（左翼三分线外，疑似#10贾巴里·史密斯）向底角移动"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（右翼，疑似#7鲍威尔）回撤至三分线"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_out_1无人紧逼",
+   "gravity_hint": "HOU_28吸走两人防守（DAL_16 + DAL_out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "HOU_28",
+   "DAL_16",
+   "DAL_out_1"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28顺下接应后出手中距离，球在空中，DAL双人协防封盖，HOU_7与DAL_16卡位准备争抢前场板",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻方刚完成快速推进后的终结尝试，无掩护发起迹象，属转换进攻末段抢板阶段",
+  "counterfactual": "若HOU_28未起跳而选择分球左翼，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

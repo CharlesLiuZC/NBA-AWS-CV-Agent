@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010213.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:53",
+  "shot_clock": 19,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，1st节7:53；回放横幅为终场比分（HOU 111-107 DAL），但本帧按实时记分牌判读"
+ },
+ "possession": "HOU（白球衣球员#7杜兰特持球于罚球线附近，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU以 horns 站位发起半场进攻，DAL采用人盯人，25号华盛顿与7号鲍威尔分别贴防内线与外线）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信），位于罚球线右侧高位，持球观察，被DAL 25号贴身防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿（置信），紧贴HOU 7号，右臂前伸干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信），位于篮下左侧，背身顶防DAL 2号莱夫利"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（置信），篮下右侧站位，注视持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（置信），右翼45度空切后停步，等待传球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔（置信），左翼回撤至三分线内，盯防HOU底角空位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#10贾巴里·史密斯），弧顶接应位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼伊森（HOU_17）处开阔，DAL 7号尚未完全封堵",
+   "gravity_hint": "HOU_7杜兰特吸走DAL 25号与潜在协防者（2号莱夫利目光聚焦）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号在高位持球面对DAL 25号单防，申京低位卡位，伊森右翼空切形成弱侧牵制，属典型单打起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass to right wing伊森",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未做掩护动作，队友无交叉移动，且防守人未换防，判定为 isolation 起手",
+  "counterfactual": "若申京提前上提作掩护，则转为 pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

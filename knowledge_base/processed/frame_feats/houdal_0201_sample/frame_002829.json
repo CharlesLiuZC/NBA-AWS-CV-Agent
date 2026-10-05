@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002829.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:08",
+  "shot_clock": 6,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 37 - DAL 35，第2节剩余9:08，进攻时间6秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（红白球衣7号持球突破中）",
+ "formation": "offense: horns；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）持球在罚球线内一步强突，左脚蹬地向篮下运球，面对DAL_21与DAL_10包夹"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）在篮下顶防HOU_7，右臂上举封堵视线"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防轮转",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣10号（贾巴里·史密斯？但号码不符；实为DAL球员，应为out_1误标；根据号码表DAL无10号，故修正为out_1）→ 更正：可见蓝深10号为客队球员，但DAL号码表无10号，属画面误穿或识别误差，按规则填out_1；重判：该球员为DAL替补，号码模糊，暂标out_1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）站左肘低位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号（考德威尔-马丁）右翼伸手要球，身体前倾"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于后场左侧，双手张开准备回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）左底角蹲守，盯防潜在空切者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）站在三分线顶弧，观察进攻发展"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_16空位未被利用；左底角DAL_13占据但无接球意图",
+   "gravity_hint": "HOU_7吸引DAL_21+DAL_out1双人收缩，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_16"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7从高位持球突破，HOU_1顺下牵制，DAL采用drop防守导致中路拥挤，7号被迫对抗上篮",
+  "alternatives": [
+   {
+    "option": "HOU_7分球至右翼HOU_16三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1反跑切入接HOU_7击地传球",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_7启动时HOU_1已落位肘区形成掩护假象，实际为手递手后突破，DAL内线收缩过快暴露弱侧",
+  "counterfactual": "若DAL_21选择挤过掩护而非drop，则HOU_7将获得更开阔突破路径"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

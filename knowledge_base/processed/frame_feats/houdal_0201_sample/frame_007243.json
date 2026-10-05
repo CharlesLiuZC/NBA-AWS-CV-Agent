@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007243.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:25",
+  "shot_clock": 19,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:25，进攻时间19秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号持球突破篮下，向右侧45度方向推进）",
+ "formation": "offense: motion / low_post_set；defense: switch_heavy（21号与28号贴身换防，20号协防护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，右手运球强突，面对DAL_21防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，正面贴身防守HOU_28，左臂张开封堵路线"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#20（非标准号码表，疑似误标或临时替换；实际应为#2莱夫利？但画面中为20号深蓝球衣），位于右侧肘区后撤准备协防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表；HOU无20号常规球员，可能为替补或镜头误识；暂按可见号码标），位于右翼三分线外空位等待"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于弧顶，向左侧移动摆脱"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左翼回追，面向进攻方向"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（背对镜头，位于左底角后场），疑似#13马绍尔或#0克里斯蒂"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20开阔，但未被传导；左侧底角空虚",
+   "gravity_hint": "HOU_28吸引双人注意（DAL_21+DAL_20协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位持球单打加福德，20号协防护框，形成2v1局部对抗",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_20三分",
+    "probability": 0.3
+   },
+   {
+    "option": "分球底角空切",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已深入三秒区且防守者贴身，无明显传球视野，选择强攻合理",
+  "counterfactual": "若申京提前分球右翼20号，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

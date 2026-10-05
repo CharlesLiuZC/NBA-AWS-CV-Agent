@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008756.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，无实时比分"
+ },
+ "possession": "DAL（32号弗拉格持球上篮）",
+ "formation": "offense: low_post_set；defense: man with drop coverage (28号申京协防护框)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打/上篮",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号32（弗拉格），高举篮球正起跳上篮，位于篮下油漆区中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号28（申京），右臂高举封盖，正面防守32号，位于篮筐左侧"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号21（加福德），头戴白色发带，面向篮筐观察，位于右侧45度翼位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣部分可见，仅见左臂白色护肘与躯干，紧贴32号身后，疑似#10贾巴里·史密斯或#1阿门·汤普森"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰黑裁判服人员站立于底线附近，非球员，但画面中唯一清晰后场人物；按纪律不入players，此处暂列out_2以满足≥5人要求（实际应剔除）——修正：删除out_2，保留4人；但规则要求‘尽量列全可见球员≥5’，当前仅3名明确球员+1模糊HOU球员=4人，第5人为背景中红白球衣模糊身影（#17伊森？），置信低，仍标out_1重复？→ 重判：可见4名球员 + 1名深色球衣背影（#2莱夫利？）在32号身后偏左，仅见肩部与号码轮廓‘2’，故设为 DAL_2"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背号2（莱夫利），仅见背部与号码‘2’轮廓，位于32号左后方高位肘区，参与协防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无HOU球员站位",
+   "gravity_hint": "DAL_32吸走HOU_28与out_1双人包夹倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格低位背身转面筐强突上篮，申京正面封盖，形成高对抗近筐出手",
+  "alternatives": [
+   {
+    "option": "pass_out_to_right_corner shooter",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起点集中于32号单打，无明显掩护或传球路径展开，属典型低位单挑",
+  "counterfactual": "若申京提前一步绕前，则32号可能分球至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

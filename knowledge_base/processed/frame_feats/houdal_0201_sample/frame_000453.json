@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000453.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:15",
+  "shot_clock": 17,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第一节 9:15，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球于右翼向弧顶推进）",
+ "formation": "offense: motion；defense: man；白队三人低位落位+双侧翼牵制，蓝队四人半场盯人布防，1号持球试探未发起挡拆",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森持球于右翼，面向弧顶，无明显防守贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京在油漆区背身卡位，被DAL_11欧文贴防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣11号欧文贴防HOU_28申京于篮下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣2号莱夫利站高位肘区，观察持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森站左底角，空位等待传导"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣25号P.J.华盛顿位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣（号码模糊）球员站右底角，疑似#10贾巴里·史密斯"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协防站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣（号码模糊）球员站左翼，疑似#13马绍尔"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右底角开阔，尤其右底角HOU_out_1无人紧逼",
+   "gravity_hint": "HOU_28申京在内线吸引DAL_11与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于右翼组织，HOU_28低位要球未果，全队缓慢落位形成半场阵地战",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_1",
+    "probability": 0.4
+   },
+   {
+    "option": "swing ball to left wing for isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破，内线有高大中锋站位，且防守人未换防，符合慢节奏motion特征",
+  "counterfactual": "若HOU_1立即传给右底角空位球员，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

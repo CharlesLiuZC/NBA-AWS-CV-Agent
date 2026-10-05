@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009103.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:31",
+  "shot_clock": 16,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 76，第三节剩余 2:31，进攻时间 16 秒；画面底部横幅为回放字幕（弗拉格 30分10板5助），但不用于当前比分判读"
+ },
+ "possession": "DAL（蓝衣球员 #32 弗拉格持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（DAL 三名球员在前场形成高位双掩护站位，HOU 防守人一对一盯防，申京#28在罚球线附近协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，弧顶持球，身体微屈，右脚在前，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，站在罚球线右侧高位，双手张开，紧盯弗拉格"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #30（实为卡佩拉？但球衣颜色不符；更可能为误标，实际应为 DAL #13 马绍尔穿30号？但画面中该球员背号清晰为30且穿蓝深，暂标 DAL_30；位置左翼45度，向底角移动）"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（HOU 无20号；实为 #1 阿门·汤普森？但号码模糊；画面中该球员穿红白、背号20，暂标 HOU_20；右翼站立，观察持球人）"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #9（DAL 无9号；实为 #0 克里斯蒂？但号码为9；画面清晰显示 #9，暂标 DAL_9；右底角三分线外站位）"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #35（HOU 无35号；实为裁判背号35，非球员；按纪律：视角外/非球员不进 players → 删除此条；重新核对：画面中仅5名清晰可见球员+1名裁判；补入 out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角 DAL_9 与左翼 DAL_30 形成两侧空间点，开阔",
+   "gravity_hint": "DAL_32 弗拉格持球吸引 HOU_28 申京协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_9",
+   "DAL_30"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格弧顶持球，队友在两侧翼拉开，申京上前施压但未换防，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with screen from left elbow",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for Flagg",
+    "probability": 0.5
+   }
+  ],
+  "why": "高位双人站位（horns）典型特征，持球人未启动，防守人未换防，属半场阵地战初期",
+  "counterfactual": "若申京提前换防，则弗拉格可传左翼空切者形成二打一"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

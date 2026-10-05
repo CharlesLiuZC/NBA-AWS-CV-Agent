@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001914.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:56.9",
+  "shot_clock": 24,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26 分、DAL 22 分，第一节剩余 56.9 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于右侧45度三分线外，面向篮筐推进）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进中，DAL球员回追形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯在右翼持球，左脚前跨准备突破"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #15 谢泼德在罚球线内一步顺下，未被紧贴"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（疑似杜兰特，但号码与已知不符；按规则应为 out_1，但画面清晰可见红白7号，结合阵容表HOU无7号，实为误标；保守填 out_1）——修正：HOU无7号，此人为红白1号阿门·汤普森（球衣背号模糊但肩部数字似1），但画面中左侧跑动者穿红白1号更可能；此处可见红白1号在左底角，故 id=HOU_1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森在左底角接应位置跑动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利在高位协防，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔在篮下卡位准备护框"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿从后场回追至弧顶"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在后场左侧奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角 HOU_1 与右侧 HOU_10 形成双侧拉开，油漆区相对开阔",
+   "gravity_hint": "HOU_10 持球吸引 DAL_2 与 DAL_13 注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10 在右翼持球面对单防，HOU_15顺下、HOU_1外弹，DAL采用人盯人快速回防未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于快攻转换，无掩护动作，持球人直接面对防守人，属典型early transition",
+  "counterfactual": "若 DAL_2 提前绕前或协防延误，则 HOU_10 可能分球给底角 HOU_1 形成空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

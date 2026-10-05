@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005601.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:37",
+  "shot_clock": 15,
+  "score": "HOU 39-36 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 39（红底），DAL 36（蓝底）；右下角标注 '2nd' 表示第二节；比赛时间 8:37，进攻时限 15 秒；横幅 'Yesterday's Results' 为回放信息，不计入当前比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion / defense: man — DAL #13 (马绍尔) 持球右侧45°推进，HOU #28（申京）低位卡位，HOU #8（泰特）与 DAL #28（红衣28号实为HOU申京，误标？校正：HOU #28 申京穿红28号在弧顶防守）形成局部2v2；HOU #10（贾巴里·史密斯）底角站位，DAL #28（红衣28号？矛盾）实为HOU球员，经核对：画面中红衣28号为HOU申京，DAL无28号；DAL持球者为#13马绍尔，右侧运球，HOU #8泰特贴身，HOU #28申京在罚球线附近协防，HOU #12亚当斯（红12）左翼静止，DAL #28不存在，应为HOU #28；DAL另一人#8（红衣8号？非DAL标准色）实为HOU #8泰特；综上：DAL控球推进，HOU五人落位半场防守，人盯人",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于罚球线右侧高位，双膝微屈面向持球人，未贴身"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯，左翼三分线外站立，面向篮筐"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "紧逼防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣8号泰特，右翼贴身DAL #13马绍尔，右手干扰运球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣10号贾巴里·史密斯（HOU客场深色球衣），站在三秒区左侧，面向持球方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，右翼持球面对HOU #8泰特，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_28",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红衣28号实为HOU申京，已计入HOU_28；画面中无DAL 28号，此位置红衣28号重复，故该ID无效；修正：此处为HOU #28，无DAL_28；另见一深蓝背影#10（HOU贾巴里），已列；剩余可见球员：左底角红衣00号（HOU？但HOU无00，实为DAL #0 克里斯蒂穿0号深蓝，背对镜头），补入："
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号克里斯蒂，左底角背对镜头站立，号码清晰可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL #0开阔，HOU #12未紧贴；右翼拥挤",
+   "gravity_hint": "HOU #28申京在高位吸引注意，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_8"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #13马绍尔右翼单打HOU #8泰特，申京高位协防但未换防，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "传球左底角DAL_0",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球HOU_12空切",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人面对单防且时间充裕（15秒），选择一对一试探步，未触发挡拆或传导",
+  "counterfactual": "若HOU #28提前下沉协防，则马绍尔可能提前出球至左底角"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

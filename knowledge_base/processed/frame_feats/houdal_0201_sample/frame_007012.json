@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007012.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:54.3",
+  "shot_clock": 14,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 54.3 秒，进攻时间 14 秒；画面顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#20 持球于弧顶偏左，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在三分线内站位密集，HOU 双侧高位设掩护点，DAL 外线紧贴持球人与弱侧射手",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #20（申京？但号码不符；实际应为HOU #20 非标准名单，暂标HOU_20），头戴白色发带，持球于弧顶左侧，面对DAL #9防守"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #9（马绍尔实穿13号，此处为#9，疑为#9 布洛克？但布洛克未在名单；更可能为误识，按可见号码标DAL_9），正面贴防HOU_20"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，位于左翼45度，向底角移动中"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，站在右肘高位，面向篮筐，准备为持球人做高位掩护"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #16 考德威尔-马丁，右肘高位，盯防HOU_1"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #31（非标准名单，疑为替补或误识；按号码标DAL_31），站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #3（非标准名单；可能为#3 克里斯蒂？但克里斯蒂为#0；暂标DAL_3），右翼回撤中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10开阔，右翼被DAL_3压缩；高位双人站位形成局部拥挤",
+   "gravity_hint": "HOU_20持球吸引DAL_9+潜在协防者，但当前无明显双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_1",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在弧顶持球，HOU_1在右肘高位准备掩护，DAL执行人盯人防守，尚未触发挡拆动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_1已就位高位掩护点，HOU_20持球观察，典型horn set起手式，下一帧极可能发起挡拆",
+  "counterfactual": "若HOU_1提前下顺，则转为low_post_set或early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

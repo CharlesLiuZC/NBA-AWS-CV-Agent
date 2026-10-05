@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003003.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:30",
+  "shot_clock": 13,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:30，进攻时间 13 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左翼球员持球推进，蓝衣9号背身面向篮筐，白球衣防守者贴防）",
+ "formation": "offense: horns / defense: man；DAL在前场高位双人站位（9号与21号），HOU四人落位半场人盯人，1号白衣球员在右翼协防",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣9号（P.J.华盛顿）位于左肘高位持球，面对HOU白1号贴身防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白色球衣1号（阿门·汤普森）紧贴DAL_9，双手张开施压"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝21号（加福德）站在罚球线内一步，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白色28号（申京）在三秒区中央，面向持球人，未被掩护牵制"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝25号（P.J.华盛顿？冲突：9号已占位；实为25号P.J.华盛顿穿9号？校正：画面中右翼蓝衣25号清晰可见，号码25，应为P.J.华盛顿穿25号——但根据题设号码表，P.J.华盛顿为25号，9号为马绍尔；此处9号为马绍尔(13号实穿13)，但画面中该球员穿9号，故标DAL_9；25号为另一人，按表应为P.J.华盛顿→矛盾。保守处理：可见蓝衣25号清晰，标DAL_25；9号为马绍尔（题设称实穿13号），但画面穿9号，无法确认，标out_1；重判：画面左翼持球者球衣背后数字为‘9’，字体清晰，按视觉优先，标DAL_9；右翼蓝衣25号清晰，标DAL_25；题设号码表可能有误，以画面为准"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红色7号（杜兰特）站在左底角三分线外，无人贴防"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝3号（弗拉格）在后场左侧回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7开阔，右翼HOU球员被压缩",
+   "gravity_hint": "DAL_9持球吸引HOU_1+HOU_28部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_9",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_9"
+  ],
+  "actual_action": "DAL_9在左肘高位单打HOU_1，申京在篮下待命，杜兰特底角空位未被传导",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_21 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友站位静态，属典型单打起手",
+  "counterfactual": "若DAL_21上前掩护，HOU_1需换防或夹击，可能创造HOU_7空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

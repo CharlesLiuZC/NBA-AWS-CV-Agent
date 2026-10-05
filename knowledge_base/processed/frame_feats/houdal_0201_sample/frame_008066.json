@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008066.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（#10贾巴里·史密斯在罚球线附近举手示意，准备发界外球；球尚未发出，属dead_ball reset前的发球准备）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无明显战术阵型，裁判在篮下监督发球）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "举手示意/准备发界外球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在罚球线延长线左侧高位，右臂高举，面向底线方向"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "防守站位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），站在HOU_10正前方，双臂张开防发球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站在罚球区内，双手叉腰观察"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（马绍尔实穿13号？但画面中为30号，疑为误标或备用球衣；按可见号码记为DAL_30），站在卡佩拉右侧，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动待命",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在右侧三分线内一步，背对镜头"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，站在HOU_1侧后方，注视发球点"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（非标准号码；DAL无31号，应为out_1；但画面中确有深蓝31号球员，疑似客串或训练服；保守记为out_1），位于左侧45度角"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_1与DAL_16之间有空隙",
+   "gravity_hint": "HOU_30卡佩拉在油漆区形成内线引力，但当前未被包夹",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #10准备从边线发球，双方球员在罚球区两侧站位，裁判监督；无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.1
+   }
+  ],
+  "why": "发球前静止站位，无运球/掩护/切入等动态行为，属死球重置阶段",
+  "counterfactual": "若HOU_10直接传给HOU_30顺下，则可能触发低位单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

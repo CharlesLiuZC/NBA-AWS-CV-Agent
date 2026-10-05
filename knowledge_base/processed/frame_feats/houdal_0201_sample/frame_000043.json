@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000043.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:42",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，第一节 11:42，24秒进攻时限；画面为比赛进行中，非回放横幅（横幅为赛事标题与直播标识）"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向篮筐，队友站位准备发起进攻）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织，双侧高位落位形成horns阵型，火箭采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，身体微屈，左手控球，右臂张开观察队友"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼45度站立，面向内线，准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘高位站位，背对篮筐，疑似为32号做掩护准备",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7伊森，右底角站立，双手叉腰，面向球场中央，处于防守轮转位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森？校正：画面中#17为红白球衣、高个子、右臂抬起指向，实为HOU_17伊森（确认号码清晰），位于左肘高位，盯防DAL_21"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，站在罚球线内一步，背身面对篮筐，与HOU_28对位（HOU_28部分可见）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下低位站位，双臂张开，正面对DAL_25，防守姿态明确"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨清号码（疑似#10贾巴里·史密斯），左翼45度移动中，头转向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼out_1有空档；罚球线区域拥挤",
+   "gravity_hint": "DAL_32持球吸引HOU_17与HOU_28注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在弧顶持球组织horns战术，加福德与华盛顿分别落位高低位，火箭申京护框、伊森协防，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screen for DAL_32",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to DAL_0 on right wing for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型典型配置，32号持球+双高位落位，且21号已启动向内线移动趋势",
+  "counterfactual": "若HOU提前换防，则32号将失去突破空间，被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

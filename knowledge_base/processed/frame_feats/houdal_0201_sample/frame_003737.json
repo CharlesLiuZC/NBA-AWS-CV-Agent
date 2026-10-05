@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003737.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:20",
+  "shot_clock": 12,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46，DAL 41；第二节剩余 4:20，进攻时限 12 秒；画面左上角CCTV5台标与右上角‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣17号伊森持球推进至弧顶左侧，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#1阿门+ #17伊森），蓝队四人落位半场人盯人，#2莱夫利在罚球线附近协防",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森（白色主调+红色数字），弧顶偏左持球，面对DAL #2莱夫利防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左肘区空切后回撤，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，左肘高位贴身盯防HOU_17，重心低"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣0号克里斯蒂，右翼三分线外回位，未参与当前对位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号申京，低位背身卡DAL #21加福德（可见其深蓝球衣部分），两人在三秒区缠斗"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德，被HOU_28申京卡位，位于篮下左侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，左底角三分线外静止观察"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，右翼三分线外拉开空间"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与左底角DAL_32形成两侧牵制，中路开阔",
+   "gravity_hint": "HOU_28申京低位卡位吸引DAL_21+潜在协防，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_17在弧顶持球，HOU_28低位卡位吸引防守，HOU_10右翼拉开，形成Horns战术标准起手式",
+  "alternatives": [
+   {
+    "option": "HOU_17突分给HOU_28顺下",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_17直接干拔三分",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns站位清晰，球权在弧顶持球人，低位有内线锚点，符合战术启动条件",
+  "counterfactual": "若DAL改用2-3联防，则HOU_10与HOU_1将获得更宽松的外线出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

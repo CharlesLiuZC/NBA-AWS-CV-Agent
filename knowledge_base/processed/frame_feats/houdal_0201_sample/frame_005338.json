@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005338.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:09",
+  "shot_clock": 11,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节剩余9:09，进攻时间11秒；回放横幅为‘NBA常规赛 独行侠—火箭’，但非终场比分"
+ },
+ "possession": "HOU（#2持球突破至罚球线附近，正准备出手）",
+ "formation": "offense: isolation / low_post_set hybrid; defense: drop coverage with weak-side help",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯）在油漆区持球起跳投篮，右脚前跨，左手护球"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（马绍尔）贴身封盖，双臂上举，身体前倾"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在篮下左侧卡位，面向篮筐，准备抢板"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站在右侧45度三分线外，双手张开待接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于弧顶后撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左底角移动中，背对镜头，号码可见"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在后场左侧边线处回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28开阔，左底角HOU_7有空位但被弱侧协防覆盖",
+   "gravity_hint": "HOU_2持球吸引DAL_10与DAL_2双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU #2在罚球线内一步急停中距离跳投，DAL #10正面封盖，DAL #2弱侧协防护框",
+  "alternatives": [
+   {
+    "option": "HOU_2传球右翼HOU_28三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_2假投真传左底角HOU_7",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已起跳且无明显传球意图，防守人已到位形成干扰，属典型单打终结场景",
+  "counterfactual": "若HOU_2提前1帧出球给右翼HOU_28，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

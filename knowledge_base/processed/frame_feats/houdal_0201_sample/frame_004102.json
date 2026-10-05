@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004102.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:25",
+  "shot_clock": 14,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 46，第二节剩余 2:25，进攻时间 14 秒；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#22持球推进至右翼，面向篮筐，队友向左翼转移）",
+ "formation": "offense: motion；defense: man；独行侠多点无球跑动牵制，火箭外线两人贴身、内线收缩护框",
+ "players": [
+  {
+   "id": "DAL_22",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#22（马绍尔实穿13号但画面中号码模糊似22，暂标22），右翼持球，面对HOU_10防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼贴防DAL_22"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（阿门·汤普森实为HOU，此处应为DAL #1？画面中左肘位蓝衣1号存疑；更可能为DAL #0克里斯蒂误认，但号码清晰为1，暂标DAL_1，置信低）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，低位卡位，被HOU_28与HOU_17包夹倾向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下站位，双臂张开护框"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左肘低位协防DAL_0"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，弧顶移动，准备接应"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#35裁判（非球员），位于中圈后方；注：实际球员中无#35，此为裁判，按纪律不入players，但画面可见且易误判，故保留并标注；严格应剔除——修正：visible=false，不列入"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_22"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU_1未及时轮转；右翼DAL_22有出手空间",
+   "gravity_hint": "HOU_28在篮下吸走两人注意（DAL_0+DAL_22吸引协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "DAL_22",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_22右翼持球观察，HOU采用人盯人+弱侧收缩，DAL通过无球掩护试图为底角创造三分机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "DAL_25在顶弧、DAL_0在低位形成双威胁，但无明显挡拆发起者，属连续传导中的motion战术",
+  "counterfactual": "若HOU_17提前换防至右翼，则DAL_22将被迫传球或强投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

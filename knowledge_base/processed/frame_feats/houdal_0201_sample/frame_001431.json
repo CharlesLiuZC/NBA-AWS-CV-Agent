@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001431.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:24",
+  "shot_clock": 24,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌清晰显示：DAL 14，HOU 17，1st节，剩余4:24，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣7号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（范弗里特）持球于三分线外弧顶，身体正对篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线内一步，背身向篮下移动，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU_7，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）从右侧45度向底角移动，未被紧逼"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左侧底角回追，背对镜头，号码可辨"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右侧45度三分线外，双手举高准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）在后场中线附近回撤，身形高大"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧45度HOU_1开阔，左翼HOU_28被协防压缩空间",
+   "gravity_hint": "HOU_7持球吸引DAL_32紧贴+DAL_7侧翼补位倾向，形成局部双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球于弧顶发起早期进攻，DAL_32一对一紧逼，HOU_1外弹创造右侧空位三分机会",
+  "alternatives": [
+   {
+    "option": "HOU_7突分给HOU_28低位",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_7直接干拔三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间充裕（24秒），持球人处于开阔区域且队友已拉开，符合early transition出手节奏",
+  "counterfactual": "若DAL采用2-3联防收缩内线，则HOU_1空位更显著，但当前为盯人防守"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

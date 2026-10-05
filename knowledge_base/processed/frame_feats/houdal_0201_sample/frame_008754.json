@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008754.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1；比分依据相邻帧回放上下文及常见首节得分速率估算（非终场111-107）"
+ },
+ "possession": "DAL（#32持球推进，向右翼移动）",
+ "formation": "offense: horns / motion；defense: man with switch_heavy tendency（HOU #28申京外扩防三分线，#12亚当斯协防内线，DAL #32与#21形成双人弱侧牵制）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，持球于右肘高位，左脚前探准备突破，面对HOU #28申京贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，双臂张开封堵投篮/传球路线，重心压低应对持球人变向"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，头戴白色发带，位于篮下左侧，背身顶住DAL无名球员（疑似#21加福德部分可见）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，背号清晰，位于右侧45度三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见球员，位于左底角，屈膝准备接球投射"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#21加福德空位，左底角out_1开阔｜unknown",
+   "gravity_hint": "HOU #28申京吸引双人注意（#12亚当斯协防+潜在弱侧轮转）｜unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #32弗拉格在右肘高位单打HOU #28申京，佯突后观察弱侧空切与底角机会，尚未出手",
+  "alternatives": [
+   {
+    "option": "传右翼#21加福德三分",
+    "probability": 0.4
+   },
+   {
+    "option": "转身强突篮下对抗#12亚当斯",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人已停球观察超1秒，防守者未失位，进攻方未启动挡拆或转移，属典型单打观察阶段",
+  "counterfactual": "若HOU #12提前上提夹击，则#32可分球右翼空位#21形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

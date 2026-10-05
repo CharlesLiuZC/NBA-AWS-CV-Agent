@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002099.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "31.4",
+  "shot_clock": 18,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 28 HOU 28，1ST 31.4，SHOT CLOCK 18；画面为实时比赛直播（CCTV5+央视网标识），非回放终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球推进至弧顶，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白短裤+红上衣），位于三分线弧顶持球，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁（蓝上衣+深蓝短裤），右翼侧身贴防HOU_28"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（白上衣+红短裤），高位肘区向左翼移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（蓝上衣+深蓝短裤），站在三秒区边缘面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（白上衣+红短裤），左翼45度空位站位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（蓝上衣+深蓝短裤），刚过中线回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（白上衣+红短裤），低位靠近罚球线内侧，背对篮"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1与高位HOU_10形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_28持球吸引DAL_16紧贴，未明显吸走第二人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_28弧顶持球观察，HOU_1左翼空位，HOU_10高位策应，DAL执行人盯人退防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻发起于后场抢断/篮板后快速推进，无掩护动作，属转换进攻初期阶段",
+  "counterfactual": "若HOU_10下顺而非外弹，可能形成高低位配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

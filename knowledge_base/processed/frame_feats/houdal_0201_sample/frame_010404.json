@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010404.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:2",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示倒计时11.2秒，无比分；回放横幅显示‘独行侠—火箭’，但非当前比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（红衣28号申京与17号伊森在罚球线两侧站位，蓝衣20号与13号形成高位双人掩护发起点）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，持球于三分线外弧顶，面向防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于左肘高位，贴身盯防蓝衣13号"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号伊森，站在篮下左侧，准备协防"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣20号（非标准号码表，疑似临时替换或误标；位置为右肘高位，正为13号做无球掩护）"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣00号（非标准号码表，疑似观众误穿或镜头干扰；实际应为HOU球员，但号码不可信，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣，号码模糊，位于右翼三分线外，空位等待"
+  },
+  {
+   "id": "DAL_4",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣4号（非标准号码表，可能为替补或误标），在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，红衣00号/右翼球员处有空档",
+   "gravity_hint": "DAL_13持球吸引HOU_28紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_right_wing"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL 13号持球于弧顶，20号上提作无球掩护，申京紧贴防守，进攻尚未完成挡拆配合",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "13号未传球给顺下的20号，也未启动突破，处于持球观察阶段，掩护已起但未触发后续动作",
+  "counterfactual": "若20号及时顺下，13号可分球形成空切上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

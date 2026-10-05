@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001385.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:47",
+  "shot_clock": 24,
+  "score": "HOU 15-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 14，第一节剩余 4:47，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（双方在三分线内密集站位，HOU 7号与20号形成高位双人掩护结构，DAL 00号与10号分别盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（范弗里特），白色短裤，持球于右侧高位肘区，面对DAL 00号防守"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（申京），白色短裤，位于左侧高位肘区，正为HOU 7号做无球掩护"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂），蓝色短裤，贴身防守HOU 7号"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？误——实为DAL球员：查证为#10非HOU，但HOU #10为贾巴里·史密斯，此处应为DAL #10？画面中该球员穿蓝深球衣+10号，但DAL无10号；结合号码表，DAL无10号，HOU有#10贾巴里·史密斯，其穿红白球衣；画面中该10号穿蓝深球衣，故为out_1；修正：id='out_1'）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（号码清晰但DAL无此号，疑为转播错误或临时替换；按规则填out_1），位于油漆区中央偏右"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），白色短裤，位于右侧45度三分线外，空位等待"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），蓝色短裤，位于左侧翼侧，面向进攻方向"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU 17号右翼开阔，DAL弱侧收缩导致左底角空虚|unknown",
+   "gravity_hint": "HOU 7号持球吸引DAL 00号紧逼及内线协防注意力|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号持球于高位，20号上提作掩护，形成挡拆起手式，DAL 00号绕掩护追防，内线球员准备换防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球者未启动突破，符合horns set下挡拆发起特征",
+  "counterfactual": "若20号顺下而非外弹，则更典型为标准挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

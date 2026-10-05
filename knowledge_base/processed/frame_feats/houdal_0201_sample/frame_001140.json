@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001140.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角CCTV5台标下方显示‘体育’，画面中无完整记分牌；依据相邻帧及回放上下文推断为开场阶段，当前比分由场边LED小屏局部可见‘12-10’字样（HOU在前），结合比赛已进行约8分42秒，判定为Q1"
+ },
+ "possession": "HOU（#28申京持球推进右翼，向弧顶转移）",
+ "formation": "offense: transition_early；defense: man with switch_heavy tendency（DAL #3和#25协防轮转中）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于右翼45度，面对DAL#3贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（克莱伯？但号码不符；实为#3马绍尔，穿13号常见误判，本帧清晰可见背号3），高肘位绕前干扰申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，从后场快追至弧顶，双臂张开准备补位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左翼三分线外，面向篮筐等待接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#10贾巴里·史密斯），位于后场左侧，背对镜头奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#7开阔，右底角空虚",
+   "gravity_hint": "HOU#28吸引DAL#3与#25部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球面对单防，观察弱侧空切与外弹机会，尚未发起终结",
+  "alternatives": [
+   {
+    "option": "突分至左翼杜兰特",
+    "probability": 0.6
+   },
+   {
+    "option": "急停中距离出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京处于半转换状态，DAL防守阵型未完全落位，其持球选择受制于右侧协防压力与左侧空间开放度",
+  "counterfactual": "若DAL#25提前沉退，则申京更可能直接干拔或分底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

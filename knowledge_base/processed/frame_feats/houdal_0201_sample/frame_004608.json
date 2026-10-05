@@ -1,0 +1,142 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004608.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1.7",
+  "shot_clock": "unknown",
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 59 - DAL 51，第二节剩余1.7秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#7在篮下持球出手，进攻方为HOU）",
+ "formation": "offense: low_post_set；defense: man（多名球员在三秒区密集卡位，HOU #7低位持球，DAL多人贴身防守）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在篮下起跳出手，身体前倾，右手持球上篮"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（伊森？但HOU无20号；实际应为out_1，红白球衣20号不可信，按规则填out_1）→修正：HOU无20号，该球员为DAL误穿？不，画面中红白20号实为HOU替补席未列号码者，置信低 → out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（号码可见但HOU roster无20号，疑似转播错误或临时球衣，暂标out_1），位于篮下左侧卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）起跳封盖，右臂伸展，正对HOU_7出手点"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）在HOU_7右侧贴身干扰，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站在罚球线延伸区，面向篮筐，准备抢板"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于左翼三分线内，面向篮下观察"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）站在弧顶，双手叉腰，未参与篮下纠缠"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#81背对镜头站在中场附近，未入players主列表（按纪律：裁判不进players）→ 删除此条"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，但进攻未利用；篮下拥挤",
+   "gravity_hint": "HOU_7吸走至少两人防守（DAL_32 + DAL_7）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在篮下强打，面对DAL_32封盖与DAL_7协防的双人紧逼出手",
+  "alternatives": [
+   {
+    "option": "pass_out_to_corner",
+    "probability": 0.3
+   },
+   {
+    "option": "fadeaway",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间仅剩1.7秒，HOU选择核心单打而非传导，符合末段压哨逻辑",
+  "counterfactual": "若HOU_28提前顺下接应，可能形成2v1错位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

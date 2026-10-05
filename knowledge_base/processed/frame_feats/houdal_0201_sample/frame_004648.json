@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004648.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:49",
+  "shot_clock": 13,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 59 - DAL 51，第3节 11:49，进攻时间13秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#21加福德刚倒地，球权未明确转移，但白队（HOU）多人站位防守，蓝衣#32弗拉格在右翼持球准备发球/推进，故判DAL控球）",
+ "formation": "offense: transition_early（蓝衣刚完成攻防转换，白队尚未落位）；defense: man（HOU球员一对一盯人站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内左侧，双臂张开卡位，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右侧肘区高位，面向左侧观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左肘低位贴身防守蓝衣#10，身体前倾"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，躺在篮下左侧地板，手臂抬起，疑似争抢后倒地"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外持球，面向中路，准备组织"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但属HOU；此处应为DAL误认，实际为HOU#10，但画面中该人穿白球衣，故修正：HOU_10），白球衣#10站在弧顶，正为#17做无球掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶位置为队友#17做无球掩护"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#28（非HOU申京；DAL无28号，实为画面误判，该人穿蓝衣但号码模糊，暂标out_1）→ 更正：可见蓝衣背号为‘28’者不存在于DAL名单，应为HOU球员误入视角；实际左翼蓝衣为#13马绍尔（穿13号），但号码被遮挡，故标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_32开阔，HOU弱侧收缩留出底角空档|unknown",
+   "gravity_hint": "HOU_28申京在油漆区吸引注意，但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "加福德倒地后裁判未鸣哨，DAL持球方在右翼组织下一回合，HOU尚未完全落位防守",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.2
+   }
+  ],
+  "why": "蓝衣#21倒地且球未出界，白队未抢到球权，当前为死球重置阶段",
+  "counterfactual": "若裁判吹罚犯规，则进入罚球或边线球；否则DAL继续进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007864.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:09",
+  "shot_clock": 19,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 83 - HOU 94，4th节 8:09，shot clock 19；顶部横幅为直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#5范弗里特持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（#7与#30），蓝队四人落位半场人盯人，#31退防至底角",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，右翼持球，面向弧顶，无紧逼防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位站位，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右肘高位站位，背身面向内线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶贴防HOU_5，双手张开"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，右底角回撤，面向持球人"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森？错——实为HOU_17伊森（红白），但画面中该位置为蓝衣#17？校正：可见蓝衣#17为DAL球员（号码清晰），位于左翼，面向篮下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，油漆区中央，背对镜头，双臂张开护框"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_5开阔，左翼HOU_7空位；油漆区拥挤",
+   "gravity_hint": "HOU_7吸引弱侧防守注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_5",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_5在右翼持球，HOU_7与HOU_30高位站位形成horns阵型，DAL人盯人防守未换防，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen for HOU_5",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to HOU_7 elbow for mid-range",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未突破，符合horns战术起手式；无掩护动作发生，故非挡拆",
+  "counterfactual": "若HOU_30提前下顺，则可能转为low_post_set或roll-man机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

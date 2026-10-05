@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002807.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:32",
+  "shot_clock": "unknown",
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示剩余时间3:32，未显示具体比分；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在左翼持球准备发球，裁判举手示意死球刚结束，即将由DAL边线发球）",
+ "formation": "offense: transition_early；defense: man（双方球员尚未落位，处于攻防转换初期，DAL球员从底线向中场移动，HOU球员退防中）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球准备边线发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左翼边线持球，面向球场，裁判在其右侧举手示意"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防+卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在罚球线延伸区偏左，双臂张开面向篮筐方向"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），站在三秒区左侧边缘，背对镜头，面向篮筐"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（威廉姆斯），右翼45度位置，面向左侧队友"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右底角附近，面向中场"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#12亚当斯或#30卡佩拉），位于罚球线以下左侧，弯腰姿态似掩护"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，疑似#13马绍尔），站在弧顶，双手举起"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_1与DAL_10之间有空档",
+   "gravity_hint": "HOU_7在高位吸引注意但未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "死球后DAL边线发球前的站位调整阶段，双方尚未形成战术阵型",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "裁判举手+球员静止站位表明死球刚判，尚未进入进攻组织",
+  "counterfactual": "若裁判未举手，则可能为争球或继续比赛"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

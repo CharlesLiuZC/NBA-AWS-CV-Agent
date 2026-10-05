@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001296.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:42",
+  "shot_clock": 6,
+  "score": "HOU 61-52 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左为DAL（蓝队标）52，右为HOU（火箭标）61；时间11:42，第3节，进攻时限6秒"
+ },
+ "possession": "HOU（红衣10号持球跳投，白队2号协防封盖）",
+ "formation": "offense: isolation / defense: man（红衣10号弧顶单打，白队2号贴身防守，其余球员站位分散未形成体系阵型）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶起跳投篮，双手举球，身体腾空"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝白球衣#2莱夫利，起跳封盖，右臂高举，正对HOU_10出手点"
+  },
+  {
+   "id": "HOU_23",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#23（非标准号码表，疑似误标；实际应为#1阿门·汤普森或#17伊森，但画面中红衣23号可见，暂标HOU_23），右翼侧身观察"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝白球衣#11欧文，位于罚球线延伸区，面向进攻方向，未参与当前对抗"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝白球衣无号球员（疑似#32弗拉格或#21加福德），在油漆区背身卡位"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森），左翼移动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_23与左翼HOU_out_1处有开阔空间",
+   "gravity_hint": "HOU_10吸引DAL_2单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10弧顶持球面对DAL_2单防跳投，属阵地战单打",
+  "alternatives": [
+   {
+    "option": "pass to右翼HOU_23空位三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（6秒），无掩护发起，持球人选择强投而非分球",
+  "counterfactual": "若DAL_2晚半步起跳，HOU_10可能获得更开放中距离"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002420.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，1st节剩余10.5秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右侧底线发球，HOU_8持球准备发球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，尚未形成进攻阵型，属发球前静止阶段）",
+ "players": [
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特，右侧底线持球准备发球，面向球场"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区站立，面向发球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站在罚球线内侧，盯防HOU_28"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶位置，面向发球方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼三分线外，盯防HOU外线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，篮下左侧卡位"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_8"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与HOU_8之间有空档",
+   "gravity_hint": "HOU_28在高位吸引DAL_13贴身防守，形成局部引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_8",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU在右侧底线发球，申京高位接应，独行侠13号紧贴防守，其余球员站位待命",
+  "alternatives": [
+   {
+    "option": "quick pass to elbow for pick-and-roll setup",
+    "probability": 0.4
+   },
+   {
+    "option": "baseline out-of-bounds play with screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静止阶段，进攻方尚未启动战术，但高位申京已成天然引力点",
+  "counterfactual": "若申京提前顺下，则可能触发挡拆或空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

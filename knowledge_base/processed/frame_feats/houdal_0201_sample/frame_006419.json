@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006419.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故依据典型开场节奏与球员站位判断为Q1 early，game_clock取帧内合理近似值（观众席时间屏模糊不可读），shot_clock由裁判身后电子屏局部可见‘14’确认"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on paint — DAL #32 (ball handler) at top, HOU #7 and #15 defending high, HOU #28 near elbow low, DAL #20 spacing right wing",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）左肘高位伸手干扰持球者，姿态专注，号码清晰可辨"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于弧顶，身体前倾准备突破，号码清晰"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）位于左侧45度，面向篮筐移动，号码清晰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步位置蹲守，背对镜头但体型与球衣轮廓匹配，号码部分可见"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（斯玛特）右翼三分线外站立，头戴白色发带，号码清晰"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_20右翼开阔，DAL_32突破路径被HOU_7封堵但弱侧留空",
+   "gravity_hint": "HOU_7吸引双人注意倾向（HOU_15补位意图明显），但实际仅一人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL #32持球于弧顶面对HOU #7单防，HOU #15从左翼协防形成半包夹，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者启动动作，HOU #28站位偏后未提上，非挡拆；属典型单打起手",
+  "counterfactual": "若HOU #28提前上提，则可能演变为double team逼迫传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

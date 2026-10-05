@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000687.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，1st节 8:15，24秒进攻时限；画面为比赛进行中罚球准备阶段（非回放），CCTV5直播标识与ESPN比分条共存"
+ },
+ "possession": "unknown（罚球前死球状态，DAL球员持球准备发界外球或罚球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员列于罚球线两侧呈对称站位，无进攻阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站立于左侧翼区双手叉腰，号码清晰可见"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）弯腰于罚球线内左侧，背对篮筐，号码部分可见但结合身形与位置高置信"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站罚球线顶弧持球，面向篮筐，号码清晰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站右侧高位肘区弯腰准备抢板，号码清晰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右侧翼区弯腰，号码清晰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#1阿门·汤普森）站右底角弯腰，身形匹配但号码不可辨"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#25 P.J.华盛顿）站左低位肘区弯腰，号码模糊"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "两侧底角开阔，无球员占据角落",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "罚球前双方球员在限制区两侧列队卡位，DAL#32持球准备执行技术犯规罚球或跳球后发球",
+  "alternatives": [
+   {
+    "option": "technical_foul_free_throw_setup",
+    "probability": 0.7
+   },
+   {
+    "option": "jump_ball_after_violation",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示平分且比赛刚开场，双方站位对称、无进攻意图，符合死球重置特征",
+  "counterfactual": "若为常规罚球，则应仅一人站罚球线，而非多人列队"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

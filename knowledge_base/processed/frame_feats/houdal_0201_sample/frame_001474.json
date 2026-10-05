@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001474.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:03",
+  "shot_clock": 24,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17 - DAL 16，1st节 4:03，24秒进攻时限；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于右侧肘区，面向篮筐，队友在弧顶与左侧翼接应）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（25号+7号），火箭三人收缩内线防突破，15号与7号形成夹击趋势",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右肘高位，双臂张开封堵传球路线，面向DAL_25"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）蹲守篮下，左臂前伸干扰，正对DAL_25突破方向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左翼三分线外，面向球场中央，准备协防或轮转"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）持球于右肘高位，身体微侧，观察防守阵型"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）站弧顶，背身卡位HOU_15，为DAL_25创造空间"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）位于后场中线附近，面向前场，双手张开准备补位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员躺于右底角地板，双手上举，疑似刚完成抢断/争球后失衡"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_17开阔，但未被利用；右底角倒地球员区域空旷",
+   "gravity_hint": "DAL_25吸走HOU_7与HOU_15两人防守注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_25",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25持球于右肘，DAL_7在弧顶做假掩护后外弹，HOU双人包夹致其停球犹豫，进攻停滞",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位双人站位+持球人面对夹击未出球，符合horns战术初始阶段特征",
+  "counterfactual": "若HOU_17及时轮转至右翼，可迫使DAL_25传向底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

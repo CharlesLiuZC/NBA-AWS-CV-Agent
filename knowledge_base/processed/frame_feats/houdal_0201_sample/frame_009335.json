@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009335.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN 转播，DAL 98 - HOU 105，4TH 3:05，24（shot clock）；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非回放"
+ },
+ "possession": "HOU（白球衣7号持球推进至弧顶，队友向右侧翼移动）",
+ "formation": "offense: horns；defense: man（HOU 7号在弧顶持球，两名DAL球员贴身盯防，其余球员站位呈人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶持球，面向篮筐，左脚前倾准备突破"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（马绍尔？但号码模糊；实际应为#13马绍尔穿13号，此处疑似误标；按可见号码暂标out_1，深蓝+13号特征不清晰→out_1），左肘区贴防HOU_7"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），左翼45度位置，面向持球人，准备协防或轮转"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森），左底角三分线外站立，未被紧逼"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂），右翼快速回撤，背对镜头"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），低位背身站位，面对DAL #2（莱夫利）与另一防守者夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），内线贴申京，双手张开准备封盖"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1开阔，右翼DAL_0空位但远离球",
+   "gravity_hint": "HOU_7吸引双人包夹（DAL_13+out_1），申京被两人围堵",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶单打，申京低位接应，独行侠采用双人夹击持球人+内线协防策略",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with申京 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未做掩护动作，申京已落位低位而非上前挡拆，属典型单打起手",
+  "counterfactual": "若HOU_1提前切出接球，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

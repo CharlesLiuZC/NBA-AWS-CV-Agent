@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002649.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示CCTV5台标+‘体育’，右侧蓝条横幅为‘NBA常规赛 独行侠—火箭 直播’；记分牌数字清晰：主队（红白）12，客队（蓝深）10；比赛时间8:47，节次为第一节（根据常规赛开场节奏及比分推断）"
+ },
+ "possession": "HOU（白2号持球于罚球线附近发起进攻，推进方向朝篮筐）",
+ "formation": "offense: horns；defense: man；白2号在弧顶持球，白28与蓝32在罚球线两侧形成Horns站位，蓝方三人贴身盯防，无换防迹象",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森），位于弧顶持球，面对蓝32防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），正面紧贴HOU_2，双臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于左肘高位，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），右肘高位，背对篮筐卡申京位置"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼45度三分线外站位，未被贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），左翼回撤至三分线，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#21加福德），篮下站立，双手举起准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼DAL_13未紧逼形成弱侧空间",
+   "gravity_hint": "HOU_2持球吸引DAL_32+DAL_2双人注意力，但未实际形成double",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2在Horns阵型下于弧顶持球，面对DAL_32一对一防守，申京与莱夫利在肘区对位卡位，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "HOU_2突分至HOU_7三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_2假传真投中距离",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位已成型，持球人有足够时间决策，防守未收缩，弱侧空间存在",
+  "counterfactual": "若DAL提前换防，则HOU_28顺下将获得空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

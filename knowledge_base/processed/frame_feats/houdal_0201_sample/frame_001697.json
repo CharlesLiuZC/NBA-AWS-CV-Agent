@@ -1,0 +1,147 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001697.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:15",
+  "shot_clock": 14,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 22 HOU 21，1ST 2:15，shot clock 14；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#2持球推进右翼，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU双人弱侧协防，DAL外线1-2-2落位）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（杰伦·格林），右翼持球，面对DAL#2防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），右翼贴身防守HOU#2，双手张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左底角站位，面向弧顶"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），高位肘区背身站位，面向HOU内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），已在三秒区，被DAL#13与#21双人包夹"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），内线协防申京，左臂上举"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德），低位补防申京，脚踩罚球线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），弧顶空切路线中，未接球"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），左翼回撤，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU左底角#10与弧顶#1开阔，DAL弱侧收缩留出三分空间|unknown",
+   "gravity_hint": "HOU#28申京在内线吸引双人包夹，形成引力中心|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_2",
+   "HOU_28",
+   "DAL_2",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#2持球右翼发起挡拆，申京提上掩护后顺下，被DAL双人夹击；#2暂未传球，观察弱侧空位",
+  "alternatives": [
+   {
+    "option": "HOU#2突分左底角#10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#2回传弧顶#1再导左翼",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京顺下形成内线威胁，迫使DAL收缩，弱侧出现空档，符合挡拆后分球逻辑",
+  "counterfactual": "若申京未及时顺下，则HOU#2将陷入单打困境，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

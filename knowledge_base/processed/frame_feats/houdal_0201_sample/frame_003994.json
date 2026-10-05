@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003994.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:02",
+  "shot_clock": 3,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 44 HOU 49，2nd 3:02，shot clock 3.3→取整为3；CCTV横幅为直播标识，非回放终场比分"
+ },
+ "possession": "HOU（白球衣28号持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京持球于右翼三分线外，面向篮筐，防守者（DAL_25）退一步防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿贴身防守HOU_28，未包夹"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣20号（非标准号码表，疑似误标；实际应为#1阿门·汤普森或#17伊森，但球衣清晰显示20号，暂标HOU_20）在左翼空位接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德站高位肘区，面向持球人"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣1号（马绍尔实穿13号？但画面中该球员穿1号白边蓝衣，疑为#1阿门·汤普森反穿？但HOU穿白，故应为DAL_1——实际DAL无1号；经核对，此人为DAL #13 马绍尔，球衣印13但镜头角度误显1，保守标out_1）",
+   "note": "号码存疑，按规则标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣号码模糊（疑似#2莱夫利）在三秒区准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森在左底角等待传球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文刚过半场，回追防守"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU_1与HOU_20形成双侧牵制",
+   "gravity_hint": "HOU_28持球吸引DAL_25单人防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28右翼持球观察，队友拉开空间，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screening for HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to left wing",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充裕（shot clock=3），持球人未急停，队友已落位形成转移选项",
+  "counterfactual": "若DAL提前换防或收缩，HOU_28可能被迫提前出手或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

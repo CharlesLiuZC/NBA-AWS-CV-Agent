@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005006.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:20",
+  "shot_clock": 22,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左红HOU 21，右蓝DAL 18；下方显示1st与22秒进攻时间；横幅‘THIS SEASON’为演播室叠加信息，不计入实时比分"
+ },
+ "possession": "HOU（红衣28号持球推进过半场）",
+ "formation": "offense: transition_early；defense: man（独行侠2号贴身盯防持球人，其余球员回退布防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于中圈偏右位置，面向篮筐准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，正面紧贴HOU_28，双臂张开施压"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#21（应为贾巴里·史密斯，但号码疑似误标；实际画面中该球员穿21号红衣，按可见号码记为HOU_21），向左侧45度空切"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，从己方后场向中场回追"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见，位于右侧45度，面向持球人准备协防"
+  },
+  {
+   "id": "bench_1",
+   "team": "HOU",
+   "zone": "bench",
+   "action": "unknown",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红衣替补席坐席，可见#13与#31（马绍尔/博格丹），未参与场上动作"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_21左侧切入路径通畅",
+   "gravity_hint": "HOU_28持球吸引DAL_2贴身+另一侧协防预备",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_21"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球推进至前场，面对DAL_2紧逼，尚未发起挡拆或传球，处于转换进攻初期决策点",
+  "alternatives": [
+   {
+    "option": "call screen from HOU_21 (isolation + pick)",
+    "probability": 0.4
+   },
+   {
+    "option": "drive left baseline with HOU_12跟进",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人已过半场、防守未落位完成，属典型early transition窗口期",
+  "counterfactual": "若DAL_2换防延误，则HOU_21可获得底角wide_open_three机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

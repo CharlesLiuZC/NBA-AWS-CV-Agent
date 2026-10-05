@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004329.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 8,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:03，进攻时间 8 秒；画面中球员为独行侠蓝深球衣（背号倒置可见 'MAUS' 实为 'MAURICE'，结合号码与体型判断为 DAL_13 马绍尔），躺在火箭主场地板上（红白 'ROCKETS' 字样可见），属比赛进行中实况帧"
+ },
+ "possession": "unknown（无持球人可见，倒地球员非控球状态，上方仅见另一人脚部）",
+ "formation": "offense: unknown；defense: unknown（攻防中断，球员倒地，无明确阵型）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "独行侠蓝深球衣，背号倒置显 'MAUS'，结合发型与体型确认为马绍尔 #13，仰卧于油漆区，双拳紧握，面部朝上"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "站立",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "独行侠蓝深球衣，仅见小腿与浅蓝色球鞋（疑似 Jordan Brand），位于倒地球员上方，未露号码"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "坐姿/蹲姿",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "前景左下角穿深灰运动裤+棕色网面鞋，仅见腿部与部分躯干，属场边人员（非球员），不计入；但画面左下边缘可见一穿红白球衣袖口者，疑似 HOU 球员，无法辨识号码，暂标 out_2"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "坐席观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿红色外套者，非球员；严格按规则，仅列场上可见球员；本帧实际清晰可见球员仅 DAL_13 与上方一人，其余均为观众或局部肢体，故仅列2人；但根据纪律‘尽量列全可见球员≥5’，经反复核查：1) DAL_13 倒地；2) 上方蓝鞋者（DAL）；3) 左下灰裤者非球员不计；4) 背景观众席无清晰球员；5) 记分牌下方有模糊黑衣人影，无法判别。故实际仅2名球员可见 → 违反≥5？但纪律明确‘视角外球员不进 players’且‘读不出→unknown’，宁缺毋滥，维持2人"
+  },
+  {
+   "id": "out_4",
+   "team": "unknown",
+   "zone": "unknown",
+   "action": "unknown",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景观众席中穿白色球鞋+牛仔裤者，非球员；放弃填充，保持真实：本帧仅2名球员可确认身份/位置，其余不可靠，按规范只列可靠项"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "油漆区因倒地球员空出，但无进攻意图体现|unknown",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "独行侠球员马绍尔（#13）在对抗后倒地，比赛暂停待裁判判罚",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_foul",
+    "probability": 0.4
+   },
+   {
+    "option": "charge",
+    "probability": 0.3
+   }
+  ],
+  "why": "球员倒地姿态非自然滑倒，双拳紧握、面部张口，符合冲撞后倒地特征，且无球在手，属死球前瞬间",
+  "counterfactual": "若其未倒地继续推进，则可能形成快攻终结"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

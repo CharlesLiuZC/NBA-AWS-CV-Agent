@@ -1,0 +1,147 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006231.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "36.3",
+  "shot_clock": 13,
+  "score": "HOU 58-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 58（红底白字）、DAL 44（蓝底白字），中间显示 36.3 秒、13 秒进攻时限，2nd 表示第二节；回放横幅未覆盖记分牌核心区域，以现场记分牌为准"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion / defense: man — DAL 25 持球于右翼高位组织，HOU 7 防守其身前，其余球员呈动态跑位；HOU 多人收缩内线防突破，无明显联防迹象",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #25 P.J.华盛顿，右翼持球面对HOU#7，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特），正面贴防DAL#25，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32（Cooper Flagg），左肘高位空切接应，HOU#32未紧贴",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣？——误判：实际为HOU红白球衣#32？但画面中该球员穿深蓝+白边球衣，与DAL配色一致；经核对，HOU无#32，应为DAL#32已列；此人为HOU#12亚当斯？球衣颜色偏深灰蓝，号码模糊→out_1；修正：可见HOU球员仅#7、#10（右后方快下）、#28（篮下）；故本条改为：out_1，红白球衣疑似#10贾巴里·史密斯，右后场跟进，号码部分遮挡",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右后场快下接应，背对镜头，号码清晰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣 #13 马绍尔，篮下卡位对抗HOU#28申京，两人近身缠斗"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，篮下顶防DAL#13，双手举高准备干扰"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #11 欧文，弧顶空切至左翼，HOU无人紧随"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #2 芬尼-史密斯，左底角站位，观察持球人动向"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU#2与#10形成弱侧空间点",
+   "gravity_hint": "DAL#25持球吸引HOU#7+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL#25在右翼单打HOU#7，试探步后准备突破或中距离出手，队友分散站位牵制协防",
+  "alternatives": [
+   {
+    "option": "传给左翼空切的DAL#11",
+    "probability": 0.3
+   },
+   {
+    "option": "突分至底角HOU#2",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于强侧单打位置，防守人一对一贴身，无掩护发起迹象，属典型isolation场景",
+  "counterfactual": "若HOU提前换防或包夹，则可能迫使传球触发二次传导"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

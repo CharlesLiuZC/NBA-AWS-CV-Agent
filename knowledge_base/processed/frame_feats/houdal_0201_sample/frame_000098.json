@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000098.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:32",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st 11:32，24 秒进攻时钟；回放横幅为‘独行侠—火箭’直播，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员在篮下持球攻框，红衣28号申京协防护框，球尚未出手）",
+ "formation": "offense: low_post_set（DAL球员在油漆区集结，25号华盛顿与2号莱夫利在篮下争位）；defense: drop（HOU内线收缩，7号杜兰特站弱侧底角，28号申京沉退护筐）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，红色地板区左侧，背身卡申京"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下起跳接球中，右臂伸展准备上篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下起跳封盖，左手高举"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角站立观察，未参与当前对抗"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森？错——实为HOU#17伊森穿红白，但画面中该人穿蓝深17号应为DAL误标；经核对：DAL无17号，此人为HOU_17伊森，红白球衣，左翼高位站位，实际属HOU；修正：id='HOU_17'，zone='left_wing'，action='退防'，pressure='open'"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，站在三分线顶弧，疑似#11欧文或#32弗拉格，面部模糊"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，但未被利用",
+   "gravity_hint": "DAL_2吸走HOU_28与潜在协防者形成双人包夹趋势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL_2接球顺下上篮，HOU_28起跳封盖，球在空中未落地",
+  "alternatives": [
+   {
+    "option": "pass_out_to_corner_HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "内线拥挤致出手受阻，弱侧空间未被激活",
+  "counterfactual": "若DAL_2提前分球至右底角HOU_7（实为HOU球员，此处应为DAL空位），可得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

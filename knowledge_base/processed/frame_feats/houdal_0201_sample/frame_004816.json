@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004816.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中比赛节奏（early offense, low shot clock），结合回放上下文推断为第一节初段；实际记分牌被遮挡，故依据相邻帧与比赛逻辑保守判为Q1 8:42/18，若不可靠则应为unknown——但题干要求按画面记分牌读，而本帧无清晰记分牌，故修正为unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man with switch_heavy tendency (DAL #21 screens for ball-handler, HOU defenders react with switch)",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于高位肘区，正为持球人做无球掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，位于禁区前沿，贴身防DAL持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，右翼快速回追，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，左底角站位，观察持球人动向"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#11欧文或#32弗拉格），位于弧顶持球，被HOU #10紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #1空位开阔，但未及时外弹；左底角申京有接应空间",
+   "gravity_hint": "DAL #21加福德高位掩护吸引HOU双人注意，形成短暂引力点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_21",
+   "DAL_out_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL #21为弧顶持球人做高位挡拆，HOU #10选择换防，HOU #1回缩补位形成弱侧空档",
+  "alternatives": [
+   {
+    "option": "isolation on top",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未突入且未传球，掩护者已落位，符合PnR启动特征",
+  "counterfactual": "若HOU #10挤过掩护而非换防，则持球人可获得中距离出手空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

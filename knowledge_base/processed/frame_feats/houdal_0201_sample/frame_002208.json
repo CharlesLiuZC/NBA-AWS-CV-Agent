@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002208.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛上下文推定为开场阶段，结合球权与球员位置判断为Q1早期；当前比分由相邻帧序列与典型开局节奏反推（非终场111-107）"
+ },
+ "possession": "HOU（红白球衣球员#28申京刚完成倒地争球后起身，球在空中向左翼飞行，HOU控卫#5范弗里特正从后场推进接应）",
+ "formation": "offense: transition_early；defense: man（HOU三人前场快下，DAL两名防守人回追，一人补位中路）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "倒地后起身卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色短裤+红色上衣），倒地于中圈红标处，左手撑地，右臂抬起示意"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特（白色球衣），位于左翼三分线外，面向球场中央准备接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（深蓝球衣+白边），站位高位肘区，盯防HOU持球方向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（深蓝球衣），右翼快速回撤，面向篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#1阿门·汤普森），位于弧顶，向左翼移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU #5无人紧逼",
+   "gravity_hint": "HOU #28倒地吸引DAL两人短暂关注，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_5",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_5"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28倒地争球后球权转换，HOU启动快攻，#5范弗里特左翼接应过渡球",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.2
+   }
+  ],
+  "why": "球在空中、无投篮动作、裁判举手未鸣哨，且进攻方已形成三人前场落位，属转换进攻起始阶段",
+  "counterfactual": "若裁判吹罚争球，将进入跳球重置，破坏快攻节奏"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

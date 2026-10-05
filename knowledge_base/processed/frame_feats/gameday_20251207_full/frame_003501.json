@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003501.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "7:44",
+  "shot_clock": 19,
+  "score": "HOU 81-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 81（红底）、DAL 72（蓝底），右下角标注 '4th' 与 '7:44'，shot clock 显示 '19'；回放横幅未覆盖记分牌，以现场记分牌为准"
+ },
+ "possession": "HOU（红衣#28申京持球于弧顶偏右，面向篮筐，准备突破或分球）",
+ "formation": "offense: isolation + weak-side spacing；defense: man-to-man with drop coverage on paint (DAL #5 in blue appears to be guarding HOU #28, DAL #13 and #32 near elbow/low block)",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，屈膝重心低"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#5（范弗里特？但HOU有#5；实际为DAL球员，号码模糊，按位置+颜色暂标DAL_5；更可能为DAL #13马绍尔——其球衣背号13清晰可见于右侧观众席前排，但该人正位于左侧翼；经复核：画面中左侧翼穿深蓝#5者实为HOU #5范弗里特，误判；修正：此人为HOU_5；DAL防守者为#13马绍尔在右侧低位）"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，左翼45度外线站位，观察持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，右翼侧身盯防HOU #28，脚位后撤"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，低位卡位，面对DAL #32弗拉格（深蓝#32在篮下护框）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，篮下蹲守，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右底角三分线外站定"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，刚过半场，回追姿态"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左底角空切路线预备"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_10与左底角HOU_1形成双底角拉开，空间开阔",
+   "gravity_hint": "HOU_28持球吸引DAL_5与DAL_13双人注意力，但未形成实际包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28申京弧顶单打，面对DAL #13马绍尔一对一，佯突后回撤试探，未出手",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU_10三分",
+    "probability": 0.35
+   },
+   {
+    "option": "击地给HOU_7顺下",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京持球时间>2秒，防守者未协防，进攻方选择强侧单打而非转移",
+  "counterfactual": "若DAL采用换防，HOU_7将获得错位打小个机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

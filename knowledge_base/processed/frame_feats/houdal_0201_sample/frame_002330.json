@@ -1,0 +1,107 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002330.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:5",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，1st 10.5；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "HOU（阿门·汤普森持球站前场，面向右侧，队友在左侧翼准备接应）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，卷发，正面朝右，双手自然下垂，位于弧顶偏左"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯 Jr.，背对镜头，球衣背面可见SMITH JR字样，位于左翼"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，短须，侧脸可见，蹲姿防守右底角区域"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣，仅见背影与部分号码轮廓，疑似#17伊森，位于左底角"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣，仅见上半身与手臂纹身，位于右肘高位，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU双侧拉开空间",
+   "gravity_hint": "HOU_1吸引注意但未被包夹，无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_1在弧顶持球，HOU_10于左翼等待掩护或外切，进攻尚未启动",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，符合horns起手式；无挡拆动作发生",
+  "counterfactual": "若HOU_10快速切入，则转为early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

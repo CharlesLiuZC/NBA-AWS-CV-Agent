@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008587.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:22",
+  "shot_clock": 16,
+  "score": "HOU 103-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 93，第4节剩余4:22，进攻时间16秒；画面左上CCTV5台标+‘体育’，右上横幅‘NBA常规赛 独行侠—火箭 直播’，底部ESPN记分栏同步确认"
+ },
+ "possession": "HOU（白红球衣球员#2在篮下持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set（内线双人包夹下强打）；defense: switch_heavy（多名防守者协防内线，#17伊森外弹补位，#31博格丹诺维奇在三分线外举手示意）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯）在油漆区起跳投篮，身体前倾，双手举球过头"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于罚球线延伸处，面向篮筐，双臂张开准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在右侧45度三分线外，未参与当前攻框"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）在左侧三分线外举双手干扰，面向篮下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在篮下起跳封盖，右手高举，与HOU_2形成对抗"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在左侧低位卡位，背对镜头，号码可辨"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣一名球员（疑似#1阿门·汤普森）在弧顶后退，仅见背影与号码轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与弧顶开阔，HOU_7与out_1处有空档",
+   "gravity_hint": "HOU_2吸引两人包夹（DAL_2+另一蓝衣），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU_2在油漆区接球后强打，DAL_2起跳封盖，形成高对抗中距离出手",
+  "alternatives": [
+   {
+    "option": "HOU_2传球给外弹的HOU_17三分出手",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_2假投真传至底角空位队友",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间尚余16秒，HOU选择内线强点终结而非传导，因防守收缩明显且外线未完全拉开",
+  "counterfactual": "若HOU_17提前外切至底角，HOU_2可分球制造wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

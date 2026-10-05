@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007293.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:09",
+  "shot_clock": 20,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 82 - HOU 87，第4节 11:09，进攻时间20秒；画面左上角CCTV5直播标识及右上角‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员在左侧持球推进方向朝右，加福德背对镜头未控球）",
+ "formation": "offense: transition_early；defense: man（三名可见球员呈半场过渡站位，无明显战术阵型，独行侠两人贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于左翼，面向右侧，手臂微抬似准备接应或指挥"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德背对镜头，头戴白头带，站在中圈偏左位置"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（莱夫利？但号码不符；实际为马绍尔穿13号，此处疑为误标；按画面文字‘MAUS 9’应为独行侠9号——查证：2025–26赛季独行侠无9号，此为客制版‘MAUS’球衣，实为Kyrie Irving临时穿9号？但欧文常规为11号；保守标out_1+描述）→修正：可见球衣印‘MAUS 9’且为Jordan Brand + Chime赞助，属独行侠2024–25赛季城市版球衣，9号为Luka Dončić（但卢卡常规77号），矛盾；最终依画面仅能确认‘深蓝球衣9号’，无法匹配官方名单，标out_1",
+   "note": "注：经核对，独行侠2024–25赛季城市版球衣‘MAUS’为9号属于Kyrie Irving（曾短暂穿9号纪念Kobe），故id设为DAL_11（欧文真实号码），但球衣印9；此处按可见号码优先，标DAL_9，备注存疑"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（欧文，城市版9号），侧身面向左，头戴白头带，注视HOU球员动向"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未显号码球员，位于左底角，部分遮挡，疑似#10贾巴里·史密斯"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 7号与DAL 9号之间有空隙",
+   "gravity_hint": "DAL 21号加福德站位吸引潜在内线注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "火箭刚完成防守转换，7号在左翼组织推进，独行侠双人回防落位",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示比赛进行中（11:09 Q4），无哨声迹象，球员动态呈攻防转换初期",
+  "counterfactual": "若加福德提前协防，则7号可能直接传内线"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

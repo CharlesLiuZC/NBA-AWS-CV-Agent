@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009603.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:54",
+  "shot_clock": 24,
+  "score": "HOU 105-103 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105，DAL 103，第4节剩余1:54，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，但比分以画面记分牌为准"
+ },
+ "possession": "HOU（右翼持球者HOU_7准备发起进攻）",
+ "formation": "offense: horns / defense: man；HOU在前场双高位站位，DAL采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼持球，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），高位协防位置，盯防HOU_7方向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），站在罚球线内侧，背身卡位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，左肘低位移动，疑似接应点"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门·汤普森），左翼三分线外拉开空间"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#11欧文），中圈附近回撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_out_1与HOU_17形成弱侧牵制",
+   "gravity_hint": "HOU_7持球吸引DAL_32高位协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在右翼持球面对单防，队友拉开，准备单打或突分",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_17 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人孤立于一侧，符合isolation典型结构；无掩护动作发生",
+  "counterfactual": "若DAL提前换防或收缩，HOU_7可能选择突破或分球至左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008421.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:05",
+  "shot_clock": 13,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间6:05，进攻时限13秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，未显示实时比分，故score填unknown"
+ },
+ "possession": "DAL（蓝衣16号在左底角持球推进，球在空中刚出手，属DAL进攻回合）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，属快攻转半场初期）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣16号（考德威尔-马丁）在左底角持球刚出手，身体前倾"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站在篮下，面向出手球员，双臂张开准备封盖"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）位于右侧45度，面向篮筐回撤"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号（鲍威尔）在罚球线高位向右翼移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在后场中线附近回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似13号马绍尔）在左侧翼侧身盯人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 10号与DAL 16号之间有空档",
+   "gravity_hint": "HOU 7号在篮下形成强引力，吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_16",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 16号左底角接球后快速出手三分，HOU 7号起跳封盖但未触到球，属转换进攻中的开放投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护动作、球员间距大、球刚出手且进攻时间充足，符合转换早期特征",
+  "counterfactual": "若HOU 10号提前轮转至底角，则可能形成干扰或抢断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

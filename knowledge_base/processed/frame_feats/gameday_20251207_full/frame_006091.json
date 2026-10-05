@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006091.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:49",
+  "shot_clock": 17,
+  "score": "HOU 54-40 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 54（红底白字）、DAL 40（蓝底白字），右下角标‘2nd’与‘2:49’，符合第二节剩余2分49秒；回放横幅‘Injury Report’为画中画叠加，非实时比分干扰项"
+ },
+ "possession": "HOU（红衣球员#1持球推进至前场右侧三分线外，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，高位肘区站位，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，已进入油漆区左侧，背身准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为马绍尔穿13号？但画面中号码模糊，按可见数字暂标3；位置左翼退防）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，低位协防申京，手臂张开"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，位于弧顶后撤，观察持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码（疑似#17伊森），左底角空位站位"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码（疑似#0克里斯蒂），右底角移动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左底角开阔，HOU双侧底角有空间点",
+   "gravity_hint": "HOU_28申京在油漆区吸引DAL_25协防，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1",
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球推进至右翼，申京顺下牵制，形成早期进攻选择",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至申京内线",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1传底角空位",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于快攻尾声阶段，防守尚未落位，申京已切入形成错位威胁",
+  "counterfactual": "若DAL提前收缩，HOU_1可能直接干拔三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

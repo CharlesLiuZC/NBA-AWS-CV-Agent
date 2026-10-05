@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008917.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:25",
+  "shot_clock": 9,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余5:25，进攻时间9秒；回放横幅显示弗拉格数据（非当前比分）"
+ },
+ "possession": "DAL（32号持球推进至弧顶左侧）",
+ "formation": "offense: horns；defense: man（双方多为一对一盯防，HOU内线双人站位似低位协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，持球于弧顶偏左，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特），站位右肘高位，面向持球人，双手张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利），位于左翼45度，向底角移动中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京），在罚球线内一步背身站位，面向篮筐"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森），站右翼三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于左肘低位，疑似为32号做无球掩护"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣4号裁判？不，实为HOU球员——记分牌下方穿4号黑灰球衣者为HOU替补席人员，非场上球员；修正：该人是裁判official_1，不列入players；补入可见球员：HOU_10（贾巴里·史密斯）在右侧45度，蓝深球衣10号？错，HOU穿10号为贾巴里·史密斯，红白球衣，位于右翼稍后；确认：右翼红白10号可见 → id: HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯），右翼三分线外，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与HOU_17之间有空档；左底角开阔",
+   "gravity_hint": "HOU_7在高位形成强干扰点，吸引部分注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 32号在弧顶持球，HOU采用高位夹击倾向的man-to-man，队友在两侧翼拉开空间，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 screening for 32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL_32",
+    "probability": 0.5
+   }
+  ],
+  "why": "32号持球时间充足、无明显掩护动作，但队友已落位形成 horns 基础阵型，下一秒可能启动挡拆",
+  "counterfactual": "若HOU提前换防或收缩，32号将被迫分球至右翼空位HOU_10"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

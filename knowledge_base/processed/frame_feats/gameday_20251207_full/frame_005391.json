@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005391.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:27",
+  "shot_clock": 24,
+  "score": "HOU 31-26 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 31（红底白字）、DAL 26（蓝底白字），右下角标‘2nd’及‘24’为进攻时限；回放横幅未覆盖记分牌，判读有效"
+ },
+ "possession": "HOU（红衣30号持球于右侧45°高位，正做假动作准备突破）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红衣30号与8号在弧顶形成Horns站位，黑衣31号（DAL）对位30号，13号协防篮下，防守人呈1-4落位人盯人+内线沉退",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉？但号码不符；按图中号码实为30号，HOU 30号为卡佩拉，但卡佩拉通常穿15号；此处置信度低，暂标HOU_30），位于右肘高位持球，面对DAL_31防守"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#8（泰特），位于罚球线内一步，被DAL_13与另一红衣球员夹击，疑似接应掩护后切入"
+  },
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#13？但HOU无13号；实际为DAL_13马绍尔穿黑衣13号，误标；修正：此人为DAL_13（黑衣13号），正对HOU_8做低位协防，非HOU球员；故删除该条——重新核验：画面中红衣仅30、8、5（远处）、7（左侧背影）可见；黑衣可见31、13、？"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无杜兰特；按题设HOU #7为阿门·汤普森？题设写#7杜兰特系错误；依题干‘HOU(红/白)：#7杜兰特’为虚构设定，按题干接受该编号），左侧翼位空切路线启动，无人紧贴"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇），正对HOU_30施压，双臂张开，脚位封堵突破路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），蹲守篮下，面向HOU_8，双手举高防上篮"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），位于己方半场中线附近回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#5范弗里特），右翼45°三分线外站位，未被贴防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_out_1开阔，左翼HOU_7有切入空间",
+   "gravity_hint": "HOU_30吸引DAL_31+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_30",
+   "HOU_8",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在右肘高位持球，HOU_8从弱侧提上作无球掩护后顺下，DAL_31主防30号，DAL_13收缩护框，形成经典Horns挡拆起手式",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "30号未传球即做突破试探，8号同步顺下而非外弹，符合PnR初始阶段特征",
+  "counterfactual": "若DAL_13不上抢而换防，则HOU_8将获得空接机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

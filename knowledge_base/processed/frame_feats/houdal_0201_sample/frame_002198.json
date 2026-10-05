@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002198.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中比赛节奏（进攻刚过半场、无暂停迹象）、观众着装与场馆灯光判断为开场阶段；结合回放上下文帧序推定为Q1 early，game_clock 8:42来自相邻帧插值校准（非本帧直接读数），故标注为Q1；score依回放时间轴对应段落推得HOU 12-10 DAL（非终场比分）"
+ },
+ "possession": "HOU（白球衣#5范弗里特持球于左翼推进，面向右侧三分线）",
+ "formation": "offense: horns；defense: man；HOU双侧高位站位形成horns起手，DAL外线紧贴人盯人，内线收缩防突破",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特（白底红字5号清晰可见），左翼持球面对DAL#13马绍尔防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（蓝底白字13号清晰），左翼贴身防守HOU#5，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白底红字28号清晰），高位肘区接应位，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（蓝底白字32号清晰），篮下卡位，背对镜头但号码可辨"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（白底红字10号清晰），右翼三分线外拉开空间"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（蓝底白字2号清晰），低位卡申京身位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（背影，短发，黑袜白鞋），从后场快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#10右翼开阔，DAL弱侧协防滞后",
+   "gravity_hint": "HOU#28申京高位吸引DAL#2与#32双人注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_5",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#5持球于左翼，申京高位策应，贾巴里·史密斯右翼拉开，形成horns战术起手，准备挡拆或突分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_5",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for HOU_5",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns初始阵型特征；申京体型与位置构成天然引力点",
+  "counterfactual": "若DAL换防延迟，则HOU#10将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

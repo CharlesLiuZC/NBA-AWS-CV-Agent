@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004397.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 48 - HOU 54，第2节剩余1:03，进攻时间24秒；画面左上CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10贾巴里·史密斯背对镜头持球于前场左侧，面向篮筐方向）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#13马绍尔、#25华盛顿）形成horns起手，火箭#10持球准备发起，防守方为一对一盯防无换防迹象",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号10（贾巴里·史密斯），背对镜头持球于左翼，右臂有纹身，正面对独行侠#13与#25"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号13（马绍尔），留脏辫胡须，双手叉腰站立于高位肘区，面向HOU_10"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号25（P.J.华盛顿），右臂满纹身，侧身面向HOU_10，左手微抬作干扰姿态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号7（杜兰特），高举双臂站在内线，部分遮挡后方观众，未持球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣仅见背部与短发，位于画面最右侧边缘，疑似#11欧文或#2莱夫利，无法确认号码"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10左侧无协防者",
+   "gravity_hint": "HOU_7在油漆区吸引注意但未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_13",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_10在horns阵型下持球观察，DAL双人高位站位执行人盯人，尚未触发掩护或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on left wing",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位双人站位+持球人未启动，符合horns初始阶段特征；无明显掩护动作发生",
+  "counterfactual": "若HOU_7下顺，则可能转为low_post_set或roll-man finish"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

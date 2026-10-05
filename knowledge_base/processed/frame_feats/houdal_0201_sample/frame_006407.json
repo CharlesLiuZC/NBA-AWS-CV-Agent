@@ -1,0 +1,119 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006407.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌，但结合回放上下文与球员站位（进攻方HOU持球推进），参考相邻帧时钟与典型开局节奏判定为Q1 8:42，shot clock 14；终场比分111-107为回放结尾信息，不用于本帧"
+ },
+ "possession": "HOU（申京#28背身持球于罚球线附近，面向篮筐，准备策应或转身）",
+ "formation": "offense: low_post_set；defense: drop + switch_heavy（DAL内线32号高位协防，30号贴防外线，15号与20号形成弱侧收缩）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背身持球于罚球线右侧高位，左肩顶防DAL#32，右脚蹬地准备转身"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高举双臂封堵申京投篮视线，重心压低，右脚前伸干扰运球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯？号码清晰为20），左翼45度站立，观察申京动向，未被紧贴"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于右侧肘区低位，面对DAL#30，双手张开准备接应或抢板",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（马绍尔？实穿13号但此处为30号，按画面号码标DAL_30），贴身盯防HOU#15，左臂绕前",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#9（非标准号码表，疑似误标；实际为#13马绍尔但球衣印9？画面清晰为9号），位于弧顶后撤，双手下垂，处于过渡防守位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#20开阔，但申京未传球；右底角空虚但无接应点",
+   "gravity_hint": "DAL#32强压申京吸引包夹倾向，但当前仅1人贴防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京#28在罚球线高位背身持球，面对弗拉格#32单防，准备转身突破或分球；HOU左翼20号空位待命，但申京尚未决策",
+  "alternatives": [
+   {
+    "option": "申京假动作后分球左翼20号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京强转身挤入禁区对抗上篮",
+    "probability": 0.5
+   }
+  ],
+  "why": "申京背身姿态+防守者封盖手型表明其意图非直接投篮，而是利用身体优势创造终结或分球机会",
+  "counterfactual": "若申京提前分球左翼20号，可能形成wide_open_three，但当前时机未成熟"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005415.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 24,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节 8:55，进攻时间24秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员#10贾巴里·史密斯持球站位高位，面向篮筐，队友在右侧翼准备接应）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL球员一对一盯防，无明显换防或包夹迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，浅棕发，胡须，位于罚球线延伸高位持球，左手扶球，右手张开示意"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但号码与HOU阵容不符；按规则认不出→out_1），实际应为HOU #7阿门·汤普森？但画面中该球员背对镜头且号码模糊；保守标out_1，红白球衣左侧翼站立"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，金发，正面对HOU_10，双手张开贴身防守，身体前倾"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣后脑勺可见，短卷发，位于画面前景中央偏下，背对镜头，应为DAL球员（可能#11欧文或#2莱夫利），无法确认号码"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣右侧翼站立球员，黑卷发，戴白色护腕，球衣号码不可见，位置对应HOU #17伊森或#8泰特"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU_out_2处于空位；左侧翼被DAL防守覆盖较紧",
+   "gravity_hint": "HOU_10吸引DAL_32单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在horns阵型高位持球观察，DAL_32单人顶防，右侧翼队友空切准备接应三分",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球者未启动突破/传球，符合horns初始阶段特征",
+  "counterfactual": "若DAL选择换防或协防，则HOU_10可分球右侧空位形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

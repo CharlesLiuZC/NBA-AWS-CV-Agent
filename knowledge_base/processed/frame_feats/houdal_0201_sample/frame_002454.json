@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002454.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:0.8",
+  "shot_clock": 0,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，1ST 0.8s；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但画面为实时比赛帧（非回放界面），计时器与比分动态更新"
+ },
+ "possession": "HOU（白球衣30号卡佩拉刚完成篮下出手，球在空中；红白队控球权未转移）",
+ "formation": "offense: low_post_set（卡佩拉低位接球强打）；defense: drop（蓝衣2号莱夫利沉退护筐，其余人半绕前）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，背身靠打蓝衣#2莱夫利，右脚蹬地起跳投篮，球已离手"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，正面封盖姿态，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于罚球线右侧，面向篮筐准备冲抢"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左侧肘区下方，侧身盯防HOU_10"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在三分线外弧顶，双手举高示意篮板位置"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼45度空切至罚球线延伸位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森），左底角三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_0与out_1形成空间点",
+   "gravity_hint": "HOU_30卡佩拉低位强打吸走DAL_2+潜在协防者",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_0",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "卡佩拉低位背打后中距离跳投，莱夫利贴身封盖，球在空中尚未落地",
+  "alternatives": [
+   {
+    "option": "传球给外线空位HOU_0",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给顺下的HOU_10",
+    "probability": 0.2
+   }
+  ],
+  "why": "0.8秒剩余且进攻时间耗尽，持球人选择终结而非传导",
+  "counterfactual": "若提前0.3秒出球，HOU_0可接球三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008010.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；横幅显示‘NBA常规赛 独行侠—火箭 直播’，但未显示实时比分与时间"
+ },
+ "possession": "HOU（#10 Smith Jr. 持球推进，面向篮筐，右脚在前，左臂护球）",
+ "formation": "offense: motion；defense: man with switch_heavy tendency（DAL #16与#30协同夹击持球人，#1（DAL）弱侧协防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，背对镜头持球，左臂缠绷带，位于罚球线内一步"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左臂伸展封堵传球路线，重心压低"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（非标准号码表中DAL球员，疑似误标或新秀；实际为独行侠#30应为非现役，此处按画面判为out_1替代），背身贴防HOU_10，右手干扰"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（马绍尔实穿13号，但画面中该球员穿1号？存疑；按可见号码记为DAL_1），注视持球人，准备轮转"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于弧顶偏右，双手张开准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_30与DAL_1之间有空档；左翼被压缩",
+   "gravity_hint": "HOU_10吸走DAL_16与DAL_30双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "DAL_16",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球面对双人夹击，试图突破或分球；DAL执行强延误+换防准备",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人被两人贴身，队友处于弱侧空位，符合挡拆后持球人吸引夹击、分球空间点的典型结构",
+  "counterfactual": "若DAL_16不提前上抢，则HOU_10可直接中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003355.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:44",
+  "shot_clock": 16,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余 5:44，进攻时间 16 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣7号在罚球线附近持球，面向篮筐，队友在右侧三分线外站位，进攻方向指向右侧底角）",
+ "formation": "offense: horns；defense: man（HOU 7号与7号队友在高位形成双人掩护阵型雏形，DAL 9号与另一蓝衣球员分别盯防；防守方呈人盯人，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于罚球线右侧高位，持球面对防守者，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣9号（鲍威尔）正面贴身防守HOU_7，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于三秒区左侧边缘，背对篮筐，似准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格）站在右侧45度三分线外，面向持球人，未被紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）位于左侧45度三分线外，双手举高准备接球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似11号欧文）站在弧顶偏左位置，面向持球人，手臂下垂"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码不清，疑似1号阿门·汤普森）从后场向中场移动，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_10与DAL_32之间有空档",
+   "gravity_hint": "HOU_7吸引DAL_9单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在高位持球观察，申京顺下牵制内线，贾巴里外弹制造空间，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京",
+    "probability": 0.4
+   },
+   {
+    "option": "spot_up for HOU_10",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+申京已落低位+贾巴里外弹，符合horns战术起手结构，但尚未完成掩护动作",
+  "counterfactual": "若申京提前上提做掩护，则可能触发挡拆并迫使DAL换防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

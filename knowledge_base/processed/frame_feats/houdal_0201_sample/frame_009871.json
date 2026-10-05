@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009871.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "06:43",
+  "shot_clock": 18,
+  "score": "HOU 28-24 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5体育直播画面中观众席上方LED屏无比分、结合比赛进程与球员动作推断为第二节中段；该帧属实时比赛画面（非回放），因CCTV5台标+现场观众+无回放横幅特征"
+ },
+ "possession": "HOU（白红球衣球员持球推进，面向右翼）",
+ "formation": "offense: horns；defense: man（白红28号在高位持球，蓝深21号贴身防守，另一蓝深球员协防侧翼，形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，位于弧顶偏左高位，双手控球，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，戴白色头带，右臂前伸干扰，紧贴申京右侧"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣背影，号码模糊，位于三分线顶弧，向右翼移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣侧影，短发，位于右翼45度，面向篮筐回撤"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣侧坐观众席前排，仅上半身可见，疑似替补或教练组成员，非场上球员——修正：实际为观众；剔除。重列：可见第5人为HOU_10贾巴里·史密斯，左翼三分线外，白红球衣，号码部分可见‘10’，正举手要球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，左翼三分线外，手臂上举示意接球"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10处开阔，右翼被DAL_21压缩",
+   "gravity_hint": "HOU_28吸走DAL_21单人强压，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球面对加福德一对一，左侧贾巴里·史密斯外弹牵制，尚未出手",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_10 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京未做掩护呼叫动作，且HOU_10处于外线空位而非掩护位，更倾向单打起手",
+  "counterfactual": "若申京选择传球给左翼HOU_10，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

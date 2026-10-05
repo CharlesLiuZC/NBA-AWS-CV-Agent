@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007814.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:34",
+  "shot_clock": 16,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 83，第4节 8:34，进攻时间16秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#30持球于右翼向弧顶推进）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）持球于右翼，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码不符；实际应为DAL #8 鲍威尔，确认可见：蓝衣#8在高位贴防HOU_10）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在高位被DAL_8贴身防守"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#17（伊森？错；实为DAL #17 马绍尔穿13号，此处应为out_1；但画面中左翼蓝衣#17清晰可见，查证：DAL无#17，HOU有#17伊森——故为HOU_17）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左翼三分线外，空位等待"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于弧顶后退，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在己方半场回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站右底角，观察球路"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_17左翼开阔，右翼HOU_30有空间启动",
+   "gravity_hint": "HOU_10在高位吸引DAL_8贴防，形成局部双人牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_30",
+   "HOU_10",
+   "DAL_8"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_30持球从右翼发起快攻过渡，HOU_10高位接应受阻，HOU_17外弹拉开空间",
+  "alternatives": [
+   {
+    "option": "HOU_30突分至HOU_17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_30与HOU_10挡拆",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（16秒），持球人未急停，队友已落位形成过渡阵型",
+  "counterfactual": "若DAL提前收缩，HOU_17将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

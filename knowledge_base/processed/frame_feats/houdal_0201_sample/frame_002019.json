@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002019.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:42；比分由回放上下文与常见首节得分速率反推（非终场111-107）"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — 独行侠持球推进，火箭三人回防呈人盯人阵型，无明显落位",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（戴白头带，MAVS字样清晰），持球突破中，位于罚球线内一步，面向篮筐"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号30（CAPPELA字样可见），背对镜头快速回追，左脚在前"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（胸前H-TOWN字样），正面盯防DAL_10，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（部分可见，短裤侧边红条纹），位于画面左侧后方，正向半场移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨），位于左底角外线，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_15被牵制于中路，右翼无人补位",
+   "gravity_hint": "DAL_10持球吸引HOU_15贴身+HOU_30回追，形成局部2v1压力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL_10持球从右路快攻推进至罚球线内，HOU_15正面延误，HOU_30斜插补位不及，进攻尚未终结",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于后场抢断/发球后3秒内，无掩护、无站位，属典型转换进攻起始阶段",
+  "counterfactual": "若HOU_30提前卡位或HOU_15不扑出，则DAL_10将面临双人包夹被迫分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

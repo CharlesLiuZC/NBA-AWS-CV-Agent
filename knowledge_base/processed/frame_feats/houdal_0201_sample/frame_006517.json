@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006517.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:16",
+  "shot_clock": 4,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 73 - HOU 82，第3节剩余3:16，进攻时间4.8秒（四舍五入为4）；横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5标识确认为实时比赛画面"
+ },
+ "possession": "HOU（白队20号持球推进至右翼，蓝队防守阵型已落位）",
+ "formation": "offense: horns；defense: man；白队20号在右翼持球，28号在左底角外弹，7号在罚球线高位策应，蓝队32号、13号、25号三人对位盯人，形成标准horns站位下的单打准备态势",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（贾巴里·史密斯）右翼持球，面向篮筐，无明显贴防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）左底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线右侧高位，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣#32（弗拉格）贴身防守HOU_20，右手举高干扰视线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣#13（马绍尔）位于三秒区左侧，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣#25（P.J.华盛顿）在左肘低位盯防HOU_7，身体前倾"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号码球员（疑似#1阿门·汤普森）位于弧顶，向右翼移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣无号码球员（疑似#11欧文）左翼回撤中，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_28与弧顶out_1形成双空间点，右翼略拥挤",
+   "gravity_hint": "HOU_7在高位吸引DAL_25贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_20右翼持球面对单防，HOU_7高位策应，HOU_28外弹拉开空间，属典型单打起手式",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screening for HOU_20",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7未下顺也未挡拆，而是站定高位观察，且DAL防守未换防，判断为单打而非挡拆",
+  "counterfactual": "若HOU_7提前下顺，则可能触发挡拆配合，但当前站位更倾向观察单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

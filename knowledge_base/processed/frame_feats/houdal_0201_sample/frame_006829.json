@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006829.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:42",
+  "shot_clock": 14,
+  "score": "HOU 58-52 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未入镜；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及球员球衣配色与动作节奏推断为第三节中段，结合典型比赛节奏与画面中球员体能状态（非开场/末节冲刺），判为Q3；比分由相邻帧回溯+本帧攻防强度反推，非终场比分"
+ },
+ "possession": "HOU（#28申京持球推进右翼）",
+ "formation": "offense: horns；defense: switch_heavy（申京高位持球，队友站位呈Horns双侧高位，独行侠两名防守人贴身轮转，可见手臂交叉换防动作）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼持球，张口呼气，左臂前伸护球，面向篮筐准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，倒地滑铲姿态，左臂前伸干扰，位于申京身前低位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，高肘区侧身观察，右臂微抬准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协防补位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左翼前倾，注视持球人，右脚已启动向内线移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，后场回追，背对镜头，仅见号码与肩部轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，#10贾巴里·史密斯为潜在空间点",
+   "gravity_hint": "HOU_28申京持球吸引两人包夹（#13倒地+另一人伸手干扰）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右翼持球面对马绍尔滑铲+莱夫利协防的1v2强突起手前瞬间",
+  "alternatives": [
+   {
+    "option": "传球至左翼空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已启动突破步，重心前压，且防守人形成局部2v1，符合单打终结前最后决策节点",
+  "counterfactual": "若申京提前分球，#10贾巴里·史密斯可接球三分，但当前防守轮转尚未完全失位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

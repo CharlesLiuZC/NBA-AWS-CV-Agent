@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000001.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:43",
+  "shot_clock": 8,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示达拉斯独行侠（蓝标）0 vs 休斯顿火箭（红标）0，比赛时间11:43，第一节，进攻时限8秒；横幅‘SCHN’为转播标识，非回放"
+ },
+ "possession": "DAL（白球衣球员持球推进，面向火箭篮筐）",
+ "formation": "offense: transition_early；defense: man（火箭2名红衣球员贴身盯防持球人与协防者，其余站位呈半场人盯人）",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#11（欧文）持球于罚球线内一步，左脚前倾，面对红衣#9防守"
+  },
+  {
+   "id": "HOU_9",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红球衣#9（贾巴里·史密斯）低重心贴防持球人，双手张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣#28（申京）位于右侧高位肘区，面向持球人，准备协防或卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（莱夫利）位于三分线顶弧后撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣#7（杜兰特）位于左侧45度翼侧，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，右底角空缺；油漆区拥挤",
+   "gravity_hint": "DAL_11吸走HOU_9单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_11",
+   "HOU_9"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "欧文持球于罚球线内一步单打贾巴里·史密斯，申京在高位准备协防，火箭尚未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者靠近持球人，且申京站位偏高未下顺，非挡拆起手",
+  "counterfactual": "若申京提前下顺，则可能触发挡拆战术"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

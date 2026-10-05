@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002070.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28，DAL 27，1st节剩余37.0秒，shot clock 24；回放横幅为‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "DAL（#10持球于弧顶，面向前场）",
+ "formation": "offense: horns；defense: man（四名防守人贴身站位，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯），持球于三分线外弧顶，头戴白色发带，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），左翼45度站立，双手叉腰观察"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京），在罚球线内侧弯腰卡位，背对镜头"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（未匹配标准号，疑似博格丹诺维奇？但号码不符；按可见号码标DAL_31），右翼蹲姿防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10（与DAL_10同号冲突？实为HOU球员：应为#10阿门？但#1已占；画面中该人穿白红10号，结合位置判断为HOU替补或误标；保守标out_1+描述）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无清晰号码，位于左肘低位，弯腰喘息状"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，站在申京身后，双臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_31未及时轮转",
+   "gravity_hint": "HOU_28在油漆区吸走两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_10在horns站位持球观察，HOU双内线沉退，外线未紧逼，形成开放三分机会",
+  "alternatives": [
+   {
+    "option": "DAL_10突分至右翼",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28提上掩护",
+    "probability": 0.2
+   }
+  ],
+  "why": "horns阵型下持球人有充足时间决策，防守人站位偏保守，未施压",
+  "counterfactual": "若HOU外线提前绕前，则DAL_10将被迫传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

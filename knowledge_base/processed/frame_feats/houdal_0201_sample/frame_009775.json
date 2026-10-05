@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009775.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:49.6",
+  "shot_clock": 9,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107 - DAL 105，第4节剩余49.6秒，进攻时间9秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但当前比分以记分牌为准"
+ },
+ "possession": "HOU（白队1号阿门·汤普森持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队双人高位站位（1号+10号），蓝队2人贴身盯防，1号持球准备发起挡拆或突破",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶持球，面向篮筐，左脚在前准备启动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右肘区站位，身体微屈准备为1号做高位掩护"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂（实为#0），右肘区紧贴HOU_10，防其顺下或外弹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于三秒区左侧，面向持球人，双手张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼45度位置，面向篮下，准备接应或卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼回撤中，背对镜头，尚未完全落位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，底线附近退防，背影可见"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼申京（HOU_28）空位开阔，右翼弗拉格尚未到位",
+   "gravity_hint": "HOU_1持球吸引DAL_00与DAL_2注意，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球，HOU_10上提作高位掩护，DAL_00绕掩护追防，HOU_1有突破或分球左翼申京选择",
+  "alternatives": [
+   {
+    "option": "HOU_1直接干拔三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1突分底角（画面外）",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人面对弱侧空位，典型horns pick-and-roll起手式",
+  "counterfactual": "若DAL_2提前换防，则HOU_10顺下将成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

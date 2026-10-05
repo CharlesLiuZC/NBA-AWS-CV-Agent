@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007552.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:30",
+  "shot_clock": 24,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 9:30，24秒进攻时限；画面为现场直播（CCTV5+ESPN双屏），非回放横幅终场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns; defense: man — 独行侠在罚球线两侧站位（horns），火箭采用人盯人防守，发球者DAL_8准备罚球线外发球",
+ "players": [
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#8（独行侠），站在罚球线外正对篮筐，双手举球准备发球"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#30（火箭卡佩拉），背身站在罚球区内左侧，面向DAL_8"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德），站在左肘低位，面向篮筐，准备为队友做掩护"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#20（奥科吉），站在右肘高位，盯防DAL_21"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯），站在右侧45度三分线外，观察发球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "接应",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（疑似马绍尔穿13号但画面中号码模糊，按可见数字暂标31；实际应为#13马绍尔），站在左肘高位，屈膝准备接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），站在右底角，双手叉腰观察"
+  },
+  {
+   "id": "DAL_unknown",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣球员（背影，号码不可辨），位于后场右侧边线附近"
+  },
+  {
+   "id": "HOU_unknown",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣球员（仅见背影，号码不可辨），左底角站立"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_8"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与右底角空档开阔，DAL可向右转移",
+   "gravity_hint": "DAL_8持球吸引HOU三名内线注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_8",
+   "HOU_30",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_8"
+  ],
+  "actual_action": "DAL_8在罚球线外准备发界外球，双方球员在三秒区内外站位完成死球重置",
+  "alternatives": [
+   {
+    "option": "horns set into pick-and-roll",
+    "probability": 0.6
+   },
+   {
+    "option": "quick pass to corner for three",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球点位于弧顶，两名内线在罚球区形成horns结构，符合死球后战术布置起始态",
+  "counterfactual": "若DAL_8直接传给右底角HOU_1身后的空位球员，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

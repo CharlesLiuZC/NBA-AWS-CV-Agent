@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000399.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:42",
+  "shot_clock": 18,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节 9:42，进攻时间 18 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（21号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（DAL 21号在弧顶持球，32号与另一蓝衣球员在罚球线两侧形成Horns站位；HOU红衣球员一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，弧顶持球，面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左肘高位站立，面向持球人，未做掩护动作"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，左翼退防站位，面向球场中央"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，右翼贴身盯防DAL 25号（P.J.华盛顿，可见但号码模糊），实际为#25，但画面中仅见背影+浅色短裤+深蓝上衣，暂标out_1；此处按规则认不出→out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号球员（疑似#10贾巴里·史密斯），位于油漆区左侧，背对镜头卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左低位侧身站位，似为21号做弱侧掩护准备"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 7号被牵制至右翼外线，左底角空虚",
+   "gravity_hint": "DAL 21号持球吸引HOU 1号与中路协防注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 21号在Horns阵型下持球观察，32号与2号分别位于左右肘区，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 21-2",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for 21",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位完整，持球人未启动，防守为单人盯防，无明显掩护动作触发",
+  "counterfactual": "若32号提前上提作掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

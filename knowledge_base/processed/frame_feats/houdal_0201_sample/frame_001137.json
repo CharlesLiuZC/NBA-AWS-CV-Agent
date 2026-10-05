@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001137.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非实时比分"
+ },
+ "possession": "HOU（#7持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（三名DAL球员贴身盯防，#25与#32协防持球人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右手运球向右翼突破，身体前倾，左臂张开护球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于左肘高位，面向持球人，准备接应或掩护",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）从顶弧斜插补位，右臂伸展干扰持球路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）在罚球线内一步沉退，双臂张开封堵突破路径"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于左翼回追，背对镜头，未完全到位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_28可外弹接应|unknown",
+   "gravity_hint": "HOU_7吸走DAL_25与DAL_32两人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7右翼持球突破，DAL_25协防、DAL_32沉退形成双人压迫，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "HOU_7分球至左翼HOU_28空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7强行中距离干拔",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人已启动突破且防守重心偏移，但未到终结点，存在分球窗口",
+  "counterfactual": "若DAL_13提前轮转至左翼，则HOU_28将被覆盖，进攻选择受限"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

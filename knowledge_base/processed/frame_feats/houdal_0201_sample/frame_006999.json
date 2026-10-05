@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006999.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "54.3",
+  "shot_clock": 13,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余54.3秒，进攻时间13秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（#30持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在三分线内密集站位，HOU双侧高位落位形成horns起手，DAL采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于罚球线右侧高位，双手持球，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼三分线外站立，面向弧顶"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区左侧，背身顶防DAL#16"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，油漆区左侧贴身防守申京"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（非标准号码表，疑似误标；实际应为#13马绍尔穿9号？但画面中该球员穿9号蓝衣，位置左肘低位，暂标out_1+描述）",
+   "note": "注：DAL无官方#9，画面中该球员穿9号蓝衣，位于左肘低位，疑似临时替换或转播错误，保守标为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（非标准表；实际为HOU#15谢泼德穿白15号，此处为DAL球员穿15号？画面中右翼有白15号属HOU，左翼蓝15号存疑），暂标out_1：蓝深球衣#15，左翼三分线外"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德，弧顶站立，双手叉腰观察局势"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右底角站立，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1与右底角DAL#7之间有开阔空间；油漆区拥挤",
+   "gravity_hint": "HOU#30持球吸引DAL两名内线（#16与#2）注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU#30在罚球线高位持球，申京低位卡位，阿门右翼牵制，形成horns站位等待传导或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京掩护",
+    "probability": 0.4
+   },
+   {
+    "option": "外传HOU#1三分出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位持球+双侧高位站位是典型horns起手，尚未触发挡拆或传球动作",
+  "counterfactual": "若申京提前顺下，则可能转为low_post_set或roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

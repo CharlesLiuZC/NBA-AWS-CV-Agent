@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010241.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:19",
+  "shot_clock": 24,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11，DAL 8，第一节 6:19，24秒进攻时钟；回放横幅为终场比分（HOU 111-107 DAL），但本帧按实时记分牌判读"
+ },
+ "possession": "HOU（红白球衣20号持球突破，向篮下推进）",
+ "formation": "offense: motion；defense: man，HOU 20号持球切入，28号申京在右侧低位准备接应，DAL 3号（深蓝球衣，号码模糊）贴身防守20号，其余球员呈人盯人站位",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣20号（伊森）持球突破进入油漆区，左脚前跨，身体对抗中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于右侧45度，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣3号（号码模糊，疑似马绍尔13号误识或新秀，暂标DAL_3）紧贴HOU 20号防守"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣17号（非标准号码，DAL无17号；实为观众席误入？但画面中可见一深蓝17号球员在高位，疑为镜头畸变或临时替换；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，位置左翼）跟进防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）从后场快速前插，位于左侧边线附近"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，申京28号无人紧逼",
+   "gravity_hint": "HOU 20号吸引双人注意（DAL 3号+另一协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU 20号持球强突内线，面对DAL 3号贴身防守，试图转身或分球申京",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京",
+    "probability": 0.3
+   },
+   {
+    "option": "fast_break reset after turnover",
+    "probability": 0.1
+   }
+  ],
+  "why": "20号已过半场且无明显掩护人启动动作，申京处于低位但未做挡拆姿态，属单打起手",
+  "counterfactual": "若申京提前上提作掩护，则可转为挡拆战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

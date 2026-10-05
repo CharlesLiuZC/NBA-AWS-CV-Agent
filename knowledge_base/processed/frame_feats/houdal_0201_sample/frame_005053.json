@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005053.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:42",
+  "shot_clock": 17,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 56，第3节剩余9:42，进攻时间17秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣28号申京持球于弧顶，但实际为DAL球员#25 P.J.华盛顿在左侧45°接应，申京为HOU球员；更正：HOU_28申京穿红白28号在弧顶持球，面向右侧，正被DAL_25贴身防守，故 possession=HOU）",
+ "formation": "offense: horns / defense: man；HOU以申京（28）为轴在弧顶发起，两侧翼有7号与10号拉开，DAL四人落位人盯人，17号伊森在罚球线附近协防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白28号申京（高辨识度）在弧顶持球，面对DAL_25贴身防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）位于左翼45°，面向篮筐，未接球但处于空位预备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯站右翼，双手张开，观察申京动向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白17号伊森在罚球线左肘区，面向持球人，准备协防或卡位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "紧逼防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝25号P.J.华盛顿（号码清晰）正面贴防HOU_28，双臂张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝11号欧文站在右底角，背对镜头但轮廓与号码可辨，处于弱侧回撤"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝2号莱夫利在三秒区边缘站立，面向申京方向，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣、号码模糊者（疑似#13马绍尔）在左肘低位卡位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7与HOU_10形成两侧开阔空间点",
+   "gravity_hint": "HOU_28申京持球吸引DAL_25+潜在协防，但当前仅一人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在弧顶单打P.J.华盛顿，尚未出手，队友拉开空间等待突破或分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to HOU_7 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京持球位置与防守人距离<1米，无掩护迹象，属典型单打起手式",
+  "counterfactual": "若申京提前分球至左翼7号，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007755.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（球员#16持球于右侧三分线外，准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无明显战术阵型，属罚球/边线球前暂停后重置阶段）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站在罚球线右侧高位，双手叉腰，面向发球点"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），站在弧顶偏左，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼45度，双手叉腰，观察发球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为独行侠球员？但画面中#31为深蓝球衣，查证应为客队球员；注：实际DAL无31号，此处疑为误标或转播叠加字幕干扰；按画面置信为可见深蓝#31，暂标DAL_31）"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，站在三秒区左侧边缘，弯腰准备抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45度，背对镜头，双手叉腰"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右底角持球，面对裁判准备发边线球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于己方半场左侧，正向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU防线收缩内线，左翼与弧顶空档明显",
+   "gravity_hint": "HOU_30卡佩拉在高位形成内线引力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_16",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_00",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL #16在右底角准备发边线球，双方球员站位等待重启比赛，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_corner_three",
+    "probability": 0.3
+   },
+   {
+    "option": "screen_set_for_isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "边线球位置+24秒全时+防守未施压，典型死球重置阶段，尚未进入战术执行",
+  "counterfactual": "若HOU提前夹击发球人，则可能造成5秒违例或抢断"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

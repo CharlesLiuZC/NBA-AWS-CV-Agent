@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001915.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:56.9",
+  "shot_clock": 24,
+  "score": "HOU 26-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 22，第一节剩余56.9秒，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#10持球于右翼，面向篮筐推进）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进，DAL球员回追形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位肘区空切路线，未被紧贴"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于罚球线内一步，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔实穿13号但画面中号码模糊，暂标31；按常见误标惯例，此处为#13马绍尔），左翼回追"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下护框，双臂张开封堵路径"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#7杜兰特），左侧底线弯腰回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_10与HOU_1之间有空档；左底角无人",
+   "gravity_hint": "HOU_15在油漆区吸引DAL_2注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_10右翼持球推进，HOU_15顺下牵制，HOU_1空切创造右侧三分空间",
+  "alternatives": [
+   {
+    "option": "HOU_10突分至HOU_1底角三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10急停中投",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），防守尚未落位，持球人选择观察而非强攻，符合early transition特征",
+  "counterfactual": "若DAL_2提前协防HOU_10，则HOU_1空位三分机会消失，转为HOU_15低位要球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

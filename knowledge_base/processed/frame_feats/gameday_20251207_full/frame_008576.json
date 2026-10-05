@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008576.jpg",
+ "material_type": "broll",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面为MyNBA游戏界面回放帧，左侧为Box Score统计面板，右侧为游戏渲染比赛画面；无实时记分牌，仅显示球员数据与虚拟场景"
+ },
+ "possession": "unknown（画面为游戏回放静态帧，无明确持球/推进方向）",
+ "formation": "offense: unknown；defense: unknown（游戏渲染场景，非真实战术部署）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯 Jr.，右翼站立，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位肘区后退，注视持球者"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，油漆区低位蹲姿，背对镜头"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左翼持球推进中（球在右手），蓝线外"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，顶弧位置贴身盯防HOU_15"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（头戴白带），右底角弯腰准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_out_1处有空位|unknown",
+   "gravity_hint": "HOU_15持球吸引DAL_32紧逼，未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15持球从左翼向顶弧推进，DAL_32上前施压，HOU_out_1在右底角空切等待传球",
+  "alternatives": [
+   {
+    "option": "HOU_15突分至HOU_10",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_15急停跳投",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于快攻早期阶段，防守尚未落位，空间点已拉开",
+  "counterfactual": "若DAL_32延迟上抢，则HOU_15可直接突破至罚球线"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.65
+}

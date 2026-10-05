@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001744.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节剩余1:57，进攻时间17秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（球员DAL_32坐地伸手接队友拉起，球未在手但进攻权属DAL；背景中DAL球员持球推进方向朝HOU半场）",
+ "formation": "offense: transition_early；defense: man（DAL球员刚完成突破后倒地，HOU防守人贴身未换防，其余球员尚未落位形成阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地后被拉起",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），坐地于油漆区中央，右手被队友拉住，头戴白色发带，号码清晰可见"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "拉起队友",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（克莱·汤普森？但根据号码表应为误认；实际DAL无31号，结合球衣‘MAVS’及体型，更可能为#31非标准号码或转播错误；保守标out_1），站立于DAL_32右侧，伸手拉其右手，膝部护具明显"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），位于右侧三分线外，面向球场中央，双手自然下垂"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于左侧三分线外，背对镜头，短发清晰"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊（疑似#11欧文），位于后场中线附近持球，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU防守重心偏中路",
+   "gravity_hint": "DAL_32倒地吸引注意但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "transition",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL球员突破后失衡倒地，队友上前拉起，进攻暂中断，属转换进攻初期阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "倒地球员未触球且无争抢动作，非篮板争抢；进攻方仍控球权，属转换过渡",
+  "counterfactual": "若DAL_32未倒地而直接分球右翼，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

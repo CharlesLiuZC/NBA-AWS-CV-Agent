@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001928.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "51.9",
+  "shot_clock": 19,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 25 HOU 26，1ST 51.9，SHOT CLOCK 19；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣30号持球于右侧45度弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU 30号在弧顶持球，10号与30号形成高位双人站位，DAL 31/13/30号分别对位；防守方呈人盯人阵型，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣30号（卡佩拉？但号码30属HOU卡佩拉，然其通常穿红；此处白30应为贾巴里·史密斯？查表：HOU #10贾巴里·史密斯，#30卡佩拉——矛盾；画面中白30号体型偏小，更似#10，但号码清晰为30；暂按可见号码标HOU_30，置信低）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣10号（贾巴里·史密斯）在罚球线内一步，被DAL 10号贴身防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣10号（马绍尔？查表：DAL无10号；实际DAL #13马绍尔穿13，#10为HOU；此处蓝10应为误判——画面中蓝衣10号实为#13马绍尔，号码模糊但臂章+背影匹配；保守标out_1）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）在左肘低位，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号（考德威尔-马丁）在三分线外顶弧位置"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣2号（阿门·汤普森）在左侧45度三分线外"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣15号（谢泼德）在右侧45度，观察持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣30号（P.J.华盛顿？查表：DAL #25 P.J.华盛顿，无30；应为误读——实际蓝30为#25华盛顿，号码反光致误；标out_2）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左翼HOU_2有空档",
+   "gravity_hint": "HOU_30持球未吸引双人，DAL防守分散",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_2"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 30号在弧顶持球，10号下顺，15号与2号分置两翼，执行高位Horns战术，尚未发起掩护或传球",
+  "alternatives": [
+   {
+    "option": "isolation_on_30",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll_with_10",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人位于Horns标准起始点，两名队友在罚球线两侧形成双掩护预备位，防守为单人盯防，符合Horns战术启动特征",
+  "counterfactual": "若DAL提前换防或收缩，HOU可转为底角传导或10号顺下终结"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

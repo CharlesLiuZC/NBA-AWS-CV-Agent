@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008103.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（#0持球于弧顶准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球线区域形成Horns站位，HOU #0持球，#28与#1在罚球线两侧高位，DAL双人贴身盯防；防守方采用人盯人，无明显换防或协防动作",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（贾巴里·史密斯），弧顶持球，面向篮筐，准备发球或突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），罚球线右侧高位，被DAL #25贴身防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），罚球线左侧高位，被DAL #16贴身防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），防守HOU #28，身体前倾施压"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），防守HOU #1，双手张开保持距离"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（马绍尔），左翼三分线外站立，未参与当前对位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），后场左侧站立，面向前场"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（疑似#0克里斯蒂），右翼三分线外空位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_out_1处开阔，HOU无球员填补该侧空间",
+   "gravity_hint": "HOU #28与#1各吸引一人防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_0",
+   "HOU_28",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28",
+   "HOU_1"
+  ],
+  "actual_action": "HOU #0在Horns阵型下持球观察，等待挡拆或传球机会；DAL人盯人防守未失位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_0",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing open shooter",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位+持球人高位+两名高位队友+防守人贴身但未协防，典型半场战术起手式",
+  "counterfactual": "若HOU #1向底角移动，则右翼空间将更开阔，可能触发转移球三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

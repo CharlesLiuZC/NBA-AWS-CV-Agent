@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000502.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:51",
+  "shot_clock": 3.6,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 8:51，进攻时间 3.6 秒；回放横幅注明为独行侠 vs 火箭常规赛直播，非终场比分"
+ },
+ "possession": "DAL（右翼持球者 #13 马绍尔正运球突破，防守方 HOU #17 伊森贴身施压）",
+ "formation": "offense: isolation / defense: man；DAL 右侧单打发起，其余球员拉开站位，HOU 采用人盯人，无协防包夹迹象",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，右翼紧贴 DAL #13 防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，右翼运球突破中，身体前倾"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，高位肘区面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，弧顶后退观察局势"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，左底角站定等待机会"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，油漆区内背身卡位申京"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，后场回追中，位置靠左"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，低位协助协防申京"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角 HOU #1 与弧顶 DAL #32 均开阔，但无传球路径",
+   "gravity_hint": "DAL #13 吸引 HOU #17 单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL #13 马绍尔右翼单打 HOU #17 伊森，申京在高位策应，莱夫利卡位内线，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "pass to top DAL_32 for catch-and-shoot",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to left corner HOU_1 (defensive misdirection)",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于强侧单打位置，防守人贴身但无协防，符合 isolation 典型特征",
+  "counterfactual": "若申京提前顺下，可能触发挡拆变体，但当前无掩护动作"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009596.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:55",
+  "shot_clock": "8",
+  "score": "HOU 105-103 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 103，第4节剩余1:55，进攻时间8秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分不用于当前帧"
+ },
+ "possession": "HOU（白球衣球员#7持球于右翼向罚球线突破）",
+ "formation": "offense: horns / defense: man；白队双人高位掩护启动，蓝队21号与32号分别盯防持球人与弱侧射手",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右肘高位，面对DAL_21贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）紧贴HOU_7，左臂张开封堵突破路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站位篮下，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于右侧45度，空切后停步观察"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿）从左侧回撤至三分线内，盯防弱侧"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#10贾巴里·史密斯）在弧顶接应，双手举高准备接球"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35背对镜头站立于罚球线延长线，未入players主列表但可见"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_17与top球员构成两处潜在空间点",
+   "gravity_hint": "HOU_7持球吸引DAL_21+潜在协防者，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在右肘高位持球，DAL_21贴身防守，HOU_17空切右翼，疑似即将发动挡拆或分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.5
+   }
+  ],
+  "why": "高位双人站位+持球人突破姿态+弱侧空切路径符合挡拆启动特征",
+  "counterfactual": "若DAL_32提前上提夹击，则HOU_7可能分球至右翼HOU_17形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

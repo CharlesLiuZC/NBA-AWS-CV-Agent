@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001831.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:37",
+  "shot_clock": 16,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，第1节剩余1:37，进攻时间16秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于左翼三分线外，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；独行侠双人高位掩护站位（#13与#21），火箭三人收缩内线防突破，一人盯外线",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔持球于左翼，面对防守者，准备突破或传球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德站高位肘区，为13号做无球掩护"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣30号卡佩拉在篮下站位，双臂张开防顺下"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣31号博格丹诺维奇站右翼，盯防无球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利位于弧顶，向右侧移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京在左底角肘低位卡位，背身对位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员站右底角，空位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与右翼开阔，DAL外线有2个空位点",
+   "gravity_hint": "HOU_30卡佩拉吸走内线注意力，形成双人协防倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_21",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_out_1",
+   "HOU_31"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL_13持球于左翼，DAL_21高位掩护，HOU_30收缩护框，形成挡拆后分球空间",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horns set下的挡拆启动特征",
+  "counterfactual": "若HOU_30不上提，则DAL_21可顺下攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

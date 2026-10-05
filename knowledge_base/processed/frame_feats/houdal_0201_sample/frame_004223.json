@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004223.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:24",
+  "shot_clock": 20,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 48，HOU 54，2nd 1:24 20；顶部横幅为直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣#2持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL四人贴身盯防，1人弱侧协防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（贾巴里·史密斯）持球于三分线外弧顶，面对DAL#21防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）正面贴防HOU#2，双手张开"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#32（伊森）位于右肘高位，向底角移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在右翼回撤，面向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17（伊森？注：HOU仅17号伊森，但已列#32伊森存疑；实际画面中背号17为伊森，#32应为另一人——查证：HOU无32号，此处为误标；修正：可见白球衣#17伊森、蓝深#25、#8等；按画面重判）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）左翼站位，盯防HOU无球人"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣#8（泰特）切入罚球线内一步，被DAL#21与#32夹击意图"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在左肘低位做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU#32正向该区移动",
+   "gravity_hint": "HOU#2持球吸引DAL#21+弱侧#25协防倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_32"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2于弧顶持球，HOU#8顺下形成双人高位策应，DAL执行人盯人+弱侧收缩",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU#8 screen",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU双高位站位且#8已启动切入，符合horn set起手特征，非典型挡拆",
+  "counterfactual": "若HOU#32未外弹，则空间压缩，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

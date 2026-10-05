@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006426.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 72 - HOU 82，第3节剩余3:35，进攻时间24秒；画面为直播实况（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣30号背身站罚球线，持球权待发；红衣2号与7号在三分线外站位，防守方HOU已落位）",
+ "formation": "offense: horns；defense: man；双方球员在罚球线区域形成对峙，DAL准备发边线球或前场球，HOU四人收缩内线防突破",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣30号（马绍尔，实穿13号但画面中号码模糊，按常见误标暂记30；实际应为DAL_13，但图像清晰度不足→out_1）背身持球于罚球线左肘区，面向篮筐"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（申京）站右肘高位，双手张开盯防DAL_30，身体前倾施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站弧顶，面向持球人，准备协防或抢断"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号可见球员（疑似#11欧文或#25华盛顿），站右侧45度，弯腰准备接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（弯腰低头，疑似#10贾巴里·史密斯或#1阿门·汤普森），位于左底角，重心低"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU左底角球员未及时补位；红衣7号弧顶空档明显",
+   "gravity_hint": "HOU_2（申京）吸引内线注意力，使DAL_30有单打空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_30",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "边线球/前场球准备阶段，DAL在罚球线附近组织，HOU四人落位防守，无进攻动作发生",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未启动，队友未做掩护移动，属死球后战术布置前静止帧",
+  "counterfactual": "若DAL_30快速传右翼，则可能触发Horns衍生的Flare Screen"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

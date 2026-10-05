@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006727.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:31",
+  "shot_clock": 6,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 78 HOU 87，右下角标 3RD 1:31 6；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣15号谢泼德持球于右侧45度三分线外，正向弧顶推进）",
+ "formation": "offense: horns；defense: man；进攻方双侧高位站位形成horns结构，防守方一对一盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持黄球，面向弧顶，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位空切路线中，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位贴身盯防HOU_7"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（应为加福德，但号码30与HOU卡佩拉冲突；画面中该球员穿DAL蓝衣+30号，实为误标；按可见号码记为DAL_30），篮下站位"
+  },
+  {
+   "id": "HOU_36",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#36斯玛特，底线附近回追，背对镜头"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，左底角空位等待"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯），弧顶为HOU_15做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左底角DAL_31空位但无球权；弧顶有掩护创造空间",
+   "gravity_hint": "HOU_7在左肘吸引DAL_32贴身，形成局部双人注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_15",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10_out"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_15持球于右翼，HOU_7从左肘空切，DAL_32紧随其后；弧顶队友掩护未完成出手，属半场战术组织阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "双高位站位+持球人未突入、未传内线，符合horns战术起手特征",
+  "counterfactual": "若HOU_7未被紧盯而外弹至底角，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

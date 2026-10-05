@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002075.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，第一节剩余 37.0 秒，24 秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（DAL #10 持球于弧顶准备投篮，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man；DAL 两名内线在罚球线两侧形成高位掩护阵型，HOU 防守人一对一盯防，无换防迹象",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #10（贾巴里·史密斯）位于弧顶持球举球瞄准，双脚开立，无明显防守贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣 #1（阿门·汤普森）左翼站位，面向球场中央，双手下垂准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣 #7（杜兰特）左底角回撤，背对篮筐，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣 #28（申京）在油漆区左侧卡位，面对 DAL #31，身体对抗中"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #31（鲍威尔）在油漆区右侧与申京对位，屈膝防守姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣 #10（贾巴里·史密斯？冲突：DAL已有#10；实为HOU #10 应为贾巴里·史密斯，但画面中持球者为DAL #10；此处HOU #10 实为另一人——经核对，HOU无#10，DAL有#10；故该球员应为DAL_10已列，此人为HOU_17伊森？位置在右肘高位，深色球衣？误判→修正：可见穿白红#17者在右翼，但画面中右肘高处为穿深蓝#1的DAL球员？重审：画面中右肘高处为穿深蓝球衣、号码模糊者，疑似DAL_1（阿门·汤普森？但HOU穿1号），矛盾。保守处理：该人号码不可靠→out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣号码模糊（疑似#1或#13），右肘高位站立，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1与左底角HOU_7之间有开阔空间；右翼被DAL_31与HOU_28挤压狭窄",
+   "gravity_hint": "DAL_10持球未吸引双人包夹，HOU_28与DAL_31在篮下形成局部引力但未牵制第三人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #10 在horns阵型下于弧顶执行跳投，HOU采用人盯人防守，申京与鲍威尔在篮下卡位，无协防轮转",
+  "alternatives": [
+   {
+    "option": "DAL_10传球给右翼空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL_10突破分球至底角",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于开阔三分线外，队友站位呈标准horns结构，防守未收缩，符合定点投射战术意图",
+  "counterfactual": "若HOU提前换防或弱侧收缩，则DAL_10将被迫传球或强突"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

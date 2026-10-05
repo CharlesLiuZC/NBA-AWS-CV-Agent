@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008059.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（#0 持球于弧顶准备组织）",
+ "formation": "offense: horns；defense: man，双方五人落位半场阵地，HOU双侧高位站位形成horns结构，DAL执行人盯人防守",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（贾巴里·史密斯），弧顶持球，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂），左肘高位贴防HOU_0，双手张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），右肘高位站立，观察持球人"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），右翼45度站位，面向内线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼三分线外站位，手扶膝准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇），左翼三分线外，背对篮筐观察"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），低位弯腰卡位，背对镜头"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#81（裁判？但记分牌下方穿黑衣背号81者为裁判），非球员，不计入；实际可见球员共7人，含1名裁判误入画面，按规则仅列球员：前7人中剔除81，补入：out_1（深蓝球衣、短发、站在HOU_30身后，疑似#2莱夫利，但号码不可辨）→ id: out_1, team: DAL, zone: paint, action: 护框, pressure: unknown, visible: true, desc: '深蓝球衣未见号码，低位蹲守，疑似莱夫利'"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与左翼DAL_31之间开阔，HOU_1为潜在空间点",
+   "gravity_hint": "HOU_0持球吸引DAL_0贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_0",
+   "HOU_30",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "HOU_0在horns阵型下持球观察，尚未发起挡拆或传球，DAL执行标准人盯人",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for HOU_0",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_30站位高位且面向持球人，符合horns掩护预备姿态；无移动迹象故暂判set_play",
+  "counterfactual": "若HOU_30提前下顺，则可能转为low_post_set或roll-man机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

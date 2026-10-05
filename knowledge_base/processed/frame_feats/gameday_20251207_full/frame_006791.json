@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006791.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:18",
+  "shot_clock": 13,
+  "score": "HOU 67-50 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 67（红底）、DAL 50（蓝底），右下角标注 '3rd' 与 '7:18'，确认为第三节比赛进行中；回放横幅文字为实时统计（Clint Capela 4 BLK），非当前比分"
+ },
+ "possession": "HOU（#1 阿门·汤普森持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns / motion；defense: man with drop coverage on paint (DAL #0 and #2 near paint, #13 backpedaling)",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，右翼三分线外持球，面对 DAL #13 马绍尔防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，左底角站位，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，低位背身卡位，被 DAL #2 和 #0 双人协防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂，内线协防申京，脚尖朝向篮筐"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，左肘低位蹲守，手臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，从后场回追至弧顶，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，左翼45度空切路线，暂无接球意图"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，位于后场中线附近，观察前场局势"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角 HOU_10 与左翼 DAL_32 均开阔，右侧因持球人吸引形成局部拥挤",
+   "gravity_hint": "HOU_28 申京在油漆区吸走 DAL_0 与 DAL_2 两人防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #1 在右翼持球观察，申京低位要位吸引双人包夹，贾巴里·史密斯落左底角形成空间点，进攻尚未发起",
+  "alternatives": [
+   {
+    "option": "HOU_1 突破分球至左底角 HOU_10",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1 直接干拔三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_28 撤步转身强打",
+    "probability": 0.25
+   }
+  ],
+  "why": " horns 阵型下高位持球+低位双人吸引，典型空间创造结构",
+  "counterfactual": "若 DAL 改为 zone_2_3，HOU_10 将更易接球出手"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

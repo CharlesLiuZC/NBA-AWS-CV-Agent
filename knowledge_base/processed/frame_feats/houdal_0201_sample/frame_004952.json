@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004952.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭 直播’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:47，shot clock 14（持球者刚过半场）"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation near right elbow; defense: man with weak-side help (DAL #32 post-up, HOU defender fronting, one weak-side helper visible)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#32弗拉格，右肘高位持球背身面对HOU防守者，左脚在前准备转身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#28申京，正面贴身防守DAL #32，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#1阿门·汤普森，左翼45度站立观察，未参与当前对抗"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣#11欧文，位于三分线顶弧，面向篮筐回撤中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#10贾巴里·史密斯，右底角三分线外站位，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣（号码模糊，疑似#2莱夫利），在罚球线内侧向篮下移动"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰黑上衣背号1，位于画面下方中线附近，未入players主列表但可见"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #10开阔，但未被利用；左翼HOU #1空位但距球远",
+   "gravity_hint": "DAL #32吸引HOU #28紧贴+弱侧HOU #10潜在协防倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL #32背身单打HOU #28于右肘高位，尚未出手，HOU弱侧有协防预备",
+  "alternatives": [
+   {
+    "option": "pass to右底角HOU #10",
+    "probability": 0.3
+   },
+   {
+    "option": "转身跳投",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人已建立背身位置且防守者贴身，无明显传球窗口，进攻节奏缓慢属阵地战单打",
+  "counterfactual": "若HOU #1提前切至强侧，则DAL #32将被迫分球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

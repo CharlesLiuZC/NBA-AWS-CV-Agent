@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010235.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:02",
+  "shot_clock": 14,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示‘2’（十位模糊），秒数为2:02；回放横幅显示终场HOU 111-107 DAL，但本帧为比赛进行中，非终场"
+ },
+ "possession": "HOU（红白球衣球员#7杜兰特持球在罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: switch_heavy（多名防守人贴身轮转，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，持球于罚球线右侧高位，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在篮下举臂封堵，正对杜兰特方向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于杜兰特左前方，伸手干扰传球路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在弧顶三分线外，未被紧贴"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，位于左侧45度，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站右侧45度空位，手臂张开待接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊者（疑似#21加福德），在篮下与申京争抢位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼DAL_25未紧贴；油漆区拥挤",
+   "gravity_hint": "HOU_7吸走至少两人防守（DAL_2 + DAL_32）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特高位持球面对双人夹击，尚未出手，队友外弹等待机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护动作发生，防守人主动贴近形成局部2v1，属典型单打场景",
+  "counterfactual": "若HOU_10提前下顺，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

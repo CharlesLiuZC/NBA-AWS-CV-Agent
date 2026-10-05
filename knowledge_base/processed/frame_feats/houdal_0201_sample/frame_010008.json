@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010008.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:05",
+  "shot_clock": 19,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 62, HOU 69, 第三节 8:05, 24秒进攻钟剩19秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员数据，非当前比分"
+ },
+ "possession": "HOU（#26持球于右翼三分线外，面向篮筐，准备组织）",
+ "formation": "offense: horns / motion；defense: man with drop coverage on pick-and-roll threat（HOU #26持球，#28申京在罚球线附近作掩护位，DAL #25与#2紧贴人盯人，中路收缩防突破）",
+ "players": [
+  {
+   "id": "HOU_26",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#26（杰伦·格林？但号码表无26；实际应为HOU未列号球员，置信低→out_1），右翼持球，面对DAL#25"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，右翼贴身防守HOU#26"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区站位，面向篮筐，疑似为持球人设掩护"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下卡位，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（实为阿门·汤普森？但号码表#7为杜兰特，矛盾；画面中#7为黑人球员，短发，穿红白，左翼空切路线，置信低→out_2），左翼移动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶回撤，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左底角三分位，接应姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左肘低位，盯防HOU内线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_26"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#10与右翼HOU#26形成双侧空间点，中路拥挤",
+   "gravity_hint": "HOU#28申京高位掩护吸引DAL#2与#25注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_26",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#26持球于右翼，HOU#28在罚球线设掩护，DAL#25绕掩护追防，HOU#26有传球左底角#10或自己突破选择",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位掩护已形成，持球人未启动突破，属典型挡拆起手阶段",
+  "counterfactual": "若DAL采用换防，则HOU#28顺下将获空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

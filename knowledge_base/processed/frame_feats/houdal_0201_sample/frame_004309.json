@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004309.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:09",
+  "shot_clock": 14,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:09，进攻时间 14 秒；横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "HOU（红白球衣7号持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU 7号在弧顶持球，2号与1号分列两侧高位形成horns站位；DAL 21号、32号、00号呈人盯人防守阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）持球于三分线顶弧，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣2号（亚当斯）位于右肘高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）站右翼45度，拉开空间"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）守左翼，盯防HOU 2号方向"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）蹲守罚球线以下区域，准备协防"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）站右底角，保持防守间距"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（疑似10号贾巴里·史密斯）从左侧切入油漆区，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左底角空虚",
+   "gravity_hint": "HOU_7吸引DAL 21号内收，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号在horns站位下持球观察，2号在右肘高位准备挡拆或手递手，1号外弹牵制，防守为标准人盯人未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_2 screening for HOU_7",
+    "probability": 0.6
+   },
+   {
+    "option": "handoff to HOU_2 at elbow",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU 2号已落位高位且面向持球人，身体姿态预备掩护；DAL 21号未提前换防，符合horns衍生挡拆前兆",
+  "counterfactual": "若DAL采用switch_heavy，则HOU_2掩护后将直接面对小个后卫，利于突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

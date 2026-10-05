@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007653.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:08",
+  "shot_clock": 24,
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 83 HOU 89，4th 9:08；左上角Tissot计时器同步显示9:08 24；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非当前比分"
+ },
+ "possession": "DAL（蓝衣21号持球突破中，向篮下推进）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint（红衣30号卡佩拉沉退护框，10号贾巴里·史密斯外扩防突）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，持球腾空右脚起跳上篮，身体前倾，左臂护球，位于罚球线内一步"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，双脚站定篮下，双臂张开封堵，正对DAL_21起跳轨迹"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左肘高位，侧身面向持球人，准备协防或补位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左侧45度三分线外，面向篮筐移动中"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼回撤至三分线内，观察进攻发展"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于后场中线附近，右手运球向前推进"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右底角三分线外站位，未接球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊（疑似#17伊森），左肘低位卡位，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1与右底角DAL_7之间有开阔空间；左翼HOU_7无人紧贴",
+   "gravity_hint": "DAL_21吸走HOU_30+HOU_10双人注意力，形成局部2v2",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21持球从左路突破至罚球线内一步急停上篮，HOU_30正面封盖、HOU_10侧翼协防形成双人干扰",
+  "alternatives": [
+   {
+    "option": "DAL_21分球右底角DAL_7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL_21假投真传给顺下DAL_13",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已深入三秒区且无明显传球视野，防守收缩集中，选择强攻是合理决策",
+  "counterfactual": "若HOU_10提前绕前阻断突破路线，可能迫使DAL_21回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

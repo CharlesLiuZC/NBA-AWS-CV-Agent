@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000141.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:35",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示9:35、24秒进攻时间；底部横幅为回放信息（MIA vs ORL），非当前比赛比分，故以场边主记分牌为准"
+ },
+ "possession": "DAL（蓝衣球员#3持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（DAL在高位双人掩护启动，HOU四人贴身人盯人，申京在低位卡位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼快速前插，未接球"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，右底角回撤至三分线内，双手张开防守"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（实为马绍尔穿13号但画面中背号模糊，按可见号码标为3；注：实际DAL无3号，此处为画面误显或游戏建模错误，保守标DAL_3），弧顶持球观察"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左肘高位为持球人做无球掩护，面对HOU#10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘高位绕掩护追防，手臂伸展干扰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，右翼三分线外站位，等待传球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼P.J.华盛顿处开阔，HOU弱侧收缩留出空间",
+   "gravity_hint": "HOU#7杜兰特在油漆区吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_3",
+   "DAL_13",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL#3持球于弧顶，#13上提掩护形成挡拆起手式，HOU#10换防跟进，#7内线协防预备",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者与持球人距离<1.5米且有明确切出/顺下意图，符合挡拆初始阶段特征",
+  "counterfactual": "若HOU#10未换防而选择挤过，则可能形成wide_open_three给右翼"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

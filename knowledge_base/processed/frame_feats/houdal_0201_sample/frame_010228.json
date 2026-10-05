@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010228.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示实时比分；画面底部横幅为球员数据（杜兰特13分5板7助），非当前比分；CCTV5台标+ESPN E广告牌，属直播实况帧"
+ },
+ "possession": "HOU",
+ "formation": "offense: isolation (HOU_7持球单打)；defense: man (DAL_25贴身防守，其余协防站位)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右肘低位持球，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，右臂伸展贴防杜兰特，重心压低"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于罚球线内一步，背对镜头，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在三分线外弧顶，双手叉腰观察"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，位于右侧45度，侧身回追，右臂抬起"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8泰特，站在左肘高位，面向持球人，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于篮下左侧，屈膝准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与HOU_8形成弱侧牵制点",
+   "gravity_hint": "HOU_7吸走DAL_25紧逼+潜在协防，但未见双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特在左肘低位持球面对P.J.华盛顿一对一单打，尚未启动突破或投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者靠近持球人，队友站位分散且无挡拆动作迹象，属典型单打起手",
+  "counterfactual": "若HOU_8上前做无球掩护，则可能转为horns变体或handoff"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

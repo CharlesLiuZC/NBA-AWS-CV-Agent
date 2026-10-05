@@ -1,0 +1,111 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005267.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第三节 9:21，进攻时间 24 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL（马绍尔持球于罚球线附近，准备发边线球）",
+ "formation": "offense: low_post_set（独行侠五人站位近篮下区域，准备边线球战术）；defense: man（火箭四人贴身盯防，伊森站右翼协防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼站立，双手叉腰，面向篮下"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（实穿13号），站在边线外持球，准备发球"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（疑似弗拉格，但号码模糊；按可见号码暂标out_1，实际应为DAL_32？但画面中该人穿3号，与已知DAL号码表冲突→置信低）→改为 out_1，深蓝3号，高位接应位，被HOU_17紧贴"
+  },
+  {
+   "id": "DAL_B",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣背号B（实为#13马绍尔队友，但球衣印‘MARSHALL’字样+13号，此处为另一人：#3马绍尔已列，此人为#2莱夫利？但背号不清）→保守标 out_2，深蓝球衣，内线卡位，被两人包夹"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼站立，盯防DAL_3（3号），身体前倾施压"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#6（DAL无6号，疑为#25 P.J.华盛顿误印或镜头畸变；按可见标 out_3，深蓝6号，低位做掩护姿态）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，但无人切入；左翼HOU_1空位但未接应",
+   "gravity_hint": "DAL_3（3号）吸引HOU_17与裁判注意，形成局部双人关注",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13",
+   "HOU_17"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_3"
+  ],
+  "actual_action": "马绍尔持边线球准备发球，双方球员在三秒区密集站位，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "边线球未发出，无运球/掩护动作启动，属死球状态",
+  "counterfactual": "若马绍尔快速传给右底角空位，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

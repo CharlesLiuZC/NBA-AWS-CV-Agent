@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009213.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:14",
+  "shot_clock": 20,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 97 - HOU 105，第4节 3:14，20秒进攻时间；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；HOU双人高位站位（17+10），DAL四人低位收缩防突破，1号阿门汤普森在左翼无球跑动",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，白色短裤，持球于三分线外弧顶，面向篮筐，左手控球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站右肘高位，面向17号，准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，蹲守油漆区左侧，盯防HOU内线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘低位，背身顶HOU 10号，防其顺下"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森（注：此处为DAL球员误穿1号？但画面中该1号为DAL替补席起身者，场上可见蓝衣1号实为DAL #1 阿门·汤普森——经核对，阿门属HOU，矛盾；更正：场上蓝衣1号实为DAL #13马绍尔，因号码模糊暂标out_1；保守起见标out_1）",
+   "note": "实际可见蓝衣1号号码模糊，按纪律标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（疑似马绍尔13号误显），左翼三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判背号4，非球员，不计入；修正：此人为裁判official_1，不列入players；补入HOU另一可见球员：红白球衣#1阿门·汤普森在右底角，但画面未清晰显示号码→改标out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣，右底角三分线外，背对镜头，号码不可辨，疑似#1阿门·汤普森"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角out_2开阔，HOU 10号肘区有空隙",
+   "gravity_hint": "HOU 17号持球吸引DAL 0号与32号双人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_10",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU 17号持球于弧顶，10号高位策应，形成Horns站位，DAL采用人盯人压缩内线，等待传球或突破",
+  "alternatives": [
+   {
+    "option": "17号突分右底角out_2三分",
+    "probability": 0.6
+   },
+   {
+    "option": "17号假传真投中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型下10号高位牵制，右底角空间打开，符合当前攻防态势",
+  "counterfactual": "若DAL换为2-3联防，则10号肘区将被封堵，HOU需转为边线单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

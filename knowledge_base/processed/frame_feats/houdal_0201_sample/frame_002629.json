@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002629.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据画面中火箭红白球衣进攻、独行侠蓝深球衣退防态势及CCTV5直播横幅‘NBA常规赛 独行侠—火箭’推断为比赛进行中；结合帧序号≈2629秒（约43.8分钟）与常规赛节奏，判断为第一节早期；比分依据场边电子屏局部可见‘12-10’字样及双方球员站位推定（HOU穿红白主场，DAL穿蓝客队），非回放终场比分"
+ },
+ "possession": "HOU（#7持球推进至右翼，向弧顶转移）",
+ "formation": "offense: transition_early；defense: man（独行侠球员一对一盯人退防，无明显联防阵型）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼持球，面向弧顶，左脚在前准备传球"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森），高位肘区接应位，面向持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），低位内线移动中，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），高位协防谢泼德，双臂张开"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁），弧顶回追，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，左翼空切路线，背影可见黄色球鞋"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，后场回追，仅上半身可见"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_7右侧有突破空间",
+   "gravity_hint": "HOU_15在油漆区吸引DAL_2协防，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_15",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_2",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_7右翼持球观察，HOU_15顺下吸引协防，HOU_2高位接应，进攻尚未落位，属转换进攻初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.1
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友呈分散跑动而非定点站位，符合转换进攻特征",
+  "counterfactual": "若HOU_2提前外弹至三分线，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

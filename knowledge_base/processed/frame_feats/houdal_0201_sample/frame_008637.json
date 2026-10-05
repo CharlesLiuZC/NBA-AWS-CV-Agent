@@ -1,0 +1,153 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008637.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:57",
+  "shot_clock": 10,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节 3:57，进攻时间10秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣16号持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man（双方多为一对一盯防，HOU 31号与17号在罚球线两侧站位形成horns结构）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼持球，面对HOU 7号防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼贴身防守DAL 16号，双臂张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，高位肘区空切后停步，观察持球人"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为HOU 31号？但画面中该球员穿深蓝+MAVS字样→应为DAL 31号？校验：DAL无31号；HOU 31号为博格丹诺维奇，穿红白；此处为深蓝+MAVS+31→属DAL队服错误？按视觉：深蓝31号站在罚球线左肘，疑似误标；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（非标准号码，DAL无31号；HOU 31号应为红白；此人为深蓝MAVS 31号，可能为转播图层错误或替补未登记；暂标out_1）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在三秒区左侧，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左翼底角外线移动，远离球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无20号；实际为#20属火箭？查表：HOU无20；画面中右底角穿红白20号者应为#20杰伦·格林？但格林已离队；更可能为#20属客队误穿？按视觉：红白20号在右底角伸手要球，暂标out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20，右底角伸手要球，号码可见但不在官方名单，标out_2"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，位于后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU out_2开阔，左翼DAL 2号空位",
+   "gravity_hint": "HOU 7号吸引DAL 16号全部注意力，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 16号右翼单打HOU 7号，队友拉开，无掩护，准备干拔三分",
+  "alternatives": [
+   {
+    "option": "pass to right corner out_2 for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to left wing DAL_2",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于开阔右翼，防守人单防无协防迹象，进攻节奏平稳，属典型单打起手",
+  "counterfactual": "若HOU 17号提前上提协防，则16号将被迫传球，可能触发corner三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

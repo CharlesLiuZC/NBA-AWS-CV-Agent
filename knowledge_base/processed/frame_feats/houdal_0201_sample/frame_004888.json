@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004888.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:25",
+  "shot_clock": 23,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 53，第3节剩余10:25，进攻时间23秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队持球推进，#17伊森在左底角接应，持球者为中路穿白色10号球衣球员，疑似贾巴里·史密斯）",
+ "formation": "offense: transition_early；defense: man（双方快速回防/推进，HOU三人前场快下，DAL三名蓝衣球员收缩篮下协防）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角站位，面向球场中央，双膝微屈准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，弧顶偏左持球，正向右侧突破方向移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京，已在三秒区左侧卡位，面对DAL #25防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，贴身防守申京，左手举高干扰"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，右翼回追，身体前倾，未参与当前防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，左肘低位站位，背对镜头，疑似盯防内线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号可见球员（疑似#1阿门·汤普森），左后场奔跑跟进"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17开阔，右翼DAL_11尚未到位形成空档",
+   "gravity_hint": "HOU_28申京在油漆区吸引DAL_25与潜在协防，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU快攻推进至前场，#10持球观察，#28顺下牵制，#17落左底角待传",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_10",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（23秒），无掩护发起迹象，全员快速落位属典型early transition",
+  "counterfactual": "若DAL_11提前补位左底角，则HOU_17空间被压缩，可能转为中路单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

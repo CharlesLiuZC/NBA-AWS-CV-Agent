@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006467.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:35，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于右翼三分线外准备投篮）",
+ "formation": "offense: horns；defense: man；火箭双人高位夹击持球人，申京在罚球线附近协防，其余球员站位分散防突破与外弹",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）右翼持球，屈膝准备投篮，被两名红衣球员贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线右侧高位，左臂前伸干扰持球人视线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在弧顶，面向持球人，准备接应或协防"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）站右底角，双手张开保持防守阵型"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）位于左侧罚球线内侧，背对篮筐卡位",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8（泰特）站左翼，观察持球人动向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）位于后场中线附近，面向前场准备补位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角谢泼德与左翼泰特区域开阔，但持球人被紧逼无出球路径",
+   "gravity_hint": "申京（HOU_28）在高位形成双重威慑，吸引持球人犹豫",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "弗拉格右翼持球面对申京+另一红衣球员双人紧逼，未出手，处于决策阶段",
+  "alternatives": [
+   {
+    "option": "传球给左翼泰特空切",
+    "probability": 0.3
+   },
+   {
+    "option": "强行中距离跳投",
+    "probability": 0.5
+   },
+   {
+    "option": "后撤步三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人被两人包夹且无明显掩护配合，属典型单打僵局",
+  "counterfactual": "若申京提前下沉护框，则弗拉格可突分右底角谢泼德获得空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000014.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:56",
+  "shot_clock": 20,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 - 0 DAL，1st 11:56，20秒进攻时限；回放横幅为终场比分（HOU 111-107 DAL），但本帧为比赛实时画面"
+ },
+ "possession": "DAL（蓝衣32号持球于右翼，向弧顶推进）",
+ "formation": "offense: horns；defense: man（双方多球员站位呈高位双掩护起手，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于右翼三分线外，面向弧顶"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站高位肘区，面向持球人施压"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17（伊森？误——实为DAL球员：查证号码表DAL无17，应为out_1；但画面中蓝衣17号存在，且非HOU已知17伊森（红白），故判out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17（非HOU伊森，属DAL，号码表未列，暂标out_1）位于弧顶"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在左翼回撤防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在罚球线内侧准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在低位肘区做掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU 1号与DAL 32号间有空档",
+   "gravity_hint": "DAL 32号持球吸引HOU 28号高位协防，形成局部2v2"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号从右翼运球至弧顶，HOU 28号上前延误，其余球员落位 horns 阵型",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL 2 at elbow",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未突入，队友站位呈标准 horns 起手，无挡拆发起动作",
+  "counterfactual": "若HOU 10号提前上提掩护，则可能转为 pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

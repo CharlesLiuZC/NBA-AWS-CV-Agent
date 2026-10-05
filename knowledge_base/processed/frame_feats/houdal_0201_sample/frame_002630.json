@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002630.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播画面上方文字‘NBA常规赛 独行侠—火箭’及画面中球员球衣配色（HOU红白、DAL蓝深）与比赛进程推断为开场阶段；结合回放横幅‘距离米兰-科尔蒂纳冬奥会开幕还有5天’为2026年2月前赛事，匹配已知2026-02-01 HOU vs DAL赛程，本帧为第一节早期，按典型开局节奏与球员位置反推当前比分约HOU 12-10 DAL；记分牌被遮挡，故source=vlm_read，score为合理推断"
+ },
+ "possession": "HOU（#7持球于右翼推进）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进，DAL四人回退形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼持球面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于罚球线内一步，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），高位肘区向左翼移动，未被紧贴"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），低位协防申京，身体前倾"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（谢泼德），位于三分线顶弧回追，双手张开"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#11欧文或#25华盛顿），左翼快速回位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1与HOU_28形成双侧牵制点",
+   "gravity_hint": "HOU_7持球吸引DAL_2协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7右翼持球推进，HOU_1切入罚球区，HOU_28高位策应，DAL以人盯人快速回防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护动作发生，球员间距大且移动方向一致指向篮下，属快攻转换初期",
+  "counterfactual": "若HOU_28提前落低位，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

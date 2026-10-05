@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008500.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:05",
+  "shot_clock": 14,
+  "score": "HOU 101-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101 - DAL 91，第4节剩余5:05，进攻时间14秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "DAL（蓝衣32号在油漆区持球，红衣28号贴身防守，推进方向朝左翼）",
+ "formation": "offense: low_post_set（32号低位背身要球）；defense: drop（红衣7号与17号收缩护框，28号单防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，背身靠打，右脚在前，左手控球，位于罚球线内左侧油漆区"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，正面贴防32号，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站右肘高位，面向篮筐，准备协防或抢板"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站右侧45度三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左底角，面向球场中央"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码（疑似#11欧文），站在弧顶，双手叉腰观望"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码（疑似#5范弗里特），位于后场中线附近"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼伊森（17号）与左底角阿门（1号）形成两侧拉开空间；油漆区拥挤",
+   "gravity_hint": "32号弗拉格吸走申京（28号）贴防，杜兰特（7号）被牵制在肘区",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格（32号）低位背身单打申京（28号），杜兰特（7号）弱侧协防准备包夹",
+  "alternatives": [
+   {
+    "option": "传球右翼伊森（17号）空切",
+    "probability": 0.3
+   },
+   {
+    "option": "转身跳投",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻时间尚余14秒，32号已深入油漆区且有身体对抗，属典型低位单打节奏",
+  "counterfactual": "若申京提前绕前，则32号可能直接分球右翼伊森形成空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

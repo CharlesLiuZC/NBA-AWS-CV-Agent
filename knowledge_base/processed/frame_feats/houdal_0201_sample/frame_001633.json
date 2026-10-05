@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001633.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:43",
+  "shot_clock": 12,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21，DAL 20，第一节剩余 2:43，进攻时限 12 秒；横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非比分"
+ },
+ "possession": "HOU（白球衣25号持球突破右路，向篮下推进）",
+ "formation": "offense: motion；defense: man，HOU 25号持球突破，队友分散站位拉空间，DAL 多人贴身盯防形成局部包夹趋势",
+ "players": [
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣25号（实为HOU #25 P.J.华盛顿？但HOU无25号；更可能为DAL #25 P.J.华盛顿穿蓝深球衣——此处矛盾：画面中持球者为白球衣25号，HOU无25号，DAL有#25；结合球衣颜色与队标，应为DAL_25误穿白？但HOU主场穿白，DAL客穿蓝深；观察：该球员球衣为白色+红色边，号码25，属HOU主场球衣；HOU无25号，故判定为out_1：白球衣25号，位置右肘低位持球突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在罚球线附近协防持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯在左翼等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在高位卡位防内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京在后场回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔在右底角空位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（HOU无7号；实为#7杜兰特？但KD不在HOU；疑为out_2：白球衣7号，位于弧顶）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_13开阔，左翼HOU_10半空位",
+   "gravity_hint": "HOU_out_1（25号）吸引DAL_25与另一蓝衣球员双人压迫",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "out_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "HOU 白25号持球从右肘突破，DAL 25号与另一防守者形成夹击，进攻受阻未出手",
+  "alternatives": [
+   {
+    "option": "传球右底角DAL_13三分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传弧顶HOU_7再组织",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人被双人紧逼，突破路线受限，空间点在弱侧底角但传球路径被封堵",
+  "counterfactual": "若HOU_10提前切出至罚球线，可形成短传机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

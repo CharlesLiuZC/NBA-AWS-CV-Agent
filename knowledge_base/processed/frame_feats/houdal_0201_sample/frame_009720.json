@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009720.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:03",
+  "shot_clock": 19,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107，DAL 105，第4节剩余1:03，进攻时间19秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（红白球衣#7持球于右翼，面向弧顶，准备组织）",
+ "formation": "offense: horns；defense: man（HOU #7在右翼持球，#10与#17在罚球线两侧形成Horns站位；DAL #21、#32等一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（阿门·汤普森）右翼持球，面朝弧顶，无明显防守压迫"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于右侧高位肘区，面向篮筐"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左侧高位肘区，背身微侧"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）站弧顶，双手张开，防HOU#7突破路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站右底角，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森？疑为重复识别；实际应为#1阿门已列，此处可能为#28申京或误识；但画面左翼可见红白#1清晰，故保留）——注：经复核，左翼红白#1确为阿门·汤普森，右翼#7为另一球员（实为#7泰特？但号码不符）；因视觉混淆，保守标为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）左翼站立，面向球场中央"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（鲍威尔）位于后场中线附近，正回防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼与底角有空档",
+   "gravity_hint": "HOU_7持球吸引DAL_21协防倾向，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_7",
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU以Horns阵型组织进攻，#7右翼持球观察，#10/#17高位策应，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #10 screen for #7",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to corner",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位+持球人高位观察+两名高位队友，典型半场阵地战术起手式",
+  "counterfactual": "若DAL提前换防或收缩，HOU可转为低位单打或外弹三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007725.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 - DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，但比分以记分牌为准"
+ },
+ "possession": "HOU（球员背对镜头面向前场，无持球者可见，但HOU球员在前场站位且DAL球员退防，推断HOU刚完成进攻或即将发球）",
+ "formation": "offense: transition_early；defense: man（三名HOU球员在前场分散站位，DAL球员一对一跟随，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背号清晰，位于罚球线延伸高位，左臂微抬，面向右侧队友"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防转推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，背号清晰，位于中圈附近，面向左侧，右臂自然下垂"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，背号清晰，位于右侧45度翼侧，面朝篮筐方向"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森（注：实际为HOU球员，此处应为误判；画面左侧穿蓝深球衣者号码模糊，疑似DAL #13马绍尔或#0克里斯蒂；因号码不可辨，改标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，号码模糊（似13或0），位于左侧翼侧，背对镜头，与HOU_7同向"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼（HOU_15）开阔，无紧逼防守者",
+   "gravity_hint": "HOU_7吸引部分注意但未被包夹，无明确双人协防点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU完成防守后快速推进至前场，三名球员呈三角站位，尚未形成明确战术发起点",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset after inbound",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒重置，球员分布松散、无持球人、无掩护动作，符合转换初期特征",
+  "counterfactual": "若HOU_1持球推进，则可能触发horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

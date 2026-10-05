@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007999.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 17,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 85，第4节剩余7:02，进攻时间17秒；回放横幅‘NBA常规赛 独行侠—火箭 直播’为节目包装，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在弧顶持球，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns；defense: man（HOU双侧高位站位形成horns起手，DAL四人落位人盯人，#31与#16分别盯防弧顶与右翼）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，弧顶持球，身体微屈，观察防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，左肘高位贴身盯防HOU_1"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼45度站立，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼45度空位站位，举手要球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，左低位卡位HOU内线球员（疑似#28申京背影），未完全入镜"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣球员（号码模糊，疑似#10贾巴里·史密斯），右底角三分线外移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼#7杜兰特与右底角out_1形成双侧开阔空间",
+   "gravity_hint": "HOU_1持球吸引DAL_31紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在horns阵型下持球观察，左侧#7杜兰特空切至翼侧，右侧底角有接应点，尚未发起传球或突破",
+  "alternatives": [
+   {
+    "option": "传左翼#7三分出手",
+    "probability": 0.45
+   },
+   {
+    "option": "突破中路吸引协防后分底角",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位+防守人未收缩，持球人有充足决策时间，空间点明确",
+  "counterfactual": "若DAL采用换防或提前夹击，则HOU_1将被迫提前出球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

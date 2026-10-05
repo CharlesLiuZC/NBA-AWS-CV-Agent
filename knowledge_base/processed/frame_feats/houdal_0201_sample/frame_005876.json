@@ -1,0 +1,129 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005876.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:27",
+  "shot_clock": 24,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77，DAL 64；第3节剩余6:27，进攻时限24秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "HOU（#28申京持球于弧顶准备投篮）",
+ "formation": "offense: horns；defense: man；申京在弧顶持球，两侧各站一名队友形成Horns站位，独行侠四人落位人盯人防守",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球瞄准，双脚开立，无明显防守贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45度站立，面向篮筐，未被紧逼"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（注：HOU无20号，但画面中该球员穿红白20号，疑似客串/误标；按规则认不出→out_1；修正为out_1）",
+   "note": "HOU号码表无20号，实际应为替补或误穿；暂标out_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左肘低位蹲姿防守申京，手臂前伸施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，左底角弯腰准备抢板，面向内线"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，左翼侧身观察，双手张开防突破"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（注：DAL号码表无10号；画面中左后方球员穿深蓝10号，实为#13马绍尔误标？但号码清晰为10，故标out_2）",
+   "note": "DAL无10号，认不出→out_2"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#1与右底角#20形成双空间点，右侧开阔",
+   "gravity_hint": "申京持球吸引两人注意（#32+弱侧协防者），但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球面对弗拉格单防，准备三分出手，队友拉开空间",
+  "alternatives": [
+   {
+    "option": "传球右翼#1切入",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真突中路",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京处于开阔区域且防守人未协防，符合单打决策条件",
+  "counterfactual": "若弗拉格提前换防或协防，则申京可能选择传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

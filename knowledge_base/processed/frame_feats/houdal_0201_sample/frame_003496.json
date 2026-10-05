@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003496.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 43-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 43 - DAL 41，第二节 5:30，24秒进攻时钟；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣25号P.J.华盛顿持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（DAL在高位双掩护站位，HOU四人外线盯人+1人护框，申京在篮下准备协防）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球，身体微屈，右脚前探，准备突破或传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左肘区贴身盯防DAL_25，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下卡位，背对镜头，双手举高准备干扰"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左翼45度空切后回撤，观察持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20阿门·汤普森（注：实际应为#1阿门·汤普森，但画面中该球员穿20号白球衣且头带白色发带，结合HOU号码表无#20，疑为转播误标或备用球衣；按可见号码暂标HOU_20），右翼站立，面向球场中央"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，左低位为持球人做无球掩护，背身挡拆姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，位于后场三分线外，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20与左底角空档开阔，DAL可分球转移",
+   "gravity_hint": "DAL_25持球吸引HOU_10紧逼，申京被迫内收护框",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25在horns站位下持球观察，HOU采用人盯人+弱侧收缩，尚未发起进攻动作",
+  "alternatives": [
+   {
+    "option": "DAL_25突分至右翼HOU_20空位",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_25回传给左低位掩护人DAL_13顺下",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下持球人通常选择突分或高低位联动，当前防守未失位，进攻节奏平稳",
+  "counterfactual": "若HOU申京提前上提夹击，则DAL_25将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

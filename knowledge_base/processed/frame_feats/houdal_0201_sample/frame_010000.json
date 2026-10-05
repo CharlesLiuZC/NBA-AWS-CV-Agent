@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010000.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "33.8",
+  "shot_clock": 24,
+  "score": "HOU 54-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 51 - HOU 54，第二节剩余 33.8 秒，24 秒进攻时钟满；画面底部横幅为史密斯数据（非实时比分），不用于 score 字段"
+ },
+ "possession": "HOU（白球衣球员右翼持球推进，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU 多人无球跑动牵制，DAL 防守人一对一贴防，无明显包夹或联防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右翼持球，面对 DAL #25 防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，右翼紧贴 HOU #10，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，位于罚球线内一步，背身卡位准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，站在左侧肘区低位，面向篮筐观察持球人"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #00（实为 #0 克里斯蒂，球衣印00误读），位于弧顶向左翼移动"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，左底角站位，手臂举起示意要球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员从后场回追，仅见背影与短裤，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU_out_1 处于空位；右侧被压缩",
+   "gravity_hint": "HOU_10 吸引 DAL_25 紧贴，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10 在右翼持球面对单防，做试探步未出手，申京顺下但未形成传球机会",
+  "alternatives": [
+   {
+    "option": "传左底角空位",
+    "probability": 0.6
+   },
+   {
+    "option": "强突中路造犯规",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人选择单打而非转移，防守人未协防，空间点存在但未被利用",
+  "counterfactual": "若及时分球左底角，可能形成 wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

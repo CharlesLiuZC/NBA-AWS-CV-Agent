@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002545.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:06",
+  "shot_clock": 9,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 28 分，第二节剩余 11:06，进攻时间 9 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔在右侧底角持球，面向篮筐，队友正内线强攻）",
+ "formation": "offense: low_post_set（DAL球员在罚球线以下三人围抢/卡位，疑似低位要球或二次进攻）；defense: man（HOU三名红衣球员贴身防守内线区域，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于油漆区左侧，双臂张开防守内线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于罚球线附近，面向篮下参与包夹"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），右底角持球，未出手，面向内线"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下/卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#2莱夫利或#21加福德），在篮下被两名HOU球员围防"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，位置在左肘低位），背身站位似为内线球员做掩护"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，位于三分线顶弧），面向己方半场回撤"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU无人协防，DAL_13处开阔；但内线拥挤",
+   "gravity_hint": "油漆区三名DAL球员吸引至少四名HOU防守人，形成强引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "DAL_13",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_out_1"
+  ],
+  "actual_action": "DAL球员在篮下争抢前场篮板后二次强打，HOU双人包夹封堵，球尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "篮下多人卡位+球未离手+进攻时间尚余9秒，符合前场篮板二次进攻特征，非挡拆发起",
+  "counterfactual": "若DAL_13提前外传，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001283.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合球员站位与球权状态，时钟约8:47，比分参考相邻帧与回放上下文（非终场）"
+ },
+ "possession": "DAL（鲍威尔#7持球于右翼，面向篮筐准备发起进攻）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（申京#28在罚球线附近卡位，弗拉格#32高位策应，鲍威尔#7右翼持球，HOU双人低位站位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，深色短裤，站在罚球线右侧高位，双手张开卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，白色头带，位于三分线顶弧，抬头观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但号码不符；实为贾巴里·史密斯？——但按给定号码表HOU#7为杜兰特，此处置信度低），左翼侧身盯防P.J.华盛顿#25"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼持球，身体微屈，准备突破或传球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于右侧肘区低位，正为鲍威尔做无球掩护"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右底角三分线外站立，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊者，位于篮下左侧，双臂张开护框"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角伊森#17开阔，但未被利用；顶弧弗拉格#32有接球空间",
+   "gravity_hint": "弗拉格#32吸引HOU中锋申京#28注意，形成高位牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_7",
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "鲍威尔#7右翼持球，华盛顿#25为其做无球掩护，申京#28提前协防，进攻尚未启动",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_7",
+    "probability": 0.3
+   },
+   {
+    "option": "horns set with DAL_32 as screener",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位弗拉格#32站位+华盛顿#25切向掩护位，符合horns衍生的pick-and-roll启动前兆",
+  "counterfactual": "若申京#28未提前协防，鲍威尔可直接突破或分球至底角伊森"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

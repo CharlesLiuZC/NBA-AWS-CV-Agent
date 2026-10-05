@@ -1,0 +1,101 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001964.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "39.5",
+  "shot_clock": 24,
+  "score": "HOU 28-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 25 HOU 28，1ST 39.5，SHOT CLOCK 24；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，属实时比赛非回放"
+ },
+ "possession": "HOU（白球衣球员面向前场，蓝球衣#30背身防守，无持球人可见但进攻方向朝右，结合比分与时间推断HOU刚得分或控球推进）",
+ "formation": "offense: transition_early；defense: man（两名球员近距对位，背景观众席模糊，无明显阵型站位，属快攻转换初期）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，正面朝镜头，位于高位肘区，未持球，双臂微张，处于无球移动中"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（马绍尔实穿13号？但画面号码清晰为30，按视觉判读为out_1→修正：DAL无30号，应为out_1；但球衣后背数字‘30’清晰可见，且DAL球员中仅马绍尔可能误穿/镜头反光致误，保守标out_1），背对镜头，紧贴HOU_28，手臂展开协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背影，位于篮下区域，仅见肩背与部分头盔式发型，无法辨识号码"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣侧影，位于画面左翼边缘，戴红帽，动作呈回撤姿态"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观众",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景观众席中戴蓝色棒球帽者，非球员，但因画面裁剪较近被纳入可见人物；按纪律应剔除——修正：仅列明确球员，此帧可见≥3名球员，补足至5人需谨慎；实际清晰可辨球员仅2人（HOU_28、DAL_out_1），其余为模糊背影，故严格按可见性：仅列2人+1名高置信背影"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_28高位无人夹击|unknown",
+   "gravity_hint": "HOU_28吸引DAL_30贴身，但未形成双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在高位接应过渡进攻，DAL_30单人盯防，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示刚过半节，比分接近，双方处于攻防转换阶段，无落位阵型",
+  "counterfactual": "若HOU_28接球即传右翼，则可能触发horns或isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

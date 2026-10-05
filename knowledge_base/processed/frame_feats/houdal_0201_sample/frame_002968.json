@@ -1,0 +1,138 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002968.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:47",
+  "shot_clock": 17,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 8:47，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7 持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（HOU #7 在弧顶持球，#30 卡佩拉在罚球线附近作掩护位，DAL #25 与 #13 分别盯防；防守端多人贴身、有换防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）在罚球线右侧起跳出手，身体腾空，右手持球投篮"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉）位于篮下左侧，准备抢板，未参与掩护"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #25（P.J.华盛顿）从右侧扑向 HOU_7，手臂伸展干扰投篮"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔）位于右侧45度，面向篮筐移动中"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #2（莱夫利？但号码不符；实际应为 HOU 队员，按画面为红白 #2，疑似误标；置信低→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #2（号码可见但非标准HOU名单，可能为客串/误穿；暂标 out_1），左底角外线持球回撤"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #9（克里斯蒂？但名单为 #0；画面清晰为 #9，暂标 DAL_9），左底角站位"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #3（非标准名单；画面为 #3，疑为训练服或误标；标 out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #3，弧顶偏左位置，面向持球队员"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 DAL_13 与左翼 out_1 区域开阔，但无接应意图",
+   "gravity_hint": "HOU_7 吸引 DAL_25 与潜在协防者（#30 附近有另一防守人模糊）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7 在罚球线右侧持球单打，面对 DAL_25 紧迫防守起跳中距离出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无明显掩护人移动轨迹，#30 卡佩拉未做挡拆动作而是顺下，属单打场景",
+  "counterfactual": "若 #30 提前上提作掩护，则可转为挡拆战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

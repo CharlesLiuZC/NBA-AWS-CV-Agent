@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008640.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:55",
+  "shot_clock": 9,
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节剩余3:55，进攻时间9秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣17号伊森持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL16号与32号分别盯防；17号持球，20号在右翼，1号在左底角，形成Horns起手）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，弧顶右侧持球，面对DAL32号防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，正面贴防HOU17号，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森），右翼45度空切后停步，观察持球人"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左翼回撤至三分线外，盯HOU底角"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森？疑为重复；实际应为#1阿门已在右翼？校正：画面左底角为红白#1，静止站位，疑似阿门·汤普森，但与#20冲突；更可能为#1阿门在左底角，#20为另一人（号码清晰为20），故保留HOU_1在left_corner"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#34阿尔达马，高位肘区站位，背对篮筐，防HOU内线切入"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识号码球员（疑似#28申京），位于罚球线内一步，面向持球人准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU20开阔，左底角HOU1空位；DAL收缩中路留出两侧三分线外空间",
+   "gravity_hint": "HOU17持球吸引DAL32紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_20",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU17号在Horns阵型下持球观察，右翼20号与左底角1号形成牵制，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with screen from paint player",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on right wing",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人弧顶决策，典型Horns起手，尚未触发挡拆或单打动作",
+  "counterfactual": "若DAL32提前绕前，则HOU17可能直接分球右翼20号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

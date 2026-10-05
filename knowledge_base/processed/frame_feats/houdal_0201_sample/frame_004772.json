@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004772.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:15",
+  "shot_clock": 10,
+  "score": "HOU 61-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 61 - DAL 51，第三节 11:15，进攻时间 10 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，向右侧推进）",
+ "formation": "offense: horns；defense: man（双方五人落位，DAL双后卫+中锋在高位形成horns站位，HOU四人贴身人盯人，1号在底角协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）弧顶持球，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站在右肘高位，双手张开封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）位于左侧45度翼侧，面向内线准备切入"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在右底角回撤，观察持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在罚球线内一步卡位，面对HOU 28号"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣12号（亚当斯）在左肘低位做无球掩护，背对篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，但未被利用；左翼DAL_13有空档",
+   "gravity_hint": "HOU_28吸引两人注意（DAL_25+另一蓝衣），形成局部双人包夹倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 32号在horns阵型下持球观察，HOU 28号高位协防，13号翼侧待切，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25 screening for 32",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to left wing DAL_13 for catch-and-shoot",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位典型特征：两名大个子在罚球线两侧，持球人在顶弧，当前25号已卡位但未完全下顺，属预启动阶段",
+  "counterfactual": "若HOU 12提前换防，则DAL 32可直接突分至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

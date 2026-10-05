@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001974.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "39.5",
+  "shot_clock": 24,
+  "score": "HOU 28-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28，DAL 25，第一节剩余 39.5 秒，24 秒进攻时钟；横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5+ESPN标识共存，属实时比赛画面"
+ },
+ "possession": "DAL（左底线球员持球推进，蓝衣13号马绍尔运球向右翼移动）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防或换防动作）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（确认号码），左翼持球面向中线推进"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（确认号码），高位回撤至罚球线附近"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（确认号码），弧顶向右翼移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（确认号码），右翼贴身盯防对方右翼球员"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背对镜头，疑似11号欧文或0号克里斯蒂），右底角站位"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（近篮下，疑似12号亚当斯或30号卡佩拉），低位站位"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（左肘低位，疑似21号加福德），正为队友做掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU 7号虽在右翼但未完全封死三分线",
+   "gravity_hint": "HOU 28号申京在高位吸引部分注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 13号持球从左底线启动快攻过渡，HOU全员退防，尚未形成阵地战",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "球刚过半场，进攻方未落位，防守方仍在回追，符合early transition特征",
+  "counterfactual": "若申京提前协防左路，则可能迫使DAL改走右路或传球延误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

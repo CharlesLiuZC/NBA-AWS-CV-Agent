@@ -1,0 +1,116 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009087.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:58",
+  "shot_clock": 8,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 73 - HOU 84，第3节剩余2:58，进攻时间8秒；底部横幅含‘弗拉格 得分30 篮板10 助攻5’为回放字幕，非实时数据"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man —— DAL在弧顶双人站位（#32与#20），HOU四人落位半场人盯人，#30（DAL）持球于左翼高位发起挡拆前奏",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，红白地板上位于三分线外弧顶，持球面向篮筐，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（实为马绍尔穿13号？但画面中该球员背号清晰为30，结合号码表无DAL_30，疑为误标；暂按可见号码记为DAL_30），位于左肘高位，正为持球人做无球掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左翼45度，贴身防守DAL_30，手臂张开干扰传球路线"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（号码表无DAL_20，应为out_1；但画面清晰可见#20，结合阵容推测为替补球员，暂保留ID），右肘区空切后停步观察",
+   "zone_raw": "right_elbow"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9马绍尔（实际穿13号？但本帧背号确为9，可能为客串或镜头误差；按画面记为DAL_9），右底角三分线外站定等待接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于禁区中央，面向持球人，双臂展开准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_9与右肘DAL_20形成弱侧双空间点，HOU收缩内线致右侧开阔",
+   "gravity_hint": "HOU_7紧贴DAL_30形成局部双人注意力，但未真正夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_30",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_9",
+   "DAL_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_32在弧顶持球，DAL_30从左翼上提作高位挡拆掩护，HOU_7选择绕前防掩护人，申京内线准备换防",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_32",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未立即突破，掩护人已到位且防守方尚未完成换防，符合挡拆发起前0.5秒典型姿态",
+  "counterfactual": "若HOU_7选择挤过掩护，则DAL_32可直接干拔或分球右底角DAL_9"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

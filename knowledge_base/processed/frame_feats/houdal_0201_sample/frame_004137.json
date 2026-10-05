@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004137.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:07",
+  "shot_clock": 6,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 46；第二节剩余 2:07，进攻时间 6 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#17伊森持球推进至右翼三分线外）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL四人落位人盯人，一人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森持球于右翼三分线外，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（注：HOU无#20，应为out_1；但画面中该球员穿红白、背号20，疑似客队误穿或镜头误差；按纪律填out_1）位于高位肘区，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利贴身防守HOU_17，双臂张开封堵突破路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔站篮下三秒区，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森位于左翼45度，举手要球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿在左肘低位，背对篮筐卡位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在弧顶向右移动，接应传球路线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_1与HOU_10形成双侧拉空",
+   "gravity_hint": "HOU_17持球吸引DAL_2紧逼+DAL_13内线协防，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17右翼持球单打，DAL_2一对一紧逼，其余球员拉开空间形成1v1局面",
+  "alternatives": [
+   {
+    "option": "quick pass to left wing for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to corner",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于开阔右翼，防守者单人贴防，无协防到位，符合isolation战术触发条件",
+  "counterfactual": "若DAL_13提前上提夹击，则HOU_17将被迫分球，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

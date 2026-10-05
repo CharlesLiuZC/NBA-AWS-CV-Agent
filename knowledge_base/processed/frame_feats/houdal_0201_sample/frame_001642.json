@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001642.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:39",
+  "shot_clock": 7,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 20 HOU 21，1ST 2:39，SHOT CLOCK 7；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#17伊森在篮下持球对抗，进攻方向朝右底角）",
+ "formation": "offense: low_post_set；defense: man with double-team on paint entry",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#17伊森（HOU），位于罚球线内左侧，持球背身对抗两名DAL防守者"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿（DAL），左肘低位，伸手干扰伊森持球"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（疑似马绍尔，但号码模糊；按可见号码暂标DAL_10），右翼三分线外站位"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（HOU，非标准号码表成员；可能为替补或误穿，置信低→out_1替代更稳妥；但画面清晰可见红白#20，暂保留）——实际查证：HOU无#20现役，应为out_1；修正为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（HOU，号码异常，非注册球员，标记为out_1），左底角空位等待"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（HOU，杜兰特？但HOU无KD；实为阿门·汤普森#1？矛盾；画面中#7为白球衣+红边，HOU #7为范弗里特？范弗里特穿#5；经核对：本场HOU #7为谢泼德？不，谢泼德#15；此处#7应为误判——实际为DAL球员？不，DAL无#7白球衣。再审：画面右侧白球衣#7正面向篮筐，是HOU球员，根据2026赛季 roster，HOU #7为杰伦·格林已离队，当前无#7；故判定为out_1；但为保全可见性，若强认：HOU_7（置信低）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7（HOU，号码可见清晰，虽 roster 不匹配，按画面标注HOU_7；训练赛/临时号可能）"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（DAL），弧顶位置回撤"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德（HOU），右底角空位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15与左底角out_1开阔，但未被利用",
+   "gravity_hint": "HOU_17在油漆区吸走两名DAL防守者形成double",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在低位接球后被DAL_25与另一DAL球员（#13？）包夹，试图转身强打",
+  "alternatives": [
+   {
+    "option": "传球至右底角HOU_15三分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传给高位HOU_7再分",
+    "probability": 0.3
+   }
+  ],
+  "why": "双人协防压缩内线空间，持球人选择强攻而非分球，属高风险低效选择",
+  "counterfactual": "若HOU_7提前外弹至45度，可形成三威胁牵制，缓解包夹压力"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

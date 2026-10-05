@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004883.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:28",
+  "shot_clock": 16,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63，DAL 53；右下角标注 '3RD' 与 '10:28'，确认为第三节"
+ },
+ "possession": "HOU（红白球衣球员#7持球于右侧肘区，面向篮筐，队友在弱侧拉开）",
+ "formation": "offense: horns；defense: man（HOU #7在右肘高位持球，两名DAL球员贴身防守，其余球员站位呈Horns对称结构；DAL采用人盯人，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右肘高位持球，身体微侧，面对DAL#32与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）贴身防守HOU#7，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）站在禁区中央，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于右底角，背对篮筐，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员位于弧顶，双手下垂，处于回撤防守姿态"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在后场左侧快步前插，疑似转换进攻发起点"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#28开阔，左翼HOU#10有空档",
+   "gravity_hint": "HOU#7吸引两人防守（DAL#32+另一蓝衣）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在右肘高位持球面对DAL双人紧逼，尚未出球或突破，处于单打决策阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU#28 rolling",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to left wing HOU#10 open三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU#7被双人贴防但未被包夹，弱侧空间充足，符合isolation特征而非PnR",
+  "counterfactual": "若DAL提前换防，则HOU#7可轻松突入罚球线"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

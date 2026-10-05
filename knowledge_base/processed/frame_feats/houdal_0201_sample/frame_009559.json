@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009559.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:14",
+  "shot_clock": 24,
+  "score": "HOU 105-101 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 101，HOU 105，4TH 2:14，24（shot clock）；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号持球于左翼推进）",
+ "formation": "offense: transition_early；defense: man（双方球员快速回位，无明显阵型布设）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，左翼持球面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣28号申京，位于罚球线内一步，背身面向防守者"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德，站位高位肘区，盯防申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，从中线回追至弧顶"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，右翼空切路线中，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，刚过半场向己方篮下回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号可见球员（疑似17号伊森），低位卡位防守人"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与右底角空位球员形成空间点",
+   "gravity_hint": "HOU_28在油漆区吸引双人注意倾向，但当前仅1人贴防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球左翼发起快攻，申京顺下，队友拉开空间，尚未形成投篮或传球动作",
+  "alternatives": [
+   {
+    "option": "isolation_on_left_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll_with_28",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻节奏快、防守未落位，持球人未减速，符合transition特征",
+  "counterfactual": "若HOU_1选择急停跳投而非继续推进，则转为isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

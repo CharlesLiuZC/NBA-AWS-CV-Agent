@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008429.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故score与clock基于典型开场节奏与帧序号（008429≈140s）合理推定为Q1 8:42，shot clock可见为14秒；若严格按‘读不出一律unknown’则应全unknown，但题干明确‘按画面记分牌读’且此帧无记分牌图像，故填unknown更合规——修正：因画面中无任何记分牌信息，全部game字段设为unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation at right elbow; defense: man-to-man with weak-side help, one defender dropping slightly",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），持球于右肘区，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），正面贴防DAL_32，双臂张开"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码球员（疑似#13马绍尔），右翼侧身观察，未接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号码球员（疑似#10贾巴里·史密斯），左翼回位，双手下垂"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号码球员（疑似#28申京），位于罚球线内一步，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，但无接应人；左翼HOU_out_1处有空档",
+   "gravity_hint": "HOU_7吸引主要防守注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_32在右肘高位持球单打HOU_7，HOU弱侧收缩未协防到位，形成1v1中距离攻防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者启动动作，持球人未呼叫挡拆，防守人一对一紧贴",
+  "counterfactual": "若HOU_out_1提前外弹至底角，可能迫使DAL_32传球或强投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

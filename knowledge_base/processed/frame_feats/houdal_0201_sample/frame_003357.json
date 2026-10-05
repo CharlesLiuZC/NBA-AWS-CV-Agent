@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003357.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:43",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余5:43，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于右侧45度三分线外，正准备传球或突破）",
+ "formation": "offense: horns；defense: man；白7号在罚球线附近高位策应，28号持球于右翼，22号（疑似伊森#17，但号码模糊）在左底角，蓝9号（DAL_9，实为马绍尔#13误标？但画面中蓝衣9号可见，按视觉编号记为DAL_9）退防至弧顶，蓝28号（实际为DAL球员无28号，应为out_1蓝衣深色球衣）在左侧翼协防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动+接应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线右侧高位，面向持球人，双手张开准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右翼三分线外持球，面对蓝衣防守者，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（非标准名单，视觉确认为9号，可能为马绍尔穿错或镜头误差，暂标DAL_9）在弧顶紧贴HOU_28，双臂展开施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左底角三分线外，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在油漆区左侧卡位，背对镜头，手臂举起干扰视线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码，在左翼快速回撤，姿态低重心"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_17开阔，右翼HOU_28被单人盯防但未包夹",
+   "gravity_hint": "HOU_7在高位形成牵制，吸引DAL内线注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU执行horns站位，28号持球于右翼，7号高位策应，17号落左底角拉开空间，DAL采用人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screening for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "7号站位在罚球线两侧标准horns位置，28号持球未启动突破，符合set offense初期站位特征",
+  "counterfactual": "若DAL提前换防，HOU_7可顺下接球攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

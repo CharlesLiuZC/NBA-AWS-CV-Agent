@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000680.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:15，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，属实时比赛画面非回放"
+ },
+ "possession": "DAL（蓝衣32号面向前场，身前无球但处于进攻推进位；前景背影球员穿DAL球衣，疑似控卫持球准备发球）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场快速落位态势，无明显阵型站位，防守人一对一贴身）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝白球衣32号（弗拉格），浅棕发，胡须，面朝右前方，位于中线附近顶部区域"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣1号（阿门·汤普森），黑卷发，侧身贴近DAL 32号，右手抬起防守姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝白球衣背影球员（号码不可见，位置在画面最前景中央偏左，双手持球准备发球）"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣球员（仅见肩背与部分手臂，位于左侧观众席前排边缘，面向球场）"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "观战",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席前排穿灰外套白帽男性，非球员，但因占据画面显著位置列入（按规则：视角外不列，此人为前景干扰项，保留并标out_3）"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，无防守人密集区",
+   "gravity_hint": "DAL 32号未吸引双人，当前无明显引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "DAL_out_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "DAL后场发球启动快攻过渡，32号向弧顶移动接应，HOU 1号紧贴防守",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset after inbound",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示刚开场8:15且比分4-4，球权在DAL后场，球员动态符合transition early阶段",
+  "counterfactual": "若DAL出球失误，则转为HOU抢断快攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

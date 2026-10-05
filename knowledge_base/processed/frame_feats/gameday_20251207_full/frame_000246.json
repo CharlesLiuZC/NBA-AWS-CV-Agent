@@ -1,0 +1,140 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000246.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:50",
+  "shot_clock": 24,
+  "score": "HOU 9-7 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 9 分、DAL 7 分；比赛时间 7:50，第一节； shot clock 显示 24；横幅 'Yesterday's Results' 为回放提示，但记分牌为实时画面数据"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early; defense: man",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线延伸高位，面向篮筐退防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右侧45度三分线外移动，未持球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站在弧顶区域，面向进攻方"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）在左侧45度位置移动"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？疑为误标；实际应为DAL球员，但号码10属HOU；画面中该人穿蓝深球衣+10号，与HOU #10同名但队服不符→置信低，暂标 out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（号码可见但与已知名单冲突；疑似游戏建模错误或临时球员），正起跳投篮，球在出手瞬间"
+  },
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#16（考德威尔-马丁）在左底角回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在后场左侧持球推进"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "sideline",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）沿边线向篮下移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼申京与弧顶阿门形成弱侧空间开阔区|unknown",
+   "gravity_hint": "持球者（out_1）吸引两名防守（HOU_7与HOU_1协防）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "out_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "DAL球员#10（存疑）在转换进攻中急停中距离跳投，HOU_7与HOU_1双人封盖干扰",
+  "alternatives": [
+   {
+    "option": "假传真投后分球右翼申京",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于后场抢断/发球，5秒内完成推进至罚球线出手，属典型early transition",
+  "counterfactual": "若申京提前卡位右底角，可接应分球形成空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

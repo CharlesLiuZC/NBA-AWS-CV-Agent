@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001623.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:48",
+  "shot_clock": 18,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 20 HOU 21，1ST 2:48 18（shot clock）；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣7号持球突破中，向右路推进）",
+ "formation": "offense: motion；defense: man（HOU 7号持球突破，DAL 21/25号贴身防守，其余球员站位分散，无明显挡拆结构）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（阿门·汤普森），位于罚球线内一步，右手运球突破，身体前倾"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），左肘低位侧身封堵HOU_7，双臂张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），位于HOU_7右侧斜后方，准备补防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京），位于左侧45度三分线外，面向篮筐等待接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼回撤至三分线，盯防HOU外线"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15（谢泼德），右底角空切后停步，未被紧逼"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），弧顶位置回追，双手下垂"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15与左翼HOU_28形成双侧开阔空间",
+   "gravity_hint": "HOU_7持球突破吸引DAL_21+25双人包夹，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在罚球线内持球强突，DAL_21正面顶防、DAL_25斜侧协防形成双人压迫，进攻尚未终结",
+  "alternatives": [
+   {
+    "option": "pass to left wing HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "急停跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人已深入三秒区且防守收缩，传球窗口短暂但存在；无掩护配合迹象，属典型单打场景",
+  "counterfactual": "若HOU_28提前上提至肘区接应，则可能形成错位单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

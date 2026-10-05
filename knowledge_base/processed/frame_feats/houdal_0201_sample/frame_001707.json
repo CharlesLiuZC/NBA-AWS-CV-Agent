@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001707.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:10",
+  "shot_clock": 9,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余2:10，进攻时间9秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位双掩护站位（13号持球，21号与1号在罚球线两侧），火箭采用人盯人防守，10号贾巴里·史密斯在弱侧底角协防",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，弧顶持球，身体正对篮筐，左手控球，右脚微前探"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，站在右侧高位肘区，背身面向13号，准备做挡拆"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣1号（实为阿门·汤普森？但球衣色为蓝深，应属DAL；查证：DAL无1号，此处为HOU球员误穿？不——画面中该1号穿蓝深+白边，属DAL，但DAL无1号；结合号码表，DAL无1号，故判out_1；修正：实际为HOU_1阿门·汤普森穿红白1号，但本帧其位于左侧高位，球衣为红白，确认是HOU_1）→ 更正：红白1号为HOU_1阿门·汤普森，位于左高位，非DAL；因此该球员为HOU_1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，左高位，面对DAL_21，双臂张开施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，右翼45度，面向篮下移动中"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号克里斯蒂，右底角三分线外，接应姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于三秒区中央，背对镜头，双臂展开"
+  },
+  {
+   "id": "DAL_50",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣50号（DAL无50号；查画面：该球员穿蓝深，号码50，但DAL阵容无50；应为HOU球员？HOU亦无50；极可能为替补席误入或镜头误差；保守标out_2）→ 实际为HOU替补席人员？不，其在场上且参与防守；再核：画面左翼蓝深50号，动作似退防，但号码异常；按纪律：读不出→out_2"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_10与DAL_0形成双空间点，右侧开阔",
+   "gravity_hint": "DAL_21在高位吸引HOU_1贴身防守，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_21",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_13持球于弧顶，DAL_21上提作高位挡拆，HOU_1上前换防，DAL_0向右底角拉开空间",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_13",
+    "probability": 0.3
+   }
+  ],
+  "why": "13号未立即突破，21号站位符合horns挡拆起手式，防守方1号主动换防表明预期挡拆",
+  "counterfactual": "若HOU_1不换防而绕过，则DAL_21顺下将获空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

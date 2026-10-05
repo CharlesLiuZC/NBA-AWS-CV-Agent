@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001035.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:56",
+  "shot_clock": 9,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余6:56，进攻时间9秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非当前比分"
+ },
+ "possession": "HOU（白队20号持球突破篮下，红白球衣为HOU，正向篮筐推进）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进中，DAL球员分散退防，28号申京在罚球线附近接应，1号阿门·汤普森协防篮下）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（HOU），持球腾空上篮，位于篮下油漆区，号码清晰可见"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线延伸高位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼45度位，面向篮下参与协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，后场中线附近回追，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，低位肘区防守申京，身体对抗明显"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼快速回撤，面向进攻方向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，弧顶位置，面向篮下移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，申京高位有接应空间|unknown",
+   "gravity_hint": "HOU_20突破吸引两人包夹（DAL_32+另一蓝衣）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20持球快攻突破至篮下，DAL_32与另一防守人协防封堵，申京高位策应待球",
+  "alternatives": [
+   {
+    "option": "HOU_20分球申京中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_20强行上篮造犯规",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（9秒），但20号已深入三秒区，防守收缩明显，属典型early transition终结尝试",
+  "counterfactual": "若申京提前外弹至底角，则20号可分球形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

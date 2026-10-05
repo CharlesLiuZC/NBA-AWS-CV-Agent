@@ -1,0 +1,139 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006672.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:59",
+  "shot_clock": 18,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 78 - HOU 84，第3节剩余1:59，进攻时间18秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣28号申京在右侧三分线外持球，面向篮筐准备发起进攻）",
+ "formation": "offense: horns；defense: man；白队28号高位持球，5号范弗里特在左翼外弹，21号亚当斯在罚球线附近策应，蓝队32号弗拉格与13号马绍尔分别盯防28号与5号，形成人盯人阵型",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京（号码清晰），右翼三分线外持球，面对蓝32号贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣32号弗拉格（号码清晰），右翼紧贴HOU_28施压"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣5号范弗里特（号码清晰），左翼45度空位站位，举手要球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣13号马绍尔（号码清晰），左翼盯防HOU_5，间距约1.5米"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣12号亚当斯（号码清晰），高位肘区背身站位，疑似为28号做无球掩护"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣21号加福德（号码清晰），篮下卡位，面向申京方向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号码球员（背影，身高较高），左侧底线后场回追"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣无号码球员（正面模糊），弧顶位置移动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_5左翼开阔，HOU_28右翼被紧逼但有突破空间",
+   "gravity_hint": "HOU_28吸引双人注意（32号+潜在协防者），但当前仅1人贴防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_5"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在右翼持球面对DAL_32紧逼，HOU_5左翼空位等待传导，HOU_12高位掩护未完全展开，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_28突破分球至HOU_5三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28中距离干拔",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_12提上挡拆形成二人转",
+    "probability": 0.25
+   }
+  ],
+  "why": " horns站位已成型，球权在高位持球点，防守为单人紧逼未包夹，空间点明确但未触发传球时机",
+  "counterfactual": "若DAL_13提前收缩协防HOU_28，则HOU_5将更开阔，可能直接接球投射"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

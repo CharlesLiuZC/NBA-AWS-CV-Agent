@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010207.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:55",
+  "shot_clock": 4,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 4，第一节 7:55，进攻时间 4.9 秒（四舍五入为 4）；回放横幅中‘13分 篮板5 助攻7’为杜兰特个人累计数据，非当前比分"
+ },
+ "possession": "HOU（白红球衣球员#7杜兰特持球于弧顶偏右，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位发起挡拆前奏，DAL外线两人贴身、内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（确认号码+颜色），位于三分线顶弧偏右，右手运球，身体微侧向左翼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（确认号码+颜色），左肘高位贴防杜兰特，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（确认号码+颜色），已切入罚球线内一步，背对篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（确认号码+颜色），蹲守禁区左侧低位，盯申京"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（确认号码+颜色），右翼45度空切后回撤至三分线外"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（确认号码+颜色），左翼三分线外等待传导"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿（确认号码+颜色），刚过半场，面向前场回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，左底角三分线外静止站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼贾巴里·史密斯与左底角HOU_out_1形成弱侧双空间点，右侧被压缩",
+   "gravity_hint": "杜兰特持球吸引弗拉格+莱夫利潜在协防，形成局部2v1引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特顶弧持球，申京从左高位下顺，弗拉格紧贴，莱夫利准备协防，即将触发挡拆或分球",
+  "alternatives": [
+   {
+    "option": "杜兰特直接干拔中距离",
+    "probability": 0.4
+   },
+   {
+    "option": "分球左翼贾巴里·史密斯三分",
+    "probability": 0.35
+   }
+  ],
+  "why": " horns站位+申京顺下路径清晰，且DAL防守重心集中于持球人，符合挡拆启动前典型态势",
+  "counterfactual": "若申京未及时顺下，则杜兰特将陷入单打强投或被迫回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

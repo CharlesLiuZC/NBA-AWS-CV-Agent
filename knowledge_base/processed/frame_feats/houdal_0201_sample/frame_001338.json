@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001338.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:11",
+  "shot_clock": 12,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 11 HOU 15，1ST 5:11 12；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队28号申京持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL外线两人贴身、内线协防落位清晰）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，面对DAL#10防守者"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但按号码表应为HOU球员；实际画面中该蓝衣10号为DAL球员，可能为误标或新秀——置信度低，暂标DAL_10），正对申京施压"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森？但号码表无20；实际画面可见白20号在左翼举手要球，球衣为HOU主色，暂标HOU_20）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼回撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无杜兰特；实为HOU#7伊森？号码表HOU#7为伊森，但伊森穿红白17号？矛盾；画面中顶弧白7号确为HOU，暂标HOU_7）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于三秒区左侧，面向申京准备协防"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17（号码表DAL无17；实为替补席前站立球员，可能为教练组或未上场球员，但画面中其穿比赛服且在场边，暂标DAL_out_1；因无法确认号码，改用out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_20开阔，右底角空虚",
+   "gravity_hint": "HOU_28吸引DAL_10+DAL_25双重注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，HOU_20左翼外弹，DAL_10紧贴，DAL_25内线协防，疑似即将发起挡拆或突分",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "motion_entry",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人面对单防+弱侧空切意图明显，符合horns衍生的pick_and_roll启动特征",
+  "counterfactual": "若申京选择直接干拔，则转为isolation；若队友提前下顺则成low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

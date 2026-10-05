@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002542.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:08",
+  "shot_clock": 10,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33，DAL 28，第二节 11:08，进攻时间 10 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#1 阿门·汤普森在弧顶持球，面向篮筐，队友在低位落位）",
+ "formation": "offense: horns；defense: man（HOU 以双高位站位发起，DAL 外线紧贴人盯人，内线协防未形成包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（申京）位于左翼三分线外，面向篮筐，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在弧顶持球，面对DAL #13马绍尔防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在罚球线内侧卡位，被DAL #2莱夫利与另一蓝衣球员（疑似#11欧文）前后夹击"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔）正面紧贴HOU #1，双手张开，重心低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在篮下右侧护框，面对HOU #30，手臂举起"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10贾巴里·史密斯）在右翼三分线外空位站立，未接球"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码不清，疑似#11欧文）在右肘高位回撤，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU out_1开阔，但未被利用；左翼HOU_7有空间但距球远",
+   "gravity_hint": "HOU_30在篮下吸引两人防守（DAL_2 + out_2）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_30",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #1在弧顶持球观察，HOU #30在罚球线内卡位吸引双人防守，进攻尚未发起出手",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至右翼out_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1传HOU_30顺下攻筐",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns站位下中锋卡位+持球人高位决策，当前防守未失位，无强投迹象",
+  "counterfactual": "若HOU_30提前顺下而非卡位，则可能形成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008957.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:30",
+  "shot_clock": 12,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 14 HOU 17，1ST 4:30，SHOT CLOCK 12；回放横幅提及弗拉格数据但非当前比分"
+ },
+ "possession": "DAL（蓝衣25号持球于弧顶，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man（双方呈半场阵地战，DAL双后卫高位站位，HOU外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼低位弯腰准备接应，号码清晰可见"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，弧顶持球，面对HOU#28申京防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右肘高位贴身防DAL#25，身体前倾"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下背身卡HOU内线，号码部分可见"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左肘低位回撤，面向进攻方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，后场左侧运球跟进，号码清晰"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7杜兰特处开阔，左翼DAL#32有接应空间",
+   "gravity_hint": "DAL#25持球吸引HOU#28与潜在协防者注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL#25在弧顶持球执行horns阵型，等待掩护或突破选择；HOU全员落位人盯人",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL#21 screen for #25",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for DAL#25",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双掩护位空置（DAL#32与#21分居两侧），符合horns起手特征，尚未触发挡拆动作",
+  "counterfactual": "若DAL#21提前上提掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

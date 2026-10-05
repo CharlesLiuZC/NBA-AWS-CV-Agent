@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003995.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:01",
+  "shot_clock": 2.7,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 3:01，进攻时间 2.7 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#17伊森持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: motion / low_post_set；defense: man（HOU #17在右侧肘区接球后跳投，DAL多人贴身盯防，无明显挡拆结构，属半场阵地中的快速出手）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右侧高位持球跳投，身体腾空，右手出手"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，篮下起跳封盖，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似亚当斯，但号码不符；实际应为#20非标准名单，暂标out_1），左翼站立观望"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，弧顶位置向右侧移动协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼回撤，面向进攻方向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，左侧低位卡位准备抢板"
+  },
+  {
+   "id": "HOU_81",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "裁判站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#81背对镜头，位于罚球线内，不计入球员列表但可见"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右底角均无人，但出手仓促未利用；HOU #20左翼开阔但未接应",
+   "gravity_hint": "HOU #17吸引DAL #21+另一人包夹倾向，但实际仅#21起跳封盖",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU #17在右侧高位接球后无视掩护直接跳投，DAL #21起跳封盖形成紧逼干扰",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU_20空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "下球突破造杀伤",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间仅剩2.7秒，持球人选择高风险中距离强投而非转移球，反映战术执行偏个人化",
+  "counterfactual": "若HOU_17传给左翼HOU_20，后者有2秒以上出手时间且无人贴防，可能得3分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

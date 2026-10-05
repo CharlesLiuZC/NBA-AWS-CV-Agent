@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001931.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:50.4",
+  "shot_clock": 17,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第一节剩余50.4秒，进攻时间17秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号卡佩拉持球于罚球线附近，面向篮筐，准备策应或突破）",
+ "formation": "offense: horns；defense: man（HOU在弧顶双人高位站位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球策应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，罚球线右侧高位持球，面框，左脚前探"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼三分线外向底角移动"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2阿门·汤普森，左底角三分位空位站定"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，弧顶对位HOU_30，双手张开施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼回撤至三分线内，盯防HOU_2方向"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，篮下卡位，面对HOU_30持球方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，从左侧肘区向篮下切入，被DAL_25与另一DAL球员夹击"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15与左底角HOU_2形成两侧开阔空间",
+   "gravity_hint": "HOU_30持球吸引DAL_31+DAL_25双人注意，但未形成强吸引",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在弧顶高位持球，HOU_10顺下试探，DAL双人协防压缩内线，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_30分球右翼HOU_15三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_30转身背打DAL_31",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型下高位持球者常选择分球侧翼或顺下终结，当前防守未完全收缩，存在传球窗口",
+  "counterfactual": "若DAL提前换防，则HOU_10顺下将更易接球上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

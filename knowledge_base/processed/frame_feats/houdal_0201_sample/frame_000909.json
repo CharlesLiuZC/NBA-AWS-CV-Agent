@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000909.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:11",
+  "shot_clock": 17,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:11，进攻时间17秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣7号持球于右侧45度三分线外，正做投篮假动作，队友在内线卡位）",
+ "formation": "offense: horns；defense: man（HOU 7号在右翼高位持球，28号申京在罚球线附近策应，17号伊森与10号贾巴里·史密斯在油漆区形成双人掩护站位；DAL 32号弗拉格、17号（实为DAL 17号？但画面中穿白17号为HOU伊森，DAL可见32号、11号欧文在底角、7号鲍威尔协防）采用人盯人，32号贴防持球人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右侧45度三分线外持球，左脚前探做投篮假动作，面对DAL 32号贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），紧贴HOU 7号，右手高举干扰视线，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于罚球线右侧高位，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），在油漆区左侧背身卡DAL 11号（欧文，蓝衣，底角可见），准备抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左侧45度三分线外回撤，未参与当前进攻"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），左底角蹲守，观察持球人动向"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），在篮下右侧协防，双臂张开封堵突破路线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU 10号与左底角DAL 11号之间有开阔空间，但无人切入",
+   "gravity_hint": "HOU 7号吸引DAL 32号+潜在弱侧协防（DAL 7号已移动至篮下），形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号在右翼高位持球单打，佯装投篮后观察内线空档，尚未出手；DAL 32号紧贴，7号鲍威尔收缩护框，形成中距离强对抗局面",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU 28 screen for 7",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to HOU 17 rolling after fake",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人未启动突破或传球，站位呈经典horns高位单打构型，无明显掩护发起动作",
+  "counterfactual": "若HOU 28提前上提作无球掩护，则可能转为挡拆，创造三分或空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

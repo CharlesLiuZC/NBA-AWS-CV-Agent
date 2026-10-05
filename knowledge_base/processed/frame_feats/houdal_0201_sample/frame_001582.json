@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001582.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:09",
+  "shot_clock": 17,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，第一节剩余 3:09，进攻时间 17 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；申京在高位持球，两侧有队友站位形成Horns结构，独行侠球员一对一盯防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，白色短裤，持球于罚球线右侧高位，面对DAL 35号裁判与防守人"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10克里斯蒂，正贴身防守HOU_28，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于左侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂？重复？校正：实为#0应为#0但画面中该人更似#13马绍尔（深蓝+13号可见），暂标out_1；修正：经比对，左翼穿0号者为DAL_0克里斯蒂，清晰可见号码0，位置top弧顶"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，位于弧顶，面向申京方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于右侧45度三分线外，背身观察"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#35？非球员——实为裁判official_1，穿黑白条纹衫，不列入players；剔除。补入：DAL_21加福德在篮下卡位，深蓝#21，zone=paint，action=卡位，pressure=open"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，站在篮下左侧，背对镜头，双臂张开卡位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左侧底角三分线外，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与左底角HOU_7形成双侧空间点，开阔",
+   "gravity_hint": "HOU_28申京持球吸引DAL_10与潜在协防，但当前仅1人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在Horns位持球，右侧贾巴里·史密斯外弹、左侧杜兰特底角牵制，形成双侧空间；申京正准备突破或分球，防守人克里斯蒂贴身施压",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双掩护站位（Horns）+持球人面对单防+两侧射手就位，典型Horns Pick-and-Roll起手式",
+  "counterfactual": "若申京选择直接出手中距离，将面临DAL_10封盖+加福德协防护框，命中率偏低"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

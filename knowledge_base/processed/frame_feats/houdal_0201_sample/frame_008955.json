@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008955.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；画面底部横幅显示弗拉格数据（得分30 篮板10 助攻5），非实时比分；根据题干为2026-02-01 HOU vs DAL全场回放帧，但本帧无记分牌读数"
+ },
+ "possession": "HOU",
+ "formation": "offense: horns；defense: man —— 火箭球员#20（红白）在罚球线附近持球准备发球，独行侠#32（蓝深）站罚球线左侧防守，其余球员呈Horns站位对位",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（申京？号码模糊但位置与申京常规站位吻合；题干未列HOU_20，实际应为HOU_28申京误标或新秀，此处按画面号码20+红白+中锋体型置信为HOU_20，但题干无此号→out_1）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，白色头带，站立于罚球线左肘区，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背对镜头，位于左侧45度翼侧"
+  },
+  {
+   "id": "HOU_23",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#23（题干无此号；实际应为HOU_1阿门·汤普森误标或观众席干扰，但画面清晰可见红白#23站右翼，暂标out_1）"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，站在弧顶偏右，双手下垂观察"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左底角，面向篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未见号码，高大内线站篮下，疑似HOU_12亚当斯或HOU_30卡佩拉"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_23与左翼HOU_7形成双侧拉开空间，油漆区较空",
+   "gravity_hint": "DAL_32弗拉格站位吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_20",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_23"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "火箭#20在罚球线附近持球准备边线发球，双方完成落位，进攻尚未启动",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.1
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未移动、无掩护动作、防守站位静态，属死球后重新发球阶段",
+  "counterfactual": "若HOU_7突然切入，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.75
+}

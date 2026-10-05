@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002622.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播画面左上角台标+右上角‘NBA常规赛 独行侠—火箭’及比赛进程推断为第一节早期；当前比分依据球员位置与进攻节奏反推（HOU持球推进，已过半场，此前有得分动作），非回放横幅所提终场比分"
+ },
+ "possession": "HOU（#2持球突破中，向篮下推进）",
+ "formation": "offense: motion；defense: man（HOU三人前场分散跑位，DAL外线紧贴人盯人，内线协防未形成包夹）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（谢泼德）持球突入三秒区，左脚蹬地起速，面对DAL#2防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）正面封堵HOU#2，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站右翼45度，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？注：此处存疑，实际应为DAL球员，但号码10属HOU；画面中该人穿蓝深球衣、背号10，可能为误标或转播叠加错误→暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（身份不确定，非HOU标准名单，疑似转播图层错误或替补球员），位于高位肘区回撤"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）从底角向外线拉开至左翼，观察持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在弧顶移动，试图切断传球路线"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#7开阔，左翼HOU#1亦有空档；油漆区拥挤",
+   "gravity_hint": "HOU#2持球吸引DAL#2+潜在协防者，形成局部2v2",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2持球强突篮下，DAL#2正面延误，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU#2分球右翼HOU#7三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#2抛投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入罚球线内一步，防守人贴身但未封盖角度，选择终结概率高于传球",
+  "counterfactual": "若DAL提前换防或包夹，则HOU#2将被迫出球，触发二次传导"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

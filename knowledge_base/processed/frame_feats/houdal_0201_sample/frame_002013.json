@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002013.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，第1节剩余37.0秒，进攻时间24秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员背对镜头持球，面向篮筐方向，前方DAL球员防守姿态）",
+ "formation": "offense: isolation；defense: man；HOU球员在右侧翼低位持球单打，DAL球员贴身盯防，无明显掩护或跑位",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头，右肩可见，正持球面对DAL防守者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，头戴白色发带，正面朝向HOU_28，双臂张开防守姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，背影居中偏左，位于油漆区边缘"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员，侧脸可见，位于高位肘区，注视持球人"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣部分可见球员，左翼边缘，仅肩部与手臂入镜"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_out_3处有空位但未接应|unknown",
+   "gravity_hint": "DAL_32单人紧逼HOU_28，未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "HOU_28在右翼低位持球面对DAL_32一对一防守，尚未启动突破或投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "pass_to_left_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者靠近，持球人孤立于右侧，防守者单人贴防，符合isolation特征",
+  "counterfactual": "若HOU_out_3提前外弹至底角，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

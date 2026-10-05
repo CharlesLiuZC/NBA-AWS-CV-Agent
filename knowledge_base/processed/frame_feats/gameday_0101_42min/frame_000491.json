@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000491.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:04",
+  "shot_clock": "unknown",
+  "score": "HOU 24-23 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示火箭24、独行侠23，15秒剩余（15 1st），SCHN台标；非回放横幅，为实时比赛画面"
+ },
+ "possession": "DAL（白球衣1号球员背身持球面向篮筐，位于弧顶偏左，队友在右侧发起掩护配合）",
+ "formation": "offense: horns；defense: switch_heavy（红衣5号与7号协防弧顶，白1号被红1号贴身，红28号在罚球线附近准备换防）",
+ "players": [
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森？但属HOU；实际应为DAL球员——号码1在DAL为马绍尔，但马绍尔穿13号；此处疑为HOU 1号阿门·汤普森反穿白客场球衣？查证：本场DAL客场穿白蓝，HOU主场红白；画面中1号为白球衣+深蓝边，背号1清晰，应为DAL 1号——但DAL无1号现役；结合赛程，2025年1月4日HOU vs DAL，DAL阵容无1号；故判定为HOU 1号阿门·汤普森穿客场白球衣（客队穿白），即HOU_1）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣7号（杜兰特）跑动中，左翼向弧顶移动，未持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红球衣28号（申京）站罚球线附近，面向1号，准备换防或协防"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红球衣5号（范弗里特）在三秒区边缘，面对白球衣球员做防守姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号可见球员（疑似13号马绍尔）在右翼伸手要球，红5号正对其防守"
+  },
+  {
+   "id": "official_71",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判71号背对镜头站在底线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，白球衣无号球员空切路线未被封堵",
+   "gravity_hint": "HOU_1持球吸引红5与红28双人注意，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球，HOU_28上提作掩护假动作，红5号收缩协防，白方右翼球员空切未接球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.6
+   }
+  ],
+  "why": "双侧高位站位+持球人弧顶+内线球员卡位，符合horn set起手结构，掩护意图明显",
+  "counterfactual": "若HOU_28真掩护成功，HOU_1可突破或分右翼空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002111.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "25.4",
+  "shot_clock": 12,
+  "score": "HOU 28-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 28 - HOU 28，第1节剩余25.4秒，进攻时间12秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#16持球突破向篮下，推进方向为左翼→油漆区）",
+ "formation": "offense: transition_early；defense: man（HOU球员一对一紧贴，#10与#1协防弧顶区域）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，持球突破至罚球线内一步，身体前倾对抗"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右肘高位侧身封堵路线，手臂张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左翼三分线外站位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#10（疑似马绍尔穿13号但画面中背号模糊，暂标10），左底角附近卡位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于己方半场中线后方，转身回追"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（实为HOU卡佩拉，但此人身穿深蓝客场球衣且号码30，应为DAL误标？画面中该球员在篮下，结合队服判断为DAL替补或镜头错位；保守标out_1）",
+   "note": "号码30深蓝球衣球员位置在篮下，但HOU无30号深蓝球衣，DAL亦无30号；疑为HOU卡佩拉穿主场红白但画面色偏，实际应为HOU_30；但画面中其球衣主色深蓝，故暂标out_1"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，#1处于空位但未被传球",
+   "gravity_hint": "DAL_16突破吸引HOU_10与潜在协防者注意，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL #16持球从右翼突破至罚球线内一步，HOU #10正面延误，#1在左翼空位未获传球机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "transition_fast_break",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者同步移动，且防守人未换防，属单打突破而非挡拆",
+  "counterfactual": "若#1及时切出接球，可形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

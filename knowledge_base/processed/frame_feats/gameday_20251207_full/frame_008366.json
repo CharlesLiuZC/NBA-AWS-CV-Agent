@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008366.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "1:58",
+  "shot_clock": 9,
+  "score": "HOU 102-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 102（红底白字），DAL 78（蓝底白字）；右下角横幅显示 IND 120 @ CHI 105 为另一场回放信息，非本场比分"
+ },
+ "possession": "HOU（红衣15号持球于弧顶左侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红衣15号在顶弧持球，红衣7号与蓝衣2号在罚球线两侧形成Horns站位；蓝衣21号与25号内线沉退，蓝衣11号紧贴持球人，属人盯人+drop防守",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，顶弧持球，面对蓝衣11号防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左肘高位，面向持球人，准备接应或切入"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，正面紧贴HOU_15，双臂张开施压"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于三秒区中央，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，左低位卡位，背对篮筐防顺下"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼45度空位站立，手已抬起准备接球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼回撤中，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣未识号码（疑似#1阿门·汤普森），从右侧底线切入至油漆区，被蓝衣21号与另一蓝衣球员夹击"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_28左翼开阔，HOU_7肘区有半步空间",
+   "gravity_hint": "HOU_15持球吸引DAL_11+DAL_21双重关注",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_15",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15顶弧单打，佯装突破后回撤试探，HOU_7与HOU_28形成弱侧牵制",
+  "alternatives": [
+   {
+    "option": "HOU_15突分HOU_28三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_15假投真传HOU_7中距离",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于高控球区域且防守人贴身，但弱侧空间充足，符合单打+转移战术逻辑",
+  "counterfactual": "若DAL_25提前上提协防，则HOU_15可直接分HOU_28空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

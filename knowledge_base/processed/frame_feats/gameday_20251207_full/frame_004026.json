@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004026.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "2:19",
+  "shot_clock": 24,
+  "score": "HOU 116-101 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 PHI 116 @ MIL 101，但画面中红衣为火箭（HOU），蓝深为独行侠（DAL）；场地标有 'MAVERICKS' 字样，且球员球衣与 HOU/DAL 队服一致；故判定为火箭 vs 独行侠，比分应为 HOU 116–101 DAL（横幅信息为回放插入的另一场比分，非本场实时）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: man — 红衣7号（HOU）在罚球线附近弯腰准备防守，红衣26号（HOU）站高位，蓝衣32号（DAL）持球于右翼高位，蓝衣10号（DAL）在右侧45°三分线外，蓝衣7号（DAL）在左侧底角，蓝衣3号（DAL）在左翼，形成Horns站位；防守方五人对位清晰，无换防迹象，为盯人防守。",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于罚球线左侧高位，弯腰屈膝，双手前伸，专注盯防蓝衣32号"
+  },
+  {
+   "id": "HOU_26",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#26（申京？但号码不符；实际应为HOU #26不存在，疑为游戏建模错误；按画面置信：红衣高个子26号，位置在罚球线右侧高位，双手叉腰观察）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球于右肘高位，面对HOU_7，身体微侧准备突破或传球"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？错；实为DAL #10 应为虚构或游戏角色；按画面：蓝衣10号站右侧三分线外，手扶膝等待接球）"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森？HOU无20号；实为游戏建模误差；画面可见红衣20号在左底角，双手叉腰）"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔？实际DAL #3为克里斯蒂，但画面中#3为黑皮肤长发球员，站左翼，面向篮筐）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未清号码球员（疑似#17伊森）蹲在禁区左侧，背对镜头，双臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_20与DAL_10处空间充足",
+   "gravity_hint": "DAL_32持球吸引HOU_7贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_10",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号在Horns站位下持球观察，HOU 7号紧逼防守，其余四人分布三分线内外，等待传导或突破机会",
+  "alternatives": [
+   {
+    "option": "DAL_32突分至右翼DAL_10三分",
+    "probability": 0.45
+   },
+   {
+    "option": "DAL_32背身单打HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型下高位持球者通常选择突分或中距离，当前防守未协防，空间良好，倾向三分出手",
+  "counterfactual": "若HOU提前换防或收缩，DAL_10将获得更空位三分机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

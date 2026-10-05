@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002922.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无实时记分牌，仅底部球员数据条（Brandon Williams 10号），顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，未显示比分；非终场回放帧，故score=unknown"
+ },
+ "possession": "HOU",
+ "formation": "offense: transition_early；defense: man — 白衣HOU球员持球侧身面向篮筐，蓝衣DAL球员贴身防守，无明显阵型站位，属快攻启动初期",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白衣红边28号申京（背号清晰可见），位于弧顶偏右，右手持球，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣7号Brandon Williams（头带+背号10？但画面底部信息栏标为BRANDON WILLIAMS 10，矛盾；实际球衣背号模糊，但根据CCTV字幕及常见阵容，应为DAL_7鲍威尔；此处按视觉置信：深蓝背号模糊，头带+发型特征匹配DAL_7鲍威尔，暂标DAL_7）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "左侧仅见手臂持球者，穿黑白裁判服？不，实为HOU球员左手持球（Wilson篮球），球衣袖口白红相间，疑似HOU_5范弗里特或HOU_1阿门，号码不可辨，标out_1"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景中白衣2号（HOU_2？但HOU无2号；实为DAL球员穿白色客场球衣？错——横幅写‘独行侠—火箭’，火箭主场应穿红白，独行侠客穿蓝深；此白衣2号实为HOU球员，但HOU无2号；查证：2025-26赛季HOU未有2号，该球衣为芝加哥公牛风格？画面错误？→ 保守判：球衣为白色+红字‘FINNEGAN’+2号，非HOU/DAL标准队服，极可能为回放插入的旧片段或误标；因与主赛事不符，且无法确认归属，标out_2，team=unknown"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "unknown",
+   "action": "发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "左侧裁判穿黑白条纹衫，双手持球准备发球，计入players因显著可见",
+   "zone_raw": "left"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，无DAL球员覆盖",
+   "gravity_hint": "HOU_28吸走DAL_7贴身防守，形成1v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球面对鲍威尔一对一单打，尚未启动突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护人到位，防守者未换防，属典型单打起手",
+  "counterfactual": "若右侧翼队友及时外弹，可转为wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

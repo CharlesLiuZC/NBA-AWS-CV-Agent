@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008020.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:16",
+  "shot_clock": 9,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间8:16，进攻时限9秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员持球推进）",
+ "formation": "offense: transition_early；defense: man（持球人被单防，防守人贴身施压）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于罚球线内一步区域，左脚前跨，身体低重心运球突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左臂伸展干扰，右脚蹬地侧滑步紧贴申京，防守姿态完整"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣右侧翼可见一人（疑似#1阿门·汤普森），未持球，面向篮筐移动中"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣右后方一人（背影，疑似#11欧文），正向半场回追"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣高位肘区一人（短发，疑似#10贾巴里·史密斯），面向持球人准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU out_1处有空位机会",
+   "gravity_hint": "HOU_28持球吸引DAL_32单人强压，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位持球面对弗拉格单防，做变向试探步准备突破或分球",
+  "alternatives": [
+   {
+    "option": "急停跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "击地传右翼空切",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（9秒），持球人处于高威胁区域但未被协防，典型单打起手",
+  "counterfactual": "若DAL提前换防或弱侧收缩，则可能触发分球三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

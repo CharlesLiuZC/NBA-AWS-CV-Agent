@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006197.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:13",
+  "shot_clock": 21,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:13，进攻时间21秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣球员#6持球推进至弧顶，面向篮筐，队友向两侧拉开）",
+ "formation": "offense: horns / motion；defense: man with drop coverage on paint (HOU #20 near elbow low, guarding screener)",
+ "players": [
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#6（马绍尔），位于三分线顶弧，双手持球，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#20（伊森），左肘低位站位，面向DAL#6，双臂张开施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#25（P.J.华盛顿），左翼45度空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#28（申京），位于罚球线内一步，背对镜头，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#11（欧文），右翼三分线外横向移动，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣（号码模糊，疑似#32弗拉格），位于后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_6"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU防守弱侧开阔，DAL#11处于wide-open区域",
+   "gravity_hint": "HOU#20在肘区形成双人牵制假象，但实际仅1人贴防；无明显双人包夹点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_ball_screen",
+  "key_players": [
+   "DAL_6",
+   "HOU_20",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#6在弧顶持球，HOU#20在左肘低位作掩护人姿态但未实际挡拆，DAL#25从左翼切入后外弹，整体为半场阵地战初期传导阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，掩护人未完成挡拆动作，更倾向为horns阵型下的观察传导而非即兴单打或挡拆",
+  "counterfactual": "若HOU#20提前上提掩护，则可能触发标准p&r，当前因站位偏后转为motion试探"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

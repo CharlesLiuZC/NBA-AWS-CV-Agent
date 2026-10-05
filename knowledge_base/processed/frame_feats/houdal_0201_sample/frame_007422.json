@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007422.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:13",
+  "shot_clock": 16,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 HOU 89，4TH 10:13 16；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣9号持球于弧顶偏右，面向篮筐，正被HOU白衫球员贴防）",
+ "formation": "offense: horns / motion；defense: man with switch_heavy (HOU 5号与15号协防轮转明显)",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣9号（马绍尔实穿13号但此帧疑似误标或镜头混淆，暂按可见号码9号记；位置弧顶右侧持球）"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣5号范弗里特，左肘高位贴身干扰持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白球衣15号谢泼德，位于罚球线内侧，面向篮下准备护框"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣25号P.J.华盛顿，左翼45度空切路线中"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣28号申京，右底角三分线外站位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣32号弗拉格，左肘低位为持球人做无球掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红球衣7号（注：HOU无7号杜兰特，应为误认；实际可能为观众或镜头反光干扰，置信低→改out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角申京（HOU_28）开阔，左翼华盛顿（DAL_25）有接球空间",
+   "gravity_hint": "DAL_9持球吸引HOU_5+HOU_15双人注意力，形成局部引力"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_9",
+   "DAL_32",
+   "HOU_5"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_9"
+  ],
+  "actual_action": "DAL_9在弧顶持球，DAL_32从左肘下提上作无球掩护，HOU_5紧贴，HOU_15内收协防，进攻尚未出球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者已到位且持球人未突破/传球，符合挡拆启动阶段特征",
+  "counterfactual": "若HOU_5换防失败，DAL_9可突入或分球右底角申京"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

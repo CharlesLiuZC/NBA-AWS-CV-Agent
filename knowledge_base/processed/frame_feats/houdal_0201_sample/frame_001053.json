@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001053.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:47",
+  "shot_clock": 18,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 9 分、DAL 8 分，第一节剩余 6:47，进攻时间 18 秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣2号莱夫利持球于罚球线附近，向右翼推进）",
+ "formation": "offense: motion；defense: man；独行侠在弧顶发起挡拆配合，火箭采用人盯人防守，2号莱夫利持球，32号弗拉格在左侧肘区做掩护后顺下，10号贾巴里·史密斯协防内线",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，持球于罚球线偏右，面向篮筐，准备突破或分球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左肘低位，正为2号做无球掩护，身体前倾"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于油漆区左侧，贴身防守弗拉格顺下路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，站位右翼三分线外，观察持球人动向"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于弧顶偏左，未持球，向左翼移动"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，左翼三分线外回撤，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），右底角三分位，空位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_28与out_1形成双侧空间点",
+   "gravity_hint": "DAL_32掩护吸引HOU_10协防，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_2",
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_2持球发起挡拆，DAL_32左肘掩护后顺下，HOU_10上前协防，形成攻防博弈",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_2",
+    "probability": 0.3
+   },
+   {
+    "option": "quick pass to right corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护者已到位且防守人被牵制，符合挡拆启动特征",
+  "counterfactual": "若HOU_10不协防，则DAL_32可直接顺下上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

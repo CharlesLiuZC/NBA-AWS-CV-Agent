@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002635.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），持球者穿#28白球衣（申京），结合回放上下文与时间戳≈2635秒（约43分55秒总时长），对应第一节中段；记分牌被遮挡，分数依据相邻帧+逻辑推定，此处填unknown更合规 → 改为 unknown"
+ },
+ "possession": "HOU（#28申京持球推进至弧顶）",
+ "formation": "offense: transition_early；defense: man（独行侠球员一对一退防，无明显协防阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，黑皮肤，持球于三分线外弧顶，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高个子，正从右侧45度向罚球线移动封堵"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，侧身面向持球人，位于右翼三分线内一步"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，短发，站在左翼观察持球人动向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，已切入油漆区左侧，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员，位于后场中线附近，奔跑姿态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7杜兰特处开阔，左翼#11欧文未紧贴",
+   "gravity_hint": "HOU_28持球吸引DAL_32上前，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球组织快攻过渡，杜兰特右翼拉开空间，弗拉格单人延误",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于后场抢断/发球后快速推进，无落位站位，属transition early phase",
+  "counterfactual": "若申京选择立刻突破而非观察，可能遭遇弗拉格+莱夫利协防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

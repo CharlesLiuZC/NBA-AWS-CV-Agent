@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000217.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:32",
+  "shot_clock": 12,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0，DAL 2；1st节 10:32，进攻时限12秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号持球推进至弧顶，红衣28号申京在篮下卡位，红衣17号伊森右翼协防）",
+ "formation": "offense: horns；defense: man；DAL在前场组织半场进攻，双侧高位站位，HOU四人落位防守，一人退防补弱侧",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，弧顶持球，面向篮筐，准备突破或分球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下背身卡位，面对DAL 2号莱夫利"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左肘高位接应，与21号形成高低位联动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼贴防DAL 32号弗拉格（可见其背影+号码）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼被17号伊森紧逼，举手要球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左底角回撤，观察持球人"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#34阿尔达马，后场回追，仅上半身可见"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼32号被紧逼，左翼1号开阔；油漆区28号与2号对位拥挤",
+   "gravity_hint": "21号持球吸引28号+2号双人注意，但未形成实际夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 21号在弧顶持球，2号高位策应，32号右翼被17号紧逼；HOU 28号篮下卡位防内线，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（21号与2号掩护配合）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（21号单打）",
+    "probability": 0.35
+   }
+  ],
+  "why": "21号持球时间充足、站位居中，2号高位空切意图明显，符合horn set起手特征",
+  "counterfactual": "若28号提前协防2号，则21号可直接突分右翼32号形成三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

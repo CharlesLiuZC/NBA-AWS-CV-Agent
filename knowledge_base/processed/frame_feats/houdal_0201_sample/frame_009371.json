@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009371.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:51",
+  "shot_clock": 9,
+  "score": "HOU 105-99 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 105 - DAL 99，第4节剩余2:51，进攻时间9秒；回放横幅为‘NBA常规赛 独行侠—火箭’，但终场比分不用于当前帧判读"
+ },
+ "possession": "HOU（白红球衣球员#17伊森在左翼持球推进，面向篮筐）",
+ "formation": "offense: motion；defense: man，HOU多点无球跑动牵制，DAL外线紧贴+内线协防站位",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森（确认号码），左翼持球面对DAL#8泰特防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#8泰特（确认号码），左翼贴身防守HOU#17，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（确认号码），位于罚球线内一步，背身卡位准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#31（非标准号码表，但画面中为31号，应为博格丹诺维奇），高位协防申京方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（确认号码），右翼三分线外空位等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（确认号码），位于弧顶后退补位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#1阿门·汤普森），在申京左侧做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#10空位开阔，油漆区申京被双人关注但未完全包夹",
+   "gravity_hint": "HOU#28申京吸走DAL#31与内线协防者形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#17左翼持球单打，申京顺下吸引协防，形成1v1+弱侧空间",
+  "alternatives": [
+   {
+    "option": "传给右翼HOU#10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突分给申京低位",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京高位落位引发DAL内线收缩，HOU#17选择强侧单打而非转移，符合当前防守配置下的合理决策",
+  "counterfactual": "若DAL采用换防，HOU#17可直接攻击错位小个"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

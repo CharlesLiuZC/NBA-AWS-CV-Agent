@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001400.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:40",
+  "shot_clock": 18,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17 - DAL 14，第1节剩余4:40，进攻时间18秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左翼25号持球，面向前场，准备发起进攻）",
+ "formation": "offense: horns / defense: man；DAL在弧顶双人高位站位（32、25），HOU四人落位半场盯人，1号与17号分别在左右底角协防",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，左翼持球，面向中线，右手控球，无明显防守贴身"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，弧顶站位，面向篮筐，双手张开准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，右侧高位，背对篮筐，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，右底角蹲守，盯防潜在切入路线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#17伊森，左底角回撤站位，面向球场中央"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，站在罚球线内一步，面向持球人，双臂展开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，左侧低位，身体侧向，疑似为1号做掩护准备"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1空位开阔，但未被利用；左翼DAL_25有空间出手",
+   "gravity_hint": "HOU_7在油漆区形成引力，吸引两名DAL球员注意（21、32）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_25在左翼持球观察，32与21高位策应，HOU以1-3-1落位防守，尚未触发挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_32 screen for DAL_25",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL_25",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双人站位+持球人未启动，符合horns战术起手式；防守方未换防迹象",
+  "counterfactual": "若HOU_10提前上提延误，则DAL_25可能被迫传球或后撤"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

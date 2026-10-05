@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005375.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 14,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节剩余8:55，进攻时间14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧"
+ },
+ "possession": "HOU（红白球衣球员面向前场，右侧4号DAL球员背身站位，HOU球员持球推进方向朝左翼）",
+ "formation": "offense: motion；defense: man（HOU球员分散站位无明显挡拆结构，DAL球员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），侧脸可见，位于右侧翼，未持球，面向篮筐方向移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），背对镜头，位于高位肘区，与DAL球员贴身对抗"
+  },
+  {
+   "id": "DAL_4",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#4（马绍尔实穿13号？但号码清晰为4，疑为客队备用/误标；按画面填DAL_4），背对镜头，右翼协防姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，背影，位于弧顶，右手持球，正面对DAL防守者"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员，侧身，左翼快速回位，手臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7区域开阔，DAL防守重心偏左",
+   "gravity_hint": "HOU_28在高位吸引双人注意趋势（DAL_4靠近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU弧顶持球组织，申京高位策应，杜兰特右翼空切准备接应",
+  "alternatives": [
+   {
+    "option": "high_post_isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护发起点，球员分散跑动，符合motion体系特征",
+  "counterfactual": "若申京下顺，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

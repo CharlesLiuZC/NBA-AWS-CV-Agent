@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000549.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无记分牌，仅顶部横幅显示‘NBA常规赛 独行侠—火箭 直播’，未见实时比分"
+ },
+ "possession": "HOU（红白球衣27号球员正篮下持球攻框，蓝深球衣10号在篮下协防）",
+ "formation": "offense: low_post_set；defense: man（红白27号背身强打，蓝深10号贴身护框，另两名蓝深球员退防中）",
+ "players": [
+  {
+   "id": "HOU_27",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣27号（号码清晰可见），位于篮下右侧，右手持球准备上篮"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣10号（号码清晰），正面对HOU_27封盖，身体前倾"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森），位于左肘区，面向篮筐移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），位于三分线顶弧，向篮下回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），位于左侧翼，背对镜头奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_27"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与右底角开阔，HOU_1为潜在空间点",
+   "gravity_hint": "HOU_27吸走DAL_10+部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_27",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_27"
+  ],
+  "actual_action": "HOU_27背身单打 DAL_10，试图转身小勾手，防守者贴身干扰",
+  "alternatives": [
+   {
+    "option": "传球给HOU_1空切",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻方已落位，无快攻迹象，27号选择低位强打是当前最优解",
+  "counterfactual": "若DAL提前换防或协防延误，HOU_27可能分球至外线空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

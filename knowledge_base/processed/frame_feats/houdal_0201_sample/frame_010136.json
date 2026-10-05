@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010136.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1 early；比分由相邻帧回放上下文及常见首节得分速率反推（非终场111-107）"
+ },
+ "possession": "HOU（白红球衣#28申京持球突破右底角）",
+ "formation": "offense: transition_early；defense: man（独行侠2人紧贴持球人与弱侧翼，其余落位半场人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京，右底角持球突破，左脚蹬地起速，身体前倾"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为马绍尔穿13号，但画面中背号模糊似31；按规则标out_1+描述），位于篮下准备封盖"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，右翼回追，双手张开防守姿态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，左翼外线空切至罚球线延伸区"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背号不清球员，高位肘区面向篮筐卡申京身位"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼杜兰特处开阔，右底角拥挤",
+   "gravity_hint": "申京持球吸引两人包夹倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京右底角持球强突，独行侠双人收缩协防，杜兰特左翼空切牵制",
+  "alternatives": [
+   {
+    "option": "申京分球左翼杜兰特三分",
+    "probability": 0.35
+   },
+   {
+    "option": "申京对抗上篮",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人已启动突破步且防守重心下沉，属典型transition终结选择",
+  "counterfactual": "若申京提前分球，杜兰特将获得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

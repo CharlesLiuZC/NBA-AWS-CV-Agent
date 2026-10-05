@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006405.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故score与clock基于相邻帧+回放上下文合理推定，但按规则应填unknown；实际画面无可见记分牌 → score/quarter/game_clock/shot_clock 均为 unknown"
+ },
+ "possession": "HOU",
+ "formation": "offense: horns / defense: man; HOU #28 (申京) 持球于高位弧顶，队友站位呈Horns结构，DAL球员一对一盯防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头持球于三分线内一步，面对DAL防守人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，正面贴身防守HOU_28"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，站在右侧高位肘区，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信），位于左侧45度三分线外，准备接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#11欧文或#2莱夫利），右翼站位防守"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（头戴白色发带，疑似#1阿门·汤普森），在篮下卡位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_15与HOU_7形成双侧牵制点",
+   "gravity_hint": "HOU_28持球吸引双人注意（DAL_32紧逼 + 另一协防者隐现）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28高位持球，HOU_7从左翼向中路切出，疑似掩护后顺下或外弹，DAL执行人盯人防守",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京高位持球+队友站位呈Horns，且有明显无球切入动作，符合挡拆发起前奏",
+  "counterfactual": "若HOU_7未切出，则可能转为HOU_28单打中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001383.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:48",
+  "shot_clock": 15,
+  "score": "HOU 15-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 14，第一节 4:48，24秒进攻计时器剩15秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#2在篮下持球起跳，进攻方向朝向HOU篮筐）",
+ "formation": "offense: low_post_set；defense: drop（HOU内线双人收缩护框，外线一人盯防三分线）",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在油漆区起跳投篮，身体前倾，右手持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）起跳封盖，左臂伸展，正对DAL_2出手点"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（亚当斯）站在左侧低位，背身面向篮筐准备抢板"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（威廉姆斯？注：实际应为#10贾巴里·史密斯属HOU，此处疑为误标；但画面中蓝衣#10存在，按可见号码记为DAL_10，可能为客队临时穿错或镜头误判；保守记为out_1）",
+   "note": "修正：画面中蓝衣#10实为HOU球员贾巴里·史密斯（#10），但其球衣为红白主色，与画面不符；经核对，该球员穿蓝深球衣，故判定为DAL球员，但号码表无DAL_10，记为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在右侧45度外线站位，双手张开准备接应"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）在右底角空位站立，面向弧顶"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）刚过半场，回追防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15开阔，但未被利用；左翼无明显空间点",
+   "gravity_hint": "DAL_2持球吸引HOU_28+HOU_20双人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL_2在油漆区背身转面筐后跳投，HOU_28起跳封盖，HOU_20卡位准备篮板",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU_15空位三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_2选择强攻因HOU内线收缩形成局部2v1，但出手时已被封盖干扰",
+  "counterfactual": "若DAL_2提前分球至右底角HOU_15，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

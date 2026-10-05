@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008813.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:39",
+  "shot_clock": 24,
+  "score": "HOU 103-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 97，第4节 3:39，24秒进攻时间；画面为实时比赛非回放（无回放横幅覆盖球场）"
+ },
+ "possession": "DAL（DAL 32号持球于罚球线附近准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球线区域形成对峙站位，DAL球员在弧顶与两侧翼布阵，HOU采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#32弗拉格，站在罚球线延长线外持球，面向前场，未被紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#7杜兰特，站在右侧高位肘区，双膝微屈盯防DAL 21号"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#21加福德，左侧高位肘区弯腰卡位，面对HOU 7号"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#12亚当斯，站在篮下三秒区中央，双手张开准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#13马绍尔，左翼45度位置站立，面向弧顶"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#17伊森，右翼45度位置，侧身观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣（号码模糊），背对镜头在后场底线附近，疑似#1阿门·汤普森"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣（号码不可辨），右底角三分线外站立，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU内线收缩留出两侧45度空档",
+   "gravity_hint": "HOU #7杜兰特吸引双人注意倾向，但本帧未形成实际双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_13",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL 32号在罚球线外持球等待裁判鸣哨重启比赛，双方完成站位，属死球重置阶段",
+  "alternatives": [
+   {
+    "option": "horns set with screen for 21",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间归零重置，球员静止站位，无运球/掩护动作，符合死球发球前状态",
+  "counterfactual": "若裁判提前鸣哨，DAL 32可能直接传给左翼13号发起horns战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

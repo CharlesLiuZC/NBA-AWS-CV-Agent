@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004586.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:18",
+  "shot_clock": 18,
+  "score": "HOU 8-3 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 8（红底）、DAL 3（蓝底），右下角显示 '1st' 和 '9:18'；回放横幅未覆盖记分牌，判读有效"
+ },
+ "possession": "HOU（红衣28号持球推进至左翼，面向篮筐）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with switch on screen attempt",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于左翼45度，面对DAL_32防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，贴身防守HOU_28，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左肘高位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，位于弧顶，观察持球人动向，未参与夹击"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站右翼三分线外，拉开空间"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，位于右底角，背对进攻方向，疑似准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#1阿门·汤普森），在罚球线内一步向篮下移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未辨识号码球员（疑似#2莱夫利），位于后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10与DAL_11之间有3米以上空档",
+   "gravity_hint": "HOU_28持球吸引DAL_32+潜在弱侧协防，但当前仅1人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在左翼持球单打DAL_32，HOU_7在肘区待命，其余球员拉开空间形成1v1局面",
+  "alternatives": [
+   {
+    "option": "HOU_28突分给HOU_10三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_7上前掩护形成挡拆",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人已停球超过1秒，防守者未协防，符合单打启动条件",
+  "counterfactual": "若DAL_11提前轮转补防左翼，则HOU_28将被迫传球或急停跳投"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

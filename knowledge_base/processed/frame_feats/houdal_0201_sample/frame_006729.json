@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006729.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:30",
+  "shot_clock": 6,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 78 - HOU 87，第3节剩余1:30，进攻时间6秒；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣2号球员持球跳投，属HOU进攻回合）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双掩护站位发起进攻，DAL采用人盯人防守，2号球员接球后急停跳投",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（HOU）在右肘高位持球跳投，双脚离地，出手瞬间"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（DAL）在篮下起跳封盖，身体前倾，手臂上举"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（HOU）位于左肘低位，面向篮筐准备卡位或接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（HOU）站在三分线顶弧，双手张开观察防守"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#15（DAL）位于右侧45度，侧身贴防HOU 2号后续可能回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#10或#1）在左底角三分线外静止站位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#9（DAL）在后场左侧边线附近，持球准备发球或过渡"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU 7号顶弧空位明显",
+   "gravity_hint": "HOU 2号吸引DAL 32号与另一协防者（未入镜）双重关注",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU #2在右肘高位接球后面对DAL #32封盖强行中距离跳投，属单打终结",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screening for HOU_2",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU 28号虽站位近肘区但未做明显掩护动作，2号持球直接出手，符合isolation特征",
+  "counterfactual": "若HOU 7号提前外弹接应，可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

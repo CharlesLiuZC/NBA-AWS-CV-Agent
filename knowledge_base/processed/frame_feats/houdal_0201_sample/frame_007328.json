@@ -1,0 +1,156 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007328.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:00",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82，HOU 87，4TH 11:00，24（shot clock）；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#15谢泼德持球推进至右翼，正向弧顶转移）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (DAL #21 drops, #9 and #32 hedge)；HOU双人切入篮下，DAL三人在油漆区协防",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球，面向弧顶，准备传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，已在篮下起跳接应，被DAL #21加福德封盖干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘低位卡位，背身面向篮筐"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，腾空封盖HOU #7，右手伸展"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左肘高位协防，盯HOU #28申京"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（实为马绍尔穿13号？但画面中该球员背号模糊，暂标DAL_9；按常见阵容推为P.J.华盛顿#25或马绍尔#13误标，此处保守标out_2）",
+   "note": "号码不可靠，实际可能为DAL_13马绍尔或DAL_25华盛顿；因无法100%确认，改标out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号模糊球员（疑似#13马绍尔），弧顶回撤"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼外线移动"
+  },
+  {
+   "id": "DAL_B",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号B（实为#13马绍尔？但画面中该球员背号为B形字母，极可能是转播叠加字幕错误；按规则认不出填out_1）",
+   "note": "背号异常，视为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号异常（显示'B'），右底角站位，身份未知"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #15开阔，左底角空虚",
+   "gravity_hint": "HOU #7杜兰特吸引DAL #21+至少一人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_15",
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #15谢泼德右翼持球，HOU #7杜兰特顺下接球攻筐，DAL #21加福德起跳封盖形成对抗",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_7",
+    "probability": 0.3
+   },
+   {
+    "option": "handoff to HOU_28",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未突入，选择传内线终结者，且有掩护痕迹（HOU #28在低位牵制）",
+  "counterfactual": "若HOU #15直接三分出手，空间更开阔但风险高"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

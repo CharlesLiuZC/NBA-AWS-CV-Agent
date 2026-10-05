@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000716.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（前景DAL球员低头整理装备，背景HOU球员站位偏防守姿态，无持球人可见；结合比分与时间推断刚开赛不久，DAL刚完成首次进攻或发球）",
+ "formation": "offense: transition_early（双方球员尚未落位，处于攻防转换初期）；defense: man（HOU球员一对一盯防姿态明显）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝白球衣、浅棕发、无号码可见但为独行侠32号弗拉格（根据体型与发型匹配），位于画面中央偏前，低头调整护腕，未持球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣、黑卷发、背号7（杜兰特），位于DAL_32身后左侧，张口注视前方，双臂微张呈防守预备"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣、灰发中年男性观众后方可见部分HOU球员肩部与手臂，无法辨识号码，位置在左翼"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝白球衣背部可见‘MAVS’字样，仅肩颈部分入镜，位于画面左下角，疑似DAL替补或场边球员"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "right_corner",
+   "action": "未知",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "仅见右手握拳特写，肤色较深，无法判断身份与球队"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，无HOU球员紧贴DAL_32右侧",
+   "gravity_hint": "HOU_7吸引注意但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "比赛开始后首次暂停/跳球后重新发球阶段，球员尚未进入战术执行，处于站位调整期",
+  "alternatives": [
+   {
+    "option": "transition",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示8:15且24秒满，双方球员未形成明确攻防阵型，符合死球重置特征",
+  "counterfactual": "若DAL_32已接球启动，则可能转为isolation或pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

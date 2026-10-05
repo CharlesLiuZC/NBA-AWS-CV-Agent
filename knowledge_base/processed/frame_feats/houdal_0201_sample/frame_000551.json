@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000551.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无可见记分牌；回放横幅仅显示‘NBA常规赛 独行侠—火箭 直播’，未提供实时比分与时间"
+ },
+ "possession": "HOU（红白球衣球员在篮下持球攻筐，蓝深球衣2人协防）",
+ "formation": "offense: low_post_set；defense: man + double-team at rim",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，黑卷发，蓝鞋，在篮下持球对抗防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高个子，正起跳封盖篮下进攻"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于篮筐右侧，伸手干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣非#1球员（疑似#10贾巴里·史密斯），位于罚球线附近，面向篮筐"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣远端球员（背对镜头，号码不可辨），位于三分线外顶部"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，但无HOU球员占据；左侧翼位空档未利用|unknown",
+   "gravity_hint": "HOU_1吸走两人防守（DAL_32+DAL_2）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1强突篮下，DAL #32与#2双人包夹封盖，球尚未出手",
+  "alternatives": [
+   {
+    "option": "pass_out_to_elbow",
+    "probability": 0.3
+   },
+   {
+    "option": "fadeaway_hook",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻球员已深入油漆区且被双人围堵，无明显传球视野，倾向于强行终结",
+  "counterfactual": "若HOU #1提前分球至右侧底角空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

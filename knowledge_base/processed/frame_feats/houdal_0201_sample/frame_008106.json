@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008106.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白球衣#0持球于弧顶，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（#0与#28），独行侠四人低位收缩防突破，一人（#16）弱侧底角协防",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（范弗里特）弧顶持球，身体微屈，左手控球，右脚前探，视野扫向两侧"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）左肘高位背身卡位，面对DAL#34（阿尔达马）贴身防守，双手张开准备接球"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#34（阿尔达马）贴防HOU#28，左臂绕前，重心压低"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）右翼站立，双手叉腰观察，未参与当前对位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）右翼三分线外站定，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）左翼移动中，刚从底线切出，尚未落位"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#3（伊森）后场左侧回追，背对镜头，仅见号码与轮廓"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）篮下卡位，背对镜头，双臂展开防抢板"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1开阔，左翼DAL#0刚启动留出短暂空档",
+   "gravity_hint": "HOU#28在高位吸引双人注意（DAL#34紧贴+弱侧#16预备协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#0在弧顶持球，HOU#28高位掩护待接球，DAL执行人盯人压缩内线，形成典型Horns战术起手式",
+  "alternatives": [
+   {
+    "option": "HOU#0突分右翼HOU#1三分",
+    "probability": 0.45
+   },
+   {
+    "option": "HOU#0回传底角（画面外）",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间充足（24秒），高位双人站位明确，无快攻迹象，属阵地战Horns部署",
+  "counterfactual": "若DAL换为2-3联防，则HOU#1右侧空位将更安全，但当前为man-to-man导致空间受限"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

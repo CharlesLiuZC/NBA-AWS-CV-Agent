@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005104.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第3节剩余9:21，进攻时间24秒；画面左上CCTV5直播标识及右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣7号杜兰特面向右侧，身体前倾呈接球/推进姿态；无持球人可见，但HOU球员在前场主动站位，DAL球员退防中，推断HOU刚完成进攻或即将发球）",
+ "formation": "offense: transition_early；defense: man（HOU 7号在左翼高位，DAL 32号与21号背身站位，其余球员分散于三分线内，无明显战术阵型，属攻防转换初期）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（高置信），位于左翼高位，侧身面向球场中央，双臂微张，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（高置信），站在罚球线延伸区，正对HOU 7号，手臂前伸施压"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德（高置信），背对镜头，头戴白色发带，位于篮下区域，右臂缠绷带"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未见号码球员（仅肩背+短发），位于画面顶部中央，面向己方半场"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣右翼球员（仅见纹身手臂+部分背号轮廓），右臂大面积纹身，疑似#13马绍尔但号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU 7号区域开阔，DAL 32号虽贴防但未协防到位",
+   "gravity_hint": "HOU 7号吸引DAL 32号单人盯防，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU完成一次进攻后快速回防/组织下一回合，7号在左翼等待发球或接应，DAL 32号与21号落位防守",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset after foul",
+    "probability": 0.2
+   }
+  ],
+  "why": "记分牌时间9:21+24秒进攻时钟满格，球员无持球、无争抢动作，符合转换初期站位特征",
+  "counterfactual": "若HOU 7号提前启动切入，可能形成空切机会，但当前节奏偏稳"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

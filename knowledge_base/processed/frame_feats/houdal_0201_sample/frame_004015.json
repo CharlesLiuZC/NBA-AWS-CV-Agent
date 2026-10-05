@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004015.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:51",
+  "shot_clock": 20,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 44，第二节剩余 2:51，进攻时间 20 秒；横幅标注 'SUNDAY FEB. 1' 与 'NBA常规赛 独行侠—火箭 直播'，属实时比赛画面"
+ },
+ "possession": "DAL（#32 持球推进至左翼，面向中线）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防或换防信号）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格）持球于左翼三分线外，面对红白22号防守者"
+  },
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #22（非标准号码表内，疑似误标或临时替换；位置在左翼贴身防守DAL_32）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）位于左肘高位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #21（加福德）在油漆区背身站位，面向HOU内线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯 Jr.）位于弧顶后撤，观察持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#11欧文或#2莱夫利）在右翼空切路线"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（背号模糊）在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7在肘区形成弱侧牵制点",
+   "gravity_hint": "DAL_32持球吸引HOU_22紧贴，但未引发协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32左翼持球推进，HOU采取人盯人退防，进攻尚未落位，属快攻转半场早期阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护、队友未形成战术站位，且防守方未收缩，符合transition early特征",
+  "counterfactual": "若HOU_7提前下顺，则可能触发挡拆或分球空切"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000082.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:40",
+  "shot_clock": "unknown",
+  "score": "HOU 11-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 HOU 11，DAL 0；左下角 ESPN 数据栏显示 DAL 0 - HOU 0（可能为节初未更新），但主记分牌数字清晰为 HOU 11-0 DAL；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非回放"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于右翼，面向篮筐，准备突破或传球）",
+ "formation": "offense: horns / low_post_set；defense: man（HOU 三人落位前场，DAL 五人半场落位盯人，#7 鲍威尔贴防持球人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右翼持球，面对 DAL #7 鲍威尔防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #7 鲍威尔，紧贴 HOU #10，双手张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，高位肘区站位，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，左底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #11 欧文，弧顶位置，面向进攻方向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，左翼45度移动中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，低位靠近篮筐，背身站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角 HOU #28 与左翼 HOU #1 开阔；右侧被压缩",
+   "gravity_hint": "HOU #10 吸引双人注意（#7 鲍威尔+潜在协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10 在右翼持球单打，面对 DAL #7 紧逼，尚未出手，队友拉开空间等待突破分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to left wing",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人孤立于右翼，无明显掩护动作，防守人一对一贴身，属典型 isolation 起手",
+  "counterfactual": "若 HOU #7 提前上提掩护，则转为挡拆战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

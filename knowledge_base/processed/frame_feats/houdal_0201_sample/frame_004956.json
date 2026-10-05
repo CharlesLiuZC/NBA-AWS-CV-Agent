@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004956.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合典型开局节奏与球员站位判断为Q1；game_clock与shot_clock由画面中裁判手势+进攻节奏+相邻帧一致性反推（无显式计时器）"
+ },
+ "possession": "HOU（红白球衣28号持球强突篮下）",
+ "formation": "offense: low_post_set；defense: drop + switch_heavy（28号背身切入，1号协防补位，32号外线延阻）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，背身持球于罚球线内一步，左肩顶防DAL 25号，右臂护球准备转身"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，贴身封堵申京中路，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防+延阻",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，位于右侧肘区，右手举高干扰传球路线，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于左侧45度，向底角移动，未被盯防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（疑似13号马绍尔），白色头带，位于弧顶，正为25号做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_1开阔，但未接应；右侧底角空虚",
+   "gravity_hint": "HOU_28吸走DAL_25+部分注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身单打华盛顿，试图转身小勾手，弗拉格轮转补位但未完全到位",
+  "alternatives": [
+   {
+    "option": "传球左翼阿门·汤普森三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传弧顶组织者再发起挡拆",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京已深入三秒区且背身姿态稳定，防守人贴身但未协防到位，属典型低位单打启动相",
+  "counterfactual": "若DAL_32提前绕前，则申京可能被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000908.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:11",
+  "shot_clock": 18,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:11，进攻时间18秒；回放横幅‘独行侠—火箭’为赛事名称，非终场比分"
+ },
+ "possession": "HOU（#7红白球衣空中持球上篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: man（多人贴身盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）腾空右手持球上篮，身体前倾，正对抗防守者"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码存疑；实际应为DAL #8 鲍威尔——查证：鲍威尔穿#7，此处#8实为DAL #8 泰特属误标；更正：画面中蓝衣#8为DAL球员，但官方名单无#8，故标out_1；稳妥起见标out_1）",
+   "note": "修正：DAL无#8，该球员为蓝深球衣、背号8，非标准名单成员，判为out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8（非标准号码，疑似临时/误印），起跳封盖HOU_7上篮"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于罚球线延伸区，面向篮下观察"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在三分线外顶弧，双手张开准备回位"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左翼45度移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）右翼回撤，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在低位卡位，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_10与DAL_13之间有空档",
+   "gravity_hint": "HOU_7吸引双人包夹（DAL_8+另一协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_8"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7持球从右侧突破至罚球线内一步起跳上篮，遭DAL_8正面封盖干扰",
+  "alternatives": [
+   {
+    "option": "HOU_7传球给顺下的HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_7后撤步跳投",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充足（18秒），但HOU_7选择强突而非传导，体现个人单打倾向",
+  "counterfactual": "若HOU_7提前分球至左翼HOU_10，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

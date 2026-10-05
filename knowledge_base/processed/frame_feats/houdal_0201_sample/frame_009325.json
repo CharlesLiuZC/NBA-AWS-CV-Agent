@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009325.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 24,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示主队HOU 12，客队DAL 10；比赛时间8:47，节次为第一节（Q1），进攻时限24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非回放"
+ },
+ "possession": "HOU（红白球衣球员在前场左侧持球推进）",
+ "formation": "offense: horns；defense: man；双方在前场形成半场阵地战初始站位，HOU双侧翼+高位掩护阵型，DAL采用人盯人防守",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼持球，面向篮筐，无明显贴防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在高位肘区移动，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在禁区前沿卡位，面向申京"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在弧顶位置紧贴HOU_7右侧，准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在右翼三分线外站位，空位"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_10在右翼开阔，HOU_28高位有接应空间|unknown",
+   "gravity_hint": "HOU_7持球吸引DAL_11与潜在弱侧协防者注意|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在左翼持球，申京高位策应，贾巴里右翼拉开空间，独行侠欧文与弗拉格分别对位与护框，形成标准Horns战术起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_7",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合Horns战术初始结构，且申京具备挡拆能力",
+  "counterfactual": "若DAL换防或收缩，HOU_10将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

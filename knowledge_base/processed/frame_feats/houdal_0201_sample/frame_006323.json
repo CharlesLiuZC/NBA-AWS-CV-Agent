@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006323.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:01",
+  "shot_clock": 14,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余4:01，进攻时间14秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣#2持球于左翼准备发起进攻）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位（#28与#10），DAL四人落位半场人盯人，一人协防弧顶",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（斯玛特）持球于左翼三分线外，面对DAL#32防守，身体微侧准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU#2，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）位于左肘高位，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但号码不符；实际为DAL#13马绍尔穿13号，此处疑似误判；按可见号码：蓝深#10不可确认，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（号码模糊，非标准DAL号码表成员；可能为替补或误穿，位置在左肘高位）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7（杜兰特）站右底角三分线外，空位等待传导"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于右翼，面向篮筐，准备协防或抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森）位于弧顶，向右侧移动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）站在罚球线内一步，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#7与弧顶HOU#1形成双空间点，左翼HOU#2有突破通道",
+   "gravity_hint": "HOU#28在肘区吸引DAL#10注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#2持球于左翼，申京高位策应，杜兰特底角牵制，执行 horns 阵型下的单打或转移选择",
+  "alternatives": [
+   {
+    "option": "HOU#2突分至申京顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#2直接干拔三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（14秒），阵型完整，无紧迫转换压力，属典型半场set play",
+  "counterfactual": "若DAL提前换防或收缩，HOU#7将获得更开阔三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007218.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:37",
+  "shot_clock": 19,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:37，进攻时间19秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球推进至弧顶，面向前场）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（21+30），火箭28号申京与30号卡佩拉在罚球线两侧对位，形成horns起手；防守方火箭采用人盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左肘高位，面向21号加福德，双臂张开施压"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右肘高位，贴身盯防DAL_21，身体前倾"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，弧顶持球，背对篮筐，观察队友跑位"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#30（疑似马绍尔13号误标？但画面中该球员穿30号深蓝球衣，暂标DAL_30），位于罚球线内一步，向左翼移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#15（谢泼德属HOU，此处应为DAL球员，号码可见为15，暂标DAL_15），右翼向底角移动"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#9（克里斯蒂0号不符，画面中为9号），后场回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见，左底角蹲守，疑似#1阿门·汤普森"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右两翼开阔，尤其左翼HOU_10无人紧逼",
+   "gravity_hint": "DAL_21持球吸引HOU_28与HOU_30双人注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_21",
+   "HOU_28",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21在horns阵型下持球观察，HOU双内线协防压缩空间，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_30 screen for DAL_21",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to wing DAL_15 for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns站位+持球人高位+两名内线对位，典型horns起手，下一步大概率掩护或分球",
+  "counterfactual": "若HOU_30提前换防，则DAL_21可直接突破或分弱侧"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

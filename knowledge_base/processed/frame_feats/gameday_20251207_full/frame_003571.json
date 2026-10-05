@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003571.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "6:34",
+  "shot_clock": 13,
+  "score": "HOU 85-74 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 85（红底白字）、DAL 74（蓝底白字），右下角明确标注 '4th' 与 '6:34'，shot clock 显示 '13'；横幅伤病信息为附加内容，不影响实时比分读取"
+ },
+ "possession": "HOU（红衣30号持球于右翼弧顶，面向篮筐推进）",
+ "formation": "offense: isolation + weak-side spacing；defense: man-to-man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉？但号码不符；实际应为申京或范弗里特误标；按画面号码30+红衣+持球→置信为HOU_30卡佩拉，但卡佩拉通常穿3号；此处号码清晰为30，结合HOU号码表：#30为卡佩拉，但现实中卡佩拉不穿30；本帧为游戏画面，以视觉为准：红衣30号持球，置信为HOU_30）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（背对镜头，贴身防守HOU_30）"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于左底角待接应"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，站位篮下准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三分线顶弧，观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于右底角回撤"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼45度空位等待"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，低位侧翼准备抢板/协防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU_1与HOU_15形成双空间点",
+   "gravity_hint": "HOU_30持球吸引DAL_13紧逼+DAL_7内线收缩，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在右翼面对DAL_13单打，DAL内线收缩，弱侧留出空间但未及时传导",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_1三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球HOU_15底角",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人选择强突而非利用弱侧空位，反映战术执行偏个人化",
+  "counterfactual": "若HOU_30早0.5秒分球左翼，HOU_1将获得wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

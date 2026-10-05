@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004575.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8.5",
+  "shot_clock": 8,
+  "score": "HOU 56-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 51 - HOU 56，第2节剩余8.5秒；左上角Tissot计时器显示8.3秒（近似同步）"
+ },
+ "possession": "HOU（#7持球于左翼三分线外，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（HOU双高位站位，DAL四人落位半场人盯人，一人退防底线）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼三分线外持球，身体微侧，右脚在前，无明显防守贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于罚球线内一步，背身卡位，被DAL#2（莱夫利）贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），内线顶防HOU#28，双手张开，重心低"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），右肘区空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右翼45度三分线外站位，双手举高准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），弧顶位置回撤至防守阵型，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#1阿门·汤普森），左底角三分线外静止站位，未被镜头清晰编号确认"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#10与左底角out_1形成双侧空间点，中路拥挤",
+   "gravity_hint": "HOU#28在油漆区吸引DAL#2+潜在协防，构成引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#7持球于左翼，HOU#28高位策应，DAL人盯人布防，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_7",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing HOU_10 for catch-and-shoot",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU双高位站位（#7左翼、#28罚球线）是典型horns起手式，当前无掩护动作但阵型已就位",
+  "counterfactual": "若DAL换防或包夹#7，则HOU可转为HOU_10空切或HOU_28低位要球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

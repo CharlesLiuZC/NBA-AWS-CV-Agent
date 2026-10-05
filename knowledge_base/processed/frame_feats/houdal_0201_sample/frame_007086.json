@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007086.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "26.9",
+  "shot_clock": 22,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余26.9秒，进攻时间22秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，场地为Toyota Center，非回放终场比分"
+ },
+ "possession": "HOU（白球衣#10持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，HOU持球人左侧推进，DAL多人退防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼持球面向篮筐，右脚在前准备突破"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右翼向底角移动，未接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，高位盯防HOU持球人方向，双臂张开"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#9（非标准号码表内，疑似马绍尔穿13号误标为9？但画面清晰为9号），位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶向右侧移动，未被紧贴"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，右底角回撤，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#17伊森），左肘低位向篮下切入"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_30与右底角DAL_2之间有开阔空间",
+   "gravity_hint": "HOU_10持球吸引DAL_31与DAL_9两人注意，形成局部引力"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_30"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10持球从左翼推进，DAL三人收缩中路，HOU_30外弹右翼空位未传",
+  "alternatives": [
+   {
+    "option": "HOU_10突分右翼HOU_30三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10急停中投",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（22秒），持球人未受紧逼，选择观察而非强攻，属典型early transition决策",
+  "counterfactual": "若HOU_10提前传球给右翼HOU_30，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

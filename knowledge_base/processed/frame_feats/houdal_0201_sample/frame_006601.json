@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006601.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:34",
+  "shot_clock": 19,
+  "score": "HOU 84-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，DAL 76 - HOU 84，第三节剩余 2:34，进攻时间 19 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球推进至右翼，队友向左底角与弧顶移动）",
+ "formation": "offense: motion；defense: man（HOU 20号右翼持球，5号、7号、28号在三分线内外分布；DAL 9号贴防20号，2号协防弧顶，其余人盯人站位）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似范弗里特，号码清晰），右翼持球面对DAL #9防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#9（克里斯蒂），紧贴HOU #20，双手张开施压"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5（谢泼德），位于右肘高位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶位置，观察局势"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），左肘低位，面向篮筐准备协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），站在三秒区中央，双臂张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（背对镜头，疑似阿门·汤普森），位于后场左侧边线附近"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU #28开阔，右翼被压缩",
+   "gravity_hint": "HOU #20吸引DAL #9+潜在协防者（#2已启动）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU #20右翼单打DAL #9，佯突后回撤试探，队友拉开空间等待机会",
+  "alternatives": [
+   {
+    "option": "传球左底角HOU #28三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球弧顶HOU #7",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于强侧单打位，防守人贴身但无协防到位，进攻方阵型拉开形成1v1态势",
+  "counterfactual": "若DAL #2提前换防，则HOU #20可能直接传左底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

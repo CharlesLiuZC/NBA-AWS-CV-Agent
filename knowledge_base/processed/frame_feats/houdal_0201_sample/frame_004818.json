@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004818.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示主队HOU（红白）12分，客队DAL（蓝深）10分；比赛时间8:42，进攻时限14秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with switch_heavy on screen — DAL #32 (white jersey, blue trim) receives pass at elbow high, HOU #28 and another defender converge; HOU #7 trails behind in transition defense",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32（弗拉格），持球于右侧高位肘区，面对HOU#28贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#28（申京），左臂高举封盖姿态，紧贴DAL#32，处于防守第一线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#7（杜兰特），位于篮下油漆区左侧，双膝微屈准备协防或抢板"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#10（贾巴里·史密斯），位于左侧45度翼位，面向篮筐移动中"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣未识别号码球员（疑似#11欧文），位于弧顶后撤步退防位置，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #10在左翼开阔，但未被传球；右侧底角空虚",
+   "gravity_hint": "DAL #32吸引HOU #28+潜在协防者（#7）双重注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL #32接掩护后持球于高位，HOU #28强硬挤过掩护形成贴身干扰，HOU #7内线协防到位，进攻陷入半场阵地僵局",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_screen",
+    "probability": 0.6
+   }
+  ],
+  "why": "DAL #32站位与HOU #28错位+身后有队友掩护痕迹（裤脚遮挡但身形重叠），符合horns起手式；非纯单打因有协防响应",
+  "counterfactual": "若HOU #7提前换防至DAL #32，则可能形成错位单打机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

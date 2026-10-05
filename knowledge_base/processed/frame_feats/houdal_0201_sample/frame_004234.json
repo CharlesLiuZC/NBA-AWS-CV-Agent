@@ -1,0 +1,121 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004234.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:19",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:19，进攻时间 24 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（红白球衣球员#1正起跳上篮，球在空中接近篮筐，属HOU进攻回合）",
+ "formation": "offense: low_post_set（内线强攻配合）；defense: man（多名DAL球员一对一贴防，#32弗拉格协防护框）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球上篮",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森腾空上篮，右臂伸展触球，脚离地，篮下对抗中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格起跳封盖，左臂高举，身体前倾干扰上篮"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#32（注：HOU无32号；实为#17伊森误标？但画面中该人穿#32深蓝→应为DAL_32已列；此人为HOU #17伊森，球衣红白+17号清晰可见）→修正：id:HOU_17，zone:elbow_low，action:卡位，desc:红白球衣#17伊森背身顶防DAL球员，双手张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无20号；画面中为#20白球衣，实为HOU替补？查表无；可能为客队DAL误穿？但颜色为红白→应为HOU临时号码或转播错误；保守标out_1）→重判：该球员穿红白+20号，HOU阵容无20号，但画面左下角记分牌旁有‘HOU 20’字样疑似球员名缩写？不可靠。按纪律：读不出→out_1；但位置清晰：红白20号在罚球线内侧退防，故id:out_1, team:HOU, zone:paint, action:退防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂站在高位，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森位于右侧45度，向底角移动"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#1（DAL无1号；实为#13马绍尔？但号码模糊；画面中左侧翼深蓝1号，暂标out_2）→按纪律：号码不可靠→out_2，team:DAL，zone:left_wing，action:协同防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU #17无人盯防",
+   "gravity_hint": "HOU #1上篮吸引DAL #32与另一内线包夹，形成2v1"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1持球突破至罚球线内一步急停上篮，DAL #32起跳封盖，形成强对抗出手",
+  "alternatives": [
+   {
+    "option": "pass_to_right_corner",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（24秒），HOU选择核心单打而非传导，因内线空间被压缩且外线未及时拉开",
+  "counterfactual": "若HOU #1选择分球给右侧空位的#17，可能获得三分出手机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

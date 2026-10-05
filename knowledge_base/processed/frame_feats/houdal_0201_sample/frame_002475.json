@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002475.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:41",
+  "shot_clock": 6,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第二节 11:41，进攻时间 6 秒；画面为实时比赛（非回放），CCTV5+ESPN双屏标识，Toyota Center场地"
+ },
+ "possession": "HOU（白球衣球员#10在三分线内持球，面向篮筐，队友在罚球线附近策应）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护站位，DAL四人贴身盯防，13号马绍尔与21号加福德协防护框）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，肘区高位持球，面对DAL#13马绍尔贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，紧贴HOU#10，右臂前伸干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在三秒区卡位，被DAL#21加福德+另一蓝衣球员包夹"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，低位顶申京，左臂高举封盖预备"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2阿门·汤普森，左侧45度三分线外空位站立，未被盯防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右侧翼向底角移动，HOU防守人滞后"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（注：此处应为#1阿门·汤普森，但画面中#2已占左翼，#1可能为误判；实际可见另一白衫#1在弧顶，暂标HOU_1）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，后场回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#2左翼wide open，右翼#0亦有空间；油漆区拥挤",
+   "gravity_hint": "HOU#28申京吸走两人防守（DAL#21+另一蓝衣）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#10持球于高位，申京（#28）从弱侧提上作掩护后顺下，形成二人挡拆；DAL以加福德+马绍尔双人应对，申京被包夹未出球",
+  "alternatives": [
+   {
+    "option": "HOU#10传左翼#2三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#10突破分底角#0",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位持球+顺下中锋+弱侧空位射手构成典型horns pick-and-roll结构，防守收缩致申京被双人围堵",
+  "counterfactual": "若申京提前外弹至弧顶，则HOU可形成4-out 1-in空间优势"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010060.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "25.0",
+  "shot_clock": 20,
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示：DAL 107 HOU 109，4TH 25.0，20（shot clock）；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣10号持球突破篮下，蓝深球衣13号马绍尔在左侧底角未持球，进攻方向朝篮筐）",
+ "formation": "offense: motion / low_post_set；defense: switch_heavy（多名防守人贴身换防，13号马绍尔倒地协防，17号伊森站罚球线附近协防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，持球突破至三秒区左侧，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，倒地滑铲封堵路径，左臂伸展干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在罚球线延伸位，观察局势准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为博格丹诺维奇），右翼回撤，双手张开防传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧低位，背身顶防对方内线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，站在弧顶，面向篮筐准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与弧顶开阔，HOU_17与out_1形成弱侧牵制点",
+   "gravity_hint": "HOU_10持球突破吸引三人包夹（含倒地球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10贾巴里·史密斯持球强突篮下，DAL #13马绍尔倒地协防，形成高对抗中距离出手前瞬间",
+  "alternatives": [
+   {
+    "option": "pass to HOU_17 elbow high",
+    "probability": 0.3
+   },
+   {
+    "option": "step-back mid-range",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间剩余25秒但进攻节奏快，持球人已深入油漆区，防守收缩明显，选择强攻而非传导",
+  "counterfactual": "若马绍尔未倒地，HOU_10可能更早选择分球至弱侧空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

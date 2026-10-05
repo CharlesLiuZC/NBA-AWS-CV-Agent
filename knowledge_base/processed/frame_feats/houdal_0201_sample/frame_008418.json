@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008418.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，shot clock 14（投篮动作起始前）"
+ },
+ "possession": "DAL（#11欧文持球出手，进攻方向朝HOU篮筐）",
+ "formation": "offense: isolation；defense: man（HOU #10贾巴里·史密斯单人贴防，其余HOU球员站位分散无协防迹象）",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，右肘高位持球跳投，左臂护球，右脚蹬地起跳"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，高举右臂封盖，身体正对欧文，重心前倾"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，位于左侧45度，面向篮筐移动中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，背对镜头在后场回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#28申京，位于罚球线内一步，背身面向篮筐准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊），右侧45度空切路线，未被盯防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼out_1开阔，HOU防线收缩至中路",
+   "gravity_hint": "DAL_11吸走HOU_10单人紧逼，无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_11",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "欧文在右肘高位面对贾巴里·史密斯一对一干拔中距离跳投，申京卡位准备冲抢篮板",
+  "alternatives": [
+   {
+    "option": "欧文假投真传右翼空位队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用单人紧逼+弱侧收缩策略，未形成协防轮转，符合孤立单打战术执行特征",
+  "counterfactual": "若HOU_1及时弱侧补防，则欧文可能被迫传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

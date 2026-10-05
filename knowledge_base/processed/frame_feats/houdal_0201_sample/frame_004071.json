@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004071.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:40",
+  "shot_clock": 9,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 44，第二节剩余 2:40，进攻时间 9 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣22号球员在篮下持球准备出手，HOU控球权）",
+ "formation": "offense: low_post_set；defense: drop + switch_heavy（HOU内线强攻，DAL21号加福德协防护框，17号伊森与22号形成双人低位配合）",
+ "players": [
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣22号（HOU，疑似新秀未列号码表，置信低→暂标HOU_22）在罚球线内持球起跳投篮，双脚离地"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德跳起封盖，右手伸向球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森在左侧低位卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣17号（实为马绍尔穿13号？画面中17号存在但号码模糊；按可见数字标DAL_17）站高位协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯在三分线顶弧观察"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）从右侧回撤"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣20号（谢泼德？号码表无20，但画面清晰可见→out_1替代；因规则要求非表内号码用out_x，此处修正为out_1）在左翼等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_22"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_20无人盯防|unknown",
+   "gravity_hint": "HOU_22吸引DAL_21+DAL_17两人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_22",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_22"
+  ],
+  "actual_action": "HOU_22低位持球强起中距离，DAL_21起跳封盖，形成强对抗出手",
+  "alternatives": [
+   {
+    "option": "HOU_22传球给外线HOU_20空位三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间尚余9秒，HOU选择低位终结而非传导，因内线有体型优势且防守收缩",
+  "counterfactual": "若DAL提前换防，HOU_22可能转为分球至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002618.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:30",
+  "shot_clock": 13,
+  "score": "HOU 35-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 30，第二节 10:30，进攻时间 13 秒；画面左下角回放横幅含 '2026' 奥运倒计时但非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于右翼，正向弧顶推进）",
+ "formation": "offense: horns / defense: man；DAL在弧顶双人高位站位（13号+16号），HOU四人落位半场盯人，1号汤普森贴防持球人，15号谢泼德协防中路",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，右翼持球，面对HOU 1号贴防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣1号阿门·汤普森，紧贴DAL 13号施压"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣16号考德威尔-马丁，高位肘区空切准备接应"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣15号谢泼德，篮下协防，与1号形成夹击趋势"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "灰黑训练服4号（非比赛球衣，疑似替补/教练组人员？但画面中为场上球员，结合号码表无HOU_4，判为out_2；实际应为裁判或工作人员，但按纪律：非球员不进players → 改为 out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰黑上衣4号，位于弧顶，非标准球衣，疑似替补席人员或裁判，未列入球队名单"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号鲍威尔，左底角空位等待传导"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣28号申京，低位背身卡位，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL 7号开阔，右翼被压缩",
+   "gravity_hint": "HOU 15号谢泼德吸引协防注意力，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_1",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "DAL 13号持球于右翼，16号高位策应，15号申京低位卡位，HOU 1号紧逼+15号协防形成夹击前兆",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 16号掩护",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on DAL_13",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手式",
+  "counterfactual": "若HOU 15号不上提协防，则DAL 13号可直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005895.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:20",
+  "shot_clock": 18,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 64 HOU 77，第3节6:20，进攻时间18秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球推进至右翼，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU 20号右翼持球，DAL 32号贴身防守，其余球员呈动态跑位，无固定挡拆结构）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑似卡佩拉，但号码与已知HOU名单不符；置信低，暂标HOU_20），右翼持球面对DAL_32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，右翼紧贴HOU_20，双手张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区向左翼移动，未被贴防"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂，实际穿0号），左翼回撤观察，未参与当前对位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶向右侧移动，准备接应"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#35（非标准号码，DAL无35号；疑似裁判背号或误识，但画面中为球员背影，暂标DAL_35）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，低位站位，背对篮筐，面向DAL内线"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_7与HOU_1形成弱侧牵制点",
+   "gravity_hint": "HOU_20持球吸引DAL_32+潜在协防，但当前仅单人贴防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在右翼持球单打DAL_32，未启动突破，处于观察决策阶段",
+  "alternatives": [
+   {
+    "option": "传球至HOU_7高位策应",
+    "probability": 0.4
+   },
+   {
+    "option": "假动作后中距离跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（18秒），HOU选择局部1v1而非快速转移，符合set offense中isolation战术特征",
+  "counterfactual": "若DAL提前包夹，则HOU_7或HOU_1将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

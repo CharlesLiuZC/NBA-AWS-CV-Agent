@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006431.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 72 - HOU 82，第3节剩余3:35，进攻时间24秒；画面为实时比赛非回放（CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man；DAL球员30号持球于弧顶，双人高位掩护站位初成，HOU采用人盯人防守阵型",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣30号（达拉斯队）持球于三分线外弧顶，面向篮筐，准备组织"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（火箭队）在右肘高位贴身防守DAL30号"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）站右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）在左肘高位做掩护姿态，背对篮筐",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在罚球线内侧卡位，面向篮下"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德）位于左底角三分线外，空位等待"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站右底角，双手下垂，处于防守回位状态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL21号与右底角HOU7号形成两侧开阔空间",
+   "gravity_hint": "DAL30号持球吸引HOU2号紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_30",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "DAL_30"
+  ],
+  "actual_action": "DAL30号弧顶持球，13号左肘高位掩护，21号左底角空切外弹，HOU2号单防未协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL13 screen for DAL30",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL30",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者站位标准且持球人未启动突破，符合horns战术初始阶段特征",
+  "counterfactual": "若HOU2号提前换防或弱侧协防，则空间将被压缩，可能转为中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009453.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:37",
+  "shot_clock": 24,
+  "score": "HOU 105-99 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 99，第四节剩余 2:37，进攻时间 24 秒；画面为现场直播（CCTV5+ESPN标识），非回放终场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: low_post_set（多名球员在罚球线以下区域站位准备发球）；defense: man（双方球员一对一卡位，无明显联防迹象）",
+ "players": [
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣00号（克里斯蒂）背对篮筐站在罚球线内，双手叉腰，面向发球方向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣17号（伊森）站在左侧三分线外，身体前倾观察发球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）在右侧高位弯腰做掩护姿态，面对HOU防守人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣10号（贾巴里·史密斯）在右侧低位与DAL球员贴身对抗"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）站在右侧45度角，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣未识别号码球员（疑似范弗里特或谢泼德）站在中圈顶弧，双手持球准备发边线球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（可能为考德威尔-马丁）蹲守左底角，盯防HOU侧翼"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角空间较开阔，HOU左翼有空档",
+   "gravity_hint": "DAL_00在油漆区吸引两人注意（HOU_10与另一HOU球员夹击）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_out_1",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "DAL_00"
+  ],
+  "actual_action": "边线发球前站位调整，双方在罚球线以下密集卡位，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.1
+   }
+  ],
+  "why": "发球者尚未出手，所有球员处于静态站位，符合死球重置阶段特征",
+  "counterfactual": "若发球后立即传给右翼DAL_2，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

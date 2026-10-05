@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010326.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:0.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余 0.9 秒；横幅‘NBA常规赛 独行侠—火箭 直播’及央视标识确认为实时比赛画面，非回放"
+ },
+ "possession": "DAL（球员#17白球衣在左翼持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，属终场前最后进攻尝试）",
+ "players": [
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠蓝深球衣#17伊森（注：实际HOU#17为伊森，此处应为HOU球员；但画面中左翼白球衣#17为HOU伊森，故修正为HOU_17；DAL无#17，确认是HOU_17持球）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "火箭红白球衣#7（应为范弗里特？但号码7属HOU范弗里特；实际HOU#7为范弗里特，位置右翼，面向篮筐）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠蓝深球衣#32弗拉格，站在罚球线延伸区，双手下垂，未参与紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "火箭白球衣#28申京，位于油漆区左侧，背身站位，面向篮筐"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠蓝深球衣#11欧文，位于中圈附近，面向己方半场"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "火箭白球衣无号可见球员（疑似#1阿门·汤普森），左底角站立"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠蓝深球衣无号球员（疑似#7鲍威尔），右底角站立"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与out_1形成空间点",
+   "gravity_hint": "HOU_28在油漆区吸引潜在协防注意，但当前无双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_17持球于左翼，剩余0.9秒，尚未出手，可能准备压哨投篮或传球",
+  "alternatives": [
+   {
+    "option": "HOU_17突破上篮",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_17传HOU_28内线强打",
+    "probability": 0.2
+   },
+   {
+    "option": "HOU_17压哨三分",
+    "probability": 0.5
+   }
+  ],
+  "why": "比赛仅剩0.9秒，进攻方通常选择高风险高回报终结方式，且HOU领先4分，无需冒险传球",
+  "counterfactual": "若HOU_17提前0.3秒出手三分，可能因防守到位而失准"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

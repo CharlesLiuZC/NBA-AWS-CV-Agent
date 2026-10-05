@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000149.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:06",
+  "shot_clock": 13,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0，DAL 2；比赛进行至第一节 11:06，进攻时限 13 秒；画面左上角 TISSOT 计时器同步；回放横幅为‘NBA常规赛 独行侠—火箭’但非终场比分"
+ },
+ "possession": "HOU（白队持球推进，#7 在右翼接应，球在 #10 贾巴里·史密斯手中准备发起进攻）",
+ "formation": "offense: horns；defense: man；白队双人高位落位形成 Horns 阵型，蓝队四人贴身人盯人，#8 泰特在底角外弹，#25 P.J.华盛顿协防中路",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，高位持球，面对 DAL #25 防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿，贴身防守 HOU #10，双手张开封堵路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 阿门·汤普森，右翼三分线外站位，无球跑动后接应点"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #8 泰特，位于篮下左侧，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，左底角站位，背对篮筐观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，弧顶位置回撤，尚未完全落位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似 #12 亚当斯），在篮下与 DAL #2 争抢位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #7 右翼开阔，DAL 防线收缩内线",
+   "gravity_hint": "HOU #10 持球吸引 DAL #25 + 潜在协防者",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10 在高位持球面对 DAL #25 单防，准备突破或分球至右翼 #7 或左底角 #28",
+  "alternatives": [
+   {
+    "option": "传球至左底角申京低位要球",
+    "probability": 0.3
+   },
+   {
+    "option": "假动作后中距离跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "Horns 阵型下高位持球人通常选择突破/中投/分弱侧，当前防守未包夹，但内线有协防压力",
+  "counterfactual": "若 DAL 提前换防或包夹，则 HOU #7 将获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

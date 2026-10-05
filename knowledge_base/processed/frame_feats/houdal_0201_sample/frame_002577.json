@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002577.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:50",
+  "shot_clock": 12,
+  "score": "HOU 33-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 分、DAL 30 分，第二节剩余 10:50，进攻时间 12 秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#30持球于右侧45度三分线外，正向弧顶运球推进）",
+ "formation": "offense: horns；defense: man；进攻方在弧顶形成双掩护站位（#30持球，#15与#2分别位于左右翼），防守方四人贴身盯防，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）持球于右侧翼，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德）位于左翼三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森）在后场左侧回撤，背对镜头"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）在右肘高位贴防HOU_30"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？注：此处为DAL球员，实为#10应属HOU；但画面中该蓝衣#10为DAL替补，号码存疑→按可见标out_1）",
+   "note": "蓝深球衣#10身份存疑（HOU有#10贾巴里·史密斯，但其穿红白；此人为蓝衣，应为DAL球员，查表无#10，故标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（号码可见但无对应名单），在左肘低位为队友做无球掩护"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#8（泰特）在油漆区左侧，屈膝准备切入"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_15开阔，右底角空虚",
+   "gravity_hint": "HOU_30持球吸引两人（DAL_16+DAL_31）注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_15",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在右翼持球，HOU_15左翼拉开空间，DAL执行人盯人防守，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_8 screen for HOU_30",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to HOU_15 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于 horns 站位起始点，两名侧翼队友已就位，防守未收缩，具备传导或突分条件",
+  "counterfactual": "若DAL提前换防，则HOU_15将获得更宽裕出手窗口"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

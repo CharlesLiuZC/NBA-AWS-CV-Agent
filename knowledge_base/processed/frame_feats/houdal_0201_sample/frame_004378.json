@@ -1,0 +1,101 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004378.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 24,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 48 - HOU 54，第2节剩余1:03，进攻时间24秒；右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（画面中HOU球员#7在左侧持球/准备发球，DAL球员退防姿态）",
+ "formation": "offense: transition_early；defense: man（HOU刚完成防守转换，正组织前场推进，DAL球员一对一回位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣32号（弗拉格），编发+胡须，位于画面中央偏左高位肘区，低头退防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣7号（杜兰特），背对镜头部分可见，左手扶腰、右手持球于左翼，准备发球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣背影，仅见肩部与后颈，位于画面上方中线附近，疑似#11欧文或#2莱夫利"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白红球衣下半身可见，红色腰带+白色短裤，位于左下角，疑似#10贾巴里·史密斯"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "unknown",
+   "action": "站立观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判侧身站立于右侧，未计入player列表但可见",
+   "zone_raw": "right"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL防守重心偏左；HOU左翼有持球点但空间有限",
+   "gravity_hint": "DAL_32（弗拉格）未明显吸引双人包夹，gravity较弱",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "HOU完成防守后由#7在左翼持球组织快攻过渡，DAL球员尚未落位形成完整防守阵型",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset（若此前为犯规/出界）",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示进攻时间24秒满格，且球员处于动态移动而非站定，符合transition early阶段特征",
+  "counterfactual": "若DAL提前落位形成2-3联防，则HOU将被迫转入set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

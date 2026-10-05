@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001731.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:58",
+  "shot_clock": 19,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 22 - HOU 21，1st节1:58，shot clock 19；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣16号持球推进至弧顶，进攻方向朝右底角）",
+ "formation": "offense: horns；defense: man（HOU白衣1、10、15、2站位呈horns起手，DAL蓝衣16持球，其余蓝衣球员退防落位）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，背对镜头持球于三分线外弧顶，面向右侧"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左肘高位，面向篮筐，双手张开防守姿态"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼45度，贴身盯防蓝衣30号"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，站在罚球线内一步，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（疑似伊森，号码模糊但位置与HOU_2匹配），右底角三分线外，面向球场"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#30（非标准号码表，应为out_1；但画面中蓝衣30号清晰可见，结合DAL阵容推断为临时号码或误标，暂标DAL_30），左肘低位卡位，正被HOU_10贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼三分线外回撤，背对篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_2开阔，左翼DAL_2空位；油漆区拥挤",
+   "gravity_hint": "HOU_10紧贴DAL_30形成双人注意力焦点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL_16在horns站位下持球观察，HOU以1-4落位进行人盯人防守，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_30 screen for DAL_16",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right corner HOU_2 (off-ball cut)",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型典型起手，持球人未启动，掩护者已就位但未接触，属set_play初期",
+  "counterfactual": "若DAL_30提前上提掩护，则可能触发挡拆并吸引HOU_15协防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

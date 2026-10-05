@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003382.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:30，24秒进攻时间；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京在篮下持球出手，红白队进攻）",
+ "formation": "offense: low_post_set；defense: drop（HOU 28号低位背身单打，DAL 25号华盛顿与另一蓝衣球员协防，内线收缩）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（置信），位于罚球线内左侧油漆区，起跳投篮中"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿（置信），正面封盖申京，双臂上举"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（置信），站在右侧高位肘区观望"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣3号（号码模糊但位置+头带特征匹配马绍尔13号？但画面中为3号字样，暂标DAL_3；实际应为13号马绍尔，但图像清晰显示球衣数字为3，故按视觉标DAL_3），左翼低位站位"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员（背对镜头，疑似7号鲍威尔或0号克里斯蒂），右翼三分线外回撤"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣倒地球员（左底角，仅见腿部与红色球鞋，无法辨识号码，疑似伊森17号或泰特8号）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 10号无人紧贴；左底角倒地球员区域空旷",
+   "gravity_hint": "HOU 28号吸引两人包夹（DAL 25号+另一蓝衣内线）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身转身跳投，华盛顿正面封盖，球尚未离手",
+  "alternatives": [
+   {
+    "option": "pass to HOU_10 high elbow",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已深入油漆区且防守人贴身，无明显传球视野，选择强投合理",
+  "counterfactual": "若申京假动作后分球右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

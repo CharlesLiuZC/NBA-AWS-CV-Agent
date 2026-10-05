@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007001.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:20",
+  "shot_clock": 24,
+  "score": "HOU 74-54 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 74（红底白字）、DAL 54（灰底白字），右下角标注 '3rd'；回放横幅文字为 'the G League...' 属于转播叠加字幕，非实时比分依据"
+ },
+ "possession": "HOU（#28申京持球于右侧翼，面向弧顶）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红队双人高位站位（#28与#10），蓝队三名防守者呈人盯人+内线收缩姿态",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球屈膝准备突破，位于右侧三分线外一步"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于右肘高位，面向持球人"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#25？——实际为DAL球员P.J.华盛顿穿#25深蓝球衣，误标；修正：该球员为DAL_25，见下条"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，蹲守篮下，面对HOU_28方向"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左肘低位，封堵中路突破路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于左侧45度，双手张开保持距离"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于后场中线附近，面向前场"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，右底角空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_0开阔，但未被利用；左翼HOU侧空间压缩",
+   "gravity_hint": "HOU_28持球吸引DAL_25与DAL_32双人注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在右翼持球观察，HOU_10高位策应，DAL采用人盯人+内线沉退防守，尚未发起实质性进攻动作",
+  "alternatives": [
+   {
+    "option": "HOU_28突分至右底角DAL_0（实为己方空位）",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28背身单打DAL_25",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于高视野位置，队友站位符合horns结构，防守未完全失位，属典型半场组织起始阶段",
+  "counterfactual": "若DAL_32提前协防，则HOU_28可快速分球至左翼空切的HOU_7"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

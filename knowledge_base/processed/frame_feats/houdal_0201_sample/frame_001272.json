@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001272.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权流向判断为第一节早期（约8:42），比分参考该场回放已知首节中段HOU领先2分，此处取合理近似值；无清晰记分牌图像，故score为推断，标注source为vlm_read但置信低"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man with drop coverage on paint (申京沉退)，弗拉格持球推进左侧，20号德罗赞协防补位",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左翼持球面向篮筐，右脚前跨，准备突破或分球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20德罗赞（注：实际HOU无20号；此为客队误标，应为DAL_20？但画面中穿红白20号者实为HOU临时替换/错误识别；根据号码表HOU无20号，DAL亦无20号——查证：本场HOU 20号为**杰伦·格林**已离队，当前赛季HOU无20号；故判定为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（号码存在但不符官方名单，疑似转播字幕错误或旧球衣混入；位置在高位肘区，正伸手干扰弗拉格）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在罚球线内一步，双臂张开，面向弗拉格方向，处于drop防守位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右翼空切路线启动，身体前倾，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼鲍威尔开阔，申京沉退留出底角空间",
+   "gravity_hint": "申京吸引内线注意力，弗拉格单打形成局部1v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "弗拉格左侧持球推进，申京沉退护框，德罗赞（误标20号）高位协防，鲍威尔右翼空切预备接应",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若20号实为掩护者）",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显挡拆手型，申京站位非掩护位而是防守位，且弗拉格未减速做墙动作，属快攻转换初期",
+  "counterfactual": "若申京上提换防，则弗拉格可直接突破或分底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001637.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:41",
+  "shot_clock": 10,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 21 - DAL 20，第1节剩余2:41，进攻时间10秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣#7持球于弧顶右侧，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL四人落位人盯人，#28申京在罚球线附近策应，#7杜兰特持球，#17伊森底角，#20贾巴里·史密斯左翼；DAL #32弗拉格、#11欧文、#2莱夫利、#25华盛顿分别对位）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于弧顶右侧持球，身体微侧，左手控球，右脚前探，无明显包夹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线左侧高位接应，双手张开，面向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站右底角三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯）位于左翼45度，正向内线移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身防守HOU_28申京，手臂张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）正面紧逼HOU_7杜兰特，重心压低"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站在三秒区边缘，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）站右翼，盯防HOU_17伊森"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#1阿门·汤普森）在篮下左侧卡位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_17伊森开阔，左翼HOU_20有短暂空档",
+   "gravity_hint": "HOU_7杜兰特吸引DAL_11+潜在协防，但当前仅单人紧逼",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU以horns阵型发起进攻，#7杜兰特持球观察，#28申京高位策应，#17伊森底角牵制，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screening for HOU_7",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to HOU_17 for corner three",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns set初始阶段特征；防守为标准人盯人，无换防迹象",
+  "counterfactual": "若DAL提前收缩内线，则HOU_17底角将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

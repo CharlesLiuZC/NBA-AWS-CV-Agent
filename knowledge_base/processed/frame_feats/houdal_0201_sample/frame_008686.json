@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008686.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被篮筐遮挡，无法读取；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非实时比分"
+ },
+ "possession": "HOU（红白球衣球员在篮下出手，球刚离手，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set；defense: drop（蓝衣31号背身卡位护框，红衣球员在篮下起跳出手）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于篮下正前方，起跳后球已离手，身体腾空"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣31号（独行侠31号为马绍尔？但号码表中马绍尔实穿13号；此处按画面号码判为out_1误标，实际应为DAL_13马绍尔；但因号码表明确‘马绍尔实穿13号’，故该31号存疑→标注out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣31号，背对镜头，号码清晰为31，但与已知DAL号码表冲突（DAL无31号），疑似转播字幕错误或球员临时换号；暂标out_1"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，位于左侧翼，面向篮筐，手臂抬起准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，高位肘区侧身站位，左臂微抬似刚完成掩护"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，右侧翼回防中，面向篮下，双臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧翼HOU_7开阔，无人紧贴",
+   "gravity_hint": "HOU_28在篮下吸引至少1名防守人（DAL_31）",
+   "contest": "contested"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位接球后转身小勾手，31号球员起跳封盖但未触到球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京从高位顺下至篮下接球出手，无明显挡拆发起者，更符合低位单打/低位策应后终结",
+  "counterfactual": "若HOU_10提前外弹，申京可分球三分空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.75
+}

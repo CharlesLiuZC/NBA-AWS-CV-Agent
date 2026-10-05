@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009879.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:03",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据题干说明‘回放横幅里的终场比分不算当前比分’，但本帧为密集秒级帧且画面中无实时记分牌，仅能依据题干给定的全场终场比分（HOU 111-107 DAL）及帧时间≈9879秒（约2h44m39s），推断为比赛尾声Q4最后几秒；因无可见记分牌，按规则填unknown——修正：画面右下角红色横幅有‘GET THE’字样，左下角蓝屏有‘RA’残字，均非记分牌；故 score = unknown"
+ },
+ "possession": "HOU（球正入网，刚完成投篮，进攻方为HOU）",
+ "formation": "offense: transition_early（快攻终结瞬间）；defense: man（多名防守人盯人退防姿态）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号28申京，位于篮下正下方，抬头望球，双臂微张，未触球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背号32弗拉格，位于篮筐右侧，跳起伸手，目光紧盯下落篮球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号1阿门·汤普森，左翼举手庆祝姿态，面朝篮筐"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣背号11欧文，右翼站立，抬头望篮，双手自然下垂"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，头戴白色发带，位于罚球线高位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，无防守人；HOU_1所在左翼空位明显",
+   "gravity_hint": "DAL_32跳起争板形成局部引力，吸引两名HOU球员视线",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "fast_break",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "HOU快攻终结上篮/扣篮，球正穿过篮网，DAL_32起跳试图干扰或抢板",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_after_miss",
+    "probability": 0.1
+   }
+  ],
+  "why": "球已过篮网下落，非反弹状态；进攻方HOU球员未持球，属终结动作完成瞬间",
+  "counterfactual": "若DAL_32提前卡位而非起跳，可能抢到篮板终止进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

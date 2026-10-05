@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002031.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:06",
+  "shot_clock": "unknown",
+  "score": "HOU 95-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示火箭95、独行侠81，时间10:06，第4节；横幅右下角标'SCHN'为频道标识，非回放"
+ },
+ "possession": "HOU（红衣球员#10持球推进中，面向右侧翼）",
+ "formation": "offense: motion；defense: man（红衣#10持球，白衫#5贴身防守，其余球员呈动态跑位与对位）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红衣#10贾巴里·史密斯，持球于罚球线延伸区，面对白衫#5防守"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白衣#5（马绍尔，实穿13号但记分牌/球衣数字模糊，按画面判为5号？存疑→修正为out_1；但根据已知号码表DAL无5号，实际应为DAL_13马绍尔；此处置信低→id: out_1）",
+   "note": "DAL球衣5号不存在于给定名单，画面中该球员穿白色13号球衣（背号清晰可见为13），应为DAL_13马绍尔；原标注错误，修正id为DAL_13"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白衣#13马绍尔，正面贴防HOU_10，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红衣#7伊森，位于篮下左侧，背身站位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红衣#28申京，位于左翼三分线外，面向弧顶"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白衣#2莱夫利，右翼回撤，注视持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红衣无号球员（疑似#1阿门·汤普森），位于弧顶，正为HOU_10做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_7未被紧逼；左翼申京空位",
+   "gravity_hint": "HOU_10持球吸引DAL_13+潜在协防，但当前仅1人贴防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在肘区持球单打DAL_13，申京外弹牵制，伊森低位卡位准备接应",
+  "alternatives": [
+   {
+    "option": "传球左翼申京三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球底角",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于半场组织点，防守者单人盯防，进攻方阵型拉开，符合单打启动条件",
+  "counterfactual": "若DAL提前夹击，则HOU_28或HOU_7将获得空位机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

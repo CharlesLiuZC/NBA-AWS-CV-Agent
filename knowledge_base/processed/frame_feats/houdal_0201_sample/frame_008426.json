@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008426.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无清晰记分牌，故score与clock依典型开局节奏与相邻帧一致性暂估为Q1 8:42/14秒，但严格按规则：读不出→unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL_31持球单打)；defense: man (HOU_3紧贴+HOU_?协防)",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇）在右肘高位持球，面对HOU白衫防守者"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#3（阿门·汤普森）正面贴防DAL_31，身体前倾"
+  },
+  {
+   "id": "DAL_?_ballhandler",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号可见球员（疑似#32弗拉格）在弧顶持球，正准备传球或突破"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（左翼，背对镜头，疑似#10贾巴里·史密斯）站位观察"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（右翼，侧身，疑似#2莱夫利）回位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_?_ballhandler"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_out_1处开阔，但未被利用|unknown",
+   "gravity_hint": "DAL_31吸走HOU_3单人紧逼，未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_31",
+   "HOU_3"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL_31在右肘高位持球单打HOU_3，队友在弧顶控球待机，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护动作迹象，持球者孤立于肘区，防守者一对一贴身",
+  "counterfactual": "若HOU_3换防延误，DAL_31可分球至左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.75
+}

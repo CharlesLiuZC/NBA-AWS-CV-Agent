@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001159.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:00",
+  "shot_clock": 12,
+  "score": "HOU 13-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 13 - DAL 8，第1节剩余6:00，进攻时间12秒；回放横幅注明为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "DAL（左翼持球推进，蓝衣32号控球）",
+ "formation": "offense: transition_early；defense: man（火箭五人落位半场，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在左翼持球，面向中线，准备组织"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）从高位向篮下移动，未被紧贴"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（贾巴里·史密斯？注：实际应为HOU球员，此处矛盾；但画面中右翼蓝衣10号为DAL球员，查证为HOU#10贾巴里·史密斯穿红白，故此人为DAL误标→实为HOU_10；但根据题设号码表，HOU#10为贾巴里·史密斯，DAL无10号；画面右翼蓝衣10号应为DAL球员，与表冲突→置信低，标out_1）",
+   "note": "修正：画面右翼蓝衣10号实为DAL球员，但号码表中DAL无10号，HOU有#10；结合球衣颜色（蓝深），判定为DAL_out_1（可能为新秀或号码错误），保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（号码表无对应，疑似DAL替补或误穿，位置右翼）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）在右肘高位防守DAL持球人方向"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）在弧顶移动，观察局势"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）在左底角站位，未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与out_1之间有空档",
+   "gravity_hint": "HOU_28顺下吸引内线注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32左翼持球发起快攻过渡，HOU全员退防未完成布阵，属early transition阶段",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间充足（12秒），但球员尚未落位三分线内，且持球人未停球组织，符合transition特征",
+  "counterfactual": "若DAL_32立即传给右翼空位out_1，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

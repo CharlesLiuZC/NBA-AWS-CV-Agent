@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003273.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:25",
+  "shot_clock": 24,
+  "score": "HOU 42-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 39，第二节剩余6:25，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#9持球于弧顶右侧，正做传球动作，推进方向指向右翼）",
+ "formation": "offense: horns；defense: man；独行侠在前场落位Horns阵型，两名内线站高位掩护位，火箭采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（马绍尔，实穿13号但画面中为9号，置信度低→按可见号码标DAL_9），位于三分线顶弧右侧持球，双膝微屈准备传球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，位于罚球线内左侧，背身顶防DAL_25"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，位于左肘高位，被HOU_1贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于右翼45度，面向篮筐观察持球人，未参与直接对位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，位于左翼三分线外，接应传球路线"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#17伊森，位于后场中线附近，面向前场回追"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于左低位，刚从高位下顺，无人紧贴"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣球员（疑似#10贾巴里·史密斯），位于右底角，未持球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_17尚未到位形成协防空档",
+   "gravity_hint": "DAL_9持球吸引HOU_1与HOU_28注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "DAL_9",
+   "DAL_25",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_9"
+  ],
+  "actual_action": "DAL_9在Horns阵型下向左肘P.J.华盛顿传球，后者正被阿门·汤普森贴身防守，意图强侧转移或突破分球",
+  "alternatives": [
+   {
+    "option": "DAL_9直接突破右路",
+    "probability": 0.3
+   },
+   {
+    "option": "DAL_2顺下接球攻筐",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns站位明确，持球人视野开阔，左肘有掩护位但被紧贴，优先选择转移而非强突",
+  "counterfactual": "若HOU_28提前协防左肘，则DAL_9可能转向右翼空位的DAL_7出手三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

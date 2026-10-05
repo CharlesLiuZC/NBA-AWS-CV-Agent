@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008006.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（HOU_0持球于罚球线附近准备发球）",
+ "formation": "offense: horns；defense: man；HOU在前场组织半场阵地战，双人高位站位，DAL四人落位人盯人防守",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0克里斯蒂，持球于右侧高位肘区，面向篮筐，无明显防守压迫"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，贴身防守HOU_0，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于弧顶，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为独行侠球员，但号码表无31；应为out_1，但画面中可见深蓝#31为独行侠替补，暂标out_1），左翼回撤"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#8（非标准号码，应为out_2；画面中左侧角落穿深蓝#8者为独行侠球员，疑似马绍尔误穿或镜头误差，保守标out_2），左底角站位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于油漆区左侧，被DAL_2与DAL_0双人协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，内线协防HOU_7，身体贴近"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（重复出现？实为另一人；画面中右侧低位穿#0者为DAL球员，但HOU也有#0，此处应为DAL_0），低位卡位护框"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_1与HOU_10形成两侧开阔空间，尤其右翼",
+   "gravity_hint": "HOU_7在篮下吸引DAL双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_0",
+   "HOU_7",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_0在高位持球，HOU_7低位要球形成双人高位+低位牵制，DAL执行人盯人并局部夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen for HOU_0",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation on HOU_0",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+低位强点吸引防守，符合horns战术起手式",
+  "counterfactual": "若HOU_10快速切出接球，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

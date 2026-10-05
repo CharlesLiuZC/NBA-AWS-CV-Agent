@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000907.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:12",
+  "shot_clock": 19,
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 6 分、DAL 8 分，第一节剩余 7:12，进攻时间 19 秒；回放横幅‘独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "DAL（#13马绍尔持球于右翼三分线内一步，面向篮筐推进）",
+ "formation": "offense: motion；defense: man（DAL持球人右侧有HOU#17伊森贴防，HOU#10贾巴里·史密斯在罚球线附近协防，其余球员呈半场落位）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，右翼持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森，右肘高位贴身防守DAL13号"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，站在三秒区边缘准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，弧顶站位观察局势"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，左翼三分线外空位等待"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，左底角回撤至防守位置"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，后场中线附近向己方半场移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在左翼开阔，DAL防线收缩内线",
+   "gravity_hint": "DAL_13持球吸引HOU_17+HOU_10双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_13",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL13号右翼单打，HOU17号紧贴防守，HOU10号准备协防，HOU7号外弹形成弱侧空间",
+  "alternatives": [
+   {
+    "option": "DAL13号传球左翼HOU7号空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL13号突破分球底角DAL2号",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人面对单防但有协防压力，弱侧空间已拉开，符合单打+转移逻辑",
+  "counterfactual": "若HOU10号提前绕前，则DAL13号可能直接出手中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

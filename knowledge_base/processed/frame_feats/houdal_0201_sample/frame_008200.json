@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008200.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:49",
+  "shot_clock": 24,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN 标识，DAL 85 - HOU 96，4TH 6:49，shot clock 24；顶部横幅为直播信息，非终场比分"
+ },
+ "possession": "HOU（白队28号申京持球于中圈附近，准备发球）",
+ "formation": "offense: horns；defense: man；双方球员在中圈弧顶区域列阵，裁判居中，属死球后发球前站位",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在中圈上方弧顶位置，面向篮筐，双手叉腰待命"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于中圈偏右，双手持球，正对裁判准备发球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇），蹲姿于罚球线内侧，面向申京防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但号码归属冲突；实际应为DAL球员——画面中该人穿蓝深10号，查表无对应，暂标out_1；置信低，描述为：蓝深10号球员，站右肘高位，双臂张开防突破）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），站右侧45度翼位，微屈膝观察发球方向"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#4（裁判误标？实际为裁判身前穿4号球衣球员——查表HOU无4号；应为DAL球员？但颜色不符；更可能为HOU替补或错误；保守标out_2：红白4号球员，位于罚球线内，背对镜头，疑似申京掩护者）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），站左侧翼位，面向中圈，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 7号与DAL 2号间有空隙",
+   "gravity_hint": "HOU 28号持球吸引双人注意（DAL 31+10号靠近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在中圈持球准备发边线球，双方完成死球站位，裁判监督",
+  "alternatives": [
+   {
+    "option": "horns set after inbound",
+    "probability": 0.6
+   }
+  ],
+  "why": "中圈发球前标准站位，无运球/投篮动作，裁判居中，符合dead_ball_reset定义",
+  "counterfactual": "若申京快速传给右翼7号，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

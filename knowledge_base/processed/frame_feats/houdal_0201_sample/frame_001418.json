@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001418.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:31",
+  "shot_clock": 12,
+  "score": "HOU 17-14 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 14 - HOU 17，第1节剩余4:31，进攻时间12秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（32号持球于左翼推进）",
+ "formation": "offense: motion；defense: man，独行侠左侧发起挡拆配合，火箭外线紧贴，内线收缩护框",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）持球于左翼三分线外，面向篮筐准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站高位肘区，面向32号施压，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）从弧顶向右侧45度移动，试图接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）位于罚球线内一步，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）站右翼三分线外空位，等待传球"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣5号（范弗里特）位于左底角回撤，盯防潜在切入路线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员在左肘低位为32号做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼13号与左底角5号形成双侧拉开空间",
+   "gravity_hint": "28号申京在高位吸引两人注意（21号与17号均朝其方向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 32号持球于左翼，21号从弧顶下顺，形成挡拆后分球预期；HOU 28号提前绕前干扰，迫使持球人观察弱侧",
+  "alternatives": [
+   {
+    "option": "32号直接干拔三分",
+    "probability": 0.3
+   },
+   {
+    "option": "32号突破分右翼13号空位三分",
+    "probability": 0.5
+   }
+  ],
+  "why": "21号已启动下顺动作，32号视线朝右翼，且防守人未完全夹击，符合挡拆后分球逻辑",
+  "counterfactual": "若28号未提前绕前，则21号顺下将获得更佳攻筐机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

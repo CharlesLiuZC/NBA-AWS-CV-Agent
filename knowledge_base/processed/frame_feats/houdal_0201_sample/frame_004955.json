@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004955.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；画面上方横幅为‘NBA常规赛 独行侠—火箭 直播’，非实时比分"
+ },
+ "possession": "DAL（蓝衣25号持球突破，红衣12号贴身防守，进攻方向朝篮下）",
+ "formation": "offense: isolation / low_post_set；defense: man with help rotation",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，持球强突内线，左臂高举护球"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#12亚当斯，正面贴防DAL_25，双臂张开封堵路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于罚球线左侧高位，观察局势"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，位于左侧45度，面向篮筐回追"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，站右底角三分线外，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号码可见球员，位于弧顶偏左，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_32为潜在空间点，但未被传导",
+   "gravity_hint": "DAL_25吸走HOU_12+潜在协防者（HOU_28正回追），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL_25在罚球线内一步持球强突，HOU_12正面紧贴防守，HOU_28从弱侧回缩协防，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "pass to corner DAL_32",
+    "probability": 0.3
+   },
+   {
+    "option": "turnaround fadeaway",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已深入三秒区且防守人贴身，传球窗口窄，更倾向终结",
+  "counterfactual": "若HOU_28提前协防到位，则DAL_25可能被迫分球至右底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006122.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:33",
+  "shot_clock": "14",
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 71 - HOU 82，第3节剩余4:33，进攻时间14秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（HOU球员在左侧持球侧身面向右侧，推进方向向右半场）",
+ "formation": "offense: transition_early；defense: man（可见HOU白红球衣球员在前场左侧持球，DAL蓝衣球员贴身盯防，无明显阵型站位，属快攻转换初期）",
+ "players": [
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝白球衣、编发辫子、无号码可见，位于画面最左侧，侧身退防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白红球衣、肩部有MEMORIAL HERMANN字样、无号码可见，左肩汗湿，持球侧身面向右"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣、黑胡须、短卷发、头戴白色头带，面朝右前方，疑似申京（#28）"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL蓝衣、浓密胡须、张口呼喊，紧贴HOU_28右侧，应为防守者"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "观众席女性，深色长发，穿米色外套，表情专注，非球员"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_28右侧无协防人",
+   "gravity_hint": "HOU_28吸引DAL_out_2贴身防守，形成局部双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU持球人左侧推进，申京（#28）高位接应，DAL防守人紧贴形成局部压迫，尚未形成明确战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未进入三分线内，无掩护动作，防守为一对一紧逼，属转换进攻早期阶段",
+  "counterfactual": "若HOU_28外弹至右翼，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

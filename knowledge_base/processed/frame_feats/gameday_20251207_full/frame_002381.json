@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002381.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:02",
+  "shot_clock": 24,
+  "score": "HOU 50-55 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 50，DAL 55；比赛时间 8:02，第三节； shot clock 24；底部横幅为回放信息（WAS 132），非当前比分，故以记分牌为准"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion；defense: man；DAL持球推进至前场弧顶，HOU五人落位半场防守，无明显包夹或联防迹象",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，未持球，处于空位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区左侧，背身顶防DAL球员，双手张开"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）在右翼三分线外，面向持球人，脚步后撤"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左翼，侧身盯防DAL持球人方向"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔，实穿13号但画面中号码模糊，按题干提示应为#3？但图中清晰为#3，结合题干DAL无#3，疑为误标；保守标为out_1，但题干明确DAL有#34阿尔达马、#32弗拉格等，无#3；实际图中该球员穿蓝深球衣背号3，与题干不符，故标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（号码清晰为3，但题干DAL名单无#3；疑似游戏建模错误或临时号码；位置弧顶持球）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德）在右肘低位，背身站位，疑似为持球人做掩护"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）在左底角三分线外，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL_7与左肘HOU_7形成双空间点，右侧油漆区拥挤",
+   "gravity_hint": "HOU_28申京在篮下吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL弧顶持球人观察阵型，HOU五人落位半场人盯人，申京卡位内线，外线两人拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破，掩护者加福德站位偏静态，更倾向传导试探而非挡拆发起",
+  "counterfactual": "若申京上提换防，则可能触发挡拆或强突"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

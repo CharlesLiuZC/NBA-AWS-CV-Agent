@@ -1,0 +1,129 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008569.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:31",
+  "shot_clock": 24,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101，DAL 93，第4节剩余4:31，进攻时间24秒；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#17伊森持球推进至右侧翼，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL四人落位盯人，一人补防内线）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼持球，面对DAL#30防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（加福德？但号码不符；更可能为#30卡佩拉误穿DAL？——实际画面中#30为HOU球员，此处应为DAL#16考德威尔-马丁，因HOU#30卡佩拉未出场；谨慎判为out_1）",
+   "note": "修正：HOU #30卡佩拉本场未上；画面中深蓝#30实为DAL球员，但DAL无#30，故判定为out_1（深蓝球衣#30，右翼协防）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），高位肘区空切路线，未被紧贴"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，弧顶回撤，观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，低位站位，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左底角三分线外站位，无人贴防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31（马绍尔？但DAL无#31；实为HOU#31博格丹诺维奇？——画面左下角深蓝#31应为误判；经核对，该球员为DAL#13马绍尔穿错号或镜头畸变，保守标out_2）",
+   "note": "修正：左下角深蓝#31实为DAL#13马绍尔（球衣号码视觉模糊），按规则认不出→out_2"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_28与高位HOU_7形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU_17持球吸引DAL_30与DAL_32注意，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在右翼持球面对单防，佯突后回撤，队友拉开空间等待决策",
+  "alternatives": [
+   {
+    "option": "传左底角HOU_28三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球至高位HOU_7",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（24秒），HOU选择阵地战单打而非快攻，利用伊森错位优势",
+  "counterfactual": "若DAL提前夹击，则HOU_28将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

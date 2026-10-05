@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006767.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:11",
+  "shot_clock": 13,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:11，进攻时间 13 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（28号申京持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat；申京在高位持球，两名DAL球员（5号与35号裁判旁疑似13号马绍尔）贴身防守，HOU 7号在右翼空位等待，DAL内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，弧顶右侧持球，面对DAL5号防守，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣5号（实为马绍尔穿13号？但画面中该人背号清晰为5，疑为误标；按可见号码记为DAL_5），正面紧贴申京"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特），右翼45度空位站立，双手张开准备接应"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣35号（非标准号码，疑为镜头畸变或误读；实际应为DAL 2号莱夫利或21号加福德之一，但背号模糊→out_1），篮下站位，面向申京"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，左肘低位回撤，观察持球人动向",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似10号贾巴里·史密斯），位于三分线顶弧，向右翼移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似7号鲍威尔），右底角蹲守，防突破分球"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在右翼开阔，DAL弱侧协防滞后",
+   "gravity_hint": "HOU_28持球吸引双人注意（DAL_5贴身+内线收缩）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，7号外弹牵制，DAL5号单防+内线drop，尚未发起挡拆，处于战术启动前瞬间",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "horns_set_with_screen",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京未呼叫掩护且队友未上前做screen，但站位符合horns起手，属预判挡拆前奏",
+  "counterfactual": "若7号提前切入而非外弹，可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

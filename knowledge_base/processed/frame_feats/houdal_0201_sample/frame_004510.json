@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004510.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "37.0",
+  "shot_clock": 22,
+  "score": "HOU 54-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 51，第二节剩余 37.0 秒，进攻时间 22 秒；横幅‘NBA常规赛 独行侠—火箭 直播’及‘SATURDAY PRIMETIME’佐证为实时比赛画面"
+ },
+ "possession": "HOU（白红球衣球员#28持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方快速回防/推进，无明显阵型站位，防守人一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28（申京）持球位于右翼三分线外，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森）位于弧顶，向左翼移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）从后场回追至左翼，未贴身"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）在高位肘区侧身盯防HOU_1，保持一臂距离"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于禁区中央，面向持球人，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号码可见球员在左底角空切，背对镜头"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU_28右侧无防守人",
+   "gravity_hint": "DAL_11（欧文）吸引部分注意力但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "HOU_28持球右翼推进，队友拉开空间，DAL执行人盯人退防，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "handoff_to_HOU_1",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于开阔右翼且进攻时间充足（22秒），无掩护发生，属快攻转阵地初期",
+  "counterfactual": "若HOU_1提前落位肘区，则可能触发horns或pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

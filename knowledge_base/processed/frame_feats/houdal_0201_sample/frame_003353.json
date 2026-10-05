@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003353.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:45",
+  "shot_clock": 17,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余 5:45，进攻时间 17 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣31号持球推进至弧顶，面向前场）",
+ "formation": "offense: horns / defense: man；DAL在前场双高位站位（31号与25号），HOU四人落位防守，17号在右翼协防",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣31号（P.J.华盛顿）持球于弧顶，面向篮筐，准备组织"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号（P.J.华盛顿？校验冲突：实际应为25号P.J.华盛顿，但31号已占；此处更可能为DAL_25 P.J.华盛顿穿31号？——画面中31号为深蓝+白边，号码清晰；25号裁判背号25，非球员；修正：可见深蓝31号、深蓝9号、深蓝？号；重新判读：9号为DAL_9？但DAL无9号；查表：DAL无9号，HOU有9号格林？但HOU为红白；画面中9号为深蓝球衣，应为out_1；保守处理）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣9号（号码清晰，但DAL无9号；HOU有9号格林，但球衣红白；此为误判风险，按可见填out_1）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）站右翼，盯防深蓝9号"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在罚球线内侧卡位，面对DAL_31与另一蓝衣球员"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣7号（鲍威尔）位于左翼，空切路线未启动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）从后场回追，位置靠左"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼伊森（HOU_17）与左翼鲍威尔（DAL_7）两侧开阔，中路拥挤",
+   "gravity_hint": "申京（HOU_28）在油漆区吸引双人注意（DAL_31与另一蓝衣靠近）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 31号持球于弧顶，28号申京在罚球线设掩护位，7号鲍威尔左翼待命，形成Horns站位起手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "双高位站位+持球人未突入，典型Horns开局，非挡拆因无明确掩护动作发生",
+  "counterfactual": "若31号快速传左翼7号，可能触发三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

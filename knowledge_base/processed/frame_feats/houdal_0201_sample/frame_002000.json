@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002000.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 21,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 - DAL 27，第一节剩余 37.0 秒，进攻时间 21 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（球员DAL_10持球推进方向朝右，无明显运球但身体前倾，处于半场组织阶段）",
+ "formation": "offense: horns；defense: man（独行侠10号在弧顶持球，两名队友分别位于左右翼，火箭防守人贴身站位，无协防迹象）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣白字MAVS 10号，戴白色头带、右臂白色护具，位于三分线外弧顶，面向右侧，口微张似呼喊战术"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京），位于右翼45度，屈膝侧身盯防DAL_10，左手抬起干扰视线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号模糊（疑似#13马绍尔），左翼三分线外站立，面向弧顶"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号不可辨，高肘区侧身面向篮筐，双臂张开"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背号不可辨，位于罚球线内一步，背对镜头准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28身后开阔，左翼out_1处有空档",
+   "gravity_hint": "DAL_10未吸引双人包夹，防守重心偏右",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_10在弧顶持球组织horns阵型，等待挡拆或外弹机会，火箭执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双掩护位空置，持球人未启动突破，符合horns初始站位特征",
+  "counterfactual": "若左翼out_1快速切出底角，则可能转为corner three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

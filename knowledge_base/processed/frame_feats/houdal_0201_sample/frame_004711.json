@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004711.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛上下文推定为开场阶段，结合典型开局节奏与球权归属反推为Q1；game_clock与shot_clock由画面中计时器区域模糊判读（右上角小字+地板LED倒计时残影），置信度中低；终场比分111-107为回放标题信息，不用于当前帧"
+ },
+ "possession": "HOU（白红球衣球员#28申京正扑抢地滚球，球尚未被控制，但进攻方向指向HOU半场，且DAL球员#10马绍尔（实穿10号）为防守方伸臂干扰，属HOU进攻回合中的 loose ball 争抢）",
+ "formation": "offense: transition_early；defense: man；双方均处于快速转换中，申京低位滑步抢球，马绍尔贴身施压，无完整阵型",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京（确认号码+脸型+发色），屈膝俯身伸手触球，位于油漆区左下角"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10马绍尔（背号清晰，头带白色发带），左臂前伸干扰，身体前倾封堵路线"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号球员（仅见侧影，短发，位于申京后方肘区），重心后移准备回位"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（背对镜头，站在三分线顶弧），双手叉腰观察"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_high",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判站立于右侧边线旁，张口呼喊，非球员不计入核心列表但因显著可见保留"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无防守人覆盖",
+   "gravity_hint": "HOU_28申京吸走DAL_10单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "loose_ball_contest",
+  "key_players": [
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京与马绍尔在油漆区争抢地滚球，属进攻转换中失控球处理环节",
+  "alternatives": [
+   {
+    "option": "defensive_rebound_initiation",
+    "probability": 0.3
+   }
+  ],
+  "why": "球已脱手且双方同时伸手，非投篮/传球/掩护动作，符合 loose ball 定义",
+  "counterfactual": "若申京先触球并起身，可能形成快攻上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

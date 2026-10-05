@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000456.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:43",
+  "shot_clock": 16,
+  "score": "HOU 20-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌清晰显示 HOU 火箭（红）vs DAL 独行侠（蓝），比分 20-20，1st 节剩余 3:43，进攻时间 16 秒；非回放横幅，为实时比赛画面"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: switch_heavy — 独行侠在弧顶双人高位站位发起进攻，火箭采用强换防策略应对持球人",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "独行侠蓝白11号（欧文）在右肘高位持球，面对HOU_4贴身防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "火箭红白4号（伊森）紧贴DAL_11，左臂上举干扰，右脚卡位防突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "火箭红白1号（阿门·汤普森）在篮下起跳封盖，双臂张开，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠蓝白2号（莱夫利）从左侧底角向罚球线空切，未被盯防"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "火箭红白5号（范弗里特）位于三分线顶弧，面向进攻方向回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠蓝白球员（疑似#0克里斯蒂）在右底角三分线外站立，无人贴防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL_out_1处于wide open位置",
+   "gravity_hint": "DAL_11吸引HOU_4与HOU_1两人协防，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_11",
+   "HOU_4"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "DAL_11在右肘高位持球单打，HOU_4紧贴+HOU_1协防护框，形成中距离强对抗出手前瞬间",
+  "alternatives": [
+   {
+    "option": "传球右底角空位队友",
+    "probability": 0.4
+   },
+   {
+    "option": "假投真传给左翼切入的DAL_2",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人被双人压缩空间但未完全包夹，右侧底角有明显空档，战术选择受防守强度制约",
+  "counterfactual": "若HOU_1提前下沉而非起跳，则DAL_11可轻松中距离干拔"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

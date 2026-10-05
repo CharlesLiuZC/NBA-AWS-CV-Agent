@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009926.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:56",
+  "shot_clock": 19,
+  "score": "HOU 40-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 40，DAL 39；第二节剩余6:56，进攻时限19秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员个人数据，非当前比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（多对多贴身，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，右翼持球面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号申京，低位肘区左侧站位，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，篮下卡位，双臂张开防守禁区"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，弧顶位置盯防HOU_1，身体前倾施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，左翼回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣球员（疑似#10贾巴里·史密斯），后场右侧跟进"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣球员（号码模糊，位置右底角），蹲姿准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼与底角被压缩",
+   "gravity_hint": "HOU_7在低位吸引DAL_32协防，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_1右翼持球观察，HOU_7低位牵制，DAL执行人盯人快速回防，进攻尚未落位",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.4
+   },
+   {
+    "option": "pick_and_roll_with_HOU7",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破或传球，队友未完成掩护站位，属快攻转阵地初期",
+  "counterfactual": "若HOU_7提前上提作掩护，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

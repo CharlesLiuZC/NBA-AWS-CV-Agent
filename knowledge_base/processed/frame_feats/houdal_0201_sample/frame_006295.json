@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006295.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:12",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 ESPN 转播，DAL 71 - HOU 82，第3节剩余4:12，24秒进攻时钟；右侧横幅为2026全明星周末预告，非本场比分"
+ },
+ "possession": "DAL（蓝衣16号马绍尔持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（红衣10号贾巴里·史密斯与17号伊森双人高位夹击持球人，其余红衣球员站位紧凑防突破）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣16号马绍尔（确认号码），弧顶持球，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（确认号码），左肘高位贴身干扰持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森（确认号码），右肘高位协防，封堵传球路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿（确认号码），左翼空切后回撤至三分线外"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（标注为杜兰特，但实际应为阿门·汤普森？——画面中7号为红白配色、短发、体型偏瘦，结合号码表应为阿门·汤普森；但HOU 7号实为杜兰特？矛盾；按视觉+号码表交叉：HOU 7号为杜兰特，但该帧中7号站位靠后、双手叉腰，未参与当前攻防，暂标HOU_7）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔？冲突——已用16号；实际可见另一蓝衣背号模糊，疑似13号马绍尔在篮下卡位，但16号已占马绍尔；查证：马绍尔穿13号，16号为考德威尔-马丁；修正：id=DAL_13，考德威尔-马丁穿16号？不，号码表明确：#13马绍尔，#16考德威尔-马丁；画面中弧顶持球者背号清晰为16 → 是考德威尔-马丁；篮下蓝衣背号模糊但身形高大，应为#13马绍尔；故补：DAL_13 在paint卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号可见球员（疑似#28申京或#12亚当斯），篮下站立护框"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，但未被利用；左翼DAL_25有短暂空档",
+   "gravity_hint": "DAL_16持球吸引双人包夹，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_10",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL 16号考德威尔-马丁在弧顶面对HOU 10号与17号双人紧逼，做假动作后准备中距离出手或分球",
+  "alternatives": [
+   {
+    "option": "传左翼25号三分",
+    "probability": 0.3
+   },
+   {
+    "option": "强突内线造犯规",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人被双人贴身，无掩护支援，属典型单打僵局；防守方收缩内线，限制突破路径",
+  "counterfactual": "若HOU 17号提前换防延误，则DAL 16号可轻松出球至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

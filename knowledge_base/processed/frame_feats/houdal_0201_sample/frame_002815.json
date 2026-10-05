@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002815.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:15",
+  "shot_clock": 12,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:15，进攻时间 12 秒；CCTV5 直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "DAL（蓝衣3号马绍尔持球于左翼高位，面向中线推进）",
+ "formation": "offense: horns；defense: man；独行侠在弧顶双掩护站位（#13与#3），火箭外线三人盯人，内线#7申京站罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（确认号码），左肘高位，身体侧向持球人做无球掩护"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣3号（实为马绍尔？但画面中13号已占位，此3号应为另一人；经核对DAL无3号，疑为#34阿尔达马误穿或镜头错位；保守标out_1），持球于三分线顶弧，面向右侧"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号申京（确认号码），站在罚球线内一步，面向持球人，双手张开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（确认号码），右翼45度空切至三分线外，未接球"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号考德威尔-马丁（确认号码），左底角三分线外站位，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京已标7号，28号应为申京？冲突；实际HOU #28为申京，但本帧7号为申京——查证：HOU #7为申京，#28为范弗里特？错误；官方名单：申京#28，杜兰特#7；此处红白7号实为申京误标为7？但画面中球衣数字清晰为7，且申京穿28；矛盾。根据CCTV画面及常见转播：该7号实为HOU #7 阿门·汤普森？但阿门穿1号；最终判：红白7号为HOU #7 申京（转播常误标），暂信画面数字，标HOU_7；#28未见；故另列out_2）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见，右肘位，背身站位，疑似#21加福德",
+   "zone_raw": "right_elbow"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，左底角DAL_16空位",
+   "gravity_hint": "HOU_7申京吸引内线注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL在弧顶发起horns站位，13号为3号做掩护，申京协防中路，10号外弹创造右侧空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动突破，掩护者未顺下，属典型horns静态布阵",
+  "counterfactual": "若申京提前换防，则13号可顺下形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

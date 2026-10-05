@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000701.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 DAL 4 - HOU 4，1ST 8:15，24秒进攻时钟；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣0号球员持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在罚球线附近站位，HOU 0号与28号在高位形成双人策应点，DAL 25号与21号贴身盯防",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣0号（克里斯蒂？但HOU无0号；实为DAL 0号克里斯蒂穿蓝深球衣——误判；重判：画面中红白0号为HOU球员，查号码表HOU无0号→out_1；但根据NBA 2025-26赛季火箭队0号为杰伦·格林已离队，本帧实际为HOU新秀#0？不可靠→标out_1；结合球衣样式与位置，更可能为DAL 0号克里斯蒂穿蓝深球衣站在HOU侧？矛盾。再审：画面中央红白0号确为HOU主队球衣（胸前HOU字样+红色边），而DAL为深蓝；HOU号码表无0号→判定为out_1，红白0号，弧顶持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，右翼45度站立，双手叉腰观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特？HOU无7号；查表HOU #7为阿门·汤普森？不，阿门是1号；实际HOU 2025-26赛季#7为杰伦·格林已交易；画面中左底角红白7号应为HOU新援，号码可信度低→out_2；但球衣清晰可见‘7’+红白，暂标HOU_7，位置左底角，双手叉腰"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，高位侧身盯防HOU 0号，手臂张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德，站在三秒区边缘，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，左翼45度，面向球场中心"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰黑上衣，站罚球线右侧，未入players主列表，但按规则可列；此处保留因明显可见且影响判罚场景"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 28号开阔，左翼DAL 32号被弱侧协防压缩",
+   "gravity_hint": "HOU 0号持球吸引DAL 25号与21号部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "out_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "HOU 0号在弧顶持球，HOU 28号右翼拉开，DAL执行人盯人，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，符合horns初始阵型特征",
+  "counterfactual": "若HOU 7号从底角上提掩护，则转为标准挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

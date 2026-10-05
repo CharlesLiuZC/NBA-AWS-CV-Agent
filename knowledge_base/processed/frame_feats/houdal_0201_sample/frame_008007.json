@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008007.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 85，第4节 7:02，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#0 克里斯蒂持球于右侧肘区，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位双掩护站位（#16与#32在罚球线两侧），火箭采用人盯人防守，#1阿门·汤普森退至三分线外防无球侧",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，持球于右侧高位肘区，面对火箭#16考德威尔-马丁防守"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，站在左侧高位肘区，身体微屈准备为持球人做掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于弧顶偏左，观察持球人动向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右侧45度三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左侧45度，正对DAL#16，保持防守间距"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为博格丹诺维奇，但号码不符；画面中该球员穿#31蓝深球衣，应为误标或替补，暂记out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#30（莱夫利？），位于篮下左侧，背身卡位"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，DAL#31与#32形成空间点",
+   "gravity_hint": "HOU#7杜兰特吸引弱侧协防注意力，但本帧未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_0",
+   "DAL_16",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_32",
+   "DAL_31"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL在高位执行horns阵型，#0持球观察，#16与#32分列两侧准备掩护或外切，火箭人盯人布防未失位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_16 screening for DAL_0",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for DAL_0 after fake screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horns战术起手式特征",
+  "counterfactual": "若HOU提前换防或收缩，可能迫使DAL出球至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

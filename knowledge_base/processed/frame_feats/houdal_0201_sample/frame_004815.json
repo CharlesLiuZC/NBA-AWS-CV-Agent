@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004815.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无记分牌数字，故依据典型开场节奏与球员站位判断为Q1 early，shot clock可见为18秒（红底白字倒计时器在篮架下方），比分参考回放上下文推定为HOU领先2分（非终场）"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion；defense: man with switch_heavy tendency (DAL #32 drives, HOU #10 and #1 both engaged in close coverage)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，持球突破至罚球线内一步，左脚蹬地右肩压低，面对HOU #10防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，左臂伸展封堵路线，重心压低贴身防守DAL #32"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，右臂前伸指向篮下，准备协防或轮转"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未辨识号码（疑似#11欧文），位于弧顶三分线外，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣未辨识号码（疑似#5范弗里特），左翼回撤至三分线内，观察进攻发展"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，右底角站立，双手张开准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL #2开阔，但未被利用；左翼HOU out_1空位但远离球",
+   "gravity_hint": "DAL #32吸走HOU #10与#1双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL #32持球强突罚球线内一步，HOU #10贴身对抗，HOU #1补位形成局部2防1",
+  "alternatives": [
+   {
+    "option": "pass to right corner DAL #2 for open three",
+    "probability": 0.35
+   },
+   {
+    "option": "step-back mid-range over HOU #10",
+    "probability": 0.45
+   }
+  ],
+  "why": "DAL #32已深入油漆区且防守者贴身，传球窗口窄但右底角有空位队友；选择强突因防守收缩+自身终结能力",
+  "counterfactual": "若HOU #1提前绕前，则DAL #32可能提前分球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006086.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:46",
+  "shot_clock": 24,
+  "score": "HOU 82-69 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 69 - HOU 82，第3节剩余4:46，24秒进攻时钟；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣30号球员空中持球攻筐，属DAL进攻回合）",
+ "formation": "offense: transition_early；defense: man（HOU白衫1号、17号、30号在篮下区域协防，无明显联防阵型）",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打/上篮",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣30号（卡佩拉？但号码冲突；实际应为DAL球员——查表DAL无30号，故置信低→out_1）腾空右手攻筐，身体前倾，左腿后扬"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森站立篮下，双臂张开防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森位于罚球线左下方，面向篮筐侧身站位"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板/护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣30号卡佩拉（HOU阵容含30号）跳起封盖，右臂高举，与DAL 30号几乎同框"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员（疑似13号马绍尔）从左侧45度向弧顶移动"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（短发、胡须，疑似范弗里特5号或泰特8号）从后场向中场奔跑"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无HOU球员驻守；左侧翼有DAL球员空切路径",
+   "gravity_hint": "HOU 30号与1号双人收缩篮下，吸走防守注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "fast_break",
+  "key_players": [
+   "DAL_30",
+   "HOU_30",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL 30号接长传快攻上篮，HOU 30号与1号双人封堵，球尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻发起于后场快速推进，无掩护站位，属典型快攻转换阶段",
+  "counterfactual": "若HOU 17号提前补位而非留守肘区，可能形成三重包夹致失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

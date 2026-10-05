@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002152.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:09.7",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，1st 节剩余 9.7 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（裁判81号正抛球准备跳球，HOU球员#28申京坐地未起，另一HOU球员持球权待恢复；按规则跳球前无明确控球方，但HOU刚得分且球权在HOU半场，结合回放上下文判HOU即将获球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，等待跳球重启）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "坐地未起",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京坐于中圈红标内，左膝着地，右手撑地，面向篮筐"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德位于中圈弧顶偏左，面向裁判，双臂微张准备跳球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格蹲姿于申京右侧，双手前伸，紧盯球与裁判"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁站在右翼三分线外，面向中圈"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似#1阿门·汤普森）站于左肘高位，侧身观察跳球点"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_16处开阔，HOU左翼无人占据",
+   "gravity_hint": "HOU_28坐地吸引注意但未形成双人包夹",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "裁判81号抛球前瞬间，HOU_28坐地未参与跳球，HOU_15与DAL_32准备争球，比赛暂停后重启阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_after_foul",
+    "probability": 0.1
+   }
+  ],
+  "why": "申京倒地未起身，裁判举球示意跳球，属死球重置而非连续进攻",
+  "counterfactual": "若申京及时站起并参与跳球，则可能由HOU直接获得球权推进"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

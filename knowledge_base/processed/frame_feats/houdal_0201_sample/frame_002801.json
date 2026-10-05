@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002801.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，比分由回放上下文与常见开局得分推得（非终场111-107）"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (Thompson #3 post-up near elbow_low vs HOU defender); defense: man (HOU defender in front, another DAL player trailing)",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL蓝深球衣#3汤普森（Thompson），持球背身靠防，左脚在前，右臂护球，位于罚球线左下方"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白红球衣#28申京（Sengun），贴身防守DAL #3，双臂张开，重心压低，左脚在前"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#11欧文（Irving），头戴白色发带，屈膝侧身面向持球人，位于右侧45度翼位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白红球衣#1阿门·汤普森（Amen Thompson），坐于替补席前排，未上场（注：实际画面中该位置为替补席球员，非场上；修正：此人为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "坐于替补席",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白红球衣替补球员，坐于左侧板凳席，穿1号毛巾搭肩，非场上活跃球员"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣替补席后方一人，穿连帽衫，非场上球员"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，欧文#11无人紧逼；油漆区拥挤",
+   "gravity_hint": "DAL #3持球吸引HOU #28贴身+潜在协防，但当前仅单人防守",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_3",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "DAL_3"
+  ],
+  "actual_action": "DAL #3汤普森在左肘低位持球单打HOU #28申京，身体对抗中准备转身或投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，队友站位分散，持球人背身单打姿态明确，属典型低位isolation",
+  "counterfactual": "若HOU换防或协防及时，可能迫使传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

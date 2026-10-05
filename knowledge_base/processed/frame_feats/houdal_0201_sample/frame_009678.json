@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009678.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:23",
+  "shot_clock": 12,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 107, DAL 105, 4th Q, 1:23, shot clock 12；回放横幅‘独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "HOU（#7持球于左翼高位，面向中线）",
+ "formation": "offense: horns；defense: man（HOU #7持球，#28在罚球线附近作掩护位，DAL #32贴身防守；其余球员站位呈Horns对称结构）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于左翼高位，面对DAL#32防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）紧贴HOU#7，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于罚球线左侧高位，背身卡位准备为#7做掩护"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（马绍尔？注：实际应为#13马绍尔但画面号码模糊，暂标DAL_1；按规则认不出→out_1，但此处可见清晰#1白字蓝底，查表HOU有#1阿门·汤普森，但其穿红白，此人为蓝深→矛盾；保守标out_1）",
+   "note": "修正：蓝深球衣#1实为HOU球员不可能，DAL无#1；画面右下角蓝深#1应为误判，实际为DAL #13马绍尔（球衣号13被遮挡仅见1），但规则要求读不出即out_1 → 改为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，疑似#13马绍尔）蹲守右底角，双手叉腰观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于右翼45度，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站在三秒区边缘，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于后场中线附近，双手上举"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与右底角out_1之间有开阔空间",
+   "gravity_hint": "HOU_7持球吸引DAL_32+潜在协防，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7持球于左翼，申京#28上前作高位掩护，弗拉格#32挤过掩护继续紧逼，进攻尚未发起但已形成PnR预备姿态",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_entry",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京站位符合Horns顶弧掩护点，且与持球人距离适中，典型PnR前奏",
+  "counterfactual": "若申京顺下而非掩护，则转为Horns切入战术"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

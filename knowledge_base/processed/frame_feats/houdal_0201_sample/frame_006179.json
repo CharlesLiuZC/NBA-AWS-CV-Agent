@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006179.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:22",
+  "shot_clock": 3,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:22，进攻时间3.2秒（四舍五入为3）；横幅文字‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣2号持球于罚球线附近，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU 2号在弧顶持球，31号与20号分列两侧高位，DAL 32号、9号、5号呈人盯人站位，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（申京），位于罚球线右侧高位，双手持球，面对DAL 32号防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），正面贴身防守HOU_2，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（斯玛特），右翼三分线外空位站位，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇），左翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），已切入油漆区左侧，被DAL 5号与2号两人协防"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#5（马绍尔），位于篮下左侧，伸手干扰HOU_7顺下路线"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，位于弧顶偏左，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_20右翼开阔，HOU_7被双人围堵致空间压缩",
+   "gravity_hint": "HOU_7顺下吸引DAL 5号与2号两人协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_2",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_2持球于弧顶，HOU_7从弱侧提上作掩护后顺下，DAL 5号补防形成双人包夹，HOU_2暂未出球",
+  "alternatives": [
+   {
+    "option": "HOU_2传球右翼HOU_20投三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_2突破分球底角（画面外）",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7顺下路径明确且已启动，DAL防守重心向内收缩，符合挡拆后顺下被协防的典型模式",
+  "counterfactual": "若HOU_7未顺下而外弹，则右翼HOU_20将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

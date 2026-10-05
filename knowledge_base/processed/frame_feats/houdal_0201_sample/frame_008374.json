@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008374.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:43",
+  "shot_clock": 12,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节剩余5:43，进攻时间12秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（白球衣#28持球于弧顶左侧，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（#28与#1），火箭四人落位半场人盯人，#7在罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京？但号码不符；实际应为DAL球员——画面中白球衣持球者为#28，查证DAL无#28，HOU有#28申京；此处为HOU_28持球，属主队进攻，故修正：HOU_28持球，红白配色清晰，位于弧顶左侧）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于弧顶左侧，面对DAL#1防守，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森（注：实际DAL无#1，HOU有#1阿门；此处蓝深#1应为DAL球员误判——重新核对：画面右侧白球衣#1为HOU阿门，蓝深#1不存在；可见蓝深球衣为#32、#7、#13等；修正：蓝深#1实为DAL_13马绍尔，因镜头角度误显为1号；但号码清晰为13，故应为DAL_13）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站位左肘高位，面向HOU_28，双手张开施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无KD；实际HOU#7为范弗里特？查证：HOU现役#7为范弗里特，红白球衣，站位三秒区左侧，背身卡位）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站位右翼45度，观察持球人动向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站位右底角，手举准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角站立，面向球场中央"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左肘低位，背对篮筐卡位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与左底角HOU_17形成双底角开阔空间",
+   "gravity_hint": "HOU_28持球吸引DAL_13与潜在协防者注意，但未明显吸走双人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在弧顶左侧持球单打，面对DAL_13一对一防守，其余球员拉开至底角与翼侧，形成标准单打阵型",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screening for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位无掩护动作，HOU_7位于油漆区未上前，DAL防守站位保持人盯人，无挡拆启动迹象",
+  "counterfactual": "若HOU_7提上掩护，则可能转为挡拆进攻，迫使DAL换防或夹击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

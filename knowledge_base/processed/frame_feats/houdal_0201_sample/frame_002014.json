@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002014.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 分、DAL 27 分，第一节剩余 37.0 秒，进攻时间 24 秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "HOU（球员身着红白球衣持球推进方向朝左，背对镜头，疑似申京或亚当斯）",
+ "formation": "offense: transition_early；defense: man（可见至少3名DAL球员贴身盯防，无明显区域站位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京），头戴白色发带，位于油漆区左侧，身体前倾持球，被至少一名DAL球员贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），位于申京右前方高位肘区，双臂张开施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文），位于弧顶后方，面向篮筐退防姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利），位于左翼三分线外，侧身观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于申京左后方低位肘区，身体微屈似作掩护"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无DAL球员落位",
+   "gravity_hint": "HOU_28 吸引两人防守（DAL_32+另一名未编号DAL球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球从右向左推进至油漆区，弗拉格上前协防形成双人包夹雏形，欧文回撤补位弧顶",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京未完全停球组织，且无明显挡拆人起手动作，更符合快攻转换初期持球突破路径",
+  "counterfactual": "若申京选择外弹而非强突，则右翼空间可转化为三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

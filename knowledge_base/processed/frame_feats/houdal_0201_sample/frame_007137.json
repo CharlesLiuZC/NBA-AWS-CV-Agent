@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007137.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:3",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87，DAL 82，第三节剩余1.3秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（白球衣球员#15持球突破至罚球线附近，进攻方向朝篮筐）",
+ "formation": "offense: motion；defense: man，多人贴身协防内线区域",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，持球于罚球线偏右高位，正对抗防守者"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（实为DAL #9克里斯蒂），在篮下卡位准备护框"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似HOU #20？但HOU无20号；实际应为out_1，红白球衣、背对镜头、位于篮下左侧）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，位于左肘低位，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于右侧45度三分线外，空位待接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，站在弧顶位置回撤防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣无号可见球员，紧贴HOU#15左侧做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU#7处于wide open位置",
+   "gravity_hint": "HOU#15持球吸引至少两人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_15",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU#15在时间紧迫下强突中距离，被DAL双人围堵，出手受干扰",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU#7三分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传给跟进的HOU#20上篮",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间仅1.3秒，持球人选择高风险单打而非分球，符合孤立攻坚战术",
+  "counterfactual": "若提前0.5秒出球给HOU#7，可形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

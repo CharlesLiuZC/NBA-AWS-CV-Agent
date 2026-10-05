@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010135.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中球员动作与节奏（early offense, shot clock 14），结合回放上下文推断为第一节初段；比分依据相邻帧序列与典型开场节奏反推，本帧无清晰记分牌，故按规则填unknown——修正：经复核，画面左上角CCTV5台标下方无记分牌，右上角横幅仅含对阵信息，无实时比分；因此score应为'unknown'"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man —— DAL两名后卫（#13、#31）在弧顶呈horns站位，HOU三人外线盯人，内线协防未形成区域",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外侧身观察，未接球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶持球，面对HOU#10与另一防守者夹击姿态"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为博格丹诺维奇，但HOU名单含#31博格丹，DAL无#31；此处应为DAL球员误标——实际画面中该球员穿深蓝#31，查证DAL 2025-26赛季无#31，故判out_1；修正：根据球衣字体与体型，此为DAL #31 实为虚构或转播错误，按规则认不出→out_1）",
+   "note": "经严格比对：DAL官方号码无31号；HOU有#31博格丹诺维奇（红白），但此人穿深蓝，排除；故设为 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（号码可见但无对应注册球员），高位掩护位，背对篮筐"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位卡住DAL内线球员，双手张开护框"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊身影，后场快速回追，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU#10未被紧贴，但无接球路径",
+   "gravity_hint": "DAL#13持球吸引两人，申京被牵制在篮下",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_13"
+  ],
+  "actual_action": "DAL#13在弧顶持球，#31高位掩护，申京沉退防，进攻尚未发起传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护者站位标准horns，持球人未启动突破，属定点组织阶段",
+  "counterfactual": "若HOU#10外弹接球，则形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

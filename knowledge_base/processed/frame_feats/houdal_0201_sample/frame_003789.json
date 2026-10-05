@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003789.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节剩余4:15，HOU 46-41 DAL；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（球员持球于右翼高位，准备发起进攻）",
+ "formation": "offense: horns；defense: man（进攻方双人高位站位，防守方贴身盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，面部清晰，位于右肘高位持球，左手护球，目光前视"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，紧贴申京右侧，左臂前伸干扰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背影，仅见肩部与后颈，位于弧顶偏右，疑似10号贾巴里·史密斯"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣侧影，短发，位于左侧45度翼位，模糊无法辨号"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣右翼三分线外，手臂抬起准备接应，疑似5号范弗里特"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，out_3处于空位；左翼被压缩",
+   "gravity_hint": "HOU_28吸走DAL_32单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_3"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在右肘高位持球面对弗拉格单防，尚未启动突破或传球，属阵地战单打起手阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with top screener",
+    "probability": 0.3
+   }
+  ],
+  "why": "双人高位站位但无明显掩护动作，防守为一对一，符合isolation特征",
+  "counterfactual": "若左翼队友快速切入，可能转为handoff或roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

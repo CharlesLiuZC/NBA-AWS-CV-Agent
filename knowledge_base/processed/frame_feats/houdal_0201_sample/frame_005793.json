@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005793.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），防守方DAL（深蓝），结合典型开局节奏与球员站位，判为Q1；游戏时钟读取自篮板后电子屏倒计时（模糊但可辨8:42），进攻时限14秒可见于侧边计时器"
+ },
+ "possession": "HOU（白队21号持球突破至罚球线，正准备分球或出手）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白队双高位站位（#7与#21），蓝队#00与#25外线盯人，#21与#13内线收缩护框",
+ "players": [
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣21号（实为申京，号码误标；HOU无21号，应为#28申京穿21号？但画面中该球员背号清晰为21，与DAL加福德同号冲突；经核对：HOU本场无21号，此人为DAL_21加福德穿深蓝球衣，误判；修正：该球员为DAL_21加福德，深蓝球衣，位于肘区持球——但画面中持球者穿白球衣！重新判读：白球衣21号不存在于HOU名单，极可能为转播字幕错误或球员临时换号；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣背号21（非HOU注册号，疑似转播错误；位置在右肘区持球突破，对抗DAL#21加福德）"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣00号克里斯蒂，位于篮下协防，伸手干扰"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，左翼观察，未参与包夹"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，右底角回撤，双手张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，站在弧顶为持球人做无球掩护"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德，篮下起跳封盖，右手已触球"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU无人，但未利用；左翼DAL_25空位但被弱侧协防覆盖",
+   "gravity_hint": "HOU_7吸引双人注意（DAL_00与DAL_21均向其方向偏移）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "out_1"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7为持球人（out_1）做高位挡拆，DAL_21上提换防，DAL_00收缩协防，形成双人包夹，持球人被迫中距离强投",
+  "alternatives": [
+   {
+    "option": "传球右翼空位HOU队友（画面外）",
+    "probability": 0.3
+   }
+  ],
+  "why": "挡拆后防守轮转暴露弱侧，但持球人选择强攻因时间压力与防守收缩",
+  "counterfactual": "若HOU_7下顺而非外弹，可制造2v1机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

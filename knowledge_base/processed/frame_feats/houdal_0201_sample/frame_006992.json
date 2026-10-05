@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006992.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "54.4",
+  "shot_clock": 13,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余54.4秒，进攻时间13秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#20持球于右翼，正向弧顶推进）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人高位站位（#20与#31），DAL四人收缩内线防突破，一人外线盯防",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20（申京？但号码不符；实际应为HOU_20——查表无20号，疑为新援或误标；按画面置信：白色20号，背对镜头，右翼持球）"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#31（博格丹诺维奇），弧顶左侧高位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），篮下卡位，贴身防守HOU内线切入者"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31？查表DAL无31号；实为#31穿深蓝但属HOU——修正：画面中深蓝31号不存在；该球员为DAL_16（考德威尔-马丁）误判；重判：深蓝#16可见于左肘低位，但号码模糊；保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#2或#21），篮下蹲守，双臂张开防上篮"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（克里斯蒂），右底角回撤，未参与当前攻防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1（阿门·汤普森），左翼空切路线启动中"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_20开阔，左翼HOU_1有空档；DAL收缩内线致三分线外空间充足",
+   "gravity_hint": "HOU_20持球吸引两人注意（DAL_13+内线协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_31",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20右翼持球，HOU_31高位策应，DAL内线双人包夹意图逼其传球；HOU_1左翼空切形成弱侧威胁",
+  "alternatives": [
+   {
+    "option": "HOU_20突分至HOU_1底角三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_20急停中距离跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU采用Horns站位，持球人有足够时间观察，且弱侧空切已启动，战术意图明确为制造错位或空位三分",
+  "counterfactual": "若DAL换防延误HOU_31，则HOU_20可直接干拔，但当前防守为强侧紧逼+弱侧回收，故更倾向传球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

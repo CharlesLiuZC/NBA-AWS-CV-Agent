@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001834.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:36",
+  "shot_clock": 15,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，第一节剩余 1:36，进攻时间 15 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "HOU（白球衣球员#30持球于右侧45度三分线外，正向弧顶推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴，内线收缩护框）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右翼持球，面向弧顶，未启动突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，高位肘区接应，被DAL#12贴身防守"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#12莱夫利，高位协防贾巴里·史密斯，手臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在篮下落位，被DAL#2与#7包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利？校正：#2为欧文？不，#2是莱夫利已列；此处为#7鲍威尔（蓝深#7），在篮下协防申京"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，低位协防申京，身体前倾封堵路线"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为#34阿尔达马误标？画面中左翼穿#3者为DAL球员，但号码模糊；按规则认不出→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（号码模糊，疑似#34阿尔达马或#13马绍尔），左翼回撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU无人占据；右翼持球人有空间但未利用",
+   "gravity_hint": "申京在篮下吸引双人包夹，形成内线引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#30持球于右翼，#10高位策应，#28顺下吸引双人包夹，形成弱侧空位机会",
+  "alternatives": [
+   {
+    "option": "HOU_30突分左底角",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_10高位接球跳投",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns阵型下高位与低位联动，申京强攻引力导致防守收缩，弱侧出现空档",
+  "counterfactual": "若申京未顺下而外弹，则HOU失去内线威胁，进攻停滞"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

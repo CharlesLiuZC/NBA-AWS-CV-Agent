@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008287.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:26",
+  "shot_clock": 12,
+  "score": "HOU 96-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 88，第4节剩余6:26，进攻时间12秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但终场比分未计入当前帧"
+ },
+ "possession": "DAL（白球衣28号申京持球于弧顶，面向篮筐，独行侠进攻方向为画面左→右）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #31 and #16 near elbow, HOU #1 and #7 in help positions)",
+ "players": [
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京（DAL），弧顶持球，面对蓝衣防守者，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（HOU），左肘高位贴身防守申京，双臂张开"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯（DAL），左翼45度空切路线中，未接球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（HOU），右翼站位，面向内线准备协防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣31号（非标准号码表，疑似客队替补，位置在左肘低位，背身站位似作掩护）"
+  },
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣16号（HOU，应为谢泼德或斯玛特误标？但画面可见16号蓝衣属DAL；修正：实为DAL_16考德威尔-马丁），蓝深16号在油漆区右侧，面向申京方向，准备协防"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森？冲突——实际为DAL穿1号者不存在；重判：白球衣1号为HOU球员，但HOU 1号已列；画面右底角白1号实为HOU_1重复视角？不，右底角白1号为HOU_1另一角度；更正：右底角白1号为HOU_1（同一人），故不重复；新增：蓝深13号马绍尔（DAL）在右翼中距离，可见号码13，补入"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（DAL），右翼45度向罚球线移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与DAL_13之间有开阔空间；左底角空虚",
+   "gravity_hint": "DAL_28持球吸引HOU_1紧逼+HOU_7弱侧收缩，形成双人注意力焦点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_28",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_28"
+  ],
+  "actual_action": "申京弧顶单打阿门·汤普森，马绍尔右翼牵制，考德威尔-马丁在罚球线附近准备接应",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_13 screening for DAL_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京未启动挡拆手势，且DAL_13尚未完成掩护动作，更倾向单打起手",
+  "counterfactual": "若申京选择传球给右翼空位的DAL_13，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

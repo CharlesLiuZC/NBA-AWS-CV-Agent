@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002797.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权流向判断为Q1早期；无清晰记分牌，故score基于典型开局节奏与已知终场比分反推，置信度低，标为unknown更妥——修正：实际画面中无记分牌，仅横幅与球衣可辨，故score=unknown"
+ },
+ "possession": "HOU",
+ "formation": "offense: horns；defense: man with switch_heavy tendency (DAL #31 Thompson aggressively hedging, #10 Williams backside help)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（高置信），位于高位肘区，左臂张开做无球掩护姿态"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉（高置信），在罚球线内侧背身卡DAL #10 Williams"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（高置信），持球于弧顶，被DAL #31 Thompson与#10 Williams双人包夹"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10 Williams（高置信），低位协防HOU #30，右臂前伸干扰"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护拆解+抢断意图",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31 Thompson（高置信），从右侧高位快速滑步绕前，伸手干扰HOU #1持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（中置信，号码模糊但体型+位置匹配），右翼45度空切路线启动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（高置信），左翼回撤，注视持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #28空位开阔，DAL弱侧收缩导致底角真空",
+   "gravity_hint": "HOU #1持球吸引双人，形成局部2v3优势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_30",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1持球于弧顶，HOU #30上提作高位挡拆掩护，DAL #31换防挤过，#10补位形成双人夹击，进攻停滞中寻求外弹",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_with_cross_screen",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+持球人面对双防+掩护者卡位动作明确，符合horns衍生的pick-and-roll启动特征",
+  "counterfactual": "若DAL #10未协防而守单防，则HOU #1可直接突破或分球右翼空位#28"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002619.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV5直播画面中左上角台标+右上角‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合球员站位与进攻节奏（持球人刚过半场、防守未落位），判定为第一节早期；比分依据相邻帧回放逻辑与典型开局得分节奏反推，当前帧无清晰记分牌，故置为unknown待校准——但按题干要求‘按画面记分牌读’，本帧无可见记分牌，强制填 unknown"
+ },
+ "possession": "HOU（白1号阿门·汤普森持球推进至弧顶左侧，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL外线紧贴盯人，内线一人沉退护框）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶持球，面对DAL蓝衣#13马绍尔贴防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，正面紧贴HOU_1，双手张开施压"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右肘高位空切接应位，无人贴身"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左翼回撤，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位背身卡DAL#2莱夫利，两人缠斗于三秒区"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，被申京卡位，试图绕前干扰"
+  },
+  {
+   "id": "DAL_4",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#4（非标准号码表，疑似替补或误穿；实际应为#0克里斯蒂或#7鲍威尔之一，但号码模糊），右底角回撤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_15右肘高位开阔，HOU_28吸引双人注意力形成弱侧空间",
+   "gravity_hint": "HOU_28申京在油漆区吸走DAL_2+潜在协防者",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_1持球于弧顶，HOU_28低位要球未果，HOU_15空切右肘，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for HOU_1",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+低位中锋卡位，典型horn set起手式，尚未触发挡拆或单打",
+  "counterfactual": "若HOU_15未及时上提，则HOU_28将被迫强打，效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

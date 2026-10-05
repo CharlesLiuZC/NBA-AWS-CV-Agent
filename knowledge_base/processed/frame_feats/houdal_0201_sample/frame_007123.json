@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007123.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:04",
+  "shot_clock": 3,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播，HOU 87 vs DAL 82，第3节剩余8.4秒（显示为8.4，按惯例取整为8秒），进攻时间3.6秒→shot_clock=3；回放横幅‘独行侠—火箭’为赛事名称，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球突破，向篮下推进）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣20号（HOU，疑似贾巴里·史密斯，但号码20未在给定表中；置信低→暂标HOU_20）持球强突内线，对抗防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔贴身协防HOU_20，右臂上举干扰"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣30号卡佩拉站高位肘区，观察局势"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号（非表中标准号；表中HOU有31博格丹，DAL无31；疑为误标或新秀→out_1）背对镜头站弧顶"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯在右侧45度三分线外准备接应"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣28号（表中无28；HOU有28申京；此处为DAL球员→out_2）左翼移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森从后场快步前插"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU_10与HOU_28形成弱侧牵制",
+   "gravity_hint": "HOU_20持球吸引双人包夹倾向（DAL_13+另一人协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_20",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20持球从罚球线左侧突破，DAL_13正面封堵，形成一对一强攻局面",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_10空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "分球高位HOU_30策应",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间仅3秒，持球人选择强突而非传导，符合isolation特征",
+  "counterfactual": "若HOU_20提前分球，HOU_10可获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

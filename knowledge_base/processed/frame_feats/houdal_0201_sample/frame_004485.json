@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004485.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "0:45.3",
+  "shot_clock": 18,
+  "score": "HOU 54-49 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 49，第二节剩余 45.3 秒，进攻时间 18 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（右底角球员#8持球准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，等待边线球发出，无明显战术阵型）",
+ "players": [
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#8（泰特？但号码不符；更可能为DAL #8 格兰特·威廉姆斯或误认；按可见号码确认为#8，持球于右底角边线）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#7（杜兰特）站右翼，双臂张开防接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#28（申京）在三秒区中央，面向边线球方向"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#21（加福德）在左肘低位，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#10（贾巴里·史密斯）站在弧顶，双手下垂"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32（弗拉格）在左翼，背身对HOU防守者"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣未辨识号码（疑似#1阿门·汤普森），在右肘高位做掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "DAL_8"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU#7单防DAL#8，左侧弱侧空间较大",
+   "gravity_hint": "HOU#28在油漆区形成内线引力，但当前未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_8",
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#8在右底角持球准备发边线球，HOU全员落位防守，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_cutter",
+    "probability": 0.3
+   },
+   {
+    "option": "delay_and_reset",
+    "probability": 0.6
+   }
+  ],
+  "why": "边线球尚未发出，进攻计时器尚余18秒，双方处于静态布防阶段",
+  "counterfactual": "若DAL选择快速传给切入的#32，则可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

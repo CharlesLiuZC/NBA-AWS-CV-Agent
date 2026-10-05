@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001539.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:30",
+  "shot_clock": 13,
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 19 - DAL 18，第一节 3:30，进攻时间 13 秒；画面为实时比赛直播（CCTV5+ESPN标识），非回放"
+ },
+ "possession": "HOU（红白球衣15号持球于右侧肘区，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU 15号在右肘高位持球，7号与28号分别在左右低位卡位，DAL 21号与32号贴身盯防；无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）位于右肘高位持球，面对DAL 21号防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）在罚球线内左侧卡位，背对篮筐，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在篮下右侧顺下接应，未被紧贴"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）主防HOU 15号，双手张开施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）站在三分线顶弧，观察持球人动向"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）在右翼45度空位站位，手已举起准备接球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在后场右侧边线附近，刚完成回防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 17号开阔，左底角无球员；油漆区拥挤",
+   "gravity_hint": "HOU 15号吸引DAL 21号+潜在协防（DAL 32号视线聚焦）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_7",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU 15号在右肘高位持球组织，7号与28号在内线形成双掩护假象，17号外弹等待传球机会",
+  "alternatives": [
+   {
+    "option": "HOU 15号突破中路分球给28号顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU 15号急停跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "Horns阵型下持球人处于高威胁区域，防守人贴身但协防尚未到位，空间点已在弱侧就位",
+  "counterfactual": "若DAL 32号提前收缩，则HOU 17号将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

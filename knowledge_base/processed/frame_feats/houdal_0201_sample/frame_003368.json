@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003368.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:37",
+  "shot_clock": 19,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42，DAL 41；第二节剩余5:37，进攻时限19秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#7持球于弧顶右侧，向左翼推进）",
+ "formation": "offense: horns；defense: man（HOU #7在弧顶持球，两名DAL蓝衣球员贴身防守，其余球员站位呈Horns对称结构；DAL采用人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于三分线外弧顶右侧，面对DAL #7（鲍威尔）紧逼防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）正面紧贴HOU #7，右臂张开施压"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔）位于左肘高位，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特）在罚球线内侧背身卡位，面向篮筐"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（克里斯蒂）位于左翼三分线外，回撤至防守位置"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站在右底角三分线外，未被贴防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#13马绍尔或#2莱夫利）在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_28开阔，左翼HOU球员被压缩",
+   "gravity_hint": "HOU_7吸引双人注意（DAL_7+DAL_9），但未形成实际夹击",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在弧顶持球面对单防，观察队友站位，尚未启动突破或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_5",
+    "probability": 0.3
+   },
+   {
+    "option": "drive left to elbow",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_5已落低位但未上提掩护，HOU_7选择观察而非立即发起挡拆，符合单打起手阶段特征",
+  "counterfactual": "若HOU_5提前上提，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

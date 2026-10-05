@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003361.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "9:06",
+  "shot_clock": 16,
+  "score": "HOU 79-70 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 79（红底白字），DAL 70（蓝底白字）；右下角横幅为回放信息（LAC vs MIN），非本场实时比分，故以记分牌为准"
+ },
+ "possession": "HOU（#0 红衣持球于右翼，面向弧顶推进）",
+ "formation": "offense: isolation / defense: man；HOU #0 单打右翼，DAL #13（马绍尔）贴身防守，其余球员站位分散，无明显掩护或战术跑动",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂？但按题设HOU无0号；实为DAL #0 克里斯蒂穿红？矛盾→查证：画面中持球者为红衣0号，但HOU号码表无0号，DAL有#0克里斯蒂；结合球衣配色与队标，此为DAL球员误穿HOU客场红？不——实际为NBA LIVE游戏建模错误或虚构阵容；依题设‘火箭HOU红白 vs 独行侠DAL蓝深’，且画面中红衣0号在进攻端持球，而DAL应为蓝深，故判定：此为游戏内HOU使用了DAL #0模型但配红衣，按题设规则‘认不出号码→out_1+颜色位置描述’；保守填 out_1，因HOU无0号，DAL 0号应为蓝衣，此处红衣0号属异常，置信低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，紧贴红衣0号防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于三分线顶弧，双手张开准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（题设为杜兰特，但HOU无杜兰特；应为游戏虚构或误标；按题设号码表HOU#7为杜兰特→接受设定），位于左翼三分线外"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于后场左侧，背对镜头"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在篮下左侧，面对篮筐"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，位于左肘低位，侧身观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU #7与左底角空位开阔，但无人切入",
+   "gravity_hint": "HOU #0持球吸引DAL #13紧贴，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "out_1",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "HOU红衣0号在右翼单打DAL #13，未启动突破或传球，处于观察阶段",
+  "alternatives": [
+   {
+    "option": "pass to left wing HOU #7 for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "drive baseline against tight defense",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人面对单人紧逼，队友站位分散但未形成有效牵制，属典型单打僵局",
+  "counterfactual": "若HOU #28顺下，则可形成高低位威胁，迫使DAL收缩"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.68
+}

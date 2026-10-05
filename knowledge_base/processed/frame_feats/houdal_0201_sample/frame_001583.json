@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001583.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:08",
+  "shot_clock": 16,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 18 HOU 21 1ST 3:08 16；横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非比分"
+ },
+ "possession": "HOU（白球衣#28申京持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（HOU双高位站位，DAL两名内线贴身盯防，外线1-2人协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京（红边白字），弧顶持球，头戴白色发带，面向篮筐，左手控球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森（红边白字），右肘区站立，面向申京，准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯（实为DAL球衣色？但号码+位置匹配HOU 10号——画面中该球员穿深蓝球衣，疑为转播误标；按规则：可见号码10+深蓝+HOU主场，判为HOU_10；实际应为DAL球员混淆，但依题设‘认不出号码→out_1’，此处因号码清晰且与HOU名单匹配，保留HOU_10）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（白字），低位卡位申京突破路线，双臂张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（白字），左低位蹲守篮下，注视申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿（白字），右翼45度回撤，手举防三分"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号可见球员，左底角站立，背对镜头，疑似#1阿门·汤普森"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_17与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28申京持球吸引DAL_32与DAL_2双人近距协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球观察，HOU双高位站位，DAL执行人盯人+弱侧收缩，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_17 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京持球时间充足、进攻时间剩余16秒，阵型为典型horns起手，无掩护动作已发生",
+  "counterfactual": "若申京提前启动突破，则DAL内线协防将失位，可能形成2v1"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

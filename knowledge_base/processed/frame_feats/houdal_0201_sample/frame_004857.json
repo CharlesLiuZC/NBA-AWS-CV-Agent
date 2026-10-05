@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004857.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:41",
+  "shot_clock": 17,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部显示 ESPN DAL 53 HOU 63，3RD 10:41 17；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号持球突破，向篮下推进）",
+ "formation": "offense: transition_early；defense: man with drop coverage on paint (HOU #17 and #28 near rim)",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，持球冲入油漆区，身体前倾，右脚在前"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左膝跪地滑倒后撑地，右手伸向持球人，防守姿态"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，站位罚球线左侧，双臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左侧45度三分线外，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在弧顶偏右，双手举高观察持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于右侧45度，背对镜头向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似#2莱夫利），站在高位为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防线收缩内线导致外线空档",
+   "gravity_hint": "HOU #28申京在罚球线形成强引力点，吸引两名DAL球员注意",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_21",
+   "HOU_28",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #21加福德持球从右路突入三秒区，HOU #17伊森滑倒协防，#28申京补位封堵，进攻受阻未出手",
+  "alternatives": [
+   {
+    "option": "pass to right wing for open three",
+    "probability": 0.4
+   },
+   {
+    "option": "kick out to top for shot clock reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人已深入油漆区但被双人合围，且无明显出球视野，属典型transition中受压停滞",
+  "counterfactual": "若HOU #17未滑倒，可提前封堵突破路线，迫使DAL回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

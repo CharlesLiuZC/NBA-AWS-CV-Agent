@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001927.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:52.4",
+  "shot_clock": 19,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 25 HOU 26，1ST节剩余52.4秒，进攻时间19秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣16号持球于右翼向弧顶推进，白队未形成紧逼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显联防站位）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，右翼持球面向弧顶，身体前倾准备传球或突破"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（注：实际应为#30？但DAL无30号；画面中该人穿蓝深#30，与球员表不符→out_1），高位肘区面向篮筐移动"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为独行侠无31号；画面中此人穿蓝深#31，疑似误标；按规则认不出→out_2），弧顶位置盯防白队15号"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2贾巴里·史密斯，左底角回撤，双手张开防守姿态"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右底角站位，面向弧顶准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（注：与#2冲突；实际画面中#10为亚当斯？但亚当斯穿12；此处可见红白#10在油漆区卡位，号码清晰→HOU_10），内线卡位对抗蓝衣30号"
+  },
+  {
+   "id": "DAL_18",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#18（DAL无18号；画面中左翼穿蓝深#18者，号码清晰但无对应→out_3），左翼横向移动"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#4（HOU无4号；画面中裁判穿黑灰#4，非球员→排除）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15开阔，左翼空虚",
+   "gravity_hint": "DAL_16持球吸引HOU_10与HOU_2部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_16",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL 16号持球从右翼推进至弧顶，HOU 10号在内线卡位，15号外弹至右底角，进攻尚未落位，属快攻转半场初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友未完成挡拆站位，且防守方未收缩，判断为过渡阶段而非战术执行",
+  "counterfactual": "若DAL_30提前下顺，则可能形成低位二人转机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

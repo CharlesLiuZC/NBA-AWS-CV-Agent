@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004062.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "2:58",
+  "shot_clock": 0,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛剩余2:58，进攻时间归零（红灯亮），篮筐下方Tissot计时器清晰；横幅显示‘NBA常规赛 独行侠—火箭’直播，非终场回放帧（因比赛仍在进行中，观众活跃、球员动作连贯）"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森刚完成出手，球已离手，队友在篮下卡位，防守方退防中）",
+ "formation": "offense: transition_early（快攻终结阶段，出手后未落位）；defense: man（独行侠球员一对一回追，无明显协防阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打后出手完成",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，背对镜头举右手庆祝，位于罚球线延伸区偏右，刚完成投篮"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，背号清晰，位于左侧底线附近向己方半场移动"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣20号（非标准号码表内，疑似临时替换或误标；但球衣为HOU白+红边，位置在篮下左侧卡位）"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，面向篮筐，双臂张开，位于右侧肘区低位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，背号清晰，位于篮下右侧准备抢板"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，位于三分线顶弧，面向己方篮筐"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号可见球员，位于右侧45度三分线外，正向底角移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU外弹点无人覆盖",
+   "gravity_hint": "HOU_1出手吸引DAL_25与另一蓝衣球员短暂关注，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在右侧肘区接球后一步急停跳投，无对抗出手，球已离手；防守方未及时封堵",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者跟进动作，申京（28号）已在篮下卡位而非挡拆后顺下，且持球人独立运一步出手",
+  "counterfactual": "若DAL_25提前绕前，则HOU_1可能传球底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

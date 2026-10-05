@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000633.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:15，24秒进攻时钟；回放横幅注明‘NBA常规赛 独行侠—火箭’，但终场比分不计入当前帧"
+ },
+ "possession": "HOU（白球衣17号伊森持球于弧顶，面向右侧三分线）",
+ "formation": "offense: horns；defense: man；双方在前场半场落位，HOU双侧高位站位形成horns，DAL四人低位协防、一人盯防持球人",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，弧顶持球，面向右翼，无明显防守贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位站位，面向篮筐，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左低位卡位，背对篮筐对抗DAL蓝衣球员"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（非杜兰特，应为范弗里特或谢泼德，号码置信但身份存疑），左翼三分线外站位"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#3（实为马绍尔穿13号？画面中该球员穿3号蓝衣，疑似误标；按可见号码记为DAL_3），右翼盯防HOU 28号"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森（属HOU？矛盾；实际画面中#1为HOU球员，此处DAL无#1可见；修正：该球员为HOU_1，但画面中HOU_1在替补席；故此人为DAL_out_1：蓝衣#？，位于油漆区，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码，右底角站位，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与右翼DAL_3之间有开阔空间",
+   "gravity_hint": "HOU_28在肘区吸引两人注意（HOU_10与DAL_3部分转向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 17号持球于弧顶，28号与10号在双肘形成horns站位，等待传导或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 28/10 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "双高位站位+持球人未启动突破，符合horns战术起手式",
+  "counterfactual": "若17号快速突分至左翼7号，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

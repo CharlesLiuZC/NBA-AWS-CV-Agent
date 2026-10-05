@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007242.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:25",
+  "shot_clock": 19,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN 标识，DAL 82 / HOU 87，第4节 11:25，进攻时间19秒；回放横幅‘NBA常规赛 独行侠—火箭 直播’为节目包装，非当前比分"
+ },
+ "possession": "HOU（白红球衣28号申京持球突破向篮下，推进方向朝右底角）",
+ "formation": "offense: motion；defense: man，HOU 28号持球切入，21号加福德协防补位，DAL 13号马绍尔与2号莱夫利形成双人夹击趋势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（深色短发，橙色球鞋），在罚球线内一步持球突破，身体前倾对抗防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德（高大中锋，浅色球鞋），左肘区侧身封堵申京突破路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协防",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（黑发，蓝色球鞋），从右侧跟进形成夹击姿态"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（号码清晰，疑似伊森或泰特，但20号非已知HOU名单；按规则标out_1+描述），右底角举手要球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利（高瘦，白色球鞋），站在高位观察持球人动向"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森（短发，蓝白球鞋），左翼向弧顶移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣模糊背影，左后场快速回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_20开阔，但未被传球；左侧翼HOU_1空位但距离远",
+   "gravity_hint": "HOU_28持球吸引DAL 21+13双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球从右路突破，加福德与马绍尔形成协防夹击，尚未完成挡拆顺下或分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京启动时无明显掩护人贴身挡拆动作，但其突破路径被两人围堵，符合挡拆后持球人遭遇协防的典型场景",
+  "counterfactual": "若申京提前分球至右底角20号，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

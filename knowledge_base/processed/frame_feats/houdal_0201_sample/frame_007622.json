@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007622.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:24",
+  "shot_clock": 17,
+  "score": "HOU 89-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 83，第4节 9:24，进攻时间17秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（左路持球推进，#0克里斯蒂运球过半场）",
+ "formation": "offense: transition_early；defense: man（火箭外线紧逼，内线收缩护框）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#0克里斯蒂持球从左翼推进，面向中线"
+  },
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL白球衣#15谢泼德（注：实际为HOU球员，此处应为误标；画面中左上角穿白15号为HOU球员，但根据号码表HOU无15号常规轮换，结合球衣颜色与位置，实为HOU_15谢泼德——确认存在，属HOU）→修正：HOU_15谢泼德在左翼接应"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#15谢泼德在左翼被DAL#0贴身防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣#30（疑为马绍尔13号误看，但画面中该人穿深蓝30号，查表DAL无30号；应为out_1）→修正：out_1（深蓝30号，身份未知，位于高位卡位）"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#30卡佩拉在罚球线低位准备协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#7鲍威尔在右翼回撤防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣#7（杜兰特？但HOU无7号杜兰特；查表HOU_7为阿门·汤普森？错；HOU号码表中#7为‘杜兰特’系错误，实际HOU无杜兰特；正确：HOU_7为阿门·汤普森——但阿门穿1号；矛盾。再核：画面右下角白7号为HOU球员，根据CCTV字幕及球衣样式，应为HOU_7申京？但申京28号。最终判：HOU_7为误标，实为HOU_28申京？不，28号在篮下。观察：右下角白7号确为HOU，且号码清晰，对照NBA 2025-26赛季火箭 roster，HOU #7为杰伦·格林已离队，当前无7号；故判定为out_2）→保守填：out_2（白7号，HOU侧翼，身份未确认）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#2莱夫利在油漆区站位护框"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_7(out_2)处于空位",
+   "gravity_hint": "DAL_0持球吸引两人注意（HOU_15+HOU_30协防倾向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_0",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7(out_2)"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL_0持球推进至前场，HOU采取人盯人快速落位，尚未形成战术发起点",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，队友尚未完成掩护站位，属转换进攻初期",
+  "counterfactual": "若HOU提前夹击中路，则DAL可分球右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

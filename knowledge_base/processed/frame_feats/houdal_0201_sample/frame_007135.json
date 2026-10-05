@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007135.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2.3",
+  "shot_clock": 21,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 ESPN 转播，DAL 82 - HOU 87，第3节剩余2.3秒；左上角Tissot计时器显示2.1秒（可能为延迟），以记分牌为准"
+ },
+ "possession": "HOU（白球衣15号谢泼德持球推进至右翼，正准备出手）",
+ "formation": "offense: transition_early；defense: man（多名防守人贴身，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右翼持球，身体前倾准备投篮，脚尖已离地"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#9（实为马绍尔穿13号？但画面中号码清晰为9，疑为误标或临时换号；按可见号码记为out_1但此处暂标DAL_9），在篮下起跳封盖"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准名单，疑为替补或镜头误识；按可见号码记HOU_20），高位空切路线未被紧贴"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30（加福德？但加福德通常穿21；此处号码清晰为30，按画面记DAL_30），在罚球线附近协防"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左翼回撤，双手张开准备补位"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，弧顶移动，未参与当前攻防焦点"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#7杜兰特背影模糊），篮下被两人包夹"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15有短暂出手空间，但防守已到位；左底角开阔无人",
+   "gravity_hint": "篮下out_1（疑似杜兰特）吸走两名防守人",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "out_1"
+  ],
+  "actual_action": "HOU_15在右翼2.3秒压哨中距离跳投，DAL_9起跳封盖，篮下双人包夹吸引注意力",
+  "alternatives": [
+   {
+    "option": "传球给左底角空位队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间仅剩2.3秒，持球人选择高难度终结而非分球，符合快节奏压哨逻辑",
+  "counterfactual": "若传球左底角，可能形成wide_open_three，但风险是超时"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

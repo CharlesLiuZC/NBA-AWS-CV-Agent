@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004833.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:53",
+  "shot_clock": 8,
+  "score": "HOU 61-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 61 - DAL 53，第3节剩余10:53，进攻时间8秒；画面左上CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白7号持球于弧顶右侧，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白7号在弧顶持球，两名蓝衣球员贴身防守，其余球员站位呈Horns对称结构，防守方为盯人为主、局部协防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶右侧持球，身体微侧，右脚前探准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左肘高位贴身紧逼HOU_7，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），位于罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼45度空切后停步，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左翼三分线外站位，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），左低位卡位，背对篮筐面向HOU_17方向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#11欧文），后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与底角开阔，但未被利用；左翼HOU_1有空间但持球人未传导",
+   "gravity_hint": "HOU_7吸引双人注意力（DAL_32主防+DAL_13协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶持球面对DAL_32单防+DAL_13弱侧协防，做试探步未出手，处于单打僵持阶段",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破左路杀入，利用DAL_2位置偏移",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人未启动突破或传球，防守阵型已落位，属阵地战单打起手阶段",
+  "counterfactual": "若HOU_7提前外弹至右翼，则可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

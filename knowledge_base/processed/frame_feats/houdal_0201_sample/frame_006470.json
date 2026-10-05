@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006470.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:35，进攻时间24秒；画面顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非终场回放"
+ },
+ "possession": "HOU（红白球衣球员#20持球于右侧肘区，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 火箭双侧高位站位（#28与#20），独行侠#31（蓝深）贴防#28，#13（蓝深）协防#20，内线#2（蓝深）沉退护框",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯？号码清晰，白色主调+红色数字20），右肘高位持球，左脚前探，面对DAL#13防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），左肘高位，背身微转，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（马绍尔），紧贴HOU#28左侧，手臂张开干扰传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔实穿13号），正面贴防HOU#20，重心压低，右手举高干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），位于三秒区中央，面向持球人，双臂展开准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），右翼45度空位站立，双手举至胸前准备接球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），左底角回撤中，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1开阔，左翼被压缩；油漆区拥挤",
+   "gravity_hint": "HOU#20吸走DAL#13+内线协防注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU#20在右肘高位持球面对单防，HOU#28在左肘形成双高位牵制，DAL采用人盯人+内线沉退策略应对",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen for HOU_20",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for HOU_20",
+    "probability": 0.5
+   }
+  ],
+  "why": "双高位站位+无明显掩护动作，更倾向战术站位后的持球决策而非即时挡拆",
+  "counterfactual": "若HOU#28提前下顺，则可能触发挡拆后顺下攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

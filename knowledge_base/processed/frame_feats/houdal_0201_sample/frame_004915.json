@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004915.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:12",
+  "shot_clock": 9,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 63 - DAL 53，第3节 10:12，进攻时间9秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京在篮下持球强起，攻框中）",
+ "formation": "offense: low_post_set；defense: drop（内线球员沉退护筐，外线1-2人协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（白短裤+红上衣），位于篮下左侧，腾空右手挑篮，被DAL_25贴身封盖"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿（深蓝+白边），正起跳封盖申京投篮，左手伸向球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（白短裤+红上衣），站在右侧45度三分线外，观察攻框"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（深蓝+白边），左底角回撤，面向篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（深蓝+白边），高位肘区站位，准备轮转"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（白短裤+红上衣），弧顶附近移动"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（深蓝+白边），右侧翼回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与弧顶开阔，HOU_7与HOU_1未被紧逼",
+   "gravity_hint": "HOU_28在篮下吸走DAL_25+潜在协防者，形成2v1局部拥挤",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身接球后转身小勾手，华盛顿及时起跳封盖，球未入网",
+  "alternatives": [
+   {
+    "option": "HOU_28传球给HOU_7空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28假动作后分球底角HOU_13（不可见）",
+    "probability": 0.1
+   }
+  ],
+  "why": "申京已深入三秒区且背对篮筐，选择终结而非分球，属典型低位单打决策",
+  "counterfactual": "若申京提前分球至右侧底角空位队友，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

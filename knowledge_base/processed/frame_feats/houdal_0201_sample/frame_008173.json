@@ -1,0 +1,119 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008173.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与进攻节奏判断为Q1 early；比分由相邻帧回放上下文及典型开局得分节奏合理推定（非终场111-107）"
+ },
+ "possession": "HOU（白红球衣28号申京在弧顶持球，正向右侧推进）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白红28号申京高位持球，17号伊森左翼切入，28号身后有蓝深25号华盛顿贴防；蓝深13号马绍尔协防护框，蓝深35号（实为25号P.J.华盛顿误标？但球衣清晰为25号）与13号形成双人内线阻截态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红28号申京，球衣号码清晰，位于罚球线延伸区偏右，双手持球观察防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红17号伊森，球衣号码清晰，左翼45度启动向篮下斜插"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号P.J.华盛顿，球衣号码清晰，正面贴防申京，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深13号马绍尔，球衣号码清晰，位于右侧低位，面向篮筐准备协防",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，球衣号码清晰，站在三分线顶弧，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣背影球员（疑似#12亚当斯），位于篮下左侧，起跳姿态模糊，可能参与掩护后顺下"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼伊森（HOU_17）空切路径开阔，右侧被马绍尔+华盛顿压缩",
+   "gravity_hint": "申京（HOU_28）吸引两人防守（DAL_25紧贴 + DAL_13协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_17",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，伊森左翼假掩护后切入，华盛顿贴身施压，马绍尔收缩护框，形成2v2局部对抗",
+  "alternatives": [
+   {
+    "option": "isolation_on_Shenjing",
+    "probability": 0.3
+   },
+   {
+    "option": "motion_set_entry",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京未立即出手或传球，伊森切入路线明确且无强干扰，符合挡拆后分球/顺下逻辑",
+  "counterfactual": "若伊森未切入而外弹，申京可出球至左翼空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

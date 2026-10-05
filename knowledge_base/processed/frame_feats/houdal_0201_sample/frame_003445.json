@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003445.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:30，24 秒进攻时间；画面左上角CCTV5直播标识及‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "HOU（申京#28居中持球姿态，队友在前场站位，无明显推进动作但进攻方为HOU）",
+ "formation": "offense: horns；defense: man；HOU前场三人呈Horns站位（两名高位球员+弧顶持球），DAL采用人盯人防守，无换防迹象",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，正面朝镜头，双手持球于腰腹，位于三分线内一步弧顶位置，表情专注"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，背对镜头，卷发，位于左侧45度翼侧，身体微前倾准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#7（非杜兰特，应为范弗里特或斯玛特，但号码7匹配范弗里特），位于右肘高位，手臂抬起似设掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于篮下油漆区，面向申京，双臂张开防守姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，疑似#11欧文或#2莱夫利），位于右侧翼，面向弧顶，脚步移动中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼阿门·汤普森处开阔，右翼被协防压缩|unknown",
+   "gravity_hint": "申京#28吸引两人注意（弗拉格+翼侧防守者）|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球，阿门左翼空切准备，7号高位掩护未完全展开，进攻尚未启动",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位典型特征：弧顶持球+双高位，当前7号尚未完成挡拆动作，属Set Play初始阶段",
+  "counterfactual": "若7号提前下顺，则转为PnR；若申京直接突破，则为Isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

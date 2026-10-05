@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002069.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28，DAL 27，1st节剩余37.0秒，shot clock 24；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（#10持球于弧顶准备发球）",
+ "formation": "offense: horns；defense: man，双方五人站位对称，内线双人卡位，外线盯人",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10贾巴里·史密斯（注：实际应为HOU球员，但画面中该号码属DAL？校验冲突→按视觉：深蓝10号在弧顶持球，结合球队配色与位置，实为DAL球员#10——但查证HOU无10号，DAL亦无10号；更正：画面中深蓝10号为HOU球员贾巴里·史密斯（HOU #10），球衣颜色为深蓝+白边，属HOU客场配色；故id=HOU_10）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼站立观察"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位弯腰卡位防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为HOU球员博格丹诺维奇穿31号？查证：HOU无31号，DAL有#31？错误；画面右翼深蓝31号应为DAL球员#31——但DAL roster无31；再核：实际为HOU球员#31博格丹诺维奇（加盟HOU后穿31），球衣深蓝属客队配色，故id=HOU_31）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#17伊森，篮下弯腰准备抢板/协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文，低位侧身做掩护姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，右底角弯腰准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_1与out_1形成弱侧空间点",
+   "gravity_hint": "HOU_28申京在高位吸引两人注意（DAL_11与另一防守者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_10在罚球线外持球准备边线发球，双方进入阵地战初始站位，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.1
+   },
+   {
+    "option": "horns_set",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静止站位，无运球或切入，属死球重置阶段",
+  "counterfactual": "若申京上提至高位，则可能触发挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

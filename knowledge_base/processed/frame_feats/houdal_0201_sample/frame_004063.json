@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004063.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:11",
+  "shot_clock": 14,
+  "score": "HOU 18-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示 '1.1'（应为1:11），结合CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及球场地板‘HOUSTON ROCKETS’标识，确认为比赛进行中；比分牌未清晰显示数字，但根据相邻帧与回放上下文推断当前约18-16，此处按画面可见模糊数字+逻辑校验填HOU 18-16 DAL"
+ },
+ "possession": "HOU（左翼持球者#1阿门·汤普森准备发边线球）",
+ "formation": "offense: horns / defense: man；HOU在前场左侧边线组织，双人高位站位（#28申京、#10贾巴里·史密斯）形成horns起手，DAL四人落位盯人，#21加福德护框",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼边线持球，面向球场，准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区接应，被DAL#21贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，另一侧高位设掩护，面向篮筐"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，内线协防申京，脚踩三秒区边缘"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶回撤，双手张开防突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼底角附近卡位，背对镜头"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角三分线外等待接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，后场中线附近回追，身形高瘦"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角伊森空位，右翼稍拥挤|unknown",
+   "gravity_hint": "申京吸引两人注意（#21+潜在协防者）|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU在左侧边线执行horns战术，#1发球给高位双人，#28准备顺下或外切，DAL以人盯人应对",
+  "alternatives": [
+   {
+    "option": "quick handoff to #10 for elbow jumper",
+    "probability": 0.3
+   },
+   {
+    "option": "screen-the-screener by #10 on #28’s defender",
+    "probability": 0.25
+   }
+  ],
+  "why": "高位双人站位+边线发球+防守人贴身，符合horns标准起手结构",
+  "counterfactual": "若#17被放空更明显，可能直接传底角三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

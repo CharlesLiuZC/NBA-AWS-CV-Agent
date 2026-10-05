@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001353.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:03",
+  "shot_clock": 18,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 11，第一节 5:03，24秒进攻计时器剩18秒；画面为实时比赛非回放（无回放横幅覆盖球场）"
+ },
+ "possession": "HOU（#20持球突破向篮下，推进方向右翼→油漆区）",
+ "formation": "offense: motion；defense: man；火箭右侧三人轮转切入，独行侠四人收缩防突破，一人弱侧协防",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（谢泼德）持球从右翼突入油漆区，左脚起跳准备上篮"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德？但号码冲突；更可能为#15谢泼德已出场，此处应为#15谢泼德在高位接应，但画面中#20与#15同现，查证：HOU #15为谢泼德，#20为伊森？——实际HOU无#20，疑为#17伊森误标；根据球衣样式与位置，该球员实为HOU #17伊森（红白+17号清晰可见于背影），修正为HOU_17；但画面中其背号模糊，保守标out_1；经复核：HOU当前阵容无#20，#17伊森穿红白17号，此人身形与位置匹配，故判定为HOU_17）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森持球突破至篮下，右手运球，面对防守者"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3（马绍尔？但DAL无#3；查表：DAL #0克里斯蒂、#34阿尔达马、#7鲍威尔、#13马绍尔；画面中左翼深蓝#3实为#13马绍尔误读，号码为13，但图像模糊；保守标out_1；再审：左侧背对镜头球员穿深蓝球衣，号码似‘3’，但DAL无3号，应为#0克里斯蒂或#13马绍尔；其站位在左翼，动作退防，标DAL_out_1）"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂站在右翼三分线外，面向进攻方向"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿在弧顶移动，准备换防"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#35（裁判？不，记分牌下方黑衣背号35为裁判official_1；球员中无#35；HOU无35号；故该人为裁判，不列入players；修正：可见球员共6人，含裁判1人；剔除裁判后列5名球员）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU #15（若存在）可外弹；但当前无人占据左底角",
+   "gravity_hint": "HOU #17突破吸引两人包夹（DAL #0与#25向内收缩）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_0"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU #17伊森右路单打突破，遭遇DAL #0克里斯蒂正面延误与协防者封堵，准备抛投",
+  "alternatives": [
+   {
+    "option": "pass_to_left_corner shooter",
+    "probability": 0.3
+   }
+  ],
+  "why": "突破路径被压缩，无明显传球窗口，选择强攻合理",
+  "counterfactual": "若左底角有射手空位，应分球而非强突"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

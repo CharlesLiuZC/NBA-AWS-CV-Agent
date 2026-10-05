@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008747.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无记分牌，仅顶部横幅显示‘NBA常规赛 独行侠—火箭 直播’，未见实时比分"
+ },
+ "possession": "HOU（红白球衣球员在篮下持球，面向篮筐，疑似刚完成进攻或抢板后二次进攻）",
+ "formation": "offense: low_post_set；defense: man（三名防守者贴身站位，一人护框，两人侧翼协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头在篮下持球，身体对抗中准备出手或分球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，正面封堵申京，双臂张开，重心低"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表内，疑为误标或新援；但球衣清晰可见20号），站在罚球线延伸区，面向篮下"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于左侧45度，屈膝回撤姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员，右侧45度，面向篮下保持防守间距"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，但无人接应；左翼HOU_out_1位置有空当但未启动",
+   "gravity_hint": "HOU_28吸走DAL_2与潜在协防者，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在低位持球背身，莱夫利正面顶防，另两名队友分别在两侧翼位等待机会，进攻尚未终结",
+  "alternatives": [
+   {
+    "option": "申京转身勾手",
+    "probability": 0.4
+   },
+   {
+    "option": "申京分球至左翼HOU_out_1三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京已深入油漆区且背身姿态稳定，防守人贴身但未包夹，符合低位单打起手阶段特征",
+  "counterfactual": "若申京提前外弹，则可能触发Horns变体战术，但当前站位更倾向低位强攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

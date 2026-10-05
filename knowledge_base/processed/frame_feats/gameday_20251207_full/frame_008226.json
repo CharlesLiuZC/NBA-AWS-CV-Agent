@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008226.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "3:23",
+  "shot_clock": 17,
+  "score": "HOU 99-76 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 99（红底白字）、DAL 76（蓝底白字），右下角标注 '4th' 与 '3:23'，shot clock 显示 '17'；回放横幅含 LAL vs BOS 比分属另一场，不计入当前比分"
+ },
+ "possession": "DAL（蓝衣32号持球于左翼高位推进）",
+ "formation": "offense: horns / defense: man；红衣1号与10号在罚球线两侧站位形成horns，蓝衣32号持球组织，红衣28号（申京）在弧顶协防，蓝衣25号在右翼无球跑动",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，持球于左肘高位，面向篮筐，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左肘高位贴身防守DAL_32，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右肘低位站位，面向内线，准备协防或抢板"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，右翼三分线外移动，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶位置回撤，面向持球人，双手举高"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（疑似马绍尔实穿13号但画面中号码模糊，暂标DAL_1），左翼三分线外横向移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（背对镜头，体型较大），位于禁区中央，双臂展开"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与DAL_25之间有开阔空间；左底角空虚",
+   "gravity_hint": "DAL_32持球吸引HOU_1紧贴，但未形成double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_25"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在horns阵型下持球观察，HOU采用人盯人防守，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_10 screening for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing DAL_25 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位+持球人未启动，典型半场阵地组织初期阶段",
+  "counterfactual": "若HOU_10提前上提掩护，则可能触发挡拆并改变防守重心"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

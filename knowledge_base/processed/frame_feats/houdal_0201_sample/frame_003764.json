@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003764.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:15",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:15，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（球员低头持球准备发边线球/底线球，面向己方半场）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员近身站位，无明显阵型展开）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，卷发胡须，低头注视手中球，位于前场右侧肘区附近"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防站位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背影球员，短卷发，位于申京左前方约1米，手臂微张防守姿态"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣后脑勺可见，位于画面左侧前景，面向申京方向"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防站位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣模糊侧脸，戴白帽，坐观众席前排边缘，疑似替补或教练组成员（非场上球员），但因在画面中且着装一致暂列；实际场上可见球员不足5人，此为勉强补位"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "未知",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景中穿白衬衫站立者，仅肩部以上可见，无法判别身份"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与翼侧开阔，无人紧贴申京持球点",
+   "gravity_hint": "申京吸引一人贴身，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球准备发边线球，对手单人盯防，无战术发起迹象",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_wing",
+    "probability": 0.3
+   },
+   {
+    "option": "delay_for_shot_clock_reset",
+    "probability": 0.6
+   }
+  ],
+  "why": "比赛暂停后刚恢复，进攻时间满格，持球人未启动，属典型死球重置阶段",
+  "counterfactual": "若申京快速传给右翼空位队友，则可能触发early offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

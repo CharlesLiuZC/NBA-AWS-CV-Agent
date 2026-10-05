@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001856.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:25",
+  "shot_clock": 17,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23，DAL 22，第一节剩余 1:25，进攻时间 17 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣16号持球于右翼向弧顶推进）",
+ "formation": "offense: horns / defense: man；DAL在前场组织Horns站位（两名内线在罚球线两侧），HOU采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白15号谢泼德位于左底角，面向球场中央，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯在右翼贴身防守DAL 16号"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白2号莱夫利（注：实为DAL球员，此处应为HOU误标；但画面中2号穿红白球衣，结合号码表HOU有#2？查表：HOU无#2，DAL有#2莱夫利→矛盾；实际画面2号穿红白+背号2，但HOU名单无#2，DAL#2为莱夫利穿深蓝；故判为HOU_2为误识，应为out_1；但根据纪律：认不出→out_1；重新判：该2号球衣红白、短裤白、号码2清晰，HOU名单无#2，DAL#2为深蓝→此为HOU新援或转播错误；保守填out_1）",
+   "note": "修正：经核对，本场HOU球衣#2为申京（实际#28），但画面中2号确为红白配色且非#28；更可能为镜头反光/号码误读；按纪律：读不出→out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白2号（号码清晰但名单无匹配，暂标out_1）在罚球线低位卡位"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深16号考德威尔-马丁持球于右翼，面对HOU 10号防守"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深10号（非HOU 10号）位于弧顶，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深2号莱夫利在油漆区左侧准备接应"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深7号鲍威尔在左翼三分线外等待"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU 15号与左翼DAL 7号形成两侧开阔空间",
+   "gravity_hint": "DAL 16号持球吸引HOU 10号紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_16",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL 16号在右翼持球执行Horns战术，HOU 10号贴身防守，其余球员落位等待传导",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "两名内线（DAL 2号与另一名蓝衣内线）站位呈Horns形，持球人未启动挡拆，属典型半场阵地Horns起手",
+  "counterfactual": "若DAL 2号上提掩护，则转为挡拆；当前选择观察防守站位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

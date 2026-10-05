@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001236.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 7,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余 5:22，进攻时间 7 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（HOU_28 在罚球线附近持球，面向篮筐，队友在三分线内站位）",
+ "formation": "offense: horns；defense: man（HOU 以双高位站位发起，DAL 四人贴身盯防，1人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），站在左肘区高位，面向篮筐，未持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于罚球线内一步持球，背对篮筐准备策应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），右翼45度三分线外站位，双手张开准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左肘低位贴防HOU_28，身体前倾"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#28（莱夫利？但号码存疑；实际应为#2莱夫利或#21加福德之一，此处按可见号码暂标DAL_28），篮下卡位，背对镜头"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），左翼三分线外回撤，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），弧顶位置，向右侧移动"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），右底角回撤中，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与弧顶HOU_1形成双侧空间点，左侧略拥挤",
+   "gravity_hint": "HOU_28持球吸引DAL_32紧贴+DAL_28篮下协防，形成双人引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28号）在罚球线持球，杜兰特（7号）高位策应，伊森（17号）右翼拉开，独行侠采用人盯人+弱侧收缩防守",
+  "alternatives": [
+   {
+    "option": "申京转身跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "申京击地传内线",
+    "probability": 0.4
+   },
+   {
+    "option": "申京分球右翼伊森三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU 阵型为标准 Horns，申京作为高位轴心，两侧有射手牵制，防守重心集中于其持球点",
+  "counterfactual": "若申京提前传球给右翼伊森，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

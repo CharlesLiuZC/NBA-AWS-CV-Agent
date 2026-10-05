@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008728.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:39",
+  "shot_clock": 24,
+  "score": "HOU 103-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 97，第4节剩余3:39，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#1背对镜头持球面向篮筐，右侧裁判近身观察，进攻方向朝左半场）",
+ "formation": "offense: horns；defense: man；双方在罚球线附近形成双人高位站位，HOU #1持球，DAL #32与另一蓝衣球员（#2？）分别盯防，无明显掩护动作",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），背对镜头，双手持球于腰腹高度"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），侧身面向篮筐，位于油漆区左侧边缘"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），正面面对HOU #1，双臂张开防守姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见（疑似#2莱夫利），位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影，短卷发，位置右翼，无法辨识号码"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU #28与持球人之间有空隙",
+   "gravity_hint": "DAL #32专注盯防HOU #1，未吸引协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU #1在高位持球面对DAL #32一对一，申京在篮下卡位，尚未发起突破或传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_28 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动，符合isolation起手式；无挡拆动作发生",
+  "counterfactual": "若申京提前上提掩护，则转为pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

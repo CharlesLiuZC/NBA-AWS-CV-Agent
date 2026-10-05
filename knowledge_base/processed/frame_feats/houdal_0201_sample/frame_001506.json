@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001506.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:47",
+  "shot_clock": 12,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 18 - HOU 17，1st节 3:47，shot clock 12；CCTV横幅为‘NBA常规赛 独行侠—火箭’直播，非终场比分"
+ },
+ "possession": "HOU（#28申京持球在篮下准备出手，进攻方向朝向右侧底角）",
+ "formation": "offense: low_post_set；defense: drop（HOU #28低位背身，DAL #0与#25双人协防但未包夹，#21站罚球线附近防顺下，属drop coverage）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京背身持球于油漆区左侧，面对DAL #0防守，右脚蹬地准备转身投篮"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂贴身防守HOU #28，左臂前伸干扰，重心压低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿站左肘低位，面向篮筐，手臂张开防HOU #10顺下"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯位于左肘高位，面向篮下，准备接应或抢板"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德站在三分线顶弧，观察篮下局势，双手张开准备协防"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特位于左翼45度，面向内线，未被盯防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格站右翼，面向球场中央，脚步微动保持防守位置"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森站右底角三分线外，双手叉腰观察，空位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU #17开阔，左翼HOU #5空位；油漆区拥挤",
+   "gravity_hint": "HOU #28吸走DAL #0主防+DAL #25协防注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_5",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28背身单打DAL #0，右肩转身准备中距离跳投，DAL #25弱侧协防但未包夹",
+  "alternatives": [
+   {
+    "option": "HOU #28传球给左肘HOU #10顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU #28回传HOU #5外线三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京低位持球时间>1秒，防守者未换防，且队友处于空位，符合低位单打战术执行阶段",
+  "counterfactual": "若DAL #25提前上提包夹，则HOU #28大概率分球至右底角HOU #17空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

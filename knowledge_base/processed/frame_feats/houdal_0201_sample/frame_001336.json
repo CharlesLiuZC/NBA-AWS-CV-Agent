@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001336.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:12",
+  "shot_clock": 13,
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 11 - HOU 15，第1节5:12，进攻时间13秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（#30白球衣球员在左底角持球准备传球/投篮，进攻方向朝右）",
+ "formation": "offense: motion；defense: man（HOU三名球员在弧顶-罚球线区域形成三角站位，DAL四人贴身盯防，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）左底角持球，面向球场中央，右脚前跨准备动作"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线左侧高位，被DAL #2紧贴防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）贴身防守HOU #28，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）站在三分线顶弧，无人紧逼"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）位于右翼45度，面向持球人回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在篮下靠近罚球线内侧，双手举起准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在左翼三分线外，向中路切出"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在后场中线附近回追"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员在右底角空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与顶弧开阔，HOU #17与out_1构成空间点",
+   "gravity_hint": "HOU #28在高位吸引DAL #2与#32部分注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #30左底角持球观察，申京高位接应，球队执行无球掩护+空间拉扯的阵地战战术",
+  "alternatives": [
+   {
+    "option": "HOU_30直接出手底角三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_30传顶弧HOU_17再转移右翼",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充足（13秒），HOU阵型分散、无强突意图，属典型半场组织阶段",
+  "counterfactual": "若DAL收缩内线，则HOU #30可快速分球右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

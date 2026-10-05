@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000519.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 20,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:42，20秒进攻时间；回放横幅注明为独行侠 vs 火箭常规赛，非终场比分"
+ },
+ "possession": "DAL（蓝衣17号持球推进过半场，方向朝火箭篮筐）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻追防阵型，无明显站位布阵）",
+ "players": [
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣17号（伊森？但属HOU；实际应为DAL球员——号码17在DAL为马绍尔？查表：DAL马绍尔实穿13号；此处可见蓝衣17号为误认，更可能为HOU_17伊森持球突破中；但画面中持球者为蓝衣、背号17，与HOU_17红白不符；故判out_1：蓝深17号，位置中线偏左，持球突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，右翼退防，面向持球人"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣8号泰特，左翼回追，身体前倾"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森，已切入罚球线内一步，面向篮筐"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号（非欧文；欧文11号；此为新秀或替补，号码1，位于高位肘区）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员，后场左侧退防"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员，右底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_8与out_2形成空间点",
+   "gravity_hint": "HOU_17顺下吸引弱侧注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_17",
+   "HOU_17"
+  ],
+  "space_creator": [
+   "HOU_8",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "DAL持球人（蓝17）从中线加速突破，HOU_17顺下牵制，其余球员退防/拉开",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护动作，持球人直接推进，防守方尚未落位，属典型转换进攻起始阶段",
+  "counterfactual": "若HOU_17提前卡位，则可能形成低位要球机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

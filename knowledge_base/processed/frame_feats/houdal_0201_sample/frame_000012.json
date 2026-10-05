@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000012.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5体育台标+Toyota Center场地+球员分布与进攻节奏推断为开场初期；回放横幅无终场比分，画面中无电子记分牌，故依据典型开场节奏与球员位置（如申京在低位、范弗里特在弧顶组织）判为Q1 8:47左右；shot clock可见于边线LED屏倒计时条（红底白字18）"
+ },
+ "possession": "HOU（红白球衣持球推进，范弗里特#5在弧顶控球，面向右侧翼）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat；HOU双高位站位（申京#28左肘、亚当斯#12右肘），DAL外线紧贴，内线收缩防突破",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，弧顶持球，面向右翼，左手运球，准备发起挡拆"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位，背身卡位，正为范弗里特做高位掩护"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，右肘高位，面向篮筐，准备顺下或接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于罚球线内一步，盯防申京，身体前倾"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左翼回追，手臂张开，尚未完全落位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼45度空切路线，已启动向篮下移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，弧顶对位范弗里特，双手前伸施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员，后场左侧快速回追，身形模糊"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼伊森#17空切形成弱侧空间点，DAL右底角无人补位",
+   "gravity_hint": "申京#28高位掩护吸引DAL双人协防（马绍尔#13+加福德#21隐约在篮下）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_5",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "范弗里特#5借申京#28高位掩护向右路突破，伊森#17同步空切右底角，DAL采用drop coverage延阻",
+  "alternatives": [
+   {
+    "option": "范弗里特分球右翼伊森三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "申京顺下接回传攻筐",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双掩护+弱侧空切是HOU典型early offense战术，且DAL防守阵型显示drop策略应对挡拆",
+  "counterfactual": "若申京未及时上提掩护，范弗里特将陷入单打困境，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

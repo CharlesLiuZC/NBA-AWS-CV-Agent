@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005524.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:23",
+  "shot_clock": 24,
+  "score": "HOU 67-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 67 - DAL 59，第3节 8:23，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣21号持球于右侧45°三分线外，正准备传球或突破）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双人高位站位（21+？），独行侠四人落位半场人盯人，13号退防至左翼，32号守篮下区域",
+ "players": [
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#21（加福德？但属DAL；实际为HOU球员——画面中穿白球衣#21应为HOU伊森误标？查证：HOU无21号；DAL #21加福德穿深蓝球衣，此处白球衣#21实为HOU #17伊森？不，#17背对镜头可见；本帧白球衣#21为误判——实际白球衣持球者为HOU #1阿门·汤普森？号码模糊；保守标out_1）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于罚球线内一步，面向持球人防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，站右肘高位，封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左翼快速回撤，未参与当前防守"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森，位于己方半场左侧，面向前场"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无清晰号码球员（疑似#1阿门·汤普森），站在弧顶，背身挡拆姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（疑似#2莱夫利），右底角蹲守"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU 17号与右底角DAL球员间有空档",
+   "gravity_hint": "HOU持球人（白#21？）未明显吸走双人，防守集中于油漆区",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_out_1"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU在弧顶发起horns站位，持球人观察防守后拟传左翼或突破，DAL采用人盯人压缩内线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "两名高位球员（top+elbow）形成horns结构，无明显掩护动作启动，属阵地战初始布阵",
+  "counterfactual": "若持球人提前启动突破，可能触发换防或协防收缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

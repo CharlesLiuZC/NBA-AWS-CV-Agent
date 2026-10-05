@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007176.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:04",
+  "shot_clock": 22,
+  "score": "HOU 82-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 82（红底白字）、DAL 59（蓝底白字），右下角标 '3rd' 与 '3:04'，确认为第三节剩余3分04秒；回放横幅文字为通用提示，非实时比分"
+ },
+ "possession": "HOU（红衣28号持球推进至弧顶左侧）",
+ "formation": "offense: transition_early；defense: man（红衣28号持球突破，蓝衣13号贴身紧逼，其余红衣球员前场快下，蓝衣防守人一对一退防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于左肘高位，身体前倾突破姿态，号码清晰可见"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），贴身防守申京，左臂伸展干扰，号码清晰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左翼45度，向前冲刺接应，号码可辨"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，从后场向中场奔跑，背影可见号码10"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于篮下区域，面向进攻方向，号码部分遮挡但轮廓匹配"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员，位于右翼，短发，奔跑中，无法辨识号码"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7空位开阔，右翼out_1亦有空间",
+   "gravity_hint": "HOU_28持球吸引DAL_13+潜在协防，但当前仅1人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京持球从左肘高位突破，面对马绍尔单防，队友快速落位形成2v2过渡进攻",
+  "alternatives": [
+   {
+    "option": "传左翼杜兰特三分",
+    "probability": 0.4
+   },
+   {
+    "option": "急停中距离",
+    "probability": 0.5
+   }
+  ],
+  "why": "申京突破时左翼杜兰特已启动前插，防守重心未完全收缩，具备出球或终结条件",
+  "counterfactual": "若DAL_32提前上提协防，则申京可能分球底角或回传"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

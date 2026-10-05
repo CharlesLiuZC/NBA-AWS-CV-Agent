@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001742.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，第1节剩余1:57，进攻时间17秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员倒地后球权未明确转移，但DAL球员31号站立伸手示意，且HOU球员10号在右侧持球准备接应，结合记分牌DAL领先1分及进攻时间尚余，推断DAL刚完成进攻或抢断后控球）",
+ "formation": "offense: transition_early；defense: man（DAL球员31号站位高位，倒地球员为DAL 7号，HOU 10号在右侧三分线外持球，其余球员分散退防/卡位，属快攻转换初期）",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地争球/护球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣+白色头带+7号，仰卧于油漆区中央，右手举球示意，左腿屈膝"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防站位/伸手示意",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣31号，站立于倒地球员旁，右臂前伸，面向裁判方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球待命",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣10号，背对镜头，右脚在前持球于腰间，位于右侧三分线外"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣（疑似#1阿门·汤普森），侧身站立于左侧三分线附近，双手叉腰"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "场边站立",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰T恤+黑裤+白鞋男子，手持毛巾，站在边线外，非球员"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼HOU_10开阔，无紧逼防守者",
+   "gravity_hint": "DAL_7倒地吸引注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "transition",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_7",
+   "DAL_31",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_7"
+  ],
+  "actual_action": "DAL 7号倒地后控球权未失，31号上前协助，HOU 10号在右侧等待发球，比赛暂停状态即将恢复",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.3
+   }
+  ],
+  "why": "倒地球员手触球且未被抢断，裁判未吹罚，符合死球重置前的典型场景",
+  "counterfactual": "若HOU 10号提前启动抢断，可能形成快攻反击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

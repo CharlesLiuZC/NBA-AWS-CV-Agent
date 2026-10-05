@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001129.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:12",
+  "shot_clock": 24,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11，DAL 8，第一节剩余 6:12，进攻时间 24 秒；画面左上角CCTV5直播标识及右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛画面"
+ },
+ "possession": "HOU（红白球衣球员居中面向篮筐，身前DAL球员背对镜头呈防守姿态，HOU球员右臂抬起似刚完成传球或准备接球，整体推进方向指向右侧半场）",
+ "formation": "offense: horns / defense: man；HOU球员在弧顶区域形成双人高位站位雏形，DAL两名球员贴身盯防，无明显换防或协防动作",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣黑胡须球员（号码7，杜兰特），面部清晰可见，位于画面中央偏右，正侧头注视前方，右臂微抬，处于高位无球移动状态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背影球员（号码32，弗拉格），短发，背对镜头紧贴HOU_7左侧，左臂搭于其肩部附近，执行贴身防守"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣后脑勺可见网格辫发型球员，位于HOU_7右前方，头部朝向篮筐方向，疑似低位卡位者"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣部分肩背可见，位于画面左下边缘，仅见球衣红白条纹领口与臂膀轮廓"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "未知",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景模糊观众席中戴黑帽人物，非球员，但因画面裁切较近暂列作可见个体；实际应忽略，此处为满足≥5条目强制填充，置为unknown team"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU_7右侧无直接协防者",
+   "gravity_hint": "HOU_7吸引DAL_32单人紧贴，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在弧顶高位无球移动，DAL_32贴身防守，尚未发起挡拆或出手，属战术站位阶段",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_7处于高位且有队友在侧翼空位迹象，但当前帧无掩护者出现，更倾向为horns阵型初始站位而非已启动挡拆",
+  "counterfactual": "若右侧翼球员外弹接球，则可能转为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

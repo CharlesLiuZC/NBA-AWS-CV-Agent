@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000802.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:04",
+  "shot_clock": 13,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN 字幕：DAL 6 - HOU 4，1ST，8:04，13（秒表）；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于弧顶左侧，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man；进攻方在前场组织，两名内线球员（HOU #28、#1）站高位形成Horns站位，防守方独行侠五人落位人盯人，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京，弧顶偏左持球，面对DAL #25防守，身体微屈准备启动"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，正面贴防HOU #28，双臂张开，重心低"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，站在右肘高位，背对篮筐，疑似为申京做无球掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，位于罚球线内一步，面向持球人，双手举起准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号伊森，站右翼45度三分线外，空位等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，左翼三分线外回撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，左底角三分线内一步，侧身面向球场"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，后场中线附近回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #17与左底角HOU #10形成双侧空间点，开阔",
+   "gravity_hint": "HOU #28持球吸引DAL #25主防+DAL #32协防倾向，但尚未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28在Horns站位下持球观察，HOU #1高位掩护未完全执行，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (HOU_28-HOU_1)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (HOU_28单打)",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，符合Horns战术起手式，但掩护尚未触发",
+  "counterfactual": "若HOU #1提前下顺，则可能转为挡拆；当前仍处组织阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

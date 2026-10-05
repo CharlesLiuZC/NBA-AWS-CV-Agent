@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006389.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:35，进攻时间24秒；画面左上CCTV5直播标识及右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（独行侠球员30号背对镜头面向前场，身前HOU球员背影持球姿态不明确，但DAL球员正位处前场推进路径，且记分牌显示DAL刚得分后防守转换中；结合比分差与时间，更可能为DAL刚完成进攻、HOU尚未发球，当前属死球过渡期，但画面中无明确持球人，保守判unknown；经再审：前景HOU球员（红白球衣背影）未持球，DAL 30号侧身站立，身后另一DAL球员戴头带亦未持球，球不在画面内，故 possession: unknown）",
+ "formation": "offense: transition_early（双方球员多处于半场过渡站位，无落位阵型）；defense: man（可见球员一对一盯防姿态，无区域协防迹象）",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣30号（发型辫子+胡须），侧脸可见，位于弧顶偏右高位，双臂微张呈退防姿态"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员（戴白色头带，背对镜头），位于30号身后略偏左，同向退防"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣球员背影（短卷发），位于画面左下，面向球场中央，似准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣28号（申京）部分可见于画面底部中央，仅肩背与头顶部入镜，位置靠近篮下"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员（仅右肩与手臂可见于画面右侧边缘），朝向左侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无明显协防人员",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_30"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛暂停后双方球员回位，记分牌显示第三节3:35，进攻时间重置为24秒，属死球过渡阶段",
+  "alternatives": [
+   {
+    "option": "transition_offense",
+    "probability": 0.3
+   }
+  ],
+  "why": "无持球人、无进攻动作、球员呈静态回位姿态，且shot_clock刚满24秒，符合死球重置特征",
+  "counterfactual": "若球在HOU球员手中且已过半场，则为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

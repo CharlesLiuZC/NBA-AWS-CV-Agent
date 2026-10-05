@@ -1,0 +1,115 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010081.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "14.5",
+  "shot_clock": "unknown",
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 109 - DAL 107，第4节剩余14.5秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣28号申京刚完成上篮，球在篮筐上方，进攻方为HOU）",
+ "formation": "offense: transition_early；defense: man（HOU球员28号顺下终结，DAL 32号与另一蓝衣球员试图协防护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京腾空上篮，右手持球触筐，位置在罚球线内一步"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格起跳封盖，左臂伸向篮筐，位于申京右侧"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文站在罚球线延长线附近，面向篮下，双手张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在左侧45度三分线外回撤，背对镜头"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特站在中圈弧顶，面向前场，双手叉腰"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员在右侧45度，面向篮下，双臂展开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无HOU球员落位；左侧翼有DAL2号但未形成夹击",
+   "gravity_hint": "HOU_28吸引DAL_32与out_1两人协防",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28接前场传导后顺下上篮，DAL_32与另一蓝衣球员协防封盖",
+  "alternatives": [
+   {
+    "option": "HOU_28造犯规+2+1",
+    "probability": 0.4
+   },
+   {
+    "option": "球被帽出界/失误",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间仅剩14.5秒且HOU落后2分，选择快速攻筐而非组织战术",
+  "counterfactual": "若HOU_7提前落位右底角，可形成分球三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

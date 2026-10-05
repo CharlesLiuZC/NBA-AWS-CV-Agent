@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000421.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:23",
+  "shot_clock": "unknown",
+  "score": "HOU 18-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左为DAL队标20分，右为HOU队标18分；时间显示4:23，9秒倒计时（可能为进攻时限剩余），标注为1st"
+ },
+ "possession": "HOU（红衣15号持球突破中）",
+ "formation": "offense: motion / low_post_set；defense: man with switch_heavy elements（多名防守人贴身+协防轮转）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）持球在罚球线内一步强突，面对两名白衫防守者"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白衫11号（欧文）左肘高位伸手干扰，头带白色"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位/护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白衫2号（莱夫利）在篮下张开双臂封堵路线，头带白色"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白5号（范弗里特）站在三分线外顶弧，观察局势"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白衫0号（克里斯蒂）右翼回撤，手臂张开准备补位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号（申京）位于左底角，未参与当前攻防核心"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白衫25号（P.J.华盛顿）在左侧低位做无球掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_28与DAL_0之间有空档",
+   "gravity_hint": "HOU_15持球吸引三人围堵（DAL_11、DAL_2、DAL_25部分参与）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_15",
+   "DAL_11",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15持球从右侧45度突破至罚球线内，遭遇DAL_11与DAL_2夹击，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球给左底角HOU_28三分",
+    "probability": 0.35
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间尚余充足，但防守密集，持球人选择强突而非分球",
+  "counterfactual": "若DAL_0提前收缩，则HOU_28将获得wide_open_three机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

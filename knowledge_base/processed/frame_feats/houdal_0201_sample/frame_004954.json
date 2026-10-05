@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004954.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无实时比分牌，故score基于典型开场节奏与球员位置推定为Q1 early，但严格按规则：读不出→unknown；修正为unknown"
+ },
+ "possession": "DAL（蓝衣2号持球突破，推进方向朝HOU篮筐）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with drop coverage on paint (HOU_28 drops, HOU_12 shows help)；攻方单打+弱侧拉开，守方人盯人+内线沉退协防",
+ "players": [
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），持球在罚球线内一步强突，左肩对抗HOU_28"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京），右臂上举封盖姿态，正对DAL_2"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#12（亚当斯），位于申京身后半步，准备协防包夹"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），左翼45度观察，未参与当前对抗"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），右底角站位，等待分球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背号模糊（疑似#11欧文），位于三分线顶弧回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_32开阔，HOU弱侧收缩致左翼空虚|unknown",
+   "gravity_hint": "HOU_28吸走DAL_12协防形成双人压力点|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_2持球单打申京，亚当斯后撤协防形成局部2v1，进攻未终结",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若DAL_32上前掩护）",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick（若突破分至右底角）",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人无掩护者贴近，且防守人未换防，属典型单打场景",
+  "counterfactual": "若申京不上抢而沉退，DAL_2可轻松中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

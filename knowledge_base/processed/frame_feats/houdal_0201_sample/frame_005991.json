@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005991.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:32",
+  "shot_clock": 16,
+  "score": "HOU 79-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79 - DAL 69，第3节剩余5:32，进攻时间16秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队28号在弧顶持球，17号与20号站底角，1号在弱侧45°；蓝队31号、7号、1号等呈人盯人阵型，31号贴防28号",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，弧顶持球，面对蓝队31号贴身防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，紧贴HOU_28，右臂前伸干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，左底角站位，无球等待"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（谢泼德？号码清晰为20），右底角站位，面向弧顶"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左翼回撤，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼45°位置，准备切入"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（欧文？但号码1+发型不符，更似马绍尔13号误判；实际画面中该人穿1号蓝衣，暂标DAL_1），高位卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未清号码球员（疑似#2莱夫利），站在罚球线内一步护框"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右底角开阔，HOU_17与HOU_20为明显空间点",
+   "gravity_hint": "HOU_28持球吸引DAL_31+潜在协防，但当前仅1人紧贴",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在弧顶持球单打，面对DAL_31紧逼，尚未启动突破或传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_1 screening for HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to corner HOU_20 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间尚余16秒，阵型已落位成horns，持球人未启动挡拆，属典型单打起手",
+  "counterfactual": "若DAL提前换防或包夹，则HOU_28将被迫出球至底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

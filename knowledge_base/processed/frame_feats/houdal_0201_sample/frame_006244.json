@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006244.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌仅显示COOPER FLAGG（DAL #32）个人数据：PTS 18, FG 7-14, REB 6, AST 4；未显示双方总分与比赛时间；画面为CCTV5直播NBA常规赛独行侠—火箭，非回放帧"
+ },
+ "possession": "DAL",
+ "formation": "offense: low_post_set；defense: man — DAL球员持球于低位，HOU球员贴身卡位防守，形成低位单打前站位",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（Cooper Flagg），背对镜头持球于油漆区左侧，低头观察防守"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，站在弗拉格身后右侧，双手捂嘴专注观战，位置在高位肘区"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣黑人球员（背影，号码不可见），位于弗拉格正前方，身体对抗中"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣光头蓄须球员（疑似#11欧文或#7鲍威尔），侧身面向持球人，位于左低位肘区"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣浅棕发球员（疑似#2莱夫利），弯腰前倾，位于后场靠近边线处"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，但无接应球员到位|unknown",
+   "gravity_hint": "DAL_32吸走HOU_out_1与HOU_15部分注意力，但未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_out_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格低位持球面对HOU球员贴身防守，准备转身或强打，队友尚未拉开空间",
+  "alternatives": [
+   {
+    "option": "传球至弱侧空切者",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人处于油漆区且防守人紧贴，无明显掩护或外弹牵制，属典型低位单打起手",
+  "counterfactual": "若HOU_out_1提前协防，则可能触发double team并迫使出球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001861.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:22",
+  "shot_clock": 15,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示DAL 22 HOU 23，1st节1:22，shot clock 15；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#2持球推进至弧顶，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU控球侧形成2-3落位，DAL外线紧贴人盯人）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#2（杰伦·格林）在弧顶持球，面对DAL#13马绍尔防守，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔正面贴防HOU#2，双臂张开，重心低"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#15谢泼德在左翼45度空切后站定，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在右肘高位侧身卡位，面向内线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在罚球线内一步顺下，被DAL#2莱夫利与另一防守者夹击"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利从底角回撤至右翼，注视持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#25华盛顿）在左肘低位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_15左翼开阔，HOU_7被双人包夹致内线拥挤",
+   "gravity_hint": "HOU_7吸引两人防守形成引力点",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#2弧顶持球观察，HOU#7顺下遭双人夹击，形成1v1+弱侧空间机会",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人未呼叫挡拆且掩护者未主动上提，更倾向单打试探后分球",
+  "counterfactual": "若HOU#15提前外弹至底角，则HOU#2可直接三分出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

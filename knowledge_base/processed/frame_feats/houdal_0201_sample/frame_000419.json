@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000419.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:32",
+  "shot_clock": 24,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节 9:32，24 秒进攻时钟；回放横幅‘NBA常规赛 独行侠—火箭 直播’为直播标识，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#13马绍尔持球推进右翼，白队退防）",
+ "formation": "offense: transition_early；defense: man（双方快速落位，无明显阵型，独行侠快攻转换中）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（确认号码），右翼持球向前推进"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森（确认号码），右底角退防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（确认号码），高位无球切入"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（确认号码），篮下卡位防守"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（确认号码），弧顶向左翼移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（确认号码），左翼回追"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（背对镜头，疑似#25华盛顿），篮下顺下"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（倒地状态，疑似#10贾巴里·史密斯），刚完成协防倒地"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_17尚未完全到位；左翼HOU_1稍滞后",
+   "gravity_hint": "DAL_11在顶弧吸引注意但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_13持球右路快攻推进，HOU防线未完全落位，申京卡位、阿门回追，一人倒地协防失败",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "fast_break",
+    "probability": 0.8
+   }
+  ],
+  "why": "球权在DAL控卫推进中，无掩护发起迹象，防守方多人未归位，符合快攻转换特征",
+  "counterfactual": "若HOU_1提前补位右翼，则DAL_13将被迫回传或减速，转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

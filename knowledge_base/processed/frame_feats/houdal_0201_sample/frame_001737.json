@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001737.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节剩余1:57，进攻时间17秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（球员#31站立持球准备发球，HOU球员倒地未参与控球）",
+ "formation": "offense: transition_early；defense: man（独行侠刚完成防守，一人倒地，其余球员站位松散，尚未形成阵地）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（克莱伯），站立于中线附近，手持篮球，面向前场"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地护球/受伤",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见，头戴白头带，仰卧于油漆区中央，双手抱胸，疑似受伤"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "站立观察",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（黄鞋+白袜+红边紧身裤），仅见下半身，位于右侧三分线内，脚踩‘H’标志"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "elbow_high",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判黑灰上衣，站在倒地球员左侧，面向球场"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "left_corner",
+   "action": "场边站立",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰T恤少年持毛巾，位于左底角观众席前排，非球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU_out_1未积极协防；油漆区因倒地球员空出",
+   "gravity_hint": "DAL_31未吸引包夹，倒地球员未引发双人关注",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_31",
+   "DAL_out_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "独行侠#31在死球后持球准备发界外球，对方球员倒地未参与，比赛暂停状态",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_follow_up",
+    "probability": 0.1
+   }
+  ],
+  "why": "倒地球员无抢板动作、无争球迹象，裁判未鸣哨争球，符合死球重置特征",
+  "counterfactual": "若倒地球员立即起身抢球，则可能转为进攻篮板延续"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

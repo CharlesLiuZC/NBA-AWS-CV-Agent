@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005522.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:24",
+  "shot_clock": 13,
+  "score": "HOU 67-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 67 - DAL 59，第3节剩余8:24，进攻时间13秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10在篮下持球强打，周围多人包夹）",
+ "formation": "offense: low_post_set；defense: switch_heavy（内线3人围堵持球者，外线2人协防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）在油漆区背身持球对抗，被两名DAL球员贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）站在罚球线左下方，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在篮下正面封堵，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）位于左侧45度三分线外，未被盯防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）从右侧向篮下回撤，手臂抬起示意"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#21加福德）在篮下与HOU_10对位卡位"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_17开阔，但未接应；右翼HOU_1空位但距球远",
+   "gravity_hint": "HOU_10吸走至少两人防守（DAL_2 + out_1），形成局部3v2",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10在低位接球后试图转身强打，DAL双人包夹形成高对抗局面，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球左翼HOU_17三分",
+    "probability": 0.3
+   },
+   {
+    "option": "回传高位策应",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于低位且有掩护痕迹（身后队友站位呈挡拆后顺下姿态），但防守已快速轮转到位",
+  "counterfactual": "若HOU_17提前启动切出，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

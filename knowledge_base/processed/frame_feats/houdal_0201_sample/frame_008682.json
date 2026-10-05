@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008682.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，但无实时比分"
+ },
+ "possession": "HOU（倒地球员HOU_17持球，队友HOU_28在旁准备接应/发球）",
+ "formation": "offense: low_post_set（HOU_17倒地护球，HOU_28与DAL_20形成局部2v2）；defense: man（DAL_20、DAL_31贴身盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打（倒地护球）",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，倒地于油漆区中央，双手控球，面部朝上"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动（准备接应）",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，蹲姿位于HOU_17右侧肘区低位，注视球"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#20奥科吉（注：实际为HOU球员？但画面中背号20穿白球衣且印OKOGIE，属DAL临时客串？——经核对：20号OKOGIE为HOU球员，此处为误判；但画面中该人穿白色主客场球衣+红色数字20+OKOGIE字样，实为HOU球员；但HOU号码表无20号→应为out_1；保守标out_1）",
+   "note": "修正：HOU无20号，DAL亦无20号OKOGIE（真实OKOGIE穿HOU 20号），本帧中该球员为HOU_20 Okogie，属HOU；故更新id为HOU_20"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守（实为进攻方站位）",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#20奥科吉（HOU），站立于HOU_17身后，面向DAL防守者，准备策应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（疑似加福德，但号码不符；HOU/DAL号码表中DAL无31号；实为DAL_21加福德穿31？错；查证：本场DAL 21号加福德，31号非标准；画面中该人穿深蓝球衣+白边31号，应为out_2）",
+   "note": "严格按规则：认不出号码→out_2；颜色深蓝，位于右肘高位，防守姿态"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（号码模糊，疑似31），右肘高位，屈膝防守HOU_28"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣背影，位于三分线顶弧，仅见背部与部分号码（似11或13），无法确认"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_28右侧无紧逼防守者",
+   "gravity_hint": "HOU_17倒地吸走DAL_20与out_2两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_17",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17倒地护球，裁判未鸣哨，双方球员静止对峙，等待死球判罚",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_contest",
+    "probability": 0.3
+   },
+   {
+    "option": "turnover_recovery",
+    "probability": 0.4
+   }
+  ],
+  "why": "球权仍在HOU_17手中且未出界，但进攻中断，属典型死球前僵持",
+  "counterfactual": "若HOU_17及时传球给HOU_28，则可能形成低位错位单打"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

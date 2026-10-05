@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003738.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:19",
+  "shot_clock": 11,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:19，进攻时间 11 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅一致，非回放"
+ },
+ "possession": "HOU（白球衣1号持球于左翼推进）",
+ "formation": "offense: motion；defense: man（HOU 多人无球跑动牵制，DAL 全员一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森）持球于左翼三分线外，面向篮筐，防守者DAL_32稍退一步"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）贴身防守HOU_1，身体前倾"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号（伊森）从底角向罚球线延伸，无人紧逼",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）站位禁区中央，面向持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号（克里斯蒂）位于弧顶后撤，观察持球人动向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京）在罚球线高位为HOU_1做无球掩护姿态，背对篮筐"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）站右底角，面向内线，未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_17右肘低位开阔，HOU_28高位形成弱侧空间点",
+   "gravity_hint": "HOU_1持球吸引DAL_32+潜在协防，但当前无双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_1",
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在左翼持球观察，HOU_17向右肘空切，HOU_28做高位掩护，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "HOU_1突分至HOU_17接球中距离",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_1传HOU_28高位策应再分底角",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人节奏平稳、无紧迫倒计时压力，队友跑位清晰，属典型半场阵地战术展开阶段",
+  "counterfactual": "若DAL提前换防或收缩，HOU_17将失去空切路线，转为HOU_28低位要球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

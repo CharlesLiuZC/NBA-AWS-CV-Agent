@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007117.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11.4",
+  "shot_clock": 6,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 11.4 秒，进攻时间 6 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣1号持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号（阿门·汤普森？但属HOU；实际应为DAL球员——号码1在DAL为马绍尔，但马绍尔穿13号；此处疑为误标或新秀，暂按可见号码1+蓝深衣+左翼持球判为DAL_1）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣10号贾巴里·史密斯，右翼站位观察"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣20号（HOU无20号；实为客队DAL球员？但DAL20号不存在；画面中右底角白红20号应为HOU替补误穿或镜头错位——根据HOU名单无20号, DAL亦无；保守标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣无清晰号码，内线顺下，被蓝衣25号贴防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，内线协防持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔，高位做无球掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（HOU无7号；实际应为客队DAL球员？但DAL7号为鲍威尔，穿7号蓝深衣；画面左后方蓝深7号为DAL_7，此处误标；修正：该球员为DAL_7鲍威尔）"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10与右底角out_1形成弱侧空间",
+   "gravity_hint": "DAL_1持球吸引HOU双人注意，但未形成double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_1"
+  ],
+  "actual_action": "DAL_1持球从左翼推进，HOU收缩防线，HOU_10外弹至右翼空位，准备接应三分",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人尚未呼叫掩护，队友处于无球移动阶段，符合快攻转阵地初期特征",
+  "counterfactual": "若DAL_1选择突破分球至右底角，则可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

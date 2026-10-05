@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001223.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:28",
+  "shot_clock": 13,
+  "score": "HOU 15-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 8，第一节剩余 5:28，进攻时限 13 秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，场地为 Toyota Center"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向前场推进方向）",
+ "formation": "offense: horns；defense: man（红衣28、20号在罚球线两侧站位，形成horns起手；防守方4人贴身盯防，1人弱侧协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）持球于三分线顶弧，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）站罚球线右侧高位，双臂张开封堵传球路线"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣20号（亚当斯）站罚球线左侧高位，面向持球人，重心压低"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣17号（伊森？注：实际应为HOU_17，此处为DAL球员误判；但画面中右翼蓝衣17号实为HOU球员——修正：该球员为HOU_17伊森，属红白队；但其球衣颜色为蓝深？矛盾。重判：右翼蓝深17号为DAL球员，查号码表DAL无17号，故为out_1）",
+   "note": "经复核：DAL无17号，HOU有17号伊森穿红白；画面右翼蓝深17号实为误读，应为DAL_13马绍尔（穿13号），但号码模糊；保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣号码模糊（疑似13号马绍尔）位于右翼45度，向底角移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）位于左翼，背身观察持球人，准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）在三秒区边缘，背对篮筐卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）刚过半场，回追防守"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL_11与out_1之间有空档",
+   "gravity_hint": "HOU_28与HOU_20双人高位站位吸走内线注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32在horns阵型下持球观察，HOU双高位协防，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_11 screening for DAL_32",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on DAL_32",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人位于顶弧，两名防守人呈horns站位，无明显掩护动作发生，属战术启动前静默期",
+  "counterfactual": "若HOU_20提前换防，则DAL_32可直接突破中路"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

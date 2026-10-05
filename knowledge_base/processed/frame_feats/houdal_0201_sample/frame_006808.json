@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006808.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:06",
+  "shot_clock": 19,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间2:06、进攻时限19秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分；未见双方得分数字"
+ },
+ "possession": "HOU（红白球衣15号持球上篮，进攻方向朝篮筐）",
+ "formation": "offense: transition_early；defense: man（三名球员集中篮下，15号突破时16号与另一红白球衣协防护框）",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球上篮",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，背对镜头起跳上篮，右手持球接近篮筐"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，左臂上举封盖，位于15号右侧"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号码可见（疑似#28申京或#17伊森），右臂伸展干扰篮下"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "左侧部分可见深蓝球衣手臂，号码不可辨"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "画面左下角仅见深蓝球衣肩臂，无法识别号码"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，无红白/深蓝球员站位",
+   "gravity_hint": "HOU_15吸走两人防守（DAL_16 + HOU_out_1协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_15",
+   "DAL_16"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15接球后快速突入篮下，DAL_16正面封盖，HOU_out_1补位协防形成双人干扰",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者站位、无挡拆动作迹象，属快攻转换阶段直接攻筐",
+  "counterfactual": "若HOU_15选择分球右底角空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

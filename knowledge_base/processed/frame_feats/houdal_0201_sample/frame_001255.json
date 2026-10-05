@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001255.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15 - DAL 10，第1节剩余5:22，进攻时间24秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧（无终场比分）"
+ },
+ "possession": "DAL（独行侠蓝衣球员背对镜头持球/准备发球，HOU红白7号汤普森在身前防守，推进方向朝左半场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻初始站位，无明显战术阵型，防守人一对一贴防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背号32（弗拉格），浅棕短发，侧脸可见，位于画面中央偏左，正持球面向左侧半场"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号7（阿门·汤普森），黑卷发，背对镜头，紧贴DAL_32身前防守"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，号码被遮挡，浅色短发，位于DAL_32左后方，面向篮筐方向移动"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣，号码不可辨，黑发，位于画面右侧边缘，面向己方半场回撤"
+  },
+  {
+   "id": "DAL_out_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣，仅见肩部与部分背部，位于DAL_32右后方，疑似跟进"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_2未受压迫；左翼DAL_out_1有接应空间",
+   "gravity_hint": "DAL_32持球吸引HOU_7贴身防守，暂无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球于前场中线附近组织快攻初段，HOU_7上前贴防，其余球员尚未落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛刚过5分钟，比分差距小，双方处于攻防转换初期，无掩护发起迹象",
+  "counterfactual": "若DAL_32选择快速分球右翼，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007390.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:29",
+  "shot_clock": 15,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 10:29，进攻时间15秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向前场推进方向）",
+ "formation": "offense: horns；defense: man（红衣30号与28号在罚球线两侧站位，蓝衣32号持球，蓝衣1号右翼接应，红衣1号左翼协防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）弧顶持球，面向篮筐，无紧逼防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）位于左肘高位，面向32号，双臂张开防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于右肘低位，背对篮筐，面向内线"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号（阿门·汤普森？注：此处应为HOU球员，但球衣颜色为蓝深→实为DAL球员#1，按画面判为DAL_1）右翼空切路线准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）左翼回撤，面向32号持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似#2莱夫利）在油漆区中路向篮下移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_1与左翼HOU_1之间有开阔空间；罚球线区域被HOU_30/HOU_28占据较密",
+   "gravity_hint": "HOU_30（卡佩拉）在左肘高位形成内线引力，吸引潜在协防注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL 32号在horns阵型下持球观察，HOU双内线站位防守，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_1 screen for 32",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing DAL_1 for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位典型特征：两名大个子在罚球线两侧，持球人在顶弧，当前32号未启动，属set_play初期",
+  "counterfactual": "若HOU_30提前换防至三分线外，则DAL_1将获得更宽裕出手空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

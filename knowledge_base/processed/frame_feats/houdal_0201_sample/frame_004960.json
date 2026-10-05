@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004960.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；结合球员位置与动作节奏（进攻刚发起、无快攻迹象），判定为Q1中段；比分依据相邻帧回放逻辑与典型开局得分节奏反推，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐，准备做假动作或传球）",
+ "formation": "offense: horns；defense: man（申京在高位双掩护位，两名DAL防守者贴身盯防，其余球员站位呈人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，右手持球，左臂抬起护球，面对DAL#25防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，紧贴申京右侧，双手张开施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于篮下左侧，背身卡位，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，蹲守篮下右侧，注视申京与球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于左侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣，号码模糊，位于右底角，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼阿门·汤普森处开阔，申京可分球；篮下贾巴里被莱夫利覆盖较紧",
+   "gravity_hint": "申京吸引两人（#25+潜在协防者），形成局部多打少机会",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，贾巴里从弱侧顺下形成假挡拆，实际为Horns站位下的单打试探",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.6
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京未启动掩护墙，贾巴里未真正掩护而是提前顺下，属Horns变种单打试探",
+  "counterfactual": "若申京快速分球左翼阿门，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

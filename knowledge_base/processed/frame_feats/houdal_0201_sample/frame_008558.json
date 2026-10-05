@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008558.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:36",
+  "shot_clock": 8,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101 - DAL 93，第4节剩余4:36，进攻时间8秒；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标题，非实时比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于弧顶偏左，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队双内线站高位形成horns落位，蓝队四人贴身盯防，一人协防护框",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色主调+红色数字），位于三分线外弧顶偏左，双手持球，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，白色球衣红色7号），位于左肘高位，面向篮筐侧身移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（深蓝主调+白色32号），左肘高位紧贴HOU_7，手臂张开干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利（深蓝+白色2号），位于罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿（深蓝+白色25号），右翼45度退至三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（白色+红色10号），左底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（深蓝+白色13号），后场中线附近回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10与右翼DAL_25之间有开阔空间；HOU_7在肘区被紧贴但弱侧空档明显",
+   "gravity_hint": "HOU_28持球吸引DAL_2与DAL_32双人注意力，形成局部引力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以horns阵型发起半场进攻，申京持球于顶弧，杜兰特左肘牵制，贾巴里·史密斯埋伏左底角，独行侠执行人盯人防守，尚未形成夹击",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（申京与左肘HOU_7掩护配合）",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation（申京单打左路突破）",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU双高位站位符合horns结构，持球人未启动挡拆动作，防守未换防或包夹，属标准半场set play起始阶段",
+  "counterfactual": "若HOU_7向内切而非外弹，则可能触发挡拆顺下，迫使DAL_2收缩，释放底角空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

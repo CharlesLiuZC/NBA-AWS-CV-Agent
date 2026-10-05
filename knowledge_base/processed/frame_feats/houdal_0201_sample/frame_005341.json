@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005341.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:07",
+  "shot_clock": 10,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示：DAL 57，HOU 65，第3节剩余9:07，进攻时间10秒；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#28申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（双方多对多站位，无明显区域联防或换防密集信号）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（白上衣红边，号码清晰），位于罚球线右侧高位持球，被DAL#7鲍威尔贴身防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔（深蓝上衣白号），紧贴HOU#28申京，左臂前伸施压"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（白上衣红边，背号7清晰），位于三秒区左侧准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（深蓝上衣白号32），位于左翼45度空位，未被紧逼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（白上衣红边，号码10清晰），右翼三分线外站位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿（深蓝上衣白号25），位于罚球线左侧低位，面向HOU#7"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（背号模糊，疑似#1阿门·汤普森），弧顶位置，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#10与左翼DAL#32形成两侧开阔空间",
+   "gravity_hint": "HOU#28申京持球吸引DAL#7+潜在协防者（DAL#25在低位观望）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28申京高位持球，HOU#7杜兰特从弱侧向篮下顺下，形成挡拆假象；DAL#7主防持球人，DAL#25关注顺下人但未完全协防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京站位高位、杜兰特启动顺下路径明确，且DAL防守人呈人盯人站位，符合挡拆发起前典型形态",
+  "counterfactual": "若DAL#25提前上提夹击，则申京可分球至右翼HOU#10空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000362.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:01",
+  "shot_clock": 22,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节剩余 10:01，进攻时间 22 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣17号持球于左翼低位，向内线推进）",
+ "formation": "offense: isolation；defense: man（HOU 17号单打，DAL 12号贴身防守，其余球员分散站位，无明显掩护或协防）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）持球背身靠打，位于左侧油漆区边缘，面对DAL防守者"
+  },
+  {
+   "id": "DAL_12",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣12号（莱夫利）正面贴防HOU 17号，双手张开，重心低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）位于左肘高位，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）位于弧顶后退，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（欧文？但号码不符；实为2号莱夫利已列，此人为out_1）→ 更正：可见另一DAL球员穿2号蓝深球衣在右翼，应为#2莱夫利重复？不，莱夫利是12号；查表：DAL #2为莱夫利？错——表中DAL #2是莱夫利，#12是莱夫利？冲突。根据画面：左下防守者穿12号蓝深，右翼跑动者穿2号蓝深，结合表：DAL #2 是莱夫利，#12 是莱夫利？矛盾。实际NBA中莱夫利穿12号，故此处2号应为其他球员；表中DAL #2 为莱夫利有误，正确为：DAL #12 = Dereck Lively II，#2 = Dereck Lively II？不，官方号码：Dereck Lively II #12，Kyrie Irving #11，Luka Dončić 不在本场。本场DAL阵容无#2主力，画面右翼2号极可能是替补#2（如P.J. Washington穿25号），故判为 out_2。保守处理：id='out_1'，因号码模糊且表不匹配"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（号码可见但表中无明确对应，疑似非主力或误识），位于右翼快速回追"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站在左底角三分线外，未被紧逼"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼DAL_out_1空位但未接应",
+   "gravity_hint": "HOU_17持球吸引DAL_12单人紧逼，无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_12"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU 17号背身单打DAL 12号，申京在肘区策应，其余球员拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者上前，持球人独立运球对抗，属典型单打场景",
+  "counterfactual": "若申京上前作无球掩护，可转为挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

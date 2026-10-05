@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002064.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无实时记分牌比分；横幅显示‘NBA常规赛 独行侠—火箭 直播’，但未提供当前比分；底部数据条为球员个人统计（BRANDON WILLIAMS 10号，6分钟12分5-7投），非全场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation；defense: man — 布兰登·威廉姆斯持球于弧顶偏右位置单打，身后无明显掩护，防守者（HOU_7）站位中距离盯防，未形成协防或换防结构",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠深蓝球衣#10布兰登·威廉姆斯，白头带，双手持球于胸前，口型张开似呼喊，位于三分线内一步弧顶区域"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "火箭红白球衣#7凯文·杜兰特，短胡须，站立于威廉姆斯右侧约1.5米处，双臂微张，目视持球人，防守姿态专注"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠深蓝球衣（号码不可辨），位于画面右侧翼侧，背对镜头，身体前倾似准备切入"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "火箭红白球衣（号码不可辨），左侧翼模糊可见，面向篮筐方向后退"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "独行侠深蓝球衣（号码不可辨），高位肘区背身站位，手臂展开"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，无协防球员",
+   "gravity_hint": "DAL_10吸引HOU_7单人盯防，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_10",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "布兰登·威廉姆斯在弧顶持球面对杜兰特单打，尚未启动突破或出手，处于决策阶段",
+  "alternatives": [
+   {
+    "option": "传球右翼空位队友",
+    "probability": 0.4
+   },
+   {
+    "option": "运一步后急停跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于开阔空间且防守者未协防，符合单打战术触发条件",
+  "counterfactual": "若HOU_7提前绕前或协防，则可能被迫传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000710.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-5 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 5 - HOU 4，第1节 8:15，24秒进攻时限；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛帧"
+ },
+ "possession": "DAL（蓝白球衣球员背对镜头持球/准备发球，面向前场，HOU球员贴身防守）",
+ "formation": "offense: transition_early；defense: man（双方球员密集站位，无明显阵型，属转换初期人盯人）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球准备推进",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），背对镜头，辫子发型，位于弧顶偏左，正低头与HOU球员对抗"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "贴身防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京），浅棕短发，侧脸可见，张嘴呼气，紧贴DAL_32左侧"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，黑短发，仅后脑与肩部可见，位于DAL_32右后方肘区"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣，黑卷发，仅头顶与肩背可见，位于画面前景中央偏下，疑似内线站位"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "右侧手臂裸露、肤色较深，穿白色袖套，仅右臂与部分躯干可见，非HOU/DAL标准配色，暂归unknown"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼与底角开阔，无明显空间点",
+   "gravity_hint": "DAL_32吸引HOU_28单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在弧顶持球被HOU_28紧逼，尚未发起进攻，处于转换启动阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位，队友尚未落位，属转换早期持球观察阶段",
+  "counterfactual": "若HOU内线提前协防，则可能触发挡拆或分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

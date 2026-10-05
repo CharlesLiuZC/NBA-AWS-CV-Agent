@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005583.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:54",
+  "shot_clock": 24,
+  "score": "HOU 71-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 71，DAL 62，第三节剩余7:54，进攻时间24秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣25号持球于右侧肘区，面向篮筐，队友在左翼与底角接应，推进方向朝左半场）",
+ "formation": "offense: horns（25号在罚球线附近持球，11号在左翼、21号在右底角形成Horns站位）；defense: man（HOU 1号贴防25号，28号在油漆区协防，其余人一对一）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，清晰可见，位于右侧高位肘区持球，面对HOU 1号防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，紧贴DAL 25号，右手干扰持球手"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于左翼三分线外，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，站在右底角三分线外，未被紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区中央，背对镜头，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于弧顶偏左，面向己方半场，刚完成回防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），位于后场左侧边线附近奔跑，疑似快下未参与当前攻防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL 21号开阔，左翼DAL 11号有空当",
+   "gravity_hint": "DAL 25号持球吸引HOU 1号紧逼+申京协防，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11",
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 25号在Horns站位下持球观察，HOU 1号贴身防守，申京内线协防，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL 2 and DAL 25",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for DAL 25",
+    "probability": 0.4
+   }
+  ],
+  "why": "25号持球于高位，2号已落位弧顶，但尚未做掩护动作；当前为阵地战初期，无明显挡拆启动迹象",
+  "counterfactual": "若申京提前收缩，则DAL 11号左翼三分将更开阔"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

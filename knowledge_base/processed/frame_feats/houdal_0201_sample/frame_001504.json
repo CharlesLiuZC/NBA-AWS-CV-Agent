@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001504.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:48",
+  "shot_clock": 13,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 18 - HOU 17，第1节剩余3:48，进攻时限13秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣20号持球于罚球线附近，面向篮筐，准备出手或分球）",
+ "formation": "offense: horns；defense: man；白队20号在高位持球，00号与10号分列两侧肘区，21号蓝队球员在弱侧底角协防，红队15号在左翼无球跑动",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（谢泼德），高位持球，面对蓝队00号贴身防守"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），正面紧贴HOU_20，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左肘低位站位，观察持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德），右翼回撤至三分线内，未参与当前对位"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德？但20号已占位，疑为#15伊森或误认；按可见号码暂标HOU_15），左翼三分线外移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），篮下卡位，背对镜头，手臂举起"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见，右底角后场位置，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔（HOU_15与DAL_21之间有空档）|unknown",
+   "gravity_hint": "HOU_20吸走DAL_00+潜在协防者（DAL_32已在篮下）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20在高位持球面对单防，队友落位Horns阵型，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "HOU_20突分至左翼HOU_15",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_20中距离跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间尚余13秒，阵型完整，无快攻迹象，属半场战术执行初期",
+  "counterfactual": "若DAL_21提前换防至HOU_20，则HOU_10可顺下形成错位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

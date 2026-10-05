@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006439.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第三节剩余 3:35，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#15 持球于右侧三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU 在前场双高位站位（#15持球，#30在罚球线附近），DAL 四人落位防守，一人退防底线",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #15（谢泼德）持球于右侧翼，面对防守者，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #31（克莱伯）站罚球线右侧高位，手臂张开防突破路线"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #30（Cissé）位于三秒区左侧，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉）站罚球线左下角，背身对篮筐，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）位于左侧45度，向底角移动中"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #16（考德威尔-马丁）站在弧顶，双手举高防传球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似 #10 或 #17）站右底角，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU 有双侧外弹点",
+   "gravity_hint": "HOU_15 持球吸引 DAL_31 与 DAL_30 注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_30",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_15"
+  ],
+  "actual_action": "HOU_15 在 horn 位持球观察，HOU_30 卡位，DAL 防守人保持人盯人站位，尚未触发掩护或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right corner for three",
+    "probability": 0.35
+   }
+  ],
+  "why": "HOU_30 位置符合高位掩护起手位，但尚未移动；持球人视野开阔，优先选择传导",
+  "counterfactual": "若 DAL 提前换防，则 HOU_15 可直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

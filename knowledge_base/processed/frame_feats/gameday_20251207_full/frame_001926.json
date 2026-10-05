@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001926.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "33.8",
+  "shot_clock": 24,
+  "score": "HOU 45-43 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 45（红底白字）、DAL 43（黑底白字），右下角小字显示当前为第2节（2nd）；回放横幅含其他场次比分（Thunder 103.5 / Rockets 107.3 / Pistons 108.6）属无关信息，已忽略"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early; defense: switch_heavy —— 独行侠持球快速推进，火箭多人退防形成换防密集阵型",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，持球于罚球线内一步，被两名红衣球员包夹"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，正面封堵持球人，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准号码表，疑似误标；实际应为#1阿门·汤普森或#17伊森，但画面中可见红衣20号，置信低→out_1替代）——红衣20号在左肘低位补位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于右侧45度三分线外，空位等待"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于弧顶后撤步退防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左侧翼向底角移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角三分线外站位，未被盯防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7与右翼DAL_13形成双空间点，油漆区拥挤",
+   "gravity_hint": "DAL_32持球吸引两人包夹（HOU_30 + HOU_20）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球突破遭遇HOU_30+HOU_20双人夹击，尚未完成挡拆顺下或分球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.4
+   },
+   {
+    "option": "fast_break",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于罚球线内、队友尚未落位成形，且有明显掩护者（HOU_20位置疑似刚做完掩护）",
+  "counterfactual": "若HOU_20未及时轮转，则DAL_32可直杀篮下或分右翼DAL_13空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004067.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:42",
+  "shot_clock": 11,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 44，第二节剩余 2:42，进攻时间 11 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员在右侧低位持球，面向篮筐，队友向弧顶与左翼移动）",
+ "formation": "offense: low_post_set；defense: man（HOU 21号低位背身，DAL 2号贴防，其余球员一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#21（申京？但号码不符；实际应为HOU #21非标准 roster，疑为误标；按画面：红白球衣背号21，深色短裤，低位背身持球）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），贴身防守HOU 21号，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无7号；实为HOU #7非标准 roster；画面中红白7号位于罚球线延伸处，面向持球人）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站在三分线外弧顶，观察局势"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），位于左翼三分线附近，准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），右翼侧身面向内线，准备补防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号可见球员，位于后场左侧边线，刚完成回防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员，位于左肘低位，背对镜头，疑似#13马绍尔"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与弧顶HOU_7形成双空间点，右侧底角空旷",
+   "gravity_hint": "HOU_21低位持球吸走DAL_2紧贴+DAL_25轮转倾向，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_21",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_21"
+  ],
+  "actual_action": "HOU #21低位背身要球后转身试探步，DAL #2贴身干扰，HOU #10外弹等待传球机会",
+  "alternatives": [
+   {
+    "option": "HOU_21直接强打转身勾手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_21回传弧顶HOU_7发起二次传导",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间尚余11秒，低位已形成1v1优势窗口，但防守未失位，故选择试探而非强攻",
+  "counterfactual": "若DAL提前包夹，则HOU_10将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

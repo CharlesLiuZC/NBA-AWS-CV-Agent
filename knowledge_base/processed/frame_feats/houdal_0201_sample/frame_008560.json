@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008560.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:35",
+  "shot_clock": "unknown",
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101 - DAL 93，第4节剩余4:35；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号持球推进至弧顶）",
+ "formation": "offense: horns；defense: man（HOU 28号在弧顶持球，28与17形成高位双人站位，DAL 30号贴身防守28号，其余球员一对一布防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣28号申京持球于弧顶，面对DAL 30号紧逼防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣30号（疑似加福德）贴身防守HOU 28号，双手张开施压"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森位于右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森站高位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣3号（疑似马绍尔）位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（号码可见）位于左翼三分线外，空位待命"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣28号（非标准号码，疑似误标；实际为DAL 13号马绍尔？但号码模糊→out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 17与左翼HOU 7形成两侧开阔空间",
+   "gravity_hint": "HOU 28持球吸引DAL 30+潜在协防，但当前仅单人紧逼",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号在弧顶持球组织horns阵型，1号与7号分居两侧高位/翼侧，等待突破或传导",
+  "alternatives": [
+   {
+    "option": "isolation_on_28",
+    "probability": 0.4
+   },
+   {
+    "option": "quick_handoff_to_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶双高位站位+两侧拉开是典型horns战术起手式，非快攻或单打初始态",
+  "counterfactual": "若DAL采用2-3联防，则HOU 7号将成强侧空切点"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

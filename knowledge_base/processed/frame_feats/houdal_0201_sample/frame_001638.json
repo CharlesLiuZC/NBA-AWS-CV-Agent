@@ -1,0 +1,146 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001638.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:41",
+  "shot_clock": 9,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示 HOU 21 - DAL 20，第1节 2:41，进攻时间9秒；顶部CCTV横幅为直播标识，非终场比分"
+ },
+ "possession": "HOU（#20持球于左底角准备发球，推进方向朝右半场）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显阵型，HOU刚完成防守转换发起快攻）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（谢泼德），左底角持球，面向球场中央，准备传球或推进"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），站在罚球线内一步，面向HOU_20，双臂张开防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右肘高位接应位，面向篮筐，准备切入"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），左肘低位，背身顶防HOU内线球员"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），在篮下被DAL_2与DAL_11包夹，举手要球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），从右侧协防申京，手臂前伸干扰"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼回追，未完全落位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），后场左侧回撤，背对镜头"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），弧顶移动中，面向左侧"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_7与HOU_15可外弹接应",
+   "gravity_hint": "HOU_28（申京）在篮下吸引DAL_2与DAL_11双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "HOU_28",
+   "DAL_11"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_20左底角持球发起转换进攻，申京顺下吸引双人包夹，杜兰特高位策应，尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "HOU_20直接长传右翼HOU_15三分空位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_20突分给申京强打",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京低位站位+欧文协防表明防守重心在内线，外线空间打开但持球人未及时转移",
+  "counterfactual": "若HOU_200.5秒内不传球，将陷入24秒压力，被迫仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

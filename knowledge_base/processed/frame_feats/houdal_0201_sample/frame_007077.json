@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007077.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "31.4",
+  "shot_clock": 9,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 31.4 秒，进攻时间 9 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#28申京空中持球准备出手，进攻方向朝篮筐）",
+ "formation": "offense: motion；defense: man，多名防守人贴身盯防，申京在罚球线附近接球后跳起投篮，队友分散站位拉空间",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京腾空持球投篮，位于油漆区中央"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉站在右侧高位肘区，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯在左侧45度三分线外站位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔在篮下伸手干扰申京投篮"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为独行侠#31？但号码表无此号，疑为误标；画面中该球员穿蓝深31号，应为out_1）→修正为 out_1：蓝深31号球员在己方半场左底角退防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利在左侧低位卡位，背对镜头"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码表无#20，疑为#1阿门·汤普森误标或新援；画面可见红白20号）→ out_2：红白20号球员在右侧翼位举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_10与out_2形成牵制点",
+   "gravity_hint": "HOU_28申京吸引DAL_13与另一蓝衣球员包夹意图",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线附近接球后急停跳投，马绍尔上前封盖形成紧逼对抗",
+  "alternatives": [
+   {
+    "option": "传球给左翼HOU_10三分出手",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传顺下至篮下",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京处于强侧高位，防守人未协防到位前选择个人终结，属典型单打决策",
+  "counterfactual": "若申京提前分球至左翼HOU_10，可能获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008160.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:49",
+  "shot_clock": 24,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 85，第4节 6:49，24秒进攻时间；回放横幅标注‘NBA常规赛 独行侠—火箭’，但当前比分以记分牌为准"
+ },
+ "possession": "HOU（白球衣球员#1阿门·汤普森在左侧高位持球，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man；火箭在前场组织半场阵地，双侧高位站位，独行侠四人落位防守，一人退防补位",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，左肘高位持球，面向右翼，无明显贴防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#28申京，站在罚球线内偏左，背身面对篮筐，疑似准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘高位盯防HOU_1，身体前倾施压"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于三分线顶弧，面向持球人，双手张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右翼45度空切至三分线外，无人紧贴"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，左底角蹲守，视线朝向油漆区"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号球员（疑似#17伊森），后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，左底角DAL_2空位但非进攻端焦点",
+   "gravity_hint": "HOU_1持球吸引DAL_32与潜在协防者注意，形成局部2v1倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在左肘高位持球观察，HOU_10从右翼空切外弹，形成弱侧三分机会；DAL采用人盯人，未换防或夹击",
+  "alternatives": [
+   {
+    "option": "HOU_1突分给HOU_28顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1直接干拔中距离",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_10外弹路线清晰且防守人滞后，符合horns战术中弱侧射手牵制逻辑",
+  "counterfactual": "若DAL_2提前轮转封堵右翼，则HOU_10空间消失，进攻可能停滞"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

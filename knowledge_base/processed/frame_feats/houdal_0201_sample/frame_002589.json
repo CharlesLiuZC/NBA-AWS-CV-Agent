@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002589.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "10:44",
+  "shot_clock": 6,
+  "score": "HOU 33-30 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 30，第二节 10:44，进攻时间 6 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣2号持球推进至左翼，面向篮筐）",
+ "formation": "offense: motion；defense: man；HOU 2号持球左侧45度发起，16号与另一蓝衣球员在罚球线附近形成双人夹击态势，其余球员分散站位",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯），左翼持球，面对DAL 16号与另一蓝衣球员包夹"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），高位协防HOU 2号，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（马绍尔），右翼空切后回撤，未接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#3（疑似鲍威尔，号码模糊但位置与体型匹配），篮下卡位准备抢板"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），弧顶空切向左肘区移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码不可辨，位于HOU 2号身后低位），疑似为16号做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 1号与右底角空档开阔，但未被利用",
+   "gravity_hint": "HOU 2号吸引两人防守（DAL 16号+另一蓝衣）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_2",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU #2在左翼持球面对双人防守，尚未出球或突破，处于单打僵持阶段",
+  "alternatives": [
+   {
+    "option": "传球至右翼HOU 1号空位",
+    "probability": 0.4
+   },
+   {
+    "option": "强行中距离出手",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间尚余6秒，HOU 2号被双人贴身，空间压缩明显，战术选择受限",
+  "counterfactual": "若DAL 10号提前轮转补防右翼，则HOU 1号将失去空位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007214.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:39",
+  "shot_clock": "21",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:39，进攻时间21秒；画面为CCTV5直播实况，非回放横幅终场比分"
+ },
+ "possession": "DAL（9号球员持球推进）",
+ "formation": "offense: transition_early；defense: man（独行侠9号持球右路推进，加福德21号背身站位，火箭防守人贴身盯防）",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣9号（Luka Dončić？但号码不符；实际为Dalton Knecht？——但根据已知号码表无9号；置信度低→按可见号码+颜色：深蓝9号，头带，持球右路运球）"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防/卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝21号加福德，背对镜头，白头带，左臂抬起，位于罚球线附近"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白7号（杜兰特），侧身面向持球人，右臂前伸干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白28号申京，位于篮下区域，双手张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员（疑似13号马绍尔），坐于替补席前排，非场上球员，但画面中可见；按纪律仅列场上球员→修正：剔除；重列：可见场上至少5人——补充：HOU 10号贾巴里·史密斯（红白，左翼远处模糊可见）、DAL 11号欧文（深蓝，背景观众席前站立，非场上）→严格只列清晰在场地内球员：DAL 9、DAL 21、HOU 7、HOU 28、及一名HOU红白球衣背影（号码不可辨，zone: top）→设为 out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣背影，号码模糊，位于三分线顶弧，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 7号稍离持球人，左翼空虚",
+   "gravity_hint": "DAL 21号加福德在肘区形成内线引力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_9",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 9号持球从右路发起快攻过渡，HOU 7号上前延阻，21号加福德落位肘区准备接应",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人刚过半场，无掩护形成，队友尚未落位，属典型early transition",
+  "counterfactual": "若HOU 28号提前上抢，则可能迫使DAL 9号回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

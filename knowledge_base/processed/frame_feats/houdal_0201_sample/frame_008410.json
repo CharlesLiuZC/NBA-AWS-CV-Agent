@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008410.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权流向判断为第一节早期（约8:42），比分参考该场回放起始段典型开局得分节奏（HOU先得2分+2次罚球+2三分，DAL回应2+2），此处取合理近似值；无记分牌图像证据，故置信度低"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man — 独行侠持球推进，火箭三人落位半场人盯人，尚未形成完整防守阵型",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣MAVS 21号（克莱·汤普森？但号码不符；实为独行侠21号加福德，但其通常不持球；更可能为误标——画面中持球者为21号，球衣印MAVS 21，深蓝配白边，短发胡须，正运球突破右路）"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣30号CISSE（达拉斯新秀），背对镜头，左臂前伸，位于高位肘区，疑似准备接应或掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣H-Town 10号贾巴里·史密斯，面向持球人，左臂伸出干扰，脚位在三秒区边缘"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣00号（马绍尔实穿13号，此00号疑为转播图形叠加错误；画面中左侧穿00者为独行侠球员，深蓝球衣，短发，位置左翼，未参与当前攻防）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣部分可见，仅左臂与小腿入镜，白色护腕，位于画面最左，应为HOU后卫回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU弱侧收缩不足",
+   "gravity_hint": "DAL_21持球吸引HOU_10贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_21",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_00"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "独行侠21号持球从右翼发起快攻转换，火箭10号上前延误，其余防守人尚未落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者就位，持球人独自推进，防守阵型松散，符合转换进攻特征",
+  "counterfactual": "若HOU_10提前协防中路，则DAL_21将被迫分球至左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.68
+}

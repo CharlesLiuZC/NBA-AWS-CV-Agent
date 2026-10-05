@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010124.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "54:20",
+  "shot_clock": 20,
+  "score": "HOU 107-100 DAL",
+  "source": "vlm_read",
+  "note": "记分牌右下角显示红队107、蓝队100，比赛剩余54秒20（倒计时格式），回放横幅‘独行侠—火箭’为赛事标识，非实时比分"
+ },
+ "possession": "DAL（蓝衣球员持球突破上篮）",
+ "formation": "offense: transition_early；defense: switch_heavy（两名红衣球员起跳协防封盖，蓝衣持球者被包夹）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格持球腾空上篮，位于篮筐正下方"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森高举右手封盖，垂直起跳于篮筐左侧"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信：红白+7号+高大体型）右侧起跳干扰，脚离地"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（背对镜头，短发）位于罚球线延伸区后撤"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣模糊球员（左翼侧身冲刺）因运动模糊仅见轮廓"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，但进攻未利用；篮下拥挤",
+   "gravity_hint": "HOU_1与HOU_7双人协防吸走全部注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "actual_action": "DAL_32快攻中接应后突入篮下强起，遭HOU_1与HOU_7双人封盖干扰",
+  "alternatives": [
+   {
+    "option": "pass_out_to_wing_for_three",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球者已深入三秒区且无后续传球视野，选择强行终结是唯一合理选项",
+  "counterfactual": "若HOU_7延迟起跳，则DAL_32可完成上篮或造犯规"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

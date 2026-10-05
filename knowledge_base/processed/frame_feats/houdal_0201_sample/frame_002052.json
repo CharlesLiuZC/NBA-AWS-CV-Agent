@@ -1,0 +1,101 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002052.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "37.0",
+  "shot_clock": 24,
+  "score": "HOU 28-27 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 28 vs DAL 27，1st 节剩余 37.0 秒，进攻时间 24 秒；回放横幅标注‘独行侠—火箭’但非终场比分"
+ },
+ "possession": "DAL（球员身着 DAL 球衣、抬头望篮筐方向，无球在手；HOU 持球方未入镜，但记分牌显示 DAL 刚得分，结合比赛逻辑推为 DAL 刚完成进攻，当前应为 DAL 退防/发球阶段；更稳妥判为 unknown）",
+ "formation": "offense: transition_early（球员刚结束投篮动作或抢板后抬头观察，背景观众模糊动态，无明确落位）；defense: unknown",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 深蓝球衣 #10（杰登·哈迪），白头带，右腕绷带，位于弧顶偏左，抬头望向篮筐方向，双臂微张"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU 红白球衣部分可见，左翼边缘仅肩臂，号码不可辨"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL 深蓝球衣右翼背影，仅见肩部与手臂，号码不可辨"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU 红白球衣下沿可见于画面左下角，疑似内线球员站位"
+  },
+  {
+   "id": "out_4",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL 深蓝球衣肘区侧影，仅见躯干轮廓，号码不可辨"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "top 区域开阔，DAL_10 无紧逼防守",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10"
+  ],
+  "space_creator": [
+   "DAL_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL #10 在快攻结束或篮板后抬头观察场上局势，尚未接球，处于转换进攻初始阶段",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示刚过半节且比分胶着，球员姿态非死球站位，更符合转换节奏",
+  "counterfactual": "若球已在HOU控卫手中，则为set_play准备阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

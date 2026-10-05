@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006408.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，shot clock 14（篮下球员动作与防守站位符合进攻启动初期）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on paint — DAL #32 at high post, HOU #28 and #20 in front of him, DAL #13 near elbow, DAL ball-handler (out_1, dark jersey, low) driving baseline under pressure",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯？），左翼张开双臂防守姿态，面向篮筐，未持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），高位肘区背身微侧，双臂张开，盯防HOU #28"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），油漆区内正对DAL #32，屈膝低位防守姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右肘低位回撤，注视持球人方向"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球突破",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，疑似#0或#7），低重心运球向右底角突破，被HOU #28伸手干扰"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_20左翼开阔，但未切入；右底角被压缩",
+   "gravity_hint": "DAL_32高位吸引HOU_28贴身，形成局部2v1牵制",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "out_1"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL持球人（out_1）从右路突破，DAL_32高位掩护后顺下意图被HOU_28提前识破并协防封堵路线",
+  "alternatives": [
+   {
+    "option": "isolation on out_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_32站位与身体朝向符合掩护起手姿势，持球人突破路径与掩护轴线一致，HOU双人收缩验证挡拆响应",
+  "counterfactual": "若HOU_20及时内收协防，DAL_32可接回传空切上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

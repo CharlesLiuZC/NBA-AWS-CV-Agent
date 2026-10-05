@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010023.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:57",
+  "shot_clock": 24,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 62，HOU 69，第3节剩余7:57，进攻时间24秒；回放横幅显示史密斯数据（非当前比分）"
+ },
+ "possession": "HOU（白球衣10号贾巴里·史密斯持球于右侧肘区，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man（HOU 10号在右肘高位持球，28号申京在左翼外弹，7号杜兰特在左底角，25号华盛顿贴身防守10号；DAL 2号莱夫利与0号克里斯蒂协防内线，形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右肘高位持球，面对DAL 25号P.J.华盛顿贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左翼三分线外站位，无球跑动后接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角站位，观察持球人动向"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿，紧贴HOU 10号，右手干扰持球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于罚球线内一步，准备协防突破"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼侧身站位，兼顾申京与篮下"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，弧顶位置，刚完成回防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼申京（28号）与左底角杜兰特（7号）形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU 10号贾巴里·史密斯吸引DAL 25号+潜在协防，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU 10号在右肘高位持球面对单防，申京外弹、杜兰特落底角，形成Horns站位下的中距离试探或分球选择",
+  "alternatives": [
+   {
+    "option": "10号突分至28号三分",
+    "probability": 0.4
+   },
+   {
+    "option": "10号假投真传给7号切入",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型下持球人处于高威胁区，防守者贴身但未协防，进攻方有外线空间点支撑",
+  "counterfactual": "若DAL 2号提前换防至10号，则10号将更易出球至空位28号"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

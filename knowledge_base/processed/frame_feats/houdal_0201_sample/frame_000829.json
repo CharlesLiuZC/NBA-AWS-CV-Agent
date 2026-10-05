@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000829.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:51",
+  "shot_clock": 24,
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 DAL 6 - HOU 4，第1节 7:51，24秒进攻时钟；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左翼持球球员身着DAL蓝深球衣，运球推进）",
+ "formation": "offense: transition_early；defense: man（双方快速回防/推进，无明显阵型落位，防守人一对一盯防）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深25号P.J.华盛顿，高位肘区面向篮筐移动"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深7号鲍威尔，右翼向后退防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白红28号申京，站在三秒区边缘准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红1号阿门·汤普森，左翼侧身盯防持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球员（非25/7号），白色短裤+蓝深上衣，1号位持球于弧顶偏左，号码模糊不可辨"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU白红球员（非1/28号），背对镜头向己方半场奔跑，号码不可见"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU收缩内线留出外线空间",
+   "gravity_hint": "HOU_28在油漆区形成内线引力，吸引潜在协防",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL持球人从后场推进至前场弧顶，HOU双人退防形成半场人盯人，进攻尚未落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过中线，无掩护者就位，队友仍在跑动中，属快攻转半场过渡阶段",
+  "counterfactual": "若持球人提前分球右翼DAL_7，则可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

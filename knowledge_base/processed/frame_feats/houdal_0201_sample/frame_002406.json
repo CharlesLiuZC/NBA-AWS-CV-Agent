@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002406.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第一节剩余 10.5 秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（白队球员#1阿门·汤普森在右翼持球，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man；双方在罚球线附近形成对称站位，HOU双人高位掩护阵型初现，DAL外线紧贴防突破",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼持球，面向篮筐，左脚前倾准备启动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区站位，面向持球人，手部张开要球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，低位背身卡DAL#32弗拉格，位置靠近篮下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，被HOU#10卡位，双手张开防内线接球"
+  },
+  {
+   "id": "DAL_6",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#6（实为#13马绍尔误标？但画面中该球员穿6号深蓝球衣，疑似转播错误；按可见号码记为DAL_6），左肘低位观察持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼45度移动，远离球侧"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，刚从后场回防至三分线外，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1开阔，左翼DAL#0空位但远离球；高位HOU#7有接球空间",
+   "gravity_hint": "HOU#10在篮下吸引DAL#32贴身，形成局部2v2牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU执行高位Horns战术：#1持球右翼，#7与#10分别在双肘形成掩护/策应点，DAL采用人盯人应对",
+  "alternatives": [
+   {
+    "option": "isolation_on_HOU_1",
+    "probability": 0.3
+   },
+   {
+    "option": "pick_and_roll_HOU1-HOU10",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未突入、未传球，阵型静态对峙，符合Horns初始站位特征",
+  "counterfactual": "若HOU#7外弹接球，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

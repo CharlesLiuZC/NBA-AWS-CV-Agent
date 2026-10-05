@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006319.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:04",
+  "shot_clock": 16,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余4:04，进攻时间16秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（白球衣#7持球于左翼高位，面向中路推进）",
+ "formation": "offense: horns；defense: man；独行侠在前场左侧发起horns站位，两名内线球员（#25、#2）在罚球线两侧，#7持球；火箭采用人盯人防守，#28申京在篮下护框，#10贾巴里·史密斯对位#25，#1阿门·汤普森贴防#7",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），左翼高位持球，面对火箭#1阿门·汤普森紧逼防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左翼紧贴DAL#7，双手张开施压"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），罚球线左肘区站位，未被贴身"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），对位DAL#25，侧身卡位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），篮下站位，面向弧顶，准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），罚球线右肘区，背身站位似为后续挡拆做准备"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），弧顶位置，向右翼移动"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（非标准号码表，疑似误标；实际应为#13马绍尔，但球衣清晰显示20号，暂标DAL_20），右翼回撤防守"
+  },
+  {
+   "id": "HOU_81",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#81（裁判背号，非球员；应为official_1，但按规则不入players；此处修正：实际可见球员共8人，无#81球员；该人物为裁判，排除）"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔（HOU#28申京在油漆区，右翼无人接应）",
+   "gravity_hint": "DAL#7持球吸引双人注意力（HOU#1+潜在协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_7",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_7"
+  ],
+  "actual_action": "DAL#7在左翼高位持球单打，面对HOU#1紧逼，尚未启动突破或传球，处于观察阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.2
+   }
+  ],
+  "why": "DAL#25与#2呈horns站位但未主动上前掩护，#7持球时间较长且无队友切入，符合单打特征",
+  "counterfactual": "若HOU#1换防失位，DAL#7可突入中路制造2分机会或分球至底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

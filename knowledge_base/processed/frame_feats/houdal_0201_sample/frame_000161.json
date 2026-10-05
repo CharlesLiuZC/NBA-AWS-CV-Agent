@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000161.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:00",
+  "shot_clock": 9,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 2 - HOU 0，第1节剩余11:00，进攻时间9秒；回放横幅标注‘独行侠—火箭’但非终场比分"
+ },
+ "possession": "HOU（白球衣球员#17伊森持球于右翼准备投篮）",
+ "formation": "offense: horns；defense: man（双方在罚球线两侧形成双掩护站位，防守方一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（白色短裤+红色上衣），右翼持球举球瞄准，无贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（深蓝+白边），位于罚球线右侧高位，面向持球人施压"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#31（号码清晰），位于篮下左侧，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色球衣），左翼空切路线中，未接球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文（深蓝+白边），位于三分线顶弧，面向篮筐回撤"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（白色球衣+红色边），位于罚球线左下方，背身挡拆姿态"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（深蓝+白边），位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU_28与out_1形成弱侧牵制",
+   "gravity_hint": "HOU_17持球吸引DAL_32与DAL_31部分注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17在右翼执行horns战术起手式，准备干拔三分，DAL采用人盯人应对",
+  "alternatives": [
+   {
+    "option": "传球至左翼HOU_28空切",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给低位掩护人",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于开阔三分线外，队友已落位形成标准horns站位，无快攻迹象",
+  "counterfactual": "若DAL提前换防或包夹，则HOU_17将被迫出球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

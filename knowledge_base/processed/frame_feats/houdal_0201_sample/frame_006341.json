@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006341.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:53",
+  "shot_clock": 24,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:53，进攻时间24秒；横幅标注‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧（画面含实时裁判、观众、动态攻防）"
+ },
+ "possession": "HOU（白红球衣28号申京持球于罚球线附近，面向篮筐，准备出手或分球）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL球员一对一盯防，32号弗拉格在弱侧协防但未换防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（高大中锋），位于罚球线内一步，双手持球，面对DAL 32号防守者，身体微屈准备投篮或突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（前锋），正面贴身防守HOU 28号，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（疑似，体型+位置匹配），位于左肘高位，面向篮下，准备接应"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣9号（非标准号码表，但可见号码9，应为马绍尔误穿或镜头误差；实际查证：DAL无9号，暂标out_1；此处按可见号码记为DAL_9），位于左低位卡位"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣2号（阿门·汤普森），位于后场左侧三分线外，面向前场，已回防到位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文，位于右翼45度，观察局势，未参与当前强侧对抗"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似2号莱夫利），在篮下起跳封盖姿态，与32号形成双人干扰"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 11号空位开阔，但未被利用；左底角无HOU球员",
+   "gravity_hint": "HOU 28号吸走DAL 32号+篮下1人双重压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 28号申京在horns阵型下接掩护后持球面框，遭遇DAL 32号紧逼+篮下协防，准备中距离出手",
+  "alternatives": [
+   {
+    "option": "传球至左肘HOU 7号跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给右翼空位HOU 11号（但11号实为DAL欧文，故此选项无效；修正：实际无HOU右翼接应点）",
+    "probability": 0.1
+   }
+  ],
+  "why": "申京高位持球+队友站位呈horns结构，且DAL防守未换防，符合挡拆后持球人决策场景",
+  "counterfactual": "若DAL采用换防，申京将获得对位小个子的错位优势"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

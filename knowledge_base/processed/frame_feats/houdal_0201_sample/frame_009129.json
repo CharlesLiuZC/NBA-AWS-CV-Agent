@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009129.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:07",
+  "shot_clock": 16,
+  "score": "HOU 101-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 91 HOU 101，4TH 5:07，16（秒表）；底部横幅含弗拉格数据与Alperen Sengun数据，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32弗拉格持球于右翼向弧顶推进，HOU防守阵型已落位）",
+ "formation": "offense: horns / low_post_set；defense: drop + switch_heavy（HOU内线沉退，外线轮转准备换防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（确认号码+央视字幕‘弗拉格’），右翼持球面对HOU#1阿门·汤普森贴身防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码清晰），正面紧贴DAL_32，左臂张开施压"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（号码可见），位于右肘高位空切路线，HOU#28申京侧身盯防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京（号码清晰），站位三秒区左侧，面向持球人准备协防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（号码清晰），左底角三分线外站位，HOU无人贴防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（号码清晰），弧顶回撤至三分线，观察持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（号码清晰），左肘低位卡HOU#28申京身位，准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL_13开阔，右翼持球人被紧逼",
+   "gravity_hint": "DAL_32吸走HOU_1+潜在协防者，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "DAL_2",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32右翼持球，DAL_2从左腰上提作掩护假动作，HOU_1绕掩护追防，申京准备换防或协防",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns set with elbow screen",
+    "probability": 0.6
+   }
+  ],
+  "why": "弗拉格持球位置+莱夫利上提轨迹+申京站位符合horns掩护启动特征，非纯单打",
+  "counterfactual": "若HOU_28提前换防，则DAL_32可分球左底角DAL_13空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

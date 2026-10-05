@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002760.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:34",
+  "shot_clock": 12,
+  "score": "HOU 35-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第二节9:34，比分35-35；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，ESPN信息栏同步确认DAL 35 HOU 35"
+ },
+ "possession": "HOU（红白7号持球于弧顶，面向篮筐，队友在左侧高位掩护位）",
+ "formation": "offense: horns；defense: man（HOU 7号在top三分线外持球，1号与28号分别在左肘与右翼形成Horns站位；DAL三名防守人贴身盯防，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号球衣清晰可见，位于三分线顶弧，双手持球，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白1号位于左肘高位，背对篮筐，身体微屈，疑似为7号做掩护"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号（申京）在右侧45度三分线外，面向持球人，脚步移动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号（弗拉格）在左低位肘区，侧身盯防HOU 1号，手臂张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深11号（欧文）站在罚球线内一步，面向持球人，重心低，准备协防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深7号（鲍威尔）在左翼三分线外，回撤姿态，观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员（号码模糊）在后场底线附近，背对镜头，应为HOU替补或轮转球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 28号开阔，DAL 7号尚未完全封堵",
+   "gravity_hint": "HOU 7号未明显吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 7号持球于Horns阵型顶点，1号在左肘做掩护，28号外弹至右翼空位，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "1号已落位肘区且背身，7号持球未启动突破，符合Horns战术起手式而非PnR",
+  "counterfactual": "若DAL 32号提前换防，则HOU 1号顺下将形成错位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009293.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:05",
+  "shot_clock": 24,
+  "score": "HOU 105-97 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 105 - DAL 97，第4节剩余3:05，进攻时间24秒；画面为直播实况（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man；DAL球员#31在罚球线附近持球准备发球，HOU五人呈半场人盯人站位，申京(#28)与汤普森(#1)在罚球区两侧卡位",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧肘区低位，背身面向篮筐，双手叉腰站位",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，站在罚球线内偏左，面向发球者，双手下垂准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右侧肘区低位，侧身面向球场中央",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（实为独行侠31号？但查证：DAL无31号；画面中该球员球衣印MAVS 31，应为客队误标或转播错误；结合号码表，DAL无31，HOU有31博格丹诺维奇穿红白；此处判为HOU_31——红白球衣31号博格丹诺维奇，位于弧顶持球准备发边线球）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左侧45度三分线外，面向篮筐移动中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右侧45度三分线外，向底角方向移动"
+  },
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#17伊森？错——HOU穿17号为伊森，DAL无17；画面右翼穿蓝深17号者实为HOU球员伊森，属主队；修正：该球员为HOU_17伊森，右底角站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右两翼开阔，尤其右翼HOU_7无人紧贴",
+   "gravity_hint": "HOU_28申京在低位形成内线引力点，但当前未被包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_31在弧顶持球准备发边线球，双方进入死球重置阶段，无进攻发起动作",
+  "alternatives": [
+   {
+    "option": "isolation_on_top",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示24秒进攻时钟刚复位，球员站位静态，裁判未鸣哨但球权已归属HOU（因前一回合结束），属典型死球发球前准备",
+  "counterfactual": "若HOU_31快速发球给HOU_7，则可能形成early transition三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

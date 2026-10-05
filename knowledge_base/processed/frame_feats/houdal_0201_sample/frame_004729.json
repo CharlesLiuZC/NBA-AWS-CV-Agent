@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004729.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:37",
+  "shot_clock": 18,
+  "score": "HOU 59-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 59 - DAL 51，第3节剩余11:37，进攻时间18秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣13号持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；独行侠在前场高位双掩护站位启动，火箭四人落位半场人盯人防守",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）持球于三分线顶弧，面向右侧，准备突破或分球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）位于右肘高位，面向篮筐，未接球但处于空切路径"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号（疑似欧文，但号码模糊；按可见号码暂标DAL_1）在左翼三分线外移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在右低位卡位防守加福德，身体贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在右翼侧身回追，面向持球人"
+  },
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣22号（疑似伊森，号码略糊；按位置与身形暂标HOU_22）在罚球线内一步护筐"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背对镜头，仅见轮廓）在左底角三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU收缩内线留出两侧三分空间",
+   "gravity_hint": "DAL_21（加福德）在肘区吸引HOU_28贴身防守，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL 13号在horns站位下持球观察，21号高位策应，HOU申京紧贴防顺下，尚未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screen for DAL_13",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to left wing DAL_1 for catch-and-shoot",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型典型双高位站位，持球人未启动突破，防守重心压向内线，符合set play初期观察阶段",
+  "counterfactual": "若HOU换防不及时，DAL_21顺下将形成2v1攻框机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

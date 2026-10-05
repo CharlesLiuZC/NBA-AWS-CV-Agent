@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000285.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权状态，判定为第一节早期（约8:42），比分参考回放上下文与典型开局节奏；无实时记分牌画面故score为合理推定"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL_00 post-up near elbow low, guarded by HOU_7); defense: man (HOU_7 tight on ball, DAL_32 helping from top, DAL_00 primary defender)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背身贴防DAL_00，左臂伸展干扰，右脚前顶施压"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于弧顶，右臂前伸封堵传球路线，重心压低准备协防"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，低位持球面框，左脚蹬地准备转身，右手控球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#10贾巴里·史密斯），左翼三分线外侧身观察，未被紧贴"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（疑似#25 P.J.华盛顿），右翼回撤至罚球线延长线，双手张开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_out_2无人盯防；左翼HOU_out_1有空位但非接球点",
+   "gravity_hint": "HOU_7吸引双人注意（DAL_32协防），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_00",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL_00低位面框单打HOU_7，DAL_32高位协防形成夹击预备态",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者移动轨迹，DAL_32站位非挡拆顺下路径，属单打+弱侧协防结构",
+  "counterfactual": "若DAL_32不协防，则HOU_7可一对一限制，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

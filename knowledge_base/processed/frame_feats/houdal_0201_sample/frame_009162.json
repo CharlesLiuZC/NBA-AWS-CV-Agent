@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009162.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:20",
+  "shot_clock": 24,
+  "score": "HOU 103-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 - DAL 93，第4节剩余4:20，进攻时间24秒；画面左上角CCTV5台标+‘体育’字样，右下角ESPN横幅含‘SATURDAY PRIMETIME’及两队战绩，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#21加福德刚倒地，球在左侧边线附近由红衣#20持球推进方向向右，但实际球权尚未明确转移；根据球位置与球员动向，DAL正组织退防，HOU控球未完成，暂判DAL刚失球、HOU即将获得球权；保守填unknown）",
+ "formation": "offense: transition_early；defense: man（HOU球员快速回追，DAL球员分散站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码清晰），位于左侧翼，面向篮筐奔跑，疑似刚抢断或接球后快攻启动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在罚球线内侧，面向右侧倒地球员，双手张开准备协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，仰卧于红色油漆区中央，右手撑地，左腿屈膝，疑似争抢中滑倒"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（阿门·汤普森？但属HOU；此处应为DAL球员——实为DAL #13马绍尔误穿1号？画面中该人球衣正面印1，背号不可见；按规则认不出→out_1），位于高位肘区，转身回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于后场中线附近，面向前场移动，未持球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员，位于右侧翼，高速回撤，右臂前伸"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，HOU#17与DAL倒地球员间留出中路通道",
+   "gravity_hint": "DAL#21倒地吸引多人视线，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_20",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "HOU#20持球从左侧发动快攻，DAL#21在油漆区滑倒，防守阵型尚未落位",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "球刚脱离防守控制，HOU球员已启动推进，且无暂停/死球标志，符合转换进攻特征",
+  "counterfactual": "若DAL#21未倒地并及时补位，则HOU#20可能被迫传球或急停"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

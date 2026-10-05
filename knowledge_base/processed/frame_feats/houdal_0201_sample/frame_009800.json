@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009800.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:42.4",
+  "shot_clock": 19,
+  "score": "HOU 107-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 107 - HOU 107，第4节剩余42.4秒，进攻时间19秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放终场比分"
+ },
+ "possession": "HOU（左翼白球衣#28申京持球推进，面向右侧半场）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白队双人高位站位，蓝队外线紧贴、内线沉退护框",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白色主调+红色数字），左翼持球，面向弧顶，未被贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，白色球衣红色7号），弧顶空切向右肘区"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右肘高位盯防HOU_7，身体前倾"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼回撤至三分线外，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，低位背身卡DAL_2（莱夫利，蓝深#2，部分可见），两人在油漆区缠斗"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨，疑似#13马绍尔），左底角空切向罚球线"
+  },
+  {
+   "id": "official_35",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#35黑灰条纹衫，位于罚球线延伸处，面向进攻方向"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28持球吸引DAL_32与DAL_2注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28于左翼持球，HOU_7从弧顶下顺至右肘，DAL_32换防跟进，形成弱侧三分空档",
+  "alternatives": [
+   {
+    "option": "HOU_28突分右翼HOU_10顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28直接干拔三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "比赛剩42秒平分，进攻时间充足，HOU采用标准horns落位试探防守反应",
+  "counterfactual": "若DAL提前夹击HOU_28，则HOU_7可接应空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

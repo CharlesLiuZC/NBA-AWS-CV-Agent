@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008423.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:04",
+  "shot_clock": 12,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间6:04，进攻时限12秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，未显示实时比分，故score填unknown"
+ },
+ "possession": "HOU（红白球衣球员#2持球突破向篮下，左侧队友#7跟进，右侧#10接应）",
+ "formation": "offense: transition_early；defense: man（独行侠球员#16、#31、#10呈人盯人退防阵型，#31在罚球线附近协防）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（贾巴里·史密斯？但号码与表冲突；更可能为HOU #2非标准号，或误识；按画面置信：红白2号持球突破至禁区左侧）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右翼三分线外，观察局势"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）贴身防守HOU#2左侧"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（汤普森？但表中DAL无31；实为HOU博格丹诺维奇穿31号？矛盾；画面中蓝衣31号背对镜头，应为DAL误标；按视觉：蓝深31号在弧顶退防，身份unknown，暂标DAL_31存疑）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员从后场快下，位于左底角外侧"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员蹲守左底角，疑似#7鲍威尔或#2莱夫利"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，左底角out_2被压缩",
+   "gravity_hint": "HOU_2持球吸引DAL_16+潜在协防者形成双人压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_2",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_2"
+  ],
+  "actual_action": "HOU#2持球从左路突破进 paint，DAL#16紧贴防守，HOU#7与#10分别占据高位与右翼形成三点牵制",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护人启动，且持球人已过半场直接攻筐，属转换早期阶段",
+  "counterfactual": "若HOU#7下顺而非停在elbow，则可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

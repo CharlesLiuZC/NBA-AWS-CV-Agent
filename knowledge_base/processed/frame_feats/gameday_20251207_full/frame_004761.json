@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004761.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:54",
+  "shot_clock": 24,
+  "score": "HOU 13-9 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 13（红底）、DAL 9（蓝底），比赛时间 6:54，节次 1st；回放横幅提及 Grimes 数据但非当前比分"
+ },
+ "possession": "HOU（#20 持球于右翼三分线外，面向篮筐准备组织）",
+ "formation": "offense: horns / defense: man；红队双人高位站位（#20与#10），蓝队四人半场落位呈人盯人，#32在罚球线附近协防",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（贾巴里·史密斯），右翼持球，背对篮筐观察防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #0（克里斯蒂），高位贴身盯防 HOU_20，双手张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯？注：号码冲突，实际应为另一人；但画面可见红10号在左肘区站位），疑似为无球掩护姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣 #32（弗拉格），位于三秒区边缘，面向持球人准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特），左翼三分线外空位站位，手已举起"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #25（P.J.华盛顿），弧顶位置回撤，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（背影，疑似#1阿门·汤普森），从后场向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼 #7 宽阔，右底角空虚",
+   "gravity_hint": "HOU_20 吸引两人（#0与#32）注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "DAL_0",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "HOU_20 在右翼持球，HOU_7 左翼空切外弹，DAL_0 紧贴，DAL_32 内线协防，形成典型 Horns 阵型破局前奏",
+  "alternatives": [
+   {
+    "option": "传球左翼 #7 三分出手",
+    "probability": 0.6
+   },
+   {
+    "option": "突破中路吸引包夹后分球",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于开阔右翼，空间点明确，防守重心集中于持球人与内线，符合 Horns 起手逻辑",
+  "counterfactual": "若 DAL 改为 zone_2_3，HOU_7 将更易获得底角空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

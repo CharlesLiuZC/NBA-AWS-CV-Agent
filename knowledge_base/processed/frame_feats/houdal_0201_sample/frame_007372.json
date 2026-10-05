@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007372.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:38",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 HOU 87，4TH 10:38 24；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣30号持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 30号与15号在高位形成双人站位，DAL 13号与25号贴身盯防）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣30号（卡佩拉）持球于右侧高位肘区，面对DAL 13号防守"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣15号（谢泼德）站左侧高位肘区，未被紧逼"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣20号（阿门·汤普森？号码存疑，但球衣为红白20号）位于弧顶后撤"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）贴防HOU 30号"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）盯防HOU 15号"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号（克里斯蒂）位于右翼三分线外"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）在左底角回撤"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼0号开阔，左翼无明显空间点",
+   "gravity_hint": "HOU 30号吸走两人防守（13+25号）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_13",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU 30号持球于高位，15号站对侧高位，形成Horns站位，DAL双人夹击未完全包夹，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "传球至右翼0号空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "突破分球至底角",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+防守人贴身但未协防篮下，符合Horns战术启动特征",
+  "counterfactual": "若HOU 15号外弹至弧顶，则形成更开阔的三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

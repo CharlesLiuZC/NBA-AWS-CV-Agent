@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009961.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:58",
+  "shot_clock": 24,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 vs DAL 44，第二节剩余 2:58，进攻时间 24 秒；画面底部横幅为回放统计（史密斯 19分7板2助3帽），非当前比分"
+ },
+ "possession": "HOU（红白球衣球员#28申京持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man（申京在高位持球，两侧有队友站位形成horns结构，防守方贴身盯防无换防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，面对DAL#32弗拉格防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，正面紧贴申京，双臂张开施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于篮下左侧，背身卡位准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，站在篮下右侧，面向申京方向准备协防"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似阿门·汤普森，但号码存疑；按可见号码暂标HOU_20），位于左底角延伸至罚球线左下方，无球跑动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，位于三分线顶弧，向右翼移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_20与HOU_10形成弱侧牵制点",
+   "gravity_hint": "HOU_28申京持球吸引DAL_32+潜在协防者，形成局部2v2压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，史密斯顺下形成假挡拆，实际为horns站位下的单打试探",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.6
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京未做掩护动作，史密斯已提前落位篮下，非标准挡拆节奏，更倾向horns结构下的个人进攻发起",
+  "counterfactual": "若申京选择快速分球右翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

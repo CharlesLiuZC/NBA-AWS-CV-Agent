@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000852.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:39",
+  "shot_clock": 14,
+  "score": "HOU 6-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 6 - HOU 6，第1节剩余7:39，进攻时限14秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’及比分横幅为当前实时比赛画面，非回放终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于左翼低位背身护球，面向中线推进方向）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with drop coverage on paint (HOU #28 near basket, #1 near elbow)",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左翼低位背身持球，面对HOU#1防守，身体压低护球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）贴身防守DAL#32，双臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站位篮下油漆区，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于左肘高位，向底角移动，未被紧贴"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右翼三分线外，观察持球人动向"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）位于弧顶偏右，面向己方半场，双手举高准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊，疑似#13马绍尔）右底角站立，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU#10与out_1形成弱侧空间点",
+   "gravity_hint": "DAL#32持球吸引HOU#1+潜在协防申京，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32左翼背身单打HOU#1，申京篮下准备协防，欧文向底角转移牵制",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若莱夫利上前掩护）",
+    "probability": 0.3
+   },
+   {
+    "option": "pass_out_to_corner（若HOU夹击）",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人背身+防守人贴身+内线站位明确，属典型低位单打起手式，无掩护动作发生",
+  "counterfactual": "若HOU采用换防或包夹，则可能触发快速出球至右底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

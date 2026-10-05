@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007707.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 91-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 91 - DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#30在罚球线附近持球，面向篮筐，队友在右侧翼准备接应）",
+ "formation": "offense: horns；defense: man；双方在三分线内密集站位，HOU双侧高位落位形成horns起手，DAL采用人盯人防守，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉（置信），位于右肘高位持球，面框，未启动突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（置信），右翼45度空切路线中，未接球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（置信），在禁区左侧贴身卡位HOU_30，双手张开"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁（置信），左肘低位防守HOU无球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔（置信），左翼回撤至三分线外，观察持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德（置信），左侧底线附近向中场移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#8泰特），右底角三分线外站位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与右底角开阔，HOU_1与out_1构成弱侧空间点",
+   "gravity_hint": "HOU_30未吸引双人，DAL仅一人紧贴",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_30",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_30在右肘高位持球观察，未出手也未传球，DAL人盯人防守未协防，属单打试探阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_1 screening for HOU_30",
+    "probability": 0.3
+   },
+   {
+    "option": "pass to right corner out_1 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_30持球时间长、无掩护动作、队友站位静态，符合isolation特征；DAL防守阵型未收缩",
+  "counterfactual": "若HOU_1提前上提作掩护，则可能触发挡拆并迫使DAL换防或协防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

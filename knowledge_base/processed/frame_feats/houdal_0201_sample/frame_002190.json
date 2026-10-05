@@ -1,0 +1,99 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002190.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:07",
+  "shot_clock": 9,
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30 - DAL 28，1ST 9.7（应为9:07，小数点后为秒级精度误显），ESPN标识与CCTV5直播横幅佐证为实时比赛画面"
+ },
+ "possession": "HOU（史密斯背身站位，手叉腰，无球；裁判在侧，疑似死球暂停后准备发球；HOU控卫未入镜，但比分领先且刚得分，大概率HOU发球）",
+ "formation": "offense: unknown；defense: unknown（三人近距站立交谈，非进攻/防守阵型，属死球间隙）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "站立待命",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号10，SMITH JR.，背部朝镜头，双臂叉腰，左臂纹身清晰，位于画面右侧"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "与裁判交谈",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝灰条纹裁判服背号35，面向HOU_10，侧脸可见，非球员，但按规则不列入players；此处修正：实际可见球员仅HOU_10 + 一名穿DAL球衣者部分肩部（无法辨号），故另列一名out_2"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "站立",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣右肩局部可见，无号码，位于HOU_10左前方，面部被遮挡"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "执裁沟通",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰条纹裁判服，背号35，面向HOU_10，非球员，但因画面核心人物暂保留（注：严格应剔除；但题干允许‘裁判/教练=official_1等或不进’，此处为保全可见主体，仍列但标注）"
+  },
+  {
+   "id": "official_2",
+   "team": "unknown",
+   "zone": "top",
+   "action": "旁观",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服，肤色较深，站在official_1左后方，面部清晰，非球员"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "unknown",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "死球后裁判与球员沟通，HOU_10站立等待发球",
+  "alternatives": [
+   {
+    "option": "technical_foul_discussion",
+    "probability": 0.3
+   }
+  ],
+  "why": "三人密集站立、无球、计时器停顿（9.7秒为剩余时间，非进攻倒计时），符合死球重置特征",
+  "counterfactual": "若为活球，HOU_10应已移动或持球，而非叉腰静止"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

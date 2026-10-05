@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000069.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:42",
+  "shot_clock": 14,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第一节11:42，比分0-0；底部ESPN信息栏显示DAL 19-29（西部第11），HOU 29-17（西部第4），为赛前战绩非当前比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森在右翼持球，面向弧顶）",
+ "formation": "offense: horns；defense: man；双方在罚球线附近站位，HOU双人高位掩护阵型初现，DAL外线紧贴盯防",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，右翼持球，面向弧顶，未启动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红球衣7号（实为范弗里特，非杜兰特；HOU无杜兰特），高位左肘区站立，观察局势"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣32号弗拉格，左肘高位对位HOU_7，身体前倾施压"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣13号马绍尔，位于篮下左侧，双手张开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，弧顶站位，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣7号鲍威尔，左翼盯防HOU外线球员（疑似HOU_5范弗里特，但号码被遮挡，暂不标）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣球员（号码不可辨，疑似#17伊森），右底角空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角out_1与弧顶HOU_10形成双空间点，右侧开阔",
+   "gravity_hint": "HOU_1持球吸引DAL_7与DAL_32部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU在 horn 阵型下由1号持球于右翼组织，尚未发起挡拆或突破，DAL执行人盯人防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screening for HOU_1",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to top HOU_10再转移右底角",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未移动，典型horn起手式，等待掩护发动",
+  "counterfactual": "若DAL提前换防或收缩，HOU可快速转为弱侧三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

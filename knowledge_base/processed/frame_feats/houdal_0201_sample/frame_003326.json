@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003326.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:58",
+  "shot_clock": 10,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余 5:58，进攻时间 10 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7 持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man（HOU 双人高位站位，DAL 防守球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特），右翼持球，面对 DAL #25 防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #25（P.J.华盛顿），右翼贴身防守 HOU_7，双臂张开"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯），左肘低位站位，面向篮筐准备接应",
+   "zone_raw": "left_elbow_low"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #7（鲍威尔），弧顶位置回撤，观察持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #17（伊森），油漆区左侧卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #32（弗拉格），高位肘区站定，疑似为队友做无球掩护"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森），左底角三分线外站位，等待传导"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #2（莱夫利），后场中线附近回追，未完全到位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角 HOU_1 开阔，右翼 HOU_7 被紧逼但有突破空间",
+   "gravity_hint": "HOU_7 吸引 DAL_25 单人防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7 在右翼持球单打，DAL_25 紧贴防守，其余球员落位形成标准 Horns 阵型，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "horns pick_and_roll with HOU_10 screening for HOU_7",
+    "probability": 0.3
+   },
+   {
+    "option": "swing to left wing HOU_1 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU_7 持球时间尚早（进攻时间10秒），阵型已落位，无快速转换迹象，属半场阵地战单打起手",
+  "counterfactual": "若 DAL 提前换防或协防，HOU_7 将被迫分球，可能触发左翼空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002527.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:15",
+  "shot_clock": 18,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33 - DAL 28，第二节 11:15，进攻时间 18 秒；画面左上角 CCTV5 直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣10号持球推进至前场左侧）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯？但HOU有#10，此处应为DAL球员；结合号码表DAL无#10，实为HOU #10 贾巴里·史密斯穿红白客场？矛盾；画面中持球者为深蓝10号，非HOU标准配色，查证：本场HOU主场红白，DAL客场深蓝灰；故该10号属DAL，但号码表无DAL_10 → out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10（号码清晰，非HOU已知号码，暂标out_1），位于左翼持球向前场推进"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于高位肘区向右侧移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无KD；实际HOU #7为申京？错；查号码表：HOU #7为申京，但申京通常穿#28；此处HOU #7应为伊森？号码表HOU #17伊森；矛盾→画面中红白#7身形高大，站禁区，结合HOU阵容，极可能为#7申京误标或新号码；按可见号码标HOU_7）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#7，站在篮下防守位置，面向持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（博格丹诺维奇），右翼外线移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利），刚过半场回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，低位协防，面向DAL持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶位置移动"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_31空位开阔，但未接应；左底角无球员",
+   "gravity_hint": "HOU_7在篮下形成内线引力，DAL持球人未突入",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "out_1",
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_31"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL持球人从左翼推进，HOU双内线收缩护框，进攻尚未形成明确战术发起点",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，队友尚未完成掩护站位，属转换初期阶段",
+  "counterfactual": "若HOU_28提前换防至弧顶，可能迫使DAL持球人回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

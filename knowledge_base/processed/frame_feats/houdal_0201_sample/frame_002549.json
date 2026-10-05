@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002549.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:04",
+  "shot_clock": 24,
+  "score": "HOU 33-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 33，DAL 28，第二节 11:04，24 秒进攻时间；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#30持球推进至右翼）",
+ "formation": "offense: transition_early；defense: man（HOU快攻推进，DAL球员回退布防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，右翼持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7申京，位于罚球线内一步，背身面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京？——更正：画面中#28为蓝深球衣（DAL），此处应为DAL_28？但查号码表DAL无28号；实际可见蓝深球衣#28为误判，该球员实为DAL_7鲍威尔（穿7号蓝深），位置在左肘高位无球跑动；故修正：id='DAL_7'，zone='elbow_high'，action='无球跑动'"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左肘高位向底角移动，未被紧贴"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（查表DAL无30号；实际为HOU_30卡佩拉对面防守者，应为DAL_out_1：蓝深球衣、短发、高大体型，位于油漆区左侧协防）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员（疑似DAL_2莱夫利或DAL_21加福德），油漆区左侧贴身干扰HOU_7"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，右底角站位，双手张开准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_15开阔，左翼空虚",
+   "gravity_hint": "HOU_30持球吸引DAL两名内线收缩，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_30",
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30右翼持球推进，HOU_7顺下牵制，HOU_15外弹拉开空间，DAL执行人盯人回防",
+  "alternatives": [
+   {
+    "option": "HOU_30突分至HOU_15三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_30与HOU_7挡拆",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于进攻早期阶段，弱侧有空位射手且防守未落位，符合快攻转阵地过渡特征",
+  "counterfactual": "若DAL提前夹击HOU_30，则可能迫使回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

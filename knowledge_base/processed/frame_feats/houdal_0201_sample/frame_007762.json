@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007762.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:42",
+  "shot_clock": 24,
+  "score": "HOU 93-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 93 vs DAL 83，第4节 8:42，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（裁判持球准备发球给右翼DAL_16，DAL控球权）",
+ "formation": "offense: horns；defense: man；双方在罚球线区域站位对称，DAL在右侧边线发球，HOU五人落位半场防守",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "接发球准备组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，右翼接裁判发球，双手持球，面向球场"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动后站定",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，弧顶站立，双手叉腰，观察发球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位/等待掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为博格丹诺维奇，号码正确），左肘高位，背身微侧",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，右肘低位弯腰，盯防DAL_16方向",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，站在罚球线内，面对HOU_30，双臂张开"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框/卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#30卡佩拉，篮下与DAL_0对位，屈膝准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹待命",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，左底角三分线外，面向球场"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京，位于己方半场中线附近，转身回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL_32与右翼DAL_16形成两侧空间点，中路拥挤",
+   "gravity_hint": "HOU_30在篮下吸引DAL_0贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_16",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "裁判在右侧边线将球交给DAL_16，双方完成死球重置站位，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "horns set with screen from DAL_0 on HOU_30",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前站位呈Horns结构（两名球员在罚球线两侧），且无运球/传球动作，属死球重启阶段",
+  "counterfactual": "若DAL_16快速传左底角DAL_32，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.95
+}

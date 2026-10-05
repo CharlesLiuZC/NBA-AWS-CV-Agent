@@ -1,0 +1,91 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000570.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:40",
+  "shot_clock": 18,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:40，进攻时间18秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "unknown（无球可见，两人贴身接触，非持球/发球状态）",
+ "formation": "offense: unknown；defense: unknown（双方球员近距身体接触，非典型攻防阵型，疑似犯规后短暂停顿）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守/身体接触",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号1，THOMPSON，黑人球员，背对镜头，右手搭在对方肩部，位于油漆区左侧"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "弯腰受压/可能受伤/被干扰",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号32，FLAGG，金发白人，俯身前倾，左肩被HOU_1手按住"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣部分可见，浅色裤子+绿白鞋，坐席前排观众后方，仅下半身与脚部可见，无法辨识号码"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "坐席观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "米色长裤+黑包，坐于场边座椅，非球员，但因画面显著暂列out_2（按纪律：非球员不进players；修正：删除此条）"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "unknown",
+   "gravity_hint": "unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "HOU_1与DAL_32发生身体接触后暂停，DAL_32弯腰调整，疑似轻微碰撞或犯规后处理阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_contest",
+    "probability": 0.2
+   }
+  ],
+  "why": "无球、无投篮动作、双方静止接触，记分牌时间未跳变，符合死球重置特征",
+  "counterfactual": "若DAL_32未弯腰而是立即起跳，则可能为抢板后续动作"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

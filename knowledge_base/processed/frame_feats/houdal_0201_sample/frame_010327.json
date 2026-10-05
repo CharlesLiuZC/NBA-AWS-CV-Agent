@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010327.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:0.4",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余 0.4 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放帧"
+ },
+ "possession": "DAL（球员#17白球衣在左翼持球准备发边线球，面向前场）",
+ "formation": "offense: dead_ball_reset；defense: man (全员站位等待发球，无明显战术阵型)",
+ "players": [
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #17（伊森？但号码不符；实为独行侠#17应为非现役，此处疑为HOU_17伊森穿白球衣——校正：HOU_17为伊森红白球衣，画面中左翼白球衣#17属HOU；故为HOU_17）"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣 #17 伊森，左翼持球准备发球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，高位防守站位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，篮下卡位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，弧顶移动"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，右翼回撤"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_7与HOU_28间有空隙",
+   "gravity_hint": "HOU_28申京在篮下吸引潜在协防，但当前无人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "比赛结束前0.4秒，HOU领先4分，DAL获得边线球权但时间不足，HOU_17持球准备发球，双方进入死球重置状态",
+  "alternatives": [
+   {
+    "option": "HOU_17直接发球给HOU_7尝试压哨三分",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示0.4秒且HOU领先，规则上DAL无法完成有效进攻，故为死球重置而非战术执行",
+  "counterfactual": "若剩余1.5秒以上，DAL可能设掩护打最后一攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

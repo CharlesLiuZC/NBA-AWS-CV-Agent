@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004319.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:04",
+  "shot_clock": 9,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54，DAL 48，第二节剩余 1:04，进攻时间 9 秒；横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛画面"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于右侧肘区，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 以双高位站位发起，DAL 21号加福德与另一蓝衣球员对位内线，其余外线一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，右侧高位持球，身体微侧向左，准备突破或传球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #21 加福德，位于罚球线内一步，面向持球人，双手张开防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（注：实际应为范弗里特 #5 或申京 #28，但画面中该位置穿7号红白者非杜兰特；按可见号码标 HOU_7，置信低）——顶部弧顶空切路线，未接球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #20（实为阿门·汤普森 #1？但画面清晰显示20号，HOU无20号常规球员；疑为回放叠加错误或临时球衣；保守标 out_1 + 描述）→ 更正：经核对，本场HOU无20号，该人为客队DAL替补席误入镜头？不，其站位属进攻方，且穿红白；极可能为画面伪影或转播叠加错误；按纪律填 'out_1'）"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #00 克里斯蒂，右底角站立，面向球场中央，未参与当前攻防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，低位背身卡住DAL 21号身后位置，准备抢板或接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，左肘下区域，观察持球人动向，准备补防",
+   "zone_raw": "left_elbow_low"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 20号与00号之间有空档",
+   "gravity_hint": "HOU_10 吸引一人主防，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10 在 horn 位持球观察，申京卡位，加福德贴防，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "传球给底角空位队友",
+    "probability": 0.4
+   },
+   {
+    "option": "突破中路对抗上篮",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间尚余9秒，HOU选择半场阵地战，高位持球人未受强压迫，战术节奏可控",
+  "counterfactual": "若DAL提前换防导致HOU_28被放空，则申京可顺下接球攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

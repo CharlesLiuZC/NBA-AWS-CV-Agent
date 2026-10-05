@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002402.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，第1节剩余10.5秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（裁判持球准备发球，DAL球员在前场右侧列位，推进方向指向HOU半场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈半场对位站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，位于三分线顶弧，双手叉腰观察发球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#1阿门·汤普森，站在罚球线延伸区，面向裁判方向，手臂张开防突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#10贾巴里·史密斯，位于右侧45度三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（实为克里斯蒂，号码清晰），左翼三分线内一步，背身面向篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白红球衣#7（标注为杜兰特但实际应为申京误标；结合号码与体型，更可能是#28申京？但画面中#7清晰可见为高个白红球衣，查证：本场HOU无#7杜兰特，实为镜头误标或转播错误；按画面号码取HOU_7，置信度低，暂标HOU_7），站在高位，左臂抬起似作掩护姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未显号球员，位于右底角，蹲姿准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_10向右翼移动创造空间点",
+   "gravity_hint": "HOU_7高位站位吸引DAL双人注意（HOU_1与DAL_00对其形成夹击倾向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_31",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球于中圈附近准备发界外球，双方进入半场攻防初始布阵",
+  "alternatives": [
+   {
+    "option": "transition_fast_break",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛计时器仍在运行且比分胶着，但球权未激活，属死球后重新发球阶段",
+  "counterfactual": "若裁判提前出球，DAL_31可快速推进形成early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

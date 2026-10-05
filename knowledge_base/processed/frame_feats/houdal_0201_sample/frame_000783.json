@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000783.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:04",
+  "shot_clock": "13",
+  "score": "HOU 4-6 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 6 分，第一节剩余 8:04，进攻时限 13 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回防/推进姿态，无明显阵型落位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 深蓝球衣 #32 弗拉格，位于中线附近持球向前推进，面部清晰可见"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 白色球衣 #28 申京，位于右侧高位退防，背对镜头但号码与体型可辨"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 深蓝球衣无号码球员（疑似 #11 欧文，侧影模糊），位于左翼快速移动"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU 红白配色球衣无号码球员（疑似 #1 阿门·汤普森），右翼侧身退防"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL 深蓝球衣另一名球员（背影，号码不可辨），位于后场左侧退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1 无人紧逼",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32 持球从后场推进至前场中线，HOU 全员退防，尚未形成进攻阵型",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻方刚过半场，防守未落位，符合 transition 特征而非 set_play",
+  "counterfactual": "若 HOU_28 提前协防中路，则可能迫使 DAL_32 传球或减速"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

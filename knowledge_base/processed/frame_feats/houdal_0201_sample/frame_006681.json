@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006681.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:54",
+  "shot_clock": 24,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 78，第三节剩余 1:54，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（火箭持球推进方向朝左，#15谢泼德在弧顶持球姿态）",
+ "formation": "offense: horns；defense: man；双方在前场半场站位，火箭双人高位（#7杜兰特、#20奥科吉）形成Horns起手，独行侠#31马绍尔盯防奥科吉，#7杜兰特侧翼无球，#15谢泼德弧顶持球观察",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背对镜头，位于左侧翼，未持球，身体微侧向篮筐"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20奥科吉，背对镜头，头戴白色发带，位于右侧高位肘区，被DAL#31贴身防守"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，正面朝镜头，位于弧顶持球，双手控球准备组织"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31马绍尔，正面对奥科吉，右臂前伸施压，防守姿态明确"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码模糊，疑似#11欧文或#2莱夫利），位于右侧翼，面向球场中央，未参与当前对抗"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左侧翼#7杜兰特处开阔，右侧高位被压缩",
+   "gravity_hint": "HOU_20奥科吉吸引DAL_31贴身防守，形成局部双人牵制倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_15",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_20"
+  ],
+  "actual_action": "火箭执行Horns战术：#15谢泼德弧顶持球，#20奥科吉高位掩护位接应，#7杜兰特左翼拉开空间；独行侠以人盯人应对，#31主防奥科吉",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (奥科吉为谢泼德作高位挡拆)",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation (谢泼德单打)",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人弧顶+防守人贴身高位球员，符合Horns起手特征，尚未触发挡拆动作",
+  "counterfactual": "若奥科吉顺下而非卡位，则转为标准高位挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

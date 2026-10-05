@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004780.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:11",
+  "shot_clock": 24,
+  "score": "HOU 61-51 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 61 - DAL 51，第三节 11:11，24秒进攻时限；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "DAL（蓝衣25号背身持球，面向篮筐，队友在右侧接应，推进方向向左翼）",
+ "formation": "offense: low_post_set；defense: man（25号在罚球线以下背身，白衫7号贴防，蓝衣0号在右翼准备外弹，白衫10号协防中路）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "背身持球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号25（P.J.华盛顿），背身持球于油漆区左侧，面对白衫防守者"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "贴身防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号7（杜兰特），正面紧贴DAL_25，双臂张开防守姿态"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号0（克里斯蒂），位于右翼三分线外，手臂微抬准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号10（贾巴里·史密斯），站位高位肘区，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，金发，位于画面中央偏上，张口呼喊，疑似替补席前站立球员"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_0开阔，HOU防线收缩内线",
+   "gravity_hint": "DAL_25吸住HOU_7+潜在协防HOU_10",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "P.J.华盛顿低位背身要球后转身试探，杜兰特贴防未失位，队友右翼空切待命",
+  "alternatives": [
+   {
+    "option": "传球右翼DAL_0三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "强打转身跳投",
+    "probability": 0.5
+   }
+  ],
+  "why": "进攻时间充足（24秒），低位持球人已建立位置，防守为单人紧逼+弱侧协防，符合低位战术起手",
+  "counterfactual": "若HOU_10提前绕前，则DAL_25将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

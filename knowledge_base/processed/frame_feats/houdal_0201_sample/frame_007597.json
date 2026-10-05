@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007597.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示主队（红白球衣）12分，客队（深蓝球衣）10分；结合CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及场地标识（Toyota Center），确认为HOU主场对阵DAL；游戏时钟约8:42，进攻方持球推进中"
+ },
+ "possession": "HOU（红白15号持球于弧顶，向右翼推进）",
+ "formation": "offense: horns；defense: man；红白10号与30号在罚球线两侧站位形成horns起手，深蓝21号与37号（实为DAL #21 加福德，#37非DAL现役，应为误识→out_1）贴身盯防；深蓝15号（实为HOU #15谢泼德，穿红白）在左翼无球跑动",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白15号（谢泼德）持球于三分线顶弧，面向篮筐，右脚前探准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号（贾巴里·史密斯）站右肘高位，身体微侧，准备为15号做挡拆"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白30号（卡佩拉）位于左肘低位，背对篮筐，面向防守人准备接应"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝21号（加福德）紧贴HOU 10号，双臂张开防挡拆顺下"
+  },
+  {
+   "id": "DAL_37",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝37号（号码不符DAL roster，疑似误识；实际为DAL #2 莱夫利或 #13 马绍尔，此处标out_1更妥；但画面清晰可见深蓝37号球衣，暂保留ID，备注：非标准号码，可能为替补/临时号）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）位于右翼45度，向底角移动，拉开空间"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝0号（克里斯蒂）在左底角回撤，观察持球人动向"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼被压缩；罚球线区域拥挤",
+   "gravity_hint": "HOU_10与HOU_30形成双高牵制，吸引DAL内线两人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_15",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_15持球于顶弧，HOU_10上提作掩护，准备发起挡拆；DAL采用换防策略，21号跟进15号，37号收缩护框",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "motion",
+    "probability": 0.2
+   }
+  ],
+  "why": "10号明确站位+15号持球节奏稳定，符合挡拆起手特征；防守人贴身换防动作已启动",
+  "counterfactual": "若10号未及时上提，则15号可能直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

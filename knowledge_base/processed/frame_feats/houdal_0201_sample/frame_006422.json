@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006422.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:24",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛刚开始，时间11:24，比分0-0；回放横幅‘独行侠—火箭’为对阵信息，非当前比分"
+ },
+ "possession": "DAL（蓝衣30号背身持球于罚球线附近，准备发球）",
+ "formation": "offense: horns；defense: man；双方球员在罚球线区域列阵，裁判居中，属跳球后首次进攻前的dead_ball reset阶段",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣30号（达拉斯队），背对篮筐站在罚球线内，双手持球，低头观察队友"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣2号（休斯顿队），站于右侧高位肘区，面向DAL_30，双臂张开防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森），位于左侧45度翼侧，屈膝微蹲，注视篮下"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利），站右侧翼侧，面向罚球线，手举防传切"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯），低位肘区弯腰卡位，背对DAL_2"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊），位于后场底线附近，身体前倾准备启动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_1与out_1形成弱侧空间点",
+   "gravity_hint": "DAL_30未明显吸引双人包夹，但HOU内线双人卡位显重心偏右",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_30",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "跳球后首次进攻前，DAL_30在罚球线内持球等待裁判鸣哨发球，双方完成初始落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌时间11:24且比分0-0，结合球员静止站位与裁判位置，确认为开场跳球后死球重置阶段",
+  "counterfactual": "若裁判提前鸣哨，DAL_30可能直接发起horns set而非等待"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

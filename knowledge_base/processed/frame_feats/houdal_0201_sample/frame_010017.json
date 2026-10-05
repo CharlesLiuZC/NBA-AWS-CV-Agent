@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010017.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:00",
+  "shot_clock": 15,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 69 - DAL 62，第三节 8:00，进攻时间 15 秒；回放横幅‘史密斯 得分19 篮板7 助攻2 盖帽3’为球员累计数据，非当前比分"
+ },
+ "possession": "HOU（白球衣28号持球推进至弧顶）",
+ "formation": "offense: horns；defense: man；白队28号在弧顶持球，两名队友在罚球线两侧形成Horns站位，蓝队四人贴身人盯人防守",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京持球于弧顶，面向篮筐，左脚前探准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特（红白配色）位于右肘高位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿在左肘高位紧贴HOU_7"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利在三秒区中路站位，双臂张开准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯在左翼45度空位等待传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格在右翼回撤，面向持球人保持防守距离"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣未识别号码球员（背对镜头）在后场左侧退防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_10与右肘HOU_7形成双空间点，右侧底角开阔",
+   "gravity_hint": "HOU_28持球吸引两人注意（DAL_25+DAL_2），但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在Horns阵型下持球观察，HOU_7与HOU_10分别占据左右肘与左翼，DAL执行人盯人，尚未触发掩护或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to left wing",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人处于Horns标准起手位，两名高位队友站位对称，防守未收缩，属典型半场战术启动阶段",
+  "counterfactual": "若DAL提前换防或包夹，则HOU_28可能提前分球或急停跳投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

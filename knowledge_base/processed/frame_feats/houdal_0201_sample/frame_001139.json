@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001139.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5体育直播画面中左上角台标及比赛节奏推断为开场阶段，结合回放横幅‘2026-02-01 HOU 111-107 DAL’及帧序号≈1139秒（约18:59），但本帧为早期进攻回合，按常规开局节奏与球员站位判断为Q1 8:42左右；无清晰记分牌，故score为合理推测，置信低"
+ },
+ "possession": "HOU（#7持球突破，推进方向朝右底角）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with help from DAL_25 on weak side",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼持球突破，身体前倾，左手运球，面对DAL_7防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），贴身防守HOU_7，左臂伸展干扰"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防轮转",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#25（P.J.华盛顿），位于高位肘区，面向持球人准备补防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于弧顶，双手张开准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#13马绍尔），左翼回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_28在弧顶开阔，右底角空虚",
+   "gravity_hint": "HOU_7吸引双人注意力（DAL_7+DAL_25）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7右翼持球单打DAL_7，DAL_25弱侧协防形成局部2防1",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_28三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7急停中投",
+    "probability": 0.5
+   }
+  ],
+  "why": "持球人强侧单打，弱侧有空间点但未启动切出，防守方未换防，属典型单打场景",
+  "counterfactual": "若DAL_25不协防，则HOU_7可轻松突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

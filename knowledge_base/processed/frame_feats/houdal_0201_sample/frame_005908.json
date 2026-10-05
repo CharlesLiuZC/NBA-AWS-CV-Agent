@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005908.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:13",
+  "shot_clock": 12,
+  "score": "HOU 77-64 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 64 HOU 77，3rd 6:13 12（shot clock）；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（右翼蓝衣球员#25持球推进，面向左侧半场）",
+ "formation": "offense: motion；defense: man（HOU白衫球员分散站位，无明显区域联防痕迹，多对一盯人）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），右翼持球，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），高位侧身贴防DAL_25"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），站在三秒区中央，面向持球人"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#20（马绍尔实穿13号？但画面号码清晰为20，疑为误标或临时换号；暂按可见号码记为out_1→修正为DAL_20），左肘区空切路线",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），左翼回追，背对镜头"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#5（鲍威尔），弧顶位置，观察持球人"
+  },
+  {
+   "id": "HOU_36",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#36（斯玛特），底线附近回撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU_30尚未到位形成夹击",
+   "gravity_hint": "DAL_25未吸引双人，HOU_28在篮下但未被强吸引",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_25",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "DAL_5",
+   "HOU_30"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_25在右翼持球面对HOU_1单防，未启动突破，处于观察阶段；HOU内线收缩但未协防到位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "持球人孤立于右翼，队友未及时形成掩护或切入配合，属典型单打起手式",
+  "counterfactual": "若HOU_28提前上提协防，则可能迫使传球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

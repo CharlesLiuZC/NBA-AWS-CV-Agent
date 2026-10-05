@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007324.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:02",
+  "shot_clock": "13",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节剩余11:02，进攻时间13秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球于弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU 1号在弧顶持球，28号申京在罚球线附近高位策应，15号谢泼德右翼外弹；DAL 32号弗拉格与13号马绍尔分别对位1号与28号，呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森持球于三分线顶弧，双脚开立，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京位于罚球线右侧高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣15号谢泼德在右翼45度三分线外，空位等待"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格贴身防守HOU 28号申京，双手张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔紧贴HOU 1号持球人，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德站在三秒区左侧，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣12号亚当斯在左翼三分线外，背身观察"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 15号与左翼HOU 12号形成两侧开阔空间",
+   "gravity_hint": "HOU 1号持球吸引DAL 13号与潜在协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU 1号在弧顶持球，28号高位策应，15号右翼外弹，形成Horns站位下的三分机会或突破分球选择",
+  "alternatives": [
+   {
+    "option": "1号直接突破中路，28号顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "1号假传真投，15号接球三分",
+    "probability": 0.5
+   }
+  ],
+  "why": "Horns阵型下高位与两翼球员位置清晰，防守为单人盯防，持球人有充足决策时间",
+  "counterfactual": "若DAL采用换防或夹击弧顶，则1号将被迫提前出球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

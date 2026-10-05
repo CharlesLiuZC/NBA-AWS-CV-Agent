@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003046.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "42.2",
+  "shot_clock": 24,
+  "score": "HOU 67-70 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 67（红底白字）、DAL 70（灰底白字），右下角标注 '3rd' 与 '42.2'，确认为第三节剩余42.2秒；回放横幅显示 CHA vs TOR 比分，属其他场次，不计入当前比分"
+ },
+ "possession": "DAL（蓝衣7号持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（蓝衣7号在弧顶持球，蓝衣另一球员在右侧45°站位，红衣28号在罚球线附近协防，其余可见防守人呈人盯人站位）",
+ "players": [
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号（鲍威尔），号码清晰，位于三分线弧顶，双手持球，身体微屈，面向篮筐"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京），号码清晰，位于罚球线延伸左侧高位，双臂张开对位DAL_7"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），号码清晰，位于右侧45°三分线外，向底角移动中"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯），号码清晰，位于左侧45°，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "sideline",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（无清晰号码），位于底线左侧边线附近，持球后转身准备发球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，DAL_32正向该区域移动；左侧翼有HOU_10但未紧贴",
+   "gravity_hint": "DAL_7持球吸引HOU_28高位协防，形成局部2v1牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_7"
+  ],
+  "actual_action": "DAL_7在弧顶持球执行horns战术，HOU_28高位协防，DAL_32向右翼空切制造空间",
+  "alternatives": [
+   {
+    "option": "DAL_7突分至右翼",
+    "probability": 0.6
+   },
+   {
+    "option": "DAL_7直接出手三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns站位+持球人面对防守压力较小+队友空切路径清晰，符合战术启动特征",
+  "counterfactual": "若HOU_10提前收缩协防，则DAL_7将被迫传球或回撤"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

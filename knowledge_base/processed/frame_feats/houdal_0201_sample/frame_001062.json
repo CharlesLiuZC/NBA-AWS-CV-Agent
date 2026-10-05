@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001062.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:42",
+  "shot_clock": 24,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 9 分、DAL 8 分，第一节剩余 6:42，进攻时限 24 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，场地为Toyota Center"
+ },
+ "possession": "HOU（红白球衣球员#28申京持球于右侧低位，面向篮筐准备背身单打）",
+ "formation": "offense: low_post_set；defense: drop（HOU #28背身要位，DAL #32弗拉格贴防，#28身后有HOU #7杜兰特在高位策应，DAL其余三人呈收缩低位防守阵型，中锋下线护框）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，深色短发，背身持球于右侧油漆区，左肩顶防DAL #32"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，高个子，正面贴身防守HOU #28，双臂张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，站在右肘高位，面向弧顶，观察局势"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于左侧45度翼侧，面向内线，准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于三分线顶弧，双手叉腰观察"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（疑似#25华盛顿），站右底角，背对篮筐卡位"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（疑似#1阿门），从后场向中场移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与顶弧开阔，HOU #10与DAL #2之间有空档",
+   "gravity_hint": "HOU #28吸走DAL #32+潜在协防者（#2已启动），形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #28背身单打DAL #32，高位#7杜兰特待切入或接应，防守方采用drop策略限制突破",
+  "alternatives": [
+   {
+    "option": "HOU #28转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU #28回传#7杜兰特中距离",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU #28强打造犯规",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间充足（24秒），低位持球人有身高优势且防守人单防，高位队友空切路线清晰，属典型低位单打起手式",
+  "counterfactual": "若DAL改用换防，则HOU #7将面对小个后卫，可直接出手或分球底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

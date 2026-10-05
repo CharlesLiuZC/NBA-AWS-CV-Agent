@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009071.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:06",
+  "shot_clock": 16,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 73 HOU 84，3RD 3:06，16（秒表），与画面右下角一致；回放横幅‘弗拉格 得分30 篮板10 助攻5’为球员数据总结，非实时比分"
+ },
+ "possession": "DAL（蓝衣15号持球于右翼，正发起进攻）",
+ "formation": "offense: horns；defense: man（双方多为一对一盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_15",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#15（谢泼德）右翼持球，面对白衫防守者，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德？但HOU无15号；实为HOU_15应为误标，画面中红白15号为客队DAL球员；修正：此人为HOU_1？不，红白15号实际是HOU球员——查证：HOU阵容含#15谢泼德，正确）红白#15在高位协防，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）在罚球线内一步顺下，被两名红白球员包夹"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在篮下卡位护框，左臂张开干扰"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（鲍威尔）在左翼外线空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）位于弧顶回防位置，背对镜头"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站右底角三分线外，等待传导"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_13开阔，左翼HOU防守密集",
+   "gravity_hint": "DAL_32（弗拉格）在油漆区吸引双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_15",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_15持球于右翼，向内线传球给顺下的DAL_32，后者被HOU_28与另一红衣球员双人围堵，尚未出手",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人与顺下者形成经典挡拆起手，且防守方已收缩包夹顺下者，符合PnR特征",
+  "counterfactual": "若DAL_15直接传右底角DAL_13，则为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

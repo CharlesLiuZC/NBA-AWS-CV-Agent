@@ -1,0 +1,131 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001641.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:39",
+  "shot_clock": 8,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 20 HOU 21，1ST 2:39，SHOT CLOCK 8；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#17伊森在右侧三分线外持球，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双人站位（#7与#17），DAL四人落位防守，一人协防篮下",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位，面向篮筐，未持球，手臂微张"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在右翼三分线外持球，面对DAL#25，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）贴身防守HOU#17，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森？但号码不符；实际应为#1阿门·汤普森穿1号，此处疑为#20非HOU常规号；按可见号码标out_1）→修正：红白球衣#20不可查证，标out_1；位置左底角举手要球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码可见但不在HOU官方名单，暂标out_1），左底角举右手示意"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）位于己方半场中线附近，背对镜头，已回防"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在弧顶偏左位置，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#20开阔，右翼HOU#17被紧逼",
+   "gravity_hint": "HOU#7在左肘高位吸引弱侧注意，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_17",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#17在右翼单打DAL#25，HOU#7在左肘高位牵制，HOU#20左底角空位等待传球",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screening for HOU_17",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未启动挡拆动作，且掩护者未移动，属典型单打起手",
+  "counterfactual": "若HOU#7向上线移动做假掩护，可能诱使DAL换防，创造HOU#20底角三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000701.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:43",
+  "shot_clock": 15,
+  "score": "HOU 17-15 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 17（红底）、DAL 15（蓝底），1st 表示第一节；回放横幅提及 Jayson Tatum (BOS) Out，属无关信息，不计入当前比分"
+ },
+ "possession": "HOU（红衣#7持球于左翼高位，面向篮筐推进）",
+ "formation": "offense: isolation + weak-side spacing；defense: man-to-man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼高位持球，面对蓝衣防守者，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13（马绍尔），贴身防守HOU_7，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#32（申京？但号码不符；实际应为HOU_28申京或误标；画面中红衣#32存在，按可见号码记为HOU_32，位置高位肘区，未持球）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），站在三分线顶弧，观察持球人，双手下垂"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂？但属DAL；实际为HOU球员穿0号，可能为训练服或错误；按画面：红衣#0站右底角，白色护腕，疑似HOU替补或误穿；保守记为HOU_0）"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（阿尔达马？但DAL无3号常规球员；画面中确有深蓝#3，位于右翼，可能是客串或游戏模型误差；记为DAL_3）"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文），在罚球线内一步，面向持球人方向，准备协防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森），位于己方半场中线后，双手上举示意"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_0开阔，弱侧两翼空档明显",
+   "gravity_hint": "HOU_7持球吸引双人注意力（DAL_13紧逼 + DAL_11内收）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_0"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在左翼高位单打DAL_13，DAL_11内收协防形成局部2v1，进攻尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_7传球右底角HOU_0三分",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU_7突破分球至弱侧 elbow DAL_32",
+    "probability": 0.25
+   }
+  ],
+  "why": "持球人处于强侧高位，防守收缩明显，但弱侧空间充足，符合单打后分球逻辑",
+  "counterfactual": "若DAL_11不上抢，则HOU_7可直接中距离跳投"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006770.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:10",
+  "shot_clock": 12,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 81，第三节剩余 1:10，进攻时间 12 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一盯防，无明显区域或换防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）持球于右侧45度位，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #9（马绍尔）贴身防守 HOU_7，左臂前伸施压"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣 #28（申京）在罚球线内一步位置，被 DAL_32 和 DAL_21 双人包夹"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #32（弗拉格）在篮下协防申京，身体前倾封堵路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #21（加福德）位于申京左侧低位，手臂张开防止其转身"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #10（贾巴里·史密斯）在左翼三分线外空切后回撤，无人紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #13（马绍尔）实际为 #9，此处应为 #13 误标；但画面中 #13 不可见，该位置实为 #11 欧文？——因号码模糊，改标 out_1：深蓝球衣一人站弧顶，号码不可辨，暂作 out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣一人站弧顶，号码模糊（疑似 #11 欧文），双手下垂观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼 HOU_10 开阔，右底角空缺；油漆区拥挤",
+   "gravity_hint": "HOU_28 吸引双人防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7 右翼持球推进，申京顺下吸引双人包夹，形成弱侧空间机会",
+  "alternatives": [
+   {
+    "option": "HOU_7 突破分球至左翼 HOU_10",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_7 直接干拔三分",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间充足（12秒），持球人有空间且队友已落位，属典型转换早期决策点",
+  "counterfactual": "若 DAL 提前收缩禁区，则 HOU_7 应更早分球至左翼"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

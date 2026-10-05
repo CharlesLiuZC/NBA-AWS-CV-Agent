@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000036.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:20",
+  "shot_clock": 21,
+  "score": "HOU 2-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 2 分、DAL 0 分，比赛时间 11:20，第一节；回放横幅显示 (HOU) Team: 6.3 BPG (Last 6 Games)，但非当前比分依据"
+ },
+ "possession": "HOU（红衣球员#1阿门·汤普森持球推进至弧顶，另一红衣球员#7杜兰特在左翼接应）",
+ "formation": "offense: horns / defense: man；红衣双人高位站位，蓝衣防守者贴身盯防，无明显换防或包夹",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，持球于三分线外弧顶，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左翼45度，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于左肘高位，紧贴HOU_7，手臂张开干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，站在罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，位于右翼三分线外，背对篮筐移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1处有空位；左翼被DAL_11紧逼",
+   "gravity_hint": "HOU_7吸引DAL_11单人贴防，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_1持球于弧顶，HOU_7落左翼形成高低位呼应，DAL执行人盯人防守未换防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_7 screen for HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "两名进攻球员高位站位且无掩护动作发生，符合horns阵型初始阶段特征",
+  "counterfactual": "若HOU_7下顺，则可能触发挡拆配合"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

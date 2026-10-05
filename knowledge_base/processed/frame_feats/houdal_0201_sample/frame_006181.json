@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006181.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:21",
+  "shot_clock": 24,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:21，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（红白球衣28号申京持球起跳投篮，进攻方向朝篮筐）",
+ "formation": "offense: low_post_set（申京在罚球线内一步背身转面框出手）；defense: drop（DAL 16号考德威尔-马丁与31号博格丹诺维奇收缩护框，20号球员协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "contested",
+   "visible": true,
+   "desc": "红白球衣28号申京（置信），位于油漆区中央起跳投篮，双脚离地"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣16号考德威尔-马丁（置信），正面贴防申京，手臂上举干扰"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣31号博格丹诺维奇（置信），右肘低位补防，身体前倾封盖路线"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣20号（号码清晰，应为伊森#17误标？但画面号码为20，HOU无20号常规球员；暂标HOU_20，可能为临时替换或镜头误差；位置在左肘高位空位）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格（置信），位于左侧45度翼位，面向篮筐观察"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号模糊（疑似#1阿门·汤普森），位于弧顶向右侧移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与左翼开阔，HOU_20与out_1处有空间点",
+   "gravity_hint": "HOU_28申京吸走两人防守（DAL_16+31）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_20",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在罚球线内一步面框中距离跳投，被DAL双人收缩干扰",
+  "alternatives": [
+   {
+    "option": "传球至右底角空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真传给顺下中锋",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京背身接球后转身面框，防守者已落位，无明显掩护配合，属个人单打选择",
+  "counterfactual": "若申京提前出球给左翼HOU_20，可形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

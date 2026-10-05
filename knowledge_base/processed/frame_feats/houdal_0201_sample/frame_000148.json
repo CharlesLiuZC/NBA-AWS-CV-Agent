@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000148.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:07",
+  "shot_clock": 14,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0，DAL 2；比赛进行至第一节 11:07，进攻时限 14 秒；回放横幅标注‘独行侠—火箭’但非终场比分"
+ },
+ "possession": "HOU（白球衣球员#10持球于罚球线附近，面向篮筐，队友在弱侧展开）",
+ "formation": "offense: horns；defense: man（HOU #10在高位持球，两名队友分别位于左右肘区形成horns站位；DAL防守人一对一贴防，无明显协防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于右肘高位持球，面朝篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左侧45度三分线外，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，位于右侧45度三分线外，背对篮筐观察防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，位于三秒区边缘，面向HOU #10，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于左肘低位，紧贴HOU #7，防止其切入"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#8泰特（误标？实际为DAL穿8号者应为out_1；但画面中确有蓝衣#8球员在油漆区，暂标DAL_8），位于篮下偏左，屈膝准备抢板"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，位于弧顶后撤，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #7与#1在两侧翼开阔，尤其左翼空间充足",
+   "gravity_hint": "HOU #10持球吸引DAL #21与#2注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_play",
+  "key_players": [
+   "HOU_10",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10在horns阵型下持球观察，尚未发起进攻动作，DAL执行人盯人防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #21 screening for #10",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for #10",
+    "probability": 0.6
+   }
+  ],
+  "why": "高位持球+双肘站位是典型horns起手式，当前无掩护发生，更倾向观察后单打",
+  "counterfactual": "若DAL换防或收缩，HOU #7可快速外弹接球投射"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

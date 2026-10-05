@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001720.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:04",
+  "shot_clock": 2.6,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 22 - HOU 21，1st节，2:04，进攻时间2.6秒；顶部横幅为CCTV直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#5范弗里特持球推进右翼，队友向篮下移动）",
+ "formation": "offense: transition_early；defense: man（双方快速回防/推进，无明显阵型站位，独行侠2人退防至三分线内，火箭3人前场快攻）",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#5范弗里特，右翼持球面向篮筐，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，红区中路顺下，背对防守者，双手张开要球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，高位肘区左移，观察持球人"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#5（实为马绍尔穿13号？但画面清晰显示背号5，暂标DAL_5），中线附近回追"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，篮下卡位申京，双臂展开护框"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼回撤，面向球场中央"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣无号可见球员（疑似#1阿门·汤普森），低位给申京做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_5有突破空间；左底角空虚",
+   "gravity_hint": "HOU_28申京在油漆区吸引DAL_21加福德贴身防守",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_5",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_5持球右翼发起快攻，HOU_28顺下，DAL_21收缩护框，尚未形成投篮机会",
+  "alternatives": [
+   {
+    "option": "HOU_5突分至HOU_10中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_5直接突破上篮",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间仅2.6秒，属快攻尾声阶段，持球人选择有限，优先终结或分球",
+  "counterfactual": "若DAL_21未及时协防，HOU_28可接球轻松上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

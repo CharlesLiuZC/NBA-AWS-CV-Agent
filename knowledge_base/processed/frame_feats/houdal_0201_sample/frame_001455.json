@@ -1,0 +1,139 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001455.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:12",
+  "shot_clock": 12,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 17 - DAL 16，第1节剩余4:12，进攻时间12秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京在左侧低位持球，面向篮筐，准备背身单打或转身）",
+ "formation": "offense: low_post_set；defense: drop（HOU 28号低位持球，DAL 00号克里斯蒂与25号华盛顿双人协防但未包夹，呈drop coverage；其余球员站位分散，无明显horns或motion）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于左侧油漆区，背对篮筐持球，右脚在前，左臂架起护球"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00克里斯蒂，正面贴防申京，双手张开，重心压低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，站于左肘低位，面向申京方向，准备协防轮转"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于右侧45度三分线外，面向篮下观察"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#10威廉姆斯（注：实际应为#13马绍尔穿10号？但画面中球衣清晰印10，按可见号码标DAL_10），左翼站立，双手叉腰观望"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于后场中线附近，面向前场"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#35（非标准号码，疑似误标；实际为裁判穿35号？但该人穿裁判服，应排除；此处修正为out_1）——更正：画面中无DAL_35，此人为裁判official_1，不列入players；替换为：out_1，深蓝球衣#？，位于弧顶偏右，背对镜头，号码模糊，暂标out_1"
+  },
+  {
+   "id": "HOU_22",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#22（查表无此号；HOU无22号，应为#28申京队友误认；实际为#1阿门·汤普森？但球衣数字清晰为22，属异常；保守标out_2），位于左肘高位，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU_10无人紧逼",
+   "gravity_hint": "HOU_28申京低位持球吸引两人防守（DAL_00+DAL_25）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_00"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身持球，面对克里斯蒂单防+华盛顿弱侧协防，尚未启动动作，处于决策阶段",
+  "alternatives": [
+   {
+    "option": "转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "击地传右翼HOU_10",
+    "probability": 0.35
+   },
+   {
+    "option": "回传给弧顶队友",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京已建立低位位置，防守方未包夹，符合低位单打典型起手式",
+  "counterfactual": "若DAL提前包夹，则申京可快速分球至右翼空位HOU_10"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

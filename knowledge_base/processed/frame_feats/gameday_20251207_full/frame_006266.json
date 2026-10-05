@@ -1,0 +1,132 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006266.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:03",
+  "shot_clock": 13,
+  "score": "HOU 58-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 58（红底），DAL 44（蓝底），2nd 表示第二节；shot clock 显示 '13'，game clock 显示 '1.3' → 实为 1:03"
+ },
+ "possession": "HOU（#10 贾巴里·史密斯持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: switch_heavy（HOU 双人高位掩护站位，DAL 防守者紧贴换防）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，罚球线右侧持球，双臂张开对抗防守"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣 #25 P.J.华盛顿，正面贴身封盖，双臂高举"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #31 博格丹诺维奇，从左侧底线向篮下切入"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣 #32 弗拉格，右翼三分线外观察"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特，左翼三分线外拉开空间"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #0 克里斯蒂，弧顶回撤至中线附近"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森，后场左侧持球准备接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣 #13 马绍尔，右底角蹲守篮板位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼 #7 杜兰特与右翼 #32 弗拉格形成两侧开阔空间",
+   "gravity_hint": "HOU_10 吸引双人包夹（DAL_25 + 潜在协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_10",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10 在罚球线高位持球单打，DAL_25 正面强干扰，HOU_31 顺下牵制，属典型低位隔离战术",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_31 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位但无明显掩护动作，持球人未传球即启动对抗，判定为 isolation",
+  "counterfactual": "若 HOU_10 传球左翼 HOU_7，则形成 wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001056.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:45",
+  "shot_clock": 16,
+  "score": "HOU 9-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 9 分、DAL 8 分，第一节剩余 6:45，进攻时间 16 秒；回放横幅标注为‘NBA常规赛 独行侠—火箭’，但当前比分以记分牌为准"
+ },
+ "possession": "HOU（白球衣32号持球突破，向篮下推进）",
+ "formation": "offense: motion；defense: man（HOU 32号持球突破，DAL 11号与另一蓝衣球员协防包夹，其余球员站位分散，无明显固定战术阵型）",
+ "players": [
+  {
+   "id": "HOU_32",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣32号（弗拉格？但号码不符；实际应为HOU球员——查表HOU无32号；画面中白球衣32号实为DAL球员，此处修正：DAL_32穿深蓝球衣+白色32号，正持球突破；HOU球员中可见#1阿门·汤普森、#7杜兰特、#10贾巴里·史密斯、#28申京；故id应为DAL_32）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣32号（弗拉格）持球强突篮下，被HOU两名防守者围堵"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在高位左肘区观察，未参与协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于三分线顶弧，面向进攻方向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）在右侧45度协防，伸手干扰"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣11号（欧文）在左侧翼等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）在左低位卡位准备抢板"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU #10未及时轮转到位",
+   "gravity_hint": "DAL_32持球吸引两人包夹（HOU_28与另一HOU球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号持球单打突破至罚球线内一步，遭遇HOU双人紧逼防守，尚未出手",
+  "alternatives": [
+   {
+    "option": "传球右底角空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间尚余16秒，非快攻阶段，且防守已落位，属半场阵地单打",
+  "counterfactual": "若HOU提前换防或收缩，DAL_32可能选择分球至弱侧空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004224.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "1:23",
+  "shot_clock": 19,
+  "score": "HOU 54-48 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 54 - DAL 48，第二节剩余 1:23，进攻时间 19 秒；画面左上角CCTV5台标与右上角‘NBA常规赛 独行侠—火箭 直播’横幅确认为实时比赛画面"
+ },
+ "possession": "HOU（白队28号申京持球于弧顶，面向篮筐，队友在弱侧拉开）",
+ "formation": "offense: horns；defense: man（白队28号申京在弧顶持球，21号加福德与13号马绍尔双人高位站位形成horns结构；蓝队32号弗拉格、13号马绍尔、21号加福德、3号？（实为DAL_13马绍尔重复可见）、5号？（实为DAL_32弗拉格重复）呈人盯人布防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（红白配色，号码清晰），位于三分线顶弧，双手持球，身体微屈准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格（号码清晰），站在申京右侧45度高位，手臂张开贴身防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔（号码清晰），位于左侧罚球线延伸处，面向内线，准备协防或抢板"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣21号加福德（号码清晰），站在篮下三秒区中央，双臂展开，注视持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森（号码清晰），位于右侧45度三分线外，向底角移动中"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森（号码清晰），位于左侧45度三分线外，刚从掩护后弹出"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣5号（号码模糊但位置与身形匹配DAL_5克里斯蒂），在己方半场回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_17与HOU_1形成双侧牵制点",
+   "gravity_hint": "HOU_28申京持球吸引DAL_32与DAL_21注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球观察，马绍尔与加福德高位站位形成horns，弗拉格单防施压，伊森与阿门分别在两侧等待传导",
+  "alternatives": [
+   {
+    "option": "申京突分至右翼伊森空位三分",
+    "probability": 0.6
+   },
+   {
+    "option": "申京假传真投后撤步中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下持球人有直接攻击或分球选择，防守为单人紧逼未协防，空间充足",
+  "counterfactual": "若DAL采用drop coverage，申京可轻松切入篮下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

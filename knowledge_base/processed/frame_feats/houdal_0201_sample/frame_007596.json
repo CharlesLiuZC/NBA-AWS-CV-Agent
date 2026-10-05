@@ -1,0 +1,154 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007596.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被底部横幅遮挡；画面为NBA常规赛独行侠—火箭直播，但横幅误标‘2026年亚洲羽毛球团体锦标赛’属电视台图文叠加错误，非比赛信息"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man — 独行侠8号（深蓝球衣）在弧顶持球发起，HOU双人高位夹击；HOU 10、15、30、21、7五人落位防守，DAL 00、16、1、37（？）可见协防",
+ "players": [
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#8（号码清晰），弧顶持球举臂准备投篮/传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），左肘区伸手干扰DAL_8"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15（谢泼德），篮下站位，面向DAL_8"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉），左侧45度低位卡位"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）实为DAL球员，此处应为HOU球员误判；修正：红白球衣#21不可见，实际为DAL_21（加福德）在罚球线内侧防守，故id改为DAL_21"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德），罚球线内侧协防，面对HOU_10"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右翼45度空切后回撤"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），右底角等待接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16（考德威尔-马丁），左底角移动中"
+  },
+  {
+   "id": "DAL_37",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#37（号码疑似，非标准DAL号码表；可能为替补或误标），左肘区站位，疑似为DAL_8掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_8"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与右底角DAL_00之间开阔；左翼被压缩",
+   "gravity_hint": "DAL_8吸引HOU_10+HOU_15双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_8",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "DAL_00"
+  ],
+  "gravity_creator": [
+   "DAL_8"
+  ],
+  "actual_action": "DAL_8弧顶持球面对HOU_10单防+HOU_15协防，准备中距离出手或分球右翼",
+  "alternatives": [
+   {
+    "option": "传右底角DAL_00三分",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分左翼DAL_37",
+    "probability": 0.2
+   }
+  ],
+  "why": "DAL_8处于高位孤立点，HOU收缩内线形成双人包夹，迫使选择高难度中投或冒险分球",
+  "counterfactual": "若HOU_15不上抢，则DAL_8可轻松突入篮下"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

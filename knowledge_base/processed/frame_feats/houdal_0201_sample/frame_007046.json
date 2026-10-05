@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007046.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:46.9",
+  "shot_clock": 6,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第3节剩余46.9秒，进攻时间6秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白衣20号与30号在篮下协防，蓝衣13号与5号（？）形成高位双掩护站位雏形",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左翼三分线外举手要球，姿态开放"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，弧顶后撤步防守，面向持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（疑为亚当斯/卡佩拉误标，实际应为#20非HOU注册号；但画面可见红白20号在篮下卡位），篮下低位防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，篮下右侧贴身干扰蓝衣30号"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，罚球线左侧持球，面对HOU 10号防守"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇，左肘低位空切路线，未接球"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑为莱夫利或加福德，号码清晰为30），篮下接应，被HOU 20+30双人包夹"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（疑似#7或#8），右翼回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_15开阔，无人紧逼",
+   "gravity_hint": "DAL_30吸走两人防守（HOU_20与30）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_13",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_30"
+  ],
+  "actual_action": "DAL_13持球发起高位挡拆，DAL_30顺下至罚球线内一步，HOU双人收缩护框，13号暂未出球",
+  "alternatives": [
+   {
+    "option": "DAL_13突分左翼HOU_15",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_13急停中投",
+    "probability": 0.35
+   }
+  ],
+  "why": "挡拆后防守收缩明显，顺下者受双人压力，持球人有时间观察但未决策",
+  "counterfactual": "若HOU不双人包夹DAL_30，则其顺下可直接攻筐"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

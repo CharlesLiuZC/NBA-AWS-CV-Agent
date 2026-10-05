@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009153.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:24",
+  "shot_clock": 18,
+  "score": "HOU 103-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103 vs DAL 93，第4节剩余4:24，进攻时间18秒；画面为实时比赛非回放（无回放横幅叠加，CCTV5直播标识+现场观众动态）"
+ },
+ "possession": "HOU（白球衣17号伊森持球推进至右翼，面向篮筐）",
+ "formation": "offense: motion；defense: man（HOU多点无球跑动牵制，DAL外线紧贴人盯人，内线1人协防篮下）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，右翼持球，面对DAL#31防守，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，右翼贴身防守HOU#17，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，已在油漆区低位卡位，被DAL#2与#13包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，内线协防申京，左臂举高封堵路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，左肘低位卡申京身侧，防止其转身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弧顶空切向左翼移动"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": false,
+   "desc": "深蓝球衣#35（非标准号码，应为裁判误标或球员临时号；实际为DAL替补席旁站立球员，但记分牌下方穿35号黑灰训练服者为场边工作人员，故判为official_1；此处可见一穿深蓝35号球衣球员在底线附近，疑似#0克里斯蒂误标，保守标out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU#1与#10未入镜但路线可延展",
+   "gravity_hint": "HOU#28申京吸走两人防守（DAL#2与#13）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_17",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#17右翼持球，申京低位要球形成挡拆假象，实为吸引包夹后分球左翼空位",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "申京已落位低位且被双人围堵，17号未立即传球而是观察防守轮转，属典型PnR诱骗阶段",
+  "counterfactual": "若DAL不包夹申京，则17号可直接中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

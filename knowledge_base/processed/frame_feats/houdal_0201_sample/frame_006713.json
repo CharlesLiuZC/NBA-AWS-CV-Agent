@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006713.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:38",
+  "shot_clock": 14,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 87 - DAL 78，第三节剩余1:38，进攻时间14秒；顶部横幅为直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白队28号申京持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（白队双人高位站位形成horns起手，蓝队全员一对一盯防，9号与5号分别对位申京与右侧翼）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（红边白字），弧顶持球，面向篮筐，左手控球，右脚前探"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣9号（号码清晰），左肘区贴身防守申京，双臂张开"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣5号范弗里特，右翼三分线外站立，面向申京"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣30号（疑似马绍尔13号误标？但画面中该球员穿30号深蓝，实际DAL无30号；保守标out_1），左肘区背身站位",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，位于罚球线内一步，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣10号（欧文？但欧文通常11号；此处号码清晰为10，DAL无10号，标out_2），后场左侧回追"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣17号伊森，左底角三分线外静止站位"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防预备",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣1号（鲍威尔？但鲍威尔7号；号码清晰为1，DAL无1号，标out_3），右底角观察"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼5号与左角17号形成双侧空间点，中路略拥挤",
+   "gravity_hint": "28号申京持球吸引9号紧逼，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "DAL_9"
+  ],
+  "space_creator": [
+   "HOU_5",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球执行horns战术，9号贴身防守，5号与17号分置两翼拉开空间，1号顺下试探",
+  "alternatives": [
+   {
+    "option": "申京突分至右翼5号三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假投真传给顺下的1号上篮",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns阵型下持球人有高位掩护选项，当前无掩护人到位，属初始传导阶段",
+  "counterfactual": "若左肘30号为真实DAL球员且上前掩护，则申京可借掩护突破或分球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

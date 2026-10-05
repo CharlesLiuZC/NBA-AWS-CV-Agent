@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000558.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；回放横幅显示‘NBA常规赛 独行侠—火箭’，但无实时比分"
+ },
+ "possession": "HOU（红白1号阿门·汤普森持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（独行侠蓝衣32号弗拉格退防中，HOU 1号在右翼持球，另一HOU球员在左底角红色区域倒地，疑似刚完成抢断或争球）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，背对镜头持球向中场推进，位置在右侧三分线外"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，背号清晰，正从左侧向篮下回追，身体前倾"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白28号申京，位于左底角红色区域倒地，疑似刚完成拼抢"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球员（号码模糊），站在罚球线内，面向HOU 1号方向"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球员（号码不可辨），在后场左侧边线附近移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU 1号持球无人紧贴；左底角空间被占据但有倒地球员",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_1",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 1号持球快速推进，DAL 32号回追，申京倒地于左底角，属攻守转换初期",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_reset",
+    "probability": 0.3
+   }
+  ],
+  "why": "左底角球员倒地+持球人快速前移，符合抢断/篮板后快攻启动特征",
+  "counterfactual": "若申京未倒地且起身后接应，则可能形成2v1快攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.75
+}

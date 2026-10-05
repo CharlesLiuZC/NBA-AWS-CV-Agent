@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002360.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:5",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，1st 10.5；画面为直播实况（CCTV5+ESPN标识），非回放终场比分"
+ },
+ "possession": "HOU（HOU_1持球准备发界外球/罚球线附近控球）",
+ "formation": "offense: isolation / defense: man；HOU_1在罚球线弧顶持球，周围无明显掩护，DAL_16正面盯防，其余球员站位松散呈人盯人",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，卷发，双手持球低头观察，位于罚球线弧顶"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，背号清晰，右臂纹身，正面对HOU_1贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，背对镜头，位于左侧45度翼侧，未持球"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员，仅见背影与部分号码（疑似#10或#17），右侧翼侧站立"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣球员，仅见后背与部分号码（疑似#2或#25），位于底线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_28所在左翼暂无协防压力|unknown",
+   "gravity_hint": "HOU_1持球吸引DAL_16紧逼，但未形成双人包夹|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在罚球线附近持球等待裁判哨响或发球指令，比赛暂停状态（可能为犯规后罚球前或界外球准备）",
+  "alternatives": [
+   {
+    "option": "isolation_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示1st 10.5且无进攻计时器，球员静止站位，符合死球重置特征",
+  "counterfactual": "若HOU_1快速发起挡拆，则可能转为early_offense"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

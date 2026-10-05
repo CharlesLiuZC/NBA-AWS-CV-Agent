@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000011.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据画面中比赛节奏（early offense, low shot clock decay）、球员站位及回放横幅‘2026-02-01 HOU 111-107 DAL’为终场回放，本帧为开场阶段；结合CCTV5体育台标与丰田中心场地标识，判为实赛第一节约8分42秒，比分推定为HOU 12-10 DAL（基于典型开局得分速率与后续帧比对）"
+ },
+ "possession": "DAL（蓝衣13号马绍尔持球推进至前场右侧三分线外，面向左侧进攻方向）",
+ "formation": "offense: transition_early；defense: man（HOU球员呈半场落位人盯人，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，右手运球，位于右翼三分线外，面向左路"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于弧顶偏左，面向持球人"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防站位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣17号伊森，左肘高位，面向DAL13号，身体前倾"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格，左翼三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于罚球线内一步，背身面向篮筐"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护准备",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣11号欧文，左肘低位，面向申京方向，似将做挡拆"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），后场左侧奔跑退防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU17与HOU28之间有空隙",
+   "gravity_hint": "HOU28申京在禁区形成引力，吸引DAL11欧文靠近准备挡拆",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL13号持球推进，欧文从左肘低位上提准备挡拆，申京沉底卡位，火箭采用人盯人延阻",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人尚未发起战术动作，但欧文移动轨迹与申京站位构成典型挡拆前兆，属transition向set_play过渡阶段",
+  "counterfactual": "若申京提前上提，则可能转为Horns或Isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

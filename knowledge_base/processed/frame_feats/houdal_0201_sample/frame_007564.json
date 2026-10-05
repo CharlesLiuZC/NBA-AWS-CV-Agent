@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007564.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:30",
+  "shot_clock": 24,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 9:30，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（球员#7杜兰特举手示意，身前队友#10贾巴里·史密斯背对镜头持球准备发边线球）",
+ "formation": "offense: horns / defense: man；火箭在前场左侧边线组织，双人高位站位（#7与#10），独行侠贴身人盯人布防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "举手要球/指挥战术",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，短发胡须，左手五指张开举至肩高，面向右侧队友，位于左侧边线外一步"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球发边线球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，背对镜头，双手持球于腰腹，正对球场，左臂微屈护球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，戴黑帽，正面对#10施压，双臂张开，重心低"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（卷发，背影），位于弧顶偏左，面向篮筐移动"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣球员（短发，戴眼镜），侧身站立于右侧45度，注视前场"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角开阔，但无HOU球员占据；弧顶有HOU球员但被盯防",
+   "gravity_hint": "HOU_7吸引至少一名DAL球员注意（#32主防#10但视线随#7移动）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU在左侧边线执行死球后发球，#7举手要球，#10准备发球，DAL采用人盯人压迫式防守",
+  "alternatives": [
+   {
+    "option": "假传真投：#10佯装发球给#7实则传弧顶",
+    "probability": 0.3
+   }
+  ],
+  "why": "比赛进行至Q4 9:30，比分接近，死球后常规边线球组织，无快攻迹象",
+  "counterfactual": "若#7未举手，#10可能直接发给低位卡位的中锋"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

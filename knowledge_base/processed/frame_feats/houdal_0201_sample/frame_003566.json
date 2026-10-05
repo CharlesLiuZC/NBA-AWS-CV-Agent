@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003566.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:51",
+  "shot_clock": 10,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:51，进攻时限 10 秒；画面为实时比赛（非回放），CCTV5+央视网水印，Toyota Center 场馆"
+ },
+ "possession": "HOU（红白球衣 #30 持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL #7 & #32 near basket, #13 helping)；HOU 3人在油漆区形成三角站位，DAL 4人收缩内线",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉）在油漆区中路持球，面对 DAL #7 防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）在右肘高位空切，未被紧贴，视线盯球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1（阿门·汤普森）在右侧45度三分线外站位，手已举起准备接应"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #7（鲍威尔）贴身防守 HOU #30，双臂张开封堵突破路线"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格）在左低位协防，与 #7 形成双人包夹趋势"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔）在弧顶位置回撤，观察持球人动向"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似 #10 贾巴里·史密斯）在左底角三分线外空位站定"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼 #1 与左底角 out_1 开阔，HOU 外线有双空间点",
+   "gravity_hint": "HOU #30 吸引 DAL #7 + #32 双人注意力，形成局部重压",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_30",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #30 在罚球线持球，HOU #7 从右肘下顺，DAL #7 主防、#32 协防形成双人压迫，进攻尚未完成出手",
+  "alternatives": [
+   {
+    "option": "isolation on HOU_30",
+    "probability": 0.4
+   },
+   {
+    "option": "horns set with screen by HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU #7 从高位向篮下移动轨迹符合掩护后顺下，且 #30 持球未立即突破，符合挡拆启动阶段",
+  "counterfactual": "若 DAL #32 不协防，则 HOU #30 可直接中距离跳投或分给右翼 #1 三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

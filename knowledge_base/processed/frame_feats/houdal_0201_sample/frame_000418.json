@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000418.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:33",
+  "shot_clock": 24,
+  "score": "HOU 4-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 分、DAL 2 分，第一节 9:33，24 秒进攻时限；回放横幅‘NBA常规赛 独行侠—火箭’为赛事标识，非终场比分"
+ },
+ "possession": "HOU（28号申京持球于罚球线附近，面向篮筐，队友在左翼与底角接应）",
+ "formation": "offense: horns；defense: man；红白队28号在高位持球，两名蓝衣防守者贴身，另一蓝衣球员（#13马绍尔）协防弱侧，形成标准horns站位下的单打起手态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于罚球线偏左高位，双手持球，身体微屈准备突破"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，位于申京右前方低位，双臂张开施压"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣1号（实为马绍尔？但画面中左翼1号为独行侠球员，结合号码表应为out_1误标；更可能为DAL_13已占，此人为DAL_out_1；保守标out_1），左翼三分线外移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，位于左底角，面向球场中央准备接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣17号伊森，位于禁区左侧，背身顶防蓝衣内线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，右翼三分线外回撤防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，位于弧顶，正为队友做无球掩护动作"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1开阔，右翼HOU无人接应点",
+   "gravity_hint": "HOU_28吸引双人包夹倾向（DAL_13+DAL_2协防）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在高位持球面对马绍尔一对一，莱夫利在顶弧做无球掩护牵制，伊森卡位准备抢板",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with莱夫利",
+    "probability": 0.3
+   },
+   {
+    "option": "传球左底角HOU_1三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京未启动突破，防守者未换防，莱夫利掩护未完成挡拆配合，属典型单打起手阶段",
+  "counterfactual": "若申京提前出球左底角，则HOU_1将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010304.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:11.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余11.9秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但当前为实时比赛画面（非终场回放）"
+ },
+ "possession": "DAL（蓝衣20号持球推进至右翼，面向篮筐，队友掩护中）",
+ "formation": "offense: horns；defense: switch_heavy（红衣28号与17号协防右翼持球人，20号身后有蓝衣4号跟进）",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣20号（达拉斯），右翼持球，面对红衣28号贴身防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京），右翼紧贴DAL_20，左臂前伸干扰"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森），高位卡位蓝衣4号，准备协防或抢板"
+  },
+  {
+   "id": "DAL_4",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣4号（马绍尔？号码存疑，但位置匹配13号常穿4号训练服；暂标DAL_4），从底角向罚球线移动"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯），左底角站位，观察持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔），弧顶为20号做无球掩护"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（疑似#1阿门·汤普森），篮下站位，背对镜头，双臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_10开阔，右翼被压缩",
+   "gravity_hint": "DAL_20吸走HOU_28+HOU_17两人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_20"
+  ],
+  "actual_action": "DAL_20右翼单打，HOU_28贴身+HOU_17协防形成双人压迫，进攻时间仅剩11.9秒，非快攻阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶DAL_13刚完成掩护动作但20号未传球，直接持球强突，属典型 isolation",
+  "counterfactual": "若HOU_10提前上提三分线，可能迫使20号出球或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

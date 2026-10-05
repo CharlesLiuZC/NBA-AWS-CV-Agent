@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003662.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:32",
+  "shot_clock": 24,
+  "score": "HOU 46-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 46 - DAL 41，第二节剩余 4:32，进攻时间 24 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "DAL（独行侠球员背对镜头持球/准备发边线球，面向右侧篮筐方向）",
+ "formation": "offense: transition_early（快攻启动阶段，无完整落位）；defense: man（双方球员一对一盯防姿态明显，无区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号25（P.J.华盛顿），左臂大面积纹身，面朝右前方，处于高位肘区无球移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背影可见，短卷发，位于画面左侧近中线处，双手持球面向右侧，疑似准备发边线球"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣侧影，短发，位于左翼45度，正面对DAL持球人施压"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣部分可见于画面底部边缘，仅肩部与手臂入镜，位置靠近禁区"
+  },
+  {
+   "id": "DAL_out_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣右翼侧影，仅后脑与肩部可见，朝向篮下移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防守重心偏左",
+   "gravity_hint": "DAL_25（25号）吸引部分注意力但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_25",
+   "DAL_out_1"
+  ],
+  "space_creator": [
+   "DAL_out_3"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "独行侠在己方前场边线发球，尚未形成进攻阵型，属死球重启阶段",
+  "alternatives": [
+   {
+    "option": "transition",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示进攻时间满24秒且无运球/投篮动作，持球人静止持球准备发球，符合死球重置特征",
+  "counterfactual": "若持球人快速传给右翼空位，则可能转为early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

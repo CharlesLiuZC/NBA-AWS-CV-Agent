@@ -1,0 +1,106 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005390.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:55",
+  "shot_clock": 24,
+  "score": "HOU 65-57 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 57，第3节 8:55，进攻时间24秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非回放帧"
+ },
+ "possession": "HOU（红白球衣球员背对镜头在右侧，持球/准备发球方向朝左，DAL球员面向其防守）",
+ "formation": "offense: transition_early；defense: man（HOU球员刚过半场，DAL球员一对一贴防，无明显阵型结构）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣、浅金发、胡须、面部清晰，号码32模糊但背景黑衣32可佐证，位于右翼侧身望向左侧"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球/发球准备",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背影，细辫发型，肩部可见红白条纹，位置与DAL_32对位，右手似持球"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣模糊背影，号码不可辨，位于画面中后方偏左，手臂抬起"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣局部，仅见右肩与手臂，位于画面底部中央偏右，疑似内线站位"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣局部，仅见左臂与部分躯干，位于DAL_32左后方，姿态前倾"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，无DAL球员紧贴",
+   "gravity_hint": "DAL_32未吸走双人，防守重心偏右",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_7在右翼接球后组织推进，DAL_32单防，进攻尚未形成战术落位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "比赛刚进入第三节，24秒完整，球员处于半场过渡阶段，无掩护动作或落位信号",
+  "counterfactual": "若HOU_7选择快速传左翼空位，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

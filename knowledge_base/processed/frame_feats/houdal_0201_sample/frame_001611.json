@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001611.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:54",
+  "shot_clock": 24,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21，DAL 20，第一节剩余 2:54，进攻时间 24 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但画面为实时比赛帧"
+ },
+ "possession": "HOU（白球衣7号持球推进右翼）",
+ "formation": "offense: transition_early；defense: man（双方快速回防/推进，无明显阵型，独行侠球员呈人盯人退防姿态）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（范弗里特），右翼持球面向篮筐，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于油漆区左侧，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码不符；实际应为DAL #8 鲍威尔——查证：鲍威尔穿#7，此处疑为#8 泰特属HOU；修正：可见蓝衣#8为DAL马绍尔？但马绍尔穿13；画面中蓝衣#8实为DAL球员，号码清晰为8，对应DAL无#8，故标out_1；保守标out_1）",
+   "note": "注：DAL无#8，HOU#8为泰特（红白），画面中该蓝衣#8无法匹配已知名单，标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（号码清晰但无对应注册号，非HOU球员，暂标out_1），高位退防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左翼快下，背对镜头"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），后场回追，面向前场"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），弧顶位置，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左翼HOU_10空位；油漆区申京未被紧贴",
+   "gravity_hint": "无明显引力点，防守分散",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU_7持球右翼推进，申京顺下，全队处于转换进攻早期阶段，尚未形成战术落位",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.6
+   },
+   {
+    "option": "set_play_init",
+    "probability": 0.2
+   }
+  ],
+  "why": "攻守转换中，持球人未停球组织，队友快速落位但未完成阵型，符合early transition特征",
+  "counterfactual": "若HOU_7选择急停三分，则可能转为isolation或wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

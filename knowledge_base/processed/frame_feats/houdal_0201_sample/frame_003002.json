@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003002.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:30",
+  "shot_clock": 14,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 35 HOU 37，2nd 8:30 14；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣9号持球推进至弧顶，面向右侧三分线）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（9号+28号），火箭四人落位半场人盯人，申京（28）在罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣9号（马绍尔）持球于弧顶，面向右翼，准备突破或传球"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣28号（弗拉格）位于左肘高位，面向篮筐，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）蹲守三秒区左侧，双臂张开防守内线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）站右翼45度，盯防DAL右翼球员（疑似13号）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔实穿13号？但9号已占，此处应为out_1误判；更可能为DAL_11欧文——但号码模糊）→ 改为 out_1：蓝深球衣、短发、右翼站位，号码不可辨"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）站左底角，双手下垂待接应"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣、背号模糊、位于左肘低位，正为持球人做无球掩护"
+  },
+  {
+   "id": "HOU_4",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服4号裁判立于三分线外，非球员；不计入players → 删除此条；补入可见球员：HOU_1（阿门·汤普森）在后场左侧边线附近退防，球衣红白，号码清晰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）位于己方半场左路，回追中"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角贾巴里·史密斯（10号）空位开阔；右翼被杜兰特紧贴",
+   "gravity_hint": "申京（28号）在油漆区形成内线引力，吸引两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_9",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 9号持球于弧顶，队友28号与另一蓝衣球员在高位形成Horns站位，火箭申京沉退护框，进攻尚未发起",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.2
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合Horns战术起手式特征",
+  "counterfactual": "若申京上提换防，则9号可直接突破或分底角10号"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

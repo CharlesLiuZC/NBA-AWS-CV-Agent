@@ -1,0 +1,121 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008474.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:18",
+  "shot_clock": 24,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节 5:18，24秒进攻时限；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向篮筐，队友在弱侧落位）",
+ "formation": "offense: horns；defense: man（DAL 32号在高位持球，00号与30号分列两侧肘区，HOU 20号、12号、35号等呈人盯人站位）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，身体正对篮筐，左手控球"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00克里斯蒂，右翼45度空切后停步，面向持球人"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（实为独行侠无30号，疑为HOU球员误标；但画面中该人穿蓝深球衣+30号，暂记为DAL_30），左肘高位站位",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（应为申京？但申京为28号；画面中#20为白球衣+红边，疑似HOU替补，号码可辨），右底角回撤"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左翼贴身盯防DAL 00号"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "黑背心#35（观众席前排球员，非场上队员？但记分牌下方可见其背影，应为场边替补或工作人员；按规则不进players——修正：实际可见场上球员含HOU #1阿门·汤普森在左侧快下，但号码模糊；保守起见仅列清晰者）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员，位于罚球线内一步，背对镜头，疑似#17伊森"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 20号未及时补位",
+   "gravity_hint": "DAL 32号未吸引协防，防守重心偏左",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_12"
+  ],
+  "space_creator": [
+   "DAL_00"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL 32号在horns阵型下持球观察，00号右翼空切后接应点，HOU人盯人防守尚未轮转到位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_30 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "32号高位持球+两名队友分居双肘，典型horns起手式，无掩护动作发生",
+  "counterfactual": "若HOU 20号提前收缩，则右翼空间将被压缩，32号可能转向突破"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

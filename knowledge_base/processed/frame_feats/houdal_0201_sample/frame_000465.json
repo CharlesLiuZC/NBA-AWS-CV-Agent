@@ -1,0 +1,124 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000465.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:09",
+  "shot_clock": 11,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 9:09，进攻时间11秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（双方在罚球线两侧形成Horns站位，防守方人盯人布防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，面向篮筐，右脚前倾准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京，左肘高位贴身防守DAL_32，双臂张开"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右翼45度空切后停步，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，右底角三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（重复？实为另一人）——修正：可见蓝衣#32仅1人；此为DAL_11欧文（深蓝+白边球衣，背号11部分遮挡但位置匹配），左肘低位做无球掩护"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（疑似，因号码模糊；实际更可能是#1阿门·汤普森，白球衣+1号清晰可见于左侧底线），但画面中左侧底线穿白1号者为HOU_1阿门·汤普森，正退防至油漆区边缘；#7未清晰可见→改标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣（号码模糊，疑似#17伊森），左翼快速回撤，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_10开阔，右翼DAL_0有接球空间",
+   "gravity_hint": "DAL_32持球吸引HOU_28紧贴，未明显吸双人",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32在Horns阵型下持球观察，HOU_28高位协防，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "DAL_32突分右翼DAL_0",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL_32回传给弱侧掩护人",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位下持球人通常先观察高位掩护与底角空间，当前无强攻迹象",
+  "counterfactual": "若HOU_10被收缩夹击，则右翼空间将更开放，利于DAL_0切入"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

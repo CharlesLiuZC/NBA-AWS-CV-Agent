@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001442.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:19",
+  "shot_clock": 19,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 17，DAL 16，第一节 4:19，24秒进攻计时器剩19秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#7持球于右翼，面向弧顶推进）",
+ "formation": "offense: motion；defense: man；火箭右侧三人轮转掩护跑位，独行侠四人落位人盯人，一人补弱侧协防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球于右翼三分线外，身体微侧向内线，无明显防守贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内一步背身站位，面对DAL#25，双手张开准备接应"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）贴防HOU#28于高位肘区，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）从左底角向弧顶移动，未持球"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（伊森？注：HOU无20号；实际为客队误标或镜头错位，但球衣清晰为HOU白底红字20号，暂标HOU_20）位于左肘低位，面向篮筐准备切入"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）回撤至三分线顶弧，双臂展开防突破"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似#1阿门·汤普森）位于左底角三分线外，空位等待"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，HOU_20与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_7持球吸引DAL_32与DAL_25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "out_1",
+   "HOU_20"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7右翼持球观察，HOU_28高位策应，HOU_20顺下试探，DAL执行人盯人防挡拆起手",
+  "alternatives": [
+   {
+    "option": "HOU_7突分至HOU_20顺下上篮",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7传左底角out_1三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（19秒），阵型未压缩，持球人有视野且空间点已拉开",
+  "counterfactual": "若DAL提前换防或收缩，HOU_7将被迫急停中投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

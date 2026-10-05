@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005768.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:26",
+  "shot_clock": 15,
+  "score": "HOU 59-61 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左上角显示TOL FLV CC，主队HOU（红白）59分，客队DAL（蓝深）61分；比赛时间6:26，进攻时限15秒；回放横幅‘独行侠—火箭’为赛事名称，非当前比分"
+ },
+ "possession": "HOU（红白球衣球员持球推进，位于弧顶偏右，面向篮筐）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（两名DAL球员包夹持球人，另一名DAL球员协防内线）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左翼站位，面向球场中央，未参与直接对抗"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿），高位肘区伸臂干扰持球人，背对镜头但号码清晰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#21（加福德），内线蹲守，头戴白色发带，正面对持球人形成第二层防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），弧顶持球，身体前倾突破姿态，被DAL_25与DAL_21双人压迫"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），右翼侧身观察，双手下垂，处于弱侧轮转位置"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7左翼开阔，但未及时外弹；右底角无可见队友",
+   "gravity_hint": "HOU_28持球吸引DAL_25+DAL_21双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_25",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京弧顶持球面对华盛顿+加福德双人紧逼，尚未出球或出手，处于强对抗单打起手阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screening for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人无明显掩护动作，两名防守人主动收缩而非被挡拆牵制，符合单打特征",
+  "counterfactual": "若HOU_7提前外弹至左底角，可能创造wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

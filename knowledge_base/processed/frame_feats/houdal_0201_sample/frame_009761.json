@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009761.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:56.6",
+  "shot_clock": 12,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 107 - DAL 105，第4节剩余56.6秒，进攻时限12秒；顶部横幅为直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#7持球于左翼高位，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白队双掩护站位（#10与#17在罚球线两侧），蓝队外线紧逼、内线沉退防顺下",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左肘高位持球，面对DAL#32贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）紧贴HOU#7，右臂前伸施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）在罚球线左侧做无球掩护，背对篮筐"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17（伊森）位于左低位卡位，面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（疑似马绍尔，实穿13号但画面中号码模糊，暂按可见数字标3）在右翼回追"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28（申京）刚过半场向左底角移动，未持球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）位于左底角空位，等待传导"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣未辨识号码球员在弧顶移动，疑似#11欧文（面部遮挡+角度问题）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL#0开阔，HOU#17低位有接球空间",
+   "gravity_hint": "HOU#7持球吸引DAL#32+潜在协防者（#10附近有蓝队球员收缩）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7持球于左肘，HOU#10上前作掩护，形成挡拆起手式；DAL#32绕掩护追防，内线#2/13尚未完全落位",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "horns_set_pass_to_corner",
+    "probability": 0.4
+   }
+  ],
+  "why": "双高位站位+持球人启动方向明确指向掩护轴心，符合horns衍生挡拆结构",
+  "counterfactual": "若HOU#10未及时上提掩护，则HOU#7将被迫单打或回传，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

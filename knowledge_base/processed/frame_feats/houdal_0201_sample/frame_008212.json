@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008212.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:49",
+  "shot_clock": 24,
+  "score": "HOU 96-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 96 - DAL 85，第4节剩余6:49，进攻时间24秒；画面为实时比赛非回放（无回放横幅覆盖球场）"
+ },
+ "possession": "DAL（蓝衣球员#16在左侧边线持球准备发界外球，面向前场）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，尚未形成进攻阵型，属界外球重启阶段）",
+ "players": [
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球发界外球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#16（考德威尔-马丁）左翼持球，面向中线准备发球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#7（杜兰特）高位站位，盯防DAL内线接应点"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#28（申京）位于罚球线内，背对镜头，疑似卡位"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#32（弗拉格）右翼空切路线启动，未持球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "DAL蓝深球衣#2（莱夫利）低位卡位，面对HOU#28申京"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣（号码模糊，疑似#10贾巴里·史密斯）站在三分线顶弧"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣（号码不清，疑似#0克里斯蒂）在后场右侧回撤"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，DAL#32与#0有潜在空位",
+   "gravity_hint": "HOU#7杜兰特高位吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_16",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL#16准备发边线球，HOU全员落位防守，尚未进入战术执行阶段",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_corner",
+    "probability": 0.3
+   },
+   {
+    "option": "screen_set_for_center",
+    "probability": 0.2
+   }
+  ],
+  "why": "界外球刚发出前静止帧，进攻方未启动战术动作，属死球重置阶段",
+  "counterfactual": "若HOU提前包夹发球人，则可能造成5秒违例"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

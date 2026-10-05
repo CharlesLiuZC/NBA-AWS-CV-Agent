@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001592.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:04",
+  "shot_clock": 12,
+  "score": "HOU 21-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 18，第1节剩余3:04，进攻时间12秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白队20号持球推进至弧顶，面向右侧翼）",
+ "formation": "offense: horns；defense: man（白队20号在弧顶持球，28号与21号站高位双掩护位，蓝队10号、21号、32号呈人盯人落位）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣20号（谢泼德）持球于三分线顶弧，面向右侧，准备组织"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京）站左肘高位，面向篮筐，未接球"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣10号（克里斯蒂）贴防HOU 20号左侧，手臂张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣21号（加福德）站右肘低位，面向申京方向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（杜兰特）站右翼45度，空位等待"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣32号（弗拉格）位于右底角，回撤防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝球衣0号（克里斯蒂？但号码冲突，实为0号应为克里斯蒂，此处疑为重复识别；更可能为DAL_0即克里斯蒂已列，故此人为DAL_25 P.J.华盛顿，穿深蓝0号？但官方号码不符→置信低，暂标out_1）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼7号与右底角32号之间有开阔空间",
+   "gravity_hint": "HOU 28号申京在高位吸引两名蓝队内线注意（21号+潜在协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_20",
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 20号持球于弧顶，申京与另一内线站高位形成horns阵型，7号外弹至右翼空位，蓝队人盯人防守尚未轮转到位",
+  "alternatives": [
+   {
+    "option": "传球右翼7号三分出手",
+    "probability": 0.6
+   },
+   {
+    "option": "20号突破中路分球底角",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns站位+7号空位+防守未收缩，构成典型三分机会",
+  "counterfactual": "若DAL 21号提前换防申京，则7号将被补防，空间压缩"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

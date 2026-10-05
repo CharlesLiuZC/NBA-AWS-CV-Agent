@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002476.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:41",
+  "shot_clock": 24,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 分、DAL 28 分，第二节剩余 11:41，进攻时限 24 秒；画面为实时比赛（非回放），CCTV5+体育台标与现场观众、裁判、球员动作一致"
+ },
+ "possession": "HOU（#30 持球于罚球线附近准备出手）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 红白队在弧顶双掩护站位，蓝深队四人低位协防、一人盯防持球人",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #30（卡佩拉）位于罚球线右侧高位持球，双脚开立准备投篮"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #2（亚当斯）在左翼三分线外站位，无球等待"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣 #21（加福德？注：实际应为 DAL_21，此处修正为 DAL_21；但按球衣色判断：红白队无21号，故该人为 DAL_21）——更正：蓝深球衣 #21（加福德）在油漆区卡位，对抗HOU_13"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13（马绍尔）在油漆区贴身防守HOU_30，双手张开"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #2（莱夫利）在右翼三分线外回撤，面向持球人"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（杜兰特）在弧顶高位移动，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #32（弗拉格）在后场左侧边线附近，刚完成回防"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_2开阔，右底角空虚",
+   "gravity_hint": "HOU_30吸走DAL_13与潜在协防者，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_shot",
+  "key_players": [
+   "HOU_30",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在 horns 站位下于罚球线右侧中距离跳投，DAL_13单人贴防未封盖",
+  "alternatives": [
+   {
+    "option": "HOU_30传球左翼HOU_2三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_30假投真传内线HOU_7顺下",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于高效率中距离区域，防守人未协防，且队友站位提供传导选项",
+  "counterfactual": "若DAL采用换防或夹击，则HOU_30将被迫出球，可能触发HOU_2空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

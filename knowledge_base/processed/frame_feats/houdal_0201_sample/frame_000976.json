@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000976.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "7:10",
+  "shot_clock": "24",
+  "score": "HOU 6-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 8 - HOU 6，第1节剩余7:10，进攻时间24秒；画面右上角直播标识与CCTV5台标确认为实时比赛转播帧，非回放"
+ },
+ "possession": "DAL（球员32号在前场持球/组织，面向右侧推进方向）",
+ "formation": "offense: horns；defense: man（独行侠32号在弧顶持球，队友站位呈Horns结构；火箭防守人贴身盯防，无明显换防或区域迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格），金色短发，位于弧顶，双手持球，口微张似呼喊战术"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京），位于左肘高位，侧身面向32号，双臂张开施压"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣，号码模糊，位于左翼45度，面向篮筐移动中"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣，号码不可辨，右翼站立，背对镜头，手臂微抬"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣，仅见背部与肩部，位于禁区边缘，面向32号方向"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，左翼被申京压缩|unknown",
+   "gravity_hint": "DAL_32未明显吸引双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32在弧顶持球启动Horns战术，申京高位协防，其余球员站位待命",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶持球+两侧高位站位符合Horns标准起手式，无掩护动作发生",
+  "counterfactual": "若右翼球员外弹接球，则可能转为wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003293.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:15",
+  "shot_clock": 24,
+  "score": "HOU 42-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42，DAL 分数被遮挡；ESPN横幅显示 HOU 19-29（11th IN WEST），DAL 29-17（4th IN WEST）为赛季战绩非本场比分"
+ },
+ "possession": "HOU（#7持球于右翼三分线外，面向篮筐）",
+ "formation": "offense: horns；defense: man（HOU #7在右翼持球，#17在左翼无球，DAL #13贴身防守#7，另一DAL球员协防中路）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）右翼持球，面对DAL#13防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）左翼站位，面向持球人，未被紧逼"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）贴身防守HOU#7，双臂张开"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#2莱夫利）站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（短发+白色头带）从左侧快下，已过半场"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU#17左翼开阔，但未接应；底角空虚",
+   "gravity_hint": "HOU#7吸引DAL#13紧逼，中路协防者存在但未包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7右翼持球单打，DAL#13一对一紧逼，进攻尚未发起投篮或突破",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #17 screen",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人处于经典horn位置，队友站位对称，但无掩护动作发生",
+  "counterfactual": "若#17上提作掩护，可形成标准horn pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004713.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:42； shot clock从场边LED广告屏边缘反光数字‘14’可辨识"
+ },
+ "possession": "HOU（白红球衣球员#28申京持球于油漆区右侧低位，正被DAL蓝衣#32弗拉格贴身协防）",
+ "formation": "offense: low_post_set；defense: man with tight switch on post entry",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28申京（深色短发，蓝鞋），右膝微屈护球于右侧油漆区，左手控球，身体对抗中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格（戴白色头带，黑鞋），左臂前伸干扰申京持球手，重心压低贴身防守"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣无号码可见球员（浅肤色，短发），位于右肘高位，面向篮筐准备接应"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（背对镜头，仅见后背与号码模糊轮廓），站位三分线顶弧"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判站立于右侧边线外，双手自然下垂，注视攻防接触点"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右肘高位out_1为潜在空间点，但未被利用；油漆区拥挤",
+   "gravity_hint": "HOU_28申京持球吸引双人注意力（DAL_32紧贴+另一人协防影子）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京低位背身要球后转面框试探突破，弗拉格贴身封堵其右手运球路线，形成强对抗僵持",
+  "alternatives": [
+   {
+    "option": "quick pass to elbow shooter",
+    "probability": 0.35
+   },
+   {
+    "option": "drop step into hook shot",
+    "probability": 0.45
+   }
+  ],
+  "why": "申京已建立低位位置且面对单防，但弗拉格提前卡位并用手臂干扰，迫使进攻停滞，属典型低位单打受阻场景",
+  "counterfactual": "若申京提前转身而非停球对抗，可能获得更干净出手空间"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

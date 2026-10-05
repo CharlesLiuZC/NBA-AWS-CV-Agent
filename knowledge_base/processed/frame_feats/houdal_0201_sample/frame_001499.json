@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001499.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:50",
+  "shot_clock": 16,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 18 - HOU 17，第一节 3:50，投篮计时器 16 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣球员#1持球于右翼，面向弧顶推进）",
+ "formation": "offense: horns；defense: man；HOU在前场双高位站位发起战术，DAL四人落位人盯人防守",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森）持球于右翼，面对DAL#7鲍威尔单防，身体微侧准备突破"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）贴身防守HOU#1，双手张开，重心压低"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#20（伊森）位于左翼三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）站高位肘区，面向篮筐，手臂展开防切入"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#17（伊森？注：号码冲突，实际应为#17伊森已在右翼？校正：画面中油漆区白红#17为伊森，但与#1同队；此处为#17伊森在罚球线内一步准备接应）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）蹲守篮下左侧，注视持球人"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#12（亚当斯）站弧顶，背对篮筐做高位掩护姿态"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于左底角，回撤至三分线内一步"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角DAL#32与右翼HOU#20形成两侧开阔空间",
+   "gravity_hint": "HOU#1持球吸引DAL#7紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_12",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_20",
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU#1持球于右翼，HOU#12高位掩护启动，DAL执行人盯人防守，尚未触发挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horn set初始阶段特征",
+  "counterfactual": "若HOU#1选择直接突破而非观察，可能触发early transition或造犯规"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

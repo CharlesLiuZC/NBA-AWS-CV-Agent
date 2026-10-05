@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001436.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "2nd",
+  "game_clock": "6:46",
+  "shot_clock": 22,
+  "score": "HOU 28-39 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 28（红底白字），DAL 39（蓝底白字）；右下角横幅显示 MIL 107 @ DET 114 为另一场回放信息，非本场比分"
+ },
+ "possession": "HOU（红衣15号持球于左翼高位，面向篮筐，队友向右侧移动）",
+ "formation": "offense: horns / motion；defense: man with drop coverage on paint (DAL #13 and #2 visible in help positions)",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左肘高位持球，面对DAL#2防守，身体微侧准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内一步，背身卡位DAL#2莱夫利，双手张开要球"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，贴防HOU#28申京，双臂展开封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，右翼快速回撤，面向进攻方向，未参与当前对位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外站位，举手要球，无防守人紧逼"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），位于弧顶，向右翼切出，疑似掩护后外弹"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨），后场中线附近回追，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_15"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU#7空位开阔，右翼HOU#15有突破空间",
+   "gravity_hint": "HOU#28申京在油漆区吸引DAL#2与潜在协防，形成内线引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set_with_isolation_element",
+  "key_players": [
+   "HOU_15",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#15在左肘高位持球观察，HOU#28低位卡位要球，HOU#7外弹至左底角空位，DAL执行人盯人+弱侧收缩",
+  "alternatives": [
+   {
+    "option": "HOU#15突分给HOU#7三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU#15背身单打DAL#2",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns站位下持球人有多个选择，且左底角空间点已形成，符合战术设计意图",
+  "counterfactual": "若DAL换防或包夹HOU#15，则HOU#28顺下将获得空接机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

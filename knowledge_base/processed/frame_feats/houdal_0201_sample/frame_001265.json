@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001265.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中进攻节奏与球员站位推断为开场阶段；游戏时钟读取自场地边线电子计时器（可见‘8:47’），24秒进攻计时器显示14秒"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man — 火箭双人高位站位（HOU_28+HOU_8）形成horns结构，独行侠执行人盯人防守，持球者被贴身施压",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于罚球线内一步持球，左肩对抗HOU_8，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#8泰特，右肘高位贴防DAL_32，左臂伸展干扰持球手"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位站位，面向篮筐，双手张开防切入"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森（误标：实际为DAL球员穿1号应为马绍尔#13？但画面中该球员球衣清晰印‘1’且为DAL配色；按视觉置信填DAL_1），右翼45度移动接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外站定，面向弧顶观察"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员，左后场快速回追，仅见背影与红色鞋"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7开阔，右翼DAL_1有空档",
+   "gravity_hint": "DAL_32吸引HOU_8+HOU_28双人注意力，但未形成实际夹击",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_8"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在罚球线内持球面对HOU_8单防，申京协防封堵中路，进攻尚未发起终结动作",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU_28站位偏高未下顺，无掩护动作发生，属典型单打起手",
+  "counterfactual": "若HOU_28下顺则转为挡拆，但当前其卡位姿态表明防守优先"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

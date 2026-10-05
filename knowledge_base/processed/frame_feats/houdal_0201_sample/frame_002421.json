@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002421.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10.5",
+  "shot_clock": "unknown",
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31 - DAL 28，1st节剩余10.5秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右底角#1阿门·汤普森持球，准备发边线球）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，等待发球，无明显战术阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右底角持球准备发边线球，背对篮筐"
+  },
+  {
+   "id": "DAL_81",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防站位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#81裁判旁站立球员（非标准号码，疑似误标；实际应为DAL球员，但号码不可辨，暂标out_1；位置右底角防守发球）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区面向篮筐，未接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（实为HOU卡佩拉？但球衣色不符；画面中该人穿深蓝+白边，应为DAL球员；查表DAL无30号，故标out_1；位于罚球线内，防守姿态）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼三分线外站位，面向发球点"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶位置，双手下垂，观察发球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外，侧身面向球场"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与左底角开阔，HOU_10与HOU_7形成双侧牵制点",
+   "gravity_hint": "HOU_28在高位吸引注意，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU #1在右底角持球准备发边线球，双方球员站位等待，无进攻发起",
+  "alternatives": [
+   {
+    "option": "quick_inbound_to_HOU_28",
+    "probability": 0.4
+   },
+   {
+    "option": "screen_set_for_HOU_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前常规站位，无掩护动作，时间充裕（10.5秒），属死球重置阶段",
+  "counterfactual": "若DAL提前包夹HOU_1，则可能迫使回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

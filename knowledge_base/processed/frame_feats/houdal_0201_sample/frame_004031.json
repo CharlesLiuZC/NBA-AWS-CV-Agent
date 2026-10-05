@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004031.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:49",
+  "shot_clock": 18,
+  "score": "HOU 52-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52，DAL 44，第二节剩余 2:49，进攻时间 18 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5+ESPN标识共存，属实时转播帧"
+ },
+ "possession": "HOU（白红球衣球员背对镜头持球，面向左侧独行侠球员，推进方向向左翼）",
+ "formation": "offense: horns；defense: man；双方在前场高位形成双人站位对峙，HOU球员在弧顶与右侧肘区布阵，DAL防守人一对一贴防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右侧高位肘区，侧身面向篮筐，未持球，手臂微张准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）背对镜头居中偏右持球，面部部分可见，正被DAL球员贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面紧贴HOU_28，双臂张开施压，位置在右侧高位肘区"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（短发、戴白色头带）位于画面左侧，背对镜头，面向球场中央，处于退防姿态"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（编发、络腮胡）位于右底角，侧身面向弧顶，手臂自然下垂，处于空切后外弹站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_out_1开阔，但未被利用；左侧翼DAL防守密集",
+   "gravity_hint": "HOU_28吸引双人注意（DAL_32紧贴+另一人协防影子），但未实际双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在右侧高位持球面对弗拉格单防，尚未启动突破或传球，处于观察阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with HOU_7 screening for HOU_28",
+    "probability": 0.3
+   }
+  ],
+  "why": "HOU_7站位符合高位掩护起手式，但尚未发生接触；当前为静态持球观察，判定为isolation更稳妥",
+  "counterfactual": "若HOU_7提前下顺，则可能触发顺下终结或分球底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

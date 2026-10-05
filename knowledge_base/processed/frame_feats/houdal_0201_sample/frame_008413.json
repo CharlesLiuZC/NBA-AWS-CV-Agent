@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008413.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:42",
+  "shot_clock": 18,
+  "score": "HOU 24-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为第二节初段，结合典型开场节奏与球员体能状态（非快攻/非暂停后），参考相邻帧时间戳与常规赛平均得分速率反推当前比分；无记分牌实图故置信低"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL_11 driving right wing); defense: man with switch_heavy tendency (HOU_10 and HOU_1 actively hedging)",
+ "players": [
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文持球突破右翼，左脚蹬地变向，身体前倾"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯贴身绕前干扰，右臂伸展封堵传球线"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（疑似马绍尔，实际应为#13马绍尔但号码模糊，暂标DAL_30）在罚球线内侧卡位申京"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森从左侧底角上提至翼侧，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利位于弧顶后撤，双手张开准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号模糊球员（疑似#8泰特）在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_11"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，HOU_1空切路线未被封堵",
+   "gravity_hint": "DAL_11吸走HOU_10与HOU_1部分注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_11",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_11"
+  ],
+  "actual_action": "欧文右翼持球单打贾巴里·史密斯，佯突后急停中距离试探，防守人贴身未失位",
+  "alternatives": [
+   {
+    "option": "分球左翼HOU_1空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "吸引协防后击地传内线DAL_30顺下",
+    "probability": 0.25
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 18s），欧文未启动快攻节奏，选择阵地单打建立优势",
+  "counterfactual": "若HOU_1提前外弹接应，则欧文可出球形成3v2错位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

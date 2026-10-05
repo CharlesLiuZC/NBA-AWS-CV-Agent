@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010132.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌被广告板遮挡，仅见'ESPN E'及'TOMORROW 3:30 PM'预告；画面为实时比赛直播（CCTV5+央视网标识），非回放帧"
+ },
+ "possession": "HOU（白红球衣球员持球突破，面向篮筐，推进方向为右翼→油漆区）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with help rotation (DAL_32贴身，DAL_00和DAL_13协防弱侧)",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，深色短发，持球背身向右转身突破，左臂护球，位于油漆区左侧边缘"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，金发，左臂高举干扰，紧贴HOU_28右侧，脚尖朝向篮筐"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#00克里斯蒂，黑发，面向持球人，双手张开准备协防，站位右翼45度"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，胡须，右脚在前，面向球场中央，处于右底角退防姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#1阿门·汤普森），浅肤色，左翼三分线外空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_13与右翼DAL_00之间有1.5米空隙，但未被利用|unknown",
+   "gravity_hint": "HOU_28吸引DAL_32主防+DAL_00弱侧协防，形成双人注意力焦点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28背身持球右转突破，DAL_32贴身封堵，DAL_00提前轮转至罚球线区域形成夹击预备态",
+  "alternatives": [
+   {
+    "option": "HOU_28传球右翼out_1空位三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28后撤步中距离跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人已启动突破动作且重心前倾，防守方尚未完全合围，但协防到位迅速，属典型单打受压场景",
+  "counterfactual": "若DAL_00延迟轮转0.3秒，则HOU_28可直接上篮或分球右底角"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

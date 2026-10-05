@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008934.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无记分牌，仅底部横幅显示弗拉格个人数据（得分30 篮板10 助攻5），无法判读实时比分与节次"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man —— 白衣DAL球员（#32弗拉格）在罚球线附近持球，两名红衣HOU球员贴身防守，另一名DAL球员在弧顶，一名DAL球员在左翼，形成Horns站位；防守方为一对一盯人。",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（确认号码+名字横幅匹配），位于罚球线右侧高位持球，面对红衣防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（号码清晰可见），位于篮下左侧，面向持球人，双臂张开协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（号码清晰），位于右翼三分线外回撤，未参与当前防守"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员（疑似#11欧文或#2莱夫利），位于弧顶空位，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（背对镜头，仅见白色短裤+红色球鞋），位于左底角回撤"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "弧顶DAL球员为潜在空间点，左翼开阔",
+   "gravity_hint": "DAL_32吸走两人防守（HOU_28+另一红衣球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格在罚球线右侧高位持球单打，申京协防封堵突破路线，防守未换防，属典型单打场景",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，持球人未呼叫挡拆，且防守人未出现换防迹象",
+  "counterfactual": "若弧顶球员外弹接应，可能转为Horns衍生的三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

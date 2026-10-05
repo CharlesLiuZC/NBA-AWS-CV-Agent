@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006581.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "3rd",
+  "game_clock": "9:34",
+  "shot_clock": 0.8,
+  "score": "HOU 65-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 65（红底白字）、DAL 46（蓝底白字），右下角标注 '3rd' 与 '9:34'，shot clock 显示 '0.8'；回放横幅含 LAL/BOS 比分属另一场，忽略"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion / defense: man — DAL球员在弧顶发起传导，HOU多人贴身盯防形成人盯人阵型，无明显区域联防迹象",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼站立观察，未参与当前攻防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，右翼向篮下切入，被HOU球员贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，高位持球面对HOU#10与另一防守者夹击"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下卡位准备协防，双臂张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶接应，面向持球队友"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右底角空位站位，未被盯防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#11欧文）在低位为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7在右底角wide open，右侧三分线外开阔",
+   "gravity_hint": "DAL_2持球吸引两人包夹（HOU_10+HOU_28）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL#2在高位单打受双人压迫，尝试突破未果，球权仍在手中",
+  "alternatives": [
+   {
+    "option": "传球至右底角HOU_7空位三分",
+    "probability": 0.6
+   },
+   {
+    "option": "回传顶弧DAL_13再组织",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人被双人围堵且无顺下队友，空间点HOU_7已就位但未被利用",
+  "counterfactual": "若HOU_10提前换防延误而非绕前，则DAL_2可轻松出球至右翼空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

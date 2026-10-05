@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005513.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:29",
+  "shot_clock": 18,
+  "score": "HOU 67-59 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 67 - DAL 59，第3节 8:29，进攻时间18秒；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐准备出手）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL21号加福德与另一蓝衣球员在禁区协防，其余人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线偏右高位，右手持球举至肩高，正起跳投篮"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，位于篮下左侧，双臂张开封盖申京投篮"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，位于左侧肘区低位，面向申京，未贴身"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17伊森，后场中线附近回追，背对镜头"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣未识别号码球员，左底角蹲守，面向篮筐"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左侧45度三分线外，向弧顶移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_1与HOU_7形成弱侧空间点",
+   "gravity_hint": "HOU_28申京持球吸引DAL_21+另一蓝衣球员双人关注",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球面对加福德单打，跳投出手，防守者起跳封盖",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_1空位三分",
+    "probability": 0.35
+   },
+   {
+    "option": "假投真传给顺下的HOU_7",
+    "probability": 0.25
+   }
+  ],
+  "why": "申京处于高位孤立点，DAL采用单人紧逼+弱侧收缩，未形成夹击，属典型单打场景",
+  "counterfactual": "若申京提前1秒出球给右翼HOU_1，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

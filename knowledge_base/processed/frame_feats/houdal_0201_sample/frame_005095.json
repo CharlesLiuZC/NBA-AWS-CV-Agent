@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005095.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 10,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第三节 9:21，进攻时间 10 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，但比分以记分牌为准"
+ },
+ "possession": "DAL（蓝衣球员在右翼持球推进，白队已落位防守）",
+ "formation": "offense: motion；defense: man，双方多球员在罚球线附近形成局部混战，两名DAL球员倒地未参与当前攻防",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼持球，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区左侧，背身顶防DAL内线球员"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，高位肘区向底角移动，未被紧贴"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在三分线顶弧，双手张开观察局势"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见球员，仰卧于油漆区右侧，疑似刚完成争抢"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣无号球员，位于左肘低位，双臂展开封堵传球路线"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，左翼45度位置，面向球场中央"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_32开阔，左翼HOU防守密集",
+   "gravity_hint": "HOU_28在篮下吸引两人注意（含倒地球员）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "两名DAL球员倒地后比赛暂停，裁判举手示意死球，DAL持球方准备发边线球重启进攻",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_after_foul",
+    "probability": 0.3
+   }
+  ],
+  "why": "两名球员同时倒地且裁判已举手，进攻方未出手，属典型死球重置场景",
+  "counterfactual": "若倒地球员未触球或未造成犯规，则可能继续比赛而非死球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

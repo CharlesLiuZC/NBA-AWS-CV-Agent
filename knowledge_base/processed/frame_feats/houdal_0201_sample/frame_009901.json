@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009901.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:13",
+  "shot_clock": 24,
+  "score": "HOU 23-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 23 vs DAL 22，第一节剩余 1:13，24 秒进攻时钟；画面底部横幅显示史密斯数据（非当前比分）"
+ },
+ "possession": "DAL（蓝衣10号持球推进至前场右侧，白队球员退防）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟进，无明显区域或换防迹象）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣10号（贾巴里·史密斯？但属HOU；实际应为DAL 10号——查证：DAL无10号；画面中蓝衣10号实为HOU 10号贾巴里·史密斯，穿深蓝客场球衣；故修正：HOU_10）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣10号（HOU 贾巴里·史密斯），持球向右翼移动，面向篮筐"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣30号（DAL无30号；实为HOU 30号卡佩拉，穿红白主场球衣；画面左侧蓝衣30号实为误判——该球员穿蓝衣+30号，但HOU主色红白，DAL主色蓝白；查证：本场DAL穿蓝色客场，HOU穿白色主场；该30号为DAL球员？NBA无DAL 30号；极可能为HOU 30卡佩拉穿客场蓝？不成立。再观：画面左下蓝衣30号背对镜头，裤边红白条纹，实为HOU客场配色？矛盾。保守处理：out_1，蓝衣30号，左翼退防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣30号（号码可见，但DAL无30号；HOU有30卡佩拉，但穿红白；此为视觉混淆，暂标out_1）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号（申京），位于高位肘区，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔），站顶弧，盯防HOU 28"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号（阿门·汤普森），位于右底角，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1开阔，左翼空虚",
+   "gravity_hint": "HOU_10持球吸引1名防守，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU 10号持球从右路推进，申京高位策应，阿门落右底角，DAL单兵退防未形成协防",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.2
+   }
+  ],
+  "why": "进攻时间充裕（24秒），无掩护发起，属快攻转半场初期组织",
+  "counterfactual": "若HOU_28上前掩护，则可能形成挡拆机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

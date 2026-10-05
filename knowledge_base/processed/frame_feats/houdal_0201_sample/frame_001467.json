@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001467.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "4:06",
+  "shot_clock": 20,
+  "score": "HOU 17-16 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 16，HOU 17，1ST 4:06，shot clock 20；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣#17伊森持球推进至弧顶左侧，面向右侧底角）",
+ "formation": "offense: transition_early；defense: man（独行侠32号、0号、10号呈半包夹站位，28号申京在罚球线附近接应）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森，持球于弧顶偏左，面向右翼，准备突破或分球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧肘区，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站右翼三分线外，未被紧贴"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，贴身防守HOU_17，位于其左前方"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于左翼，面向球场中央，准备轮转"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#10（疑似马绍尔穿13号但画面中号码模糊，暂标DAL_10），位于篮下区域，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员（背影），位于后场左侧边线附近，刚完成回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，左底角空虚",
+   "gravity_hint": "HOU_17持球吸引DAL_32与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_17",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU_17持球于弧顶左侧发起early offense，DAL_32主防，申京与贾巴里·史密斯分别占据高位与右翼形成三点支撑",
+  "alternatives": [
+   {
+    "option": "HOU_17突分右翼HOU_10三分",
+    "probability": 0.45
+   },
+   {
+    "option": "HOU_17假投真传给顺下的HOU_28",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 20），持球人处于开阔区域且队友站位分散，符合transition early阶段特征",
+  "counterfactual": "若DAL采用2-3 zone，则HOU_10将更易获得空位，但当前为man-to-man"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

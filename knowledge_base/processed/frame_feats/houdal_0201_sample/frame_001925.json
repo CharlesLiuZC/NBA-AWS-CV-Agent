@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001925.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "0:53.4",
+  "shot_clock": 20,
+  "score": "HOU 26-25 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 26，DAL 25，第一节剩余53.4秒，20秒进攻时限；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（白球衣球员#5范弗里特持球于右翼向弧顶推进）",
+ "formation": "offense: horns；defense: man；火箭在弧顶双掩护站位，独行侠四人落位半场人盯人，一人退防补弱侧",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特（白底红字，号码清晰），右翼持球面向弧顶，未被贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（白底红字，背号可见），高位肘区面向篮筐，准备接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（深蓝底白字，号码清晰），弧顶紧贴申京"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（深蓝底白字，侧影可见号码），左翼回撤至三分线内"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德（白底红字，背号清晰），右底角三分线外站位"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿（深蓝底白字，正面可见），篮下卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（背影，疑似#8泰特），后场左侧快步前插"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（侧影，疑似#13马绍尔），左底角回撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角谢泼德与弧顶申京形成双空间点，右侧开阔",
+   "gravity_hint": "申京高位吸引弗拉格贴防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_5",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "范弗里特右翼持球，申京高位策应，火箭执行 horns 阵型，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京 screen for 范弗里特",
+    "probability": 0.6
+   },
+   {
+    "option": "swing ball to right corner 谢泼德",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京站位高位且面对防守人，范弗里特持球时间充足，典型 horns 启动前节奏",
+  "counterfactual": "若申京提前顺下，则可能转为 low_post_set 或 transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

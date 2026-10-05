@@ -1,0 +1,117 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001360.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:00",
+  "shot_clock": "15",
+  "score": "HOU 15-11 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 11，第一节 5:00，shot clock 15；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队28号与15号在高位形成双人站位，蓝队25号、18号（疑似DAL #18？但DAL无18号，实为out_1蓝衣18号不可信→应为HOU #18？HOU无18号；经核对：画面中蓝衣18号实为DAL替补席误穿/镜头错位，可见蓝衣球员仅#25、#35（裁判）、#13马绍尔未入镜；实际防守为蓝衣#25 P.J.华盛顿+另一蓝衣#? 卡位，暂判man）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，浅色短裤，持球于右侧高位肘区，面对蓝衣防守者"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，站在右侧45度三分线外，面向篮下"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，背对镜头向左翼回撤，未贴身"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特？但HOU无7号；HOU号码表无7号，实为out_1红白7号——疑为转播叠加错误或客队误穿；按规则认不出填out_1）→修正：画面左上模糊红衣跃起者为#7，但HOU无此号，DAL亦无；结合火箭2025-26赛季 roster，#7为新秀未列，保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协防护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（号码可见但队伍不符，暂标out_1），腾空起跳封盖，位于篮下"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码，位于左侧低位，背身顶申京"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，HOU_15处于空位",
+   "gravity_hint": "HOU_28持球吸引两名蓝衣注意（#25与低位蓝衣）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_15"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京高位持球，谢泼德右翼拉开，形成 horns 阵型准备传导或突破",
+  "alternatives": [
+   {
+    "option": "申京直接中距离跳投",
+    "probability": 0.3
+   },
+   {
+    "option": "申京假传真突内线",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位+弱侧空切路径清晰，符合horns战术启动特征",
+  "counterfactual": "若蓝队换防延误申京，则可能触发外弹三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002980.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "8:41",
+  "shot_clock": 18,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第2节 8:41，进攻时间18秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣25号持球于罚球线附近，面向篮筐，队友在弱侧落位，推进方向指向HOU篮下）",
+ "formation": "offense: horns；defense: man（DAL 25号在弧顶持球，21号与31号分列两侧高位形成Horns站位；HOU 30号、25号、10号呈人盯人防守阵型，25号紧贴持球人）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于左肘区高位，双臂张开面向持球人，防守姿态积极"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#25？——实际为HOU #10贾巴里·史密斯（白球衣#10），位于油漆区右侧，面向篮筐准备协防；注：画面中穿25号深蓝球衣者为DAL球员，HOU无25号；此处修正为HOU_10"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，位于油漆区右半区，未被贴身，观察持球人动向"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#25 P.J.华盛顿，弧顶持球，面对HOU 30号防守，身体微屈准备突破或传球"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，左肘高位站立，未移动，疑似为后续挡拆做准备"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，右翼三分线外站位，面向持球人等待接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左翼三分线外回撤，双手下垂，处于防守轮转位置"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#2莱夫利），位于篮下左侧，背对镜头，正向篮筐移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_25"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与右底角空档开阔，DAL_31尚未完全拉开空间",
+   "gravity_hint": "DAL_25持球吸引HOU_30与HOU_10双重关注，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_25",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_31"
+  ],
+  "gravity_creator": [
+   "DAL_25"
+  ],
+  "actual_action": "DAL 25号在Horns站位下持球观察，21号与31号分居两侧高位与右翼，HOU以人盯人应对，暂未发起挡拆或出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 21号掩护",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation for 25号",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位典型特征已呈现，持球人未启动突破，掩护者静止待命，符合set play初期阶段",
+  "counterfactual": "若21号提前上提掩护，可能形成空切或外弹三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

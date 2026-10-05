@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008371.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:44",
+  "shot_clock": 13,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节剩余5:44，进攻时间13秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（白球衣28号申京持球于左翼高位，面向篮筐，独行侠进攻方向从左向右）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（28+1），火箭4人落低位协防，1号阿门在右侧底角外弹，7号杜兰特在罚球线附近协防",
+ "players": [
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京（独行侠），左肘高位持球，面对防守者，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特（火箭），站在罚球线内一步，面向申京，双手张开施压"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森（独行侠），右翼三分线外站位，观察持球人"
+  },
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣16号？号码模糊但深蓝短裤+红白上衣，疑似范弗里特（实际应为#5），位于左肘低位，背身对位"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣0号克里斯蒂（独行侠），站在弧顶后撤，双手下垂，处于回防姿态"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判35号（非球员），位于篮下左侧，非球员不计入players，此处误标——修正：删除此条；补充可见球员：DAL_13（马绍尔，蓝深13号）在右底角，持球侧后方，动作不明 → id: 'DAL_13'"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（独行侠），右底角三分线外站位，面向球场中央"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯（火箭），左翼三分线外，侧身观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_13与右翼DAL_1形成弱侧空间点，开阔",
+   "gravity_hint": "HOU_7杜兰特在罚球线吸走部分注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_1",
+   "DAL_13"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "申京在左肘高位持球，面对杜兰特单防，队友拉开至两侧45°与底角，准备突破或分球",
+  "alternatives": [
+   {
+    "option": "申京突分右底角13号马绍尔三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京假投真传给右翼1号阿门空切",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns阵型下持球人高位决策，防守人单防未协防，弱侧空间充足，符合战术设计",
+  "counterfactual": "若火箭换防或收缩，申京将被迫急停中投或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

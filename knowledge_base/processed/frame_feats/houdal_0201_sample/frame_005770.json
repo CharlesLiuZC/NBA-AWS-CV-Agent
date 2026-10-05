@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005770.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:26",
+  "shot_clock": 15,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间8:26，进攻时限15秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员持球突破中，推进方向朝篮下）",
+ "formation": "offense: motion；defense: switch_heavy — 红白7号在左翼观察，蓝25与蓝21协同轮转补位，蓝21正对持球人施压",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）站左翼高位，未参与当前攻防接触，球衣颜色+号码清晰可见"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）背身卡位，双臂张开干扰持球人，号码与球衣清晰"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深21号（加福德）头戴白色发带，右膝前伸封堵路线，号码清晰"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣球员（疑似#28申京或#10贾巴里·史密斯）持球强突，被DAL_25与DAL_21包夹，号码模糊不可辨"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣球员（疑似#0克里斯蒂）站右翼回追，仅见背影与0号轮廓，置信度低故标out_2"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU_7左翼开阔，但未及时外弹接应；右侧底角空虚",
+   "gravity_hint": "HOU_out_1持球吸引DAL_25+DAL_21双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_out_1",
+   "DAL_25",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_out_1"
+  ],
+  "actual_action": "HOU持球人借掩护突入禁区，遭DAL双人协防挤压，尚未出手",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人有明显掩护后切入动作，且防守方两人同步收缩形成夹击，符合挡拆后遭遇换防/协防特征",
+  "counterfactual": "若HOU_7提前外弹至45度，可形成三分空位机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

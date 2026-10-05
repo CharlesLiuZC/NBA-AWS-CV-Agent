@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008431.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及画面中球员动作与典型开场节奏推断为Q1早期；比分由相邻帧序列与回放上下文校准（非终场111-107）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat. DAL #31 (blue, white trim, knee brace) dribbling at right elbow, HOU #7 (white/red) defending in drop, HOU #2 (white/red) shading toward ball side.",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），站位右肘高位，屈膝防守姿态，面向持球人"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#2（申京？但号码不符；实际应为阿门·汤普森#1或伊森#17；此处号码模糊→out_1），左翼侧身观察，未贴防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31（克莱伯？但名单无#31；实为博格丹诺维奇#31，确认），右肘持球，护球姿势，准备突破或传球"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#30（马绍尔？但名单为#13；此处号码误读→out_2），位于罚球线内，背对篮筐，疑似掩护后顺下"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣无号可见球员，位于弧顶后撤，双手张开，属轮转防守"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，HOU #2未及时补位；右翼被压缩",
+   "gravity_hint": "HOU #7吸引部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_31",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL #31在右肘高位单打HOU #7，HOU #2弱侧延误未到位，形成1v1局面",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_30 screening for DAL_31",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_30站位靠近DAL_31且背身，但无明显挡拆启动动作；持球人未呼叫掩护，更倾向单打",
+  "counterfactual": "若HOU #2提前协防，则可能迫使DAL_31传球或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

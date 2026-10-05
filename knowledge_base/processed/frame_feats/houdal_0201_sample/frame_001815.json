@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001815.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:45",
+  "shot_clock": 24,
+  "score": "HOU 22-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22，HOU 22（红底K标识为火箭），比赛进行至第一节1分45秒，24秒进攻时限重置；回放横幅‘独行侠—火箭’为对阵信息，非比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进过半场，方向朝HOU篮筐）",
+ "formation": "offense: transition_early；defense: man（双方多球员快速回追/前压，无明显站位阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球快速运过中线，面向前场"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）从右侧向左翼回撤防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）在右翼侧身回追"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）位于高位肘区向前场移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在油漆区后退准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#11欧文）在后场左侧奔跑"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号球员在左底角回撤"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防线尚未落位",
+   "gravity_hint": "DAL_32持球吸引HOU前场注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_1"
+  ],
+  "space_creator": [
+   "HOU_30",
+   "out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32持球快攻推进，HOU全员退防中，尚未形成组织进攻",
+  "alternatives": [
+   {
+    "option": "fast_break",
+    "probability": 0.7
+   },
+   {
+    "option": "set_play",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻方已过半场且防守未落位，符合transition定义",
+  "counterfactual": "若HOU_1提前绕前干扰，可能迫使DAL_32回传或减速"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.88
+}

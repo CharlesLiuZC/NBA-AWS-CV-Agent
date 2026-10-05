@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003221.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "10:26",
+  "shot_clock": 22,
+  "score": "HOU 117-98 DAL",
+  "source": "vlm_read",
+  "note": "记分牌右下角显示 'PHX 98 @ HOU 117'，但左侧比分板显示主队（红白球衣）74 vs 客队（蓝深球衣）70；结合画面中红白队为进攻方、球衣样式及场边 'HOUSTON' 字样，判定红白为 HOU，蓝深为 DAL；记分牌文字含 '(HOU) Clint Capela: 4 BLK (Season High)'，确认主队为 HOU；故采用记分牌右下角实时比分 HOU 117-98 DAL"
+ },
+ "possession": "HOU（红衣28号持球推进至前场三分线外）",
+ "formation": "offense: transition_early；defense: man（四名DAL球员退防呈人盯人阵型，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号（申京）持球于右侧肘区高位，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣7号（杜兰特）位于右翼45度，向底角移动，未被紧贴"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）从弱侧向罚球线内一步位置切入，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）贴身防守HOU_28，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号（马绍尔）回追至左翼，面向持球人，未参与协防"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）刚过中线，转身回追，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员位于左底角，屈膝准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_7与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_28持球吸引DAL_32紧贴，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28持球于右肘高位发起early transition，观察弱侧空切与外线站位，尚未出手或传球",
+  "alternatives": [
+   {
+    "option": "HOU_28突分右翼HOU_7",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28急停跳投",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（22秒），防守未落位完成，持球人有决策余地，属典型early transition阶段",
+  "counterfactual": "若DAL_13提前协防中路，则HOU_28将被迫分球底角或回传"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

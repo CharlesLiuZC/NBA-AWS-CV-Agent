@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007149.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "12:00",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示 END 3RD，但比赛仍在进行；计时器显示12:00+24秒，结合‘END 3RD’横幅与常规赛节奏，判定为第3节刚结束、第4节尚未开始的死球过渡帧（裁判/工作人员进场整理场地），故quarter仍为Q3，game_clock为12:00（新节起始）"
+ },
+ "possession": "unknown（死球状态：一名DAL球员倒地，HOU球员持球但未推进，裁判介入）",
+ "formation": "offense: unknown；defense: unknown（死球重置阶段，无明确攻防阵型）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在三分线外顶弧持球，面向篮筐"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在罚球线内侧，双手叉腰"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于右侧高位肘区，面向持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左侧低位肘区，背对篮筐"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码存疑，HOU无20号常规球员；疑似误标或临时替换，按可见号码记为HOU_20），右翼45度站立"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，左翼45度，面向球场中央"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无清晰号码球员，躺在左侧底线附近，疑似受伤或争抢后倒地"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#34阿尔达马，右底角站立，观察场上局势"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_30与HOU_20形成双侧牵制点",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "HOU_30",
+   "HOU_20"
+  ],
+  "gravity_creator": [],
+  "actual_action": "死球阶段，HOU_1持球等待裁判示意，DAL球员倒地待处理，双方球员分散站位准备下一回合",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "倒地球员位于进攻方底线外，非篮板争抢位置；裁判已介入，属典型死球重置",
+  "counterfactual": "若倒地球员为进攻篮板争抢失败，则可能触发快速发球反击"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

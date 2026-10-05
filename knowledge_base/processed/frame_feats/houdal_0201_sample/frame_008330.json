@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008330.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:05",
+  "shot_clock": 12,
+  "score": "HOU 99-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 88，第4节 6:05，进攻时间12秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（白球衣球员#7持球突破篮下，进攻方向朝左篮筐）",
+ "formation": "offense: isolation + weak-side spacing；defense: man with help rotation from paint",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）持球强突篮下，左臂护球，对抗DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）贴身封堵HOU#7，身体前倾，双臂张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17（伊森）位于左肘低位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在弧顶回撤，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10（贾巴里·史密斯）站右翼三分线外，空位待命"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）在右肘高位，盯防HOU内线"
+  },
+  {
+   "id": "HOU_35",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣#35（裁判误标？实际为HOU替补席或镜头误入；但画面中穿35号黑灰裁判服者为official_1，非球员；故此条应剔除——修正：可见球员共6人，无#35球员；原画面底部记分牌旁穿35号者为裁判，不列入players）"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#10 wide open，左底角无协防",
+   "gravity_hint": "HOU#7吸引DAL#32+潜在弱侧协防，形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7持球从右路突破至罚球线内一步，面对DAL#32贴身防守强行出手中距离",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU#10三分",
+    "probability": 0.35
+   },
+   {
+    "option": "回传弧顶组织",
+    "probability": 0.2
+   }
+  ],
+  "why": "HOU#7已深入三秒区且无后续掩护跟进，选择个人终结符合其当前进攻权重",
+  "counterfactual": "若DAL#2及时轮转补位，则HOU#7将被迫分球，可能触发右翼空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

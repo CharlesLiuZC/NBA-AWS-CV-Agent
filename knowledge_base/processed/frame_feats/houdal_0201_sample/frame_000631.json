@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000631.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 18,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 4 - HOU 4，第1节 8:15，进攻时间18秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32在右侧三分线外持球准备出手，队友已落位，HOU防守阵型已成）",
+ "formation": "offense: horns；defense: man；DAL以高位双掩护起手，申京（HOU_28）在罚球线附近协防，贾巴里·史密斯（HOU_10）盯防底角，整体为半场阵地战初期",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼45度，面向篮筐移动中，未接球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）站罚球线高位，双臂张开防突破，盯防DAL持球人方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）蹲守右底角，面向弧顶"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）右翼三分线外持球，身体后仰准备投篮，面前无贴身防守"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文）站弧顶，左手抬起似做无球掩护或策应，面向持球人"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "深蓝球衣#2（莱夫利）在三秒区左侧卡位，背对篮筐，对抗HOU_28"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#1阿门·汤普森）在左肘低位回撤"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_32开阔，左翼HOU_7空位但未接球；油漆区拥挤",
+   "gravity_hint": "HOU_28在高位形成双重牵制，吸引DAL两名内线注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL执行Horns阵型，弗拉格右翼接球后直接干拔三分，申京协防不及",
+  "alternatives": [
+   {
+    "option": "传给弧顶欧文再分底角",
+    "probability": 0.3
+   },
+   {
+    "option": "假投真突杀入罚球线",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于开阔三分位且防守者未封堵出手路径，符合Horns战术中强侧射手终结逻辑",
+  "counterfactual": "若HOU_10提前收缩协防，则右翼空间压缩，可能迫使传球或急停中投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

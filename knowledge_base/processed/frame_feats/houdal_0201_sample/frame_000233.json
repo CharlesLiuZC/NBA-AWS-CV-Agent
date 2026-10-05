@@ -1,0 +1,130 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000233.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:24",
+  "shot_clock": 19,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第一节 10:24，24秒进攻计时器剩19秒；画面左上角CCTV5直播标识及横幅‘NBA常规赛 独行侠—火箭’确认为实时比赛帧"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，正面对篮筐准备出手或分球）",
+ "formation": "offense: horns / low_post_set；defense: man（HOU双内线站高位形成Horns结构，DAL外线球员贴身盯防，#28被#2莱夫利与#13马绍尔协防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于油漆区中央，双手持球，身体前倾准备投篮或突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼三分线外站位，面向篮筐等待接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，位于罚球线右侧高位，伸手干扰申京持球"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（实穿13号），在申京身后贴身协防，封堵突破路线"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，左翼三分线外移动中，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左侧低位卡位，背对篮筐准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，后场中线附近回追，尚未进入防守阵型"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#7杜兰特处开阔，左翼与底角无人占据",
+   "gravity_hint": "HOU_28申京吸走两人防守（#2与#13）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在Horns站位下持球面对双人包夹，尚未完成挡拆顺下或外传，处于决策瞬间",
+  "alternatives": [
+   {
+    "option": "申京假动作后分球至右翼#7空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "申京强突篮下对抗上篮",
+    "probability": 0.35
+   },
+   {
+    "option": "申京回传给高位掩护者（画面未显）再转移",
+    "probability": 0.25
+   }
+  ],
+  "why": "Horns阵型+双内线站位+申京持球+防守收缩表明典型Pick-and-Roll衍生战术启动阶段",
+  "counterfactual": "若#7未及时外弹，则申京将陷入三重包夹，进攻效率骤降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

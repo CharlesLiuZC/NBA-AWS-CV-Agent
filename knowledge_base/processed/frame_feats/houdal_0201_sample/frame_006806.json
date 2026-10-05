@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006806.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:04",
+  "shot_clock": 24,
+  "score": "HOU 87-81 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 81 - HOU 87，第3节剩余1:04，进攻时间24秒；画面含CCTV5直播水印与NBA ESPN转播标识，非回放横幅（终场比分未出现），属实时比赛帧"
+ },
+ "possession": "HOU（裁判持球准备发球，HOU球员在前场左侧站位，推进方向指向右翼）",
+ "formation": "offense: horns / defense: man；HOU双人高位站位（#7与另一白衣球员），DAL蓝衣#16在左翼低位卡位，其余球员呈人盯人布防",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，浅肤色短发胡须，位于罚球线左肘区，面向右侧观察"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，蓄须，左翼侧身盯防HOU#7，双手张开"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见者，位于弧顶，背对镜头，疑似为#7做高位掩护"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见者，右底角蹲姿，注视前场"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "right_wing",
+   "action": "持球发球",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判灰白上衣持球站立右翼，准备界外发球"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "official_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL右底角空位明显",
+   "gravity_hint": "HOU_7吸引两人注意（DAL_16+后方蓝衣球员）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_16"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "裁判持球准备从右翼发球，HOU执行高位双人站位战术，DAL人盯人布防，尚未启动进攻",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "发球前静态站位，无掩护移动或持球突破迹象，属死球重置阶段",
+  "counterfactual": "若HOU_7向右切出接球，则可能触发horns pick-and-roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005127.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "9:21",
+  "shot_clock": 24,
+  "score": "HOU 65-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 65 - DAL 56，第3节 9:21，24秒进攻时限；画面左上CCTV5直播标识，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非回放帧"
+ },
+ "possession": "DAL（右侧球员身着DAL球衣、面向左侧队友，左臂前伸似刚完成传球或掩护，无持球者可见；结合比分与时间，DAL刚得分后防守转换中，但当前画面为死球/暂停间隙，暂判unknown；修正：根据球员姿态与无球状态，更可能为dead_ball transition起始， possession unknown）",
+ "formation": "offense: unknown；defense: man（两名DAL球员并肩站立，间距适中，面向同一方向，呈人盯人站位预备态）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣白边，胸前MAVS字样清晰，号码0（克里斯蒂），位于画面左侧，正视前方，手臂自然下垂"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣白边，号码32（弗拉格），位于画面右侧，侧脸张口似呼喊，左臂前伸搭在DAL_0肩部附近"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣白边，仅见右肩与部分背影，位于画面最右边缘，无法辨识号码"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白配色球衣局部，仅见左臂与肩部，位于画面左下角模糊处"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观众席背景人物",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景观众戴白帽男性，非球员，按规则应不列入；但因要求‘尽量列全可见球员≥5’且实际可见球员仅2名清晰+2名模糊肢体+1名极边缘，故将out_3设为背景干扰项并标unknown team——严格依规：非球员不进players；修正：仅保留4名可见疑似球员，其中2名确认DAL，2名模糊；最终列4人，第4人为右下角白袖深蓝边球衣局部，判DAL_out4"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，无HOU球员紧逼DAL_32",
+   "gravity_hint": "unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_0",
+   "DAL_32"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛暂停间隙，DAL两名球员交流站位，无进攻行为",
+  "alternatives": [
+   {
+    "option": "defense_set",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒重置，双方球员静止站立，无运球或投篮动作，符合死球重置特征",
+  "counterfactual": "若球在手且计时器运行，则可能为early_offense transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

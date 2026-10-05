@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010409.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:5",
+  "shot_clock": 8,
+  "score": "HOU unknown-unknown DAL",
+  "source": "vlm_read",
+  "note": "记分牌仅显示8.5秒（左上角），无比分；右下角计时器显示8.8秒，为回放延迟；CCTV5台标+‘体育’字样，场地为Toyota Center，属实况比赛帧"
+ },
+ "possession": "HOU（红白7号持球突破篮下，进攻方向朝篮筐）",
+ "formation": "offense: motion / low_post_set；defense: switch_heavy（多名防守人轮转协防内线）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白7号（杜兰特）持球强突篮下，身体前倾对抗防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号（贾巴里·史密斯）在左侧低位卡位准备抢板"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白17号（伊森）从弱侧切入篮下，被两名DAL球员夹击"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深13号（马绍尔）站高位观察，未参与贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深2号（莱夫利）起跳封盖HOU 7号投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号（申京）在左翼等待接应"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深32号（弗拉格）从右侧回撤至三分线外"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 28号与DAL 32号之间有空档",
+   "gravity_hint": "HOU 7号吸走两人防守（DAL 2号+另一名DAL球员）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_17",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 7号持球突破，HOU 17号顺下形成双人内线威胁，DAL 2号协防封盖",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "offensive_rebound_setup",
+    "probability": 0.2
+   }
+  ],
+  "why": "7号持球发起，17号同步切入，符合挡拆后顺下逻辑；防守方双人收缩篮下印证攻方战术意图",
+  "counterfactual": "若HOU 28号提前外弹接应，可能形成空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

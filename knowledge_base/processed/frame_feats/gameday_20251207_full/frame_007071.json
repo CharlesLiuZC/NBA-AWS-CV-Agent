@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007071.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:43",
+  "shot_clock": 24,
+  "score": "HOU 76-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 76（红底白字）、DAL 56（灰底白字），右下角标注 '3rd' 与 '4:43'，符合实时比赛画面；回放横幅未覆盖记分牌核心区域，可信度高"
+ },
+ "possession": "HOU（红衣28号持球于右翼三分线外，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man（红衣28号在右翼持球，25号与21号在罚球线两侧形成Horns站位；蓝衣13号、25号、0号分别对位盯防，无明显换防或包夹迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼三分线外持球，身体微屈，左手护球，右脚前探，视野朝向弧顶"
+  },
+  {
+   "id": "HOU_21",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#21（疑似亚当斯，但号码模糊；按位置与体型暂标21），罚球线右侧高位，背身微侧，双手张开准备接应"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#25（实为贾巴里·史密斯，号码清晰），罚球线左侧高位，左肩顶住DAL_13，呈挡拆起手姿态"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，被HOU_25贴身掩护，重心后撤，右手举高干扰传球路线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，站在三秒区左侧边缘，双膝微屈，注视持球人方向"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，右底角三分线外，面向球场中央，双手下垂，处于轮转防守预备位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文（号码清晰），左翼45度三分线外，侧身观察，未参与当前攻防轴心"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码不可辨，疑似#1阿门·汤普森），弧顶位置，面向篮筐，手臂展开做接应准备"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_0与弧顶out_1之间有开阔空间；HOU_21在高位无人紧逼",
+   "gravity_hint": "HOU_28持球吸引DAL_13与DAL_25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_25",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_21",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以Horns阵型发起半场进攻，25号为28号做高位掩护，21号占据另一侧高位形成双威胁点，防守方维持人盯人未换防",
+  "alternatives": [
+   {
+    "option": "28号突分至21号中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "28号假传后突破至罚球线急停",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于开阔右翼，掩护已就位且防守未协防，符合Horns战术典型启动条件",
+  "counterfactual": "若DAL采用换防，则HOU_25将面对小个后卫，可顺下强攻篮下"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

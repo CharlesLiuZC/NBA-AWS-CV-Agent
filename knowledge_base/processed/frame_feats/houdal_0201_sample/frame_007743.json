@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007743.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见，依据CCTV直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中进攻方为HOU（红白），防守方DAL（深蓝），结合典型开局节奏与球员站位判断为Q1 early；shot clock显示14秒（篮架下方数字屏清晰）"
+ },
+ "possession": "HOU（#1阿门·汤普森持球于罚球线附近，正准备突破或分球）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — HOU双侧高位站位（#1与#30），DAL内线球员（#2莱夫利）下蹲护框，外线紧贴无球人",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，背对篮筐持球于右肘高位，面对DAL #0克里斯蒂贴防"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白30号卡佩拉，左肘高位站位，身体微屈准备为#1做高位挡拆"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝0号克里斯蒂，右肘高位紧贴HOU #1，手臂张开干扰视线"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝16号考德威尔-马丁，左翼回撤，面向球场中央观察持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝32号弗拉格，位于篮下油漆区左侧，双臂展开准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号杜兰特（疑似，号码模糊但身形匹配），右翼三分线外空位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #7开阔，DAL外线收缩导致弱侧留空",
+   "gravity_hint": "HOU #30卡佩拉在高位吸引DAL #2莱夫利下沉，形成内线引力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_30",
+   "DAL_0"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU #1持球于右肘，#30上提作高位挡拆，DAL #0绕前紧逼，#2莱夫利沉退护框，形成标准horns pick-and-roll起手式",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "双高位站位+持球人与掩护者间距<1.5米+防守人绕前姿态，符合horns PnR启动特征",
+  "counterfactual": "若#30未及时上提，则#1可能被迫单打或回传，进攻效率下降"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

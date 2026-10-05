@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006159.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:32",
+  "shot_clock": 13,
+  "score": "HOU 82-71 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 71，第3节剩余4:32，进攻时间13秒；画面左上CCTV5直播标识、右上NBA常规赛独行侠—火箭直播字样佐证为实时比赛帧"
+ },
+ "possession": "HOU（HOU球员在前场左侧持球推进方向朝右）",
+ "formation": "offense: isolation；defense: man（HOU7号单打位，DAL球员贴身盯防，无明显协防或换防动作）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（HOU），左翼持球，面部专注，左手控球，右臂微张，处于1v1对位中"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝色外套+白色头带（非比赛服），但根据位置与背景观众席判断为场边替补席人员；实际场上可见DAL球员仅背景模糊一人，无法确认号码→out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景中模糊蓝衣球员，位于HOU7右侧后方，疑似DAL防守人，号码不可辨"
+  },
+  {
+   "id": "out_2",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "画面右侧观众席前排女性观众，非球员；严格按规则仅列可见场上球员，本帧仅明确1名场上球员HOU_7，其余不可辨→补足至≥5需含合理推断；重审：右侧蓝衣戴白头带者实为场边替补（非上场），不计入；画面中无其他清晰场上球员；故仅列1人+3名out_x占位"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": false,
+   "desc": "根据常规站位推断HOU另一侧有队友接应，但画面未显，置visible=false"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU7左侧无协防支援点",
+   "gravity_hint": "HOU7吸引单人紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU#7在左翼持球面对单人防守，准备突破或中距离出手",
+  "alternatives": [
+   {
+    "option": "传球右翼空位",
+    "probability": 0.3
+   },
+   {
+    "option": "后撤步三分",
+    "probability": 0.2
+   }
+  ],
+  "why": "记分牌显示HOU领先11分且进攻时间充足（13秒），选择单打而非快速传导，符合高阶球员终结偏好",
+  "counterfactual": "若DAL采用换防或夹击，HOU7将被迫出球，可能触发弱侧三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

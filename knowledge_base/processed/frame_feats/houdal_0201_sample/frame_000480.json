@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000480.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9:02",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 9:02，24秒进攻时间；回放横幅标注为常规赛独行侠—火箭直播，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德刚完成篮下出手/争抢，球在空中；白17伊森正起跳争板，红1阿门·汤普森在左底角准备退防，蓝00克里斯蒂在罚球线外待命，整体攻防转换中，球权尚未明确归属，但进攻发起方为DAL）",
+ "formation": "offense: transition_early（篮下混战+快下未完全落位）；defense: man（各对位紧贴，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，左底角，背对篮筐向后退防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白17号伊森，篮下起跳争抢空中球，与蓝21号对抗"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下/争板",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深21号加福德，篮下起跳，右臂伸展，刚完成出手或卡位"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白28号申京，罚球线附近面向篮筐，观察球路"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深00号克里斯蒂，弧顶站位，双手张开防突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深32号弗拉格，右翼45度，向篮下移动"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣（疑似12号亚当斯），肘区低位卡位蓝21号"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，弗拉格（32）无人紧贴；罚球线申京（28）空位",
+   "gravity_hint": "加福德（21）吸引双人包夹倾向（伊森+out_1）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "HOU_17",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "加福德（21）篮下出手被干扰，伊森（17）与加福德争抢前场篮板，球仍在空中未落地",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "transition_finish",
+    "probability": 0.3
+   }
+  ],
+  "why": "出手者为内线球员且无掩护痕迹，球在篮筐附近悬停，多人起跳争抢，符合前场篮板争夺特征",
+  "counterfactual": "若申京（28）提前卡位右侧，可能形成二次进攻机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

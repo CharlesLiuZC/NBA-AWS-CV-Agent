@@ -1,0 +1,147 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008473.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:19",
+  "shot_clock": 12,
+  "score": "HOU 99-91 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 91，第4节剩余5:19，进攻时间12秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球于弧顶，面向篮筐组织）",
+ "formation": "offense: horns；defense: man；独行侠在罚球线两侧站位形成horns，火箭外线紧贴人盯人防守",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于三分线顶弧，双手持球观察，无明显压迫"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）在左翼45度移动，未接球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）在右肘低位卡住火箭#28申京身位",
+   "zone_raw": "right_elbow_low"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在三秒区中路站位，面对DAL#0，准备协防"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇）在左肘高位空切路线，尚未接球",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（泰特？注：号码表无20号，但画面可见红白#20，置信低→out_1替代）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#20（号码表未列，疑似泰特或替补），位于右底角后场位置，面向前场"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#1（阿门·汤普森？注：实为HOU球员，此处应为DAL#1马绍尔穿13号混淆；画面中右翼蓝衣#1实为DAL#13马绍尔误标为1，按可见号码记为out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（实际为#13马绍尔），右翼站位，正为持球人做侧掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU#20开阔，左翼HOU#7有空档",
+   "gravity_hint": "DAL#32吸引HOU#7与#28注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL#32在horns阵型下持球观察，队友落位完成，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL#0 screening for DAL#32",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to left wing HOU#7空位三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "horns站位已成型，持球人未启动，防守人未换防，属典型set offense初期",
+  "counterfactual": "若DAL#0提前上提掩护，则可能触发挡拆并迫使火箭换防"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

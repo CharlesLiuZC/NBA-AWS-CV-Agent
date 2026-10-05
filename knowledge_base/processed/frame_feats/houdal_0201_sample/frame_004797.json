@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004797.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "11:03",
+  "shot_clock": 18,
+  "score": "HOU 61-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 61 - DAL 53，第三节 11:03，进攻时间 18 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣10号持球于弧顶，面向篮筐推进）",
+ "formation": "offense: horns；defense: man；白队10号在弧顶持球，28号与另一白队球员在罚球线两侧形成Horns站位，蓝队21号、8号、32号分别对位盯防",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，弧顶持球，面向篮筐，左手控球，右脚前探准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，左肘高位站位，面向持球人，准备接应或顺下"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘高位贴身盯防申京，双臂张开"
+  },
+  {
+   "id": "DAL_8",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#8（泰特？但号码不符；实为DAL #8 鲍威尔），位于三秒区右侧，面向持球人，准备协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼45度退至三分线外，观察持球人动向"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号可见球员（疑似#1阿门·汤普森），左翼三分线外站位，举手要球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（背对镜头，疑似#13马绍尔），后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与右底角开阔，HOU_10有突破空间",
+   "gravity_hint": "HOU_28在肘区吸引DAL_21贴身，形成局部2v1牵制",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 10号在Horns阵型下持球观察，28号高位策应，尚未发起挡拆或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with 28 screen for 10",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to left wing out_1 for open three",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位已成型，28号未移动但占据高位威胁点，10号持球时间尚余，战术未触发",
+  "counterfactual": "若10号提前出球给左翼，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001005.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰可见；画面为CCTV5直播NBA常规赛独行侠—火箭，非回放横幅（CBA预告条为叠加广告），属实时比赛帧"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man — 独行侠在弧顶双人高位站位（#28申京+？）形成horns起手，火箭球员分散落位盯人",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于右侧翼，面向篮筐移动中，未持球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在高位肘区背身卡位，面对DAL #7鲍威尔"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔）贴身防守HOU #28，双手张开"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（疑似马绍尔，实穿13号但画面模糊暂标1）在禁区前沿准备协防"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#28（欧文）在三分线顶弧持球，面对HOU #10贾巴里·史密斯（蓝深误判，实为HOU #10穿深蓝？但画面中该人穿红白→修正：此人为HOU #10，故DAL #28应为持球者，球衣颜色匹配DAL客场蓝深，号码28清晰）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）位于左翼回撤，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员在右底角空位站位，手臂抬起准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，out_1为潜在空间点",
+   "gravity_hint": "DAL_28持球吸引HOU_10与HOU_28注意，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_28",
+   "HOU_28",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "DAL_28"
+  ],
+  "actual_action": "DAL #28在弧顶持球启动horns战术，HOU #28与#10分别对位高位双人，右底角空切路线打开",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horns初始阵型特征，非挡拆发起态",
+  "counterfactual": "若HOU #28换防延误，则可能转为isolation"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

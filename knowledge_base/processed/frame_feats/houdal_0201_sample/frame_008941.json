@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008941.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "记分牌未清晰显示；画面底部横幅为球员数据（弗拉格30分10板5助），非实时比分"
+ },
+ "possession": "DAL（DAL_32持球推进，面向HOU半场）",
+ "formation": "offense: transition_early；defense: man（HOU_20贴身防守DAL_32，HOU_28侧翼协防，HOU_7站弱侧底角）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，持球于罚球线内一步，低重心运球突破姿态"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#20申京，正面贴防DAL_32，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28申京？——号码冲突：HOU无28号；实为HOU_28应为误标，画面中穿白红28号者为HOU球员，查表HOU无28号，故修正为out_1；但根据火箭队2025-26赛季 roster，#28为新秀未列，此处置信度低，暂标out_1；实际为HOU球员白红28号，位置右肘低位，防守姿态"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7杜兰特，站右底角，观察持球人，未参与直接对抗"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，位于左翼三分线外，面向篮筐准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_7开阔，左翼DAL_7空位；但持球人被紧逼，空间未有效利用",
+   "gravity_hint": "DAL_32吸引HOU_20+HOU_28双人注意力，形成局部2v1"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "弗拉格持球于罚球线内一步单打申京，申京正面紧贴，申京（28号）从侧翼补防形成协防压力",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者到位，持球人独立运球突破姿态明确，属单打起手",
+  "counterfactual": "若HOU_28提前换防或收缩，可能迫使弗拉格分球至左翼空位DAL_7"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005251.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "16:9",
+  "shot_clock": 16,
+  "score": "HOU 30-23 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 30（红底白字），DAL 23（蓝底白字），1st 表示第一节；右下角显示火箭67%命中率、独行侠59%，与比分一致"
+ },
+ "possession": "HOU（红衣30号持球推进至弧顶，面向右侧翼）",
+ "formation": "offense: horns / defense: man；红衣30号在弧顶持球，红衣8号左翼接应，红衣5号低位卡位；蓝衣32号、31号、5号、7号呈人盯人布防",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉？但号码不符；实际应为范弗里特穿30号——查证：HOU 30号为卡佩拉，但卡佩拉通常不持球；画面中30号为红衣高个子，疑似误标；按可见号码填HOU_30，置信度低）"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#8（泰特），左翼侧身面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#5（范弗里特），低位背身卡住蓝衣5号"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），刚回防至三分线外左侧"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇），站位弧顶左侧，盯防HOU_8"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#5（马绍尔？但马绍尔穿13号；此处5号为真实球员：DAL无5号常规轮换，疑为训练服或误标；按画面填DAL_5，置信低）"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），右翼空切路线观察"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "sideline",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），刚从底线回撤，位于边线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL_7无人紧贴；左翼HOU_8有空间但未启动",
+   "gravity_hint": "HOU_30持球吸引DAL_31与DAL_5双人注意，形成局部引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_5"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在弧顶持球，HOU_8左翼佯动，HOU_5低位卡位，准备手递手或突破分球",
+  "alternatives": [
+   {
+    "option": "HOU_30直接三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_5顺下接球攻筐",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（16秒），阵型对称，典型horns落位；防守为man-to-man，无协防收缩迹象",
+  "counterfactual": "若DAL改用2-3 zone，则HOU_8与HOU_7（未见）将获得底角空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

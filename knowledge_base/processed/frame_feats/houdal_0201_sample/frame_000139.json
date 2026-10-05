@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000139.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:11",
+  "shot_clock": 18,
+  "score": "HOU 0-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 0 分、DAL 2 分，比赛进行至第一节 11:11，进攻时间剩余 18 秒；回放横幅标注为独行侠 vs 火箭常规赛直播，非终场比分"
+ },
+ "possession": "HOU（#1 阿门·汤普森持球于右翼三分线外）",
+ "formation": "offense: horns / motion；defense: man（HOU 1 号在右翼持球，28号申京在罚球线附近策应，7号杜兰特在左底角，对方4名防守人贴身盯防形成人盯人）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #1 阿门·汤普森持球于右翼三分线外，面向篮筐，无明显紧逼"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7 杜兰特站左底角，面向球场中央，准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守/策应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京位于罚球线右侧高位，双手张开，观察局势"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂从后场回追至弧顶，紧盯HOU 1号"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔（实穿13号）在三秒区边缘卡位，面向申京"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #25 P.J.华盛顿在左翼贴防HOU 7号"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员站右底角，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU 7号与右翼HOU 1号之间空间开阔，中路被压缩",
+   "gravity_hint": "HOU 28号申京在高位吸引两名防守注意力（DAL 0号与13号部分朝向他）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU 1号持球于右翼，申京高位策应，杜兰特左底角拉开空间，形成Horns站位起手式",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with申京掩护",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on HOU_1",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京站高位且未移动，1号持球未突入，符合Horns初始站位特征；防守方呈人盯人无换防迹象",
+  "counterfactual": "若申京下顺，则可能转为挡拆攻框"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

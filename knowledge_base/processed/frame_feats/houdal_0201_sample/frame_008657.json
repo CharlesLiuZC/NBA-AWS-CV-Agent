@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008657.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "3:47",
+  "shot_clock": "0.7",
+  "score": "HOU 103-95 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 103，DAL 95，第4节剩余3:47，进攻时间0.7秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "HOU（白红球衣球员在罚球线内持球倒地，队友正接应，防守方DAL已落位）",
+ "formation": "offense: low_post_set（白红10号倒地护球，队友围拢形成低位强侧集结）；defense: man（DAL球员一对一盯防，无明显换防或联防迹象）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球倒地护球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯倒地于油漆区中央，双手控球，被DAL两名球员贴身围抢"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（实为独行侠31号？但号码表无31，疑为out_1误标；按画面确认为DAL穿31号者——查证：本场DAL无31号，应为out_1；修正：实际为DAL_0克里斯蒂，球衣模糊，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码球员（疑似#0克里斯蒂）蹲守HOU_10右侧，伸手干扰"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森站高位肘区，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利蹲守左侧低位，盯防HOU内线空切路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京位于右翼三分线外，观察局势准备接应"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11欧文站在弧顶，双手张开保持防守阵型"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在左翼快步前插，尚未接球"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿站左底角，面向球场中心"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_28与左翼HOU_7形成两侧开阔空间",
+   "gravity_hint": "HOU_10倒地护球吸引DAL三名球员围抢（含out_1、DAL_2、DAL_31）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_10倒地护球延阻进攻时间，队友拉开等待其起身或传球，DAL三人包夹形成局部高压",
+  "alternatives": [
+   {
+    "option": "HOU_10传右翼HOU_28三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_10回传顶弧HOU_1再分边",
+    "probability": 0.4
+   }
+  ],
+  "why": "进攻时间仅0.7秒，倒地球员无法自主出手，必须依赖队友接应或裁判吹停；战术意图是消耗时间并制造错位机会",
+  "counterfactual": "若HOU_10未倒地而选择强起，可能被封盖或走步违例"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

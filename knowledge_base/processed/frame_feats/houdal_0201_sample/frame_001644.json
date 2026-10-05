@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001644.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:38",
+  "shot_clock": 6,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 21 - DAL 20，第一节 2:38，进攻时间 6 秒；画面左上角CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣20号持球突破向篮下，推进方向为右→左半场）",
+ "formation": "offense: transition_early；defense: man（HOU球员一对一紧贴，申京在篮下护框，伊森补位协防）",
+ "players": [
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣20号（马绍尔）持球突破进入三秒区，左脚起跳准备上篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣28号申京正面封堵，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣17号伊森从右侧高位滑步补防，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣13号（马绍尔实穿13号？但20号已占马绍尔，此处应为out_1误判；重判：可见蓝衣13号为马绍尔，20号为另一人——实际画面中持球者为蓝衣20号，背号清晰；13号坐于替补席旁未参与；修正：此人为DAL_out_1，深蓝球衣无清晰号码，位于左翼）"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣10号贾巴里·史密斯回撤至三分线顶弧，双手举高"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣11号欧文位于右翼45度，观察持球人动向"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU红白球衣7号杜兰特站左底角，未被盯防"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_20"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角杜兰特开阔，右翼欧文空位；篮下拥挤",
+   "gravity_hint": "申京吸引2人注意（自身+伊森协防），持球人20号未被包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_20",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL 20号持球快攻突入篮下，HOU申京正面封堵，伊森侧翼协防，形成2v1局部对抗",
+  "alternatives": [
+   {
+    "option": "传球左底角杜兰特三分",
+    "probability": 0.3
+   },
+   {
+    "option": "分球右翼欧文中距离",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人已深入 paint，防守收缩，传球窗口窄但存在弱侧空间点",
+  "counterfactual": "若申京提前一步封堵路线，20号可能被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005682.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "7:04",
+  "shot_clock": 21,
+  "score": "HOU 73-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 73 - DAL 64，第三节剩余 7:04，进攻时间 21 秒；画面为实时比赛直播（CCTV5+ESPN双屏），非回放"
+ },
+ "possession": "DAL（左翼持球球员穿蓝深球衣 #13 马绍尔正运球推进，面向右侧半场）",
+ "formation": "offense: motion；defense: man；独行侠四人前场分散站位，火箭五人落位防守，无明显挡拆发起点，属半场过渡组织阶段",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，左翼持球面对防守，身体微侧准备突破或分球"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #7（疑似杜兰特，但号码与已知HOU名单不符；更可能为误识，实际应为#1阿门·汤普森？——但画面中该球员穿7号红白球衣且位置匹配HOU 7号常见站位；暂按可见号码标HOU_7，置信低）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，高位卡位防守DAL内线，背对篮筐"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，右翼外线等待接应"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #17 伊森，右底角回撤防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，从罚球线向篮下切入，被HOU两名球员夹击"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣 #10 贾巴里·史密斯，低位协防莱夫利"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU 17号与32号之间有空档",
+   "gravity_hint": "DAL_2 莱夫利吸引双人包夹，形成弱侧空间",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion_offense",
+  "key_players": [
+   "DAL_13",
+   "DAL_2",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL 13号持球观察，2号顺下吸引双人防守，32号在右翼空位待命，属无球掩护联动的motion体系启动阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll (DAL 13 + DAL 2)",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation (DAL 13)",
+    "probability": 0.2
+   }
+  ],
+  "why": "莱夫利已切入至油漆区并被双人围堵，符合挡拆顺下后遭遇协防的典型特征，但未见明确掩护动作起始帧",
+  "counterfactual": "若HOU 10号未及时协防，DAL 2将获得空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

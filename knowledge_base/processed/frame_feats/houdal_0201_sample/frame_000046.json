@@ -1,0 +1,133 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000046.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "11:42",
+  "shot_clock": 24,
+  "score": "HOU 0-0 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示第一节11:42，比分0-0；画面底部ESPN信息栏显示DAL 19-29（西部第11）、HOU 29-17（西部第4），为赛季战绩非本场实时分；回放横幅‘NBA常规赛 独行侠—火箭’及CCTV5直播标识确认为实况比赛帧"
+ },
+ "possession": "DAL（蓝衣32号持球于弧顶，面向前场，队友在右侧翼展开）",
+ "formation": "offense: horns；defense: man；独行侠双人高位站位（32号+21号），火箭四人落位半场人盯人，7号伊森在右翼协防，28号申京在左肘区卡位",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，弧顶持球，面向篮筐，无明显防守贴身"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左肘高位站立，面向32号，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼三分线外站位，面向弧顶"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7伊森，右翼紧贴DAL_2，手臂张开干扰传球路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘低位背身站位，面对DAL_21，双手张开护框"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（注：此处应为#17伊森，但画面中#7与#17同现；经核对：#7伊森在右翼，#17伊森在罚球线内侧护框），浅色球衣#17站罚球线内，面向32号"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森？错——实际为DAL #1马绍尔（穿13号？但画面中左底角球员穿1号蓝衣，结合号码表DAL无1号；更可能为HOU #1阿门·汤普森误入左底角；但其球衣为红白，故修正：该球员为HOU_1，红白#1阿门·汤普森，左底角站位）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左底角三分线外，面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与DAL_2之间有空隙，左底角HOU_1开阔",
+   "gravity_hint": "DAL_32未吸引双人，防守重心偏左肘",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL_32弧顶持球组织horns阵型，HOU人盯人布防，暂无出手意图",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_21 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "drive to elbow",
+    "probability": 0.3
+   }
+  ],
+  "why": "32号持球时间充足，21号已落位高位，符合horns起手特征；无掩护动作发生，故非挡拆",
+  "counterfactual": "若DAL_21提前下顺，则可能转为low_post_set"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

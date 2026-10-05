@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000283.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示主队HOU红白球衣得分12，客队DAL蓝深球衣10；回放横幅‘独行侠—火箭’为对阵信息，非当前比分"
+ },
+ "possession": "DAL（#0克里斯蒂持球于右翼，面向篮筐推进）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（三名球员呈Horns站位，KD#7与DAL#32在罚球线两侧，DAL#0持球；防守方两人贴身、一人协防，有换防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（背号清晰），位于罚球线右侧高位，双臂张开施压持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（背号清晰），位于罚球线左侧高位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（背号清晰），右翼持球，身体前倾准备突破"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员（仅见背影+红色短裤），位于篮下区域，面向持球人"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员（仅见侧影+深色球衣），位于弧顶附近，向左翼移动"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，DAL#32与out_2形成弱侧空间点",
+   "gravity_hint": "HOU_7杜兰特吸走两名防守注意力（自身+协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_0",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_32"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "DAL#0克里斯蒂右翼持球面对HOU#7杜兰特单防，DAL#32高位策应，HOU另一内线收缩护框，进攻尚未发起投篮或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，持球人独立持球观察，防守为一对一+弱侧协防，符合isolation特征",
+  "counterfactual": "若DAL#32下顺，则可能转为挡拆配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

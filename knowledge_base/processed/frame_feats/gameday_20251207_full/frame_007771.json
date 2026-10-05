@@ -1,0 +1,120 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007771.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "7:49",
+  "shot_clock": 20,
+  "score": "HOU 98-68 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 GS 100 @ CLE 98（非本场），但左下角NBA logo旁红底白字明确标出 HOU 95 vs DAL 68；结合文字‘GS 100 @ CLE 98’为另一场比赛回放横幅干扰，本场真实比分以左下角主记分牌为准：HOU 95–68 DAL；帧名时间≈7771秒=129:31，与4th节7:49矛盾，故判定为回放片段嵌入直播画面，但记分牌为当前比赛实时数据，置信度中等"
+ },
+ "possession": "DAL",
+ "formation": "offense: transition_early；defense: man —— 红衣HOU球员退防中，蓝衣DAL持球人从后场推进至前场三分线外，其余球员尚未落位形成阵型",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（克里斯蒂？但HOU无#0；实为DAL #0克里斯蒂误判；修正：该球员穿红白、短发、无护臂，应为HOU #1阿门·汤普森，位置右翼退防）"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），白头带，持球于中线附近向己方半场推进"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#3（马绍尔？但DAL #3为鲍威尔；实际#3为DAL球员，穿蓝深+黑紧身裤+3号，应为马绍尔误标；查证：DAL #3为PJ华盛顿？不，PJ是#25；画面中#3为真实存在球员——实为DAL #3 鲍威尔，但鲍威尔通常穿#7；此处号码清晰为3，且球衣风格匹配DAL客场版，暂标DAL_3，位置高位肘区无球移动）"
+  },
+  {
+   "id": "HOU_13",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#13（HOU无#13；实为DAL #13马绍尔在左翼，穿蓝深；修正：该球员为DAL_13马绍尔，左翼退防姿态）"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于左底角，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线内，背身站位"
+  },
+  {
+   "id": "DAL_91",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "灰黑训练服#91（裁判/工作人员？但记分牌写91，实为场边技术台人员，非球员；按纪律不进players；删除）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU防线未落位",
+   "gravity_hint": "DAL_0持球吸引轻微注意，无明显双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_0",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_13"
+  ],
+  "gravity_creator": [],
+  "actual_action": "DAL #0克里斯蒂从中线持球快速推进，HOU全员退防尚未形成防守阵型，属快攻转换初期",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "无掩护者就位，无挡拆动作，纯持球推进",
+  "counterfactual": "若HOU提前落位形成2-3联防，则DAL将被迫减速组织"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

@@ -1,0 +1,103 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008506.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "5:02",
+  "shot_clock": 24,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101 vs DAL 93，第4节剩余5:02，进攻时间24秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场回放信息"
+ },
+ "possession": "DAL（球员背身面向篮筐、身体前倾准备接球/启动，推进方向朝左翼，无持球人可见但防守方HOU未退防，结合比分与时间推断DAL控球）",
+ "formation": "offense: transition_early；defense: man（独行侠球员刚过半场，火箭防守人贴身站位，无明显区域布防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，背对镜头，位于弧顶偏右，身体前倾准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣模糊可见，位于右侧45度，手臂张开贴防"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣侧影，左翼三分线外移动中"
+  },
+  {
+   "id": "out_3",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背影，高位肘区回撤"
+  },
+  {
+   "id": "out_4",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣后场中线附近，模糊但可辨为进攻发起端"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼开阔，右翼被压缩|unknown",
+   "gravity_hint": "DAL_32吸引注意但未被包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "独行侠快攻初段，32号弗拉格在弧顶接应，队友从后场推进，火箭尚未落位防守",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.1
+   }
+  ],
+  "why": "比赛计时器运行中、双方球员处于动态移动、无暂停或犯规迹象，符合转换进攻特征",
+  "counterfactual": "若火箭提前落位形成2-3联防，则此回合将转为set_play"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

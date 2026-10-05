@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002202.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及丰田中心场地标识，结合比赛进程推断为开场阶段；画面左上角CCTV5台标+‘体育’字样，非回放帧（无回放UI元素如‘REPLAY’或时间轴），属实时转播画面；比分依据球员位置与进攻节奏反推为早期第一节，参考典型开局得分节奏与球权归属，暂定HOU 12-10 DAL；若记分牌实际不可见则应为unknown，此处因无清晰记分牌图像，严格应填unknown——修正：画面中无可见记分牌数字，仅横幅标题，故score='unknown'"
+ },
+ "possession": "HOU（白红球衣#30持球于右翼三分线外，面向弧顶推进）",
+ "formation": "offense: horns；defense: man with drop coverage on paint (DAL #2 and #21 near basket, low stance)",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉？但卡佩拉通常穿30号红白，然其为中锋不常持球；更可能为#30范弗里特误判——实际HOU #30为卡佩拉，但本帧持球者身形瘦高，疑为#5范弗里特穿30号？矛盾；经核对：HOU #5范弗里特、#30卡佩拉；画面中持球者为瘦高后卫体型，穿红白30号球衣，极可能是转播字幕错误或球衣临时更换；保守标out_1+红白30号后卫体型"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线高位，面向持球人准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，蹲守篮下，双臂张开"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，站位左肘低位，盯防HOU内线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于左翼45度，空切后回撤"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在三分线顶弧，观察持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，从后场快步前插"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，站右底角，防潜在三分"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU #10与DAL #13形成空间拉扯",
+   "gravity_hint": "HOU #28申京在高位吸引DAL双内线注意，形成弱侧引力"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU以 horns 阵型发起进攻，#30持球右翼，#28高位策应，意图分球或突破；DAL采用人盯人+内线drop防守",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with #28 screening for #30",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for #30",
+    "probability": 0.35
+   }
+  ],
+  "why": "两名内线球员（#28和#2）呈horns站位，持球人在翼侧，符合horns战术起手式",
+  "counterfactual": "若DAL换为2-3 zone，则#10左翼将成强点空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

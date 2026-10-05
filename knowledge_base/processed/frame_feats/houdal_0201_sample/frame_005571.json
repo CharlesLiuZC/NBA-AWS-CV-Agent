@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005571.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "8:00",
+  "shot_clock": 14,
+  "score": "HOU 69-62 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 69 - DAL 62，第3节剩余8:00，进攻时间14秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（白球衣12号持球于弧顶，面向篮筐准备投射）",
+ "formation": "offense: horns；defense: man；白队12号在弧顶持球，28号申京在罚球线附近策应，10号贾巴里·史密斯在右侧45°空切；蓝队多人贴身盯防，2号莱夫利与13号马绍尔分别对位28号与10号，形成人盯人防守阵型",
+ "players": [
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），弧顶持球举球瞄准，双脚开立，无明显防守紧逼"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京），罚球线偏左高位，被蓝衣2号莱夫利贴身防守"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），右翼向篮下切入，蓝衣13号马绍尔回追中"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），高位贴防HOU_28，双臂张开封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），右翼回追HOU_10，尚未完成到位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），左翼45°位置，观察持球人，未参与直接防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），左底角三分线外站位，无人盯防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_12"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_1开阔，右翼HOU_10切入路径短暂开放",
+   "gravity_hint": "HOU_28在高位吸引双人注意（DAL_2+潜在协防）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_12",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_12在弧顶执行horns战术起手式，28号高位策应，1号左底角拉开空间，10号右翼切入制造错位机会",
+  "alternatives": [
+   {
+    "option": "HOU_12直接干拔三分",
+    "probability": 0.6
+   },
+   {
+    "option": "HOU_12传28号低位背身",
+    "probability": 0.3
+   }
+  ],
+  "why": "弧顶持球+高位双掩护位（28号+隐含挡拆者）+底角空位=典型horns战术启动形态",
+  "counterfactual": "若DAL提前换防或收缩，HOU_10切入将被堵死，转为HOU_1接球三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002161.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "9.7",
+  "shot_clock": "unknown",
+  "score": "HOU 30-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 30，DAL 28，第一节剩余 9.7 秒；CCTV5直播横幅标注‘NBA常规赛 独行侠—火箭’"
+ },
+ "possession": "HOU（汤普森背身持球面向裁判，范弗里特侧身站立，无明显运球，但HOU控球权未转移）",
+ "formation": "offense: horns（双人高位站位，范弗里特与汤普森在罚球线附近）；defense: man（对方球员贴身盯防，裁判在旁，非进攻发起态）",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，侧身站立于罚球线左肘区，面向汤普森，未持球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，背对镜头，持球面对裁判，疑似准备发球或申诉"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码不可见，位于汤普森正前方），贴身防守汤普森"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码不可见，左侧翼位，穿连帽衫坐板凳席前排）"
+  },
+  {
+   "id": "DAL_out_3",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码不可见，左侧底线后方，穿黑灰连帽衫，胸前有ROCKETS字样，应为客队替补）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与右翼开阔，无HOU球员占据",
+   "gravity_hint": "HOU_1吸引至少1名DAL防守者贴身，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_1",
+   "HOU_5"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "汤普森持球等待裁判判罚/发球，范弗里特在旁策应，比赛暂停状态",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "球权在HOU手中但无进攻动作，裁判在场中央，符合死球重置特征",
+  "counterfactual": "若裁判鸣哨吹罚犯规，则进入罚球阶段而非发球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

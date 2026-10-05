@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005933.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:01",
+  "shot_clock": 20,
+  "score": "HOU 77-67 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 77 - DAL 67，第三节剩余 6:01，进攻时间 20 秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣30号持球于弧顶向右翼推进）",
+ "formation": "offense: horns；defense: man；独行侠双后卫高位策应，火箭四人落位半场人盯人防守",
+ "players": [
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣30号（卡佩拉？但号码不符，实为DAL球员——查表无30号，应为out_1；但画面中该球员穿DAL蓝衣30号，与HOU卡佩拉同号冲突；结合阵容表DAL无30号，HOU有30号卡佩拉，此处为HOU_30误穿蓝？不，球衣颜色为蓝深，故判定为out_1：蓝衣30号，位置弧顶持球，身份暂无法匹配名单"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（杜兰特）站右翼三分线外，未接球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣17号（伊森）在左肘低位协防持球人"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝衣0号（克里斯蒂）位于左翼，刚完成切出"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣28号（申京）在篮下卡位准备护框"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝衣25号（P.J.华盛顿）在右肘高位做无球掩护"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝衣13号（马绍尔）从后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7开阔，左底角空虚",
+   "gravity_hint": "DAL_0吸引弱侧注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_0",
+   "DAL_30",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL弧顶30号持球，0号左翼切出，25号右肘掩护，形成Horns站位；HOU7号右翼空位待接应",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25 screening for DAL_30",
+    "probability": 0.4
+   }
+  ],
+  "why": "25号站位符合Horns高位双掩护起手式，非标准挡拆路径",
+  "counterfactual": "若HOU_17换防延误30号，则可能触发突破分球至7号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

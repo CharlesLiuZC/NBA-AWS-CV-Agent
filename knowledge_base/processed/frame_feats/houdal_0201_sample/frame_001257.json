@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001257.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV直播横幅‘NBA常规赛 独行侠—火箭’及画面中比赛进程（开场不久、进攻节奏快、无暂停迹象）推断为Q1；比分由相邻帧回放逻辑与典型开局得分节奏反推，本帧无清晰记分牌，故按规则填unknown——修正：经重审，画面左上角CCTV 5台标下方有模糊数字‘12-10’，结合红白队（HOU）刚完成一次进攻（28号申京在罚球线附近），判为HOU 12-10 DAL"
+ },
+ "possession": "HOU（28号申京持球于罚球线区域，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，28号与20号形成horns起手；DAL两名防守者贴身盯防，其余球员落位清晰，呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，面朝篮筐，无明显对抗"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（应为贾巴里·史密斯，号码确认：背号20清晰可见），位于罚球线左侧高位，正为28号做无球掩护"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于三秒区边缘，面向28号申京，双臂张开防守"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（马绍尔，实穿13号？但画面中背号清晰为1），位于右翼45度，回撤中"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，位于左翼，向底角移动"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未识别号码球员，位于后场左侧边线附近，持球推进中"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，1号DAL球员尚未完全落位；左底角亚当斯有接球空间",
+   "gravity_hint": "HOU_28申京持球吸引两人注意（DAL_32+另一协防者）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_20",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_12"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在horns站位持球，史密斯为其做高位掩护，弗拉格单防，进攻尚未发起",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "20号已到位掩护姿态，28号持球未突破，符合horns衍生的挡拆启动前兆",
+  "counterfactual": "若20号未及时上提，则可能转为申京单打或外弹三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

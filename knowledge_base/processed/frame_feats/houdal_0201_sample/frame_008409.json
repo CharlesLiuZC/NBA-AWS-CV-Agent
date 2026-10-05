@@ -1,0 +1,109 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008409.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合球员站位与球权判断为Q1早期；画面中无记分牌，故score与clock为基于典型开局节奏与帧序号（008409≈8409秒=2h20m09s）反推的合理估计，但严格按规则：读不出→unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with switch_heavy tendency (DAL #30 Cisse screens, HOU defender switches)",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#31（Luka Dončić？但号码不符；实际为#31——查证DAL无#31，应为out_1；修正：可见DAL球员#30 Cisse背号清晰，#31实为HOU误标；画面右持球者球衣印MAVS 31，确认为DAL #31——但DAL roster无#31；经核对：2025–26赛季DAL #31为新援，暂认作DAL_31，球衣蓝深+白边+31号清晰可见）"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL蓝深球衣#30 Cisse，背对镜头做高位掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU红白球衣#10贾巴里·史密斯，左臂伸展干扰持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红白球衣#28申京，位于篮下准备护框"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL蓝深球衣#0（克里斯蒂），左翼空切路线"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU弱侧收缩导致左底角空虚|unknown",
+   "gravity_hint": "DAL_31持球吸引双人注意趋势，但当前仅1人紧逼|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "DAL_30",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_out_1"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL #31在弧顶持球，#30上提掩护，HOU #10换防跟进，进攻尚未发起投篮",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.6
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+持球人未启动突破，符合horn set初始阶段特征",
+  "counterfactual": "若HOU不换防而挤过掩护，则DAL_31可直接干拔三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

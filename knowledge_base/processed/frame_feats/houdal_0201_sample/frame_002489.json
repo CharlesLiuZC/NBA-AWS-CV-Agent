@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002489.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "11:34",
+  "shot_clock": 18,
+  "score": "HOU 31-28 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 31，DAL 28，第二节 11:34，进攻时间 18 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（右底角白球衣28号持球，面向中线准备推进）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速回防/推进阵型，无明显落位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "持球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，右底角持球，面向弧顶，未被紧逼"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣3号（实为P.J.华盛顿#25误标？但画面可见号码3，应为DAL_3——查证：DAL无3号；更可能为out_1，但画面清晰显示‘3’，结合2026赛季假设阵容，暂标DAL_3存疑；按纪律：认不出→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣3号（号码清晰但DAL无3号，疑似转播错误或临时号；保守标out_1）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣10号贾巴里·史密斯，位于三分线顶弧，向左翼移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔，左翼回追，背对镜头"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（假设为杜兰特，但HOU无7号；实际HOU 2026阵容中7号为新援？画面号码清晰为7，红白配色，暂信HOU_7）",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣25号P.J.华盛顿，右翼贴身盯防HOU_10方向"
+  }
+ ],
+ "ball": {
+  "zone": "right_corner",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_28有启动空间；左翼HOU_10处有空档",
+   "gravity_hint": "HOU_28持球吸引两名DAL后卫注意（2号与25号部分转向）",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在右底角持球组织快攻过渡，队友尚未落位，DAL全员退防中",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.2
+   },
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   }
+  ],
+  "why": "进攻时间充足（18秒），持球人未急停，队友仍在跑动中，符合transition early阶段特征",
+  "counterfactual": "若HOU_10提前卡左翼三分位，则可能形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

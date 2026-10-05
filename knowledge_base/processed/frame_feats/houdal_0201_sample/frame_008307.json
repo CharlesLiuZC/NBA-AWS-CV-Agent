@@ -1,0 +1,125 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008307.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:16",
+  "shot_clock": 24,
+  "score": "HOU 99-88 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 99 - DAL 88，第4节剩余6:16，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（#16持球于右翼三分线外，面向篮筐准备组织）",
+ "formation": "offense: horns / defense: man；HOU在前场形成双高位站位雏形，DAL四人落位半场人盯人，一人退防补弱侧",
+ "players": [
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#16（考德威尔-马丁），右翼持球，身体微屈，观察队友"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），左肘高位贴身盯防HOU无球人",
+   "zone_raw": "left_elbow_high"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7（鲍威尔），弧顶向右翼移动，未被紧贴"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），左底角三分线外站定，空位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），位于罚球线内一步，面向持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（疑似#1阿门·汤普森），后场快步前插"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#2莱夫利），右底角蹲守篮板位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU左底角#7空位开阔，右翼持球人有传导选择",
+   "gravity_hint": "HOU#7吸引弱侧注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_16",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [],
+  "actual_action": "HOU#16持球于右翼，HOU#7落左底角空位，DAL人盯人布防，尚未发起挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pass_to_corner_for_three",
+    "probability": 0.65
+   },
+   {
+    "option": "drive_and_kick_to_top",
+    "probability": 0.25
+   }
+  ],
+  "why": "右翼持球+左底角空位构成典型horns空间结构，进攻时间充足，无紧迫性",
+  "counterfactual": "若DAL换防延误，则HOU#7将获得wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

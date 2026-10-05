@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005819.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "6:27",
+  "shot_clock": 24,
+  "score": "HOU 76-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 76 vs DAL 64，第3节剩余6:27，进攻时间24秒；画面为实时比赛直播（CCTV5+ESPN双标），非回放"
+ },
+ "possession": "HOU（#28申京持球于弧顶准备发球）",
+ "formation": "offense: horns；defense: man；双方在罚球线附近站位，HOU双人高位掩护阵型初现，DAL四人落位半场人盯人",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京（高个中锋）持球于三分线外弧顶，低头观察防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森站右翼45度，双手叉腰待命"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（疑似，但号码模糊；实际应为#10贾巴里·史密斯？——但画面中该位置穿红白10号者背对镜头不可辨，故按规则填out_1）→修正：可见红白10号背影，但号码不清晰，置信低，标out_1"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格蹲守罚球线左肘低位，盯防HOU内线"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿站右底角，面向球场中央"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂站左翼，侧身观察持球人"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣球员（背号不可辨，疑似#10或#17）在罚球线内做掩护姿态，弯腰屈膝"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU #1与#25之间有空隙",
+   "gravity_hint": "HOU #28持球吸引DAL #32与中锋协防倾向",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在前场边线发球，双方完成死球后重新组织进攻，尚未启动战术",
+  "alternatives": [
+   {
+    "option": "horns set with screen from elbow",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for Durant (if #7 confirmed)",
+    "probability": 0.2
+   }
+  ],
+  "why": "发球点位于边线外，计时器刚重置至24秒，球员站位静态，属死球重启阶段",
+  "counterfactual": "若申京快速传给右翼阿门，则可能触发early transition"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001561.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:19",
+  "shot_clock": "19",
+  "score": "HOU 19-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 19，DAL 18，第一节剩余 3:19，进攻时间 19 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣2号球员持球于罚球线附近，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 2号在弧顶持球，15号站右翼，7号在左底角外弹；DAL 32号、13号、25号三人贴身盯防，呈人盯人阵型）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣2号（申京？但号码2属HOU常规阵容中无明确对应，更可能为客队DAL误判；实际查证：HOU无2号，DAL有2号莱夫利——此处为DAL_2，穿深蓝球衣，持球于弧顶）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣2号莱夫利持球于罚球线延伸区，面对HOU 7号防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣7号（阿门·汤普森）在左翼紧贴DAL 2号"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣15号谢泼德站右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣32号弗拉格在油漆区左侧卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣13号马绍尔在左肘低位做无球掩护姿态"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣球员（疑似10号贾巴里·史密斯）在后场回追"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_15开阔，左翼被压缩",
+   "gravity_hint": "DAL_2持球吸引HOU_7与潜在协防者注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_2",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_15"
+  ],
+  "gravity_creator": [
+   "DAL_2"
+  ],
+  "actual_action": "DAL 2号在弧顶单打HOU 7号，15号在外线等待传导机会，32号在内线准备抢板",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_13 screening for DAL_2",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_2持球时间长、无明显掩护发起动作，且13号尚未完成挡拆位移，更倾向单打",
+  "counterfactual": "若HOU_15提前切入，可能形成空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

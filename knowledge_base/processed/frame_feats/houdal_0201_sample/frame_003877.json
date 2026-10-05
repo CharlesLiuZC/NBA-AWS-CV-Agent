@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003877.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "4:00",
+  "shot_clock": 8,
+  "score": "HOU 47-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 47 - DAL 41，第二节剩余 4:00，进攻时间 8 秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣00号持球于罚球线附近，面向篮筐，队友在三分线外站位，进攻方向指向右侧）",
+ "formation": "offense: horns；defense: man；独行侠在弧顶双人高位站位（#00与#25），火箭四人落位防守，申京（#28）在弱侧底角协防",
+ "players": [
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣00号（克里斯蒂）持球于罚球线左肘区，面对火箭#28申京防守，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号（申京）正面贴防DAL_00，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）站于弧顶，面向持球人，准备接应或掩护"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）位于右翼三分线外，面向篮下，双手举高防传"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）站左底角，远离持球人，观察内线空档"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在左翼，背对篮筐，盯防潜在切入者"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）在油漆区左侧，被HOU_17伊森（未入列，但可见其部分身影）与HOU_28夹击意图"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣球员（疑似#17伊森）在后场左侧边线附近回追，仅上半身可见"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_00"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU_10与DAL_2均无人紧贴",
+   "gravity_hint": "DAL_00持球吸引HOU_28主防+HOU_17协防，形成局部2v1",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_00",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_2",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "DAL_00"
+  ],
+  "actual_action": "DAL_00在弧顶高位持球，执行horns站位战术，等待挡拆或突分；HOU采用人盯人，申京主防，伊森协防护框",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_25 screen for DAL_00",
+    "probability": 0.6
+   },
+   {
+    "option": "pass to DAL_2 corner three",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_25站弧顶、DAL_00持球、DAL_2落底角构成典型horns结构，且无明显掩护动作发生前兆",
+  "counterfactual": "若HOU提前换防或收缩，DAL_00可能直接中距离出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

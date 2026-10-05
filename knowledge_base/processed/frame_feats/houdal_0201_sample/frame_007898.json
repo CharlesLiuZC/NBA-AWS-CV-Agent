@@ -1,0 +1,135 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007898.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:52",
+  "shot_clock": "2.6",
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 - DAL 83，第4节剩余7:52，进攻时间2.6秒；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#3持球突破向篮下，推进方向为左翼→油漆区）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint（HOU #3突入，DAL #32与#16协防内线，HOU #7站左肘高位策应）",
+ "players": [
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#3（伊森）持球强突进入油漆区，左脚前跨，身体对抗DAL #32"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）正面贴身防守HOU #3，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站左肘高位，面向篮筐准备接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#16（考德威尔-马丁）位于后场三分线外回追"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#17（伊森？疑为重复号，实为另一人；但画面中可见红白#17在左低位卡DAL #2）"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）在左低位与HOU #17对位卡位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森）站右翼三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）位于弧顶后退，未参与当前防守"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU #1右翼开阔，HOU #7高位有接球空间",
+   "gravity_hint": "HOU #3突入吸引DAL #32+DAL #2协防，形成2人包夹趋势",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_3",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_3"
+  ],
+  "actual_action": "HOU #3持球从左翼切入，HOU #7高位策应形成假挡拆，实际为单打突分预备；DAL采用drop防守，内线收缩",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.6
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未呼叫掩护且无明显挡人动作，但高位队友站位符合PnR起手，更倾向假PnR转单打",
+  "counterfactual": "若HOU #7下顺而非站高位，则构成标准PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

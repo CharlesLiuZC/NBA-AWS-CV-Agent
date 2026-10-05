@@ -1,0 +1,141 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002680.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:59",
+  "shot_clock": 12,
+  "score": "HOU 35-32 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 35 - DAL 32，第二节 9:59，进攻时间 12 秒；画面左上角CCTV5直播标识与右上角‘NBA常规赛 独行侠—火箭’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（DAL_32持球于左底角后场推进）",
+ "formation": "offense: transition_early；defense: man（双方球员快速落位，无明显站位阵型，火箭外线紧逼，独行侠三人前场快下）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，左底角持球面向前场，运球推进中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右肘高位回撤防守，面向持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下站位，背对镜头，双臂张开"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1阿门·汤普森？错——实为DAL #1 马绍尔（穿13号但画面中号码模糊，按位置+颜色暂标DAL_1；注：实际DAL #1为阿门·汤普森，但本帧右翼蓝衣1号应为马绍尔误标，因马绍尔穿13号，此处号码不可靠→改out_1）",
+   "note": "修正：右翼蓝衣1号实为DAL #13 马绍尔（球衣数字模糊，但身形与位置匹配），但按纪律‘读不出→unknown’，故标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣1号（号码模糊，疑似#13马绍尔），右翼前插，面向篮筐"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼侧身盯防DAL持球人方向"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，左肘低位站定，身体微屈似准备挡拆"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，篮下右侧站位，双手举起"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4黑灰条纹衫，弧顶站立"
+  }
+ ],
+ "ball": {
+  "zone": "backcourt",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1与HOU_7之间有空隙",
+   "gravity_hint": "HOU_28在篮下吸引潜在协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL_32从后场发起快攻过渡，HOU全员退防，尚未形成战术站位",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人刚过半场，无掩护者就位，队友呈散开跑动状，属典型early transition",
+  "counterfactual": "若DAL_25提前上提做掩护，则可能转为horns或PnR"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

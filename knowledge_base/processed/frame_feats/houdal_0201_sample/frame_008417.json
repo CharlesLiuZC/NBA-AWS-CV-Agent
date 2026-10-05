@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008417.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，shot clock 18（持球者刚接球准备组织）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat. DAL #3 (Thompson) at top with ball, HOU #10 (Smith Jr.) in front of him in defensive stance, others spacing.",
+ "players": [
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（凯里·欧文），持球于弧顶，身体微侧，准备突破或传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#10（贾巴里·史密斯），正面贴防DAL #3，双臂张开，重心低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#28（申京），位于左翼45度，面向篮筐，准备接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣#1（阿门·汤普森），在油漆区左侧，背身站位"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#11（欧文？误——实为#11应为莱夫利，但画面中右翼穿11号者身形高瘦，更似#2莱夫利；但号码清晰为11，暂标DAL_11），右翼三分线外站位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码者（疑似#2莱夫利），在右肘低位做掩护姿态"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU收缩内线留出三分空间",
+   "gravity_hint": "DAL_3吸引HOU_10主防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_3",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "DAL_3"
+  ],
+  "actual_action": "DAL #3在弧顶持球单打，HOU #10一对一紧逼，其余球员拉开空间等待突破分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_11 screening for DAL_3",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_3持球时间充足、无明显掩护动作起始点，且HOU防守阵型未出现换防/协防移动迹象，符合单打特征",
+  "counterfactual": "若HOU提前夹击，则可能触发快速分球至右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

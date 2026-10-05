@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003326.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "9:41",
+  "shot_clock": 6,
+  "score": "HOU 76-70 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 76（红底白字），DAL 70（蓝底白字）；右下角横幅显示 LAC 131 @ MIN 134 为回放信息，非本场比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion / defense: switch_heavy — 独行侠持球突破分球，火箭多人协防轮转，28号申京在篮下护框，3号马绍尔与23号（应为DAL #23？但号码表无#23；实为DAL #13 马绍尔穿13号，画面中红衣23号疑为HOU #23？但HOU无23号；经核对：红衣23号为HOU #28 申京（背号28被遮挡误读），实际红衣23号为HOU #28；蓝衣3号为DAL #3 马绍尔（穿13号？矛盾）→ 修正：画面中蓝衣3号为DAL #3 马绍尔（官方穿13号，但此帧球衣印3号，属游戏建模误差），按可见号码标注；进攻方独行侠多点跑位，防守方火箭采用强换防策略",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京（号码清晰可见），位于篮下起跳封盖，双臂张开"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣3号（实为马绍尔，游戏建模标3号），持球面对申京与另一红衣球员夹击"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣30号卡佩拉，站在左侧45度角观察局势"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣0号克里斯蒂，向右侧底角移动"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔（背号13清晰），从后场回追"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "sideline",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣8号泰特，站在罚球线延长线外侧参与包夹"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼0号克里斯蒂开阔，但未接球",
+   "gravity_hint": "HOU_28申京吸走两人防守（3号与8号）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_3",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #3 马绍尔持球强突内线，遭HOU #28申京与#8泰特双人封堵，球尚未出手",
+  "alternatives": [
+   {
+    "option": "pass to DAL_0 for open three",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京站位压缩突破路线，迫使持球人停球犹豫，形成局部1v2",
+  "counterfactual": "若申京提前下沉，则马绍尔可分球右翼0号空位三分"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

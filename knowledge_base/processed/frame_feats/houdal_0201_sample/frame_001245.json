@@ -1,0 +1,97 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001245.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "5:22",
+  "shot_clock": 24,
+  "score": "HOU 15-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 15，DAL 10，第1节剩余5:22，进攻时间24秒；画面左上CCTV5直播标识、右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "HOU（球员HOU_20坐于场边，但记分牌显示HOU进攻时间未归零，且无持球人可见；结合回放上下文及24秒进攻时钟仍在运行，推断HOU仍控球权，可能刚完成发球或过渡阶段）",
+ "formation": "offense: transition_early（HOU刚得分后快速回防/组织过渡，无明确落位）；defense: man（背景中可见DAL球员坐板凳席，场上防守方未完全成形，但无区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白H-Town 20号球员（白色头带、胡须、右臂护具），坐于场边线附近，面向球场，口微张似在交流"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "坐板凳",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深色球衣黑裤黑鞋球员坐于HOU_20身后地板，仅见下半身与脚，无法辨识号码"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "坐板凳",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红袖黑衣人员（疑似教练组）坐于右侧，手搭膝，非球员不计入核心列表，但因可见暂列out_2"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "坐板凳",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景左侧模糊黑衣人，仅见腿部与鞋，无法识别"
+  },
+  {
+   "id": "out_4",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "坐板凳",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "右侧红袖黑衣人旁另有一人穿黑裤灰鞋，坐姿，无法辨识"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与弧顶开阔，HOU_20所在侧翼无紧逼压力|unknown",
+   "gravity_hint": "无明显吸双人点，当前画面无持球人|unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "HOU刚得分（15-10），比赛暂停后重新开球前的短暂静默期，球员HOU_20坐场边调整，场上无活跃攻防",
+  "alternatives": [
+   {
+    "option": "transition_setup",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示进攻时间24秒刚满，HOU领先，结合球员坐姿与无球状态，更符合死球重置而非进攻进行中",
+  "counterfactual": "若HOU_20起身持球推进，则进入early_offense phase"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

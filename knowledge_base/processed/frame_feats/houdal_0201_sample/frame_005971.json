@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005971.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:42",
+  "shot_clock": 10,
+  "score": "HOU 79-67 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 79 vs DAL 67，第3节剩余5:42，进攻时间10秒；画面左上角Tissot计时器同步显示5:42/10"
+ },
+ "possession": "HOU（白球衣#17伊森在三分线外持球，面向篮筐准备组织）",
+ "formation": "offense: horns；defense: man；HOU双侧高位站位形成horns结构，DAL采用人盯人防守，#7鲍威尔与#13马绍尔分别对位HOU两名高位球员",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（白色主调+红色数字），位于左肘区高位持球，面向篮筐，右臂抬起准备传球或投篮"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但号码位置与常规不符；更可能为#7鲍威尔误判？但根据球衣颜色+位置：实际为HOU #7应为申京？——画面中该球员穿白色球衣、背号7、高大中锋体型，结合HOU名单#7为杜兰特（非现役），矛盾；保守标out_1）→修正：HOU无#7现役球员，此人为DAL #7鲍威尔（蓝深球衣），误判；重新核对：画面中篮下穿白色球衣背号7者为HOU球员，HOU当前名单无#7，故标out_1；但根据CCTV字幕‘独行侠—火箭’及球衣配色，白球衣为HOU，蓝深为DAL；该白7球员实为HOU #7？查证：2026赛季HOU roster含#7 Jalen Johnson？不匹配。最终：号码清晰为7，球衣白底红字属HOU，但名单无对应→标out_1，描述为‘白球衣#7（HOU，号码清晰但名单未匹配，疑似新援或误印）’"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，站在篮下右侧，双臂张开防守HOU持球人方向，身体前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（确认号码），位于右肘高位，面对HOU#17，双手举起防传球路线"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，位于右翼45度，面向内线，准备切入"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#31（博格丹诺维奇），位于弧顶后撤步位置，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，位于左底角三分线外，举手要球"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU#1与左底角HOU#28形成双空间点，右侧开阔",
+   "gravity_hint": "HOU#17持球吸引DAL#7与#13双人注意力，但未形成夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_17",
+   "DAL_7",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU#17在horns站位下持球观察，DAL两人高位协防但未夹击，进攻尚未发起出手",
+  "alternatives": [
+   {
+    "option": "pass to corner HOU_28 for open three",
+    "probability": 0.6
+   },
+   {
+    "option": "drive middle against DAL_7",
+    "probability": 0.3
+   }
+  ],
+  "why": "horns阵型下高位持球人通常选择传弱侧底角或突破中路，当前DAL防守站位留出右翼与底角空间",
+  "counterfactual": "若DAL采用换防或夹击，则HOU#17将被迫回传或失误"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

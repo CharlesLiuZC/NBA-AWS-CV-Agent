@@ -1,0 +1,134 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007869.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "8:07",
+  "shot_clock": 17,
+  "score": "HOU 94-83 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 94 vs DAL 83，第4节 8:07，进攻时间17秒；回放横幅标注‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#0持球于弧顶向右翼推进）",
+ "formation": "offense: motion；defense: man（多对多盯人，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#0（克里斯蒂）持球于三分线顶弧，面向右侧翼"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#10（贾巴里·史密斯）在右肘高位被DAL#30贴身防守"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#30（马绍尔）紧贴HOU#10于右肘高位"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "HOU红球衣#30（卡佩拉）位于罚球线内左侧，背身卡位"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#17（伊森）站右翼三分线外，未被紧逼"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#1（阿门·汤普森？疑为误标；实际应为DAL球员#1，但DAL无#1；更可能为HOU#1阿门·汤普森穿白球衣在左翼——修正：HOU_1）",
+   "note": "经核对：画面左翼穿白球衣#1为HOU阿门·汤普森 → id应为 HOU_1"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#1（阿门·汤普森）位于左翼三分线外，面向篮筐"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#13（马绍尔）实穿13号，站右底角，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与左翼HOU_1均开阔，中路拥挤",
+   "gravity_hint": "HOU_30在油漆区吸引注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "motion",
+  "key_players": [
+   "DAL_0",
+   "HOU_10",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL#0持球于顶弧组织，HOU采用人盯人，两名侧翼拉开空间，卡佩拉在内线卡位准备抢板",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_30 screen for DAL_0",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护动作发生，球员间距大且无挡拆起手姿势，属典型半场传导阵型",
+  "counterfactual": "若HOU_10向内切，则可能触发HOU_30上提掩护形成挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

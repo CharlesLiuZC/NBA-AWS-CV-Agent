@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010252.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:13",
+  "shot_clock": 20,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11（红字） vs DAL 8（白字），第1节剩余6:13，进攻时间20秒；回放横幅提及终场111-107但不用于当前比分"
+ },
+ "possession": "HOU（红白球衣12号持球于左翼，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns / low_post_set；defense: man with drop coverage on paint (DAL 32 and 0 near basket)",
+ "players": [
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），左翼持球，面对DAL 32号防守，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），内线顶防HOU 12号，双臂张开，重心低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），高位肘区站位，面向持球人，准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂），篮下卡位，背对镜头，手臂上举"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码（疑似#10贾巴里·史密斯），右翼三分线外站位，双手举准备接球"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码（疑似#11欧文），弧顶后退一步，观察持球人"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_12"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_out_1处有空位；油漆区拥挤",
+   "gravity_hint": "HOU_7在高位吸引注意，但未被双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_12",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU 12号在左翼单打DAL 32号，杜兰特高位策应，防守方采用人盯人+低位沉退策略",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU 7 screen for 12",
+    "probability": 0.3
+   }
+  ],
+  "why": "无明显掩护动作，12号独立持球且周围无队友切入/挡拆起手姿态",
+  "counterfactual": "若HOU 7下顺，则可能形成错位攻框机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

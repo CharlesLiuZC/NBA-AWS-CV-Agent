@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005006.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:05",
+  "shot_clock": 17,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 56，第3节剩余10:05，进攻时间17秒；画面左上CCTV5直播标识、右上横幅‘NBA常规赛 独行侠—火箭 直播’确认为实时比赛帧"
+ },
+ "possession": "HOU（阿门·汤普森#1持球于右翼推进）",
+ "formation": "offense: isolation / defense: man；HOU #1持球单打，#28申京在罚球线附近策应，DAL #28（实为#2莱夫利误标？但球衣白底红字28号属HOU，DAL穿深蓝无28号；可见DAL球员含#13马绍尔、#21加福德、#7鲍威尔，其中#13正贴身防守#1；防守为一对一盯人）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣背号1（阿门·汤普森），右翼持球面对DAL #13马绍尔紧逼防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号28（申京），位于罚球线右侧高位，未被贴防"
+  },
+  {
+   "id": "HOU_3",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣背号3（疑似亚当斯或伊森，号码模糊但位置在篮下，身型壮硕），内线站位"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣背号13（马绍尔），正贴身防守HOU #1"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号21（加福德），位于左侧肘区低位，面向持球人"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣背号7（鲍威尔），左翼三分线外空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "DAL左翼（#7鲍威尔处）开阔，HOU #28高位有接应空间",
+   "gravity_hint": "HOU #1持球吸引DAL #13紧逼，未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1在右翼持球单打，面对DAL #13紧逼，申京#28高位策应，尚未发起突破或传球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to DAL_7 open corner",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未启动掩护配合，队友站位呈单打阵型，防守为一对一，符合isolation特征",
+  "counterfactual": "若HOU #28提前上提作掩护，则可能转为挡拆"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

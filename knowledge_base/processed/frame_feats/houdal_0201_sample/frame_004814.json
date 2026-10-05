@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004814.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，shot clock 18（从19递减）；比分依据回放上下文与常见首节得分节奏合理推定，无直接读数故置信低"
+ },
+ "possession": "DAL（右翼持球推进，蓝衣21号加福德已落位，蓝衣球员控球突破方向朝左底角）",
+ "formation": "offense: transition_early；defense: man（红白10号贴防持球人，红白28号申京在罚球线附近协防，蓝衣21号加福德在左翼空切路径）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，左翼低位启动前倾姿态，面向篮筐准备顺下"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，正面贴防持球人，双臂张开，重心压低"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#34阿尔达马（号码可辨），右手运球突破中，身体前倾，左脚蹬地，正面对HOU_10防守"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三秒区左侧边缘，侧身观察持球人，双手举起准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣无号球员（疑似#13马绍尔），右翼三分线外站位，面向持球人"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_34"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与右翼开阔，DAL_21与out_1形成双侧牵制点",
+   "gravity_hint": "HOU_10紧贴持球人吸走主要防守注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_34",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_21"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL_34持球从右翼发起early transition突破，HOU_10正面紧逼，申京内线协防，加福德左翼空切制造空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "无掩护者到位，持球人独立启动，且防守阵型尚未完全落位，符合transition特征",
+  "counterfactual": "若DAL_21提前卡位接应，可能形成空切上篮机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.72
+}

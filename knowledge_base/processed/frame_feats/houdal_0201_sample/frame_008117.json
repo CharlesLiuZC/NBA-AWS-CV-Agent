@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008117.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:02",
+  "shot_clock": 24,
+  "score": "HOU 95-85 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 95 vs DAL 85，第4节剩余7:02，进攻时间24秒；回放横幅标注‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣16号持球于右侧低位，面向篮筐，准备背身单打或转身）",
+ "formation": "offense: low_post_set；defense: drop（HOU 1号与10号在罚球线附近协防，1号贴身，10号沉退护框）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，站位罚球线左肘区，面向DAL 16号，双臂张开施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，位于篮下油漆区中央，面向持球人，准备协防封堵"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白30号卡佩拉，位于右侧45度三分线外，向底角移动中"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深16号考德威尔-马丁，背身靠住HOU 1号，右手控球于右侧低位"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深0号克里斯蒂，站左侧低位肘区，面对篮筐，观察持球人动向"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深30号（非标准号码表，疑似误标；实为蓝衣30号球员，位置右底角，快速切入中）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员，位于弧顶后退中，疑似#5范弗里特"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "DAL_16"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL 30号切入路径无人补防",
+   "gravity_hint": "DAL 16号吸引HOU 1号+10号双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "DAL_16",
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_30"
+  ],
+  "gravity_creator": [
+   "DAL_16"
+  ],
+  "actual_action": "DAL 16号背身单打，HOU 1号贴防、10号沉退协防，形成2v1局部包夹态势",
+  "alternatives": [
+   {
+    "option": "DAL 16号转身跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "DAL 16号分球右底角30号空切",
+    "probability": 0.35
+   }
+  ],
+  "why": "持球人处于低位且有足够进攻时间（24秒），防守方采用drop策略，制造了弱侧空间机会",
+  "counterfactual": "若HOU 10号未沉退而上提夹击，则DAL 16号可直接分球底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

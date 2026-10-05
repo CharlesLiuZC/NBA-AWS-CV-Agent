@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003922.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:38",
+  "shot_clock": "11",
+  "score": "HOU 47-44 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 44 HOU 47，2nd 3:38 11（秒表为进攻时限）；顶部CCTV横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白红球衣28号申京持球于罚球线附近，面向篮筐，队友掩护中）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白红28号在高位持球，25号DAL球员贴身防守，10号HOU在右翼外弹，21号DAL在左翼协防，形成双人高位掩护后持球突破态势",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京，位于罚球线右侧高位，双手持球，身体前倾准备突破"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣25号P.J.华盛顿，正面紧贴28号申京，双臂张开封堵路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯，站右翼三分线外，无球跑动后接应位置"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣21号加福德，左翼站位，观察内线空切路径"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，位于弧顶后撤步退防，面向持球人"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森，在28号身后做无球掩护，背对篮筐卡位"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码模糊），左底角站立，未参与当前攻防核心"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼10号开阔，左翼21号稍空但被协防覆盖",
+   "gravity_hint": "28号申京吸走25号主防+1号掩护牵制，形成局部2v2"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京（28）高位持球，阿门（1）为其做无球掩护，华盛顿（25）挤过掩护紧贴，申京正准备突破或分球右翼史密斯（10）",
+  "alternatives": [
+   {
+    "option": "申京假突真传底角（out_1）",
+    "probability": 0.3
+   },
+   {
+    "option": "申京急停中距离跳投",
+    "probability": 0.4
+   }
+  ],
+  "why": "掩护已成形、防守人贴身但未包夹，持球人有突破/中投/分球三选项，当前重心前倾倾向突破",
+  "counterfactual": "若1号掩护未及时到位，则申京将面对单防强突，可能遭遇协防封盖"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

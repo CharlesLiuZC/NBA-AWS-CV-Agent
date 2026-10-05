@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001121.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:13",
+  "shot_clock": 20,
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 8 - HOU 11，1st节6:13，20秒进攻时间；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（白球衣球员持球于弧顶，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man with drop coverage on paint — 白衣7号在弧顶持球，32号与00号在罚球线两侧形成Horns站位，蓝衣32号与00号贴身盯防，7号身后有蓝衣球员协防内线",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），位于三分线顶弧，双手持球，面向篮筐，身体微屈准备突破或传球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），位于左肘高位，正面对HOU_7，双臂张开施压"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#00（克里斯蒂），位于右肘高位，侧身盯防HOU_7，重心低"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于油漆区左侧，背身卡位，面对蓝衣7号（鲍威尔）与另一蓝衣球员夹击"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），位于篮下右侧，面向申京，手臂上举准备封盖"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣（号码模糊，疑似#21加福德或#2莱夫利），位于右翼45度，向底角移动"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_28被双人包夹但右翼无人补防",
+   "gravity_hint": "HOU_7吸走两人防守（DAL_32与DAL_00），形成局部2v3优势",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_28（吸引双人）"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在Horns阵型中持球观察，申京顺下被双人夹击，尚未出球",
+  "alternatives": [
+   {
+    "option": "HOU_7突分右翼空位",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7回传给弱侧底角",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位已成型，防守方收缩内线，外线出现空间窗口但持球人尚未决策",
+  "counterfactual": "若DAL_00换防申京，则HOU_7可直接出手中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

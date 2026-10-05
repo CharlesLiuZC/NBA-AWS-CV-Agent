@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001576.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:04",
+  "shot_clock": 7,
+  "score": "HOU 34-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 34（红底）、DAL 41（蓝底），右下角显示 '07' 为进攻时限秒数，'2nd' 表示第二节；横幅文字为转播字幕，非实时比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns / defense: man — 独行侠在弧顶双人高位站位（#13马绍尔与#0克里斯蒂），火箭#28申京与#7杜兰特外线协防；持球者DAL #13马绍尔在右翼持球，准备发起挡拆或转移",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（置信高），位于右肘高位，双臂上举封堵传球路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（置信高），右翼持球，面对HOU#28申京防守"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂（置信高），弧顶空切后回撤至三分线外"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信高），左翼回撤至三分线，观察持球人"
+  },
+  {
+   "id": "DAL_34",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#34阿尔达马（置信中，号码可见），右底角三分位空位站位"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯（置信中，背号+体型匹配），篮下卡位准备抢板"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（置信中，侧影+号码轮廓），左底角接应位"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角#34阿尔达马与左底角#2莱夫利形成两翼开阔空间",
+   "gravity_hint": "HOU#28申京吸引双人注意（#13马绍尔+潜在协防者），但未形成实际double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_13",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_34",
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #13马绍尔在右翼持球，面对HOU #28申京单防，队友在两翼拉开，准备突破或传导",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_0 screening for DAL_13",
+    "probability": 0.4
+   },
+   {
+    "option": "drive and kick to corner",
+    "probability": 0.5
+   }
+  ],
+  "why": "弧顶#0克里斯蒂已落位，且#13马绍尔持球时间充足，符合horns战术起手特征",
+  "counterfactual": "若HOU提前换防，则#0克里斯蒂将被放空形成wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

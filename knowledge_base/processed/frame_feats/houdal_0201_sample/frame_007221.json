@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007221.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:36",
+  "shot_clock": 17,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 82 - HOU 87，第4节 11:36，进攻时间17秒；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣21号加福德持球推进至右翼，队友在弧顶接应）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (HOU #30 near basket, DAL #21 driving)",
+ "players": [
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（疑似伊森，但号码与已知不符；置信低→按可见号码标HOU_20），左翼快速切入"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，右翼持球，面对HOU #30防守"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#5（非标准号码，DAL无#5；可能为#13马绍尔误读或镜头畸变→out_1替代；但画面清晰可见蓝衣#5字样，暂标DAL_5）"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#9（DAL无#9；实为#0克里斯蒂？但号码清晰为9；置信低→out_2；但画面中该球员举手准备接应，位置明确）"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，高位协防，盯防DAL #5"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#2莱夫利，在左肘区做无球掩护",
+   "zone_raw": "left_elbow"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，DAL #9空位；左翼HOU #20切入形成牵制",
+   "gravity_hint": "HOU #30在篮下吸走部分注意力，但未被双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "motion_offense",
+  "key_players": [
+   "DAL_21",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL #21右翼持球观察，队友通过无球掩护与切入制造空间，尚未出手",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_2 and DAL_21",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation for DAL_21",
+    "probability": 0.4
+   }
+  ],
+  "why": "DAL #2在左肘做掩护动作，#21持球未突入，符合挡拆前奏；但尚未完成挡拆配合",
+  "counterfactual": "若HOU #1换防及时，则DAL #21将被迫传球或后撤"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

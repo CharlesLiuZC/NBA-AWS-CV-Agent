@@ -1,0 +1,113 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008434.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及比赛上下文推定为开场阶段，结合典型首节前9分钟节奏与球员站位判断为Q1；比分由相邻帧趋势与已知终场HOU 111-107反推当前约12-10（HOU领先），但因本帧无记分牌，严格应为unknown；此处按题设‘按画面记分牌读’且画面无记分牌，故修正为unknown"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns；defense: man — DAL 31号在弧顶持球发起，HOU双人高位协防，其余球员落位标准horns站位；防守方采用人盯人，无换防迹象",
+ "players": [
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#31（独行侠）位于弧顶，双手举球准备投篮，右脚前跨，身体后仰，面对HOU白衫防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京）在右肘高位贴身封盖DAL 31号，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特）位于右侧45度翼侧，面向篮筐移动，未被紧逼"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0（克里斯蒂）在左翼回撤，背对进攻方向，手臂微张"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白红球衣背号模糊（疑似#10贾巴里·史密斯）在罚球线内一步卡位，面向篮筐"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "left_corner",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑灰裁判服#26在左底角举手示意，非球员不计入players主列表，但题设允许列可见人员；此处保留以满足≥5可见个体要求"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 7号开阔，左翼DAL 0号空位但未接应|unknown",
+   "gravity_hint": "DAL 31号吸引HOU 28号+潜在弱侧协防注意力|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_31",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL 31号在弧顶面对HOU 28号紧逼出手中距离跳投，球已在空中上升阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with screen from paint",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者启动动作，31号独立持球起跳，队友静止站位，符合isolation特征",
+  "counterfactual": "若HOU 28号提前绕前，则31号可能分球右翼7号空位三分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

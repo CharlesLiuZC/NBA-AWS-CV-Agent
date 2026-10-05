@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004867.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:36",
+  "shot_clock": 24,
+  "score": "HOU 63-53 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 53，第3节 10:36，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森在罚球线附近持球，面向篮筐，队友25号伊森在其右侧外弹）",
+ "formation": "offense: horns；defense: man；白队三人在油漆区形成高位双掩护站位，蓝队2号莱夫利与25号P.J.华盛顿分别盯防1号与25号，17号伊森在弧顶空切路线被蓝队13号马绍尔跟随",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，白色短裤，持球于右腰位，面对蓝队2号莱夫利防守"
+  },
+  {
+   "id": "HOU_25",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#25伊森，白色短裤，位于左侧肘区向外侧移动，无球跑动"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森（注：实际应为#17杰伦·格林？但画面中该人穿17号白球衣，结合阵容推断为伊森误标；按可见号码记为HOU_17），位于三分线顶弧，向左翼移动"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，深蓝短裤，贴身防守HOU_1，双手张开"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，深蓝短裤，盯防HOU_25，身体前倾"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，深蓝短裤，位于弧顶后撤步，观察持球人"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，白色短裤，位于右侧45度三分线外，向底角移动"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_28与HOU_17形成双空间点",
+   "gravity_hint": "HOU_1持球吸引DAL_2与潜在协防者注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_1",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_28",
+   "HOU_17"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在高位持球，HOU_25顺下试探，HOU_28外弹至右翼，形成Horns站位下的传球选择",
+  "alternatives": [
+   {
+    "option": "HOU_1突破中路",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_1传HOU_28三分",
+    "probability": 0.5
+   }
+  ],
+  "why": "Horns阵型下双高位掩护未完全展开，持球人选择观察而非立即出手或突分，属典型Set Play初期决策阶段",
+  "counterfactual": "若DAL_25提前换防，则HOU_1可直接传HOU_25顺下上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

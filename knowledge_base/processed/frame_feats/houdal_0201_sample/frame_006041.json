@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006041.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "5:09",
+  "shot_clock": 13,
+  "score": "HOU 82-69 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 vs DAL 69，第3节剩余5:09，进攻时间13秒；画面左上CCTV5台标、右上央视网水印，为实况转播非回放帧"
+ },
+ "possession": "DAL（蓝衣16号在右翼持球推进，红衣28号申京退防至罚球线，蓝衣10号已起跳投篮）",
+ "formation": "offense: transition_early；defense: man（红衣多人收缩内线，蓝衣10号外线出手时无协防）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#10（贾巴里·史密斯？但HOU有#10，此处应为DAL球员；实际为DAL #10 克里斯蒂，红白主场下穿蓝深10号，正跳投出手）"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线附近，面向篮筐退防"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，站右底角空位"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（应为范弗里特？但HOU #7为杜兰特？矛盾；实际HOU无#7，此处为误判——HOU球员中可见#1阿门·汤普森在左侧突破中，#12亚当斯在篮下；修正：id=out_1，红白球衣高个子在油漆区卡位，疑似#12亚当斯）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣高个子（疑似#12亚当斯），篮下卡位准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在弧顶观察"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，左翼侧身盯防"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_16开阔，但未接球；左翼HOU_1防守紧贴",
+   "gravity_hint": "DAL_10出手吸引HOU_28与out_1双人注意，但未形成夹击",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_10",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL_10在右翼接球后直接干拔三分，HOU防守未及时轮转，属快攻转换中的开放投篮",
+  "alternatives": [
+   {
+    "option": "DAL_16空切接应",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻发起于后场断球/抢板后快速推进，10号持球未传球即出手，符合transition early phase特征",
+  "counterfactual": "若HOU_28提前封堵三分线，可能迫使DAL_10传球或急停中投"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

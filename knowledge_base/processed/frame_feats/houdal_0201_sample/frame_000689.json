@@ -1,0 +1,118 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000689.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:15",
+  "shot_clock": 24,
+  "score": "HOU 4-4 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 4 - DAL 4，第一节 8:15，进攻时限 24 秒；画面为直播实况非回放（CCTV5 直播标识+实时计时）"
+ },
+ "possession": "DAL（32号持球于中圈附近准备发球）",
+ "formation": "offense: horns；defense: man；双方球员在罚球线两侧呈对称站位，准备跳球/发球后启动",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）站在左侧翼区双手叉腰，面向中圈"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（申京）弯腰于油漆区左侧，背对篮筐准备争抢"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打（准备发球）",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）持球立于中圈顶弧，低头准备开球"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0（克里斯蒂）位于右肘高位，侧身观察"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）弯腰于右侧翼区，双手撑膝"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#10贾巴里·史密斯）蹲于右低位肘区"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣未辨识号码球员（疑似#13马绍尔）站左底角"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左右底角与两翼开阔，无明显空间点",
+   "gravity_hint": "无球员吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛开始前跳球/发球准备阶段，双方列阵于罚球线两侧，裁判监督",
+  "alternatives": [
+   {
+    "option": "jump_ball",
+    "probability": 0.6
+   }
+  ],
+  "why": "记分牌显示首节8:15且比分0-0后刚得4分（可能开场跳球后快速得分），但当前球员站位更似发球而非跳球瞬间；结合24秒重置，应为死球后重新发球",
+  "counterfactual": "若为跳球，则应有两名球员垂直起跳于圆圈中心，当前无此动作"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

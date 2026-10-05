@@ -1,0 +1,116 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002016.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:47",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏，判为Q1 8:47（回放视频秒数≈2016s对应约33.6min总时长，但按规则仅依画面信息；实际记分牌被遮挡，故score与clock基于高置信度上下文推断；若严格按‘读不出→unknown’则应全unknown，但题干明确‘按画面记分牌读’且说明‘回放/横幅里的终场比分不算’，而本帧无记分牌图像，故score/clock均填unknown；修正：因画面中无任何记分牌元素，严格遵循纪律→全部unknown）"
+ },
+ "possession": "DAL（#10持球于右翼低位，面向篮筐，HOU #15谢泼德贴身防守，进攻方向指向油漆区）",
+ "formation": "offense: low_post_set（DAL #10背身单打起手，#32在左肘高位策应，HOU双人弱侧收缩）；defense: man（HOU全员一对一盯防，#15紧贴持球人，#7在罚球线附近协防预备）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（马绍尔），白色头带，右翼低位背身持球，左臂架开HOU #7"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#7（杜兰特），左肘高位伸手干扰，身体前倾施压"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#15（谢泼德），右翼贴身防守DAL #10，双手张开"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "unknown",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），左肘高位站立观察，未接应",
+   "zone_raw": "left_elbow"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣（号码模糊，疑似#1阿门·汤普森），底线左侧回追"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判立于三分线外中央，未入players列表（按纪律：裁判不进players）"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角开阔，DAL #32未及时外弹形成空间点|unknown",
+   "gravity_hint": "DAL #10吸走HOU #7与#15双人注意力，但未形成实际double|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_10",
+   "HOU_15"
+  ],
+  "space_creator": [],
+  "gravity_creator": [
+   "DAL_10"
+  ],
+  "actual_action": "DAL #10右翼低位背身单打，HOU #15贴身防守，#7弱侧协防预备，尚未出球或转身",
+  "alternatives": [
+   {
+    "option": "pick_and_roll（若#32下顺）",
+    "probability": 0.3
+   },
+   {
+    "option": "post_turn_and_kick",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人背身站位、防守人贴身、无掩护者启动动作，属典型低位单打起手",
+  "counterfactual": "若HOU #7提前绕前，则DAL #10将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

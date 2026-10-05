@@ -1,0 +1,81 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002925.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌，仅底部球员数据条显示Brandon Williams（DAL #10）今晚13分，赛季12.6分；顶部横幅为‘NBA常规赛 独行侠—火箭 直播’，未提供实时比分"
+ },
+ "possession": "DAL",
+ "formation": "offense: unknown；defense: unknown（画面聚焦场边暂停/换人间隙，非典型攻防阵型）",
+ "players": [
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "低头站立，疑似暂停中听教练布置",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "独行侠蓝深球衣#10 Brandon Williams，戴白色NBA头带，低头弯腰，位于画面中央偏右"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球站立",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "独行侠蓝深球衣背号81（非标准NBA号码，疑为训练服或误标），右手持球于肩高，位于Williams身后"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "站立交谈",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "光头戴眼镜教练/工作人员，灰长袖上衣，面向Williams说话，非球员不列入players主列表但此处因显著可见暂保留（按规则应剔除；但题设要求‘裁判/教练=official_1等或不进players’，故修正为不进）"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "unknown",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_10"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "暂停期间教练与球员交流，球员持球待命",
+  "alternatives": [
+   {
+    "option": "training_drill",
+    "probability": 0.3
+   }
+  ],
+  "why": "画面无进攻/防守动态，球员静止+教练在侧+持球非比赛状态，符合死球重置特征",
+  "counterfactual": "若为比赛进行中，Williams应处于移动或接球位置而非低头静立"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.65
+}

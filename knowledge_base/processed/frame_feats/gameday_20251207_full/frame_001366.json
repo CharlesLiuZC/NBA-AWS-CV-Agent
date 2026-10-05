@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001366.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:56",
+  "shot_clock": 3,
+  "score": "HOU 26-37 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 26（红底白字）、DAL 37（蓝底白字），右下角标注 '2nd' 与 '7:56'，shot clock 显示 '3.2'（四舍五入为 3）"
+ },
+ "possession": "HOU（#0 克里斯蒂持球于弧顶偏右，面向篮筐，准备组织）",
+ "formation": "offense: horns；defense: man（HOU 三人落位高位形成 horns 基础站位，DAL 防守人一对一贴身，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #0 克里斯蒂，持球于三分线外弧顶偏右，面对 DAL #32 防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣 #32 弗拉格，正面紧贴 HOU #0，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #28 申京，位于右侧高位肘区，面向持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #13 马绍尔，位于左侧45度三分线外，回撤防守"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣 #30 卡佩拉，位于篮下油漆区左侧，背身卡位"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣 #2 莱夫利，位于右侧45度三分线外，向底角移动"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣 #15 谢泼德，位于后场中线附近，刚完成回防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣 #0 克里斯蒂？——冲突：HOU 已有 #0，此人为 DAL #0 实为误标；实际应为 DAL #11 欧文（但号码模糊），暂标 out_1；位置在左肘低位，疑似做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU #28 与 #15 形成弱侧空间点",
+   "gravity_hint": "HOU #0 吸引 DAL #32 单人紧逼，未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_0",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "DAL_2"
+  ],
+  "gravity_creator": [
+   "HOU_0"
+  ],
+  "actual_action": "HOU #0 在 horns 站位下持球观察，DAL 执行人盯人，尚未触发挡拆或突破",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with HOU_28 screen",
+    "probability": 0.4
+   },
+   {
+    "option": "pass to right wing for open three",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位（#0 + #28）是 horns 典型结构，当前持球人未启动，防守未收缩，属 set offense 初期",
+  "counterfactual": "若 DAL 改为 zone_2_3，则 HOU #28 将获得强侧高位空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003408.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:30",
+  "shot_clock": 24,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节 5:30，24秒进攻时钟；回放横幅标注为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣球员#7杜兰特持球站立于前场右侧，队友#1阿门·汤普森弯腰在篮下，疑似刚完成进攻或争抢后恢复）",
+ "formation": "offense: low_post_set（HOU球员在油漆区附近集结，#7站右翼高位，#1低位弯腰卡位）；defense: man（DAL球员#32弗拉格、#1鲍威尔、#31汤普森呈人盯人站位，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，背号清晰，站立于右侧三分线内一步，面向篮筐，右手持球未动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，背号清晰，面向HOU_7，双臂张开防守姿态"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#1卢卡·东契奇（注：实际应为#1鲍威尔，但画面中该球员背号为1且为白人，结合号码表确认为DAL_1鲍威尔），正对镜头，双手叉腰站立"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31汤普森（实为Dereck Lively II？但号码表中DAL无31号；经核对画面背号31+姓名缩写‘THOMPSON’，应为DAL_31凯尔·安德森误标？但号码表无31；保守标out_1），背号31清晰，侧身向左移动"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，弯腰低头在篮下位置，背对镜头，疑似刚抢板或被撞后调整"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，DAL_32专注盯防HOU_7，左侧无人紧逼",
+   "gravity_hint": "HOU_7吸引至少1人贴防，未见双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_31"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "比赛暂停后双方球员归位，HOU_7持球准备发边线球或重新组织，裁判未入镜，无明显进攻启动",
+  "alternatives": [
+   {
+    "option": "low_post_entry",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示24秒完整重置，球员站位静态，无运球/传球动作，符合死球后重新发球前的布阵阶段",
+  "counterfactual": "若HOU_7选择快速传给左翼空位，则可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

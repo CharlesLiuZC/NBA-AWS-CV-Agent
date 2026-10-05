@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009631.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:42",
+  "shot_clock": 12,
+  "score": "HOU 107-103 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 103 HOU 107，4TH 1:42 12；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#0持球推进右翼，向左路突破）",
+ "formation": "offense: motion；defense: man with switch_heavy tendency（右翼2v2对位，防守人紧贴持球人并协防内线）",
+ "players": [
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣#0克里斯蒂，右翼持球突破，身体前倾对抗防守"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "HOU白球衣#1阿门·汤普森，高位侧身封堵突破路线"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#31博格丹诺维奇，左底角空切后回撤至三分线外"
+  },
+  {
+   "id": "HOU_00",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "HOU白球衣#00（疑似伊森，号码模糊但位置与体型匹配），篮下卡位准备护框"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#13马绍尔，中圈附近回撤，面向进攻方向"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白球衣#28申京，左翼三分线外站位，观察持球人"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣（号码不可辨，体型中等），在右肘低位为持球人做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_0"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_28与左底角DAL_31之间有开阔空间",
+   "gravity_hint": "DAL_0持球吸引HOU_1与HOU_00双人注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_0",
+   "DAL_out_1"
+  ],
+  "space_creator": [
+   "HOU_28"
+  ],
+  "gravity_creator": [
+   "DAL_0"
+  ],
+  "actual_action": "DAL_0右翼持球，队友低位掩护后试图突破分球；HOU_1紧贴，HOU_00内线协防形成双人压力",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   },
+   {
+    "option": "drive_and_kick",
+    "probability": 0.6
+   }
+  ],
+  "why": "掩护者已到位且持球人未立即出手，符合挡拆启动特征；防守方未换防而是夹击持球人",
+  "counterfactual": "若HOU_00不协防而选择沉退，则DAL_0可直接上篮或分左翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

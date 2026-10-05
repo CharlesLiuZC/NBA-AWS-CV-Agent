@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009088.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:57",
+  "shot_clock": 8,
+  "score": "HOU 84-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 73 - HOU 84，第3节剩余2:57，进攻时间8秒；横幅标注弗拉格得分30篮板10助攻5（非当前比分）"
+ },
+ "possession": "DAL（蓝衣32号弗拉格在右翼持球，面向弧顶，队友20号白衫球员在罚球线附近接应，推进方向指向左半场）",
+ "formation": "offense: horns；defense: man（弗拉格在右翼持球，20号与7号白衫球员分别位于罚球线与左肘区形成Horns站位；蓝衣30号贴防7号，20号白衫被蓝衣20号盯防，其余防守人呈人盯人阵型）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼持球，身体微侧向左，未启动突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左肘高位，背身面对蓝衣30号，双手张开准备接应"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#30（实为马绍尔穿13号？但画面中该球员穿30号蓝衣，按可见号码标DAL_30），紧贴HOU_7，双臂展开干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28申京，站在篮下三秒区中央，抬头观察持球人"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准名单，疑似误标；实际为HOU替补球员，按可见号码标HOU_20），位于弧顶偏右，面向弗拉格"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔实际穿13号，此为另一名球员；画面中确有#9蓝衣，按可见标DAL_9），站在右底角三分线外"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号可见，左翼快速回撤，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_9开阔，左翼空虚；HOU内线密集",
+   "gravity_hint": "HOU_7吸引DAL_30贴身防守，形成局部2v2",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "DAL_9"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "弗拉格右翼持球，Horns站位下等待掩护或传球选择；HOU采用人盯人，7号被重点限制",
+  "alternatives": [
+   {
+    "option": "弗拉格突分至右底角DAL_9三分",
+    "probability": 0.6
+   },
+   {
+    "option": "弗拉格与HOU_7发生挡拆后中距离出手",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns阵型典型特征：两名高位球员（7号与20号）提供掩护/策应选项，持球人处于高决策点",
+  "counterfactual": "若HOU换为联防2-3，弗拉格将更倾向传右底角或强突罚球线"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

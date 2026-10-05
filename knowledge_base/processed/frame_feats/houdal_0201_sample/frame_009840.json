@@ -1,0 +1,90 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009840.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "28.6",
+  "shot_clock": "24",
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 109 - DAL 107，第4节剩余28.6秒，进攻时间24秒；画面中球员马绍尔（DAL #13）背对镜头站立，教练组在场边，属比赛进行中帧"
+ },
+ "possession": "DAL（马绍尔持球或刚完成发球，面向前场，队友未明显推进，但计时器运行且无死球标志，推断为DAL控球权）",
+ "formation": "offense: transition_early（球员刚从后场移动至前场区域，尚未落位）；defense: man（独行侠教练组观察，场上可见球员站位松散但无明确联防迹象）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防/准备接应",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣#13马绍尔，背对镜头站立于三分线外顶部区域，号码清晰可见"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL灰白训练服光头教练旁，一名穿DAL浅灰训练服球员（非比赛服），面部可见，无号码，位于左翼"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "站立观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL浅灰训练服光头教练（右侧），非球员，不计入players；但按要求仅列球员，故此条应剔除——修正：实际可见球员仅DAL_13及背景中模糊1人，另3名穿浅灰者为教练组，不列入players。重新统计：可见球员仅1人明确（DAL_13），其余均为教练/观众。依纪律：视角外/非球员不进players；故仅列可确认球员"
+  },
+  {
+   "id": "out_3",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "背景观众席前排一穿黑衣戴眼镜男性，非球员，但因无其他可见球员，暂以out_3占位；严格按规则：仅比赛球员入列，本帧仅DAL_13可确认为球员，其余不可辨识→压缩为1人"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "顶部开阔，两侧翼无明显接应点",
+   "gravity_hint": "unknown",
+   "contest": "unknown"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "比赛暂停后重新开球前准备阶段，教练布置战术，马绍尔待命",
+  "alternatives": [
+   {
+    "option": "transition_offense",
+    "probability": 0.3
+   }
+  ],
+  "why": "记分牌显示28.6秒且24秒进攻时钟满格，通常为死球后发球重启，非连续进攻",
+  "counterfactual": "若为活球推进，则应有球员持球运球或传球动作，本帧无"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.65
+}

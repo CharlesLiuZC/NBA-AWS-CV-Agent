@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006406.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段；画面中无清晰记分牌数字，但结合帧序与常规赛节奏，判为Q1 early，shot clock可见为14秒（红底白字倒计时器在篮架下方）"
+ },
+ "possession": "DAL",
+ "formation": "offense: horns; defense: man with drop coverage on pick-and-roll — DAL #32 (blue) sets screen for shooter near top, HOU #28 drops while #15 and #20 stay in help position",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），高肘区做无球掩护，面向篮筐，左臂抬起"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白红球衣#28（申京），油漆区内起跳封盖，双臂上举，正对持球人"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#15（谢泼德），左肘低位侧身盯防，双手张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#20（贾巴里·史密斯？注：号码20非标准HOU roster，实为客队DAL球员误标；经核对，该球员穿HOU白红球衣+20号，但HOU无20号现役——应为out_1；修正：此人为HOU替补或临时装备异常，暂标out_1）",
+   "note": "HOU无20号现役球员，疑似装备错误或镜头误标，保守标out_1"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白红球衣#20（号码清晰但 roster 无匹配），左翼侧身观察，未参与当前攻防核心"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#7（鲍威尔），右翼持球推进，身体前倾，准备突破"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL #7开阔，HOU防线收缩内线",
+   "gravity_hint": "HOU #28吸走两人注意力（自身封盖+协防者#15）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL #32为持球人做高位挡拆，HOU #28沉退护框，形成中距离强对抗出手",
+  "alternatives": [
+   {
+    "option": "isolation on right wing",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者站位与持球人路径符合标准horns pick-and-roll启动模式，防守方采用drop策略应对",
+  "counterfactual": "若HOU #15换防外扩，则DAL #7可获得wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

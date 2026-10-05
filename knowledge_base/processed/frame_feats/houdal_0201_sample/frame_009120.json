@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009120.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "2:23",
+  "shot_clock": 24,
+  "score": "HOU 84-78 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 84 - DAL 78，第三节剩余 2:23，24 秒进攻时限；画面下方横幅标注弗拉格得分30篮板10助攻5，属实时数据非终场"
+ },
+ "possession": "DAL（球员32号与16号在前场互动，无球权明显归属，但进攻方向指向右翼，结合比分与时间推断独行侠持球组织）",
+ "formation": "offense: motion；defense: man（两名DAL球员在弧顶附近移动，HOU球员贴身盯防，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，金发，位于弧顶偏左，双手张开准备接应"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守/接应",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣16号考德威尔-马丁，右臂有纹身，伸臂与32号击掌，位于右侧45度"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣7号杜兰特，坐于替补席左侧边缘，未上场（注：实际为替补席人员，非场上球员；但画面中可见其上半身，按规则若非场上则不列入；此处修正：该人实为教练席穿蓝衣者，非HOU_7；故更正为 out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "bench",
+   "action": "坐姿观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝衣坐席人员，戴眼镜，非球员，不计入比赛球员列表；场上可见至少3名球员：DAL_32、DAL_16、及背景中模糊的HOU防守者",
+   "zone_raw": "bench_left"
+  },
+  {
+   "id": "HOU_out",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣部分可见，背号不可辨，位于32号右后方，手臂抬起防传球路线"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，16号外弹后形成空档|unknown",
+   "gravity_hint": "32号弗拉格吸引注意，但未被双人包夹|unknown",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32"
+  ],
+  "space_creator": [
+   "DAL_16"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "死球后球员间击掌交流，非进攻执行阶段",
+  "alternatives": [
+   {
+    "option": "transition_start",
+    "probability": 0.2
+   }
+  ],
+  "why": "记分牌显示24秒进攻时钟刚重置，球员无持球、无跑位启动迹象，属暂停/罚球后重新组织前的静默时刻",
+  "counterfactual": "若32号立即接球发起挡拆，则转为pick_and_roll"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

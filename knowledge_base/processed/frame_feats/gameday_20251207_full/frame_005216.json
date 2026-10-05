@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005216.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "44.9",
+  "shot_clock": 15,
+  "score": "HOU 27-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 27（红底）、DAL 20（蓝底），比赛时间 44.9 秒，节次为 1st；回放横幅未覆盖记分牌核心区域，以现场记分牌为准"
+ },
+ "possession": "DAL",
+ "formation": "offense: motion / defense: switch_heavy — DAL球员在弧顶发起挡拆后多点无球跑动，HOU采用频繁换防策略应对",
+ "players": [
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，左侧翼退防姿态，面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下站位，双臂张开准备协防"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#3 Cooper Flagg，右肘低位持球，面对HOU#28贴身防守"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#2 Brandon Williams，弧顶向右侧移动，空切路线被HOU#15预判"
+  },
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#5（非标准号码表，疑似P.J.华盛顿穿5号或镜头误识；位置右翼，接应姿态）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，后场左侧快步前压，准备接应断球反击"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，高位为#3做无球掩护，身体侧向HOU#28"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_low",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL#5与左翼HOU#15之间有开阔空间",
+   "gravity_hint": "DAL#3持球吸引HOU#28与潜在协防者双重注意力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_3",
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_5"
+  ],
+  "gravity_creator": [
+   "DAL_3"
+  ],
+  "actual_action": "DAL#32为#3做高位掩护，#3持球突破受阻后回撤中距离试探，HOU#28沉退护框并封堵传球线路",
+  "alternatives": [
+   {
+    "option": "DAL#3分球右翼#5三分出手",
+    "probability": 0.35
+   },
+   {
+    "option": "HOU#28提前协防导致漏人，DAL#2空切上篮",
+    "probability": 0.25
+   }
+  ],
+  "why": "掩护后持球人未强突内线，选择中距离试探，反映防守收缩有效且进攻方尚未完成最终决策",
+  "counterfactual": "若HOU#15未及时回缩，DAL#5将获得wide_open_three机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

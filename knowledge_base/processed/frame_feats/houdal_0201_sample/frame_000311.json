@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000311.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": "24",
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，第一节剩余 10:15，进攻时间 24 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，CCTV5台标，非回放帧"
+ },
+ "possession": "HOU（红白球衣球员在前场右侧持球/组织推进方向朝左）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快速落位中，无明显阵型，防守人一对一盯防）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣背号7（杜兰特），背对镜头位于右侧翼，正转身面向球场中央"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣前景球员，卷发，面部清晰，身着HOU主客场红白配色球衣（号码不可见但根据位置与体型推为申京#28），位于弧顶偏右持球"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣背号32（弗拉格），位于高位肘区，侧身面向HOU_28，手臂张开施压"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣球员，背号模糊，位于左侧翼，面向篮筐移动"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员部分可见于篮下区域，仅肩部与后脑勺入镜，疑似内线球员"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧翼开阔，HOU_7未被紧逼；左侧翼DAL防守稍松",
+   "gravity_hint": "HOU_28持球吸引DAL_32贴身防守，形成单点引力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28弧顶持球发起快攻过渡，DAL_32上前施压，HOU_7向右侧空切拉开空间",
+  "alternatives": [
+   {
+    "option": "horns_set",
+    "probability": 0.2
+   }
+  ],
+  "why": "比赛刚开场10分15秒，比分低且进攻时间满格，球员分布松散，符合transition early特征",
+  "counterfactual": "若HOU_7未外弹，则HOU_28可能被迫提前出手或回传"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

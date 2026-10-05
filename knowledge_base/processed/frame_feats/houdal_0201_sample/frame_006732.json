@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006732.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "1:29",
+  "shot_clock": 4.5,
+  "score": "HOU 87-78 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 87 - DAL 78，第3节剩余1:29，进攻时间4.5秒；右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；红白28号在高位持球，7号杜兰特在左肘区，30号卡佩拉在右侧低位，蓝深31号博格丹诺维奇贴防28号，7号鲍威尔协防内线",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白28号申京，球衣号码清晰，位于罚球线偏左高位持球，面对DAL_31防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号杜兰特，号码清晰，位于左肘高位，面向28号准备接应"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白30号卡佩拉，号码清晰，位于右侧油漆区，被DAL_7鲍威尔与另一蓝深球员夹击"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深31号博格丹诺维奇，号码清晰，紧贴HOU_28申京实施一对一防守"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深7号鲍威尔，号码清晰，位于右侧油漆区，面向HOU_30卡佩拉进行内线协防"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深21号加福德，号码清晰，位于右翼三分线外，回撤至防守位置"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白17号伊森，号码清晰，位于后场左侧边线附近，已回防到位"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角开阔，HOU_30卡佩拉若顺下可形成空切点；左翼HOU_7杜兰特有接球空间",
+   "gravity_hint": "HOU_28申京持球吸引DAL_31+DAL_7双人注意力，形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28申京高位持球，HOU_30卡佩拉从右侧低位上提作掩护假动作，实际未完成挡拆，申京观察后拟突破或分球",
+  "alternatives": [
+   {
+    "option": "HOU_28直接中距离跳投",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_28分球至左翼HOU_7杜兰特三分",
+    "probability": 0.35
+   }
+  ],
+  "why": "申京持球时间长、节奏慢，卡佩拉上提但未完全落位，属半成形挡拆前的决策窗口",
+  "counterfactual": "若卡佩拉提前完成掩护并顺下，申京可选择击地传球制造空接机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004985.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:12",
+  "shot_clock": 24,
+  "score": "HOU 63-55 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 63 - DAL 55，第3节剩余10:12，进攻时间24秒；画面左上CCTV5直播标识与右上‘NBA常规赛 独行侠—火箭 直播’横幅佐证为实时比赛帧"
+ },
+ "possession": "DAL（蓝衣21号持球于弧顶，面向篮筐准备出手，队友在罚球线附近形成掩护站位）",
+ "formation": "offense: horns；defense: man（红衣17号与10号分别盯防蓝衣21号与25号，申京#28在篮下护框，伊森#17协防中路）",
+ "players": [
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#21加福德，弧顶持球举臂投篮姿势，无明显贴防"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，位于罚球线右侧，面向持球人施压"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼45度位置回撤防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于三秒区左侧，背身顶申京"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下正对加福德，双臂张开准备封盖"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，右翼观察持球人动向"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，右底角空位站位"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_21"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角DAL_7开阔，左翼HOU_10身后有空隙",
+   "gravity_hint": "DAL_21持球吸引HOU_17与HOU_28两人注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_21",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_7"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "DAL_21在弧顶面对HOU_17单打，申京#28收缩护框，形成1v1+弱侧协防结构",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with DAL_13 screening for DAL_21",
+    "probability": 0.3
+   }
+  ],
+  "why": "DAL_13站位靠近DAL_21但未完成掩护动作，且DAL_21已举球准备出手，更倾向单打而非挡拆启动",
+  "counterfactual": "若HOU_17提前绕前，则DAL_21可能传球右底角DAL_7形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

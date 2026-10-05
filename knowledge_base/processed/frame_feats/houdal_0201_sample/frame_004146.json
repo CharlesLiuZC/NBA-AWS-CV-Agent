@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004146.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "2:02",
+  "shot_clock": 2.3,
+  "score": "HOU 52-46 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 52 - DAL 46，第二节剩余 2:02，进攻时间 2.3 秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，但画面为实时比赛帧"
+ },
+ "possession": "HOU（红白球衣球员#28申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: low_post_set；defense: drop（申京低位持球，两名DAL球员收缩内线，外线防守人保持距离）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京（深色短发、胡须），位于油漆区左侧，背身持球面对DAL#13马绍尔"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔（光头），正面贴防申京，左臂前伸干扰"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利（高个子），站在右侧高位肘区，面向篮下准备协防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（长发束起），位于左翼45度，向底角移动"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格（短发），右翼回撤至三分线内，观察持球人"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（戴发带），站在弧顶，正为申京做无球掩护后外弹"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#25P.J.华盛顿（蓄须），蹲守篮下左侧，与莱夫利形成双人护框"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员（短发、白色短裤），从后场快步前插至中线附近"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼杜兰特与弧顶贾巴里·史密斯形成双空间点，右侧底角开阔",
+   "gravity_hint": "申京持球吸引两人包夹（马绍尔+华盛顿），形成局部引力中心",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_7",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在油漆区左侧背身持球，面对马绍尔单防+华盛顿协防，准备转身跳投或分球",
+  "alternatives": [
+   {
+    "option": "申京假动作后分球左翼杜兰特三分",
+    "probability": 0.4
+   },
+   {
+    "option": "强行转身小抛投",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间仅剩2.3秒，申京已深入油漆区，且防守收缩明显，优先选择高效率终结而非传导",
+  "counterfactual": "若申京提前1秒出球给弧顶贾巴里·史密斯，可能获得空位三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

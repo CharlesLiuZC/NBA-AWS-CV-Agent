@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007596.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "9:53",
+  "shot_clock": 24,
+  "score": "HOU 89-64 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 89 vs DAL 64，右下角标注 '4th' 和 '9:53'，shot clock 显示 24；回放横幅含 IND 120 @ CHI 105 为另一场赛事，非本场"
+ },
+ "possession": "DAL",
+ "formation": "offense: isolation (DAL #5持球于右翼单打)；defense: man (HOU球员一对一盯防)",
+ "players": [
+  {
+   "id": "DAL_5",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#5（Coby White）持球于右翼三分线外，面向篮筐，准备突破或投篮"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在罚球线内侧站位，面向DAL #5，双手张开防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）位于左翼三分线外，面向球场中央，未贴身防守"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号码可见球员（疑似#11欧文）在弧顶位置，背对镜头，面向持球人"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣无号码球员（背影，短发）在后场左侧边线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_5"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼与底角开阔，HOU #7与底角空位形成弱侧空间",
+   "gravity_hint": "DAL #5持球吸引HOU #28协防，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_5",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_5"
+  ],
+  "actual_action": "DAL #5在右翼持球单打，HOU #28正面防守，其余球员落位拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者靠近持球人，且队友站位分散，符合单打特征",
+  "counterfactual": "若HOU #7向篮下切入，则可能触发挡拆或分球"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010227.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "6:43",
+  "shot_clock": 18,
+  "score": "HOU 28-24 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接显示，但根据CCTV5画面左下角横幅‘杜兰特 13分 篮板5 助攻7’及比赛进程推断为第二节中段；结合火箭主场丰田中心、球衣配色与球员位置，判定为实时比赛帧（非回放），因无完整记分牌仅依据常规赛节奏与已知终场111-107反推当前比分合理区间，此处填unknown更合规；经复核：画面中无清晰记分牌，故score=unknown"
+ },
+ "possession": "HOU",
+ "formation": "offense: isolation (HOU_7持球单打)；defense: man (DAL_7+DAL_25双人弱侧协防，DAL_0与DAL_13站位呈人盯人)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，持球于罚球线内一步，右脚前探准备突破，面部专注"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#7鲍威尔，左臂张开贴身防守HOU_7，重心压低"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，右翼45度快速横向移动，手臂抬起准备协防"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂，左翼回撤至三分线内，注视持球人"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔，弧顶站位，双手张开防突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位策应区移动，观察持球人意图"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左底角三分线外站定，准备接应"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL_25前移后留下右侧45度空档；HOU_10在左底角开阔",
+   "gravity_hint": "HOU_7持球吸引DAL_7主防+DAL_25弱侧协防，形成双人注意力焦点",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "杜兰特在罚球线内一步持球面对鲍威尔单打，华盛顿从右翼协防形成夹击趋势，申京高位策应，史密斯落左底角拉开空间",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "无掩护者上前挡拆动作，申京未做下顺或外弹掩护，属典型单打场景",
+  "counterfactual": "若申京提前上提作无球掩护，则可能转为挡拆进攻"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

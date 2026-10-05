@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010237.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "6:21",
+  "shot_clock": "13",
+  "score": "HOU 11-8 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 11 vs DAL 8，第一节 6:21，进攻时间 13 秒；回放横幅显示终场 HOU 111-107 DAL 为全局结果，不用于本帧比分"
+ },
+ "possession": "HOU（白球衣球员#1 阿门·汤普森持球于右翼推进，队友申京#28在罚球线附近接应）",
+ "formation": "offense: motion / low_post_set；defense: man with drop coverage on paint (DAL #32 and #7 near basket, #16 backpedaling)",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#1阿门·汤普森，右翼持球，面向篮筐，准备突破或传球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#28申京，罚球线高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，已在篮下起跳争抢篮板/准备接空中球，被DAL #32与#7包夹"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣#32弗拉格，篮下顶防杜兰特#7，左臂上举干扰"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝球衣#7鲍威尔，篮下右侧协防，封堵杜兰特#7落地空间"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝球衣#16考德威尔-马丁，左翼回撤，盯防HOU后场空切路线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#10贾巴里·史密斯，中线附近跟进，未完全入镜但可见背影"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU #1开阔，左翼DAL #16尚未到位形成弱侧空档",
+   "gravity_hint": "HOU #7杜兰特吸走两人防守（DAL #32 + #7）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #1持球发起挡拆，申京#28提上掩护，杜兰特#7顺下接应，DAL双人收缩护框导致中距离出手受阻",
+  "alternatives": [
+   {
+    "option": "HOU #1外弹三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU #28顺下强攻",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京#28已到位作掩护姿态，杜兰特#7同步顺下，符合PnR典型结构；DAL内线双人协防印证其为战术重心",
+  "counterfactual": "若DAL #16提前轮转至右翼，则HOU #1将被迫回传或仓促出手"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

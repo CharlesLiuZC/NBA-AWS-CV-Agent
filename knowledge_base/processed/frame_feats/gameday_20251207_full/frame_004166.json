@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004166.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "4th",
+  "game_clock": "26.3",
+  "shot_clock": 12,
+  "score": "HOU 98-90 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 98（红底白字）、DAL 90（蓝底白字），右下角标注 '4th' 与 '26.3'，符合实时比赛画面；横幅文字为回放信息（LAC 131 @ MIN 134），非本场比分，已忽略"
+ },
+ "possession": "HOU（红衣球员#28申京持球于左翼高位，面向篮筐推进）",
+ "formation": "offense: horns；defense: man（红衣28号在弧顶持球，10号与7号分列两侧高位形成horns站位；蓝衣3号、25号、10号三人贴身盯防，无协防迹象）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，左肘高位持球，面对蓝衣#10防守，身体前倾准备突破"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，位于三分线顶弧，向右翼移动中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，右翼45度三分线外站位，未被紧逼"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#10（实为独行侠#10？但号码不符；按可见号码+颜色：蓝衣背号10，疑似误标；保守标 out_1），正贴身防守HOU_28"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#3（应为独行侠#3？查表无#3；实际为#3马绍尔穿13号，此处背号3疑为游戏建模错误；标 DAL_out_2），站在罚球线内一步，面向持球人"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#25 P.J.华盛顿，右底角站位，观察持球人动向"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，左翼三分线外，向篮下斜插"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_7与右底角DAL_25之间有开阔空间；左翼HOU_12切入路径畅通",
+   "gravity_hint": "HOU_28持球吸引DAL_10与潜在协防者注意，但当前无双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在horns站位下持球观察，HOU_7外弹至右翼空位，准备接球投射",
+  "alternatives": [
+   {
+    "option": "HOU_28突分给左翼HOU_12顺下",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_28直接干拔中距离",
+    "probability": 0.2
+   }
+  ],
+  "why": "horns阵型下高位持球人通常优先选择外弹射手或顺下终结，当前右翼空间最大且防守薄弱",
+  "counterfactual": "若DAL采用换防或收缩，HOU_7将失去出手机会，转为HOU_12低位要球"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

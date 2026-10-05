@@ -1,0 +1,114 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002839.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "9:04",
+  "shot_clock": 22,
+  "score": "HOU 37-35 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 37 - DAL 35，第二节 9:04，22秒进攻时间；横幅文字‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "DAL（蓝衣球员倒地后球权未明确转移，但白衫HOU球员未控球，蓝衣13号马绍尔持球准备发界外球，属DAL发球权）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无明显战术阵型，因倒地球员引发暂停前死球状态）",
+ "players": [
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球准备发界外球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣13号马绍尔站立于右侧三分线外，双手持球，面向场内，准备发球"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣28号申京弯腰靠近倒地球员，右手扶其肩部，疑似协助起身或防止冲突"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员（疑似#32弗拉格或#11欧文）仰卧于油漆区中央，头朝篮筐方向"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣10号贾巴里·史密斯站在左侧45度三分线附近，面向中路观察"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防站位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣16号考德威尔-马丁站在弧顶，双臂张开，面向发球点"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣1号阿门·汤普森蹲守右底角，背对篮筐，防潜在接应"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_13"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_1在底角空位；油漆区因倒地球员拥堵",
+   "gravity_hint": "倒地球员吸引多人围聚，形成局部重力中心",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_13",
+   "HOU_28",
+   "DAL_out_1"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_out_1"
+  ],
+  "actual_action": "DAL球员13号准备发界外球，HOU_28协助倒地球员起身，比赛处于死球重置阶段",
+  "alternatives": [
+   {
+    "option": "offensive_rebound",
+    "probability": 0.1
+   }
+  ],
+  "why": "倒地球员位于油漆区且无争抢动作，裁判未吹罚，结合发球姿态判断为死球非篮板争夺",
+  "counterfactual": "若倒地球员为进攻方抢板未果，则可能判为争抢篮板；但当前无球权争夺迹象"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

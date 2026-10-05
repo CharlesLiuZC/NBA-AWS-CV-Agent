@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003333.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "5:55",
+  "shot_clock": 6,
+  "score": "HOU 42-41 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 42 - DAL 41，第二节剩余 5:55，进攻时间 6 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣1号阿门·汤普森持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；HOU在弧顶双掩护站位发起半场进攻，DAL四人落位人盯人，1号被28号申京协防干扰",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣1号阿门·汤普森，持球于右侧高位肘区，面对DAL 32号弗拉格防守，申京在身后协防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格，正面贴防HOU 1号，左臂张开封堵突破路线"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣28号申京，从左侧低位向罚球线空切，未被紧贴"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣9号（实为马绍尔穿13号？但画面中背号清晰为9，疑为误标或临时换号；按可见号码记为DAL_9），位于三分线顶弧，观察持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣31号（应为博格丹诺维奇，HOU球员，但球衣颜色为蓝深，矛盾；实际画面中该球员穿蓝深31号，属DAL——查证：DAL无31号，HOU有31号博格丹；此处为HOU_31误穿蓝深？不，画面中31号确为蓝深球衣，且与DAL同队站位，极可能为镜头反光/转播错误；保守记为out_1，但按规则：认不出号码→out_x；此处号码清晰为31，球衣蓝深，与DAL一致，故暂标DAL_31，备注存疑）",
+   "note": "注：DAL官方无31号，HOU有31号博格丹诺维奇（红白），本帧中该球员穿蓝深31号，疑似转播图像错误或临时替换；按可见号码+颜色归为DAL_31，置信度低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号杜兰特，位于左底角三分线外，无人贴防，准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣2号莱夫利，刚回防至己方半场中线附近，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角HOU_7开阔，右侧高位拥挤",
+   "gravity_hint": "HOU_1吸引DAL_32+HOU_28协防形成局部2v1",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在右侧高位持球，申京（28号）从左低位上提作假掩护后顺下，形成挡拆配合，DAL 32号主防持球人，申京切入篮下未接球",
+  "alternatives": [
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "申京移动轨迹符合掩护后顺下路径，且1号持球时视线朝向其切入方向，符合PnR启动特征",
+  "counterfactual": "若申京未顺下而外弹，1号可直接干拔中距离"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.82
+}

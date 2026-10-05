@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001622.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "2:49",
+  "shot_clock": 18,
+  "score": "HOU 21-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌底部ESPN栏显示DAL 20 HOU 21，1st节2:49，shot clock 18；顶部CCTV5横幅为直播标识，非回放终场比分"
+ },
+ "possession": "HOU（白球衣7号持球推进至弧顶，面向篮筐）",
+ "formation": "offense: horns；defense: man with drop coverage on paint",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），白色短裤，持球于弧顶，面向篮筐，左脚在前准备突破"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格），站位右肘高位，盯防HOU_7右侧路径"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#28（申京），白色短裤，位于罚球线内一步，被DAL_2与DAL_13包夹"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利），站位篮下左侧，双臂张开封堵申京路线"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔），左肘低位，贴身顶申京腰部"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），站位右翼45度，空位等待传球"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），左翼回追，未完全到位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#10贾巴里·史密斯），背对镜头，位于后场中线附近"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼DAL_11尚未落位",
+   "gravity_hint": "HOU_28吸走DAL_2与DAL_13双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_2"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_7持球于弧顶，申京（28）提上作掩护后顺下，独行侠双人协防形成夹击，7号暂未出球",
+  "alternatives": [
+   {
+    "option": "HOU_7突分右翼HOU_1三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_7回传底角空切者（画面外）",
+    "probability": 0.2
+   }
+  ],
+  "why": "申京顺下触发双人协防，7号持球观察形成典型挡拆后决策窗口",
+  "counterfactual": "若申京未顺下而外弹，则HOU_7可直接干拔或分右翼空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

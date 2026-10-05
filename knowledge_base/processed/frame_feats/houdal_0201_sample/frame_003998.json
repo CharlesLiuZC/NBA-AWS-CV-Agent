@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_003998.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "3:00",
+  "shot_clock": 1.3,
+  "score": "HOU 49-44 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 49 - DAL 44，第二节剩余 3:00，进攻时间 1.3 秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣球员#32持球推进至弧顶，白队防守阵型已落位）",
+ "formation": "offense: horns；defense: man；DAL在弧顶发起挡拆前站位，HOU四人收缩内线防突破",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）位于三分线顶弧持球，面向篮筐，左脚微前倾准备启动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28（申京）在右侧高位贴身防守DAL#32，双臂张开封视线"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1（欧文）位于右翼45度空位，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站在左底角，面向球场中央观察局势"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（阿门·汤普森）刚过中线回撤，背对镜头"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣未辨清号码球员（疑似#2莱夫利）在罚球线内侧卡位，被HOU#28与另一白衣球员夹击"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨清号码球员（疑似#17伊森）在左肘低位做无球掩护动作"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼#1欧文开阔，左翼与底角被压缩",
+   "gravity_hint": "HOU#28申京吸引双人协防倾向明显",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "DAL_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "DAL#32在弧顶持球，HOU#28高位紧逼，DAL#1右翼空切待球，形成Horns站位下的传球选择",
+  "alternatives": [
+   {
+    "option": "DAL#32突分给右翼#1三分出手",
+    "probability": 0.6
+   },
+   {
+    "option": "DAL#32假突真传内线掩护人顺下",
+    "probability": 0.3
+   }
+  ],
+  "why": "Horns站位+防守收缩内线，外线空间由#1创造，持球人有1.3秒决策窗口",
+  "counterfactual": "若HOU换防延误弧顶，则#1将获得更宽三分机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

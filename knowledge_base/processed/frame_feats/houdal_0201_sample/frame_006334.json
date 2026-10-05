@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006334.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:56",
+  "shot_clock": 8,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余3:56，进攻时间8秒；横幅文字‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标确认为实时比赛画面"
+ },
+ "possession": "HOU（白球衣28号申京持球于罚球线附近，面向篮筐）",
+ "formation": "offense: horns；defense: man；白队28号与28号（？）在高位形成双人掩护站位，蓝队32号、28号等贴身盯防，防守未换防亦非联防",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，持球于右侧高位肘区，面对蓝队#32弗拉格贴身防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，紧贴HOU_28，右臂前伸干扰"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28（疑似重复识别，实为另一名HOU球员，但画面中仅见一名#28；更可能为#1阿门·汤普森或#10贾巴里·史密斯，号码模糊→out_1），位于油漆区左侧，无球跑动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（背对镜头，疑似#11欧文或#2莱夫利），站在三分线顶弧"
+  },
+  {
+   "id": "HOU_out_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员（侧身，疑似#5范弗里特），站右翼45度空位"
+  },
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#28（实为DAL无#28；查证DAL无28号，应为误识→out_3），位于左低位，背身站位，疑似#21加福德或#2莱夫利，号码不可辨"
+  },
+  {
+   "id": "official_81",
+   "team": "unknown",
+   "zone": "paint",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "黑衣裁判#81，位于罚球线延长线下方，注视持球人"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_out_2开阔，但未被利用；油漆区拥挤",
+   "gravity_hint": "HOU_28吸引双人注意倾向（蓝队32+另一人协防预备）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_2"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28在高位持球面对DAL_32单防，尚未启动突破或传球，处于决策阶段",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with weak-side shooter",
+    "probability": 0.3
+   },
+   {
+    "option": "drive middle against drop coverage",
+    "probability": 0.4
+   }
+  ],
+  "why": "高位双人站位形似horns，但无明显掩护动作；防守为盯人，持球人未触发协防，属典型单打起手",
+  "counterfactual": "若HOU_out_2提前外切接应，可形成wide_open_three机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.78
+}

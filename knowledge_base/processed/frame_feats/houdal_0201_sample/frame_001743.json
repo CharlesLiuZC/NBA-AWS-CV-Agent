@@ -1,0 +1,100 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001743.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:57",
+  "shot_clock": 17,
+  "score": "HOU 21-22 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 22 - HOU 21，1st节剩余1:57，进攻时间17秒；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（倒地球员为DAL球员，站立者为其队友伸手协助起身，无球权转移动作，但倒地前应为DAL控球推进）",
+ "formation": "offense: transition_early；defense: man（双方球员呈快攻后短暂停顿状态，无明确战术阵型，防守方未形成区域联防）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站立于油漆区右侧，弯腰伸手拉起倒地球员，面部可见，号码清晰"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣无号码可见球员，头戴白色发带，仰卧于球场中央红字LOGO上，左手被#32拉住，疑似刚完成突破或对抗后倒地"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，背对镜头站在右侧三分线外，面向篮筐方向，姿态放松"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔，位于中圈附近向左侧移动，侧身可见号码，持球手未见球"
+  },
+  {
+   "id": "out_1",
+   "team": "unknown",
+   "zone": "left_wing",
+   "action": "站立观赛",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "灰T恤黑裤男子（非球员），站在边线外持毛巾，CCTV5标识旁，应为工作人员"
+  }
+ ],
+ "ball": {
+  "zone": "unknown",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU_10所在右翼无人紧逼",
+   "gravity_hint": "DAL_32吸引部分注意力但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_32",
+   "DAL_out_1"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "DAL球员倒地后队友协助起身，比赛暂停瞬间，尚未发球",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_after_contest",
+    "probability": 0.3
+   }
+  ],
+  "why": "倒地球员未持球且无抢板动作，记分牌显示进攻时间尚余17秒，更可能为对抗后自然倒地导致死球",
+  "counterfactual": "若倒地球员在落地前已出手，则可能判为投篮犯规或争球"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.85
+}

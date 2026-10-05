@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005773.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:25",
+  "shot_clock": 14,
+  "score": "HOU xx-xx DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示比赛时间8:25，进攻时限14秒；回放横幅为‘独行侠—火箭’直播，非终场比分"
+ },
+ "possession": "HOU（红白1号持球于弧顶，面向篮筐准备出手）",
+ "formation": "offense: horns；defense: man with switch_heavy tendency（1号被25号贴防，另一白衫球员在右侧低位卡位）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白1号（阿门·汤普森）持球于三分线内一步，面对DAL_25防守，身体前倾准备投篮"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深25号（P.J.华盛顿）右手高举封盖姿态，紧贴HOU_1，左臂缠绕干扰"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号（杜兰特）站高位肘区，面向持球人，未被贴身"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白无号码球员（疑似#10贾巴里·史密斯）在右翼低位背身卡住蓝衣球员"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深无号码大个子（疑似#2莱夫利或#21加福德）在三秒区边缘准备协防"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU_7与out_1之间有空隙",
+   "gravity_hint": "HOU_1吸引双人注意力（DAL_25+潜在协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_25"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU_1在弧顶持球面对DAL_25紧逼防守，做假动作后准备中距离跳投",
+  "alternatives": [
+   {
+    "option": "传球至右翼空位队友",
+    "probability": 0.3
+   },
+   {
+    "option": "突破分球至底角",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人处于高位单打位置，防守人贴身且无协防到位，符合isolation特征",
+  "counterfactual": "若DAL_25提前换防或包夹，则可能触发传切配合"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

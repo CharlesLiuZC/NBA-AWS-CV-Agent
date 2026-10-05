@@ -1,0 +1,104 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_004822.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 14,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌可见：红白HOU 12，蓝深DAL 10；左上CCTV5台标+‘体育’，右上横幅‘NBA常规赛 独行侠—火箭 直播’，非终场回放横幅"
+ },
+ "possession": "DAL（蓝深球衣球员抬头望篮筐，持球者在画面外右侧推进方向）",
+ "formation": "offense: transition_early；defense: man（前排3人盯人站位，无明显区域布防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白底蓝边28号申京，位于篮下左侧，抬头注视篮筐，双臂微张"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白7号杜兰特（置信），右翼三分线内一步，面向篮筐移动中"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深32号弗拉格（置信），弧顶持球，身体前倾准备突破"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣无号码球员，左翼贴身盯防HOU 7号"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码球员，高位肘区背身站位，面向篮筐"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU 7号有半步空档；左底角开阔无人",
+   "gravity_hint": "DAL 32号吸引HOU 28号与另一防守人包夹倾向",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "DAL_32",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL 32号弧顶持球发起快攻过渡，HOU 28号退防护框，HOU 7号向右翼空切",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻方刚过半场无掩护动作，防守未落位，属典型early transition",
+  "counterfactual": "若HOU 7号未及时外弹，则DAL 32号可直接突破上篮"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

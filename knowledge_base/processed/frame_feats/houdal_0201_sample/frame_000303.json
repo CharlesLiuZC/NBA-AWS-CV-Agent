@@ -1,0 +1,128 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_000303.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "10:15",
+  "shot_clock": 24,
+  "score": "HOU 3-2 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 3 分、DAL 2 分，比赛进行至第一节 10:15，24 秒进攻时限；画面右上角横幅标注‘NBA常规赛 独行侠—火箭 直播’，场地为 Toyota Center"
+ },
+ "possession": "HOU（#17伊森持球在右侧低位准备攻框）",
+ "formation": "offense: low_post_set；defense: man（HOU #10 Smith Jr. 在罚球线外伸手协防，DAL #32 弗拉格退防至左翼，其余球员站位呈人盯人）",
+ "players": [
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17伊森背身持球于右侧油漆区，面向篮筐准备转身"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯站在罚球线右侧，左臂前伸干扰，防守DAL#13"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森位于三分线顶弧，面向持球人"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格在左侧45度退防，双手张开"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#13马绍尔在罚球线左下方卡住HOU#10身位"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂在右侧45度空切路线中"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特在后场中线附近回追"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_17"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与顶弧开阔，HOU#1与#0形成双空间点",
+   "gravity_hint": "HOU#17持球吸引DAL#13与潜在协防者注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "rim_attempt"
+  }
+ },
+ "teacher": {
+  "event": "low_post_set",
+  "key_players": [
+   "HOU_17",
+   "HOU_10",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "DAL_0"
+  ],
+  "gravity_creator": [
+   "HOU_17"
+  ],
+  "actual_action": "HOU#17伊森右侧低位持球，面对DAL#13单防，HOU#10上前协防牵制，形成1v1+弱侧牵制局面",
+  "alternatives": [
+   {
+    "option": "HOU#17传球顶弧#1三分出手",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU#17转身勾手",
+    "probability": 0.6
+   }
+  ],
+  "why": "进攻时间充裕（24秒），低位持球人未受包夹，且队友处于开放空间，符合低位单打起手逻辑",
+  "counterfactual": "若DAL采用换防或夹击，则HOU#10将获得空切机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

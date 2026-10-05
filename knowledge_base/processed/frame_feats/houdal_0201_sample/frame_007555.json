@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007555.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:30",
+  "shot_clock": 24,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 89 - DAL 82，第4节 9:30，24秒进攻时限；画面为直播实况（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣31号持球于罚球线附近，准备发球/组织）",
+ "formation": "offense: horns；defense: man（双方五人站位呈高位挡拆预备态，无明显区域联防）",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白30号卡佩拉，站在篮下左侧油漆区，背身面向罚球线，未参与当前球权争夺"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝21号加福德，位于左肘低位，面向31号，手臂微张似准备挡拆"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白20号奥拉迪波（注：实际应为HOU #20？但HOU名单无20号；画面中为红白20号，疑似客串或误标；按可见号码记为HOU_20），站右肘低位，盯防DAL 31号"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "top",
+   "action": "持球组织",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝31号（实为独行侠#31 Maxi Kleber，非名单所列；按画面号码记DAL_31），持球于弧顶，抬头观察，右手高举准备传球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白10号贾巴里·史密斯，站右上肘高位，面向篮筐，双手张开待接应"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白1号阿门·汤普森，站右侧45度三分线外，双手叉腰观察，未积极前压"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码模糊，疑似#13马绍尔），位于左翼三分线外，侧身面向弧顶"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "DAL_31"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_1开阔，左翼DAL_out_1有空当；油漆区拥挤",
+   "gravity_hint": "DAL_31持球吸引HOU_20贴身，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_31",
+   "DAL_21",
+   "HOU_20"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_31"
+  ],
+  "actual_action": "DAL 31号在弧顶持球，21号在左肘低位做假掩护，HOU 20号紧贴防守，进攻尚未启动，属战术站位阶段",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation",
+    "probability": 0.3
+   }
+  ],
+  "why": "双方站位对称、无快速移动，符合horns战术初始布阵特征；31号未启动突破或传球动作",
+  "counterfactual": "若31号立即向右突破，则可能触发HOU 20换防+30协补，形成二打一机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009033.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q2",
+  "game_clock": "7:27",
+  "shot_clock": "11",
+  "score": "HOU 37-37 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 37 - HOU 37，第二节 7:27，进攻时间 11 秒；回放横幅标注弗拉格数据（得分30篮板10助攻5）为终场统计，非本帧实时比分"
+ },
+ "possession": "HOU（红白球衣球员#10在右侧三分线持球，面向篮筐，队友向内线移动，推进方向指向油漆区）",
+ "formation": "offense: horns；defense: man（HOU #10在右翼发起，#7与#28在罚球线两侧形成Horns站位；DAL防守人一对一贴防，无明显协防或换防动作）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼持球，身体微屈，观察防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区左側，面向持球人准备接应"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，高位肘区右側，背身卡位准备顺下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于油漆区左侧，盯防申京，双臂张开"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔，左翼回撤，面向球场中央"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#1马绍尔（实穿13号但画面中号码模糊，按位置与队服推断为1号/13号），右底角站位"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未识别号码球员，弧顶后退，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，左翼与底角有空档；油漆区拥挤",
+   "gravity_hint": "HOU_10持球吸引DAL_7与DAL_32部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU #10在右翼持球，Horns站位启动，申京与杜兰特分居两侧肘区，弗拉格协防护框但未失位",
+  "alternatives": [
+   {
+    "option": "isolation_on_right_wing",
+    "probability": 0.4
+   },
+   {
+    "option": "pick_and_roll_with_center",
+    "probability": 0.3
+   }
+  ],
+  "why": "持球人未立即突破或传球，阵型静态维持Horns结构，防守为标准人盯人，无掩护发生迹象",
+  "counterfactual": "若申京提前顺下，则可能触发挡拆，但当前仍处于站位调整阶段"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

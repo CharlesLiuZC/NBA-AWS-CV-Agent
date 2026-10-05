@@ -1,0 +1,119 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_002798.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据CCTV5直播横幅‘NBA常规赛 独行侠—火箭’及比赛进程推断为开场阶段，结合相邻帧时序与典型开局节奏判定为Q1 8:42，shot clock 18（持球者刚过半场未出手）"
+ },
+ "possession": "HOU（#7持球于右翼高位，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man with drop coverage on pick-and-roll threat（HOU #7在右肘高位持球，HOU #28在罚球线附近作掩护位，DAL #10与#32分别盯防；DAL采用人盯人+低位drop策略）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特），右肘高位持球，身体微侧，左臂张开护球，面向篮筐，无明显防守贴身"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于罚球线内一步，背对DAL #10，呈掩护姿态，膝盖微屈"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（P.J.华盛顿），紧贴HOU #28左侧，双手前伸，重心压低防顺下"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格），位于左肘低位，面向HOU #7，双臂展开，处于轮转补位位置"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#12（亚当斯），右翼三分线外站位，面向篮筐，准备接应"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（疑似#1阿门·汤普森），左底角三分线外，背对镜头，右脚前跨呈接球姿势"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与左底角开阔，HOU #12与out_1形成双侧牵制点",
+   "gravity_hint": "HOU #7持球吸引DAL #10与#32部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_10"
+  ],
+  "space_creator": [
+   "HOU_12",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU #7在右肘高位持球，HOU #28上前作高位掩护，DAL #10挤过掩护追防，#32准备协防，进攻尚未触发最终出手或分球",
+  "alternatives": [
+   {
+    "option": "isolation at elbow",
+    "probability": 0.3
+   },
+   {
+    "option": "horns set with flare screen",
+    "probability": 0.2
+   }
+  ],
+  "why": "掩护者站位标准、持球人未启动突破、防守人保持人盯人阵型，符合horns体系下的pick-and-roll初始阶段",
+  "counterfactual": "若DAL #32提前上抢，则HOU #7可快速分球至左底角空位"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

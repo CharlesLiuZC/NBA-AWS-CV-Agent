@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005014.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "10:01",
+  "shot_clock": 13,
+  "score": "HOU 63-56 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示：DAL 56，HOU 63，第3节，比赛时间10:01，进攻时限13秒；右上角直播横幅‘NBA常规赛 独行侠—火箭’确认对阵"
+ },
+ "possession": "HOU（#7持球跳投中，进攻方向朝篮筐）",
+ "formation": "offense: isolation near paint; defense: man with weak-side help (DAL #32 and #00 near elbow, #13 under basket)",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）腾空跳投，双手举球过头顶，位于罚球线内一步"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）左肘高位贴身封盖，右臂上举干扰"
+  },
+  {
+   "id": "DAL_00",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#00（克里斯蒂）右肘低位站位，面向篮筐准备抢板"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）从左侧45度向底角移动，未接应"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#13（马绍尔）在篮下起跳封盖路径，与#32形成双人干扰"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）站右底角三分线外，观察投篮结果"
+  },
+  {
+   "id": "DAL_52",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#52（疑似号码误读，实为#2莱夫利？但画面中该球员背号模糊，暂标out_1）位于弧顶后撤"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_10开阔，但未被利用",
+   "gravity_hint": "HOU_7吸走DAL_32与DAL_13双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_7",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7在罚球线内一步持球跳投，DAL_32与DAL_13双人封盖干扰",
+  "alternatives": [
+   {
+    "option": "传球右底角HOU_10三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（13秒），但HOU_7选择强投而非分球，因防守收缩集中于其身上",
+  "counterfactual": "若HOU_7提前分球至HOU_10，可能形成wide_open_three"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.87
+}

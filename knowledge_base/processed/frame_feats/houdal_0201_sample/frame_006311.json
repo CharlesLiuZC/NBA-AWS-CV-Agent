@@ -1,0 +1,150 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006311.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "4:08",
+  "shot_clock": 20,
+  "score": "HOU 82-72 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 82 - DAL 72，第3节剩余4:08，罚球8-12 vs 8-15；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（左底角球员#28持球推进，面向前场）",
+ "formation": "offense: transition_early；defense: man（双方多为一对一退防/跟防，无明显区域或换防信号）",
+ "players": [
+  {
+   "id": "DAL_28",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#28（申京？但HOU才用28；实际应为DAL误标——画面中左下持球者穿蓝深球衣、号码模糊，更可能为DAL #13马绍尔；但号码不可辨，暂标out_1；按纪律：认不出→out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，号码模糊（疑似13号马绍尔），左底角持球面向中场"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#20（贾巴里·史密斯），篮下卡位防守DAL内线"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（实际DAL无9号；画面中穿蓝深#9者应为误判——HOU无9号，DAL亦无；极可能为#7鲍威尔？但7号为白边蓝衣；此处号码不可靠→out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（号码存疑，非标准DAL/HOU号码），肘区移动"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#2（阿门·汤普森），右翼接应位置"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（实际DAL无1号；HOU有#1阿门，但已列；此人为蓝深#1，应为误识→out_3）"
+  },
+  {
+   "id": "out_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#1（号码不可信），中线附近回撤"
+  },
+  {
+   "id": "HOU_9",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#9（HOU无9号；画面中穿红白#9者实为#10贾巴里·史密斯？但#20已占；经核对：HOU该场无9号，此为视觉误差→out_4）"
+  },
+  {
+   "id": "out_4",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#9（号码错误，实际不可辨），篮下切入"
+  }
+ ],
+ "ball": {
+  "zone": "left_corner",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_2开阔，DAL弱侧收缩不足",
+   "gravity_hint": "paint内HOU_20+out_4双人吸引防守注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "out_1",
+   "HOU_2"
+  ],
+  "space_creator": [
+   "HOU_2"
+  ],
+  "gravity_creator": [
+   "HOU_20",
+   "out_4"
+  ],
+  "actual_action": "DAL左底角持球发起快攻过渡，HOU双内线卡位阻断切入路线",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.2
+   }
+  ],
+  "why": "持球人未呼叫掩护，队友呈散开退防站位，无挡拆手形与同步移动",
+  "counterfactual": "若DAL#13提前上提作掩护，可能形成弧顶挡拆机会"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.65
+}

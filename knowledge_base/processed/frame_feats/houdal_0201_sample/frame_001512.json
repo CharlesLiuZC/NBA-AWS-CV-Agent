@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_001512.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "3:44",
+  "shot_clock": 24,
+  "score": "HOU 17-18 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 DAL 18 - HOU 17，第1节 3:44，24秒进攻时钟；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣球员#5在左底角持球推进，球尚未出界）",
+ "formation": "offense: motion / low_post_set（多人在罚球线区域挤位争抢篮板后二次进攻机会）；defense: man（独行侠球员贴身盯防，无明显联防迹象）",
+ "players": [
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "持球推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5（阿门·汤普森）在左底角持球，面向球场中央，准备发起进攻"
+  },
+  {
+   "id": "DAL_10",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#10（贾巴里·史密斯）在左侧低位卡位，背对篮筐，对抗HOU球员"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21（加福德）在篮下起跳封盖，手臂高举，正对空中篮球"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#17（伊森）在篮下与DAL #21对抗，疑似刚完成投篮或补篮动作"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32（弗拉格）站在右侧45度位置观察，未参与近篮防守"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码可见球员（疑似#12亚当斯或#28申京）在罚球线高位移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣无号码球员（疑似#11欧文）在弧顶位置协防，双臂张开"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，DAL #32无人紧逼；左底角HOU #5有空间启动",
+   "gravity_hint": "DAL #21（加福德）吸走至少两人防守注意力（HOU #17与另一HOU球员围抢）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "HOU_17",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_5"
+  ],
+  "gravity_creator": [
+   "DAL_21"
+  ],
+  "actual_action": "HOU球员在篮下争抢前场篮板后二次进攻，DAL #21起跳封盖，球仍在空中未落地",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.1
+   },
+   {
+    "option": "dead_ball_reset",
+    "probability": 0.05
+   }
+  ],
+  "why": "篮下多人密集卡位+球悬空+无持球人明确运球路径，符合前场篮板争抢后二次进攻特征",
+  "counterfactual": "若HOU #17提前卡住位置未被干扰，则可能直接补篮得分"
+ },
+ "annotator": "autodl-qwen3-vl-plus",
+ "confidence": 0.92
+}

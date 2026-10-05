@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_005181.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "1:20",
+  "shot_clock": 7,
+  "score": "HOU 27-20 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 HOU 27（红底白字），DAL 20（蓝底白字）；比赛时间 1:20，节次标识为 '1st'，shot clock 显示 '07'"
+ },
+ "possession": "HOU（红衣8号持球于弧顶偏右，面向篮筐，准备突破或传球）",
+ "formation": "offense: horns / isolation hybrid（8号持球于高位，队友站位呈Horns结构：左翼15号、右翼31号拉开；防守方DAL呈man-to-man+局部换防趋势）",
+ "players": [
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#8泰特，持球于三分线内一步弧顶右侧，身体前倾，面对DAL黑衣13号防守"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#13马绍尔（实穿13号），贴身防守HOU_8，双臂张开"
+  },
+  {
+   "id": "HOU_15",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#15谢泼德，位于左翼45度三分线外，面向持球人"
+  },
+  {
+   "id": "HOU_31",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#31博格丹诺维奇，右翼三分线外站位，双手举高准备接应"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防轮转",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#0克里斯蒂（Max Christie），位于右肘高位，面向持球人，准备补防"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，左底角三分线外，背对篮筐观察局势"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#25P.J.华盛顿，位于罚球线内一步，面向持球人，准备协防"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣未辨识号码球员（疑似#10贾巴里·史密斯），位于左肘低位，背身站位似为掩护"
+  },
+  {
+   "id": "official_91",
+   "team": "unknown",
+   "zone": "sideline",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判背号91，灰黑制服，站在边线中段"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_8"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼31号与左翼15号形成双侧开阔空间；油漆区有DAL_25但未完全收缩",
+   "gravity_hint": "HOU_8持球吸引DAL_13紧逼+DAL_0轮转关注，形成局部2v1压力",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "HOU_8",
+   "DAL_13"
+  ],
+  "space_creator": [
+   "HOU_15",
+   "HOU_31"
+  ],
+  "gravity_creator": [
+   "HOU_8"
+  ],
+  "actual_action": "HOU_8在弧顶持球面对DAL_13单防，尚未启动突破，队友拉开形成1v1单打局面",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with left elbow screener",
+    "probability": 0.3
+   },
+   {
+    "option": "drive and kick to right wing",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未做假动作或启动，防守人未失位，阵型静态，符合isolation初始阶段特征",
+  "counterfactual": "若HOU_7从底角上提，则可能触发Horns PnR变体"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}
