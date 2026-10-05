@@ -4,58 +4,58 @@
  "material_type": "real_game",
  "game": {
   "quarter": "Q4",
-  "game_clock": "6:49",
+  "game_clock": "6:39",
   "shot_clock": 24,
   "score": "HOU 96-85 DAL",
   "source": "vlm_read",
-  "note": "记分牌清晰显示：DAL 85，HOU 96，4TH，6:49，24（进攻时限）；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+  "note": "底部ESPN记分牌: DAL 85 | HOU 96, 4TH 6:39, 进攻时钟24; 下方滚动条显示解说为MIKE BREEN & TIM LEGLER。镜头为独行侠教练席特写, 进攻时钟24回表说明处于死球/停表间隙"
  },
- "possession": "unknown（画面聚焦教练席与观众席，无持球/发球/推进方向可见）",
- "formation": "offense: unknown；defense: unknown（画面非赛场主视角，未见场上阵型）",
+ "possession": "unknown(死球间隙, 特写镜头无场上信息)",
+ "formation": "offense: none(死球); defense: none",
  "players": [
   {
    "id": "out_1",
-   "team": "HOU",
-   "zone": "unknown",
+   "team": "DAL",
+   "zone": "backcourt",
    "action": "unknown",
-   "pressure": "unknown",
-   "visible": false,
-   "desc": "画面中无清晰可见球员；仅见教练席及观众，无场上球员入镜"
+   "pressure": "open",
+   "visible": true,
+   "desc": "独行侠教练组人员(非球员): 光头、透明框眼镜、灰色MAVERICKS立领上衣带队徽, 立于技术台前; 疑为主教练但不做姓名断言"
   }
  ],
  "ball": {
-  "zone": "unknown",
+  "zone": "not_visible(本帧不可见)",
   "with_player": "unknown"
  },
  "features": {
   "F2_qual": {
-   "space_hint": "unknown",
+   "space_hint": "特写帧, 无场上信息",
    "gravity_hint": "unknown",
-   "contest": "unknown"
+   "contest": "none"
   },
   "F3_hint": {
-   "phase": "dead_ball",
-   "transition": "no"
+   "phase": "coach_closeup_dead_interval",
+   "transition": "unknown"
   },
   "F4_qual": {
-   "shot_quality_guess": "null"
+   "shot_quality_guess": "unknown",
+   "clutch_note": "Q4 6:39 分差11分, 关键度中等偏低; 时钟停走+24回表为死球"
   }
  },
  "teacher": {
   "event": "dead_ball_reset",
-  "key_players": [],
+  "key_players": ["out_1"],
   "space_creator": [],
   "gravity_creator": [],
-  "actual_action": "比赛暂停间隙，教练站立观赛，观众席互动；场上无动作",
+  "actual_action": "转播给独行侠教练组特写: 教练立于技术台前观望场内, 身后为观众席; 结合6:39+进攻时钟24回表, 处于上一回合结束后的死球间隙(暂停或罚球/回放窗口)",
   "alternatives": [
-   {
-    "option": "timeout or foul stoppage",
-    "probability": 0.7
-   }
+   {"option": "defense_set", "probability": 0.1},
+   {"option": "transition", "probability": 0.05}
   ],
-  "why": "记分牌显示比赛进行中但画面无球员、无球、无攻防动作，符合死球停表状态",
-  "counterfactual": "若镜头切至赛场，则可能为set_play或transition"
+  "why": "教练特写+进攻时钟满表停走, 是典型的死球/暂停叙事镜头; 上一帧窗口(6:49)火箭篮下出手已结束, 本回合尚未重新发球",
+  "counterfactual": "死球结束后若独行侠发球推进, 下一帧应见深色球衣后场推进; 若火箭连续得分迫使独行侠暂停, 则本帧教练特写即暂停信号"
  },
- "annotator": "hermes-qwen3-vl-plus",
- "confidence": 0.95
+ "annotator": "zcode-glm-5.3-flash",
+ "confidence": 0.85,
+ "note_non_player_frame": "特写帧仅教练1人入画(另见观众), 无法满足players>=5, 按不编造纪律如实标注"
 }

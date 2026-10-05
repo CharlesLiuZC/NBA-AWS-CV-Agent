@@ -8,99 +8,60 @@
   "shot_clock": 24,
   "score": "HOU 95-85 DAL",
   "source": "vlm_read",
-  "note": "记分牌显示DAL 85 - HOU 95，第4节剩余7:02，进攻时间24秒；画面为直播实况（非回放），CCTV5+ESPN双屏叠加，横幅标注‘NBA常规赛 独行侠—火箭 直播’"
+  "note": "ESPN记分牌直读: DAL 85 / HOU 95, 4TH 7:02, shot clock 24(死球重置)。比分由94→95证实8051帧那次罚球首罚命中。本帧覆写旧幻觉件(旧件把无号码面部特写编造成'#32弗拉格持球单打+申京贴防'，与画面完全不符)"
  },
- "possession": "DAL（蓝深球衣球员在左侧持球推进，身体前倾对抗中）",
- "formation": "offense: isolation；defense: man（近景聚焦独行侠球员单打，防守者贴身紧逼，无明显协防或换防迹象）",
+ "possession": "HOU（罚球间隙死球，首罚已中，比分95-85）",
+ "formation": "面部特写镜头（罚球间隙导播叙事镜头，无战术阵型信息；全帧仅1名球员入画，纪律禁止编造补足5人名单）",
  "players": [
   {
-   "id": "DAL_32",
-   "team": "DAL",
-   "zone": "elbow_high",
-   "action": "持球单打",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "蓝深球衣#32弗拉格，辫子发型，面部特写，左肩压低持球突破姿态，位于高位肘区"
-  },
-  {
-   "id": "HOU_28",
-   "team": "HOU",
-   "zone": "elbow_high",
-   "action": "协同防守",
-   "pressure": "tight",
-   "visible": true,
-   "desc": "红白球衣#28申京，部分可见右臂与肩部，正贴身封堵DAL_32，位于其右侧"
-  },
-  {
    "id": "out_1",
-   "team": "HOU",
-   "zone": "paint",
-   "action": "护框",
-   "pressure": "unknown",
-   "visible": true,
-   "desc": "红白球衣背影模糊球员，仅见肩部与红色球衣下摆，位于篮下区域"
-  },
-  {
-   "id": "out_2",
    "team": "DAL",
-   "zone": "left_wing",
-   "action": "无球跑动",
-   "pressure": "open",
-   "visible": true,
-   "desc": "蓝深球衣侧影，仅见左臂与部分躯干，位于左侧翼位，未参与当前对抗"
-  },
-  {
-   "id": "out_3",
-   "team": "HOU",
-   "zone": "top",
-   "action": "退防",
+   "zone": "unknown",
+   "action": "unknown",
    "pressure": "unknown",
    "visible": true,
-   "desc": "红白球衣后脑勺与颈部可见，位于画面上方中央偏右，面向篮筐方向"
+   "desc": "DAL 深蓝MAVS球衣面部特写：编发+络腮胡，身体前倾弯腰（喘息/调整状态），胸前仅见反写部分字样，号码完全不可读；候选(#25华盛顿/#10威廉姆斯/#13马绍尔/#32弗拉格/#21加福德等)均无法确认，按纪律出栈"
   }
  ],
  "ball": {
-  "zone": "elbow_high",
-  "with_player": "DAL_32"
+  "zone": "unknown",
+  "with_player": "unknown"
  },
  "features": {
   "F2_qual": {
-   "space_hint": "右侧底角与弧顶开阔，但当前攻防集中于高位肘区|unknown",
-   "gravity_hint": "DAL_32吸引HOU_28单人强贴，未见双人包夹|unknown",
-   "contest": "tight"
+   "space_hint": "特写无空间信息",
+   "gravity_hint": "特写无引力信息",
+   "contest": "no_shot"
   },
   "F3_hint": {
-   "phase": "set_play",
+   "phase": "dead_ball",
    "transition": "no"
   },
   "F4_qual": {
-   "shot_quality_guess": "contested_mid"
+   "shot_quality_guess": "null(特写无出手)"
   }
  },
  "teacher": {
-  "event": "isolation",
+  "event": "dead_ball_reset",
   "key_players": [
-   "DAL_32",
-   "HOU_28"
+   "out_1"
   ],
   "space_creator": [],
-  "gravity_creator": [
-   "DAL_32"
-  ],
-  "actual_action": "DAL_32在高位肘区持球面对HOU_28紧逼防守，准备突破或急停跳投",
+  "gravity_creator": [],
+  "actual_action": "罚球间隙的 DAL 球员特写（弯腰调整呼吸）；记分板显示 HOU 94→95、shot clock 24 重置，证实8051帧罚球首罚命中，罚球回合尚未结束（后续罚球待执行）",
   "alternatives": [
    {
-    "option": "传给右侧空切队友",
-    "probability": 0.3
+    "option": "特写为后续罚球执行前的常规间隙镜头",
+    "probability": 0.7
    },
    {
-    "option": "后撤步三分",
-    "probability": 0.2
+    "option": "特写为犯规/判罚争议的叙事引入镜头",
+    "probability": 0.3
    }
   ],
-  "why": "进攻时间充足（24秒），防守为单人盯防且无协防轮转迹象，符合单打战术启动条件",
-  "counterfactual": "若HOU提前换防或收缩内线，则可能迫使传球或失误"
+  "why": "CCTV直播导播在罚球死球段给球员特写属常规叙事；比分跳变(94→95)+shot clock 24+7:10→7:02的时间流与罚球回合链完全自洽",
+  "counterfactual": "第二罚若命中则 96-85 领先11分并完成这次造犯规的全额收益；若不中则 DAL 卡位群有收板推转换的反击窗口"
  },
- "annotator": "hermes-qwen3-vl-plus",
+ "annotator": "zcode-glm-5.3-flash",
  "confidence": 0.85
 }
