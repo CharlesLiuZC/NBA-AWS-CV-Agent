@@ -1,0 +1,277 @@
+{
+  "document": "NBA AWS 冠军路线模块缺口审计的必要证据清单",
+  "observed_at": {
+    "start": "2026-10-05T03:18:30+08:00",
+    "end": "2026-10-05T03:30:55+08:00",
+    "head": "1190dc1ad19972ed39621e5f763e6d7ad571048c",
+    "dirty_entries_observed_approx": 2278,
+    "scope": "只读审计；不遍历大视频、权重、三方目录；不调用外部服务/模型；不部署/远端写/删除"
+  },
+  "evidence_levels": {
+    "E0": "源码或入口存在",
+    "E1": "本地产物存在且有路径、时间或 hash",
+    "E2": "本轮直接读取、计数、hash 或本地校验通过",
+    "E3": "入口在同一运行链真实连通",
+    "E4": "量化验收通过并有可复跑日志"
+  },
+  "gate1_observed": {
+    "status": "结构输出达成；语义字段和在线入口未闭",
+    "run_dir": "artifacts/runs/20261002-164143-0362da728ad6",
+    "source_video": "videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4",
+    "meta": {
+      "run_id": "20261002-164143-0362da728ad6",
+      "badge": "REHEARSAL",
+      "online_first_pass": true,
+      "tracker": "bytetrack.yaml",
+      "frames_written": 742,
+      "players_per_frame_mean": 6.0,
+      "capture_to_commit_ms_p50": 469.0,
+      "capture_to_commit_ms_p95": 860.0,
+      "queue_dropped": 507
+    },
+    "outputs": [
+      {
+        "path": "artifacts/runs/20261002-164143-0362da728ad6/worldstate.jsonl",
+        "sha256": "E5B7572122BEAEE4D1B9A68EE550FF7AC2AF25B7CB23812E2F47492AE9969404",
+        "rows": 742,
+        "frame_state_schema_valid": 742,
+        "players": 4468,
+        "court_xy_non_null": 0,
+        "ball_xy_non_null": 0,
+        "official_source_non_none": 0,
+        "attention_cone_non_null": 0,
+        "pressure_score_non_null": 0,
+        "gravity_proxy_non_null": 0,
+        "edges": 0
+      },
+      {
+        "path": "artifacts/runs/20261002-164143-0362da728ad6/worldstate_cone.jsonl",
+        "sha256": "2C69779C51E1EC6307A192D97F934B0BBDFB71C653DABD3A5207DC8ABF704B28",
+        "rows": 742,
+        "frame_state_schema_valid": 742,
+        "players": 4468,
+        "attention_cone_non_null": 4460,
+        "court_xy_non_null": 0,
+        "ball_xy_non_null": 0,
+        "official_source_non_none": 0
+      },
+      {
+        "path": "artifacts/runs/20261002-164143-0362da728ad6/worldstate_graph.jsonl",
+        "sha256": "0C1BA0F97184C7CC5AFAB85BF7D37FD5EEB4D88F7F8F8F2C3E4D004AEB9D8F0A16",
+        "rows": 742,
+        "frame_state_schema_valid": 742,
+        "players": 4468,
+        "attention_cone_non_null": 4460,
+        "pressure_score_non_null": 4197,
+        "gravity_proxy_non_null": 2885,
+        "edge_count": 18050,
+        "edge_frames": 587,
+        "court_xy_non_null": 0,
+        "ball_xy_non_null": 0,
+        "official_source_non_none": 0
+      }
+    ],
+    "checks": [
+      {
+        "name": "FrameState.model_validate",
+        "denominator": 742,
+        "passed": 742,
+        "result": "pass for all three JSONL files"
+      },
+      {
+        "name": "meaningful court coordinates",
+        "denominator": 4468,
+        "passed": 0,
+        "result": "fail for Gate1 2D court-dot requirement"
+      },
+      {
+        "name": "meaningful ball coordinates",
+        "denominator": 742,
+        "passed": 0,
+        "result": "fail for ball field completeness; ball object exists with xy=null"
+      },
+      {
+        "name": "official_stats source not none",
+        "denominator": 742,
+        "passed": 0,
+        "result": "no official metric injected"
+      }
+    ],
+    "reproduction_boundary": "state_builder.py, attention_cone.py and graph_builder.py are separate local entry points. cv/rtchain/pipeline.py currently writes tracks.jsonl and metrics only; no same-run WorldState integration was proven. Existing artifacts were not overwritten."
+  },
+  "required_evidence": [
+    {
+      "id": "G1-structure",
+      "gate": "Gate1",
+      "required": "new run has source/video/model/run/stage provenance; FrameState validates 100%; 3–5s sample has explicit player/ref/ball and valid court XY denominators",
+      "current": "E2 structure only; 742/742 schema pass; court_xy 0/4468; ball xy 0/742",
+      "owner": "A+B+CV",
+      "fallback": "MODE B: 2D tracks plus rules; unknown fields remain visible"
+    },
+    {
+      "id": "G2-2d-court",
+      "gate": "Gate2",
+      "required": "stable 5s freeze, court dots, trajectories, pressure/space display",
+      "source_threshold": "D3 reprojection <=8px, edge <=15px, coverage >=90%, foot <=0.60m",
+      "current": "calibration artifact main coverage 0.874; WorldState court_xy all null",
+      "owner": "B",
+      "fallback": "manual homography with origin=manual, never sole production path"
+    },
+    {
+      "id": "G3-pnr",
+      "gate": "Gate3",
+      "required": "one real PnR with handler/screener/primary/help, distance, speed, edge relations",
+      "current": "14 shot/make events exist; no PnR roles or PlayerObservation",
+      "owner": "A+C",
+      "fallback": "shot/make timeline only"
+    },
+    {
+      "id": "G4-world-model",
+      "gate": "Gate4",
+      "required": "timeline+Graph+Cone+Gravity+Space for one real PnR",
+      "current": "cone and graph artifacts exist; space={} and court/ball/official remain null; gravity is pixel same-frame proxy",
+      "owner": "A",
+      "fallback": "Graph+Cone with proxy/unknown labels; no causal or intent claim"
+    },
+    {
+      "id": "G5-policy",
+      "gate": "Gate5",
+      "required": "WorldState to Top-3 action and probability",
+      "current": "no policy/PlayerAgent/action output found",
+      "proposed_acceptance": "20 benchmark states; probabilities sum to 1; Top1/Top3, latency, Brier, ECE reported",
+      "owner": "A"
+    },
+    {
+      "id": "G6-counterfactual",
+      "gate": "Gate6",
+      "required": "Actual+A/B/C with probability/risk/xFG/space and resume",
+      "current": "no counterfactual/value/contribution module or artifact found",
+      "owner": "A",
+      "fallback": "Actual evidence card only; hypothetical text cannot enter factual narration"
+    },
+    {
+      "id": "G7-teacher-student",
+      "gate": "Gate7",
+      "required": "Teacher dataset to LoRA to inference; manual target 200 high-quality events; smoke 10-20 samples/1 epoch",
+      "current": "391 scene tags, 108 mixed event candidates, 4658 MM pairs; Omni adapter exists, tactical Student closed loop unproven",
+      "owner": "C",
+      "fallback": "Teacher/rules/subtitle; voice Omni remains a separate asset"
+    },
+    {
+      "id": "G8-story",
+      "gate": "Gate8",
+      "required": "20s full chain and timing evidence",
+      "current": "overlay reads tracks/events; narr_fixture online_first_pass=false; no WorldState-to-voice time map",
+      "owner": "B+C",
+      "fallback": "MODE D: verified events/official anchors plus subtitles"
+    },
+    {
+      "id": "G9-holdout",
+      "gate": "Gate9",
+      "required": "unseen clip runs perception/world state/agent/counterfactual/commentary/render without manual intermediate edits",
+      "current": "no holdout run/log found; target frozen range proposed in docs is 9600–9700s",
+      "owner": "全员",
+      "fallback": "local competition runbook and explicit degraded mode"
+    },
+    {
+      "id": "D1-cloud",
+      "gate": "D1/D8",
+      "required": "CDK/AgentCore/S3/CloudFront/API/frontend deployed with invoke and smoke evidence",
+      "current": "cdk.out local templates and validation report only; two Fargate CPU/memory warnings; no URL or invoke log",
+      "owner": "A",
+      "fallback": "local artifact; no cloud claim"
+    },
+    {
+      "id": "identity",
+      "gate": "cross-cutting",
+      "required": "anonymous track, team, jersey and player name remain separate fields with provenance",
+      "current": "HSV team_map has 202 tracks (HOU 69/DAL 50/REF 83); WorldState has repeated track_-1; identity.json has 6 HITL seed confirmations",
+      "owner": "CV+B",
+      "fallback": "team/unknown labels only"
+    },
+    {
+      "id": "official",
+      "gate": "cross-cutting",
+      "required": "official data source and alignment evidence, distinct from proxy and usable CV data",
+      "current": "adapter source enum official_cn_api exists but was not called; all 742 WorldState official_stats.source=none",
+      "owner": "C",
+      "fallback": "leave xFG/gravity unknown; never label shot fan official"
+    },
+    {
+      "id": "voice-time-map",
+      "gate": "Gate8",
+      "required": "real audio/subtitle with sentence-level t0/t1, source evidence and drift report",
+      "current": "Nova Sonic start/speak are NotImplemented; MockBridge only prints; no cloud audio run; narration includes replacement characters",
+      "owner": "C",
+      "fallback": "subtitle-only output"
+    },
+    {
+      "id": "canvas-windows",
+      "gate": "bounded check",
+      "required": "SDK declaration and exact workspace mapping, without global install/config",
+      "current": "index.d.ts exists, SHA256 9FB5F6F59B8D98FE4C963496A63183A753F7B1E8E151829C51CC3BCE163D87AD; .cursor/projects has no exact D:/Desktop/NBA AWS mapping",
+      "owner": "审计",
+      "fallback": "do not claim Canvas workspace support until mapping is supplied"
+    }
+  ],
+  "asset_counts": {
+    "worldstate_rows": 742,
+    "worldstate_player_records": 4468,
+    "team_map_tracks": 202,
+    "teacher_scene_tags": 391,
+    "event_candidates": 108,
+    "mm_pairs": 4658,
+    "mm_pairs_high_consistency": 51,
+    "mm_pairs_mid_consistency": 4607,
+    "l2l4_events": 14,
+    "l2l4_segments": 7,
+    "graph_edges": 18050
+  },
+  "validation": {
+    "pytest": {
+      "command": "D:/anaconda3/python.exe -m pytest cv/tests agent/tests --disable-warnings -p no:cacheprovider",
+      "collected": 44,
+      "passed": 44,
+      "elapsed": "3.79s",
+      "result": "pass"
+    },
+    "aws_cdk": {
+      "path": "aws/cdk/cdk.out/validation-report.json",
+      "cloudformation_validate": "success",
+      "source_fields": {
+        "path": "aws/cdk/nbaws/backend_stack.py:74-78",
+        "cpu": 4,
+        "memory_limit_mib": 16384
+      },
+      "synth_fields": {
+        "path": "aws/cdk/cdk.out/NbawsBackend.template.json",
+        "Cpu": "4",
+        "Memory": "16384"
+      },
+      "warnings": [
+        "validator flags Cpu=4 as an invalid or incompatible CPU-unit encoding for the emitted template; this value means 4 CPU units, not 4 vCPU",
+        "4 vCPU should be encoded as 4096 CPU units; 4096+16384 is the intended valid Fargate capacity pair",
+        "validation warning is not AWS registration/deployment evidence; no ECS rejection was observed in this read-only audit"
+      ],
+      "official_references_not_fetched": [
+        "https://docs.aws.amazon.com/cdk/api/v2/python/aws_cdk.aws_ecs/FargateTaskDefinition.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-cpu-memory-error.html"
+      ],
+      "result": "local synth/validation only; review CPU units and re-synth with 4096 for 4 vCPU before deployment; deployment unverified"
+    }
+  },
+  "canvas": {
+    "sdk_path": "C:/Users/Charles/.cursor/skills-cursor/canvas/sdk/index.d.ts",
+    "sdk_bytes": 3725,
+    "sdk_sha256": "9FB5F6F59B8D98FE4C963496A63183A753F7B1E8E151829C51CC3BCE163D87AD",
+    "projects_path": "C:/Users/Charles/.cursor/projects",
+    "exact_workspace_mapping_found": false,
+    "install_or_global_config_changed": false
+  },
+  "negative_findings": [
+    "No agents/, counterfactual/, policy action output, teacher/ or tactical student source was found in the scoped first-party paths.",
+    "No meaningful court_xy, ball xy or official stats reached the observed WorldState run.",
+    "No cloud deployment URL, real AgentCore invoke log, CloudFront smoke, or real Bedrock/Polly audio run was found.",
+    "No causal gravity/contribution or true intent evidence was found."
+  ]
+}

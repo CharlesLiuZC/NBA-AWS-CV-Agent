@@ -1,0 +1,893 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nba-aws/proposals/2026-10-05/nba-world-contracts-v2.schema.json",
+  "title": "NBA Tactical World Model contracts v2 (proposal)",
+  "description": "审计提案，未集成生产。WorldState v2.0.0 的 canonical court space 为 court_m_fullcourt（全场米制，x沿宽、y沿长）；原生 ft/half 仅可出现在 provenance/compat adapter。所有派生对象 v1.0.0 必须回指 state/frame/event；缺失值必须带 reason/provenance。",
+  "oneOf": [
+    {"$ref": "#/$defs/WorldState"},
+    {"$ref": "#/$defs/RunManifest"},
+    {"$ref": "#/$defs/DerivedWorldState"},
+    {"$ref": "#/$defs/SpatialTemporalGraph"},
+    {"$ref": "#/$defs/PlayerObservation"},
+    {"$ref": "#/$defs/PolicyResult"},
+    {"$ref": "#/$defs/CounterfactualResult"},
+    {"$ref": "#/$defs/AttributionResult"},
+    {"$ref": "#/$defs/TeacherEvent"},
+    {"$ref": "#/$defs/CommentaryPlan"},
+    {"$ref": "#/$defs/OverlayPlan"}
+  ],
+  "$defs": {
+    "Version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "MissingReason": {
+      "type": "string",
+      "enum": [
+        "not_observed", "not_detected", "outside_view", "occluded", "not_calibrated",
+        "not_integrated", "ambiguous", "stale", "not_applicable",
+        "future_withheld", "source_failed", "unknown"
+      ]
+    },
+    "Confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "status"],
+      "properties": {
+        "score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "status": {"type": "string", "enum": ["measured", "estimated", "unknown"]},
+        "method": {"type": ["string", "null"]},
+        "components": {
+          "type": "object",
+          "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_kind", "source_ref"],
+      "properties": {
+        "source_kind": {
+          "type": "string",
+          "enum": ["cv", "derived", "official", "human", "teacher", "legacy", "unknown"]
+        },
+        "source_ref": {
+          "type": ["string", "array", "null"],
+          "items": {"type": "string"}
+        },
+        "algorithm_version": {"type": ["string", "null"]},
+        "model_ref": {"type": ["string", "null"]},
+        "source_space": {"type": ["string", "null"], "enum": ["image_px_top_left_y_down", "court_ft_half", "court_m_fullcourt", "unknown", null]},
+        "source_unit": {"type": ["string", "null"], "enum": ["px", "px/s", "ft", "ft/s", "m", "m/s", "unknown", null]},
+        "conversion": {"type": ["string", "null"], "enum": ["none", "court_ft_half_to_court_m_fullcourt", "unavailable", null]}
+      }
+    },
+    "Point2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "space", "unit", "confidence", "provenance", "missing_reason"],
+      "properties": {
+        "value": {
+          "type": ["array", "null"],
+          "items": {"type": "number"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "space": {"type": ["string", "null"], "enum": ["image_px_top_left_y_down", "court_m_fullcourt", null]},
+        "unit": {"type": ["string", "null"], "enum": ["px", "px/s", "m", "m/s", null]},
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {"if": {"properties": {"space": {"const": "image_px_top_left_y_down"}}}, "then": {"properties": {"unit": {"enum": ["px", "px/s"]}}}},
+        {"if": {"properties": {"space": {"const": "court_m_fullcourt"}}}, "then": {"properties": {"unit": {"enum": ["m", "m/s"]}}}}
+      ]
+    },
+    "ImagePoint2": {
+      "allOf": [
+        {"$ref": "#/$defs/Point2"},
+        {"type": "object", "properties": {"space": {"const": "image_px_top_left_y_down"}, "unit": {"enum": ["px", "px/s"]}}}
+      ]
+    },
+    "CourtPoint2": {
+      "allOf": [
+        {"$ref": "#/$defs/Point2"},
+        {"type": "object", "properties": {"space": {"const": "court_m_fullcourt"}, "unit": {"enum": ["m", "m/s"]}}}
+      ]
+    },
+    "NumberMeasurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "space", "confidence", "provenance", "missing_reason"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": ["string", "null"], "enum": ["s", "deg", "px", "px/s", "m", "m/s", "probability", "points", "ratio", null]},
+        "space": {"type": ["string", "null"], "enum": ["game_clock", "shot_clock", "image_px_top_left_y_down", "court_m_fullcourt", "pressure_model", "counterfactual_model", "decision_value", "attribution_coverage", "attribution_residual", "unknown", null]},
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+      }
+    },
+    "BoolMeasurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confidence", "provenance", "missing_reason"],
+      "properties": {
+        "value": {"type": ["boolean", "null"]},
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+      }
+    },
+    "EntityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "seg_id", "track_id"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "seg_id": {"type": "integer", "minimum": 0},
+        "track_id": {"type": "integer"},
+        "player_id": {"type": ["string", "null"]}
+      }
+    },
+    "StateRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "world_state_schema_version", "seg_id", "source_frame_index", "source_t_s"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "world_state_schema_version": {"const": "2.0.0"},
+        "seg_id": {"type": "integer", "minimum": 0},
+        "source_frame_index": {"type": "integer", "minimum": 0},
+        "source_t_s": {"type": "number", "minimum": 0}
+      }
+    },
+    "Freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state_age_ms", "stale", "threshold_ms"],
+      "properties": {
+        "state_age_ms": {"type": ["integer", "null"], "minimum": 0},
+        "stale": {"type": "boolean"},
+        "threshold_ms": {"type": "number", "minimum": 0}
+      }
+    },
+    "Calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "matrix_3x3", "source_space", "target_space", "origin", "unit", "court_end", "axis_direction", "confidence", "provenance"],
+      "properties": {
+        "status": {"type": "string", "enum": ["valid", "edge", "invalid", "unknown"]},
+        "matrix_3x3": {
+          "type": ["array", "null"],
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+        },
+        "source_space": {"const": "image_px_top_left_y_down"},
+        "target_space": {"const": "court_m_fullcourt"},
+        "origin": {"const": "left_baseline_corner"},
+        "unit": {"const": "m"},
+        "court_end": {"type": "string", "enum": ["home_baseline", "away_baseline", "unknown"]},
+        "axis_direction": {"type": "string", "enum": ["x_right_y_toward_opposite_baseline", "unknown"]},
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "valid"}}},
+          "then": {
+            "properties": {
+              "matrix_3x3": {"type": "array"},
+              "court_end": {"enum": ["home_baseline", "away_baseline"]},
+              "axis_direction": {"const": "x_right_y_toward_opposite_baseline"}
+            }
+          }
+        }
+      ]
+    },
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity_type", "player_id", "team_id", "home_away_role", "jersey", "confidence", "provenance", "missing_reason"],
+      "properties": {
+        "entity_type": {"type": "string", "enum": ["player", "referee", "coach", "unknown"]},
+        "player_id": {"type": ["string", "null"]},
+        "team_id": {"type": ["string", "null"]},
+        "home_away_role": {"type": ["string", "null"], "enum": ["home", "away", "neutral", "unknown", null]},
+        "jersey": {"type": ["integer", "null"], "minimum": 0, "maximum": 99},
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+      }
+    },
+    "PlayerIdentity": {
+      "allOf": [
+        {"$ref": "#/$defs/Identity"},
+        {"type": "object", "properties": {"entity_type": {"const": "player"}}}
+      ]
+    },
+    "NonPlayerEntityState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track_ref", "identity", "image_anchor", "court_xy_m", "freshness", "provenance"],
+      "properties": {
+        "track_ref": {"$ref": "#/$defs/EntityRef"},
+        "identity": {"$ref": "#/$defs/Identity"},
+        "image_anchor": {"$ref": "#/$defs/ImagePoint2"},
+        "court_xy_m": {"$ref": "#/$defs/CourtPoint2"},
+        "freshness": {"$ref": "#/$defs/Freshness"},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "PlayerState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track_ref", "identity", "image_anchor", "court_xy_m", "velocity_image_px_s", "velocity_court_m_s", "pose", "orientation", "attention_cone", "pressure", "possession", "freshness", "provenance"],
+      "properties": {
+        "track_ref": {"$ref": "#/$defs/EntityRef"},
+        "identity": {"$ref": "#/$defs/PlayerIdentity"},
+        "image_anchor": {"$ref": "#/$defs/ImagePoint2"},
+        "court_xy_m": {"$ref": "#/$defs/CourtPoint2"},
+        "velocity_image_px_s": {"$ref": "#/$defs/ImagePoint2"},
+        "velocity_court_m_s": {"$ref": "#/$defs/CourtPoint2"},
+        "pose": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/Point2"}
+        },
+        "orientation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["image_heading_deg", "court_heading_deg", "confidence", "provenance"],
+          "properties": {
+            "image_heading_deg": {"$ref": "#/$defs/NumberMeasurement"},
+            "court_heading_deg": {"$ref": "#/$defs/NumberMeasurement"},
+            "confidence": {"$ref": "#/$defs/Confidence"},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "attention_cone": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "center_deg_image", "center_deg_court", "orientation_uncertainty_deg", "half_angles_deg", "confidence", "provenance"],
+          "properties": {
+            "status": {"type": "string", "enum": ["probabilistic", "unknown"]},
+            "center_deg_image": {"$ref": "#/$defs/NumberMeasurement"},
+            "center_deg_court": {"$ref": "#/$defs/NumberMeasurement"},
+            "orientation_uncertainty_deg": {"$ref": "#/$defs/NumberMeasurement"},
+            "half_angles_deg": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["high", "medium", "peripheral"],
+              "properties": {
+                "high": {"type": "number", "minimum": 0, "maximum": 180},
+                "medium": {"type": "number", "minimum": 0, "maximum": 180},
+                "peripheral": {"type": "number", "minimum": 0, "maximum": 180}
+              }
+            },
+            "confidence": {"$ref": "#/$defs/Confidence"},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "pressure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nearest_defender", "distance_m", "score", "provenance"],
+          "properties": {
+            "nearest_defender": {"anyOf": [{"$ref": "#/$defs/EntityRef"}, {"type": "null"}]},
+            "distance_m": {"$ref": "#/$defs/NumberMeasurement"},
+            "score": {"$ref": "#/$defs/NumberMeasurement"},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "possession": {"$ref": "#/$defs/BoolMeasurement"},
+        "freshness": {"$ref": "#/$defs/Freshness"},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "Metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric_name", "raw_value", "raw_unit", "normalized_value", "normalized_unit", "method", "space", "granularity", "scope", "event_id", "official_event_id", "player_ref", "join_status", "join_candidates", "confidence", "provenance", "missing_reason"],
+      "properties": {
+        "metric_name": {
+          "type": "string",
+          "enum": ["official_xfg_probability", "xfg_proxy", "official_gravity", "gravity_proxy", "leverage", "pressure", "decision_value", "creation_value"]
+        },
+        "raw_value": {"type": ["number", "null"]},
+        "raw_unit": {"type": ["string", "null"], "enum": ["probability", "points", "gravity_index", "pressure_score", "count", "m", "s", "unknown", null]},
+        "normalized_value": {"type": ["number", "null"]},
+        "normalized_unit": {"type": ["string", "null"], "enum": ["probability", "points", "gravity_index", "gravity_index_0_1", "pressure_score_normalized", "count", "m", "s", "unknown", null]},
+        "method": {"type": ["string", "null"]},
+        "space": {"type": ["string", "null"], "enum": ["shot_quality_probability", "player_gravity", "defensive_pressure_score", "decision_value_points", "creation_value_points", null]},
+        "granularity": {"type": "string", "enum": ["shot", "event", "possession", "state", "player", "team", "game", "sequence"]},
+        "scope": {"type": ["string", "null"], "enum": ["state", "event", "player", "team", "sequence", null]},
+        "event_id": {"type": ["string", "null"]},
+        "official_event_id": {"type": ["string", "null"]},
+        "player_ref": {"anyOf": [{"$ref": "#/$defs/EntityRef"}, {"type": "null"}]},
+        "join_status": {"type": "string", "enum": ["matched", "unmatched", "ambiguous", "not_applicable"]},
+        "join_candidates": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {"if": {"properties": {"metric_name": {"enum": ["official_xfg_probability", "xfg_proxy"]}}}, "then": {"properties": {"raw_unit": {"const": "probability"}, "normalized_unit": {"const": "probability"}, "space": {"const": "shot_quality_probability"}}}},
+        {"if": {"properties": {"metric_name": {"enum": ["official_gravity", "gravity_proxy"]}}}, "then": {"properties": {"raw_unit": {"const": "gravity_index"}, "space": {"const": "player_gravity"}, "method": {"type": "string"}}}},
+        {"if": {"properties": {"normalized_unit": {"const": "gravity_index_0_1"}}}, "then": {"properties": {"method": {"type": "string", "minLength": 1}}}},
+        {"if": {"properties": {"metric_name": {"const": "pressure"}}}, "then": {"properties": {"raw_unit": {"const": "pressure_score"}, "normalized_unit": {"const": "pressure_score_normalized"}, "space": {"const": "defensive_pressure_score"}}}},
+        {"if": {"properties": {"metric_name": {"enum": ["leverage", "decision_value"]}}}, "then": {"properties": {"raw_unit": {"const": "points"}, "normalized_unit": {"const": "points"}, "space": {"const": "decision_value_points"}}}},
+        {"if": {"properties": {"metric_name": {"const": "creation_value"}}}, "then": {"properties": {"raw_unit": {"const": "points"}, "normalized_unit": {"const": "points"}, "space": {"const": "creation_value_points"}}}}
+      ]
+    },
+    "Event": {
+      "type": "object",
+      "additionalProperties": false,
+        "required": ["event_id", "seg_id", "type", "interval_s", "actors", "availability", "confidence", "provenance"],
+      "properties": {
+        "event_id": {"type": "string"},
+        "seg_id": {"type": "integer", "minimum": 0},
+        "type": {"type": "string"},
+        "interval_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "actors": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+        "availability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visible_at_state", "label_status"],
+          "properties": {
+            "visible_at_state": {"type": "boolean"},
+            "label_status": {"type": "string", "enum": ["observed", "ongoing", "future_withheld", "offline_label"]}
+          }
+        },
+        "confidence": {"$ref": "#/$defs/Confidence"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "missing_actor_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+      }
+    },
+    "WorldState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "run_id", "video_id", "time", "camera", "game", "ball", "players", "non_player_entities", "space", "official_stats", "events", "provenance"],
+      "properties": {
+        "kind": {"const": "WorldState"},
+        "schema_version": {"const": "2.0.0"},
+        "run_id": {"type": "string"},
+        "video_id": {"type": "string"},
+        "time": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["timebase", "source_t_s", "source_frame_index", "seg_id", "fps_source"],
+          "properties": {
+            "timebase": {"const": "source_video_seconds"},
+            "source_t_s": {"type": "number", "minimum": 0},
+            "source_frame_index": {"type": "integer", "minimum": 0},
+            "seg_id": {"type": "integer", "minimum": 0},
+            "fps_source": {"type": ["number", "null"], "exclusiveMinimum": 0}
+          }
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shot_type", "image_size_px", "calibration"],
+          "properties": {
+            "shot_type": {"type": "string"},
+            "image_size_px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+            "calibration": {"$ref": "#/$defs/Calibration"}
+          }
+        },
+        "game": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["game_id", "game_date", "season", "home_team", "away_team", "quarter", "game_clock_s", "shot_clock_s", "score_home", "score_away", "confidence", "provenance", "identity_missing_reason"],
+          "properties": {
+            "game_id": {"type": ["string", "null"]},
+            "game_date": {"type": ["string", "null"], "format": "date"},
+            "season": {"type": ["string", "null"]},
+            "home_team": {"type": ["string", "null"]},
+            "away_team": {"type": ["string", "null"]},
+            "quarter": {"type": ["integer", "null"], "minimum": 1},
+            "game_clock_s": {"$ref": "#/$defs/NumberMeasurement"},
+            "shot_clock_s": {"$ref": "#/$defs/NumberMeasurement"},
+            "score_home": {"type": ["integer", "null"], "minimum": 0},
+            "score_away": {"type": ["integer", "null"], "minimum": 0},
+            "confidence": {"$ref": "#/$defs/Confidence"},
+            "provenance": {"$ref": "#/$defs/Provenance"},
+            "identity_missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+          }
+        },
+        "ball": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["image_xy", "ground_xy_m", "projected_xy_m", "z_state", "z_est_m", "possessor", "visibility", "provenance"],
+          "properties": {
+            "image_xy": {"$ref": "#/$defs/ImagePoint2"},
+            "ground_xy_m": {"$ref": "#/$defs/CourtPoint2"},
+            "projected_xy_m": {"$ref": "#/$defs/CourtPoint2"},
+            "z_state": {"type": "string", "enum": ["unknown", "proxy", "observed"]},
+            "z_est_m": {"type": ["number", "null"]},
+            "possessor": {"anyOf": [{"$ref": "#/$defs/EntityRef"}, {"type": "null"}]},
+            "visibility": {"type": "string", "enum": ["visible", "occluded", "outside_view", "not_detected"]},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          },
+          "allOf": [
+            {"if": {"properties": {"z_state": {"const": "unknown"}}}, "then": {"properties": {"z_est_m": {"type": "null"}}}}
+          ]
+        },
+        "players": {"type": "array", "items": {"$ref": "#/$defs/PlayerState"}},
+        "non_player_entities": {"type": "array", "items": {"$ref": "#/$defs/NonPlayerEntityState"}},
+        "space": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "unit", "space", "confidence", "provenance", "missing_reason"],
+          "properties": {
+            "field": {
+              "anyOf": [
+                {"type": "null"},
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["length_m", "width_m", "origin", "axis_direction"],
+                  "properties": {
+                    "length_m": {"const": 28.6512},
+                    "width_m": {"const": 15.24},
+                    "origin": {"const": "left_baseline_corner"},
+                    "axis_direction": {"const": "x_right_y_toward_opposite_baseline"}
+                  }
+                }
+              ]
+            },
+            "unit": {"const": "m"},
+            "space": {"const": "court_m_fullcourt"},
+            "confidence": {"$ref": "#/$defs/Confidence"},
+            "provenance": {"$ref": "#/$defs/Provenance"},
+            "missing_reason": {"anyOf": [{"$ref": "#/$defs/MissingReason"}, {"type": "null"}]}
+          }
+        },
+        "official_stats": {"type": "array", "items": {"$ref": "#/$defs/Metric"}},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/Event"}},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "DerivedEnvelope": {
+      "type": "object",
+      "required": ["kind", "schema_version", "world_state_schema_version", "run_id", "state_ref", "provenance"],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "world_state_schema_version": {"const": "2.0.0"},
+        "run_id": {"type": "string"},
+        "state_ref": {"$ref": "#/$defs/StateRef"},
+        "event_ids": {"type": "array", "items": {"type": "string"}},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "DerivedWorldState": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/DerivedEnvelope"},
+        {
+          "type": "object",
+          "required": ["kind", "features"],
+          "properties": {
+            "kind": {"const": "DerivedWorldState"},
+            "features": {"type": "object"},
+            "metrics": {"type": "array", "items": {"$ref": "#/$defs/Metric"}}
+          }
+        }
+      ]
+    },
+    "SpatialTemporalGraph": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/DerivedEnvelope"},
+        {
+          "type": "object",
+          "required": ["kind", "nodes", "edges"],
+          "properties": {
+            "kind": {"const": "SpatialTemporalGraph"},
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["node_id", "node_type", "entity_ref"],
+                "properties": {
+                  "node_id": {"type": "string"},
+                  "node_type": {"type": "string", "enum": ["player", "ball", "basket", "unknown"]},
+                  "entity_ref": {"anyOf": [{"$ref": "#/$defs/EntityRef"}, {"type": "null"}]}
+                }
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["from", "to", "features", "provenance"],
+                "properties": {
+                  "from": {"type": "string"},
+                  "to": {"type": "string"},
+                  "features": {"type": "object"},
+                  "provenance": {"$ref": "#/$defs/Provenance"}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PlayerObservation": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/DerivedEnvelope"},
+        {
+          "type": "object",
+          "required": ["kind", "subject_type", "subject_ref", "visibility_policy", "as_of", "max_source", "self", "visible_teammates", "visible_opponents", "observation_mask", "field", "available_at", "allowlisted_priors", "local_context"],
+          "properties": {
+            "kind": {"const": "PlayerObservation"},
+            "subject_type": {"const": "player"},
+            "subject_ref": {"$ref": "#/$defs/EntityRef"},
+            "visibility_policy": {"const": "no_future_frames_v1"},
+            "as_of": {"$ref": "#/$defs/StateRef"},
+            "max_source": {"$ref": "#/$defs/StateRef"},
+            "self": {"type": "object"},
+            "visible_teammates": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+            "visible_opponents": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+            "observation_mask": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "allowed_entity_refs", "masked_entity_refs", "memory_state_refs", "recomputed_from_mask"],
+              "properties": {
+                "mode": {"const": "actor_masked"},
+                "allowed_entity_refs": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+                "masked_entity_refs": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+                "memory_state_refs": {"type": "array", "items": {"$ref": "#/$defs/StateRef"}},
+                "recomputed_from_mask": {"const": true}
+              }
+            },
+            "field": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["availability", "space", "source_refs"],
+              "properties": {
+                "availability": {"type": "string", "enum": ["available", "partial", "unknown"]},
+                "space": {"const": "court_m_fullcourt"},
+                "source_refs": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "available_at": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_t_s", "state_ref"],
+              "properties": {
+                "source_t_s": {"type": "number", "minimum": 0},
+                "state_ref": {"$ref": "#/$defs/StateRef"}
+              }
+            },
+            "allowlisted_priors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "source_ref"],
+                "properties": {"name": {"type": "string"}, "source_ref": {"type": "string"}}
+              }
+            },
+            "local_context": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scope", "features"],
+              "properties": {
+                "scope": {"const": "local_only"},
+                "radius_m": {"type": ["number", "null"], "minimum": 0},
+                "features": {"type": "object"},
+                "source_entity_refs": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+                "no_global_graph": {"const": true}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PolicyResult": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/DerivedEnvelope"},
+        {
+          "type": "object",
+          "required": ["kind", "subject_ref", "policy_objective", "action_distribution", "fallback", "actual_action", "provenance"],
+          "properties": {
+            "kind": {"const": "PolicyResult"},
+            "subject_ref": {"$ref": "#/$defs/EntityRef"},
+            "policy_objective": {"type": "string", "enum": ["behavior_likelihood", "expert_recommendation"]},
+            "action_distribution": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["action", "relative_score", "calibrated_probability", "probability_status"],
+                "properties": {
+                  "action": {"type": "string"},
+                  "relative_score": {"type": ["number", "null"]},
+                  "calibrated_probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                  "probability_status": {"type": "string", "enum": ["calibrated", "uncalibrated", "unavailable"]}
+                }
+              }
+            },
+            "fallback": {"type": "string", "enum": ["rule", "learned", "jev", "none"]},
+            "actual_action": {"type": ["string", "null"]},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          },
+          "allOf": [
+            {
+              "if": {"properties": {"policy_objective": {"const": "behavior_likelihood"}}},
+              "then": {"properties": {"action_distribution": {"items": {"properties": {"probability_status": {"const": "calibrated"}}}}}}
+            },
+            {
+              "if": {"properties": {"policy_objective": {"const": "expert_recommendation"}}},
+              "then": {"properties": {"action_distribution": {"items": {"properties": {"probability_status": {"enum": ["uncalibrated", "unavailable"]}}}}}}
+            }
+          ]
+        }
+      ]
+    },
+    "CounterfactualResult": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/DerivedEnvelope"},
+        {
+          "type": "object",
+          "required": ["kind", "horizon_s", "actual", "alternatives", "simulator"],
+          "properties": {
+            "kind": {"const": "CounterfactualResult"},
+            "horizon_s": {"type": "number", "minimum": 0, "maximum": 5},
+            "simulator": {"type": "string"},
+            "actual": {"type": "object"},
+            "alternatives": {"type": "array", "items": {"type": "object"}},
+            "decision_value": {"$ref": "#/$defs/NumberMeasurement"}
+          }
+        }
+      ]
+    },
+    "AttributionResult": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/DerivedEnvelope"},
+        {
+          "type": "object",
+          "required": ["kind", "contributions", "sum_value", "coverage", "unallocated_residual", "provenance"],
+          "properties": {
+            "kind": {"const": "AttributionResult"},
+            "contributions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                  "required": ["subject_ref", "value", "unit", "components", "confidence", "provenance"],
+                "properties": {
+                  "subject_ref": {"$ref": "#/$defs/EntityRef"},
+                  "value": {"type": "number"},
+                    "unit": {"type": "string", "enum": ["points", "probability", "ratio", "unknown"]},
+                    "components": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["value", "unit", "method", "evidence_refs"],
+                        "properties": {
+                          "value": {"type": ["number", "null"]},
+                          "unit": {"type": "string", "enum": ["points", "probability", "ratio", "meters", "unknown"]},
+                          "method": {"type": "string"},
+                          "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+                        }
+                      }
+                    },
+                  "confidence": {"$ref": "#/$defs/Confidence"},
+                  "provenance": {"$ref": "#/$defs/Provenance"}
+                }
+              }
+            },
+            "sum_value": {"type": "number"},
+            "coverage": {"$ref": "#/$defs/NumberMeasurement"},
+            "unallocated_residual": {"$ref": "#/$defs/NumberMeasurement"},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        }
+      ]
+    },
+    "TeacherEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "world_state_schema_version", "run_id", "event_id", "state_refs", "clip_interval_s", "candidate", "review", "provenance"],
+      "properties": {
+        "kind": {"const": "TeacherEvent"},
+        "schema_version": {"const": "1.0.0"},
+        "world_state_schema_version": {"const": "2.0.0"},
+        "run_id": {"type": "string"},
+        "event_id": {"type": "string"},
+        "state_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/StateRef"}},
+        "clip_interval_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+          "candidate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tactic", "critical_player", "actual_action", "expert_preferred_actions", "alternatives", "why", "creators", "mistake", "counterfactual", "label_target", "evidence_refs"],
+            "properties": {
+              "tactic": {"type": "string"},
+              "critical_player": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+              "actual_action": {"type": "string"},
+              "expert_preferred_actions": {"type": "array", "items": {"type": "string"}},
+              "alternatives": {"type": "array", "items": {"type": "object"}},
+              "why": {"type": "string"},
+              "creators": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["space_creator", "gravity_creator"],
+                "properties": {
+                  "space_creator": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}},
+                  "gravity_creator": {"type": "array", "items": {"$ref": "#/$defs/EntityRef"}}
+                }
+              },
+              "mistake": {"type": "string"},
+              "counterfactual": {"type": "string"},
+              "label_target": {"type": "string", "enum": ["behavior_action", "expert_preference", "outcome"]},
+              "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+            }
+          },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+            "required": ["status", "editor", "decision", "checked_fields", "notes"],
+            "properties": {
+              "status": {"type": "string", "enum": ["unreviewed", "accepted", "corrected", "rejected"]},
+              "editor": {"type": ["string", "null"]},
+              "decision": {"type": "string", "enum": ["accept", "correct", "reject", "pending"]},
+              "checked_fields": {"type": "array", "items": {"type": "string"}},
+              "notes": {"type": "string"}
+            }
+        },
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "CommentaryPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "world_state_schema_version", "run_id", "event_id", "occurrence_id", "timeline_segment_ref", "claims", "source_time_s", "output_range_s", "text", "fact_check", "provenance"],
+      "properties": {
+        "kind": {"const": "CommentaryPlan"},
+        "schema_version": {"const": "1.0.0"},
+        "world_state_schema_version": {"const": "2.0.0"},
+        "run_id": {"type": "string"},
+        "event_id": {"type": "string"},
+        "occurrence_id": {"type": "string"},
+        "timeline_segment_ref": {"type": "string"},
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "evidence_refs"],
+            "properties": {"text": {"type": "string"}, "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}}
+          }
+        },
+        "source_time_s": {"type": "number", "minimum": 0},
+        "output_range_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "text": {"type": "string"},
+        "fact_check": {"type": "string", "enum": ["passed", "failed_and_rewritten", "unverified"]},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "OverlayPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "world_state_schema_version", "run_id", "occurrence_id", "timeline_segment_ref", "state_refs", "source_time_s", "output_range_s", "primitives", "provenance"],
+      "properties": {
+        "kind": {"const": "OverlayPlan"},
+        "schema_version": {"const": "1.0.0"},
+        "world_state_schema_version": {"const": "2.0.0"},
+        "run_id": {"type": "string"},
+        "occurrence_id": {"type": "string"},
+        "timeline_segment_ref": {"type": "string"},
+        "state_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/StateRef"}},
+        "source_time_s": {"type": "number", "minimum": 0},
+        "output_range_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "primitives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["primitive_id", "type", "coordinate_space", "target_ref", "geometry", "evidence_refs"],
+            "properties": {
+              "primitive_id": {"type": "string"},
+              "type": {"type": "string", "enum": ["ring", "arrow", "cone", "heatmap", "label", "freeze"]},
+              "coordinate_space": {"type": "string", "enum": ["image_px_top_left_y_down", "court_m_fullcourt"]},
+              "target_ref": {"anyOf": [{"$ref": "#/$defs/EntityRef"}, {"type": "null"}]},
+              "geometry": {"type": "object"},
+              "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+            }
+          }
+        },
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "TimelineSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segment_id", "type", "source_range_s", "output_range_s", "occurrence_id", "rate", "anchor_frame_ref"],
+      "properties": {
+        "segment_id": {"type": "string"},
+        "type": {"type": "string", "enum": ["normal", "slow", "freeze", "replay"]},
+        "source_range_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "output_range_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "occurrence_id": {"type": "string"},
+        "rate": {"type": "number", "minimum": 0},
+        "anchor_frame_ref": {"anyOf": [{"$ref": "#/$defs/StateRef"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "freeze"}}},
+          "then": {"properties": {"anchor_frame_ref": {"$ref": "#/$defs/StateRef"}}}
+        }
+      ]
+    },
+    "RunManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "run_id", "video", "badge", "online_first_pass", "timebase", "time_mapping", "timeline_segments", "coordinate_systems", "schema_versions", "components", "artifacts", "quality"],
+      "properties": {
+        "kind": {"const": "RunManifest"},
+        "schema_version": {"const": "1.0.0"},
+        "run_id": {"type": "string"},
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["video_id", "sha256", "fps", "duration_s"],
+          "properties": {
+            "video_id": {"type": "string"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+            "fps": {"type": "number", "exclusiveMinimum": 0},
+            "duration_s": {"type": "number", "minimum": 0}
+          }
+        },
+        "badge": {"type": "string", "enum": ["REHEARSAL", "FINAL_ACCEPTANCE"]},
+        "online_first_pass": {"type": "boolean"},
+        "timebase": {"const": "source_video_seconds"},
+        "time_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_timebase", "output_timebase", "global_order", "mapping_policy"],
+          "properties": {
+            "source_timebase": {"const": "source_video_seconds"},
+            "output_timebase": {"const": "presentation_seconds"},
+            "global_order": {"const": "not_guaranteed"},
+            "mapping_policy": {"const": "occurrence_id"}
+          }
+        },
+        "timeline_segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/TimelineSegment"}},
+        "coordinate_systems": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["image", "court"],
+          "properties": {
+            "image": {"const": "image_px_top_left_y_down"},
+            "court": {"const": "court_m_fullcourt:left_baseline_corner"}
+          }
+        },
+        "schema_versions": {"type": "object", "required": ["WorldState"], "properties": {"WorldState": {"const": "2.0.0"}}, "additionalProperties": {"$ref": "#/$defs/Version"}},
+        "components": {"type": "object", "additionalProperties": {"type": "string"}},
+        "artifacts": {"type": "object", "additionalProperties": {"type": "string"}},
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frames_processed", "players_per_frame_mean", "stale_policy", "failure_reasons"],
+          "properties": {
+            "frames_processed": {"type": "integer", "minimum": 0},
+            "players_per_frame_mean": {"type": "number", "minimum": 0},
+            "stale_policy": {"const": "exclude_from_downstream"},
+            "failure_reasons": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}
