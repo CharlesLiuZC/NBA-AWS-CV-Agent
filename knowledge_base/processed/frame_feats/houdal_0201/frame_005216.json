@@ -1,0 +1,43 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005216.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "9:21",
+    "shot_clock": "unknown",
+    "score": "HOU 65-56 DAL",
+    "source": "vlm_read",
+    "note": "底部技术条清晰: HOU 65 / 9:21 / 56 DAL, 附TOL 5/FLS 2/CC 0(HOU) 与 TOL 5/FLS 0/CC 1(DAL); 左上角 Replay Center 水印,画面为挑战回放素材(动态模糊)"
+  },
+  "possession": "unknown(回放画面,当前为死球审核)",
+  "formation": "unknown(动态模糊,无法读取整体落位)",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "paint", "action": "退防", "pressure": "open", "visible": true, "desc": "白色H-Town球衣高个球员,画面左侧前景回防走动,号码被运动模糊遮挡不可读"},
+    {"id": "out_2", "team": "HOU", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true, "desc": "白色球衣,胸前红色号码似'1',疑似HOU #1阿门·汤普森,但因模糊不确认"},
+    {"id": "out_3", "team": "HOU", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true, "desc": "白色球衣居中,号码模糊似'3'或'30',无法确认( roster含#30卡佩拉),不编造"},
+    {"id": "out_4", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true, "desc": "深蓝球衣右侧球员双臂上举(护框/干扰姿态),号码不可读"},
+    {"id": "out_5", "team": "DAL", "zone": "left_corner", "action": "unknown", "pressure": "open", "visible": true, "desc": "画面最左缘深蓝球衣球员局部入画,号码不可读"}
+  ],
+  "ball": {"state": "live(回放中)", "location": "空中偏右上,斗屏下方,疑似一次出手后球在飞行", "holder": "unknown"},
+  "features": {
+    "F2_qual": "medium_hint:回放显示一次篮筐附近的出手(球在空中飞行,防守者双臂上举),属有干扰的近框投篮,难度中-高,具体出手者不可辨",
+    "F3_hint": "unknown:回放片段过短且模糊,无法读取无球侧引力分布",
+    "F4_qual": "high_context:此回放即独行侠教练挑战所审核的进球/判罚(左上Replay Center水印+CC=1),其结果直接决定约2-4分得失,关键度高"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_4(DAL护框者)", "out_1(HOU回防)"],
+    "space_creator": "unknown",
+    "gravity_creator": "unknown",
+    "actual_action": "Replay Center回放挑战所涉进攻回合:一次近框出手球已离手飞行,DAL内线球员双臂上举做护框/干扰动作,HOU球员回防落位",
+    "alternatives": [
+      {"option": "回放审核的是HOU进球是否有效(干扰球/犯规争议)", "probability": 0.45},
+      {"option": "回放审核的是DAL犯规性质(投篮犯规vs非投篮犯规)", "probability": 0.35},
+      {"option": "回放审核的是出界球权归属", "probability": 0.2}
+    ],
+    "why": "球在空中且内线有防守干扰动作,指向出手后判罚争议;分差处于9分,挑战针对回合价值高",
+    "counterfactual": "若判罚对HOU有利维持,火箭可将分差拉开至两位数;若改判DAL,独行侠在9:21拿到球权开启追分潮,本节势头将反转"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}
