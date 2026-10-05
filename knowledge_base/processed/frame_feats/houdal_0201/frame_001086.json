@@ -1,0 +1,59 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_001086.jpg",
+  "t": "1086",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "6:30",
+    "shot_clock": "22",
+    "score": "HOU 11-8 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_1（左翼运球推进者，深蓝球衣红鞋，号码不可见）",
+    "side": "left_wing"
+  },
+  "formation": {
+    "offense": "转换推进（持球人已过半场，队友跟进落位）",
+    "defense": "退防落位中（防线移动中未定型）"
+  },
+  "players": [
+    {"id": "out_1", "team": "DAL", "zone": "left_wing", "action": "推进", "pressure": "open", "visible": true},
+    {"id": "HOU_17", "team": "HOU", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "HOU_1", "team": "HOU", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_2", "team": "HOU", "zone": "paint", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "DAL", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "HOU", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "HOU", "zone": "right_corner", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_6", "team": "HOU", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true}
+  ],
+  "ball": {"zone": "left_wing", "with_player": "out_1"},
+  "features": {
+    "F2_qual": {
+      "space_hint": "持球人左翼推进，前方大范围开阔地，HOU 防线在移动中，禁区保护者回位未稳",
+      "gravity_hint": "持球人提速即吸引收缩，弱侧跟进队友可获接应空间",
+      "contest": "无出手"
+    },
+    "F3_hint": {"phase": "transition", "transition": "yes"},
+    "F4_qual": {"shot_quality_guess": "unknown"}
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1", "HOU_17"],
+    "space_creator": [],
+    "gravity_creator": ["out_1"],
+    "actual_action": "DAL 持球人左翼运球推进过半场，HOU 快速退防：伊森中圈回位、蓝鞋球员（疑似阿门）落弧顶通道、中锋退守禁区，防线在移动中尚未定型；本帧记分牌（6:30/22）与上一标注帧完全一致，疑似两帧间死球停表或刚发球恢复。",
+    "alternatives": [
+      {"option": "DAL 早期攻击未稳防线（突破/急停跳投）", "probability": 0.5},
+      {"option": "HOU 上抢延误逼持球人停球", "probability": 0.3},
+      {"option": "DAL 等主力落位再打阵地", "probability": 0.2}
+    ],
+    "why": "转换中防守阵型未定，持球人提速收益最大。",
+    "counterfactual": "若伊森上抢延误持球人，弱侧将短暂形成 4 打 3 空档。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000036.jpg",
+  "t": "36",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "11:45",
+    "shot_clock": "9",
+    "score": "HOU 0-0 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "unknown",
+    "side": "frontcourt"
+  },
+  "formation": {
+    "offense": "transition/early_offense(1人篮下终结,低位跟进,其余拉开)",
+    "defense": "退防落位未稳(独行侠回位中)"
+  },
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "paint", "action": "投篮", "pressure": "open", "visible": true, "note": "白色球衣深肤色红鞋,篮下刚出手,球在空中飞向篮筐;号码不可见,疑似阿门#1/伊森#17"},
+    {"id": "HOU_28", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "tight", "visible": true, "note": "白色28号申京,左侧低位背对篮筐卡住身后防守人,准备冲抢篮板"},
+    {"id": "HOU_7", "team": "HOU", "zone": "left_corner", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色7号(杜兰特KD),左侧底线附近跟进落位"},
+    {"id": "DAL_32", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "深蓝32号弗拉格(金发),罚球线延长区回防观察球路"},
+    {"id": "DAL_25", "team": "DAL", "zone": "paint", "action": "卡位", "pressure": "tight", "visible": true, "note": "深蓝25号(疑似P.J.华盛顿),篮下与申京缠斗抢位"},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_low", "action": "退防", "pressure": "open", "visible": true, "note": "深蓝球衣13号(号码表无此号),禁区中路回防"},
+    {"id": "out_3", "team": "HOU", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true, "note": "白色球衣蓝鞋,右侧弧顶回防,疑似阿门·汤普森#1"},
+    {"id": "out_4", "team": "DAL", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "深蓝球衣,号码不可见,右侧回防中"},
+    {"id": "out_5", "team": "HOU", "zone": "right_corner", "action": "退防", "pressure": "open", "visible": true, "note": "白色球衣,号码不可见,画面最右侧落位"}
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "in_air(出手后球在篮筐上方飞行)"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "篮下终结点完全开阔,独行侠退防未落位;申京在低位获得身位优势",
+      "gravity_hint": "申京#28低位卡位吸住华盛顿#25,油漆区被压缩",
+      "contest": "open"
+    },
+    "F3_hint": {
+      "phase": "early_offense",
+      "transition": "yes"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "rim_attempt"
+    }
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1", "HOU_28", "DAL_32"],
+    "space_creator": ["HOU_7"],
+    "gravity_creator": ["HOU_28"],
+    "actual_action": "开局首攻:火箭白队由守转攻推进,一名白队球员突至篮下完成上篮/扣篮出手,球刚离手飞向篮筐;申京#28在左侧低位背身卡住华盛顿#25准备冲抢,杜兰特#7从左侧底线跟进;独行侠弗拉格#32退至罚球线观察,整体退防未落位。",
+    "alternatives": [
+      {"option": "fast_break(转换快攻直接攻框)", "probability": 0.55},
+      {"option": "DAL possession(若为独行侠攻框出手,火箭处于退防状态)", "probability": 0.3},
+      {"option": "early_offense半场早攻(Sengun低位策应后的第一传机会)", "probability": 0.15}
+    ],
+    "why": "0-0开局段,双方阵型未稳,转换中攻框是性价比最高的第一机会;申京提前落低位是火箭转换的标准跟进点,形成二次进攻保险。",
+    "counterfactual": "若out_1不直接攻框而等申京落位打低位策应,独行侠退防落位后篮下空间将消失,只能转入阵地战读防守。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

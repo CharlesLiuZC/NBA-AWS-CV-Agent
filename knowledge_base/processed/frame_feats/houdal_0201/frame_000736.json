@@ -1,0 +1,65 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000736.jpg",
+  "t": "736",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "8:15",
+    "shot_clock": "24",
+    "score": "HOU 4-6 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "HOU_17",
+    "side": "right_wing"
+  },
+  "formation": {
+    "offense": "transition(转换推进展开)",
+    "defense": "retreat(独行侠回防落位中)"
+  },
+  "players": [
+    {"id": "HOU_17", "team": "HOU", "zone": "right_wing", "action": "推进", "pressure": "open", "visible": true, "note": "伊森右侧持球(双手持球胸前), 转换起步"},
+    {"id": "HOU_1", "team": "HOU", "zone": "elbow_high", "action": "无球跑动", "pressure": "open", "visible": true, "note": "阿门(1号)禁区弧附近中路跟进"},
+    {"id": "out_HOU_big_mid", "team": "HOU", "zone": "elbow_high", "action": "无球跑动", "pressure": "open", "visible": true, "note": "中部白衣大个走位, 号码不清"},
+    {"id": "DAL_32", "team": "DAL", "zone": "left_wing", "action": "退防", "pressure": "tight", "visible": true, "note": "弗拉格左上回防, 身旁白衣贴防者"},
+    {"id": "out_HOU_wing", "team": "HOU", "zone": "left_wing", "action": "退防", "pressure": "tight", "visible": true, "note": "贴着弗拉格的白衣球员, 号码不清"},
+    {"id": "out_DAL_retreat", "team": "DAL", "zone": "paint", "action": "退防", "pressure": "open", "visible": true, "note": "中部深色球员回位, 号码不清"}
+  ],
+  "ball": {
+    "zone": "right_wing",
+    "with_player": "HOU_17"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "转换初期全场开阔, DAL防线未成型",
+      "gravity_hint": "unknown(推进刚起步)",
+      "contest": "open"
+    },
+    "F3_hint": {
+      "phase": "transition",
+      "transition": "HOU_after_made_basket(对方中投命中4-6后火箭快发)"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown(未出手)"
+    }
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU_17", "HOU_1"],
+    "space_creator": [],
+    "gravity_creator": ["HOU_17"],
+    "actual_action": "DAL中投命中(4-4变4-6)后火箭立即快发: 伊森右路持球起步, 阿门中路跟进, 独行侠弗拉格等回防落位未稳",
+    "alternatives": [
+      {"option": "伊森持球推转换", "probability": 0.5},
+      {"option": "交后卫(范弗里特)压节奏组织", "probability": 0.3},
+      {"option": "慢发落阵地打申京策应", "probability": 0.2}
+    ],
+    "why": "对方进球后的5-8秒是转换黄金窗, 抢发冲击未站稳的退防阵是火箭提速标签",
+    "counterfactual": "若火箭选择落阵地, 将面对DAL已成型的退防阵, 只能交给KD/申京高位单打, 每回合成本显著上升"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

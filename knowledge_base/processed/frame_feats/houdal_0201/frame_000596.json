@@ -1,0 +1,66 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000596.jpg",
+  "t": "596",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "8:33",
+    "shot_clock": "24",
+    "score": "HOU 4-4 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_DAL_1",
+    "side": "paint"
+  },
+  "formation": {
+    "offense": "unknown(强侧低位落位)",
+    "defense": "收缩协防(火箭双人收禁区)"
+  },
+  "players": [
+    {"id": "out_DAL_1", "team": "DAL", "zone": "paint", "action": "持球单打", "pressure": "tight", "visible": true, "note": "禁区顶部深色1号接球/持球, 被伊森贴上"},
+    {"id": "HOU_17", "team": "HOU", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true, "note": "伊森绕前施压低位接球点"},
+    {"id": "HOU_28", "team": "HOU", "zone": "elbow_low", "action": "卡位", "pressure": "tight", "visible": true, "note": "申京(28清晰)镇右侧低位肘, 随时缩护"},
+    {"id": "out_HOU_runner", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "右侧白衣跑向底角补位, 号码不清"},
+    {"id": "DAL_32", "team": "DAL", "zone": "left_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "弗拉格左下弯腰观察, 埋伏弱侧"},
+    {"id": "out_DAL_2", "team": "DAL", "zone": "left_wing", "action": "外弹", "pressure": "open", "visible": true, "note": "左上深色2号站定外线"},
+    {"id": "out_DAL_8", "team": "DAL", "zone": "paint", "action": "无球跑动", "pressure": "open", "visible": true, "note": "中下深色8号背身观察"}
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "out_DAL_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "禁区拥挤强侧过载, 左侧弱侧开阔(弗拉格埋伏)",
+      "gravity_hint": "低位接球点吸引火箭双人收缩",
+      "contest": "tight(低位贴身)"
+    },
+    "F3_hint": {
+      "phase": "half_court_offense",
+      "transition": "none(刚上新回合, 24秒满表)"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown(未出手)"
+    }
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_DAL_1", "HOU_17", "HOU_28"],
+    "space_creator": ["DAL_32"],
+    "gravity_creator": ["out_DAL_1"],
+    "actual_action": "独行侠阵地战起手: 腰位/低位接球吸引火箭伊森绕前+申京缩护, 弗拉格弱侧左翼埋伏等待收缩后的转移球",
+    "alternatives": [
+      {"option": "腰位单打强起", "probability": 0.4},
+      {"option": "转移弱侧弗拉格三分", "probability": 0.35},
+      {"option": "提上与中锋挡拆重启", "probability": 0.25}
+    ],
+    "why": "低位触球是引力起手式: 强侧堆人制造弱侧4打3的转移机会",
+    "counterfactual": "若火箭不收缩, 低位单吃; 若收缩过度, 弱侧弗拉格将获空位三分, 得失全看轮转速度"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000316.jpg",
+  "t": "316",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "unknown",
+    "shot_clock": "unknown",
+    "score": "unknown",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "out_1（白色球衣瘦高持球人，背对镜头，疑似杜兰特#7）",
+    "side": "top"
+  },
+  "formation": {
+    "offense": "顶部持球单打站位（画面仅见强侧，弱侧在画外）",
+    "defense": "人盯人：弗拉格对位贴防持球人，右翼一名协防/对位者"
+  },
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "top",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色球衣、瘦高体型、双手持球于胸上，背号不可见，疑似杜兰特"
+    },
+    {
+      "id": "DAL_32",
+      "team": "DAL",
+      "zone": "top",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "MAVS 32 号弗拉格，正面对球、重心压低贴防持球人"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣、左臂白色护臂，位于持球人右侧协防位，弱侧无球防守"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "left_corner",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣红鞋，底线左角附近落位拉开空间"
+    }
+  ],
+  "ball": {
+    "zone": "top",
+    "with_player": "out_1（疑似杜兰特）"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "强侧顶部一对一，左底角有接应点拉开，弱侧空间信息在画外",
+      "gravity_hint": "持球人为进攻发起点，弗拉格贴防说明防守端不敢放投",
+      "contest": "无投篮发生，持球观察阶段"
+    },
+    "F3_hint": {
+      "phase": "halfcourt_early_offense",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown（尚未出手）"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1", "DAL_32"],
+    "space_creator": ["out_3"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "疑似杜兰特在弧顶持球面对弗拉格的单防，双手举球观察，左底角有队友拉开；弗拉格压低重心贴防不敢给空间。",
+    "alternatives": [
+      {"option": "持球一步过弗拉格中距离急停", "probability": 0.35},
+      {"option": "呼叫内线上提打挡拆", "probability": 0.25},
+      {"option": "横传弱侧重新组织", "probability": 0.25},
+      {"option": "左底角击地传球", "probability": 0.15}
+    ],
+    "why": "明星持球人对位年轻锋线，防守贴得越紧，突破过掉第一线后收缩协防越容易出现空档。",
+    "counterfactual": "如果弗拉格退半步防突放投，持球人可直接干拔三分——这是防守人臂展与重心选择的经典博弈。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

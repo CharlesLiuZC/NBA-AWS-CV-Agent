@@ -1,0 +1,132 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000351.jpg",
+  "t": "351",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "10:06",
+    "shot_clock": "15",
+    "score": "HOU 4-2 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "DAL_32（浅金色头发、红鞋，正在运球突破）",
+    "side": "left_wing"
+  },
+  "formation": {
+    "offense": "弗拉格左翼持球突破，加福德(21)低位卡位要球，13号弱侧待位",
+    "defense": "人盯人：杜兰特(7)对位贴防持球人，油漆区内线协防收缩"
+  },
+  "players": [
+    {
+      "id": "DAL_32",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "note": "浅金色头发、深蓝球衣红鞋，向中路运球突破，号码未直读但与弗拉格外形高度一致"
+    },
+    {
+      "id": "HOU_7",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色7号球衣，正面对位运球人横向滑步跟防"
+    },
+    {
+      "id": "DAL_21",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝21号，油漆区右侧低位背身顶住防守人要球"
+    },
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色高大内线，号码不可见，在低位顶防加福德"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣，罚球线至油漆区顶部之间的协防站位"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，罚球线附近上提移动"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣，篮下护框位置"
+    },
+    {
+      "id": "out_13",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝13号（号码表外），弱侧向篮下移动；13号不在本项目 DAL 号码表，按 out_N 记录"
+    }
+  ],
+  "ball": {
+    "zone": "left_wing",
+    "with_player": "DAL_32"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "强侧左翼一对一，加福德低位牵制内线，弱侧13号有人牵扯；中路突破通道有协防人",
+      "gravity_hint": "持球人突破吸引杜兰特+收缩协防，低位加福德二次引力",
+      "contest": "无投篮，突破进行中"
+    },
+    "F3_hint": {
+      "phase": "halfcourt",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown（未出手）"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["DAL_32", "HOU_7", "DAL_21"],
+    "space_creator": ["DAL_21", "out_13"],
+    "gravity_creator": ["DAL_32"],
+    "actual_action": "弗拉格左翼持球向中路强突，杜兰特贴身跟防；同时加福德在右侧低位卡死位置要球，形成内外双威胁，HOU 油漆区已有协防人收缩。",
+    "alternatives": [
+      {"option": "突破分球给右侧低位加福德", "probability": 0.3},
+      {"option": "急停中距离干拔（对位杜兰特身高吃亏）", "probability": 0.2},
+      {"option": "继续突破吸引收缩后分弱侧13号", "probability": 0.3},
+      {"option": "回传弧顶重新发起", "probability": 0.2}
+    ],
+    "why": "弗拉格的突破价值不在自己终结，而在于压缩防线后给加福德低位或弱侧射手创造机会；协防人一旦收缩，出球线路已经预置。",
+    "counterfactual": "若杜兰特赌博式抢断，加福德将获得空接/篮下Easy Basket——这也是为什么协防人必须留在缩小通道的位置而非上抢。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

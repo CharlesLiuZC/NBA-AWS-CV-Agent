@@ -1,0 +1,66 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000806.jpg",
+  "t": "806",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "8:02",
+    "shot_clock": "11",
+    "score": "HOU 4-6 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "out_HOU_elbow_handler",
+    "side": "top"
+  },
+  "formation": {
+    "offense": "isolation_set(高位持球两翼拉开)",
+    "defense": "man(on-ball tight贴防)"
+  },
+  "players": [
+    {"id": "out_HOU_elbow_handler", "team": "HOU", "zone": "elbow_high", "action": "持球单打", "pressure": "tight", "visible": true, "note": "中央弯腰持球白色高个, 号码不清(疑似KD 7或申京 28)"},
+    {"id": "out_DAL_onball", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true, "note": "贴身对球防守的深色球员"},
+    {"id": "HOU_28", "team": "HOU", "zone": "top", "action": "外弹", "pressure": "open", "visible": true, "note": "申京(号码28隐约)上提至弧顶右侧外弹拉空"},
+    {"id": "out_HOU_left_wing", "team": "HOU", "zone": "left_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "左侧白衣高个对位深色大个, 号码不清"},
+    {"id": "out_HOU_right_wing", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "右侧白衣(号码隐约似17伊森)待命"},
+    {"id": "out_DAL_wing_right", "team": "DAL", "zone": "right_wing", "action": "协同防守", "pressure": "open", "visible": true, "note": "右侧深色高个对位, 号码隐约(疑弗拉格32)"},
+    {"id": "out_DAL_backcourt_right", "team": "DAL", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "右上深色球员回位保护"}
+  ],
+  "ball": {
+    "zone": "elbow_high",
+    "with_player": "out_HOU_elbow_handler"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "高位持球点两翼拉开, 左侧明显空档, 禁区清空便于突破",
+      "gravity_hint": "持球人吸引on-ball tight+弱侧收缩注意, 申京外弹再拉一环",
+      "contest": "tight(on-ball)"
+    },
+    "F3_hint": {
+      "phase": "half_court_offense",
+      "transition": "settled(回合已进入11秒决策窗)"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown(未出手)"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_HOU_elbow_handler", "HOU_28"],
+    "space_creator": ["HOU_28"],
+    "gravity_creator": ["out_HOU_elbow_handler"],
+    "actual_action": "火箭阵地落位成型: 高位持球人遭tight贴防, 申京上提外弹拉空禁区, 两翼底角拉开, 摆明给明星一对一或挡拆起手",
+    "alternatives": [
+      {"option": "高位单打干拔/突破", "probability": 0.4},
+      {"option": "呼叫申京挡拆顺下", "probability": 0.35},
+      {"option": "转移弱侧接应再发起", "probability": 0.25}
+    ],
+    "why": "火箭最稳定的高价回合是KD/申京高位策应+四人拉开, 用空间放大明星错位优势",
+    "counterfactual": "若贴防者选择绕前掏球, 持球人转身即可过掉防线直插清空的禁区; 若DAL换防延误, 申京顺下将获得错位小打大机会"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

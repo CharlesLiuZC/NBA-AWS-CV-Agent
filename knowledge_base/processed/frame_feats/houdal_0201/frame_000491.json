@@ -1,0 +1,142 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000491.jpg",
+  "t": "491",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "8:56",
+    "shot_clock": "9",
+    "score": "HOU 4-4 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "",
+    "side": "right_wing"
+  },
+  "formation": {
+    "offense": "强侧右侧传导球（球在空中飞向右翼接应点），顶部与左底角有接应位",
+    "defense": "DAL 落位回防中，篮下有护框人"
+  },
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣在右侧边线/篮架附近，球正飞向其方向（接球或追救边线球）"
+    },
+    {
+      "id": "HOU_1",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色1号阿门（蓝鞋），罚球线/顶部面向来球方向"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "left_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣红鞋，左侧短角/底角落位拉开"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣戴头带，篮下左侧低位站位，号码不可见"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣，篮下与 DAL 对位卡位"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，油漆区协防位置"
+    },
+    {
+      "id": "out_13",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝13号（号码表外），篮下附近移动"
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "zone": "top",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝浅发球员（外形似弗拉格），弧顶移动对位，号码不可见"
+    },
+    {
+      "id": "out_7",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，右翼向球移动对位接球人"
+    }
+  ],
+  "ball": {
+    "zone": "right_wing",
+    "with_player": "",
+    "note": "球在空中飞行中（传球/救球轨迹），无人控制"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "进攻时间仅剩 9 秒，右侧强侧集中，左侧底角有空间点；传球风险时刻",
+      "gravity_hint": "篮下双方卡位人互相牵制，弱侧防守人注意力在球",
+      "contest": "无投篮；传球线路可能被破坏"
+    },
+    "F3_hint": {
+      "phase": "halfcourt_late_clock",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown（球尚在空中，未形成出手）"
+    }
+  },
+  "teacher": {
+    "event": "unknown",
+    "key_players": ["out_1", "HOU_1"],
+    "space_creator": ["out_2"],
+    "gravity_creator": [],
+    "actual_action": "进攻时间仅剩 9 秒，球从强侧横传飞向右侧边线/翼区接应的 HOU 白衣球员，阿门在顶部观察，篮下双方内线卡位；这是一次晚时钟(hot clock)下的强行转移球。",
+    "alternatives": [
+      {"option": "接球人接球直接出手（救进攻时间）", "probability": 0.35},
+      {"option": "传球被防守破坏/出界（结合 526s 帧 DAL 拍手情形）", "probability": 0.35},
+      {"option": "接球后再突破一步处理", "probability": 0.2},
+      {"option": "回传顶部重置（时间不足，可能性低）", "probability": 0.1}
+    ],
+    "why": "shot clock 剩 9 秒时横穿防守人视线的横向传球是失误高危动作——下一帧（526s）白衣球员在边线外弯腰、弗拉格拍手，与此帧传球走向高度吻合。",
+    "counterfactual": "若这次转移球安全到位，HOU 将获得底角/翼位一击机会；若被断或出界则直接送 DAL 球权——进攻晚时钟的价值权衡就在这一传。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

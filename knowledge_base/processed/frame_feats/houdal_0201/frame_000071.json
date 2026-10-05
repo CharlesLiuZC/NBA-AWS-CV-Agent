@@ -1,0 +1,68 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000071.jpg",
+  "t": "71",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "11:42",
+    "shot_clock": "14",
+    "score": "HOU 0-0 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "HOU_7",
+    "side": "frontcourt"
+  },
+  "formation": {
+    "offense": "sideline_inbound_spread(发球前散开落位)",
+    "defense": "man_to_man_set(对位落位中)"
+  },
+  "players": [
+    {"id": "HOU_7", "team": "HOU", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色7号(名字疑似DURANT杜兰特),边线外接裁判递球准备发球"},
+    {"id": "HOU_17", "team": "HOU", "zone": "elbow_low", "action": "卡位", "pressure": "tight", "visible": true, "note": "白色17号伊森,左侧肘部落位要位"},
+    {"id": "DAL_2", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "深蓝2号(MAVERICKS,疑似莱夫利),罚球线区域护框落位"},
+    {"id": "out_1", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "深蓝球衣5号(号码表无此号,或为马绍尔#3误读),左肘区对位"},
+    {"id": "HOU_28", "team": "HOU", "zone": "elbow_high", "action": "卡位", "pressure": "tight", "visible": true, "note": "白色高个28号申京,右侧肘部与防守人贴身抢位"},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_high", "action": "卡位", "pressure": "tight", "visible": true, "note": "深蓝球衣,号码不可见(疑似32弗拉格/5),贴防申京"},
+    {"id": "HOU_1", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色1号蓝鞋阿门·汤普森,右翼拉开"},
+    {"id": "out_3", "team": "HOU", "zone": "right_corner", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色球衣,号码疑似12(亚当斯),右底角落位"},
+    {"id": "out_4", "team": "DAL", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "深蓝球衣,号码不可见,回后场对位(疑似11欧文)"}
+  ],
+  "ball": {
+    "zone": "top",
+    "with_player": "referee→HOU_7(裁判递球给发球员,死球重置)"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "发球前双方站位松散,右翼与右侧底角开阔,申京在肘部有身位",
+      "gravity_hint": "申京#28肘部要位吸住贴防人,为右翼阿门#1留出接球空间",
+      "contest": "unknown"
+    },
+    "F3_hint": {
+      "phase": "dead_ball",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "null"
+    }
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["HOU_7", "HOU_28", "HOU_1"],
+    "space_creator": ["HOU_1"],
+    "gravity_creator": ["HOU_28"],
+    "actual_action": "死球重置:开局0-0,火箭获得边线球,KD#7持球待发,队友散开——伊森#17左侧低位要位、申京#28右肘贴身卡位、阿门#1右翼拉开;独行侠莱夫利#2等已回位对位,即将开启第一次阵地进攻。",
+    "alternatives": [
+      {"option": "发球后KD直接持球发起挡拆/单打", "probability": 0.45},
+      {"option": "发申京肘部做策应轴,跑无球战术", "probability": 0.35},
+      {"option": "阿门#1接球推进,KD落侧翼拉开(衔接段打法)", "probability": 0.2}
+    ],
+    "why": "投篮计时重置14秒说明进攻剩余时间充足,火箭倾向先找申京轴心或KD直接持球,开局先用低位/肘部威胁测防守态度。",
+    "counterfactual": "若发球后不经过申京轴心直接外围传导,独行侠新人阵容的对位默契未经考验的优势会被浪费,进攻效率大概率回落到单打。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

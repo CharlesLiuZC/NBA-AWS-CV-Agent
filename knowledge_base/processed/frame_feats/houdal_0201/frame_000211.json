@@ -1,0 +1,69 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000211.jpg",
+  "t": "211",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "10:35",
+    "shot_clock": "15",
+    "score": "HOU 0-2 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "out_1",
+    "side": "frontcourt"
+  },
+  "formation": {
+    "offense": "post_up(低位背打,四外拉开)",
+    "defense": "man_to_man(贴身顶防,弱侧协防待命)"
+  },
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "paint", "action": "持球单打", "pressure": "tight", "visible": true, "note": "白色球衣蓝鞋深肤色球员,左侧低位持球背身,号码不可见,疑似1号阿门·汤普森"},
+    {"id": "out_2", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true, "note": "深蓝球衣贴身顶防低位,号码不可见"},
+    {"id": "HOU_10", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "note": "白色10号贾巴里·史密斯,篮下抢位准备冲抢/接应"},
+    {"id": "out_3", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "深蓝00号(号码表无此号),罚球线区域观察包夹时机"},
+    {"id": "DAL_32", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "深蓝32号弗拉格,罚球线协防,随时弱侧轮转"},
+    {"id": "out_4", "team": "DAL", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true, "note": "深蓝球衣(疑似5号/11号欧文误读),弧顶对位"},
+    {"id": "HOU_17", "team": "HOU", "zone": "right_wing", "action": "外弹", "pressure": "open", "visible": true, "note": "白色17号伊森,右翼拉开等转移球"},
+    {"id": "HOU_7", "team": "HOU", "zone": "right_corner", "action": "外弹", "pressure": "open", "visible": true, "note": "白色球衣深肤色球员,画面最右侧底角/翼侧拉开,疑似KD#7"},
+    {"id": "out_5", "team": "HOU", "zone": "elbow_high", "action": "掩护", "pressure": "open", "visible": true, "note": "白色球衣(疑似13/23号,号码表无),罚球线附近做掩护/接应"}
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "out_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "左侧低位强点持球,右侧底角与右翼被完全清空;罚球线附近有协防人游弋",
+      "gravity_hint": "低位持球人吸住贴防+弗拉格/00随时准备收缩包夹",
+      "contest": "tight"
+    },
+    "F3_hint": {
+      "phase": "set_play",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "null"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1", "out_2", "DAL_32"],
+    "space_creator": ["HOU_7", "HOU_17"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "火箭低位背打:蓝鞋白队球员(疑似阿门#1)在左侧低位持球背身顶防,防守人贴身;贾巴里#10篮下抢位,伊森#17右翼、KD#7(疑似)右底角拉开成四外;独行侠弗拉格#32与00号在罚球线观察,伺机收缩。",
+    "alternatives": [
+      {"option": "低位强打直接攻框/勾手", "probability": 0.4},
+      {"option": "包夹触发后转移到右底角KD三分", "probability": 0.3},
+      {"option": "转身面框突分给空切/外弹队友", "probability": 0.2},
+      {"option": "回传弧顶重置打挡拆", "probability": 0.1}
+    ],
+    "why": "15秒进攻时间进入中段,火箭选择低位错位强吃,四外拉开把协防距离拉到最大;独行侠双塔尺寸足,低位单防自信,不会过早包夹。",
+    "counterfactual": "若独行侠提前上包夹,球到右底角KD就是wide open三分,得分期望更高;单防顶住则火箭只能高难度后仰,正是防守方想要的结果。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

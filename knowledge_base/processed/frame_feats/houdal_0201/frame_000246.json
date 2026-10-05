@@ -1,0 +1,68 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000246.jpg",
+  "t": "246",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "10:18",
+    "shot_clock": "19",
+    "score": "HOU 3-2 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_1",
+    "side": "frontcourt"
+  },
+  "formation": {
+    "offense": "transition_advance(持球人推进,内线先跑位)",
+    "defense": "retreating(火箭退防部分到位)"
+  },
+  "players": [
+    {"id": "out_1", "team": "DAL", "zone": "top", "action": "推进", "pressure": "open", "visible": true, "note": "深蓝球衣头带+胡须持球过半场,号码不可见,疑似11欧文/3马绍尔"},
+    {"id": "DAL_32", "team": "DAL", "zone": "elbow_high", "action": "顺下", "pressure": "open", "visible": true, "note": "深蓝金发球员,先跑位到罚球线区域,疑似32弗拉格"},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_low", "action": "顺下", "pressure": "open", "visible": true, "note": "深蓝球衣,疑似2号莱夫利,油漆区落位"},
+    {"id": "out_3", "team": "DAL", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "深蓝球衣,号码不可见,画面左上拖后跟进"},
+    {"id": "HOU_7", "team": "HOU", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "白色7号KD(有胡须),已退到左翼对位持球人路线"},
+    {"id": "out_4", "team": "HOU", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true, "note": "白色球衣,罚球圈附近回防,疑似10贾巴里/1阿门,号码不可见"},
+    {"id": "out_5", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "白色球衣,号码不可见,画面最上方回后场"},
+    {"id": "out_6", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "白色球衣,号码不可见,左上区域回位"}
+  ],
+  "ball": {
+    "zone": "top",
+    "with_player": "out_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "火箭退防仅部分到位,中路推进走廊开阔;弗拉格已提前占罚球线接应点",
+      "gravity_hint": "持球人推进吸走KD(疑似)对位注意力,给弗拉格肘部接应留空间",
+      "contest": "open"
+    },
+    "F3_hint": {
+      "phase": "early_offense",
+      "transition": "yes"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "null"
+    }
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1", "DAL_32"],
+    "space_creator": ["DAL_32"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "火箭刚命中三分3-2反超,独行侠立即推进:欧文类持球人(深蓝头带)运球过半场,弗拉格(金发)先跑位到罚球线接应,莱夫利类内线顺下落位;KD#7已退到左翼对位,火箭其余球员仍在回防途中。",
+    "alternatives": [
+      {"option": "抢攻:持球人借弗拉格肘部手递手/挡拆直接攻框", "probability": 0.4},
+      {"option": "回落阵地打欧文-中锋高位挡拆", "probability": 0.35},
+      {"option": "找低位弗拉格背身单打错位", "probability": 0.15},
+      {"option": "弱侧卷切战术(first action set play)", "probability": 0.1}
+    ],
+    "why": "失分后立刻推节奏是对的标准回应——趁火箭退防阵型未稳抢第一攻;弗拉格作为新人前锋机动中轴先落肘部,是他本场被赋予的组织角色。",
+    "counterfactual": "若火箭退防快到让出中路,独行侠只能等全部落位后打挡拆,火箭可提前绕防+申京沉底护框,进攻难度显著上升。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

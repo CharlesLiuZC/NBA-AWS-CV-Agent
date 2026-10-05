@@ -1,0 +1,59 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000911.jpg",
+  "t": "911",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "7:10",
+    "shot_clock": "17",
+    "score": "HOU 6-8 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "out_1（篮下双手举球的白色大个子，白人深色短发，疑似申京#28，号码不可见）",
+    "side": "paint"
+  },
+  "formation": {
+    "offense": "内线篮下强攻落位（4 外 1 内，弱侧拉开）",
+    "defense": "收缩护框（对位人倒地，协防未到位）"
+  },
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "paint", "action": "持球单打", "pressure": "open", "visible": true},
+    {"id": "out_2", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "HOU_17", "team": "HOU", "zone": "elbow_high", "action": "卡位", "pressure": "open", "visible": true},
+    {"id": "HOU_1", "team": "HOU", "zone": "right_corner", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "DAL_32", "team": "DAL", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "DAL", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "HOU_10", "team": "HOU", "zone": "left_wing", "action": "无球跑动", "pressure": "open", "visible": true}
+  ],
+  "ball": {"zone": "paint", "with_player": "out_1"},
+  "features": {
+    "F2_qual": {
+      "space_hint": "篮下持球点数米内唯一防守人已倒地，禁区短暂真空，弱侧阿门/史密斯被拉开到位",
+      "gravity_hint": "篮下持球迫使 DAL 收缩注意力，弧顶弗拉格观望不敢轻易协防",
+      "contest": "篮下无人封盖（对位人倒地）"
+    },
+    "F3_hint": {"phase": "half_court", "transition": "no"},
+    "F4_qual": {"shot_quality_guess": "高（篮下近空位，仅倒地者可干扰）"}
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1", "out_2"],
+    "space_creator": ["out_1"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "HOU 白人内线（疑似申京）篮下双手举球，对位 DAL 防守人对抗后倒地，禁区一时无人站立护框；伊森罚球线接应、阿门右底角拉开、史密斯左翼待命，弗拉格在弧顶观望。",
+    "alternatives": [
+      {"option": "直接强起攻筐/扣篮", "probability": 0.55},
+      {"option": "吸引协防分外线三分", "probability": 0.3},
+      {"option": "主动造犯规要罚球", "probability": 0.15}
+    ],
+    "why": "防守人倒地形成禁区真空，攻框期望值最高。",
+    "counterfactual": "若分弱侧三分，需穿越收缩防线，失误风险上升且放弃篮下必进级空位。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.8
+}

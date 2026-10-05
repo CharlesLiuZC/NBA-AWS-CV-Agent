@@ -1,0 +1,67 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000561.jpg",
+  "t": "561",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "8:40",
+    "shot_clock": "18",
+    "score": "HOU 4-4 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "referee(死球持球)",
+    "side": "top"
+  },
+  "formation": {
+    "offense": "unknown(死球重置站位)",
+    "defense": "unknown(禁区交错卡位)"
+  },
+  "players": [
+    {"id": "HOU_7", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "note": "杜兰特站禁区右缘抬头看裁判"},
+    {"id": "HOU_17", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "note": "17号伊森禁区中右就位"},
+    {"id": "out_HOU_big", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "note": "中部白衣大个号码不清"},
+    {"id": "out_HOU_top", "team": "HOU", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true, "note": "弧顶弯腰白衣, 号码隐约似4"},
+    {"id": "DAL_13", "team": "DAL", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "note": "背号MARSHALL 13清晰(注: 号码表给3, 以画面13为准)"},
+    {"id": "DAL_32", "team": "DAL", "zone": "left_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "弗拉格走向左翼"},
+    {"id": "out_DAL_big", "team": "DAL", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "note": "禁区深色大个与白衣交错, 号码不清"},
+    {"id": "out_DAL_top", "team": "DAL", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true, "note": "弧顶深色球员弯腰候球"}
+  ],
+  "ball": {
+    "zone": "top",
+    "with_player": "referee"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "禁区拥挤(罚球/死球卡位队列), 外线尚空",
+      "gravity_hint": "unknown",
+      "contest": "none(死球)"
+    },
+    "F3_hint": {
+      "phase": "dead_ball",
+      "transition": "none"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown"
+    }
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["HOU_7", "HOU_17", "DAL_13"],
+    "space_creator": [],
+    "gravity_creator": [],
+    "actual_action": "死球重置: 裁判持球于弧顶准备恢复比赛, 双方在禁区间隔站位互卡篮板位, KD与伊森右侧禁区就位, 马绍尔底部卡位",
+    "alternatives": [
+      {"option": "罚球/发球后火箭阵地起手", "probability": 0.5},
+      {"option": "DAL发球直接打转换", "probability": 0.3},
+      {"option": "再次死球(犯规复核)", "probability": 0.2}
+    ],
+    "why": "死球阶段的卡位站位是篮板争夺的先手棋, 双方都在抢禁区身位",
+    "counterfactual": "若火箭内线此时不占先位, 恢复比赛后DAL冲抢前场板将直接转化二次得分"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

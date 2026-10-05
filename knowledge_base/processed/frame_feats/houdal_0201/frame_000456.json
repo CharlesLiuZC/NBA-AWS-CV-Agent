@@ -1,0 +1,132 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000456.jpg",
+  "t": "456",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "9:14",
+    "shot_clock": "15",
+    "score": "HOU 4-4 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "out_1（白色宽肩深肤色中锋，左侧低位持球，疑似亚当斯/卡佩拉）",
+    "side": "paint"
+  },
+  "formation": {
+    "offense": "低位背身落位：内线持球，KD 弧顶、伊森左翼45度、阿门右侧肘拉开",
+    "defense": "DAL 人盯人：加福德(21)贴身顶防低位，6号罚球线协防位"
+  },
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色球衣、深肤色宽肩中锋体型，左侧低位双手持球背身，号码不可见；号码表内亚当斯(12)/卡佩拉(30)体型相符，无法确证"
+    },
+    {
+      "id": "DAL_21",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深蓝21号加福德，贴身顶防低位持球人，下肢发力顶住"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝6号（号码表外，按 out 记录），罚球线附近站位协防/准备收缩"
+    },
+    {
+      "id": "HOU_1",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色1号阿门，右侧肘高位面向持球人，随时接应回传"
+    },
+    {
+      "id": "HOU_17",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色17号伊森（红鞋），左翼45度外拉开空间"
+    },
+    {
+      "id": "HOU_7",
+      "team": "HOU",
+      "zone": "top",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色7号杜兰特，弧顶偏右站位，弱侧终结点"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣，右侧底角/边线附近落位（身旁走过深色服装者为裁判/教练，非球员）"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，篮下偏左协防/护框站位"
+    }
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "out_1"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "四名射手/接应点全部外拉（KD弧顶、伊森左翼、阿门右肘、右底角），低位一对一单挑空间充足",
+      "gravity_hint": "低位持球+加福德贴防吸引协防6号待命收缩，外线四人都在牵制自己的对位人",
+      "contest": "无投篮，背身观察阶段"
+    },
+    "F3_hint": {
+      "phase": "halfcourt",
+      "transition": "no"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "若背身强起将面对加福德贴防+可能协防，中低质量；若吸引收缩分外线则高质量"
+    }
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1", "DAL_21"],
+    "space_creator": ["HOU_7", "HOU_17", "HOU_1", "out_3"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "HOU 半场阵地落位完成：宽肩中锋左侧低位接球背身顶加福德，KD 弧顶、伊森左翼45度、阿门右肘、右底角全部拉开——典型'内线碾进去，外线四点待命'的低位体系站位，DAL 罚球线协防人随时准备包夹。",
+    "alternatives": [
+      {"option": "背身碾压转身勾手/小抛投", "probability": 0.3},
+      {"option": "协防收缩后分弧顶 KD 干拔", "probability": 0.3},
+      {"option": "分右侧肘阿门二次发动", "probability": 0.2},
+      {"option": "失误风险：加福德掏球包夹", "probability": 0.2}
+    ],
+    "why": "低位背身打的是'包夹与不包夹'的两难：不包夹内线硬吃，包夹则外线四点全是三分输出位——申京/KD 体系正是为此设计。",
+    "counterfactual": "若 DAL 选择果断包夹低位，球转到弧顶 KD 手里将是 4 打 3 的完全空位；若坚持单防，加福德需要独自扛住体重差，犯规风险迅速累积。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

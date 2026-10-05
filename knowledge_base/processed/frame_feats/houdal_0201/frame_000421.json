@@ -1,0 +1,132 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000421.jpg",
+  "t": "421",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "9:31",
+    "shot_clock": "23",
+    "score": "HOU 4-2 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_1（浅金色头发深蓝高个，中路持球推进，疑似弗拉格）",
+    "side": "top"
+  },
+  "formation": {
+    "offense": "fast break：持球人中路推进，头带内线左路跟进",
+    "defense": "HOU 球员回防中，阵型未成型；一名 HOU 球员倒在油漆区边缘"
+  },
+  "players": [
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "top",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣浅金色头发，中路边线附近运球向前场推进，外形与弗拉格一致但号码不可见"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣、戴头带，左侧低位附近随快攻跟进，号码不可见"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "争抢篮板",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣球员倒在油漆区左侧边缘地面——疑似上一对抗回合失去平衡，转折点人物"
+    },
+    {
+      "id": "HOU_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色1号阿门，面向本方篮框快速回防"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣红鞋，右路回防奔跑中"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣，右下角与 DAL 球员并肩回防"
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，右下角与 HOU 球员并跑，快攻跟进线路"
+    },
+    {
+      "id": "out_7",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色高大内线，右上角向本场回跑"
+    }
+  ],
+  "ball": {
+    "zone": "top",
+    "with_player": "out_1（疑似弗拉格）"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "HOU 阵型未回位，中路推进通道开阔；倒地球员使 HOU 短时 4 打 5",
+      "gravity_hint": "持球人推进吸引回防注意力，跟进内线拖住护框人",
+      "contest": "无投篮，转换进行中"
+    },
+    "F3_hint": {
+      "phase": "transition",
+      "transition": "yes（DAL 由守转攻，疑似 HOU 倒地球员所在回合失误/被断后）"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "若守转攻继续提速，终结质量预期 high"
+    }
+  },
+  "teacher": {
+    "event": "fast_break",
+    "key_players": ["out_1", "HOU_1"],
+    "space_creator": ["out_2", "out_6"],
+    "gravity_creator": ["out_1"],
+    "actual_action": "HOU 一名白衣球员倒在油漆区边缘（对抗/抢断瞬间），DAL 浅发高个（疑似弗拉格）抢到球权后中路直接推快攻，阿门正全力回防，HOU 其余人分路追防。",
+    "alternatives": [
+      {"option": "持球人直杀篮下上篮/分跟进队友", "probability": 0.4},
+      {"option": "回防落位后压下来打阵地", "probability": 0.3},
+      {"option": "急停三分（转换空间）", "probability": 0.2},
+      {"option": "犯规战术破坏快攻（回防人主动犯规）", "probability": 0.1}
+    ],
+    "why": "倒地球员让 DAL 在 2-3 秒内形成局部人数优势，转换快攻的价值正是在对方阵型未立时攻击篮框。",
+    "counterfactual": "如果倒地的是 DAL 球员（攻守方互换），则快攻方向反转、HOU 获得同样机会——识别'谁倒地+谁持球'是判定转换方向的第一手证据。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

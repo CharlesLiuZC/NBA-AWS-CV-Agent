@@ -1,0 +1,141 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000386.jpg",
+  "t": "386",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "9:49",
+    "shot_clock": "24",
+    "score": "HOU 4-2 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "HOU_7（杜兰特，中路持球推进）",
+    "side": "top"
+  },
+  "formation": {
+    "offense": "early offense：KD 中路持球，阿门(1)弧顶接应，申京(28)右侧落位，两翼拉开",
+    "defense": "DAL 退防中尚未落位（4 名深蓝球员仍在回跑路径上）"
+  },
+  "players": [
+    {
+      "id": "HOU_7",
+      "team": "HOU",
+      "zone": "top",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色7号，中路罚球线延长线持球，防守人未贴身"
+    },
+    {
+      "id": "HOU_1",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色1号阿门，弧顶偏左接应位置"
+    },
+    {
+      "id": "HOU_28",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色28号申京，右侧低位/短角区落位要球"
+    },
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色高大内线，左侧 45 度快下落位"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣，右侧边线附近待位拉开"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，左路回防跑动中"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，左路回防"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "left_corner",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，左底角方向回防"
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深蓝球衣，右侧回防中，尚未对位"
+    }
+  ],
+  "ball": {
+    "zone": "top",
+    "with_player": "HOU_7"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "防守未落位，中路大片空旷，两翼与右侧低位已有己方接应点——转换红利最大化",
+      "gravity_hint": "KD 中路持球即最大引力，防守人必须先堵中路",
+      "contest": "无投篮，推进阶段无身体对抗"
+    },
+    "F3_hint": {
+      "phase": "transition",
+      "transition": "yes（刚过半场，进攻计时满 24 重置）"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "若立即干拔/突破将获得 high quality 出手（防守立足未稳）"
+    }
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU_7", "HOU_1"],
+    "space_creator": ["HOU_28", "out_1", "out_2"],
+    "gravity_creator": ["HOU_7"],
+    "actual_action": "HOU 抢下发球权后由杜兰特中路直接带过半场打 early offense，阿门弧顶随动、申京右侧提前落位，DAL 四人还在退防路上，攻防人数与站位均未平衡。",
+    "alternatives": [
+      {"option": "KD 直接中路干拔三分（无人贴防）", "probability": 0.35},
+      {"option": "KD 突破吸引后分右侧落位的申京", "probability": 0.25},
+      {"option": "交给阿门持球打二次推进", "probability": 0.2},
+      {"option": "压节奏落阵地等落位完整", "probability": 0.2}
+    ],
+    "why": "转换阶段防守最贵的资源是时间——KD 中路持球迫使退防人在'上抢还是落位'之间二选一，任何犹豫都是空位。",
+    "counterfactual": "若 HOU 选择压节奏等阵地落位，DAL 换上对位后 KD 将面对弗拉格级别的贴防，出手质量显著下降——这正是上帧 316 阵地单打的对比样本。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.82
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_001016.jpg",
+  "t": "1016",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "7:05",
+    "shot_clock": "19",
+    "score": "HOU 9-8 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "DAL_32（弧顶偏左运球者，白人红鞋，疑似弗拉格，胸前号码部分可辨）",
+    "side": "top"
+  },
+  "formation": {
+    "offense": "弧顶持球试探+高位落位（early offense）",
+    "defense": "紧贴对位+HOU 高个内线高位护框站位"
+  },
+  "players": [
+    {"id": "DAL_32", "team": "DAL", "zone": "top", "action": "持球单打", "pressure": "tight", "visible": true},
+    {"id": "out_1", "team": "HOU", "zone": "top", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "HOU", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "HOU", "zone": "elbow_low", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "DAL", "zone": "left_corner", "action": "无球跑动", "pressure": "open", "visible": true}
+  ],
+  "ball": {"zone": "top", "with_player": "DAL_32"},
+  "features": {
+    "F2_qual": {
+      "space_hint": "弧顶偏左半空间持球，防守人贴身，罚球线高位有 HOU 大个子蹲守，右侧底角/翼待命",
+      "gravity_hint": "弗拉格持球吸引对位贴防与高位协防注意，一旦突破 HOU 护框人须上提",
+      "contest": "无出手"
+    },
+    "F3_hint": {"phase": "early_offense", "transition": "no"},
+    "F4_qual": {"shot_quality_guess": "unknown（尚未出手）"}
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["DAL_32", "out_1"],
+    "space_creator": [],
+    "gravity_creator": ["DAL_32"],
+    "actual_action": "死球恢复后 DAL 首攻：疑似弗拉格弧顶偏左运球试探，HOU 后卫贴身压低重心，白色高个内线在罚球线高位蹲守护框，进攻尚未展开；比分牌 HOU 6→9，死球期间 HOU 得 3 分（疑似罚球相关）反超。",
+    "alternatives": [
+      {"option": "呼叫挡拆攻 HOU 中锋沉退/换防", "probability": 0.4},
+      {"option": "持球单挑突破分球", "probability": 0.35},
+      {"option": "分侧翼重新组织", "probability": 0.25}
+    ],
+    "why": "HOU 刚起势反超，DAL 核心持球人先试探对位与防守站位再定战术。",
+    "counterfactual": "若立即上挡拆，HOU 高位中锋被迫二选一（换防/沉退），中距离或顺下必漏其一。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000631.jpg",
+  "t": "631",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "8:15",
+    "shot_clock": "18",
+    "score": "HOU 4-4 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "out_DAL_shooter_headband",
+    "side": "right_wing"
+  },
+  "formation": {
+    "offense": "unknown(右翼单打收尾)",
+    "defense": "man(火箭散开护框卡位)"
+  },
+  "players": [
+    {"id": "out_DAL_shooter_headband", "team": "DAL", "zone": "right_wing", "action": "投篮", "pressure": "open", "visible": true, "note": "白色头带深色球员右翼45度跳投刚出手, 手保持跟随, 号码不清(疑41)"},
+    {"id": "HOU_7", "team": "HOU", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "杜兰特左肘高位站位观察, 防转换优先"},
+    {"id": "HOU_10", "team": "HOU", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true, "note": "10号史密斯罚球线附近看球准备收板"},
+    {"id": "out_HOU_big_paint", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "tight", "visible": true, "note": "禁区白衣大个卡位, 号码不清(疑申京/亚当斯)"},
+    {"id": "out_DAL_8", "team": "DAL", "zone": "right_wing", "action": "外弹", "pressure": "open", "visible": true, "note": "右下深色8号双臂展开外拉要球"},
+    {"id": "out_DAL_backcourt", "team": "DAL", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "中圈附近深色球员回位防转换"},
+    {"id": "out_HOU_guard_top", "team": "HOU", "zone": "elbow_high", "action": "无球跑动", "pressure": "open", "visible": true, "note": "中部白衣球员上提, 号码不清"}
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "out_DAL_shooter_headband(出手后球在空中飞向篮筐)"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "右翼45度中距离出手, 出手点无贴防",
+      "gravity_hint": "KD左翼无球牵制(火箭进攻威胁未消, 此刻为防守方)",
+      "contest": "open"
+    },
+    "F3_hint": {
+      "phase": "half_court_offense",
+      "transition": "shot_in_air(即将进入篮板争抢)"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "medium(长两分区, 无干扰但价值低于篮下/三分)"
+    }
+  },
+  "teacher": {
+    "event": "unknown",
+    "key_players": ["out_DAL_shooter_headband", "out_HOU_big_paint"],
+    "space_creator": ["out_DAL_8"],
+    "gravity_creator": [],
+    "actual_action": "独行侠右翼中距离跳投出手瞬间: 出手人落地保持跟随动作, 篮下双方卡位备战, 火箭KD左翼保守站位防转换, 右下队友外拉清空",
+    "alternatives": [
+      {"option": "右翼中距离出手(已发生)", "probability": 0.6},
+      {"option": "再传导至右底角三分", "probability": 0.25},
+      {"option": "吊传禁区强吃", "probability": 0.15}
+    ],
+    "why": "中距离是防守方愿意放掉的低效区, 火箭选择护框+收板而非扑防",
+    "counterfactual": "若同样的空位出现在底角三分线, 期望得分提升约三成; 若KD上提干扰, 这次出手质量将明显下降"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

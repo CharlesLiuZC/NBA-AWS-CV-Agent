@@ -1,0 +1,58 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_000841.jpg",
+  "t": "841",
+  "material_type": "real_game",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "7:45",
+    "shot_clock": "19",
+    "score": "HOU 6-6 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "out_1（左翼边线持球推进者，白色球衣辫发，号码不可见）",
+    "side": "left"
+  },
+  "formation": {
+    "offense": "未落定（转换推进，持球人刚过半场，内线已提前落位）",
+    "defense": "退防落位中（DAL 五人回收缩）"
+  },
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "left_wing", "action": "推进", "pressure": "open", "visible": true},
+    {"id": "out_2", "team": "DAL", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "HOU", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "tight", "visible": true},
+    {"id": "out_5", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "out_6", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_7", "team": "DAL", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true}
+  ],
+  "ball": {"zone": "left_wing", "with_player": "out_1"},
+  "features": {
+    "F2_qual": {
+      "space_hint": "中场过渡段双方阵型未成，右侧禁区已有 HOU 内线与 DAL 护框者提前卡位，两翼暂空",
+      "gravity_hint": "持球人边线控速暂未被包夹，防守重心随球向左偏移",
+      "contest": "无出手"
+    },
+    "F3_hint": {"phase": "transition", "transition": "yes"},
+    "F4_qual": {"shot_quality_guess": "unknown"}
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1"],
+    "space_creator": [],
+    "gravity_creator": ["out_1"],
+    "actual_action": "HOU 推进刚过半场，持球人左翼控速观察，内线已提前到禁区卡位要球，DAL 五人回防收缩中，攻防仍处转换尾段。",
+    "alternatives": [
+      {"option": "持球人呼叫挡拆转入阵地战", "probability": 0.6},
+      {"option": "提速强突打立足未稳", "probability": 0.25},
+      {"option": "喂球给已卡位的内线", "probability": 0.15}
+    ],
+    "why": "转换末段防守阵型未稳，是制造错位与空位的最优窗口。",
+    "counterfactual": "若立即强突，DAL 回防中锋已卡禁区，大概率被迫收球或仓促出手。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}
