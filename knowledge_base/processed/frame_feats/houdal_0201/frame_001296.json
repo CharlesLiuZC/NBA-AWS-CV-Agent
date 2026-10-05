@@ -1,0 +1,65 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001296",
+  "video_second": 1296,
+  "game": {
+    "quarter": 1,
+    "game_clock": "5:22",
+    "shot_clock": 24,
+    "score": "HOU 15-10 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": {
+    "offense": "unknown",
+    "type": "unknown_closeup",
+    "description": "特写镜头，全画面仅2名球员入画，阵型不可判，无法满足players≥5；按'读不出→unknown 禁止编造'纪律如实记录，观众席非球员不列"
+  },
+  "players": [
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣(MAVS, chime广告)年轻球员近景特写，浅棕卷发+小胡子，双手持球于身前、目视前方；号码不可见，面相接近弗拉格#32但无法确认，不编造"
+    },
+    {
+      "id": "out_2",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": "partial",
+      "desc": "画面左下角长脏辫球员，仅局部入画且背光，球衣颜色难以判断(疑似浅色=HOU)，号码不可见"
+    }
+  ],
+  "ball": {
+    "location": "unknown",
+    "state": "held",
+    "holder": "out_1",
+    "desc": "持球人双手持球静止于胸前，shot_clock显示24(已重置)，符合罚球/死球状态；死球球权DAL(下一帧DAL 10→11)"
+  },
+  "features": {
+    "F2_qual": "若为罚球则为无对抗低难度；本帧无运动战出手",
+    "F3_hint": "持球人身份未确认，球员引力信息弱",
+    "F4_qual": "Q1前段5:22，HOU领先5分，非关键时刻"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1"],
+    "space_creator": "unknown(特写无法评估空间)",
+    "gravity_creator": "unknown",
+    "actual_action": "独行侠球员持球站定目视前方，疑似罚球准备/死球重置；比分DAL 10-15落后",
+    "alternatives": [
+      { "option": "罚球准备(35秒后帧1331比分DAL 10→11，期间恰好+1分，强烈支持罚球路径)", "probability": 0.7 },
+      { "option": "界外发球前持球等待", "probability": 0.2 },
+      { "option": "暂停/官方暂停后重新开球", "probability": 0.1 }
+    ],
+    "why": "shot_clock=24(重置值)+双手持球静止+导播给特写=典型死球特征；后续帧比分只+1分，运动战最小镇分2分，罚球是最合理解释",
+    "counterfactual": "若这是界外球而非罚球，则DAL下一次得分应来自运动战且至少+2，与1331帧DAL=11矛盾，故罚球假设成立"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

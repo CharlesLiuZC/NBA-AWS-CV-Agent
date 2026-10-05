@@ -1,0 +1,129 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001331",
+  "video_second": 1331,
+  "game": {
+    "quarter": 1,
+    "game_clock": "5:14",
+    "shot_clock": 16,
+    "score": "HOU 15-11 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": {
+    "offense": "HOU",
+    "type": "transition_early_spacing",
+    "description": "HOU转换推进早期落位: 持球人右翼推进, 队友已散开弧顶/左侧, DAL 4人退防且多人收在油漆区附近"
+  },
+  "players": [
+    {
+      "id": "out_h1",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣高个球员右路持球推进，号码不可见；浅肤色深发，体型似申京#28但未确认"
+    },
+    {
+      "id": "out_h20",
+      "team": "HOU",
+      "zone": "left_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣背部清晰可见20号，左底角附近走位；20号不在指定球员名单内，按纪律以out标注"
+    },
+    {
+      "id": "out_h2",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣，弧顶偏左已落位，号码不可见"
+    },
+    {
+      "id": "out_h3",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣红鞋，弧顶中路落位，号码不可见"
+    },
+    {
+      "id": "out_h4",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "右上区高个深肤色球员站立观察，疑似杜兰特#7(号码不可见，不确认)"
+    },
+    {
+      "id": "out_d1",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "退防",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "深色球衣，篮下/罚球线左侧退防落位，号码不可见"
+    },
+    {
+      "id": "out_d2",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "退防",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "深色球衣+白色发带，罚球圈附近对位HOU球员；发带特征似华盛顿#25/马绍尔#13，无法确认"
+    },
+    {
+      "id": "out_d3",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣，中路回防移动，号码不可见"
+    },
+    {
+      "id": "out_d4",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣，左翼45度已落位，号码不可见"
+    }
+  ],
+  "ball": {
+    "location": "right_wing",
+    "state": "live_dribble",
+    "holder": "out_h1",
+    "desc": "HOU右翼持球推进中；持球人为白色球衣，号码不可见(疑似申京#28，未确认)"
+  },
+  "features": {
+    "F2_qual": "转换推进阶段尚未形成出手；若持球人直接攻框为低对抗中低难度",
+    "F3_hint": "HOU无球球员提前散开弧顶/左侧已拉开右路推进通道；若持球人确为申京则带高位策应引力",
+    "F4_qual": "Q1 5:14，HOU领先4分，非关键时刻"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_h1", "out_h20", "out_d2"],
+    "space_creator": "HOU三名无球球员提前散开弧顶与左路，为持球人清空右翼推进车道",
+    "gravity_creator": "持球人(out_h1)持球推进吸引DAL退防收缩，底角20号(out_h20)牵制弱侧防守人",
+    "actual_action": "DAL罚球得分(10→11)后HOU抢发推进：右翼持球过半场，队友已提前散开落位，DAL 4人退防中且重心收在油漆区",
+    "alternatives": [
+      { "option": "持球推至弧顶发起挡拆", "probability": 0.35 },
+      { "option": "持球突破攻框/突分", "probability": 0.25 },
+      { "option": "转移左侧底角out_h20外线", "probability": 0.2 },
+      { "option": "等右侧落位球员(疑似杜兰特)到位后交球单打", "probability": 0.2 }
+    ],
+    "why": "shot_clock=16且球在后场推进段，比分增量(DAL+1)确认刚结束罚球死球；HOU白色球衣持球+多名白色球员已在前场落位=转换推进",
+    "counterfactual": "若DAL退防更果断并抢先落成2-3联防/人盯人，HOU此次推进将退化为常规阵地起手，转换得分窗口关闭"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

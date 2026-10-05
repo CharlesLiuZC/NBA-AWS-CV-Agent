@@ -1,0 +1,115 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_001121.jpg",
+  "t": 1121,
+  "material_type": "real_game",
+  "game": {
+    "quarter": "1ST",
+    "game_clock": "6:13",
+    "shot_clock": "20",
+    "score": "HOU 11-08 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "HOU",
+    "handler": "(无,球卡在进攻端篮筐前沿)",
+    "side": "paint(进攻端左侧低位/篮下)"
+  },
+  "formation": {
+    "offense": "HOU: 内线低位卡位抢板+外线拉开(杜兰特右翼落位), 出手后冲抢阵型",
+    "defense": "DAL: 弗拉格低位顶人, 鲍威尔罚球线卡位, 00号弧顶观察, 收缩护框阵型"
+  },
+  "players": [
+    {
+      "id": "out_1: 白色内线球员,白色左腿套+红粉色球鞋,背号不可见(特征近似#17伊森)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "DAL #32",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "DAL #7",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2: 白色球员,白腿套+蓝鞋,背号不可见,被鲍威尔顶在身后",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "DAL #00",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #7",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3: 深色侧翼球员,墨绿配色球鞋,背号不可见",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "zone": "paint",
+    "with_player": "(无,球卡在篮筐前沿,篮板争夺瞬间)"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "禁区周围3-4人扎堆篮板区,外线空间大但球不在外线",
+      "gravity_hint": "球在筐上无持球人;弗拉格与白色内线在低位互锁,是本帧唯一引力对",
+      "contest": "出手已完成(画面外),现在比拼的是篮板卡位强度"
+    },
+    "F3_hint": {
+      "phase": "shot_follow(球卡筐,进攻篮板争夺)",
+      "transition": "false"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "unknown(出手画面不在本帧,仅见球卡筐结果)"
+    }
+  },
+  "teacher": {
+    "event": "投篮不中球卡在筐上,双方内线卡位抢篮板的瞬间",
+    "key_players": ["out_1(白色内线)", "DAL #32 弗拉格", "DAL #7 鲍威尔"],
+    "space_creator": ["HOU #7 杜兰特(右翼拉开)"],
+    "gravity_creator": ["DAL #32 弗拉格(低位顶人吸引收缩)"],
+    "actual_action": "HOU出手球卡筐前沿,白色内线用身体把弗拉格封在底线侧保住内侧位,鲍威尔同时在罚球线顶住另一名白色球员,双方等球落。",
+    "alternatives": [
+      {"option": "球落内侧,白色内线收下前场篮板并直接二次进攻", "probability": 0.45},
+      {"option": "弗拉格从身后绕出收下防守篮板,DAL推转换", "probability": 0.35},
+      {"option": "球弹到罚球线区域由DAL #00收板", "probability": 0.2}
+    ],
+    "why": "卡位几何决定篮板归属:白色球员全程在弗拉格与球筐之间(内侧位),弗拉格只能从背后绕抢;鲍威尔的卡位把HOU第二冲抢点挡在弧顶一侧。",
+    "counterfactual": "若白色内线没有提前绕前卡位,弗拉格将占据篮下内侧位,这记篮板大概率归DAL并直接发动一传反击。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

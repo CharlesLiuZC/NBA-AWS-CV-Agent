@@ -1,0 +1,119 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001436",
+  "video_second": 1436,
+  "game": {
+    "quarter": 1,
+    "game_clock": "4:22",
+    "shot_clock": 22,
+    "score": "HOU 17-16 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": {
+    "offense": "HOU",
+    "type": "transition_advance",
+    "description": "转换推进: HOU白色球员群过中圈向右路展开, DAL 10号等四人中圈附近回位落防, 未落成固定阵地阵型; 持球人未在画面确认"
+  },
+  "players": [
+    {
+      "id": "out_d10",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣背部可见10号，中圈附近回位；10号不在指定DAL名单内，按纪律以out标注"
+    },
+    {
+      "id": "out_d2",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣高个球员，中圈左侧回位，号码不可见；体型似莱夫利#2/弗拉格#32但无法确认"
+    },
+    {
+      "id": "out_d3",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣矮个球员，中圈附近回位，疑似欧文#11但号码不可见，不确认"
+    },
+    {
+      "id": "out_d4",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣球员，中圈左上区域回位，号码不可见"
+    },
+    {
+      "id": "out_h1",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣深肤色球员，画面左侧随队推进，疑似杜兰特#7但号码不可见，不确认"
+    },
+    {
+      "id": "out_h2",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣，右路向前场移动，号码不可见"
+    },
+    {
+      "id": "out_h3",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣，与out_h2并行右路跑动，号码不可见"
+    },
+    {
+      "id": "out_h4",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣高个带胡须球员，右路最前(疑似先过中圈)，疑似申京#28但号码不可见，不确认"
+    }
+  ],
+  "ball": {
+    "location": "unknown",
+    "state": "live",
+    "holder": "unknown",
+    "desc": "画面未见清晰持球者；球权由比分增量推断：DAL 14→16(刚得2分)，shot_clock=22(推进已用2秒)，球权应归HOU，不编造持球人"
+  },
+  "features": {
+    "F2_qual": "转换阶段无出手画面，暂无投篮难度信息",
+    "F3_hint": "HOU右路已有球员先过中圈形成人数推进优势，DAL四人还在中圈附近回位；持球人未确认，球的引力待验证",
+    "F4_qual": "Q1 4:22，HOU领先1分，非关键时刻"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_h4", "out_d10", "out_d3"],
+    "space_creator": "HOU多人分散右路推进，把DAL尚未落位的防线往底角方向拉扯，中路留出通道",
+    "gravity_creator": "unknown(持球人未确认)",
+    "actual_action": "DAL得2分(14→16)后HOU发球快速推进：白色球员群已接近或越过中圈向右前场展开，DAL 10号等四人尚在中圈附近退防落位",
+    "alternatives": [
+      { "option": "持球人直推冲击篮下打转换", "probability": 0.4 },
+      { "option": "过半场即打早期进攻(early offense找顺下/三分)", "probability": 0.35 },
+      { "option": "控下节奏等落位后交杜兰特/申京阵地发起", "probability": 0.25 }
+    ],
+    "why": "比分条DAL 16/HOU 17+shot_clock=22(仅消耗2秒)指向'DAL刚得分、HOU新球权快发'；白色与深色球员的行进方向相反且分居中圈两侧，符合攻防转换瞬间",
+    "counterfactual": "若DAL退防四人2秒内全部落位并指挥对位，HOU转换窗口将关闭并退化为early offense/阵地战；DAL 10号回位速度是下一帧关键观察点"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.5
+}

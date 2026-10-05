@@ -1,0 +1,129 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001401",
+  "video_second": 1401,
+  "game": {
+    "quarter": 1,
+    "game_clock": "4:39",
+    "shot_clock": 18,
+    "score": "HOU 17-14 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": {
+    "offense": "DAL",
+    "type": "halfcourt_4out_dive",
+    "description": "DAL 4-out+顺下: 左翼持球+弧顶32号弗拉格+右底角拉开spacing+21号加福德肘区向篮下切入, HOU收缩油漆区落成人盯人防守"
+  },
+  "players": [
+    {
+      "id": "out_dh",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "unknown",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "深色球衣持球人，左翼45度运球观察(画面左侧)，号码不可见，不确认身份"
+    },
+    {
+      "id": "DAL #32 弗拉格",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣背部可见32号，自弧顶向禁区方向移动，正与防守人拉开或准备接应"
+    },
+    {
+      "id": "DAL #21 加福德",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "深色球衣背部可见21号，自肘区向篮下切入(roll/dive)，身旁有HOU内线贴防"
+    },
+    {
+      "id": "out_d2",
+      "team": "DAL",
+      "zone": "right_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色球衣，右侧底角附近落位拉开，疑似25号华盛顿但号码不可确认"
+    },
+    {
+      "id": "out_h1",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "白色球衣高个侧翼，对位持球人防守姿态(重心低、手臂举起)，疑似杜兰特#7但号码不可见，不确认"
+    },
+    {
+      "id": "out_h2",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "白色球衣，左肘区防守32号弗拉格，号码模糊(疑似1或15)，无法确认"
+    },
+    {
+      "id": "out_h3",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "白色球衣高个浅肤色内线，罚球线至油漆区之间，疑似申京#28对位加福德，号码不可见"
+    },
+    {
+      "id": "out_h4",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "白色球衣深肤色高个内线，右低位附近护框位，疑似亚当斯#12或卡佩拉#30，号码不可见"
+    },
+    {
+      "id": "out_h5",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球衣，篮下底线附近弱侧协防位，号码不可见"
+    }
+  ],
+  "ball": {
+    "location": "left_wing",
+    "state": "live_dribble",
+    "holder": "out_dh",
+    "desc": "DAL左翼持球运球观察，进攻方向为画面右上篮筐(此帧可能为反向机位)"
+  },
+  "features": {
+    "F2_qual": "潜在终结点二选一：加福德篮下接球(低难度高成功率) vs 外线三分(高难度)；当前无出手",
+    "F3_hint": "加福德顺下威胁正压缩HOU防线内收；32号弗拉格弧顶移动牵制其防守人，为左翼持球人保留突破空间",
+    "F4_qual": "Q1 4:39，HOU领先3分，非关键时刻"
+  },
+  "teacher": {
+    "event": "pick_and_roll",
+    "key_players": ["out_dh", "DAL #21 加福德", "DAL #32 弗拉格", "out_h1"],
+    "space_creator": "右底角out_d2(疑似华盛顿)拉开弱侧，强侧清空供持球人操作",
+    "gravity_creator": "加福德向篮下顺下吸引HOU内线收缩；弗拉格弧顶空切/接应牵制第二防线",
+    "actual_action": "DAL半场阵地战：左翼持球观察，加福德自肘区向篮下顺下，弗拉格弧顶向禁区移动接应，HOU多人收缩油漆区护框",
+    "alternatives": [
+      { "option": "击地传球给顺下的加福德终结", "probability": 0.3 },
+      { "option": "左翼持球单打/突破分球", "probability": 0.3 },
+      { "option": "与弗拉格高位挡拆后重新发起", "probability": 0.25 },
+      { "option": "大范围转移右底角out_d2投三分", "probability": 0.15 }
+    ],
+    "why": "中锋顺下+持球人翼侧持球+底线射手拉开的组合是标准PNR/drag结构；HOU收缩油漆区的协防站位反证顺下威胁真实存在；本帧前后(1471/1506)均有PNR标注，时序自洽",
+    "counterfactual": "若HOU选择换防不收缩，加福德顺下将被堵在接球点之外，DAL最优解转为持球人单打或清空一侧强侧低位——下一帧可验证HOU实际选择"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "kb.framefeat.v1",
+  "bvid": "houdal_0201",
+  "frame": "frame_001226.jpg",
+  "t": 1226,
+  "material_type": "real_game",
+  "game": {
+    "quarter": "1ST",
+    "game_clock": "5:27",
+    "shot_clock": "12",
+    "score": "HOU 15-08 DAL",
+    "source": "vlm_read"
+  },
+  "possession": {
+    "team": "DAL",
+    "handler": "DAL #32 弗拉格",
+    "side": "elbow_high(进攻端左侧高位/弧顶偏左)"
+  },
+  "formation": {
+    "offense": "DAL: 弗拉格高位持球观察,大个肘区上提与其对位准备掩护/手递手,左侧翼与拖后各有一名接应点",
+    "defense": "HOU: 20号发带球员贴防持球人,疑似申京守肘区对位,伊森守右翼,护框者(络腮胡,疑杜兰特)沉到底线区"
+  },
+  "players": [
+    {
+      "id": "DAL #32",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "HOU #20",
+      "team": "HOU",
+      "zone": "top",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_1: 白色高个,深色头发,背号不可见(疑#28申京),被深色大个顶住要位",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_2: 深色大个,白色左腿套+浅肤色,背号不可见",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "掩护",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #17",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3: 白色球员,络腮胡+深肤色,背号不可见(疑#7杜兰特),沉在底线区护框位",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_4: 深色侧翼,浅肤色+浅蓝色球鞋,背号不可见",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_5: 深色球员,右侧落位(疑欧文拖后),背号不可见",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "zone": "elbow_high",
+    "with_player": "DAL #32 弗拉格(左手持球于体侧,抬头观察)"
+  },
+  "features": {
+    "F2_qual": {
+      "space_hint": "高位双人小组(弗拉格+肘区大个)4打4外围,弱侧右翼伊森单防,底线区有护框者坐镇",
+      "gravity_hint": "弗拉格持球是引力核心,肘区大个随时上提掩护将决定是否换防",
+      "contest": "持球人被贴防(tight),12秒进攻时间内需要马上做决策"
+    },
+    "F3_hint": {
+      "phase": "halfcourt(DAL阵地进攻,决策点)",
+      "transition": "false"
+    },
+    "F4_qual": {
+      "shot_quality_guess": "未出手;若走掩护获得错位(大个换防弗拉格)则质量高,强突贴防人则中等"
+    }
+  },
+  "teacher": {
+    "event": "弗拉格高位持球面对贴防观察落位,肘区大个准备上掩护的决策瞬间",
+    "key_players": ["DAL #32 弗拉格", "HOU #20(发带防守人)"],
+    "space_creator": ["out_2(肘区大个的掩护威胁)"],
+    "gravity_creator": ["DAL #32 弗拉格(持球+新秀声望使其必然吸引协防预判)"],
+    "actual_action": "独行侠落阵地,弗拉格在弧顶偏左手持球,贴防人全程不给他起步空间;肘区的大个正卡着疑似申京的对位人准备上提打掩护,弱侧伊森和底线护框者都已就位,弗拉格必须在未来两秒内选择挡拆、交底角或单打。",
+    "alternatives": [
+      {"option": "借肘区掩护打挡拆,利用换防攻击错位大个", "probability": 0.35},
+      {"option": "变向强突贴防人,底角有接应点分球", "probability": 0.25},
+      {"option": "手递手交肘区大个后空切", "probability": 0.2},
+      {"option": "横传左侧翼重新组织(进攻时间压力下概率低)", "probability": 0.1}
+    ],
+    "why": "HOU的防守布置(贴持球+肘区顶位+弱侧单防+护框者沉底)是标准的'放角色球员、锁明星'策略;弗拉格作为第一持球点,面对12秒的进攻时间,掩护错位是最优解,因为HOU后场换防体系的错位惩罚能力尚未建立。",
+    "counterfactual": "若HOU改用换防灯火制(不贴死持球人),弗拉格将获得一步起步空间直插禁区,底线护框者(疑杜兰特)必须放弃弱侧收缩,右侧底角将被完全放空。"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

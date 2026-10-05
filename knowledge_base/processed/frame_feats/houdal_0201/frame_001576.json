@@ -1,0 +1,127 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001576",
+  "video_second": 1576,
+  "game": {
+    "quarter": 1,
+    "game_clock": "3:12",
+    "shot_clock": 20,
+    "score": "HOU 21-18 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": {
+    "offense": "DAL",
+    "type": "halfcourt_early_offense_ball_screen",
+    "description": "独行侠早期阵地进攻: 11号欧文弧顶偏左持球试探, 伊森左翼对位, 杜兰特中路退防落位, 双高在肘区/油漆区站位, 高个深色球员左路拖后接应"
+  },
+  "players": [
+    {
+      "id": "11",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "深色11号欧文弧顶偏左运球持球试探, 号码清晰, 控卫身形吻合"
+    },
+    {
+      "id": "17",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "白色17号伊森左翼对位移动, 准备应对欧文突破, 号码清晰"
+    },
+    {
+      "id": "7",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色7号杜兰特中圈偏左落位观察, 弱侧协防位, 号码清晰"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色头带球员罚球线一带站位, 号码不可辨, 头带特征疑似亚当斯#12"
+    },
+    {
+      "id": "21",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "掩护",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色21号加福德在头带球员侧翼站位, 呈即将上提做掩护/接球姿态, 号码可辨"
+    },
+    {
+      "id": "out_32",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色高个球员左路拖后跟进, 号码隐约似32, 低置信疑似弗拉格"
+    },
+    {
+      "id": "out_unk",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "右侧油漆区深色高个球员低位站位, 号码不可辨, 疑似莱夫利#2"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "右肘区白色球员对位深色高个, 号码不可辨, 疑似史密斯#10/伊森轮转位"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "弧顶中路白色球员走动落位, 号码不可辨, 疑似范弗里特#5"
+    }
+  ],
+  "ball": {
+    "location": "left_wing",
+    "state": "live_dribble",
+    "holder": "11",
+    "desc": "球在11号欧文手中低位运球试探"
+  },
+  "features": {
+    "F2_qual": "本帧未出手, 欧文持球试探阶段, 潜在出手(后撤步三分/突破上篮)难度中高",
+    "F3_hint": "欧文持球为全场最高引力点, 已牵动伊森贴防; 加福德上提站位暗示掩护配合; 杜兰特弱侧收缩随时准备轮转协防",
+    "F4_qual": "首节中段(3:12), 火箭领先3分, 常规回合, 关键度低"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["DAL 11 欧文", "HOU 17 伊森", "HOU 7 杜兰特", "DAL 21 加福德"],
+    "space_creator": "DAL 双高肘区站位+弗拉格拖后, 清空左侧供欧文单打走廊",
+    "gravity_creator": "欧文弧顶持球引力, 迫使火箭防线向左翼倾斜, 伊森不能放空",
+    "actual_action": "欧文弧顶偏左持球运球试探, 伊森贴防对位, 加福德高位准备掩护/接应, 杜兰特中路退防观察弱侧, 双方阵型完全展开、进攻即将发起",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.45},
+      {"option": "defense_set", "probability": 0.1}
+    ],
+    "why": "控卫持球+内线上提站位是挡拆发起前的标准形态; 欧文亦可能直接单打, 故isolation与pick_and_roll并列为高概率",
+    "counterfactual": "若火箭提前夹击欧文→加福德顺下4打3, 杜兰特需横向轮转; 若换防→欧文可点名慢速中锋单打; 若伊森绕掩护追防不及时→欧文获得熟悉的中距离/后撤步三分出手机会"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.78
+}

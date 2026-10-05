@@ -1,0 +1,109 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001541",
+  "video_second": 1541,
+  "game": {
+    "quarter": 1,
+    "game_clock": "3:29",
+    "shot_clock": 12,
+    "score": "HOU 19-18 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": {
+    "offense": "DAL",
+    "type": "halfcourt_paint_finish",
+    "description": "独行侠阵地进攻篮下终结瞬间: 深色球员篮下起跳出手, 白色球员腾空干扰; 肘区00号与白色对位者站立观察, 头带白色长人高位, 高个深色球员在进攻落位后方, 右下深色球员向右角退动"
+  },
+  "players": [
+    {
+      "id": "out_unk",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "深色球员篮下起跳终结(扣篮/上篮), 号码不可辨, 疑似加福德#21/莱夫利#2"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": "full",
+      "desc": "白色球员同时腾空伸手干扰封盖, 号码不可辨, 疑似亚当斯#12/卡佩拉#30"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色头带球员高位肘区站立, 号码不可辨, 头带特征疑似亚当斯#12"
+    },
+    {
+      "id": "out_00",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色00号高位站定观察篮下攻防, 无人贴防"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色球员贴在深色00号身旁对位, 号码不可辨"
+    },
+    {
+      "id": "out_32",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "深色高个球员在进攻落位后方(弧顶偏左)走动, 号码隐约似32, 低置信疑似弗拉格"
+    },
+    {
+      "id": "out_unk",
+      "team": "DAL",
+      "zone": "right_corner",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "右下角深色球员向右侧底角方向退动, 号码不可辨, 疑似华盛顿#25/马绍尔#13"
+    }
+  ],
+  "ball": {
+    "location": "paint",
+    "state": "shot_in_progress",
+    "holder": "out_unk(DAL篮下终结者)",
+    "desc": "球在深色终结者手中向篮筐伸出, 出手瞬间; 依1576帧比分(DAL仍18分)推断此投未中"
+  },
+  "features": {
+    "F2_qual": "篮下起跳终结且白色护框者同时腾空正面对抗, 干扰充分, 难度中高",
+    "F3_hint": "篮下终结者吸引白色长人腾空协防; 弧顶00号完全无人贴防, 为被放空的接应点",
+    "F4_qual": "首节中段(3:29), 火箭刚反超1分, 追分回应回合, 关键度低偏中"
+  },
+  "teacher": {
+    "event": "pick_and_roll",
+    "key_players": ["DAL 篮下终结者(out_unk)", "HOU 护框者(out_unk)", "DAL out_00"],
+    "space_creator": "DAL out_00 弧顶无贴防落位, 压迫火箭护框不敢过度收缩",
+    "gravity_creator": "深色篮下终结者的油漆区引力, 吸引白色内线全员起跳",
+    "actual_action": "深色球员篮下起跳完成扣篮/上篮出手, 白色长人腾空封盖干扰, 双方肘区球员站定观察; 该投未命中(依后续帧比分推断), 火箭收板后于3:12前再得2分",
+    "alternatives": [
+      {"option": "offensive_rebound", "probability": 0.35},
+      {"option": "transition", "probability": 0.3}
+    ],
+    "why": "比分胶着时的篮下强对抗回应攻, 与挡拆/二次进攻终结形态吻合; 球权随后易主且比分未变, 支持出手未中判断",
+    "counterfactual": "若护框者晚半拍起跳→独行侠追平; 若终结者选择分球弧顶00号→无人贴防的空位三分; 若火箭头带长人不协防→1对1篮下终结成功率更高"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

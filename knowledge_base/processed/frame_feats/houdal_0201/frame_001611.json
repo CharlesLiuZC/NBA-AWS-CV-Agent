@@ -1,0 +1,109 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001611",
+  "video_second": 1611,
+  "game": {
+    "quarter": 1,
+    "game_clock": "2:54",
+    "shot_clock": 24,
+    "score": "HOU 21-20 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": {
+    "offense": "HOU",
+    "type": "transition_advancing",
+    "description": "独行侠得分后(18→20)的攻防转换瞬间: 24秒计时器重置, 白色火箭多人向前场跑动推进, 深色独行侠球员向本方半场退防, 杜兰特位于中圈附近持球/接应, 阵型未落定"
+  },
+  "players": [
+    {
+      "id": "7",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色7号杜兰特位于中圈下沿, 手部附近有球体(中置信), 疑似持球/接应推进, 号码清晰"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "白色大胡子球员沿右路快下, 号码不可辨, 疑似申京#28"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "左上方白色头带球员向前跑动, 号码不可辨, 疑似亚当斯#12"
+    },
+    {
+      "id": "out_unk",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": "partial",
+      "desc": "远端边线附近两名白色球员跑动落位, 号码不可辨"
+    },
+    {
+      "id": "out_unk",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "左侧深色球员全速退防跑动, 号码不可辨, 疑似莱夫利#2/华盛顿#25"
+    },
+    {
+      "id": "out_unk",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "中圈附近深色高个球员退防, 号码不可辨, 身形疑似弗拉格#32"
+    },
+    {
+      "id": "out_unk",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": "full",
+      "desc": "中右侧深色球员退防跑动, 号码不可辨, 疑似欧文#11/马绍尔#13"
+    }
+  ],
+  "ball": {
+    "location": "backcourt",
+    "state": "live",
+    "holder": "unknown",
+    "desc": "球体在杜兰特(白7)手部附近但画面不清晰, 持球人存疑; 依比分变化与24秒重置推断火箭持球推进"
+  },
+  "features": {
+    "F2_qual": "本帧未出手, 转换推进阶段, 不可评估",
+    "F3_hint": "转换中深色防线未落位, 杜兰特若持球推进将形成错位吸引; 白色大胡子球员右路快下是首要传球目标, 空间引力暂未成形",
+    "F4_qual": "首节末段(2:54), 火箭领先1分, 转换过渡回合, 关键度低"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU 7 杜兰特", "HOU 快下大个子(out_unk, 疑似申京)", "DAL 退防群(out_unk)"],
+    "space_creator": "右路快下球员拉开纵深, 迫使独行侠退防者回头盯人",
+    "gravity_creator": "杜兰特持球推进的转换引力, 独行侠任何一人上抢延误都会放空侧翼快下者",
+    "actual_action": "独行侠刚得分(依比分18→20推断)后攻防转换, 火箭多人前场跑动, 杜兰特中圈附近持球/接应, 独行侠至少3人向本方半场回防, 双方均未落成阵型",
+    "alternatives": [
+      {"option": "fast_break", "probability": 0.3},
+      {"option": "dead_ball_reset", "probability": 0.1}
+    ],
+    "why": "24秒重置+全场散开跑动+刚发生的比分变化, 是得分后转换回合的典型画面; 无死球迹象故排除dead_ball_reset为主事件",
+    "counterfactual": "若快下者摆脱退防→杜兰特长传即形成快攻上篮; 若独行侠退防到位→火箭退回阵地进攻, 大概率交申京/杜兰特发起挡拆; 若火箭选择抢投转换三分→难度高但可打乱独行侠部署"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}
