@@ -1,0 +1,50 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001821.jpg",
+  "video_ts_sec": 1821,
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "1:42",
+    "shot_clock": 21,
+    "score": "HOU 23-22 DAL",
+    "source": "vlm_read",
+    "attack_dir": "screen_right",
+    "venue": "Toyota Center (HOU主场, ESPN/CCTV5转播记分牌)"
+  },
+  "possession": "DAL",
+  "possession_confidence": 0.85,
+  "zone_convention": "zone按进攻方(DAL,攻画面右侧篮筐)面向篮筐命名;desc保留画面原始方位",
+  "formation": "DAL快推刚过半场未落位(1持球推进+内线先行要位);HOU退防回位中,内线已回到禁区前沿",
+  "players": [
+    {"id": "out_1821_1", "team": "DAL", "desc": "深色球衣持球人,中线偏左运球推进,号码不可读", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true},
+    {"id": "out_1821_2", "team": "DAL", "desc": "深色球衣,罚球圈远端(AT&T标志附近)先行落位", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_1821_3", "team": "DAL", "desc": "深色高个内线,右侧禁区边缘卡位要球", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true},
+    {"id": "out_1821_4", "team": "HOU", "desc": "白色球衣,中圈附近回防,黄色球鞋,号码不可读", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_1821_5", "team": "HOU", "desc": "白色高个内线,右侧肘区/禁区前沿护位,号码不可读", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_1821_6", "team": "HOU", "desc": "白色球衣,画面最右(篮筐近端底角区域)回位", "zone": "right_corner", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_1821_7", "team": "DAL", "desc": "深色球衣,画面左边缘边线附近跟进上球", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true}
+  ],
+  "ball": {"holder": "out_1821_1", "zone": "backcourt", "state": "dribble", "note": "中线附近运球推进,清晰可见"},
+  "features": {
+    "F2_qual": "本帧无出手;推进未落位,出手点未形成",
+    "F3_hint": "持球人推进牵动退防站位;暂无固定引力点",
+    "F4_qual": "keyness=low (Q1 1:42, 分差1分, 早节非关键时刻)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1821_1"],
+    "space_creator": "out_1821_1 (持球推进速度暂时压住退防线)",
+    "gravity_creator": "out_1821_1 (持球人)",
+    "actual_action": "DAL后场推进刚过中线(shot clock 21, 仅耗约3秒);HOU退防中内线先行回位,DAL内线已在右侧禁区卡位要球,外线跟进落位未完成",
+    "alternatives": [
+      {"option": "过半场后转常规半场阵地落位", "probability": 0.6},
+      {"option": "继续提速early offense直塞内线要位者", "probability": 0.3},
+      {"option": "持球人借内线上提打早期挡拆", "probability": 0.1}
+    ],
+    "why": "球在中线附近持球推进、双方均未落成完整攻防阵型、shot clock仅消耗3秒,符合transition(攻守转换推进)定义",
+    "counterfactual": "若HOU退防再慢1-2秒,DAL可形成早期攻框或错位;若DAL主动拖速落阵,本帧价值退化为普通阵地起手"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62,
+  "notes": "全部球员号码不可读,统一out_N处理;比分/时钟/进攻方向取自记分牌与画面布局"
+}

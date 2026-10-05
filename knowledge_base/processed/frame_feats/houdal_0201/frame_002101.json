@@ -1,0 +1,99 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame_file": "frame_002101.jpg",
+  "video_time_sec": 2101,
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "30.4",
+    "shot_clock": "17",
+    "score": "HOU 28-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU半场落位:持球/接球点右肘高位,弧顶+左翼+右底角拉开;DAL人盯人对位落位中",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣右肘高位,举右臂接球/要球姿态,背号不可辨;疑似持球点但球体未确认入画"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "深色球衣络腮胡防守者,自右路向接球点逼近"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "深色球衣高个,左侧低位/肘部落位卡人"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "top",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣弧顶站立拉开,胸号隐约似10(疑似#10史密斯,不可确认)"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣左上边线附近,背号隐约似1/13,不可确认"
+    },
+    {
+      "id": "out_6",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣右侧底角区域(黄色球鞋),站位拉开"
+    }
+  ],
+  "ball": {
+    "visible": false,
+    "location": "unknown(疑似右肘区out_1手中,手部未见球体,不确认)",
+    "holder": "unknown(疑似HOU out_1)"
+  },
+  "features": {
+    "F2_qual": "全景机位无出手动作,本帧不可用于投篮难度;进攻时钟17s+30.4s为回合阶段建模提供锚点",
+    "F3_hint": "HOU空间拉开良好(弧顶/左翼/右底角+右肘轴心),呈4-out围绕肘区持球点结构;DAL对球施压未到位(out_2尚在移动中),引力点待持球确认",
+    "F4_qual": "关键度中:Q1最后30.4秒28-28平分,连续第7次交替领先的拉锯段(2136帧字条佐证),非clutch但节奏紧绷",
+    "scene_note": "篮架上方时钟显示30.1与计分条30.4一致;另有35号裁判站于中圈附近,未计入players"
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["HOU out_1(右肘接球点/疑似持球)", "DAL out_2(对球防守者)"],
+    "space_creator": "HOU out_4/out_6(弧顶与右底角拉空间,疑似#10史密斯于弧顶)",
+    "gravity_creator": "HOU out_1(右肘高位轴心,若为申京式肘区策应点则引力最强;号码不可读,存疑)",
+    "actual_action": "Q1末30.4秒28-28,HOU半场进攻早期:右肘高位白队球员举手接球/要球,DAL防守者右路逼近尚未落位贴防,其余HOU球员弧顶/左翼/右底角拉开,进攻时钟17s",
+    "alternatives": [
+      {"option": "defense_set", "probability": 0.4},
+      {"option": "pick_and_roll", "probability": 0.3},
+      {"option": "isolation", "probability": 0.2},
+      {"option": "offensive_rebound_scram", "probability": 0.1}
+    ],
+    "why": "进攻时钟17s属回合早期,双方均在落位而非执行中,故defense_set为主判;肘区轴心+周围拉开是HOU典型PnR/手递手起手式,PnR为次选;无快攻痕迹排除transition",
+    "counterfactual": "若out_2不及时贴防,肘区接球点将获得面筐攻击或策应传球的一拍优势;若HOU此回合打成(对照2136帧HOU 28→30),则本帧为反超回合的发起帧,叙事价值上升"
+  },
+  "notes": "比分/节次/双时钟均由计分条直接读出(ESPN bug: DAL 28 HOU 28, 1ST 30.4, 17)。possession=HOU为推断:白队围绕左侧篮筐落位且进攻时钟运行。球员背号因全景距离多数不可辨,全部按out_N+描述处理,禁止编造号码。",
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62
+}

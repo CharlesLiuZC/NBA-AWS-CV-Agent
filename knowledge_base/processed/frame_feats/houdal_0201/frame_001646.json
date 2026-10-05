@@ -1,0 +1,96 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001646.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "2:37",
+    "shot_clock": "5",
+    "score": "HOU 21-20 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown(疑似死球:深色球衣球员坐地、双方站立;不排除活球短暂停滞,shot clock仍显示5)",
+  "formation": "篮下及周边4-6人聚集混战,右侧两名单兵拉开;无清晰落位阵型,疑似回合间隙/死球",
+  "players": [
+    {
+      "id": "20",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣20号(背号清晰),向左侧低区/底线方向跑动"
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣6号(用户清单无此号),左臂前伸指向,似在指挥落位/示意球权"
+    },
+    {
+      "id": "out_21",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣戴白色发带,号码读作21(用户清单无;清单中20号为发带球员,本帧发带者号码读21,存疑),右臂高举似向裁判示意或要位"
+    },
+    {
+      "id": "out_dal_sitting",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "unknown(坐地,非站立动作)",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣球员坐于罚球线附近地板,号码不可读;金发+身形疑似#32弗拉格(未证实)"
+    },
+    {
+      "id": "out_dal_b",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣球员站于坐地球员右后方,号码不可读"
+    },
+    {
+      "id": "out_hou_tall",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "高个白色球衣球员沿右侧走动,红色球鞋,号码不可见;身形疑似#7杜兰特(未证实)"
+    }
+  ],
+  "ball": {
+    "location": "unknown(篮筐附近橙色物为篮筐圈,不能确认为球;画面内未见明确球体)",
+    "holder": null,
+    "state": "unknown(疑似死球)"
+  },
+  "features": {
+    "F2_qual": "投篮难度: 不适用(本帧无出手瞬间);篮下多人卡位,若形成补篮难度低但对抗高",
+    "F3_hint": "引力线索: 禁区内4-6人聚集,双方内线互相卡位;两翼拉空;疑似得分/停球后的回防-落位过渡",
+    "F4_qual": "关键度: 低——Q1中段分差1分的常规回合间隙;1080P清晰,CCTV5转播含ESPN记分牌可读,适合作背景帧"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_dal_sitting(疑似弗拉格)", "out_21(发带白衫球员)", "out_6"],
+    "space_creator": "unknown(死球间隙无明确空间创造)",
+    "gravity_creator": "unknown",
+    "actual_action": "深色球衣球员倒地坐地,双方球员减速站立,疑似裁判鸣哨后的死球间隙;发带白衫球员举臂似在示意犯规/要球,深色6号前伸手指向落位方向",
+    "alternatives": [
+      {"option": "dead_ball_reset", "probability": 0.5},
+      {"option": "offensive_rebound", "probability": 0.2},
+      {"option": "transition", "probability": 0.2},
+      {"option": "defense_set", "probability": 0.1}
+    ],
+    "why": "倒地球员+全员站立+无人跑位指向死球;但shot clock仍显示5且无人列队,亦可能是篮板争抢后的短暂停滞",
+    "counterfactual": "若为活球(如进攻篮板未停表),下一帧应出现球权争夺与快速推进;若为死球,应出现裁判手势与发球列队"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

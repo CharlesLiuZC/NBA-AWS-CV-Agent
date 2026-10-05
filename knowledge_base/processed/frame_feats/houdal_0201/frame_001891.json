@@ -1,0 +1,50 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001891.jpg",
+  "video_ts_sec": 1891,
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "1:07",
+    "shot_clock": 20,
+    "score": "HOU 26-22 DAL",
+    "source": "vlm_read",
+    "attack_dir": "screen_right",
+    "venue": "Toyota Center (HOU主场, ESPN/CCTV5转播记分牌)"
+  },
+  "possession": "DAL",
+  "possession_confidence": 0.85,
+  "zone_convention": "zone按进攻方(DAL,攻画面右侧篮筐)面向篮筐命名;desc保留画面原始方位",
+  "formation": "DAL发球后快推过渡期(1持球推进+跟进者+内线先行);HOU得分后散点退防落位中",
+  "players": [
+    {"id": "out_1891_1", "team": "DAL", "desc": "深色球衣,画面左上边线附近持球推进刚过中场,号码不可读", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true},
+    {"id": "out_1891_2", "team": "HOU", "desc": "白色球衣,青蓝色球鞋,画面中部偏左横向退防,号码不可读", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_1891_3", "team": "DAL", "desc": "深色球衣,中圈右侧跟进上球,号码不可读", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true},
+    {"id": "out_1891_4", "team": "DAL", "desc": "深色球衣,号码读似31(低置信,或为21加福德误读,不在可确认名单),画面中部偏右向前跑位", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_1891_5", "team": "HOU", "desc": "白色球衣,疑似发带特征(中低置信,或为#20发带球员,不强行归属),画面中下部退防对位", "zone": "top", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_1891_6", "team": "DAL", "desc": "深色球衣,号码读似30(低置信,或为13马绍尔误读),画面中下部先行内线落位", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true},
+    {"id": "out_1891_7", "team": "HOU", "desc": "白色球衣,画面右端篮筐附近回收护位,号码不可读", "zone": "paint", "action": "退防", "pressure": "open", "visible": true}
+  ],
+  "ball": {"holder": "out_1891_1", "zone": "backcourt", "state": "dribble", "note": "球体不完全清晰,但阵型(深色队全员向前、白色队退防)指向左上持球人推进"},
+  "features": {
+    "F2_qual": "本帧无出手;HOU上一回合刚以三分/2+1得分(23→26),本帧为转换推进段",
+    "F3_hint": "推进人引力尚未成型;HOU退防阵型未落位为DAL早期进攻窗口",
+    "F4_qual": "keyness=low (Q1 1:07, 分差4分)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1891_1"],
+    "space_creator": "out_1891_1 (持球推进压缩HOU落位时间)",
+    "gravity_creator": "out_1891_1 (持球人)",
+    "actual_action": "HOU命中三分后(26-22),DAL发球快推过半场(shot clock 20,回合开始约4秒);HOU散点退防,内线先行回收,外线对位尚未全部落位",
+    "alternatives": [
+      {"option": "过半场后转半场阵地落位", "probability": 0.55},
+      {"option": "继续提速打早期进攻(外线三分或内线空接)", "probability": 0.35},
+      {"option": "持球人借掩护急停三分", "probability": 0.1}
+    ],
+    "why": "刚失分后对方发球快推、双方阵型未落成、shot clock近乎满格,符合transition特征;比分链(1856帧23-22 → 本帧26-22)证实HOU上一回合得3分",
+    "counterfactual": "若HOU退防再慢,DAL早期三分或攻框概率显著上升;若DAL停球落阵,HOU落位完成后本回合退化为常规阵地攻防"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55,
+  "notes": "号码31/30为低置信读数且不在给定DAL名单,按out_N处理并在desc记录可能误读方向;进攻方向与1856/1926帧构成固定机位一致的比分链"
+}

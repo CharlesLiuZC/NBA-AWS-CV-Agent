@@ -1,0 +1,52 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001926.jpg",
+  "video_ts_sec": 1926,
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "52.9",
+    "shot_clock": 20,
+    "score": "HOU 26-25 DAL",
+    "source": "vlm_read",
+    "attack_dir": "screen_left",
+    "venue": "Toyota Center (HOU主场, ESPN/CCTV5转播记分牌)"
+  },
+  "possession": "HOU",
+  "possession_confidence": 0.85,
+  "zone_convention": "zone按进攻方(HOU,攻画面左侧篮筐)面向篮筐命名(画面下方=进攻者左侧);desc保留画面原始方位",
+  "formation": "HOU 4-out+高位接应半场落位:弧顶持球+高位#20+左底角+左翼拉开;DAL收缩防守:双内线镇禁区,弧顶一对一贴防",
+  "players": [
+    {"id": "out_1926_1", "team": "HOU", "desc": "白色球衣弧顶持球人,双手持球观察,号码不可读", "zone": "top", "action": "持球单打", "pressure": "tight", "visible": true},
+    {"id": "out_1926_2", "team": "DAL", "desc": "深色球衣,弧顶正对持球人领防,号码不可读", "zone": "top", "action": "协同防守", "pressure": "tight", "visible": true},
+    {"id": "20", "team": "HOU", "desc": "白色球衣+发带特征(与给定名单#20发带球员匹配,中置信),罚球圈高位接应位", "zone": "elbow_high", "action": "无球跑动", "pressure": "open", "visible": true},
+    {"id": "out_1926_3", "team": "DAL", "desc": "深色高个内线,号码读似30/31(低置信,或为13/21误读,不在可确认名单),禁区中路收缩/换防准备", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true},
+    {"id": "out_1926_4", "team": "DAL", "desc": "深色高个内线,篮筐近端低位卡位护框,号码不可读", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true},
+    {"id": "out_1926_5", "team": "HOU", "desc": "白色2号(不在给定名单),篮筐近端底角拉开站位", "zone": "left_corner", "action": "外弹", "pressure": "open", "visible": true},
+    {"id": "out_1926_6", "team": "HOU", "desc": "白色15号(不在给定名单),黄色球鞋,画面右下(进攻方左翼深处)拉开站位", "zone": "left_wing", "action": "外弹", "pressure": "open", "visible": true},
+    {"id": "out_1926_7", "team": "HOU", "desc": "白色球衣,画面右翼延长区域弱侧落位,号码不可读(疑7,不强行归属)", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true}
+  ],
+  "ball": {"holder": "out_1926_1", "zone": "top", "state": "held", "note": "弧顶持球清晰可见,shot clock 20(回合已耗约4秒,呼应DAL刚命中三分22→25后的发球)"},
+  "features": {
+    "F2_qual": "无出手瞬间;潜在出手点=弧顶持球三分/左翼15号/左底角2号,均为中高难度三分点;高位#20为 中距离/顺下 双选项点",
+    "F3_hint": "弧顶持球人被tight贴防=第一引力点;高位#20接应位迫使DAL内线决定上提与否,双内线收缩正被spacing惩罚",
+    "F4_qual": "keyness=low (Q1 52.9, 分差1分)"
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_1926_1", "20", "out_1926_3"],
+    "space_creator": "out_1926_6 (左翼)+out_1926_5 (左底角) 双射手拉开,锁住DAL弱侧收缩",
+    "gravity_creator": "out_1926_1 (弧顶持球人,持球突破/三分双重威胁)",
+    "actual_action": "DAL命中三分追至25-26后,HOU发球进入半场阵地(回合约4秒):弧顶持球观察,高位#20接应,双射手底角/翼侧拉开;DAL双内线收缩护框、弧顶贴防,防线处于read状态",
+    "alternatives": [
+      {"option": "持球人与高位#20手递手(DHO)后进攻", "probability": 0.3},
+      {"option": "持球人单打突破/后撤步三分", "probability": 0.3},
+      {"option": "内线上提挡拆发起", "probability": 0.25},
+      {"option": "弱侧无球掩护后底角/翼侧接球出手", "probability": 0.15}
+    ],
+    "why": "攻防双方均已成set(进攻spacing完成+防守收缩落位)且无明确发动动作,归为半场set攻防;球权归属与进攻方向由比分链(1891帧26-22 → 本帧26-25 → 1961帧28-25)闭环验证",
+    "counterfactual": "若DAL换防上提,禁区护框消失,HOU顺下/空切收益放大;若DAL坚决收缩夹击持球人,弱侧形成4打3,左翼15号/左底角2号将获空位三分——与F3引力读数一致"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6,
+  "notes": "白色2/15不在给定HOU名单按out处理;深色30/31为低置信读数记入desc;#20仅凭发带特征中置信归属"
+}

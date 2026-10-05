@@ -1,0 +1,45 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001961.jpg",
+  "video_ts_sec": 1961,
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "39.5",
+    "shot_clock": 24,
+    "score": "HOU 28-25 DAL",
+    "source": "vlm_read",
+    "attack_dir": "n/a",
+    "venue": "Toyota Center (HOU主场, ESPN/CCTV5转播记分牌)"
+  },
+  "possession": "DAL",
+  "possession_confidence": 0.7,
+  "zone_convention": "特写镜头无阵型信息,zone不可用",
+  "formation": "特写镜头,阵型不可读;shot clock 24满格+比分链(1926帧26-25 → 本帧28-25)指向HOU刚得2分、DAL新回合即将发球",
+  "players": [
+    {"id": "out_1961_1", "team": "HOU", "desc": "白色H-Town城市版球衣特写:黑色扭搏辫短发、无发带,胸前H-Town红色手写体,号码下缘被画面裁切,读似'2x'(不强行归属;发型特征与#20发带球员不符)", "zone": "unknown", "action": "unknown", "pressure": "unknown", "visible": true},
+    {"id": "out_1961_2", "team": "unknown", "desc": "画面左边缘一截肩/臂入镜的半身人影,球衣颜色不可辨", "zone": "unknown", "action": "unknown", "pressure": "unknown", "visible": true}
+  ],
+  "ball": {"holder": "unknown", "zone": "unknown", "state": "unknown", "note": "特写画面无球体"},
+  "features": {
+    "F2_qual": "无出手信息(特写帧)",
+    "F3_hint": "无引力信息(特写帧);可用作球衣/球员识别锚点帧",
+    "F4_qual": "keyness=low (Q1 39.5, 分差3分,死球间歇)"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1961_1"],
+    "space_creator": "unknown",
+    "gravity_creator": "unknown",
+    "actual_action": "转播切HOU球员面部/上身特写(H-Town球衣),无战术动作可读;结合比分链,HOU刚在1926帧后的回合得2分,当前为得分后死球/发球前间歇,shot clock 24表明DAL新回合即将开始",
+    "alternatives": [
+      {"option": "HOU刚得分后的间歇/回防特写", "probability": 0.7},
+      {"option": "罚球准备特写", "probability": 0.2},
+      {"option": "暂停后回场特写", "probability": 0.1}
+    ],
+    "why": "近景特写+比分链+shot clock满格,均指向死球/发球重置阶段,无阵型与球权动作可读",
+    "counterfactual": "特写帧对战术分析无增量;若需补足该时刻战术上下文,应回溯1926→1961之间的出手瞬间帧(约1961-35s窗口内)"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.45,
+  "notes": "特写镜头画面内仅1-2名球员可见,'每帧players≥5'在本帧物理上不可满足,按'读不出→unknown禁止编造'纪律处理,仅列实际可见者;比分/时钟取自记分牌"
+}

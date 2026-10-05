@@ -1,0 +1,58 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001751.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "1:57",
+    "shot_clock": "17",
+    "score": "HOU 21-22 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown(死球/暂停期间,画面为替补席特写)",
+  "formation": "替补席特写:无场上阵型可判",
+  "players": [
+    {
+      "id": "32",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "unknown(坐于替补席,非场上动作)",
+      "pressure": "open",
+      "visible": true,
+      "note": "MAVS 32弗拉格,球衣内穿白色长袖,坐场边座椅,双手交握于身前,张嘴喘气/与人交谈"
+    },
+    {
+      "id": "out_dal_bench",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "unknown(坐于替补席)",
+      "pressure": "open",
+      "visible": true,
+      "note": "蓝色训练服(UTSW标志+MAVERICKS字样)+白色发带球员,坐于弗拉格右侧,疑似DAL替补成员"
+    }
+  ],
+  "ball": {
+    "location": "unknown(不在画面内)",
+    "holder": null,
+    "state": "unknown(死球/暂停推断)"
+  },
+  "features": {
+    "F2_qual": "投篮难度: 不适用——无投篮画面",
+    "F3_hint": "引力线索: 不适用;可用信息为弗拉格体能/情绪状态(张嘴喘气,似高强度回合后被换下或暂停休息)",
+    "F4_qual": "关键度: 低——暂停/死球间隙人像特写;1080P面部细节清晰,可作球员识别(弗拉格正面样本)与疲劳状态标注样本"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["32弗拉格(DAL)"],
+    "space_creator": "unknown",
+    "gravity_creator": "unknown",
+    "actual_action": "弗拉格坐于场边替补席休息,无场上战术动作;记分牌停于1:57/shot17,与下一帧(shot24)组合指向一次暂停或死球重置",
+    "alternatives": [
+      {"option": "dead_ball_reset", "probability": 0.85},
+      {"option": "clutch_time", "probability": 0.15}
+    ],
+    "why": "转播把特写切给替补席+球员就座+比赛时间静止,是暂停/死球期间的典型画面语言",
+    "counterfactual": "若此为弗拉格被换下而非暂停,其下场期间DAL攻防对位将变化;若为暂停,DAL下一攻大概率围绕弗拉格重新发起"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

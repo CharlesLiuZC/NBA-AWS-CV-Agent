@@ -1,0 +1,105 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_001716.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "2:06",
+    "shot_clock": "4.5",
+    "score": "HOU 21-22 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(置信约0.55;球在空中飞向篮筐,近筐深色球员双臂高举更似防守护框;不能完全排除DAL空接进攻)",
+  "formation": "半场阵地:禁区及周边8-9人高密度拥堵,两翼基本拉空;白衫10号正从底部向弧顶/禁区移动",
+  "players": [
+    {
+      "id": "out_hou_big",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣高个大个子居中禁区,手臂上举(疑似刚完成内线出手或正在卡位),号码不可见;疑似申京/亚当斯/卡佩拉之一,不可辨"
+    },
+    {
+      "id": "out_dark_rim",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色球衣球员在篮下双臂高举,更似封盖干扰/护框(或空接接应,置信低),号码不可读"
+    },
+    {
+      "id": "out_15",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣号码读作15(用户清单无15;若实为5号则为范弗里特,若为真实阵容15号可能即卡佩拉——用户清单给30号,均存疑),站于禁区右侧"
+    },
+    {
+      "id": "10",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣10号史密斯(背号清晰),从画面底部向弧顶/禁区方向移动"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣号码读作2(或1=阿门·汤普森,置信低),荧光黄球鞋,画面右下角向右移动"
+    },
+    {
+      "id": "out_dark_13",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣号码读作13(疑似马歇尔,置信中),禁区左侧卡位"
+    },
+    {
+      "id": "out_10_dal",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣10号(用户清单无此号),左臂白色护臂,站于禁区右侧边缘,号码清晰"
+    }
+  ],
+  "ball": {
+    "location": "in_air(篮筐上方高位弧线,飞行中)",
+    "holder": null,
+    "state": "球已出手/吊传在空中,指向篮筐"
+  },
+  "features": {
+    "F2_qual": "投篮难度: 中-高(若为压哨前内线强起)——shot clock仅4.5秒,出手被迫提前;禁区多人拥堵对抗",
+    "F3_hint": "引力线索: 禁区8-9人收缩,弱侧45度/底角存在理论空位;深色球员集体缩在油漆区,白衫10号上提暗示接应/补射点在弧顶",
+    "F4_qual": "关键度: 中——Q1落后1分的回合(HOU 21-22),进攻时间耗尽前的关键出手;1080P全景,记分牌清晰"
+  },
+  "teacher": {
+    "event": "pick_and_roll",
+    "key_players": ["out_hou_big(白衫大个子)", "out_dark_rim(深色护框者)", "10史密斯(HOU)"],
+    "space_creator": "unknown(阵型拥堵,未见明确空间创造;若为大个子内线单打,两翼拉空即为其空间来源)",
+    "gravity_creator": "禁区拥堵本身——8-9人收缩油漆区,使弱侧45度/底角的射手获得理论空位",
+    "actual_action": "球以高弧线飞向篮筐(内线强起出手或高位吊传),近筐深色球员双臂高举干扰,白衫大个子居中,多人卡位抢篮板位",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.4},
+      {"option": "isolation", "probability": 0.35},
+      {"option": "transition", "probability": 0.15},
+      {"option": "offensive_rebound", "probability": 0.1}
+    ],
+    "why": "shot clock 4.5显示进攻时间将尽必须出手;高弧线+近筐对抗指向内线强起或吊传;比分链上DAL刚反超,本帧更可能是HOU的回应进攻",
+    "counterfactual": "若近筐深色球员实为空接接应方(DAL进攻),则需解释22分是否已含此球——HOU进攻解读更自洽;若HOU此投命中,下一帧比分应变为HOU 23-22"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.5
+}

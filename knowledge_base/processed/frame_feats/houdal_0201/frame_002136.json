@@ -1,0 +1,98 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame_file": "frame_002136.jpg",
+  "video_time_sec": 2136,
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "16.8",
+    "shot_clock": "unknown",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "transition_retreating_formation_unset",
+  "players": [
+    {
+      "id": "#10 史密斯",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣印号10清晰可辨(中右区域),回落位中"
+    },
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣中低位,向左前场移动,号码不可辨"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣中右区域,靠近HOU #10,号码不可辨"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣左路边线,抬手(示意沟通),号码不可辨"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣右侧禁区边缘,号码不可辨"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣右缘,部分出画,号码不可辨"
+    }
+  ],
+  "ball": {
+    "visible": false,
+    "location": "unknown",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "全景无出手动作,不可用于投篮难度计算",
+    "F3_hint": "攻转守过渡帧:阵型未成,无空间/引力读数;可作回合边界切分点(HOU得分后回落后DAL推进)",
+    "F4_qual": "关键度中:Q1末16.8秒HOU 30-28刚反超,字条'3 TIES - 7 LEAD CHANGES - LARGEST LEAD: HOU BY 7'确认全场拉锯叙事;回合级关键度素材",
+    "scene_note": "中圈Rockets队标与TOYOTA CENTER字样清晰;右背景DAL替补席(蓝)站立"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU #10 史密斯(退防落位)", "DAL out_1/out_2(推进)"],
+    "space_creator": "none(阵型未成)",
+    "gravity_creator": "none(球权未落定)",
+    "actual_action": "Q1末16.8秒,HOU 28→30刚完成反超得分,双方由中场向两侧篮筐回落:DAL深色球员向左前场推进,HOU白色球员(含#10史密斯)退防站位,球不在画面内",
+    "alternatives": [
+      {"option": "transition", "probability": 0.6},
+      {"option": "dead_ball_reset", "probability": 0.25},
+      {"option": "fast_break", "probability": 0.15}
+    ],
+    "why": "比分在13.6秒窗口内+2且双方行走回落=典型得分后过渡;若为死球则应有哨停姿态,若为快攻则DAL应有全速冲刺而非散步推进,均予排除",
+    "counterfactual": "若DAL抓住HOU回落未稳即刻发动early offense,此帧是快攻失位的起点;反之为HOU成功退防、进入阵地攻防的边界帧——二者以此后2秒内DAL是否提速区分"
+  },
+  "notes": "比分/节次/时钟由计分条直接读出(ESPN bug: DAL 28 HOU 30, 1ST 16.8, '3 TIES - 7 LEAD CHANGES')。possession=DAL为推断:HOU刚得分故球权归DAL,但画面未见球,保留推断属性。仅#10号码可确读(对应HOU名单史密斯);'#10史密斯'身份依据任务名单映射,非画面姓名条确认。",
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

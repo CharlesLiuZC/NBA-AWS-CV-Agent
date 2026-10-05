@@ -1,0 +1,71 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame_file": "frame_002031.jpg",
+  "video_time_sec": 2031,
+  "game": {
+    "quarter": "unknown",
+    "game_clock": "unknown",
+    "shot_clock": "unknown",
+    "score": "unknown",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "close_up_unreadable_halfcourt_drive",
+  "players": [
+    {
+      "id": "#10 Brandon Williams",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "深色MAVS球衣,白色发带,左臂白护臂;突破急停抛投出手瞬间,球刚离手"
+    },
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "白色球衣护筐者,背对镜头,右臂垂直高举封盖干扰,背号被手臂遮挡(隐约似0/10,不可确认)"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "desc": "左下缘白色球衣球员,部分出画,姿态不可辨"
+    }
+  ],
+  "ball": {
+    "visible": true,
+    "location": "空中,出手者右手上前方,抛投弧线初始段",
+    "holder": "none(已出手,DAL #10 Williams刚释放)"
+  },
+  "features": {
+    "F2_qual": "高质量难度样本:出手点(罚球线内一步区域)、防守人垂直封盖的相对高度与距离清晰可测,适合投篮难度建模",
+    "F3_hint": "Williams连续持球攻击篮筐(结合邻帧统计条5-7),吸引HOU护筐者收缩,是DAL当节主要引力点",
+    "F4_qual": "关键度中低(Q1中段,由比分链推断处于21-20至28-28之间),但为球员对位热区素材",
+    "confounder_note": "本帧仅两名球员入画,其余球员在画外,掩护者是否参与不可确认"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["DAL #10 Brandon Williams(持球攻击)", "HOU out_1(护筐封盖)"],
+    "space_creator": "unknown(画外球员,拉空一侧不可读)",
+    "gravity_creator": "DAL #10 Brandon Williams(突破吸引护筐收缩)",
+    "actual_action": "Williams高位突破急停,右手抛投(floater)出手;HOU护筐者垂直起跳高举右臂干扰,球刚离手处于上升段",
+    "alternatives": [
+      {"option": "isolation", "probability": 0.6},
+      {"option": "pick_and_roll", "probability": 0.25},
+      {"option": "transition", "probability": 0.15}
+    ],
+    "why": "持球人脱离体系单兵攻筐、防守人为纯垂直护筐姿态(非换防追防);画面内无挡拆痕迹故PnR概率次之,仅因掩护者可能在画外而保留0.25",
+    "counterfactual": "若HOU护筐者选择不起跳(保防守位置防顺下传球),此抛投命中率下降但Williams分球底角的风险消失;若Williams此球命中,可解释邻帧统计条12分的热度来源之一"
+  },
+  "notes": "本帧无计分条(机位为底角特写),节次/时钟/比分读不出标unknown;比分链参考:Q1 2:54 HOU 21-20 → 2101帧Q1 30.4 28-28,本帧居其间。Williams球衣印号10与2066帧统计条'BRANDON WILLIAMS 10'互证。",
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.85
+}
