@@ -1,0 +1,5 @@
+#!/bin/bash
+cd /root/autodl-tmp/nba/tools/court_v2
+/root/miniconda3/bin/yolo pose train model=runs/pose/runs/court_v2/AB/weights/best.pt data=datasets/data_B.yaml imgsz=1280 batch=48 workers=12 epochs=30 lr0=5e-5 lrf=0.002 cos_lr=True warmup_epochs=1 mosaic=0.6 close_mosaic=8 fliplr=0.5 flipud=0.0 hsv_h=0.015 hsv_s=0.7 hsv_v=0.4 degrees=3.0 translate=0.10 scale=0.5 shear=2.0 copy_paste=0.1 erasing=0.2 patience=15 save_period=10 val=True project=runs/court_v2 name=R2AB exist_ok=True > /tmp/trainR2AB.log 2>&1
+/root/miniconda3/bin/yolo pose train model=runs/pose/runs/court_v2/A/weights/best.pt data=datasets/data_B.yaml imgsz=1280 batch=48 workers=12 epochs=150 optimizer=auto lrf=0.002 cos_lr=True warmup_epochs=2 mosaic=0.8 close_mosaic=20 fliplr=0.5 flipud=0.0 hsv_h=0.015 hsv_s=0.7 hsv_v=0.4 degrees=3.0 translate=0.10 scale=0.5 shear=2.0 copy_paste=0.1 erasing=0.2 patience=40 save_period=25 val=True project=runs/court_v2 name=R2FULL exist_ok=True > /tmp/trainR2FULL.log 2>&1
+echo ALL-R2-DONE > /tmp/r2_done.flag
