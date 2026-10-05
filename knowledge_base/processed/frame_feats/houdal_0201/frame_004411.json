@@ -1,0 +1,106 @@
+{
+  "schema": "kb.framefeat.v1",
+  "batch": "houdal_0201",
+  "frame_file": "frame_004411.jpg",
+  "video_second": 4411,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "1:03",
+    "shot_clock": "24(死球,罚球回合)",
+    "score": "HOU 54-48 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL(罚球回合:深色球员站罚球线执行罚球,攻向画面右侧篮筐)",
+  "formation": "罚球固定站位:射手于罚球线,车道两侧卡位群交错(白色/深色相间),HOU #1阿门在弧外左侧三分线外留守",
+  "players": [
+    {
+      "id": "DAL #13",
+      "team": "DAL",
+      "zone": "top",
+      "action": "罚球出手",
+      "pressure": "open",
+      "visible": true,
+      "note": "罚球线执行者,背号笔画疑似13(姓名牌模糊不可读),若为13即马绍尔;深色MAVS球衣确认DAL身份;球已离手,出手动作完成,非enum动作特记'罚球'",
+      "note_action_enum": "罚球出手为enum外补充动作标注"
+    },
+    {
+      "id": "DAL #32",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "弗拉格,号码32清晰;右侧车道卡位,与HOU #10贴身对抗,准备抢篮板"
+    },
+    {
+      "id": "HOU #10",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "史密斯,号码10清晰;右侧车道与弗拉格贴身卡位"
+    },
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色高个内线于车道中部卡位,号码不可辨;疑似#28申京/#12亚当斯/#30卡佩拉之一"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色内线于车道中部件白深色之间卡位,号码不可辨;疑似#21加福德/#2莱夫利之一"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色戴发带球员于车道左侧卡位,号码不可辨;疑似#17伊森或#20发带球员(本段多次出现发带白衫防守者)"
+    },
+    {
+      "id": "HOU #1",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "unknown(弧外站位待命)",
+      "pressure": "open",
+      "visible": true,
+      "note": "阿门·汤普森,号码1清晰;站于弧外左侧三分线外,罚球回合规则性留守位;车道其余卡位者未全数辨认"
+    }
+  ],
+  "ball": {
+    "state": "free_throw_in_flight",
+    "location": "篮筐左上高空(弧线上升段),飞向画面右侧篮筐",
+    "holder": "DAL #13(疑似马绍尔,已出手)"
+  },
+  "features": {
+    "F2_qual": "罚球:无对抗无干扰,难度低;本帧为出手瞬间,命中与否未知",
+    "F3_hint": "车道卡位群=篮板引力集中于油漆区(弗拉格vs史密斯为焦点对抗);若罚球不中,HOU护框者收下篮板可直接发动transition;弧外阿门为快攻第一梯队",
+    "F4_qual": "Q2 1:03,分差6分,DAL追分罚球,重要度中等偏高"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL #13 马绍尔(疑似)", "DAL #32 弗拉格", "HOU #10 史密斯"],
+    "space_creator": "unknown(罚球固定站位,无空间创造行为)",
+    "gravity_creator": "unknown(罚球语境无引力博弈,卡位群仅争夺落点)",
+    "actual_action": "DAL疑似13号(马绍尔)执行罚球,球已出手并在空中飞向篮筐;两队按规则交错列车道卡位,阿门于弧外留守待命",
+    "alternatives": [
+      {"option": "罚球命中(DAL 48→49,分差缩至5)", "probability": 0.75},
+      {"option": "罚球不中,车道混战抢篮板", "probability": 0.25}
+    ],
+    "why": "比分条BONUS显示DAL队犯已满(HOU后续将获bonus罚球),而本次罚球源自HOU的投篮犯规(深色球员上线的典型流程);与4341/4376的犯规-播报-罚球转播序列连贯;射手身份基于背号笔画疑似13,置信中等",
+    "counterfactual": "若罚球命中,分差缩至5分,DAL续压并提升最后1分钟博杀价值;若不中且HOU(申京/亚当斯类护框者)收下篮板,可立即长传发动transition——阿门/伊森的跑动将使DAL退防承压,分差维持6且节奏完全倒向HOU"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}
