@@ -75,11 +75,21 @@ def write_yaml(path, root, subsets):
 def main():
     manifest = json.load(open(DS / "ours" / "manifest.json", encoding="utf-8"))
     gold = [k for k, v in manifest.items() if v["tag"].startswith("gold")]
-    rng = random.Random(2026)
-    rng.shuffle(gold)
-    # 评测集规模：池子够抽 200；不够则 30% 留评测（≥10），其余进训练（数据飞轮早期不能全抽走）
-    n_eval = 200 if len(gold) >= 267 else max(10, len(gold) * 3 // 10)
-    gold_eval = gold[:n_eval]
+    existing = DS / "GOLD" / "gold.json"
+    if existing.exists():
+        # 飞轮轮次间评测集必须固定：沿用上一轮 gold.json 的键
+        gold_eval = [k for k in json.load(open(existing, encoding="utf-8"))
+                     if k in set(gold)]
+        rng = random.Random(2026)
+        fresh = [k for k in gold if k not in set(gold_eval)]
+        rng.shuffle(fresh)
+        n_eval = 200 if len(gold) >= 267 else max(10, len(gold) * 3 // 10)
+        gold_eval += fresh[:max(0, n_eval - len(gold_eval))]
+    else:
+        rng = random.Random(2026)
+        rng.shuffle(gold)
+        n_eval = 200 if len(gold) >= 267 else max(10, len(gold) * 3 // 10)
+        gold_eval = gold[:n_eval]
     gold_train = [k for k in gold if k not in set(gold_eval)]
     gset = set(gold_eval)
 

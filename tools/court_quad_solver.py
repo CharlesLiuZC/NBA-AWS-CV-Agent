@@ -380,6 +380,19 @@ def solve_all():
     print("viz ->", VIZ)
 
 
+def _quad4(q):
+    """任意多边形 → 4 角（队员在 CVAT 可能加顶点；approxPolyDP 归一）。"""
+    if len(q) == 4:
+        return q
+    import cv2
+    pts = q.astype(np.float32).reshape(-1, 1, 2)
+    for eps in (0.002, 0.005, 0.01, 0.02, 0.04):
+        ap = cv2.approxPolyDP(pts, eps * cv2.arcLength(pts, True), True)
+        if len(ap) == 4:
+            return ap.reshape(-1, 2).astype(float)
+    return q[:4]
+
+
 def cmd_upload():
     """更新 task10 预标注：仅替换未被人工改动的帧。
     「已部署值」参考 = 上一轮 solve 产物 task10_quads.json（若存在），
@@ -403,6 +416,15 @@ def cmd_upload():
                         bmap0[k] = [[round(p[0], 1), round(p[1], 1)] for p in b]
                         continue
                 bmap0[k] = DEFAULT_QUAD
+
+    # 人工帧判定优先用收割清单（gold_task10=人工拖过→保留；pseudo=自动→替换），
+    # 值比对仅作无清单时兜底（部署基线文件可能被新 solve 覆盖而失真）
+    manifest_f = TOOLS / "court_v2" / "datasets" / "ours" / "manifest.json"
+    human_set = set()
+    if manifest_f.exists():
+        _m = json.load(open(manifest_f, encoding="utf-8"))
+        human_set = {k.replace("gold_task10__", "").replace("gold_b0__", "")
+                     for k, v in _m.items() if v["tag"].startswith("gold_task10")}
 
     BASE = "https://buge.charlesliuzc.cloud:8443/api"
     pw = json.loads((TOOLS / "cloud" / "cvat_pw.json").read_text("utf-8"))["nba_admin"]
@@ -432,12 +454,14 @@ def cmd_upload():
         n_rep = n_keep = 0
         for sh in shapes:
             nm = names[sh["frame"]]
-            cur = np.array(sh["points"], float).reshape(-1, 2)
-            orig = np.array(
+            cur = _quad4(np.array(sh["points"], float).reshape(-1, 2))
+            orig = _quad4(np.array(
                 sum(bmap0[nm], []) if isinstance(bmap0[nm][0], list) else bmap0[nm],
-                float).reshape(-1, 2)
-            # 展平/重排后逐点比对（预放顺序一致）
-            if np.linalg.norm(cur - orig, axis=1).max() <= 0.5:
+                float).reshape(-1, 2))
+            # 归一四角后逐点比对（队员可能在 CVAT 加过顶点）
+            is_auto = (nm not in human_set) if human_set else \
+                np.linalg.norm(cur - orig, axis=1).max() <= 0.8
+            if is_auto:
                 sh["points"] = [v for p in quads[nm]["pts"] for v in p]
                 n_rep += 1
             else:

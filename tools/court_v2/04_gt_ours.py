@@ -45,9 +45,19 @@ def cvat_login():
 
 
 def _canon(quad, ref):
-    """人工四角角序规范化：队员把多边形当形状拖，顶点-语义可能置换。
-    以求解器四角（规范序 cNL,cNR,cFR,cFL）为参照，8 种置换取最近。"""
+    """人工多边形 → 规范四角：先 approxPolyDP 归一（队员可能在 CVAT 加了顶点），
+    再以求解器四角（cNL,cNR,cFR,cFL）为参照 8 种置换取最近。"""
+    import cv2
     q = np.asarray(quad, float)
+    if len(q) != 4:
+        pts = q.astype(np.float32).reshape(-1, 1, 2)
+        for eps in (0.002, 0.005, 0.01, 0.02, 0.04):
+            ap = cv2.approxPolyDP(pts, eps * cv2.arcLength(pts, True), True)
+            if len(ap) == 4:
+                q = ap.reshape(-1, 2).astype(float)
+                break
+        else:
+            q = q[:4]  # 兜底取前 4 点
     ref = np.asarray(ref, float)
     cyc = list(range(4))
     perms = [cyc[i:] + cyc[:i] for i in range(4)] + \
@@ -70,11 +80,16 @@ def fetch_task10_quads():
                   timeout=120).json()
         for sh in d.get("shapes", []):
             remote[names[sh["frame"]]] = np.array(sh["points"], float).reshape(-1, 2)
+    # 部署基线取最新一轮 solve 产物（v2 在则 v2，否则 round-1）
+    base = QUADS.parent / "task10_quads_v2.json"
+    base = base if base.exists() else QUADS
     local = {k: np.array(v["pts"], float)
-             for k, v in json.load(open(QUADS, encoding="utf-8")).items()}
+             for k, v in json.load(open(base, encoding="utf-8")).items()}
     human, auto = {}, {}
     for k, q in remote.items():
-        if k in local and np.linalg.norm(q - local[k], axis=1).max() <= 0.5:
+        q = np.asarray(q, float).reshape(-1, 2)
+        if k in local and len(q) == 4 and \
+                np.linalg.norm(q - local[k], axis=1).max() <= 0.5:
             auto[k] = q
         else:
             human[k] = _canon(q, local[k]) if k in local else q
@@ -98,11 +113,12 @@ def emit(frame_name, img_dir, quad, tag, manifest, template="nba", margin=32):
         return False
     dst = OUT / "images" / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        dst.symlink_to(img_p.resolve())
-    except OSError:
-        import shutil
-        shutil.copy(img_p, dst)
+    if not dst.exists():
+        try:
+            dst.symlink_to(img_p.resolve())
+        except OSError:
+            import shutil
+            shutil.copy(img_p, dst)
     manifest[rel] = {"tag": tag, "frame": frame_name,
                      "quad": [[round(a, 1), round(b, 1)] for a, b in quad]}
     return True

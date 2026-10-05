@@ -1001,3 +1001,28 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **接力**：交 `grillme-matt:to-tickets` 拆 8–12 张示踪弹卡；动工前须 fresh 读 `CONTEXT.md`/ADR diff（并发会话 10:51 刚改过），共享 schema 同时只有一个 merge owner。
 
 **§24 标注进度共享墙上线(2026-10-05 11:2x)**:回答"CVAT 跨账号共享?"——job 分片天然防重复(帧区间不相交);团队可视化已建:`https://buge.charlesliuzc.cloud/annot/progress?token=<deploy_token>`(task10 逐 job 标注员/人工修正帧/状态+b1/b2 审阅统计,30s 刷新);给标注员与全队用。CVAT 域名注意是 buge 不是 buges(拼错=假 IP 拒连)。
+
+## 34. WorldState 接入缺口必读合同 + AWS 本地连接状态（2026-10-05 17:0x）
+
+- **专项合同定稿**：`docs/WORLDSTATE_INTEGRATION_GAPS_AND_GATES.md`，SHA-256 `6EF8A4C50F2307929EFFE2DA5F52BDAFB657D0F511847529B1D9C261C5C69AE2`，34,614 bytes / 321 lines；定稿校验 HEAD `13c57ffac82d3736d97f63d94a95352a3b1d2248`。根 `AGENTS.md` 和 `docs/CHAMPION_ROADMAP.md` 已有必读入口。
+- **新权威合流**：本周期范围按 ADR-0001–0006 与 `docs/specs/2026-10-05-黄金回合纵向切片.md` 收窄为一个约 20s 黄金回合；本文 G0–G7 继续作为接口强度与长期/比赛日合同。完整全场自动 Gate 不能由单回合结果外推。
+- **唯一 writer**：ADR-0006 覆盖旧“第二 shadow writer”理解；`world_model/state_builder.py` 是唯一 FrameState writer。manual gold/live calibration 与 perception 同为 observation source；v2 shadow 是同一 builder 的 feature-flag/versioned 输出。demo、Graph、PlayerAgent、Counterfactual、Renderer/Narrator 旁路读取 tracks/gold/CSV 都算违约。
+- **gold 边界**：周期内 tiny-gold 是纯人工直标，不显示模型预填；可信输入 role 与 Gate benchmark role/run/可见性分开，注入 gold 的 demo 不能再用同一 target 宣称模型准确率。10/10 live calibration 是另一资产，可用 `court_v2.pt` 或 GLM-5.3-flash 预填，但必须人工确认/unknown 后才进 builder。
+- **语义边界**：TTL carry 是 belief，不是当前 observed holder；手中/空中球 `ground_xy_m=null`；v1 strict bool 无法承接 unknown，需阻断/sidecar/升版；PlayerAgent 仅看同 run/seg 的 trailing 2s，mask 后重算，score≠probability≠xFG；Counterfactual v0 规则算 rank/strength、Teacher 只叙述且不显百分比；正式 packet 缺席时 G5=`NOT_RUN`，可做 DEGRADED 端到端但不得称官方 Gate PASS。
+- **当前证据仍未改判**：基础 742 帧 `court ground=0/4468, ball=0/742, official=none`；新增 `worldstate_ball.jsonl` 有 image ball 593/742、possessor 742/742，但有球点空仍留 holder、holder 不在该帧 players 等矛盾。court_v2 的 52.6/148.8px 仅为 Handoff 报告且本轮未复跑，未达 30/80px 目标；用户既有 Gate1 结构裁定保留。
+- **文档验收**：UTF-8 U+FFFD/NUL=0；38 个本地链接与行号无缺失/越界；canonical schema 字段/枚举扫描与 whitespace 检查通过。已收到一名 Luna 对稳定 SHA 的全文复核 ACK（记录在其 own log，未发现严重问题）；这不等于所有历史/外部 Agent 已读，后续认领者仍须按 §14 在自己的日志 ACK。
+- **AWS 本地连接**：Portal 常规登录与原生 AWS CLI v2 SSO 设备授权均成功；`aws sts get-caller-identity --profile nba-team41 --region ap-southeast-1` 成功确认账号 `405496568869`、权限集/角色 `NBAHackathon-Team41`、session identity `Team41`。PATH 默认仍命中 CLI v1，脚本应显式使用 CLI v2；SSO region `us-west-2` 与应用 region `ap-southeast-1` 分开。没有把 password/key/token 写入仓库或日志。
+- **AWS 接力**：Portal/STS 只读验证完成，无 cloud write/deploy。AWS 执行 Agent 正在有界修复 Fargate CPU units、S3 event→workflow input、sync-code 删除副作用，并准备 GitHub OIDC 的 build/synth/deploy 分层流程；OIDC role/GitHub Environment 未配置前不得称自动部署已启用。云端检查限定本项目 stack 与 Team41 资源。
+
+## 31. R2 飞轮第一转（2026-10-05 晨，H800 复开）
+
+**收割**：task10 人工帧 50→**330**（一夜 6.6×），金标准池 345，**GOLD-200 全额达成**；task2 核验=零人工改动（137 帧全预标注原样，不接入）；task8 骨骼与球场无关。
+
+**训练**（链式零空转）：R2AB（AB 权重热修 30ep/9min）→ R2FULL（A→B 全新 150ep/44min）。
+**GOLD-200 终值**：R2FULL **p50=54.2 / p90=124.9**（R2AB 87.5——完整课程再胜热修；注意 54.2 与昨日 AB 52.6 不可比，评测集从 15 帧升到 200 帧全额）。
+
+**换代**：R2FULL 权重 → court_v2.pt（本地+服务器）→ v2 推理 2500 帧（831s）→ solve → upload **替换 2107/保留 331 人工**（人工判定改用收割清单 manifest 而非值比对——部署基线会被新 solve 覆盖，值比对已不可靠）。
+
+**新坑**：①队员在 CVAT 给多边形**加顶点**（7 点形）——04/solver 均加 approxPolyDP 归一；②05 评测集跨轮固定（沿用 gold.json 键，防评测集漂移污染对照，eval_leak=0 验证）；③Windows symlink 的 tar 会打包成死链（imgs tar 0MB 教训，dereference=True 必带）。
+
+**口径**：从此所有分数以 GOLD-200 为准。当前水位 54.2px，验收线 30/80——飞轮每转（队员拖帧→04→05→R2FULL 配方）预计压 5-10px。
