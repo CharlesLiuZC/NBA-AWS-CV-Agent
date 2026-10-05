@@ -1,0 +1,44 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002206.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "9.7",
+    "shot_clock": "unknown(死球,不显示)",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown(死球/暂停式布置时段,球权未定)",
+  "formation": "dead_ball_reset(边线附近特写,无战术落位)",
+  "players": [
+    {"id": "DAL#31_Thompson", "team": "DAL", "zone": "backcourt", "action": "无球跑动(背对镜头,深色球衣'THOMPSON 31'清晰,走回场内准备节末回合)", "pressure": "open", "visible": "full"},
+    {"id": "out_1", "team": "HOU(推测,黑色训练服高大身材,画面左缘)", "zone": "backcourt", "action": "场边站立", "pressure": "open", "visible": "partial(仅部分入画)"},
+    {"id": "HOU_head_coach_Udoka(推测,黑长袖光头络腮胡)", "role": "coach", "team": "HOU", "zone": "backcourt", "action": "场边指挥(右臂前伸指向场上,布置节末防守/进攻)", "pressure": "open", "visible": "full"}
+  ],
+  "ball": {
+    "state": "not_visible",
+    "location": "unknown",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "本帧无投篮动作,F2不适用(死球特写)",
+    "F3_hint": "DAL#31克莱·汤普森为队史级无球射手,其存在本身即牵制HOU最外侧防守人;发球战术大概率围绕其底角/翼位跑动设计",
+    "F4_qual": "high——Q1仅剩9.7秒、分差2分,该死球时段的布置直接决定本节最后一攻成败"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL#31_Thompson", "HOU_head_coach_Udoka(推测)"],
+    "space_creator": "none(死球状态)",
+    "gravity_creator": "DAL#31_Thompson(无球射手,静态即可拉开HOU防线最外层)",
+    "actual_action": "死球间隙:乌度卡(推测)右臂前伸指向场上布置战术,DAL#31汤普森背对镜头走回场内,记分牌显示Q1剩9.7秒、HOU 30-28 DAL",
+    "alternatives": [
+      {"option": "官方回看改变球权(后续实际发生,见frame_002311)", "probability": 0.35},
+      {"option": "DAL边线发球打最后一攻", "probability": 0.4},
+      {"option": "HOU发球,压完本节时间", "probability": 0.25}
+    ],
+    "why": "9.7秒足够执行一次完整战术,教练必须利用死球明确落位与退防指令;该画面紧跟中场散球回合(frame_002171),属判罚确认前的空档",
+    "counterfactual": "若回看后维持HOU球权,DAL的无球战术布置落空,HOU以30-28进入Q2;若DAL获球权,预计以#31底角/翼位三分或#11欧文单打为首选终结"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.8
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002276.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "9.7",
+    "shot_clock": "unknown(死球,不显示)",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown(死球,判罚确认中)",
+  "formation": "dead_ball_reset(裁判特写,无战术落位)",
+  "players": [
+    {"id": "referee_1", "role": "official", "team": "official", "zone": "paint", "action": "裁判判罚(灰色NBA裁判服+Emirates臂标,低头核对判罚/回看内容)", "pressure": "open", "visible": "full"}
+  ],
+  "ball": {
+    "state": "not_visible",
+    "location": "unknown",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "本帧无投篮动作,F2不适用(裁判特写)",
+    "F3_hint": "none(本帧无球员入画,无引力信息)",
+    "F4_qual": "high——Q1剩9.7秒、分差2分,裁判正在确认影响球权的关键判罚"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["裁判组"],
+    "space_creator": "none",
+    "gravity_creator": "none",
+    "actual_action": "主裁(光头黑人裁判,Emirates NBA裁判服)低头核对判罚/回看内容,记分牌显示Q1剩9.7秒、HOU 30-28 DAL;对应前述中场散球回合的判罚确认流程",
+    "alternatives": [
+      {"option": "维持原判", "probability": 0.45},
+      {"option": "改判球权", "probability": 0.35},
+      {"option": "追加犯规/罚球", "probability": 0.2}
+    ],
+    "why": "节末判罚=球权=本节最后一攻归属,2分分差下一次误判即可改变半场比分,裁判必须反复确认",
+    "counterfactual": "不同判罚结果直接翻转HOU/DAL的压哨机会:判HOU球权则DAL最后一攻落空;判DAL球权则其获得约9.7秒完整绝杀回合"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.8
+}

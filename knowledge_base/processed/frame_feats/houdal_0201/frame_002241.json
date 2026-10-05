@@ -1,0 +1,46 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002241.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "unknown(本帧无记分牌,按帧序位于9.7s死球与回看之间,推测为节末回合画面)",
+    "shot_clock": "unknown",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read+score_chain_context"
+  },
+  "possession": "DAL(推测:深色队持球进攻,球体被持球人身体部分遮挡)",
+  "formation": "iso拉开(持球人弧顶对位单打,右侧翼位拉空,弱侧清空)",
+  "players": [
+    {"id": "HOU#15_Sheppard", "team": "HOU", "zone": "left_wing", "action": "退防(白色球衣'15 SHEPPARD'可读,身体朝左向己方篮下回撤)", "pressure": "open", "visible": "full"},
+    {"id": "out_2(DAL深色,白色发带+浅蓝球鞋,疑似#25华盛顿)", "team": "DAL", "zone": "top", "action": "持球单打(压低重心,突破启动姿态)", "pressure": "tight", "visible": "partial(号码不可见)"},
+    {"id": "HOU#20_发带球员(推测,白色球衣+白色发带)", "team": "HOU", "zone": "top", "action": "协同防守(贴身低重心单防,卡在突破路线上)", "pressure": "tight", "visible": "partial(号码不可见)"},
+    {"id": "out_1(DAL深色,右侧翼位)", "team": "DAL", "zone": "right_wing", "action": "外弹(翼位站位等待分球,面向持球人,防守姿态者前方)", "pressure": "open", "visible": "partial(号码似'1x'但无法确认,名单无对应→不认定)"}
+  ],
+  "ball": {
+    "state": "in_play(推测)",
+    "location": "持球人(out_2,白发带DAL球员)手/腰侧,画面中被身体遮挡",
+    "holder": "out_2(疑似#25华盛顿)"
+  },
+  "features": {
+    "F2_qual": "突破启动瞬间:若延续为攻框或急停中距离,面对贴身单防+节末时间压力,难度中高",
+    "F3_hint": "持球人突破吸引防守注意力(持球引力明确);右侧翼位站位者牵制弱侧;HOU#15从左侧回撤保护篮下,形成局部收缩",
+    "F4_qual": "high——Q1最后约10秒、分差2分,该回合直接影响半场比分"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_2(DAL持球,疑似#25华盛顿)", "HOU#20_发带球员", "HOU#15_Sheppard"],
+    "space_creator": "out_1(右侧翼位站位,拉空强侧给持球人清出突破道)",
+    "gravity_creator": "持球突破者(out_2)——其启动迫使HOU#15放弃左翼回撤协防,改变防守轮转",
+    "actual_action": "弧顶错位单打:持球人压低重心启动突破,HOU#20贴身顶防,HOU#15 Sheppard从左侧翼位回撤向篮下保护",
+    "alternatives": [
+      {"option": "急停中距离", "probability": 0.35},
+      {"option": "继续攻框上篮/造犯规", "probability": 0.3},
+      {"option": "横传右侧翼位队友(三分出手)", "probability": 0.25},
+      {"option": "失误/进攻犯规", "probability": 0.1}
+    ],
+    "why": "节末时间稀缺,DAL倾向让错位点快速单打而非完整跑战术;HOU则以贴身单防+一号位回撤保护篮下的低风险策略应对",
+    "counterfactual": "若HOU#15不上提协防而留在左翼,持球人将获更清空的突破路线;若HOU#15改为夹击持球人,右侧翼位将出现传球空档(DAL外弹射手获空位三分)"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

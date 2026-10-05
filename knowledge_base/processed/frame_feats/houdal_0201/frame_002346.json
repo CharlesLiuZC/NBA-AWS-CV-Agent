@@ -1,0 +1,46 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002346.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "10.5(死球定格,与frame_002311官方回看同一计时值)",
+    "shot_clock": "unknown(死球,不显示)",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball(官方回看后吹罚执行中,球员走位就位)",
+  "formation": "unknown(长焦特写镜头,无法读整体阵型;地面可见Toyota Center中圈星形logo边缘,人物似在中圈附近)",
+  "players": [
+    {"id": "out_30", "team": "DAL", "zone": "top", "action": "死球走位(抬右手张开手掌,似示意/致意)", "pressure": "open", "visible": "full", "note": "前景高个内线,深色MAVS球衣#30清晰可读;两队给定名单均无#30,按out_N记录"},
+    {"id": "out_16", "team": "DAL", "zone": "top", "action": "死球走位(双手合拢于身前,似鼓掌/擦手)", "pressure": "open", "visible": "full", "note": "大胡子内线,深色MAVS球衣#16可读;名单未含#16,按out_N记录"},
+    {"id": "10", "team": "DAL", "zone": "top", "action": "死球走位(步行回位)", "pressure": "open", "visible": "partial", "note": "右侧背对镜头,背名WILLIAMS #10,左小腿白色护套,右手自然下垂"},
+    {"id": "out_dal_blur1", "team": "DAL", "zone": "top", "action": "死球走位", "pressure": "open", "visible": "partial", "note": "#30身后被虚化的深色MAVS球衣球员,号码不可读"},
+    {"id": "referee_1", "role": "official", "team": "official", "zone": "top", "action": "执裁走位(灰黑裁判服,画面左缘)", "pressure": "open", "visible": "partial", "note": "非球员,为入画完整而列出"}
+  ],
+  "ball": {
+    "state": "not_visible",
+    "location": "unknown(未入画,死球期间在记录台/裁判处)",
+    "holder": "official(推测)"
+  },
+  "features": {
+    "F2_qual": "长焦人物特写:前景#30面部/球衣清晰,中景#16与#10可辨,背景(观众席/替补席)深度虚化;号码30/16/10三级可读,本帧无投篮动作,F2(投篮质量)不适用",
+    "F3_hint": "计分板:1ST 10.5(与002311回看帧同一定格值)+28-30,确认仍在Q1末10.5秒死球链;结合后续帧HOU 30→31,本死球以HOU罚球告终(至少1罚命中),引力变化:+1分归HOU",
+    "F4_qual": "low——情绪/人物特写帧,构图以人物状态为主;入画球员仅4名(特写镜头所致,非标注缺失),无阵型与空间信息;关键度中:是'回看→罚球'因果链的中间证据帧"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL out_30", "DAL out_16", "DAL 10 WILLIAMS"],
+    "space_creator": "none(死球,无空间创造)",
+    "gravity_creator": "none(死球)",
+    "actual_action": "官方回看(frame_002311)后的死球时段:DAL三名球员(#30/#16/#10 WILLIAMS)沿中圈附近步行回位,#30抬手似向观众/队友示意,#16双手合拢,裁判在画面左缘走位;等待HOU罚球执行",
+    "alternatives": [
+      {"option": "回看吹罚犯规后罚球前的走位", "probability": 0.75},
+      {"option": "暂停/节间休息走位", "probability": 0.15},
+      {"option": "罚球间隙的常规死球", "probability": 0.10}
+    ],
+    "why": "计分板时间10.5定格与002311(官方回看帧)完全一致,证明同一死球链;球员均步行无对位跑动,无持球;裁判在侧;后续帧(002381起)比分30→31证实本死球产出HOU罚球",
+    "counterfactual": "若回看改判为DAL球权,则不会出现HOU罚球,比分应停留30-28并由DAL发动10.5秒绝杀回合;实际30→31说明判罚利于HOU,DAL此前的追分势头的收益被部分抵消"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

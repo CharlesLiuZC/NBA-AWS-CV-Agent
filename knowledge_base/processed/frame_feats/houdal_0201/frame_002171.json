@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002171.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "unknown(本帧无记分牌,按比分链上下文为Q1末段,≤16.8s)",
+    "shot_clock": "unknown",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read+score_chain_context"
+  },
+  "possession": "loose_ball(中场散球争抢中,双方均未确立控制)",
+  "formation": "无固定阵型——中圈logo附近散球混战,本帧为慢放回看镜头(高角度远景,动态模糊)",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "backcourt", "action": "无球跑动(白色球衣蓝色球鞋,沿中路俯身追散球)", "pressure": "open", "visible": "full(号码不可辨)"},
+    {"id": "out_2", "team": "DAL", "zone": "backcourt", "action": "卡位(深色球衣,踉跄/倒地中与HOU球员倒地缠斗)", "pressure": "tight", "visible": "partial"},
+    {"id": "out_3", "team": "HOU", "zone": "backcourt", "action": "卡位(白色球衣倒地伸臂拼抢散球,与out_2身体接触)", "pressure": "tight", "visible": "partial"},
+    {"id": "out_4", "team": "DAL", "zone": "backcourt", "action": "无球跑动(画面左下,左臂高举,示意球权/向裁判申诉)", "pressure": "open", "visible": "partial"},
+    {"id": "out_5", "team": "DAL", "zone": "backcourt", "action": "退防(画面右侧慢跑回位)", "pressure": "open", "visible": "partial"},
+    {"id": "HOU_coach_Udoka(推测,黑西装)", "role": "coach", "team": "HOU", "zone": "backcourt", "action": "场边站立观察(画面右上角,站在边线外)", "pressure": "open", "visible": "partial"}
+  ],
+  "ball": {
+    "state": "loose",
+    "location": "中圈logo附近地板,位于两名倒地球员之间(画面中央偏左的棕色球体,动态模糊下中等置信)",
+    "holder": "none"
+  },
+  "features": {
+    "F2_qual": "本帧无投篮动作,F2不适用(散球拼抢回合)",
+    "F3_hint": "倒地缠斗的双方球员互相抵消引力;HOU中路追球者形成快攻一前引威胁(若其控球将直接形成转换进攻引力点)",
+    "F4_qual": "high——Q1末段(≤16.8s)、分差仅2分,该散球归属决定本节最后一攻权,且该回合随后触发官方回看(见frame_002311)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_2(DAL倒地缠斗者)", "out_3(HOU倒地拼抢者)", "out_1(HOU中路追球者)"],
+    "space_creator": "none(混战状态无空间创造)",
+    "gravity_creator": "none(散球状态下无持球引力)",
+    "actual_action": "中场散球拼抢(回看慢放):DAL与HOU各一人在中圈附近倒地缠斗,球落在两人之间的地板上,HOU另一人沿中路俯身追球,DAL左下球员举臂向裁判示意球权;该回合的接触/球权随后进入官方回看",
+    "alternatives": [
+      {"option": "判罚接触犯规/出界→进入官方回看(后续实际走向)", "probability": 0.5},
+      {"option": "HOU直接控到散球发起节末最后一攻", "probability": 0.25},
+      {"option": "DAL直接控到散球,耗完Q1", "probability": 0.25}
+    ],
+    "why": "节末2分分差下,散球归属≈本节最后一攻权,价值极高;倒地缠斗的身体接触密集,裁判需确认是否犯规及球权归属,故触发回看",
+    "counterfactual": "若HOU直接控球,约10秒可打半场压哨战术(申京/杜兰特发起);若DAL控球则大概率压时间至节末一投,有机会反超比分——这正是该回合值得官方回看的原因"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002381.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "10.5(死球定格)",
+    "shot_clock": "unknown(死球,不显示)",
+    "score": "HOU 31-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball(HOU罚球得分后/罚球间歇)",
+  "formation": "unknown(转播分屏:比赛画面被压缩为左上小窗,右侧60%为全明星周末赛程图形遮挡)",
+  "players": [
+    {"id": "out_30", "team": "DAL", "zone": "unknown", "action": "死球站位(背对镜头站在左下,与002346同一人)", "pressure": "open", "visible": "partial", "note": "小窗左下深色MAVS球衣#30,背名白字似'OSSE'(部分遮挡,按out_N记录)"},
+    {"id": "13", "team": "DAL", "zone": "unknown", "action": "死球站位", "pressure": "open", "visible": "partial", "note": "小窗左下#13旁背名MARSHALL可读,即DAL #13马绍尔"},
+    {"id": "out_dal_3x", "team": "DAL", "zone": "unknown", "action": "死球站立(小窗中部,左臂白色护臂)", "pressure": "open", "visible": "partial", "note": "站立深色球衣球员,号码似3/35且不排除32,不可靠,按out_N记录"},
+    {"id": "out_hou_white_a", "team": "HOU", "zone": "unknown", "action": "死球站位(小窗左上,白色球衣)", "pressure": "open", "visible": "partial", "note": "号码似15但名单无#15,不可靠,按out_N记录"},
+    {"id": "out_hou_white_b", "team": "HOU", "zone": "unknown", "action": "死球走位(小窗中部白色球衣)", "pressure": "open", "visible": "partial", "note": "号码似20,或为#20发带球员,但发带/号码均不可确证,按out_N记录"},
+    {"id": "out_hou_white_c", "team": "HOU", "zone": "unknown", "action": "死球走位(小窗右缘白色球衣)", "pressure": "open", "visible": "partial", "note": "号码不可读"}
+  ],
+  "ball": {
+    "state": "not_visible",
+    "location": "unknown(小窗内未见球)",
+    "holder": "official(死球,推测)"
+  },
+  "features": {
+    "F2_qual": "转播分屏遮挡:比赛画面仅存左上约40%小窗且被缩小,球员号码大面积不可读;本帧无投篮动作,F2不适用",
+    "F3_hint": "比分30→31(对照002346):HOU在死球中罚球至少1中,分差扩大至3;右侧图形为NBA APP全明星周末2026(洛杉矶)宣传:2/14新秀赛、2/15技巧/三分/扣篮、2/16(除夕)全明星赛——转播方在死球期切入赛程图,可作为'长时间死球'的时间戳证据",
+    "F4_qual": "low——战术信息量被转播图形严重压缩,仅小窗内有球员站位;价值在于:确认罚球链完成(HOU+1)与死球持续时长(10.5定格跨越002346-002416约70视频秒)"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL 13 MARSHALL", "DAL out_30"],
+    "space_creator": "none(死球)",
+    "gravity_creator": "none(死球)",
+    "actual_action": "死球期转播图形时段:CCTV5/ESPN在罚球得分(30→31)后切入全明星赛程图,比赛画面小窗内球员原地站位/缓慢走位,等待剩余罚球或DAL底线发球",
+    "alternatives": [
+      {"option": "两罚中第一罚后的间歇", "probability": 0.45},
+      {"option": "单罚命中后发球前", "probability": 0.35},
+      {"option": "回看后的技术性停顿", "probability": 0.20}
+    ],
+    "why": "比分板10.5持续定格且已完成30→31;转播方只会在确定性死球(罚球/暂停)切入赛程图形;002346同钟值还是30-28,时间连续性锁定本帧为同一罚球死球的得分后阶段",
+    "counterfactual": "若HOU第二罚(如有)命中,比分应为32-28,而002451帧仍为31-28,故本帧之后HOU未再得分——DAL保住球权后仍有追至1分戏;该罚球1分直接塑造了Q1末2.3秒HOU压哨回合的决策空间(领先3分允许HOU从容出手)"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.58
+}

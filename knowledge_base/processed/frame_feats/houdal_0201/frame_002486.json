@@ -1,0 +1,50 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002486.jpg",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "11:36",
+    "shot_clock": "19(记分牌右侧显示,刚过半场)",
+    "score": "HOU 31-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(白色球员持球推进/阵型整体向右侧进攻半场展开,DAL深色球员退防落位;Q2换边后HOU攻右侧篮筐)",
+  "formation": "HOU早期进攻(early offense):持球人弧顶/中圈,两翼快下(right_wing两点), trailers跟进展开;DAL退防中呈2-3落位雏形(4人已回位左侧半场)",
+  "players": [
+    {"id": "out_hou_pg", "team": "HOU", "zone": "top", "action": "推进(中圈弧顶持球/呼报战术,左臂外展指挥落位)", "pressure": "open", "visible": "full", "note": "白色球衣号码似2/20,不可靠;名单#20为发带球员,发带不可辨,按out_N记录"},
+    {"id": "out_hou_wing1", "team": "HOU", "zone": "right_wing", "action": "无球跑动(快下至右侧45度落位)", "pressure": "open", "visible": "partial", "note": "中右侧白色球员,号码不可读"},
+    {"id": "out_hou_wing2", "team": "HOU", "zone": "right_wing", "action": "无球跑动(沿边线快下,更深远落位)", "pressure": "open", "visible": "partial", "note": "右缘白色球员,号码不可读"},
+    {"id": "out_hou_trailer", "team": "HOU", "zone": "top", "action": "无球跑动(拖后跟进,越中线)", "pressure": "open", "visible": "partial", "note": "上方白色球员,号码不可读"},
+    {"id": "13", "team": "DAL", "zone": "left_wing", "action": "退防(对位落位,号码似3x)", "pressure": "open", "visible": "partial", "note": "号码部分可读,倾向#13马绍尔(002381帧已同场确认其出场),置信中"},
+    {"id": "out_dal_ret1", "team": "DAL", "zone": "elbow_high", "action": "退防(高位落位,面向来球)", "pressure": "open", "visible": "partial", "note": "号码不可读"},
+    {"id": "out_dal_ret2", "team": "DAL", "zone": "elbow_low", "action": "退防(低位卡位落位)", "pressure": "open", "visible": "partial", "note": "号码不可读"},
+    {"id": "out_dal_ret3", "team": "DAL", "zone": "top", "action": "退防(最晚回位的防守人,在中圈附近追赶落位)", "pressure": "open", "visible": "partial", "note": "号码不可读"},
+    {"id": "out_hou_safe", "team": "HOU", "zone": "backcourt", "action": "无球跑动(垫后安全位,防转换失球)", "pressure": "open", "visible": "partial", "note": "画面左缘白色球员,号码不可读"}
+  ],
+  "ball": {
+    "state": "held(推测,画面小无法确证,持球人脚侧未见明显运球轨迹)",
+    "location": "中圈弧顶区域(out_hou_pg处)",
+    "holder": "out_hou_pg(HOU,推测)"
+  },
+  "features": {
+    "F2_qual": "本帧无投篮动作,F2不适用;广角半场镜头,球员较小但白/深两色阵型对比清晰",
+    "F3_hint": "Q2开局11:36+shot_clock 19=新回合刚过半场,转换进攻窗口开启;记分牌附球队战绩:DAL 19-29(西部第11) vs HOU 29-17(西部第4)——战绩差悬殊,与HOU压着打的比赛内容一致;引力读数:HOU三点快下迫使DAL4人收缩左侧半场,right_wing已出现大片空档",
+    "F4_qual": "medium——阵型与攻防方向可读,但球员号码不可辨、球不明显;价值:确认Q2开局球权归属(HOU)与Q1末(002451)的比分衔接,并为'换边后HOU攻右'提供方向锚点"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU out_hou_pg", "HOU out_hou_wing1", "HOU out_hou_wing2"],
+    "space_creator": "out_hou_wing1与out_hou_wing2双翼快下,把DAL尚未回位的右半场拉成真空,持球人中圈可直接策动右侧优势",
+    "gravity_creator": "out_hou_pg(持球推进者,吸引DAL回位防守人整体面向球收缩,为两翼跑动者创造接球攻击泡沫区)",
+    "actual_action": "Q2首次进攻:HOU抢推速度,持球人刚过中圈(shot_clock 19),左臂外展指挥两翼;两名白色球员快下right_wing纵深落位,一名拖后跟进,一名垫后;DAL 4名深色球员已退回左侧半场落位,第5人在中圈附近追赶",
+    "alternatives": [
+      {"option": "HOU转换/早期进攻推节奏", "probability": 0.65},
+      {"option": "DAL得分后HOU发球推进的常规落阵", "probability": 0.25},
+      {"option": "读向有误:实为DAL持球进攻左篮筐", "probability": 0.10}
+    ],
+    "why": "白色球员位于球前方向(右侧)且 posture 为跑动接应,深色球员在球后方呈回位防守姿态;shot_clock 19=球权刚建立;Q2换边后HOU攻右篮筐与002451帧Q1攻左自洽;Q1末HOU压哨出手(不中)后,若DAL收下篮板未能得分/回传失误,即形成本帧HOU推转换的因果链",
+    "counterfactual": "若HOU利用right_wing空档此回合直接打成,比分应自31向上走且DAL被迫暂停/收缩;若DAL退防到位拖成阵地战,则失去战绩差(19-29 vs 29-17)所暗示的'弱队怕节奏'打法红利——HOU最优解是趁DAL第5人未回位时攻击右肘空档"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.60
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002451.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "2.3(计时运行中,活球)",
+    "shot_clock": "2.0(左上角LED红灯显示,进攻方压哨)",
+    "score": "HOU 31-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(白队出手后球在空中;判据:出手者着白色球衣+球飞行方向指向HOU上半场进攻篮筐[左],与002486帧Q2换边后HOU攻右篮筐自洽)",
+  "formation": "HOU压哨拉开阵:出手人right_wing,弧顶(1号)与弱侧(right_corner高个)拉开,双低位(paint区12号vs30号)卡位抢板位;DAL人盯人对位贴防",
+  "players": [
+    {"id": "out_hou_shooter", "team": "HOU", "zone": "right_wing", "action": "投篮出手(双手高举随动follow-through,重心前送)", "pressure": "tight", "visible": "full", "note": "号码背对不可读;身形较高,不排除#7杜兰特,不确证故按out_N记录"},
+    {"id": "out_dal_light", "team": "DAL", "zone": "right_wing", "action": "协同防守(贴防投篮人,背对镜头目送球飞行)", "pressure": "tight", "visible": "full", "note": "浅发色球员,外貌似#32弗拉格,但背号不可读,不确证故按out_N记录"},
+    {"id": "1", "team": "HOU", "zone": "top", "action": "外弹(站弧顶拉开,目视弹道)", "pressure": "open", "visible": "full", "note": "白色球衣#1,即阿门·汤普森"},
+    {"id": "12", "team": "HOU", "zone": "paint", "action": "卡位(左低位背身顶人,准备冲抢)", "pressure": "tight", "visible": "full", "note": "号码似12(1x),大体格内线,倾向#12亚当斯,置信中"},
+    {"id": "out_30", "team": "DAL", "zone": "paint", "action": "卡位(贴在HOU 12号背后抢板位)", "pressure": "tight", "visible": "full", "note": "与002346/002381帧同一DAL#30"},
+    {"id": "out_dal_help", "team": "DAL", "zone": "paint", "action": "协同防守(篮下护框位,仰视弹道准备收板)", "pressure": "open", "visible": "partial", "note": "篮筐下深色球衣球员"},
+    {"id": "out_dal_elbow", "team": "DAL", "zone": "elbow_high", "action": "协同防守(罚球线高位观察,准备退防)", "pressure": "open", "visible": "partial", "note": "号码不可读"},
+    {"id": "out_dal_wing", "team": "DAL", "zone": "right_wing", "action": "协同防守(较深落位,观察弹道)", "pressure": "open", "visible": "partial", "note": "号码不可读"},
+    {"id": "out_hou_tall", "team": "HOU", "zone": "right_corner", "action": "外弹(弱侧边线附近落位拉空)", "pressure": "open", "visible": "partial", "note": "高个身形似#7杜兰特,号码不可读,不确证故按out_N记录"}
+  ],
+  "ball": {
+    "state": "in_flight",
+    "location": "前场右上空(出手人右上方,飞行方向指向左侧篮筐)",
+    "holder": "HOU(已出手,球权在飞行结果落定前归出手方)"
+  },
+  "features": {
+    "F2_qual": "本帧球已在空中、出手动作处于随动阶段,出手点位于right_wing且贴防在侧(tight),属高难度压哨出手;投篮质量无法从单帧判定(弧线尚平),待结果帧验证",
+    "F3_hint": "Q1最后2.3秒+shot_clock 2.0→shot-clock violations迫在眉睫被迫出手;31-28领先3分,HOU无需搏犯规,稳妥压哨一投即可;引力读数:出手人吸引贴防+协防收缩,paint区4人堆抢板位,弱侧被完全拉空",
+    "F4_qual": "high——本批战术价值最高帧:阵型/出手/卡位/弹道四要素齐备,且为节末关键时刻(clutch),直接决定半场比分走向"
+  },
+  "teacher": {
+    "event": "clutch_time",
+    "key_players": ["HOU out_hou_shooter", "DAL out_dal_light(疑弗拉格)", "HOU 1 阿门", "HOU 12(疑亚当斯)"],
+    "space_creator": "HOU 1号(阿门)弧顶外弹+弱侧高角落位,双高位/底线被拉空,为right_wing出手人清出单打/接球投空间",
+    "gravity_creator": "out_hou_shooter(持球威胁迫使贴防不换防,DAL篮下协防者不敢离框,4名DAL球员的注意力钉死在球与篮筐之间)",
+    "actual_action": "Q1最后2.3秒:shot_clock只剩2.0,HOU在right_wing完成(接球投或急停)出手,球已离手飞向篮筐;左低位12号与DAL 30号死顶卡位,篮下DAL护框者仰头收板,弧顶阿门与弱侧高个保持拉开",
+    "alternatives": [
+      {"option": "HOU right_wing接球投三分(压哨)", "probability": 0.50},
+      {"option": "HOU运球急停/后仰强投(压哨)", "probability": 0.30},
+      {"option": "读向有误:实为DAL进攻(球飞向另一球筐)", "probability": 0.20}
+    ],
+    "why": "出手人白色球衣+随动抬手=出手跟随动作;shot_clock 2.0红灯与game_clock 2.3吻合'被迫压哨出手'剧本;球飞行方向指向HOU本节进攻篮筐(左),与Q2换边逻辑(002486帧HOU攻右)交叉验证;领先3分下HOU选择压哨出手而非耗完时间,说明时间足够且空间已被拉开",
+    "counterfactual": "若此投命中(三分)则Q1以34-28结束,DAL需在Q2开局顶住6分钟级别的被拉开风险;若不中(实际002486帧仍为31-28),DAL虽保住分差但Q1以丢球权收尾,且目送对方抢下前场板的风险未兑现——12号卡位优势未能转化为二次进攻,恰说明此投出手时机过晚(2.3秒)无补投窗口"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

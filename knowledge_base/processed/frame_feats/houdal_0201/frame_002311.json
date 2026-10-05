@@ -1,0 +1,43 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_002311.jpg",
+  "game": {
+    "quarter": "Q1",
+    "game_clock": "10.5(官方回看中,计时为回看重置值)",
+    "shot_clock": "unknown(死球回看,不显示)",
+    "score": "HOU 30-28 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown(官方回看中,球权待裁定)",
+  "formation": "dead_ball_reset(全馆LED横幅显示'OFFICIAL REVIEW / THE PREVIOUS PLAY IS UNDER FURTHER REVIEW',记分牌下方滚动条同样显示OFFICIAL REVIEW)",
+  "players": [
+    {"id": "referee_1", "role": "official", "team": "official", "zone": "paint", "action": "裁判判罚(灰色NBA裁判服+Emirates臂标,面向镜头/记录台方向,官方回看时段站立等待)", "pressure": "open", "visible": "full"},
+    {"id": "out_1(右侧黑西装人员,教练组/球队随行,推测)", "role": "staff", "team": "unknown", "zone": "paint", "action": "场边站立", "pressure": "open", "visible": "partial"}
+  ],
+  "ball": {
+    "state": "not_visible",
+    "location": "unknown",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "本帧无投篮动作,F2不适用(官方回看特写)",
+    "F3_hint": "none(本帧无球员入画,无引力信息)",
+    "F4_qual": "critical——Q1最后10.5秒、分差2分,官方回看直接裁定本节最后一攻球权,比赛关键度最高档"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["裁判组"],
+    "space_creator": "none",
+    "gravity_creator": "none",
+    "actual_action": "官方回看时段:场边LED与记分牌横幅均显示'OFFICIAL REVIEW——THE PREVIOUS PLAY IS UNDER FURTHER REVIEW',计时回拨显示10.5秒,主裁面向镜头/记录台站立等待回看结果;回看对象即frame_002171的中场散球/倒地缠斗回合",
+    "alternatives": [
+      {"option": "HOU球权(维持/获判)", "probability": 0.4},
+      {"option": "DAL球权", "probability": 0.4},
+      {"option": "判罚犯规→进入罚球", "probability": 0.2}
+    ],
+    "why": "Q1最后10.5秒、2分分差,散球回合中的接触与球权归属直接决定节末球权与半场比分走向,达到官方回看触发标准",
+    "counterfactual": "若改判DAL球权,DAL获得约10.5秒完整绝杀回合(#11欧文/#31汤普森终结选项);若维持HOU球权,HOU可压完本节时间,以30-28进入Q2并带走势头"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.85
+}
