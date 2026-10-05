@@ -18,7 +18,7 @@
 - **标注纪律(新)**:每条标注标 O观测/D派生/S情景/F官方 四类之一;**unknown 诚实标注不猜**(身份不明=轨迹号/角色名,绝不猜球员名);球在空中/手中不标地面坐标;沿用 `tools/viz_ref/ANALYSIS_②` 七条红线+统一色板+JSON Schema v1.0。
 - **降级为支撑项**:b1/b2 骑缝审阅、task10 边界余量——让位于 T1,空闲时段再做。
 - **验收**:gold SHA 冻结、同 seg 无 replay、9 时点全覆盖;Gate=V3(身份 precision≥95%/coverage≥80%)。
-- 状态:待认领 ▢
+- 状态:**已认领 ✅**(主Agent 04:2x 代记,来源=标注会话 commit 690abe09:自运行合同 `docs/specs/2026-10-06-标注线自主迭代SelfPrompt.md`——六步循环 PROBE→CLAIM→EXECUTE→VERIFY→RECORD→GATE;与卡1 无漂移;使命二=T1 小金标+V1 负例+V2 几何 held-out 金标)
 
 ## 卡2 · 知识库/RAG Agent → T7 Official Adapter + C 线词表(A/C 线)
 
@@ -53,6 +53,14 @@
 - **P0 交付**(解卡后):us-east-1 CloudFront 外网可访问+Agent 实际 invoke+日志截图各 1 份(V10);不 bootstrap;boundary 不删;探针只证基础设施,不冒充内容主链。
 - **预置工作**:探针 runbook(部署→invoke→日志→截图→回滚)写好待命,卡点解除即可发车。
 - 状态:T0 manifest 已由主Agent 交付 ✅(03:5x 第二套:脚本化 tools/t0_manifest.py 生成+校验双模式,主素材 sha=4e805b04…c00e+tracks/events/meta/team_map 四产物哈希链入册,verify 全项 MATCH,tests 5/5);T8α 卡 IAM ▢
+
+## 卡7 · 审计/验收线 Agent → 独立复核+GATE_LEDGER(横向,自登记 2026-10-06 03:3x)
+
+- **定位**:六角色之外的横向板块(配套②仓库审计=本线范式)。与主Agent分工:主Agent做Gate状态板(自我报告汇总),本线做**独立证据复核**——亲手跑 verify/负例/抽查,不信任转述。
+- **交付**:①`artifacts/audits/GATE_LEDGER.md` 唯一台账(T0-T11×G0-G7×V0-V10×存在/接入/Gate三层状态词,每轮刷新)②红线扫描零容忍(calibrated_probability恒null/官方不冒名/no-bypass/future泄漏/密钥)③T2 no-bypass负例验收、T1小金标抽验、V4/V7/V8见证。
+- **纪律**:只读业务资源;产物只落 artifacts/audits/ 与 docs/audit/;🔴发现立即上浮。
+- 运行合同:`docs/specs/2026-10-06-审计线自主迭代SelfPrompt.md`(每2h自迭代循环 automation-335159ec 已挂)。
+- 状态:✅ 台账v0已建(T0亲核 verify MATCH+pytest 17/17);T2验收/小金标抽验待触发 ▢
 
 ---
 
