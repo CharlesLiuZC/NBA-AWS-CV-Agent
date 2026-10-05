@@ -1,0 +1,59 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006441.jpg",
+  "video_second_approx": 6441,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "3:35",
+    "shot_clock": 24,
+    "score": "HOU 82-72 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL(死球/罚球间隙)",
+  "formation": "死球状态——罚球/发球执行前的走位",
+  "players": [
+    {
+      "id": "DAL #30 西斯(疑似；深色球衣背后印名尾'SSÉ/SE'，背号末位被角度裁切读作20/30)",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_1(画面右下角白色球衣肩部入画，疑似火箭球员，背号不可见)",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "location": "画面外(死球，由裁判掌控)",
+    "state": "本帧无球体入画，处于罚球/发球前的死球间隙",
+    "holder": "裁判/无"
+  },
+  "features": {
+    "F2_qual": "长焦近景，主体极清晰(球衣印名、发辫、面料细节可辨)，背景人群虚化，画质佳",
+    "F3_hint": "记分牌可读：DAL 72-HOU 82，Q3 3:35，进攻时限24，中央显示BONUS标识；场边NBA Pick'T、PLAY NOW广告、CCTV5台标",
+    "F4_qual": "近景帧仅约2名球员入画，不足5人，按可见如实标注、不做虚构；背号末位被裁切，20/30存在歧义；进攻时限重置24+停表3:35是死球的强证据"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": [
+      "DAL #30 西斯(疑似，死球走位)"
+    ],
+    "space_creator": "无(死球状态)",
+    "gravity_creator": "无(死球状态)",
+    "actual_action": "独行侠球员(印名尾SSE/SE，疑似#30西斯)沿记录台一侧平静行走，处于罚球/发球前的死球间隙；右下角白色球衣球员走近",
+    "alternatives": [
+      { "option": "罚球执行前的站位走位", "probability": 0.7 },
+      { "option": "暂停/换人后返回场地", "probability": 0.3 }
+    ],
+    "why": "进攻时限重置为24且比赛时钟停在3:35、比分仍为72-82，说明刚形成死球；与上一帧(6371,3:38)禁区攻筐疑似造成犯规衔接，下一帧(6476)独行侠得分变为73，与'该队随后上罚球线'的时序吻合",
+    "counterfactual": "若此前(6371帧)的禁区突破未被吹犯规，比赛应继续流动进攻，不会出现24秒重置的停表死球画面"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.78
+}

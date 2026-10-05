@@ -1,0 +1,92 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006511.jpg",
+  "video_second_approx": 6511,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "3:19",
+    "shot_clock": 7,
+    "score": "HOU 82-73 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(置信0.6，按时序推断；备选DAL，见ball说明)",
+  "formation": "火箭阵地进攻末段(进攻时限仅7秒)——弧顶持球对位，中锋左肘牵制，右翼队友快下寻找接球点",
+  "players": [
+    {
+      "id": "out_1(白色球衣红色背号似'2'，黄色球鞋，弧顶/罚球圈内，HOU读法下为持球人)",
+      "team": "HOU",
+      "zone": "top",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "DAL疑似#31克莱·汤普森(深色球衣背号'3'入画，弧顶对位贴防)",
+      "team": "DAL",
+      "zone": "top",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "HOU #28 申京(疑似；白色高个络腮胡，左肘站位)",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2(白色球衣，左侧45度罚球线延伸处站位，背号不可见)",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_3(深色球衣，中圈附近站位，背号不可见)",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #20 发带球员(疑似；白色带发带，右侧向底线方向跑动)",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "location": "弧顶/罚球圈一带",
+    "state": "球位于白色'2'号与深色'3'号球员之间，视觉上更贴近深色球员腰侧——若实为深色持球则攻守互换(DAL持球、HOU落位防守)",
+    "holder": "out_1(HOU读法，低置信)"
+  },
+  "features": {
+    "F2_qual": "1080P CCTV转播广角全景，画面略逆光偏暗但人物轮廓清晰；远端背号难辨",
+    "F3_hint": "记分牌可读：DAL 73-HOU 82，Q3 3:19，进攻时限7；TOYOTA CENTER地板字样、StateFarm篮架、coinbase广告；裁判35号站在弧顶对抗附近",
+    "F4_qual": "球权归属存在视觉歧义(球体贴近深色球员腰侧)，按'6476帧发球24→3:19时剩7'的时序连续性推断为HOU同一回合(24-16≈8≈7)；多名背号不可读，以out_描述"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": [
+      "out_1(白色'2'号，HOU读法下的持球人)",
+      "DAL疑似#31克莱·汤普森(对位防守)"
+    ],
+    "space_creator": "左肘的申京(疑似)作为高位接应点牵制防线，右翼跑动的#20发带球员拉扯退防落位",
+    "gravity_creator": "7秒时限下弧顶持球人的突破威胁迫使防守收缩",
+    "actual_action": "火箭进攻时限仅剩7秒的弧顶对位：白色'2'号(疑似持球人)面对深色'3'号(疑似克莱)紧逼，申京于左肘等待接应，右翼队友向底线跑动寻找接球点，进入末段强攻/强掩护发起时刻",
+    "alternatives": [
+      { "option": "defense_set(若深色'3'号实为持球人，则为火箭落位防守独行侠阵地进攻)", "probability": 0.4 },
+      { "option": "pick_and_roll(弧顶即将发起掩护配合)", "probability": 0.2 }
+    ],
+    "why": "进攻时限从发球帧(6476)的24走到7，与比赛时钟3:35→3:19的16秒高度吻合，判定为火箭同一回合的末段；末段持球人通常被迫单打或强行发起战术",
+    "counterfactual": "若这次末段单打不中，左肘的申京与右翼跑动者是仅有的二次进攻保护点；若防守方此刻抢断，画面右侧的开阔地带可直接转换为独行侠快攻"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55
+}

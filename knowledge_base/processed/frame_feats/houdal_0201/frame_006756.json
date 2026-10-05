@@ -1,0 +1,97 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006756.jpg",
+  "video_sec": 6756,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "1:17",
+    "shot_clock": 19,
+    "score": "HOU 87-81 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "火箭转换推进: 持球人沿左侧(画面近景)带球过半场, 申京上提弧顶接应, 内线球员沿右侧顺下; 独行侠整体退防中, 防守未落稳",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "top",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白球衣持球人于画面左下带球推进过半场, 无人贴防, 背号不可辨(疑似#1阿门·汤普森, 不确认)"
+    },
+    {
+      "id": "HOU #28",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "申京上提至弧顶区域, 与退防的独行侠内线交错, 准备高位接应/策应"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "独行侠深色球衣内线(脏辫发型, 背号不可辨)退防护框, 于罚球线区卡位"
+    },
+    {
+      "id": "DAL #31",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "克莱·汤普森退防落位右翼, 面向持球人"
+    },
+    {
+      "id": "HOU #30",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "open",
+      "visible": true,
+      "desc": "卡佩拉沿右侧顺下, 向篮筐方向冲抢落位"
+    },
+    {
+      "id": "HOU #20",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "顺下",
+      "pressure": "open",
+      "visible": true,
+      "desc": "发带球员沿右侧向底角/落位区移动, 拉开转换空间"
+    }
+  ],
+  "ball": {
+    "with_player": "out_1",
+    "state": "live_dribble",
+    "zone": "top"
+  },
+  "features": {
+    "F2_qual": "无投篮发生, 不可评(unknown); 本帧处于转换推进阶段",
+    "F3_hint": "持球人推进无贴防, 引力暂时偏低; 申京上提弧顶是火箭下一次高位策应/手递手的引力核心; 卡佩拉顺下牵制护框人",
+    "F4_qual": "Q3 1:17, 分差6分(独行侠刚命中三分追至81), 关键度低, 非clutch窗口"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1(HOU持球人)", "HOU #28 申京", "DAL #31 克莱·汤普森"],
+    "space_creator": "申京(上提弧顶把禁区清空, 为卡佩拉/发带球员的顺下与落角腾出空间)",
+    "gravity_creator": "out_1 持球人(推进速度决定独行侠退防阵型能否落稳)",
+    "actual_action": "独行侠命中三分(78→81)后, 火箭底线发球推转换: 持球人左侧带球过半场, 申京上提弧顶接应, 卡佩拉与发带球员沿右侧顺下落位; 独行侠整体退防, 克莱落右翼, 深色内线回撤护框卡位",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.3},
+      {"option": "fast_break", "probability": 0.2},
+      {"option": "defense_set", "probability": 0.1}
+    ],
+    "why": "对方刚得分后发球推进, 防守尚未完全落位, 进攻时间19秒富余, 属典型转换早攻帧; 火箭标志性的申京高位策应即将启动",
+    "counterfactual": "若独行侠退防时对持球人立刻施压, 火箭将被迫提前发起挡拆; 若持球人选择直接加速攻框, 可在克莱落位前制造退防错位; 若申京不提上而在深位卡位, 则转为低位背打起手"
+  },
+  "notes": "计分条读取清晰: DAL 81, HOU 87, 3RD 1:17, 进攻时间19; 与上一标注帧(6721s, DAL78)对比, 独行侠期间命中一记三分; 部分球员背号分辨率不足以out_N记录",
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

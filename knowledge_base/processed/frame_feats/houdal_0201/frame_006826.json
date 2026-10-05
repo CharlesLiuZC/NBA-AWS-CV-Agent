@@ -1,0 +1,87 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006826.jpg",
+  "video_sec": 6826,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "1:04",
+    "shot_clock": 24,
+    "score": "HOU 87-81 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown",
+  "formation": "死球重置: 火箭球员倒地球边线附近, 队友弯腰拉起, 裁判居中介入; 双方未落位, 进攻时钟已复位24",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "desc": "火箭白球衣球员倒地坐于地板(背部名字模糊可辨'DU'开头, 背号不可辨), 疑因对抗/犯规倒地, 正被队友扶起"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "desc": "火箭白球衣队友弯腰伸手拉起倒地球员, 背号不可辨"
+    },
+    {
+      "id": "HOU #28",
+      "team": "HOU",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "申京未入画(特写镜头, 保留回合上下文)"
+    },
+    {
+      "id": "DAL #32",
+      "team": "DAL",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "弗拉格未入画(特写镜头, 保留回合上下文)"
+    },
+    {
+      "id": "HOU #7",
+      "team": "HOU",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "杜兰特未入画(特写镜头, 保留回合上下文)"
+    }
+  ],
+  "ball": {
+    "with_player": "unknown",
+    "state": "dead_ball",
+    "zone": "unknown"
+  },
+  "features": {
+    "F2_qual": "无投篮发生, 不可评(unknown)",
+    "F3_hint": "死球窗口无引力信息",
+    "F4_qual": "Q3 1:04, 分差6分, 关键度低; 提示: 若倒地球员受伤离场将影响火箭后续轮换(如内线深度), 属潜在关键度放大点"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1(倒地球员)", "out_2(搀扶队友)"],
+    "space_creator": "unknown(死球, 无空间信息)",
+    "gravity_creator": "unknown(死球, 无引力信息)",
+    "actual_action": "哨响死球: 火箭球员倒地坐于地板, 白球衣队友弯腰将其拉起, 裁判位于两人之间走动; 比分维持87-81未变, 进攻时钟复位24, 比赛即将以发球/罚球方式恢复",
+    "alternatives": [
+      {"option": "offensive_rebound", "probability": 0.1},
+      {"option": "clutch_time", "probability": 0.05}
+    ],
+    "why": "shot clock复位24 + 比分与1:17帧相同(无得分) + 球员倒地队友搀扶, 三重证据明确指向犯规/争球类死球重置; 结合6791s篮下特写, 疑为该近框对抗的后续哨罚",
+    "counterfactual": "若倒地球员无法继续比赛, 火箭需动用换人调整, 伊森/亚当斯等轮换将被提前消耗, 第三节末段的阵容衔接会受影响; 若判罚为防守犯规且火箭在前场, 将获得前场发球机会, 转换为高价值回合"
+  },
+  "notes": "计分条读取清晰: DAL 81, HOU 87, 3RD 1:04, 进攻时间24(复位); 特写镜头下仅2名球员+裁判入画, 倒地球员身份不可辨, 以out_N如实记录",
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

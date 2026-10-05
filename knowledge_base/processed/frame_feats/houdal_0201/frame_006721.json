@@ -1,0 +1,106 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_006721.jpg",
+  "video_sec": 6721,
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "1:34",
+    "shot_clock": 10,
+    "score": "HOU 87-78 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "独行侠半场阵地进攻: 持球人右翼控球试探(进攻时间仅剩10秒), 克莱左翼拉开, 弗拉格肘区站位; 火箭人盯人防守已退防落位",
+  "players": [
+    {
+      "id": "DAL #31",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "克莱·汤普森, 左翼远端站位拉开, 等待外弹接球机会"
+    },
+    {
+      "id": "DAL #32",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "弗拉格, 罚球线/肘区站定观察持球人, 随时准备接应或上提做墙"
+    },
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "独行侠深色球衣持球人于右翼控球试探, 被贴防, 背号不可辨"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "火箭白球衣防守者贴防持球人, 号码不可辨"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "desc": "火箭白球衣内线站左肘低位护框区, 背号疑为22/28不可确认, 故记out"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "火箭白球衣球员(亮黄色球鞋, 高度疑似#17伊森)于弧顶退防落位"
+    },
+    {
+      "id": "HOU #20",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "发带球员向本方半场退防中"
+    }
+  ],
+  "ball": {
+    "with_player": "out_1",
+    "state": "live_dribble",
+    "zone": "right_wing"
+  },
+  "features": {
+    "F2_qual": "无投篮动作发生, 投篮难度特征不可评(unknown); 持球位置为右翼中远距离, 若干拔跳投属中等难度",
+    "F3_hint": "持球人被贴防形成对球引力; 克莱·汤普森左翼站位提供强无球引力(防守不敢协防收缩); 弗拉格肘区为二次引力点",
+    "F4_qual": "Q3 1:34, 分差9分, 关键度低, 非clutch窗口"
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_1(DAL持球人)", "DAL #31 克莱·汤普森", "DAL #32 弗拉格"],
+    "space_creator": "克莱·汤普森(左翼底角牵制, 其三分威胁迫使火箭防线外扩)",
+    "gravity_creator": "out_1 持球人(被贴防, 吸引对球注意力与协防倾向)",
+    "actual_action": "独行侠半场阵地进攻对峙: 持球人右翼控球试探尚未发起战术, 进攻时间仅剩10秒; 克莱左翼拉开, 弗拉格肘区站定; 火箭人盯人已落位, 暂无协防迹象",
+    "alternatives": [
+      {"option": "isolation", "probability": 0.3},
+      {"option": "pick_and_roll", "probability": 0.25},
+      {"option": "transition", "probability": 0.1}
+    ],
+    "why": "进攻时间剩10秒且双方均已落位, 属阵地攻防对峙帧; 持球人未呼叫掩护也未加速, 后续大概率挡拆发起或单打强解",
+    "counterfactual": "若克莱·汤普森不在左翼拉开而是内收, 火箭可放心对持球人包夹, 突破路线将被压缩; 若弗拉格立刻上提做墙, 持球人可借掩护直插paint, 迫使火箭中锋换防或延误"
+  },
+  "notes": "计分条读取清晰: DAL 78, HOU 87, 3RD 1:34, 进攻时间10; 多名球员背号分辨率不足, 以out_N如实记录",
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62
+}
