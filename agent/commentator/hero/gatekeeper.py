@@ -43,6 +43,13 @@ def _evidence_numbers(claim: dict) -> set:
                 add(x)
         elif box is not None:
             add(box)
+    # run 数据(如 9-0 攻击波): 端值入白名单
+    for x in (ev.get("run") or []):
+        if isinstance(x, (list, tuple)):
+            for y in x:
+                add(y)
+        else:
+            add(x)
     # margin 区间: 句中允许引用区间端点本身(兼容 [[a,b]] 与 [a,b] 两种形态)
     for x in (ev.get("margin_s") or []):
         if isinstance(x, (list, tuple)):
@@ -82,3 +89,42 @@ def gate_lines(lines, claim: dict):
             ln2._gate_blocked = True  # 调试痕迹, 不进正式字段
             out.append(ln2)
     return out
+
+
+# ── v2 扩展(驱动源: artifacts/gold/narration_guard/num_cases.jsonl 24条冻结集) ──
+_TEAM = {"火箭": "HOU", "休斯顿": "HOU", "独行侠": "DAL", "达拉斯": "DAL"}
+_PERIOD = {"一": 1, "二": 2, "三": 3, "四": 4}
+# 未来知识/读心措辞(方案 §2.1: 不把重建观测说成真实心理; §8 timeline 纪律)
+_FORBIDDEN = ["就知道.*会", "早就知道", "未卜先知", "心里想", "已经预见"]
+_RE_ATTR = re.compile(r"(火箭|休斯顿|独行侠|达拉斯)[^0-9]{0,6}(\d+)\s*比\s*(\d+)[^。]{0,4}(领先|落后|反超|扩大)")
+_RE_RUN = re.compile(r"(\d+)\s*比\s*(\d+)\s*(?:的)?(?:攻击波|一波|小高潮)")
+_RE_PERIOD = re.compile(r"第([一二三四五])节")
+_RE_SCORE_N = re.compile(r"([零一二两三四五六七八九十百]+)\s*比\s*([零一二两三四五六七八九十百]+)")
+
+
+def gate_numbers_v2(text: str, claim: dict) -> NumberGateResult:
+    """v2 = v1 数字白名单 + 节次 + 比分归因方向 + run + 违禁措辞。"""
+    ev = claim.get("evidence") or {}
+    for pat in _FORBIDDEN:
+        if re.search(pat, text):
+            return NumberGateResult(False, [], f"违禁措辞(未来知识/读心): {pat}")
+    m = _RE_PERIOD.search(text)
+    if m and ev.get("period") is not None:
+        if _PERIOD.get(m.group(1)) != ev["period"]:
+            return NumberGateResult(False, [], f"节次错配: 第{m.group(1)}节 vs evidence period={ev['period']}")
+    score = ev.get("score_team") or {}
+    if score:
+        m = _RE_ATTR.search(text)
+        if m:
+            team, x, y = _TEAM.get(m.group(1)), float(m.group(2)), float(m.group(3))
+            sx, sy = score.get(team), score.get("HOU" if team == "DAL" else "DAL")
+            if sx is None or (x, y) not in ((sx, sy), (sy, sx)):
+                return NumberGateResult(False, [x, y], f"比分与证据不匹配: {m.group(1)} {x}:{y} vs {score}")
+            if (x, y) == (sy, sx):
+                return NumberGateResult(False, [], f"比分归属颠倒: {m.group(1)} 应为 {sx} 比 {sy}")
+    run = ev.get("run")
+    m = _RE_RUN.search(text)
+    if m and run:
+        if (float(m.group(1)), float(m.group(2))) not in [tuple(map(float, r)) for r in (run if isinstance(run[0], (list, tuple)) else [run])]:
+            return NumberGateResult(False, [], f"run 数据无源: {m.group(0)}")
+    return gate_numbers(text, claim)

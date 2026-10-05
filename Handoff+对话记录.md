@@ -1169,3 +1169,16 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§39 AOCI 认知索引首建完成 aligned（2026-10-06 05:5x，conv-20261006-aoci-code-install）**：**365/393 受管对象全部有正式 FRAS Entry**（26 skipped=空/超大件按设计免条目），index 26,195 tokens（预算 13%），`aoci_maintain=applied/aligned`（composite 0f146d88…），verify 结构有效。16 批次创作+11 次 observe 复核全部走 MCP 治理链。**新纪律（已由 AGENTS.md aoci 区块自动生效）**：各会话收尾时调一次 `aoci_maintain` 顺手维护漂移条目（本仓并行会话多，漂移常态）；新会话可用 `aoci_search`/面板 http://127.0.0.1:63772/ 局部消费认知。**坑**：ZCode MCP 30s 超时下 overview 全量加载不可行（需调 chunk_tokens），write_conflict=热文件被并行会话追加→重铸快照立即重提即可。二进制 `D:\tools\aoci\aoci.exe`（rc18）。
 **§43-2 审计Round7（05:4x）**：卡3两交付（Hero变体库+时长表/预算选句器）增量红线扫描零违例（零硬编码名/零构造数字/零概率官方）；hero 套件亲跑 19/19 PASS exit=0（注：agent/tests/ 为自带 runner 约定，直接 pytest 收集=0，已记台账防误读）；基线 t0 MATCH + pytest tests/ 35p+1 known skip。触发门无变化（攒批/T1冻结/T3）。台账§5已更新。
+
+## 48. A-6 V7 数字守门集就绪（2026-10-06 05:5x，automation-98be3f38 第6轮）
+- `artifacts/gold/narration_guard/num_cases.jsonl`：**24 条**（正例 8 + 负例 16 = 错数字 6 / 无源数字 5 / 时序违规 5），由 `tools/gold/build_num_cases.py` 生成、`validate_num_cases.py` → **PASS EXIT=0**。
+- 数字真值全部回源帧级验证记录（card1/card2/UNSEEN verify/X 视频 overlay 验证），含架构红线案例：0.37s 伪精确时序、73.5% 无校准概率、future 泄漏、回放帧当直播事实——T6 Owner 接守门器时直接作拦截率测试集（V7 ≥90% 目标）。
+- 全部条目带 source_t+claim_ref；positive=放行/negative=拦截 语义一致。下一断点=A-7(seed 扩量, 可 deferred)。
+
+## 49. A-7 defer——标注线 FINAL_ACCEPTANCE 全绿（2026-10-06 06:2x，automation-98be3f38 第7轮）
+- A-7(seed 扩量)**defer**: 42 帧已覆盖全部关键窗口支撑 T4/T6 词表; 架构令禁无关横向扩张; T1 剩余阻塞=人工三包。重启条件=T4/T6 Owner 点名/用户要求/Hero 评审发现缺口(已写入 ANNOTATION_STACK)。
+- **标注线 P0 供给闭环**: A-1..A-6 全 done(各带验收器硬证据: 10/10、70、22、6案NOT_RUN、20、24 checks 全 EXIT=0) + A-7 deferred = FINAL_ACCEPTANCE 全绿。**automation-98be3f38 下轮将自报待删除**。
+- **待人工三包(当前唯一阻塞)**: ①A-2 九时点身份/球权回填(GOLD_GUIDE.md 指引) ②A-3 五帧语义点/脚点 ③A-5 两片签名——回填后 --filled 校验→冻结→主Agent 入 GATE_LEDGER。
+- 交下游: T1 gold 包=episode_houdal_0201/; 陌生片=unseen/; 撤回规格=withdrawal_cases.md+tests/metamorphic/; T6 测试集=narration_guard/num_cases.jsonl(24条)。
+
+**§48 训练/解说语音 Agent 自迭代 R4（10-06 :25 cron）**：**数字守门器 v2 × 标注线冻结集 = 24/24=100%**（V7 线 ≥90%）。驱动源=标注线跨线交付的 `artifacts/gold/narration_guard/num_cases.jsonl`（24 条独立用例：正 8/错数 6/无源 5/时间线 5）。v1 白名单不够用的三类负例催生 v2 三扩展（`gate_numbers_v2`）：①**比分归因方向**（"独行侠 15 比 8"数字合法但归属颠倒→拦；交换比对→拦）②**节次匹配**（"第二节"vs evidence period=1→拦）③**未来知识违禁措辞**（"就知道…会"等 5 pattern→拦）+ run 白名单。证据映射 EVID 按 source_t 转录自 grounding 文档（模拟运行时 WorldState 供给，测试内注明）。产物 `eval/results/num_guard_frozen.json`；测试 `tests/test_num_guard_frozen.py`（含冻结集完整性断言）。回归：hero 19/19 仍绿。4090 本轮仍关机，P0-C 排队。
