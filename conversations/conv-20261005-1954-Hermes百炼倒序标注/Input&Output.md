@@ -120,3 +120,11 @@
 - 已布：后台探针轮询 Hermes 双 DONE（sample + gameday ALL_DONE，7min 周期，5.5h 超时保险）→ 完成即唤醒本会话执行合并；`merge_framefeat_results.py` 预写（拆帧+zone 归一+验证器联动+_dups 隔离）。
 - v5 chain 预备：模板 tools/deploy/autodl/boot3_chain.sh（§23 已验证模式：screen 链+自动关机守卫）。
 - **待用户一个动作**：4090 GPU 开机令（数据 ~2:45am 就绪后发车 v5，预计 GPU ~1.5-2h，明晨出结果）。
+
+## Turn 11 (2026-10-06 02:5x) — 过夜双线收官，自动合并入库（探针唤醒执行）
+
+- 探针 02:3x ALL_COMPLETE：**sample 10420/10420（0 失败！）** + 交锋线 322 帧（0101:73 ✓ / 12-07:247 ✓ / 11-04:0）。
+- **11-04 场（zzBe）ffprobe 终审 = 纯音频 opus 120kbps 无视频流**——当初 YT 收割只抓了音轨，视频不存在。标"视频不可用"，YouTube 视频重采入 backlog（其转写 7411s 在库）。交锐藏量修正：02-01 深度(298+10420) + 12-07 全场(247) + 01-04 浓缩(73) = **11,038 帧 framefeat**，4 场交锋 3.75 覆盖。
+- 合并入库（merge_framefeat_results.py + zone 归一）：houdal_0201_sample(10420) / gameday_20251207_full(247) / gameday_0101_42min(73)，全部零坏行零重叠。
+- 质量门（词表校准后）：真实 flagged = 3.0%(311) / 0%(0) / 16.6%(41)，比分读出 90%/100%/93%——flagged 清单已存各目录 `_qa_flagged.json`，待 Teacher 复核臂（今晨任务）。
+- 提交 2945dbbf 已推送。下一轮：v5 训练（等 4090 GPU 开机令）+ flagged 复核臂 + 11-04 视频重采。
