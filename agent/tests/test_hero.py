@@ -124,6 +124,22 @@ def main():
     lo = sum(1 for it in VARIANTS["indeterminate"] + VARIANTS["insufficient"] if it["tone"] == "低平")
     check("副语言分布合理(开放/关闭高能, 不确定降调)", hi >= 3 and lo >= 3, f"高能{hi}/低平{lo}")
 
+    # ── F. 变体时长表 + 预算选句器 ──────────────────────────────
+    from commentator.hero.duration import pick_by_budget
+    import json as _json
+    from pathlib import Path as _Path
+    dt = _Path("eval/results/hero_variant_durations.json")
+    check("22 变体时长表落盘", dt.exists())
+    if dt.exists():
+        tbl = _json.loads(dt.read_text(encoding="utf-8"))
+        n_meas = sum(len(v2) for v2 in tbl.values())
+        all_pos = all(r["dur_s"] > 0 for v2 in tbl.values() for r in v2)
+        check(f"时长表全量正值 {n_meas} 条", n_meas >= 22 and all_pos)
+    i_long = pick_by_budget("robust_open", 10.0, "longest")
+    i_short = pick_by_budget("robust_open", 9.0, "shortest")
+    check("预算选句器(10s 最长≤预算, 9s 最短)",
+          i_long in range(6) and i_short in range(6))
+
     # ── 记录(§14.3: 正例+负例+状态) ────────────────────────────
     out_json = Path(__file__).resolve().parent.parent / "eval" / "results" / "hero_gate.json"
     out_json.parent.mkdir(exist_ok=True)

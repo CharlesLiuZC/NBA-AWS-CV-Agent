@@ -51,3 +51,18 @@ def measure_and_fit(lines, tag: str = "hero"):
         kept.pop(); kept_d.pop()
         status = "TRIMMED"
     return kept, round(sum(kept_d), 2), status
+
+
+def pick_by_budget(verdict: str, budget_s: float, prefer: str = "longest") -> int:
+    """按时长预算选变体 idx(读实测表; 表缺失退 0)。
+    prefer=longest: 预算内最长(信息最密); =shortest: 最短(保底赶时间)。"""
+    import json
+    tbl = Path(__file__).resolve().parent.parent / "eval" / "results" / "hero_variant_durations.json"
+    if not tbl.exists():
+        return 0
+    rows = json.loads(tbl.read_text(encoding="utf-8")).get(verdict) or []
+    fits = [r for r in rows if r["dur_s"] <= budget_s]
+    if not fits:
+        return min(rows, key=lambda r: r["dur_s"])["idx"] if rows else 0
+    key = (lambda r: r["dur_s"]) if prefer == "shortest" else (lambda r: -r["dur_s"])
+    return max(fits, key=key)["idx"]

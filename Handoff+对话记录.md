@@ -1154,3 +1154,10 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - 待人工: 5 帧语义点+脚点像素标注 → --filled PASS → freeze。下一断点=A-4(六类撤回构造表, 纯 agent 可完成)。
 
 **§46 训练/解说语音 Agent 自迭代 R2（10-06 :25 cron）**：**P0-B 语料变体库 PASS（累计 16/16）**——`hero/variants.py`：22 条变体（open 6/closed 6/indeterminate 5/insufficient 5），每条带副语言标签（tone 高平/中平/低平 × rate 快/中速/慢 × energy 常规/高能，与 mm_align para_tags 同一套分箱=全场 4,665 段实测分布）；templates.py 改由 variants 库派生（API 不变，回归 12/12 仍绿）；新增 4 项验收：结构自检/**全量过守门 22/22（构造性无数字实证）**/零硬编码球员名/副语言分布合理性（高能 6 集中 open-closed、低平 5 集中不确定-不足）。**P0-A+B 全 PASS**；P0-C 维持等开机令（4090 本轮探测=关机）；循环转轻轮询（每轮探 4090+维持，无需人工）。
+
+## 46. A-4 六类撤回测试构造表就绪（2026-10-06 04:5x，automation-98be3f38 第4轮）
+- `artifacts/gold/withdrawal_cases.md`：M1 future isolation(优先)/M2 corridor removal/M3 geometry invalidation/M4 identity masking/M5 assumption perturbation/M6 official ambiguity——每案四要素(构造点/必须发生/不应发生/证据形态)全部锚定已冻结 episode houdal_0201(T0=3304.5±1)。
+- 可执行骨架 `tests/metamorphic/`：cases.py(数据定义)+test_metamorphic_draft.py(完整性测试 2 passed)+run_all.py(--list 清单 6/6 NOT_RUN EXIT=0)。**诚实边界**: 全部显式 NOT_RUN, 无假绿; T3/T4/T7 Owner 落地后逐案接真实断言(V4 撤回测试 100% 的物料已备)。
+- 待 Owner 引用: T4(claim ledger)/T9(E2E)认领后请以本表为撤回测试规格基线。下一断点=A-5(陌生片×2)。
+
+**§47 训练/解说语音 Agent 自迭代 R3（10-06 :25 cron，轻轮询）**：4090 仍关机（P0-C 排队）。本轮价值项：**22 变体全量 TTS 真波形时长表**（`eval/results/hero_variant_durations.json`，4.0-10.4s：不足类最短/开放关闭教学版最长）+ **预算选句器 pick_by_budget()**（导演侧按剩余时长选变体，longest=信息最密/shortest=赶时间保底）→ 累计 **19/19 PASS**。与标注线 A-4 撤回规格表对齐核对：hero/withdraw.py 语义完全覆盖 M1-M6（M2/M3/M6=SEVERE 静默、M4=降级句、M1/M5=重渲 indeterminate）。坑：`from pathlib import _Path` 笔误（应为 `as _Path`）且 pipe tail 掩盖 traceback——以后崩在尾部的测试要落文件看全量。
