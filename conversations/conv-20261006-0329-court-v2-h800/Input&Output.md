@@ -15,3 +15,11 @@
 - 排障2红：gold 键前缀不匹配(0/200→190/200)；浮点往返误差平凡指标删除
 - 回写：GATEREPORT_court.md BP-1 节 / DISPATCH 卡4 / 本日志；commit 见 git log
 - 下一断点：BP-2 solver emit_observation（court_h_observation.json）
+
+## 轮2 · BP-2 court_h_observation 产品化（全绿 ✅，2红排障）
+
+- 红①：obs 与部署 quads 出自两次求解疑非确定 → 实证**完全确定**（跨 run p50=0/max=0px）
+- 红②：H 方向注释反 → 实证法定位（ft 四角双向投影），改存 world_ft→px
+- 验收线自纠：原子内验 1e-3px 未计 quad 0.1px 舍入 → 修为 ≤0.1px（实 max 0.047px）
+- 产物：court_h_observation.json（2500 帧 2497 valid / 206 段表 / provenance）；QUADS 基线 sha 未动
+- BP-3 改判：T2 唯一 writer 是卡5 地盘 → 转"合同交付+DISPATCH 留言"，等卡5 认领（挂起点，唤醒条件=卡5 认领或用户指派本线兼领 T2）

@@ -38,14 +38,15 @@
 
 - **重新定位**:球检测(YOLO11n+Roboflow)= **Teacher 地基**(ball/pressure 覆盖决定 Teacher 质量,Handoff 前证:好数据窗 vs 差数据窗判若两模型);court_v2 支撑几何 eligibility(V2:reprojection≤8px/foot≤0.60m 三指标分报)。
 - **P0 交付**:①球检测微调(ball xy 覆盖↑→possessor 置信↑→T3 WindowRace 持球前提);②court_v2 b2 收尾。同样服从 10/8 冻结线。
-- 状态:**已认领 ✅**(2026-10-06 03:2x, court/H800 会话=conv-20261006-0329-court-v2-h800;前身已交付 court_v2.pt A→B 模型 GOLD-200 p50=54.2px/p90=124.9+task10 换代+`agent/COURT_LOOP_PROMPT.md`;BP-1 ✅(03:33: V2三指标分报①corner 57.6/171.2px@190/200②line_dist p50=0.7ft/p90=2.7ft@15簇x8点待预注册③foot N/A等卡1金标; SHA 链入 GATEREPORT_court.md); 次断点 BP-2=solver emit_observation; GPU 保持关机态——球检测微调项待开机令+ball 数据盘点后另报)
+- 状态:**已认领 ✅**(2026-10-06 03:2x, court/H800 会话=conv-20261006-0329-court-v2-h800;前身已交付 court_v2.pt A→B 模型 GOLD-200 p50=54.2px/p90=124.9+task10 换代+`agent/COURT_LOOP_PROMPT.md`;BP-1 ✅(03:33: V2三指标分报①corner 57.6/171.2px@190/200②line_dist p50=0.7ft/p90=2.7ft@15簇x8点待预注册③foot N/A等卡1金标; SHA 链入 GATEREPORT_court.md); BP-2 ✅(03:5x: court_h_observation.json 2497/2500 valid+206切镜段表, 原子内验0.047px, 跨run复现p50=0/max=0; H=world_ft→px); BP-3=observation 合同已向卡5 交付(见卡5留言); GPU 关机态——球检测微调项待开机令+ball 数据盘点后另报)
 
 ## 卡5 · world_model B 线 Agent → T2 Sole Builder(第一工程门)
 
 - **P0 交付**:`tools/make_demo.py` 旁路修复(现不 import world_model,审计 §4.1 实证)——主入口必须经唯一 `state_builder.py` 产 FrameState;versioned v2 shadow 迁移(**unknown 严禁压回 false**,审计 §4.2 硬伤清单:裸 t/`int(t*100)`/±2s 未来事件泄漏/px-ft 混单位/旧 holder 沿用/unlink 副作用)。
 - **注意**:world_model 五文件攒批改动(gate6 v2+tests 12/12,Handoff §39)在途,先 rebase 该批再动 T2,避免双写冲突。
 - **验收**:no-bypass 负例(renderer 直读 tracks=FAIL)、V0/V1(来源完整/硬不变量零)。
-- 状态:**已认领 ✅**(2026-10-06 03:3x, self-loop 会话=conv-20261006-0321-self-loop通用自主迭代协议;断点栈=BP1 现状取证→BP2 teacher.py xfg_est 红线修复(Handoff §43 判归本线,文件不在攒批)→BP3 state_builder ±2s 未来泄漏修复(文件干净)→BP4 make_demo 旁路切除(经唯一 builder)→BP5 v2 shadow 迁移(**动攒批五文件,挂起等用户批准 commit 后开工**);红线=不碰攒批文件/不自行 commit/不开第二 writer)
+- 状态:**已认领 ✅**(2026-10-06 03:3x, self-loop 会话=conv-20261006-0321-self-loop通用自主迭代协议;**Round1 BP1-BP4 全绿**(03:4x,world_model/GATEREPORT_T2.md):BP2 teacher.py xfg_est 红线闭环(§43,解析端钉死 null)+BP3 ±2s 泄漏根治(as-of)+BP4 make_demo 经唯一 builder+--facts-only+no-bypass 守卫(干净6/缺口1归T5/新违规0),全套回归 29/29;**BP5 v2 shadow 挂起**=动攒批五文件等用户批准 commit;remaining gap=既有 run worldstate.jsonl 旧 abs 版待重建+narrate fixture 迁移归 T5/T6)
+- **卡4→卡5 协作交付(2026-10-06 03:5x)**: `tools/pred_court/court_h_observation.json` 已入库(每帧 H world_ft→px+valid+quad_px+206切镜段表+provenance; 验收证据 tools/court_v2/GATEREPORT_court.md BP-2)——T2 消费请作 observation source,勿另算 H; invalid 3 帧原因在 invalid_reason 字段。合同细节找卡4(conv-20261006-0329-court-v2-h800)
 
 ## 卡6 · AWS/CDK Agent → T8α 最小探针(A 线)
 

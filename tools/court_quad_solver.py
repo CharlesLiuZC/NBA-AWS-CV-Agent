@@ -304,13 +304,27 @@ def solve_all():
                     bg, best = abs(m - t), e["poly"]
         return best if bg <= max_gap else None
 
-    out, stats = {}, {}
+    out, stats, obs = {}, {}, {}
     H_cache = {}
     frame2shot_w = {}
     for sh in shots:
         for m in sh:
             frame2shot_w[m] = sh
-    # shot_H 递归引用 frame2shot_w 之外无需；主循环逐帧：
+    seg_name = {}
+    seg_list = []
+    for si2, sh2 in enumerate(shots):
+        nm2 = f"shot{si2:03d}"
+        seg_name[id(sh2)] = nm2
+        seg_list.append({"seg_id": nm2, "start": sh2[0], "end": sh2[-1],
+                         "n": len(sh2), "has_H": None})
+
+    def _mark_seg_H(sh, H):
+        nm = seg_name.get(id(sh))
+        for e in seg_list:
+            if e["seg_id"] == nm and e["has_H"] is None:
+                e["has_H"] = H is not None
+
+    # 主循环逐帧：
     for idx, n in enumerate(names):
         pts = court.get(n) or []
         q, src = None, "default"
@@ -327,6 +341,7 @@ def solve_all():
         # 2) 整段池化兜底（长静态段）
         if q is None and mysh is not None:
             Hs, _ = shot_H(mysh)
+            _mark_seg_H(mysh, Hs)
             if Hs is not None:
                 Hr = refine(Hs, pts)
                 H = Hr if Hr is not None else Hs
@@ -356,10 +371,27 @@ def solve_all():
         if q is None:
             q = DEFAULT_QUAD
         out[n] = {"pts": q, "src": src}
+        Hf = H_cache.get(n)
+        obs[n] = {"seg_id": seg_name.get(id(frame2shot_w.get(n))) if frame2shot_w.get(n) is not None else None,
+                  "H": (np.linalg.inv(np.asarray(Hf, float)).tolist() if Hf is not None else None),  # world_ft(50x94)->px
+                  "quad_px": q,
+                  "valid": Hf is not None, "src": src,
+                  "invalid_reason": None if Hf is not None else ("fallback:" + src)}
         stats[src] = stats.get(src, 0) + 1
         if (idx + 1) % 500 == 0:
             print(f"{idx+1}/{len(names)} {stats}", flush=True)
 
+    import os as _o
+    if _o.environ.get("COURT_OBS") == "1":
+        obs_path = OUT_DIR / "court_h_observation.json"
+        json.dump({"provenance": {"solver": "court_quad_solver solve_all+shotseg",
+                                  "H_direction": "world_ft(0-50 x, 0-94 y)->px",
+                                  "note": "valid=true 仅当该帧有自动H; b0/pose/default 兜底帧 valid=false+reason; 切镜段表=segs"},
+                   "segs": seg_list, "frames": obs},
+                  open(obs_path, "w", encoding="utf-8"), ensure_ascii=False)
+        nv = sum(1 for v in obs.values() if v["valid"])
+        print(f"OBS -> {obs_path} | valid {nv}/{len(obs)} | segs {len(seg_list)}（QUADS 不重写）")
+        return
     json.dump(out, open(QUADS, "w", encoding="utf-8"), ensure_ascii=False)
     print("QUADS ->", QUADS, "| stats:", stats)
 
