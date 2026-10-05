@@ -1,0 +1,99 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003676.jpg",
+  "frame_ts_approx_sec": 3676,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "4:32",
+    "shot_clock": 24,
+    "score": "HOU 46-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball(推测DAL罚球准备: 与3606帧相比比赛时钟停在4:32、进攻时钟复位24)",
+  "formation": "死球静态落位: 球员分散站位于限制区两侧、罚球线区与弱侧, 无人持球, 无人跑动",
+  "players": [
+    {
+      "id": "HOU #17 伊森(号码17清晰)",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #1 阿门·汤普森(背部THOMPSON 1清晰)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "DAL #32 弗拉格(背部FLAGG 32清晰)",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #10 史密斯(号码10清晰, 部分被弗拉格遮挡)",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "DAL #7 鲍威尔(深色球衣胸前号码7, 依给定名单映射)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #20 发带球员(号码20清晰, 背部名字可读性低; 依给定名单为发带球员)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #28 申京(画面右缘, 号码部分可见'2', 疑为28, 与3711帧右缘28号体型站位连续)",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": false,
+    "location": "unknown(推测在裁判手中/罚球待发)",
+    "possession": "dead_ball",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "unknown(本帧无出手; 后续罚球为无防守固定难度)",
+    "F3_hint": "双方内线已在限制区两侧占位(DAL#7/#32 vs HOU#1/#20/#10), 罚球不中时的卡位引力已就位; HOU外线#17/#28拉开",
+    "F4_qual": "Q2中段分差5分, 罚球1-2分价值中等, 但卡位结果影响二次球权"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL #32 弗拉格", "HOU #1 阿门·汤普森", "HOU #20 发带球员"],
+    "space_creator": "unknown",
+    "gravity_creator": "DAL #32 弗拉格(站位最近罚球线区, 若其为罚球者, 罚失后DAL内线#7的冲抢卡位是关键)",
+    "actual_action": "死球静态落位阶段: 全员站位等待罚球/掷球恢复, 弗拉格站罚球线附近, 其余球员分布于限制区两侧与弱侧",
+    "alternatives": [
+      { "option": "defense_set", "probability": 0.15 },
+      { "option": "offensive_rebound", "probability": 0.1 }
+    ],
+    "why": "与3606帧(4:32/进攻时钟19, 活球)相比, 本帧比赛时钟冻结在4:32且进攻时钟复位24, 全员静止无持球, 判定为停表死球; 球员沿限制区两侧分布符合罚球落位; 推测3606帧后的DAL进攻中HOU犯规送罚",
+    "counterfactual": "若恢复方式为边线掷球而非罚球, 限制区卡位意义下降, 阵地落位将立即展开; 罚球命中与否直接改变HOU是否保住5分领先进入下一回合"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7,
+  "notes": "相机为篮后机位; 深色#7按任务给定名单映射为鲍威尔, 如与实际名单有出入以CV管线核验为准"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "kb.framefeat.v1",
+  "clip": "houdal_0201",
+  "frame": "frame_003326",
+  "ts_sec": 3326,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "5:58",
+    "shot_clock": "10",
+    "score": "HOU 42-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "halfcourt_spread(右翼单打，四人拉开)",
+  "zone_ref": "zone 以持球方进攻端篮筐为参照(本帧火箭进攻端=画面左侧篮筐)；画面几何细节写在各 player.note",
+  "players": [
+    {"id": "7", "team": "HOU", "name": "杜兰特", "zone": "right_wing", "action": "持球单打", "pressure": "tight", "visible": true, "note": "右翼持球(背面7号清晰)，双手举球观察，进攻时限剩10秒"},
+    {"id": "25", "team": "DAL", "name": "华盛顿", "zone": "right_wing", "action": "协同防守", "pressure": "tight", "visible": true, "note": "对位贴防者低重心正面对杜兰特，背面号码似'25'(置信中等)"},
+    {"id": "10", "team": "HOU", "name": "史密斯", "zone": "left_wing", "action": "外弹", "pressure": "open", "visible": true, "note": "左侧45度白色10号落位，等待转移球"},
+    {"id": "7", "team": "DAL", "name": "鲍威尔", "zone": "elbow_high", "action": "unknown", "pressure": "open", "visible": true, "note": "油漆区高位深色球衣球员，背面号码似'7'(置信中等)，卡在高站位"},
+    {"id": "out_1", "team": "HOU", "zone": "top", "action": "unknown", "pressure": "open", "visible": true, "note": "弧顶偏右高位白色球衣球员(红鞋)，背号不可辨(身材似内线)"},
+    {"id": "out_2", "team": "HOU", "zone": "elbow_high", "action": "unknown", "pressure": "open", "visible": true, "note": "左侧高位白色球衣球员，背号不可辨"},
+    {"id": "out_3", "team": "DAL", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true, "note": "弧顶右侧深色球衣防守者(低姿态对位无球人)，背号不可辨"}
+  ],
+  "ball": {
+    "state": "held",
+    "holder": "HOU #7 杜兰特",
+    "location": "右翼(相对画面左侧篮筐)，约25-28英尺"
+  },
+  "features": {
+    "F2_qual": "no_shot_attempt(本帧无出手)；预期右翼干拔或突破终结，贴防下单打跳投难度中等",
+    "F3_hint": "杜兰特持球引力牵动全队防守关注，右侧强侧挤压防守阵型，左侧史密斯处于引力释放位(接球投篮威胁位)",
+    "F4_qual": "medium(分差1分，次节中段，且进攻时限仅剩10秒回合即将出结果)"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["HOU #7 杜兰特", "DAL #25 华盛顿(疑似对位，号码中置信)"],
+    "space_creator": "HOU #7 杜兰特(持球吸引防守，为弱侧创造空间)",
+    "gravity_creator": "HOU #7 杜兰特",
+    "actual_action": "杜兰特右翼持球试探，防守者低姿态贴防，进攻时限剩10秒即将决策(投篮/突破/分球)，队友拉开落位",
+    "alternatives": [
+      {"option": "pick_and_roll(高位队友上提做挡拆再攻)", "probability": 0.25},
+      {"option": "transition(非阵地单打)", "probability": 0.05}
+    ],
+    "why": "进攻时限10秒且无立即掩护者、对位者单人贴防无人协防，符合单打决策时刻；比分较上一帧41-42说明独行侠刚得分后火箭重新持球",
+    "counterfactual": "若独行侠上抢包夹，杜兰特可分左侧45度史密斯或弧顶队友形成4打3；若单防不失位，杜兰特右翼中距离属其高效区域，但难度随贴防上升"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.66
+}

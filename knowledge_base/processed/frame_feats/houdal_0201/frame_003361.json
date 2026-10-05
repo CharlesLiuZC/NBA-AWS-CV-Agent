@@ -1,0 +1,49 @@
+{
+  "schema": "kb.framefeat.v1",
+  "clip": "houdal_0201",
+  "frame": "frame_003361",
+  "ts_sec": 3361,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "5:41",
+    "shot_clock": "22",
+    "score": "HOU 42-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "fast_break_lanes(转换多路推进)",
+  "zone_ref": "zone 以持球方进攻端篮筐为参照(本帧火箭进攻端=画面左侧篮筐，画面所示右侧篮筐为火箭防守端)；画面几何细节写在各 player.note",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "白色球衣持球人于后场中路向前场(画面左)推进，胸前号码依稀似'20'(疑似发带球员，置信低)"},
+    {"id": "out_2", "team": "DAL", "zone": "top", "action": "退防", "pressure": "open", "visible": true, "note": "深色球衣球员已退至中场/弧顶一带(第一名回防者)，背号不可辨"},
+    {"id": "9", "team": "DAL", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "背面号码'9'可辨的深色球衣球员向左回防(9号不在所给名单中，姓名未知)"},
+    {"id": "out_3", "team": "DAL", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "另一深色球衣回防球员(画面中部偏右)，背号不可辨"},
+    {"id": "out_4", "team": "HOU", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "右侧罚球区一带白色球衣球员随转换向左移动，背号不可辨"},
+    {"id": "out_5", "team": "HOU", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "右侧底线/短角一带白色球衣球员(疑似刚完成篮板后的跟进者)，背号不可辨"},
+    {"id": "out_6", "team": "HOU", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "中路偏右白色球衣大个子跟进，背号不可辨"}
+  ],
+  "ball": {
+    "state": "live_dribble",
+    "holder": "HOU out_1(疑似#20，背号低置信)",
+    "location": "后场中路，向画面左(前场)推进"
+  },
+  "features": {
+    "F2_qual": "no_shot_attempt(本帧无投篮动作)",
+    "F3_hint": "转换中火箭前场人数占优(约4对2回防)，防守阵型未成型，推进传球即可制造局部多打少空间",
+    "F4_qual": "low(次节5:41，分差1分，非关键时刻)"
+  },
+  "teacher": {
+    "event": "fast_break",
+    "key_players": ["HOU out_1(持球人，疑似#20，背号低置信)"],
+    "space_creator": "unknown(快下球员背号不可辨，无法定名)",
+    "gravity_creator": "HOU out_1(转换持球推进点)",
+    "actual_action": "火箭防守成功后由后场即刻推进：持球人尚在后场中路向左运球推进，多路白色球员跟进，独行侠仅深色9号等两人退回、第一名回防者已到中场弧顶",
+    "alternatives": [
+      {"option": "transition(转入阵地战)", "probability": 0.4}
+    ],
+    "why": "进攻计时22秒(刚获球权)+球仍在后场+独行侠防守未落位(仅1人回到半场附近)，符合快攻启动特征；比分较上一帧未变(42-41)说明杜兰特那一回合未得分、火箭经由防守重新获得球权",
+    "counterfactual": "若持球人第一时间长传左侧跑道，可形成3打2以上优势直接攻击篮筐；若独行侠五人退防落位，火箭将转入阵地战由杜兰特/史密斯发起"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

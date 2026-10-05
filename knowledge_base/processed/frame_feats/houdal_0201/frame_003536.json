@@ -1,0 +1,97 @@
+{
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "5:14",
+    "shot_clock": "22",
+    "score": "HOU 44-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU快攻多线快下(持球人中路突进,右路队友跟进),DAL约2-3人退防、落位未稳;zone按画面方位记录",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "top",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣持球人,中路高速运球向画面右侧篮筐推进,强运动模糊,号码不可读;结合上一段阿门数据图版与其paint冲击型球风,疑似#1阿门·汤普森,不认定"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣,持球人右前方同向快下,号码不可读"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣,右翼高位一带跟进,号码不可读"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣,画面最右侧篮下方向切入,号码不可读"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣,中左路向右篮筐回防奔跑,号码不可读"
+    },
+    {
+      "id": "out_6",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣,右路退防中,号码不可读"
+    },
+    {
+      "id": "out_7",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣,左下角回追,号码不可读"
+    }
+  ],
+  "ball": "在out_1(HOU持球人)手中,中路运球推进、刚过半场进入前场,朝画面右侧篮筐进攻",
+  "features": {
+    "F2_qual": "全景广角,强运动模糊,所有球员号码均不可读;队服颜色(白=HOU/深=DAL)与跑动方向清晰可辨",
+    "F3_hint": "距上帧(3501,DAL持球推进)仅16比赛秒,球权已转至HOU并形成快攻——判断DAL发生失误或被抢断/防成;HOU多线快下(中路持球+右路跟进+篮下顺下),DAL退防人数暂时不足,右侧篮筐保护薄弱,快攻窗口正在打开;shot clock 22印证球权刚转换不久",
+    "F4_qual": "运动模糊大,单帧识别质量低;但战术结构(攻防方向/人数关系)可读,适合与相邻帧连成回合序列"
+  },
+  "teacher": {
+    "event": "fast_break",
+    "key_players": ["out_1(HOU持球快攻人,疑似阿门·汤普森)", "out_2(HOU右路跟进人)", "out_4(HOU篮下顺下人)"],
+    "space_creator": "out_2——右路快下拉边,为持球人清空中路推进走廊",
+    "gravity_creator": "out_1——中路持球突进,迫使DAL退防收缩篮下,为右路/顺下队友创造接球空间",
+    "actual_action": "HOU由守转攻打快攻:持球人中路运球推进,右路队友多线跟进,1人直插篮下;至少3名DAL球员正向画面右侧篮筐退防,攻防约3打3过渡形态、且DAL阵型未稳",
+    "alternatives": [
+      { "option": "fast_break——HOU抢断/防守篮板后多线快攻", "probability": 0.75 },
+      { "option": "transition——节奏快但已落入早期阵地", "probability": 0.25 }
+    ],
+    "why": "全队高速向画面右侧篮筐移动,白色球衣(HOU)持球领先、深色球衣(DAL)退防姿态,比分44-41未变;上一帧3501还是DAL持球慢速推进,16秒内球权易手且形成快下,最符合失误/抢断后的转换进攻",
+    "counterfactual": "若持球人确为阿门(赛季Paint PTS联盟第2/Dunks第3),大概率直杀篮下扣篮/上篮终结,与导播此前专门给他的数据图版形成叙事闭环;若DAL退防者及时收缩,则HOU应回落阵地,交由申京/杜兰特低位或策应重新发起(后续帧可验证)"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

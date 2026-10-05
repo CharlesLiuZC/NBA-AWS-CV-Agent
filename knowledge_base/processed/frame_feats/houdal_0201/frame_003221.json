@@ -1,0 +1,52 @@
+{
+  "schema": "kb.framefeat.v1",
+  "clip": "houdal_0201",
+  "frame": "frame_003221",
+  "ts_sec": 3221,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "6:51",
+    "shot_clock": "24",
+    "score": "HOU 40-39 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "transition_unsettled(转换未落位)",
+  "zone_ref": "zone 以持球方进攻端篮筐为参照；画面几何细节写在各 player.note",
+  "players": [
+    {"id": "32", "team": "DAL", "name": "弗拉格", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "画面左侧篮下油漆区边缘持球(双手收球观察)，24秒复位；号码32清晰"},
+    {"id": "25", "team": "DAL", "name": "华盛顿", "zone": "backcourt", "action": "unknown", "pressure": "open", "visible": true, "note": "球衣背面 WASHINGTON 25 清晰，站于画面中部油漆区内观察，尚未启动"},
+    {"id": "out_1", "team": "DAL", "zone": "backcourt", "action": "unknown", "pressure": "open", "visible": true, "note": "篮下油漆区内深色球衣球员，背号不可见(身材似内线，疑似莱夫利/加福德之一)"},
+    {"id": "out_2", "team": "DAL", "zone": "backcourt", "action": "unknown", "pressure": "open", "visible": true, "note": "罚球线延长线附近深色球衣球员(浅蓝球鞋)，背号不可辨"},
+    {"id": "out_3", "team": "DAL", "zone": "backcourt", "action": "unknown", "pressure": "open", "visible": true, "note": "更靠画面右上的深色球衣球员，背号不可辨"},
+    {"id": "1", "team": "HOU", "name": "阿门·汤普森", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true, "note": "白色1号清晰，回眸看球，向右侧本方防守端回防"},
+    {"id": "out_4", "team": "HOU", "zone": "top", "action": "退防", "pressure": "open", "visible": true, "note": "白色球衣大个子(有胡须)向右退防，背号不可见(身材疑似申京/亚当斯)"},
+    {"id": "out_5", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "右侧边线附近白色球衣球员向右退防，背号不可见"},
+    {"id": "out_6", "team": "HOU", "zone": "backcourt", "action": "unknown", "pressure": "open", "visible": true, "note": "画面右上站立之白色球衣球员(近记录台一侧)，背号不可见；不排除为场边人员"}
+  ],
+  "ball": {
+    "state": "held",
+    "holder": "DAL #32 弗拉格",
+    "location": "画面左侧篮下油漆区边缘(独行侠防守端底线一带)"
+  },
+  "features": {
+    "F2_qual": "no_shot_attempt(本帧无投篮动作)",
+    "F3_hint": "弗拉格持球点在己方底线，尚未形成引力；火箭退防中未体现对球施压",
+    "F4_qual": "low(次节6:51，分差1分，常规轮换时段)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["DAL #32 弗拉格"],
+    "space_creator": "unknown(回合未展开，无明确空间创造者)",
+    "gravity_creator": "DAL #32 弗拉格(持球一传点，弱)",
+    "actual_action": "弗拉格在己方防守端篮下持球(疑似收下防守篮板)，24秒计时复位，火箭#1阿门等向右侧退防，独行侠转换即将启动",
+    "alternatives": [
+      {"option": "dead_ball_reset(哨响后底线发球重开)", "probability": 0.3},
+      {"option": "offensive_rebound(球权归属另因)", "probability": 0.05}
+    ],
+    "why": "比分仍为40-39说明火箭上一攻未得分；进攻计时器满24秒说明球权刚完成转换；弗拉格位置在本方防守端篮下，符合防守篮板后持球观察一传的姿态",
+    "counterfactual": "若弗拉格立刻长传右侧推进点，独行侠可在火箭退防落位前形成多打少；若延误一传，火箭退防到位后只能转入阵地，转换推进价值归零"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62
+}

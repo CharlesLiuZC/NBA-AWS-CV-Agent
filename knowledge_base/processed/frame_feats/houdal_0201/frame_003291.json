@@ -1,0 +1,49 @@
+{
+  "schema": "kb.framefeat.v1",
+  "clip": "houdal_0201",
+  "frame": "frame_003291",
+  "ts_sec": 3291,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "6:16",
+    "shot_clock": "24",
+    "score": "HOU 42-39 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "transition_unsettled(转换启动，防守未落位)",
+  "zone_ref": "zone 以持球方进攻端篮筐为参照(本帧火箭进攻端=画面左侧篮筐，画面所示右侧篮筐为火箭防守端)；画面几何细节写在各 player.note",
+  "players": [
+    {"id": "20", "team": "HOU", "name": "发带球员", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "白色发带球员在右侧篮筐(火箭防守端)右翼短角一带持球，疑似防守篮板/夺球后准备发动转换；背号不可见，依发带特征映射#20(中置信)"},
+    {"id": "out_1", "team": "HOU", "zone": "backcourt", "action": "无球跑动", "pressure": "open", "visible": true, "note": "走向右侧底角的白色球衣球员，背面号码似'30'(疑似卡佩拉，置信中等)"},
+    {"id": "out_2", "team": "DAL", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "深色球衣退防球员向左奔跑，背面号码似'9'(置信中低)"},
+    {"id": "out_3", "team": "DAL", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "另一深色球衣退防球员向左奔跑(画面中部偏左，约中场一带)，背号不可辨"},
+    {"id": "out_4", "team": "HOU", "zone": "top", "action": "推进", "pressure": "open", "visible": true, "note": "已快下至画面左缘(中场偏前场)的白色球衣球员(跑动模糊)，背号不可辨"},
+    {"id": "out_5", "team": "HOU", "zone": "top", "action": "推进", "pressure": "open", "visible": true, "note": "最左侧边缘白色球衣快下球员(跑动模糊)，背号不可辨"}
+  ],
+  "ball": {
+    "state": "held",
+    "holder": "HOU #20 发带球员(依发带特征认定)",
+    "location": "右侧篮下(火箭防守端)右翼短角一带"
+  },
+  "features": {
+    "F2_qual": "no_shot_attempt(本帧无投篮动作)",
+    "F3_hint": "火箭转换起步：前场已有快下球员牵制退防注意力，#20持球点掌握推进节奏；独行侠退防未落位，空间价值高",
+    "F4_qual": "low(次节6:16，分差3分，常规时段)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU #20 发带球员(依发带特征认定)"],
+    "space_creator": "unknown(快下球员背号不可辨，无法定名)",
+    "gravity_creator": "HOU #20 发带球员(持球启动点)",
+    "actual_action": "火箭在防守端篮下得球(疑似防守篮板/夺球)，#20持球观察，两名队友已快下至前场，独行侠多名球员向己方防守端(画面左)回退",
+    "alternatives": [
+      {"option": "fast_break(多打少快攻直接展开)", "probability": 0.45},
+      {"option": "dead_ball_reset(哨响后重新发球)", "probability": 0.15}
+    ],
+    "why": "进攻计时满24秒说明球权刚转换；比分仍42-39说明独行侠上一回合未得分；白色球员整体向画面左(火箭进攻端)移动、深色球员向左回防，符合活球转换特征",
+    "counterfactual": "若#20第一时间长传左侧快下人，可形成多打少直接攻击篮筐；若延误出球，独行侠退防落位后火箭只能转入阵地战"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

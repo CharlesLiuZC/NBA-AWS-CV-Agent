@@ -1,0 +1,89 @@
+{
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "5:30",
+    "shot_clock": "24",
+    "score": "HOU 44-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "DAL由守转攻早期推进(out_1持球于左底角区域,队友中路跟进;HOU退防落位未成形;zone按画面方位记录)",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "left_corner",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣,左侧底角外持球双手上举观察(可能刚完成接发球或正准备发球);浅肤色深色头发;号码不可读,外观接近#31克莱·汤普森但不认定"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣,中路罚球圈延长线一带站立观察,浅蓝球鞋;号码不可读"
+    },
+    {
+      "id": "#20 发带球员",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣20号+白色发带清晰,正朝己方半场(画面右侧篮筐)退防"
+    },
+    {
+      "id": "#7 鲍威尔",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣背部号码似为7,高大内线体型,低置信;位于右翼向左移动"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣高大内线,右下角边缘,号码不可读"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣,画面最右缘被裁切,跑动中,号码不可读"
+    }
+  ],
+  "ball": "在out_1(DAL左底角区域球员)双手中,正观察传球选择;画面另有裁判2名(左侧篮下、右下角)不列入players",
+  "features": {
+    "F2_qual": "全景清晰无运动模糊,但远景球员号码偏小难辨;记分牌清晰(Q2 5:30, 24秒)",
+    "F3_hint": "比分43→44(HOU+1,时钟仍停5:30=罚球命中后发球恢复);DAL推进节奏慢:持球人拉到左底角(若为克莱则是其标志性热区),中路队友上提策应,右侧空间待填;HOU #20发带球员率队退防,落位未完成=早期进攻窗口",
+    "F4_qual": "标准全景战术帧,可用于F3战术线索挖掘;号码可读性中等(仅#20可靠)"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["out_1(DAL持球人,疑似克莱·汤普森)", "#20 发带球员(HOU退防)", "#7 鲍威尔(DAL,低置信)"],
+    "space_creator": "out_1——持球人占据左底角,把该侧底角空间变成威胁点,为中路跟进队友拉开右侧",
+    "gravity_creator": "unknown(持球人身份未认定;若为克莱,其底角三分引力足以拉扯HOU防线)",
+    "actual_action": "HOU罚球得分(43→44)后时钟仍停5:30,DAL发球恢复进攻:左底角区域持球人举球观察,中路队友上提,HOU球员正退防落位,双方均未形成完整攻防对位",
+    "alternatives": [
+      { "option": "transition——DAL阵地战起手(慢速推进)", "probability": 0.6 },
+      { "option": "defense_set——DAL正落位、HOU对位未完成", "probability": 0.25 },
+      { "option": "发球瞬间(ball尚未进场)", "probability": 0.15 }
+    ],
+    "why": "shot clock 24满格+全员走动节奏=刚恢复球权;HOU白色球员一律朝画面右侧篮筐移动(己方退防方向),确认DAL此回合攻击左侧篮筐;与3536帧HOU向右快攻方向自洽",
+    "counterfactual": "若持球人确为克莱,DAL大概率执行克莱左底角三分战术(HOU须挤过掩护或绕前);若HOU退防中完成抢断,则直接转换为快攻——下一帧3536正是HOU快攻,提示DAL这次推进很可能被打断"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

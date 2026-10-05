@@ -1,0 +1,41 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003641.jpg",
+  "frame_ts_approx_sec": 3641,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "unknown(本帧无比赛时钟; 画面下方图形显示7:57, 疑为回放参考时点)",
+    "shot_clock": null,
+    "score": "unknown(本帧无记分牌; 下方图形显示37-37, 疑为回放时点旧比分, 依前后帧当前实际比分应为HOU 46-41 DAL)",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball(转播切镜, 推测比赛处于死球/回放间隙)",
+  "formation": "unknown(画面为观众席特写, 无球场/球员)",
+  "players": [],
+  "ball": {
+    "visible": false,
+    "location": "unknown(无球场画面)",
+    "possession": "unknown",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "unknown(无投篮画面)",
+    "F3_hint": "unknown(无球员画面)",
+    "F4_qual": "低(转播回放/观众反应切镜, 无战术信息)"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": [],
+    "space_creator": "unknown",
+    "gravity_creator": "unknown",
+    "actual_action": "转播切入观众席反应镜头: 前排成年男子与戴帽男孩望向场内, 一人伸臂指向场地方向; 下方滚动图形显示火箭37-独行侠37@7:57及双方犯规/暂停栏(TOL 5/6, FLS 0/1, CC 1/1), 疑配合此前37平阶段的回合回放",
+    "alternatives": [
+      { "option": "clutch_time", "probability": 0.05 }
+    ],
+    "why": "画面主体为观众席无任何球员与球场, 且出现带历史比分37-37@7:57的图形条, 符合死球/回放期间转播填充镜头特征; 结合前后帧(3606s阵地战进行中->3676s死球罚球落位), 本帧处于一次死球停表窗口内",
+    "counterfactual": "该帧无战术含义; 若用于训练对齐, 应标记为B-roll/切镜, 避免与战术帧混训"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.55,
+  "notes": "players为空系画面确无球员(观众席特写), '每帧>=5球员'规则在此不适用, 不编造; 图形条37-37@7:57为回放参考数据, 勿当作当前比分"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "kb.framefeat.v1",
+  "clip": "houdal_0201",
+  "frame": "frame_003256",
+  "ts_sec": 3256,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "6:33",
+    "shot_clock": "20",
+    "score": "HOU 42-39 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "halfcourt_spread(弧顶持球散开落位)",
+  "zone_ref": "zone 以持球方进攻端篮筐为参照(本帧火箭进攻端=画面左侧篮筐)；画面几何细节写在各 player.note",
+  "players": [
+    {"id": "10", "team": "HOU", "name": "史密斯", "zone": "top", "action": "持球单打", "pressure": "tight", "visible": true, "note": "弧顶持球试探(号码10清晰)，正面对位防守"},
+    {"id": "out_1", "team": "DAL", "zone": "top", "action": "协同防守", "pressure": "tight", "visible": true, "note": "对位防守者低重心正面盯防史密斯，背号不可见(身材似锋线)"},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "油漆区高位深色球衣球员站位护框/协防，背号不可辨"},
+    {"id": "out_3", "team": "DAL", "zone": "top", "action": "unknown", "pressure": "open", "visible": true, "note": "弧顶偏右深色球衣球员，背号不可辨"},
+    {"id": "out_4", "team": "HOU", "zone": "left_wing", "action": "外弹", "pressure": "open", "visible": true, "note": "左侧45度白色球衣落位球员，背号不可辨"},
+    {"id": "out_5", "team": "HOU", "zone": "left_wing", "action": "unknown", "pressure": "open", "visible": true, "note": "弧顶左侧更高位的白色球衣球员，背号不可辨(似有发带，疑似#20)"},
+    {"id": "out_6", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "画面右侧较远处白色球衣球员移动中，背号不可辨"},
+    {"id": "out_7", "team": "HOU", "zone": "right_wing", "action": "unknown", "pressure": "open", "visible": true, "note": "最右侧白色球衣球员站位/走动，背号不可辨"}
+  ],
+  "ball": {
+    "state": "live_dribble",
+    "holder": "HOU #10 史密斯",
+    "location": "弧顶偏右(相对画面左侧篮筐)，约25英尺"
+  },
+  "features": {
+    "F2_qual": "no_shot_attempt(本帧无投篮动作)",
+    "F3_hint": "史密斯弧顶持球吸引对位注意，高位防守者不敢过度收缩，两侧射手拉开空间",
+    "F4_qual": "low(次节6:33，分差3分，常规时段)"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["HOU #10 史密斯"],
+    "space_creator": "unknown(落位射手背号不可辨，无法定名)",
+    "gravity_creator": "HOU #10 史密斯(持球弧顶)",
+    "actual_action": "史密斯弧顶运球试探对位防守者，进攻计时20秒(回合早段)，两侧落位拉开，高位有独行侠协防大个子",
+    "alternatives": [
+      {"option": "pick_and_roll(高位大个子即将上提做挡拆)", "probability": 0.3},
+      {"option": "transition(早期进攻尚未完全落位)", "probability": 0.2}
+    ],
+    "why": "进攻计时刚走过4秒且无球掩护迹象，对位者单人盯防，符合弧顶单挑/挡拆起手前的阅读阶段；比分较上一帧+2说明火箭上一回合得分后再度获得球权",
+    "counterfactual": "若史密斯突破吸引收缩，左侧45度射手将获得接球投篮空间；若独行侠高位大个子换防延误，史密斯可借掩护攻击错位"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

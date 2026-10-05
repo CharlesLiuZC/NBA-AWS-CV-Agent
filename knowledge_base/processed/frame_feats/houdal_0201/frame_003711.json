@@ -1,0 +1,99 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003711.jpg",
+  "frame_ts_approx_sec": 3711,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "4:32",
+    "shot_clock": 24,
+    "score": "HOU 46-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "dead_ball(罚球待发, 比赛时钟仍冻结在4:32、进攻时钟24)",
+  "formation": "罚球前卡位落位: 双方内线沿限制区两侧抢位(HOU #17/#10/#28 在位, DAL球员插入限制区), 弱侧球员拉开",
+  "players": [
+    {
+      "id": "out_1: 白色球衣球员, 画面左侧, 左臂高举示意, 号码不可见",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "out_2: 深色球衣球员, 左侧限制区, 号码疑似15(可读性低, 不强行归名)",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_3: 白色球衣球员, 左中路限制区内, 号码不可见(似佩戴白色发带, 疑为#20发带球员, 不强行确认)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "out_4: 深色球衣球员, 罚球线区域站位, 号码不可见(站位延续3676帧#32弗拉格, 疑为同一人, 不强行确认)",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #10 史密斯(胸前号码10清晰, 防守姿态双臂展开)",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    },
+    {
+      "id": "HOU #17 伊森(背部号码17清晰, 名字似EASON)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true
+    },
+    {
+      "id": "HOU #28 申京(号码28清晰, 画面右缘)",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true
+    }
+  ],
+  "ball": {
+    "visible": false,
+    "location": "unknown(推测在裁判手中/罚球即将执行)",
+    "possession": "dead_ball",
+    "holder": "unknown"
+  },
+  "features": {
+    "F2_qual": "unknown(本帧无出手; 待执行罚球为无防守固定难度)",
+    "F3_hint": "限制区内卡位激烈: DAL深色球员向篮下切入抢位, HOU#17伊森贴身顶抗、#10/#28两侧封堵路线, 双方都在争罚球不中的篮板落点",
+    "F4_qual": "Q2中段分差5分, 罚球本身1-2分, 但抢位胜者决定二次球权, 中等偏上权重"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["HOU #17 伊森", "out_2(DAL限制区抢位者)", "HOU #28 申京"],
+    "space_creator": "unknown",
+    "gravity_creator": "HOU #17 伊森(限制区卡位枢纽, 顶住DAL插入者保护篮下落点)",
+    "actual_action": "罚球执行前最后卡位阶段: DAL深色球员向限制区中部插入, HOU#17背身顶抗、#10双臂展开封传球/落位线, #28/#20在侧翼占位, 身体接触升级",
+    "alternatives": [
+      { "option": "defense_set", "probability": 0.15 },
+      { "option": "offensive_rebound", "probability": 0.2 }
+    ],
+    "why": "比赛时钟仍冻结4:32且进攻时钟24(延续3676帧死球状态), 但球员由静态站位转为身体对抗抢位, 符合罚球出手前最后时刻的卡位特征",
+    "counterfactual": "若HOU内线卡位失利让DAL深色球员抢占篮下内侧位, 罚球不中时DAL将获得二次进攻机会, 分差可能被缩至3分以内; 反之HOU收下篮板即可发动转换"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65,
+  "notes": "篮后机位; 深色#15疑似号码未强行映射到给定名单中的谢泼德(深/浅归属存疑), 以out_N+描述记录待CV管线复核"
+}
