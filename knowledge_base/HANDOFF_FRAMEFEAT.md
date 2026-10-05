@@ -68,10 +68,27 @@
 
 ## 紧急续跑（2026-10-05 交接）：02/01 交锋 298 帧密集标注
 
+> ⚡ **2026-10-05 20:27 倒序臂已发车（Hermes+百炼，本节下方"双向会师"为最新口径，剩余帧以两侧进度文件为准）**
+
 **素材**：`videos/houdal_0201_frames/`（OSS nba-frames/2026-02-01_独行侠vs火箭/annotated/ 已下载本地，298 张 35s 间隔场景帧，帧号=秒数，02/01 场次 HOU 111-107 DAL @Toyota Center）。
 **已完成**：frame_000001–001086 中 32 帧（四个并发 Agent，frame_feats/houdal_0201/）。
-**剩余**：frame_001121.jpg 起（步长 35：1121/1156/1191/...到 frame_012921 附近共 ~266 帧）。
+**剩余**：frame_001121.jpg 起（步长 35：1121/1156/1191/...到 frame_012921 附近共 ~266 帧）。**勘误：末帧=frame_010396（非 012921），全队列 10396→1121 共 266 帧。**
 **续跑方法**：并发 4-6 个 SubAgent，每 Agent 8 帧（帧号连续步长 35），prompt 模板=ANNOTATION_AGENT_TEMPLATE.md 的 framefeat 版+号码表（HOU #7KD/#28申京/#12亚当斯/#1阿门/#17伊森/#10史密斯/#30卡佩拉/#5范弗里特；DAL #32弗拉格/#11欧文/#2莱夫利/#21加福德/#25华盛顿/#3马绍尔/#13马绍尔实穿/#7鲍威尔）。
 **已知坑**：记分牌重复读数（回放帧）降置信；马绍尔实穿 13 号（号码表 3 有误，按画面记 DAL_13）；帧号≈秒。
 **完成后**：266+32=298 帧全量 -> OSS results 回传 -> 语料重建 -> 推送。
 sample/ 还有 10420 张 1 秒帧在 OSS（高密度轮次备用，需要 oss2 分批下载）。
+
+## 双向会师契约（2026-10-05 20:30 定稿）：正序臂 + 倒序臂夹击 266 帧
+
+> ✅ **20:55 会师收官：298/298 全覆盖（缺口 0）。** 倒序臂终态 107/107（0 失败）；合并=新增 101 + 重叠 6（正序优先，倒序版存 `_reverse_dups/`）。质量抽查：末帧 010291 精确读出 Q4 13.7 + 终场比分 HOU 111-107 DAL 与官方吻合。倒序产物溯源归档：Hermes `~/nba-annot/results_reverse.jsonl` + AutoDL `annotated/_reverse/`（watchdog 保留，queue_remaining=0 时 no-op）。framefeat 0201 交锋标注战役**就此完成**，后续只剩消费（语料重建/训练供数）。
+
+**拓扑**：
+- **正序臂**（ZCode SubAgent，glm-5.3-flash，annotator=`zcode-glm-5.3-flash`）：frame_001121 ↑ 步长 35 向推进，产出落 `knowledge_base/processed/frame_feats/houdal_0201/frame_XXXXXX.json`（20:30 实测已到 ~6336，仍活跃）。
+- **倒序臂**（Hermes 服务器 203.195.197.190，百炼 qwen3-vl-plus，annotator=`hermes-qwen3-vl-plus`）：frame_010396 ↓ 步长 35 向推，脚本 `~/nba-annot/hermes_reverse_annotate.py`（本地源码 `tools/mm/hermes_reverse_annotate.py`），结果 `~/nba-annot/results_reverse.jsonl`，每 10 帧 scp 回推 AutoDL `…/annotated/_reverse/{results_reverse.jsonl,reverse_progress.json}`；crontab */10 看门狗自愈。
+
+**会师规则**：
+1. 倒序臂建队时跳过正序已完成帧（forward_done 快照）；**中段重叠帧允许双标**，合并时同帧去重：优先正序版，倒序版移入 `_reverse/dup/` 备查（两版 annotator 字段可区分）。
+2. 进度互查：正序看本地 frame_feats/houdal_0201/ 文件数；倒序看 AutoDL `_reverse/reverse_progress.json`（frontier_frame=最末完成帧，往下递减）。
+3. 任一臂到达对方 frontier 即停，不越界。
+4. **倒序臂产物落地**：跑完后由任一会话 `scp Hermes:~/nba-annot/results_reverse.jsonl` → 本地拆分为逐帧 JSON（跳过正序已存在文件）→ `build_corpus.py` → commit → push。
+5. 冒烟质检已过（2 帧：结构合规/unknown 纪律/球员识别强；回放帧记分牌有 VLM 误读，与正序已知坑一致，confidence 已如实标注）。

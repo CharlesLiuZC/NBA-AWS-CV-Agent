@@ -1,0 +1,137 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007106.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "16.9",
+  "shot_clock": "12",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 转播画面：DAL 82 - HOU 87，第3节剩余16.9秒，进攻时间12秒；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场回放"
+ },
+ "possession": "HOU（左翼白球衣#7持球推进）",
+ "formation": "offense: horns；defense: man（HOU在前场双高位站位，DAL四人落位半场人盯人）",
+ "players": [
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（杜兰特）左翼持球，面向篮筐，未被贴防"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32（弗拉格）高位协防，面向HOU_7"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京）低位背身站位，面对篮筐"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文）右翼空切后回撤，未接球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "top",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯）弧顶设掩护，背对镜头"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2（莱夫利）低位回撤至罚球线以下"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#30（卡佩拉）右底角空位站立"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#25（P.J.华盛顿）左底角收缩防突破"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "HOU_7"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_30与弧顶HOU_10形成双空间点，右侧开阔",
+   "gravity_hint": "HOU_7持球吸引DAL_32与DAL_25部分注意力，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_7",
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_30",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_7"
+  ],
+  "actual_action": "HOU_7左翼持球观察，HOU_10高位掩护，HOU_28低位要位，准备挡拆或突分",
+  "alternatives": [
+   {
+    "option": "HOU_7直接干拔三分",
+    "probability": 0.3
+   },
+   {
+    "option": "HOU_7传HOU_30底角三分",
+    "probability": 0.4
+   }
+  ],
+  "why": "Horns阵型下高位双掩护+低位牵制，防守人未换防，持球人有决策窗口",
+  "counterfactual": "若DAL采用换防，则HOU_28将获得错位单打机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

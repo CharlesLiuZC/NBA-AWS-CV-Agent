@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006511.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:19",
+  "shot_clock": 7,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌清晰显示 DAL 73 - HOU 82，第三节剩余 3:19，进攻时间 7 秒；画面为实时直播（CCTV5+ESPN双标），非回放帧"
+ },
+ "possession": "HOU（白球衣2号持球于弧顶偏左，面向篮筐组织）",
+ "formation": "offense: horns；defense: man（双方多对多站位，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣2号（谢泼德？号码清晰，红白配色）持球于三分线外弧顶偏左，面对DAL 3号防守者"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣3号（疑似P.J.华盛顿，号码清晰）贴身防守HOU_2，双手张开"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣7号（范弗里特？号码清晰）位于左翼45度，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣2号（莱夫利）在高位肘区，背对篮筐，面向HOU内线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "白球衣10号（贾巴里·史密斯）在罚球线内一步，被DAL 21号与另一人夹击"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣21号（加福德）在三秒区左侧，双臂展开协防HOU_10"
+  },
+  {
+   "id": "DAL_13",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣13号（马绍尔）在右翼三分线外，面向球场中央"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣无号球员（背影，疑似阿门·汤普森）从后场向中场移动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣无号球员（左底角，仅侧身可见）站位等待接应"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_2"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7与右翼DAL_13形成两侧开阔空间",
+   "gravity_hint": "HOU_10在油漆区吸引双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_2",
+   "HOU_10",
+   "DAL_3"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_2在弧顶持球，HOU_10高位策应遭双人夹击，HOU_7左翼空位待接应，属标准Horns战术展开阶段",
+  "alternatives": [
+   {
+    "option": "HOU_2突分至HOU_10顺下",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_2传HOU_7三分出手",
+    "probability": 0.5
+   }
+  ],
+  "why": "Horns阵型中双高位掩护点已就位，防守收缩内线导致外线空档，持球人有传球优先权",
+  "counterfactual": "若DAL改用2-3联防，则HOU_7将被弱侧协防覆盖，三分机会消失"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

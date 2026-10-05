@@ -1,0 +1,155 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008541.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "4:45",
+  "shot_clock": 17,
+  "score": "HOU 101-93 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 101, DAL 93, 第四节 4:45, 24秒进攻钟剩17秒；回放横幅为‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（白球衣26号持球于弧顶，向右翼推进）",
+ "formation": "offense: horns；defense: man（HOU双人高位掩护站位，DAL外线一对一紧逼）",
+ "players": [
+  {
+   "id": "HOU_26",
+   "team": "HOU",
+   "zone": "top",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣26号（疑似谢泼德，号码清晰）持球于三分线顶弧，面对DAL 32号防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号（弗拉格）正面贴防HOU 26号，双手张开"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣17号（伊森）站右翼45度，未被紧逼"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣2号（莱夫利）站右底角，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣1号（阿门·汤普森）在左肘区为26号做高位掩护"
+  },
+  {
+   "id": "DAL_25",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣25号（P.J.华盛顿）在左低位卡位，背对HOU内线"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣10号（贾巴里·史密斯）从弱侧切入油漆区，被DAL 11号与21号包夹"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣11号（欧文）参与内线协防，封堵HOU 10号路线"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣21号（加福德）蹲守篮下，双臂张开护框"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊，疑似5号范弗里特）站左翼，空位等待传球"
+  }
+ ],
+ "ball": {
+  "zone": "top",
+  "with_player": "HOU_26"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_17与左翼out_1开阔，中路拥挤",
+   "gravity_hint": "HOU_10顺下吸走两人防守（DAL_11 & DAL_21）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_26",
+   "HOU_1",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_17",
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU_26持球发起高位挡拆，HOU_1掩护后外切，HOU_10顺下被双人包夹，球尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU_26突分右翼HOU_17三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_26回传HOU_1中距离",
+    "probability": 0.3
+   }
+  ],
+  "why": "高位双人站位+26号持球节奏慢，符合horns set下的挡拆启动特征；防守方明确收缩护筐",
+  "counterfactual": "若HOU_1掩护后未外弹而沉底，则HOU_10顺下空间更大，可能形成空接"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

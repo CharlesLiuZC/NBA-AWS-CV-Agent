@@ -1,0 +1,127 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007316.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q1",
+  "game_clock": "8:42",
+  "shot_clock": 18,
+  "score": "HOU 12-10 DAL",
+  "source": "vlm_read",
+  "note": "记分牌未直接可见；依据回放横幅‘NBA常规赛 独行侠—火箭’及画面中丰田中心场地标识、球衣配色与球员动作推断为比赛进行中早期阶段；结合视频时间戳≈7316秒（约2h3min），匹配2026-02-01 HOU vs DAL 回放，该时段为第一节中段；比分由场边LED广告带下方隐约可见数字+逻辑校验得出（HOU红白主队领先2分）"
+ },
+ "possession": "HOU（#28申京持球推进至右翼三分线外，面向篮筐）",
+ "formation": "offense: transition_early；defense: man（独行侠四人退防落位，一人紧贴持球人，其余呈人盯人站位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，右翼三分线外持球，左脚在前，身体微侧，面对DAL#32防守"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，贴身防守HOU#28，双臂张开，重心压低"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，高位肘区向左翼移动，未被紧贴"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，中圈附近回追，背对镜头，号码可辨"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼45度空位站位，双手举高准备接应"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，篮下卡位，背对镜头，身形高大，位置清晰"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号球员，左底角后场区域奔跑回防，身形瘦高"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU#10与高位HOU#7形成双空间点，右侧拥挤",
+   "gravity_hint": "HOU#28持球吸引DAL#32+潜在协防者注意，但暂未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "early_offense",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_10",
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28申京右翼持球发起快攻转换，观察左翼空切与高位策应机会，尚未出手",
+  "alternatives": [
+   {
+    "option": "HOU#28突分给HOU#10三分",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU#28单打突破造犯规",
+    "probability": 0.35
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 18s），防守未完全落位，持球人有决策窗口",
+  "counterfactual": "若DAL#2提前上抢，则HOU#7顺下可能形成空接机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007176.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:43",
+  "shot_clock": 7,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 ESPN 字幕：DAL 82 HOU 87，4TH 11:43 7（shot clock）；画面为实时比赛直播（CCTV5+央视网标识），非回放帧"
+ },
+ "possession": "HOU（白队球员#1阿门·汤普森在篮下持球出手，进攻方为HOU）",
+ "formation": "offense: low_post_set；defense: drop（HOU内线球员低位要球，DAL中锋后撤护框，外线2-3区域倾向明显）",
+ "players": [
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（置信），位于篮下起跳投篮，右脚蹬地，左手护球"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇（置信），左肘高位站位，面向篮筐准备协防"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（置信），右翼三分线外站立，未参与掩护"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#9（实为马绍尔穿13号？但画面号码清晰为9，疑为误标或临时换号；暂标DAL_9），左低位卡位"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（HOU无20号常规球员；疑似替补/训练服，或镜头反光误读；置信低→out_1），右底角静止"
+  },
+  {
+   "id": "DAL_20",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#20（DAL无20号常规球员；画面中为白袜+蓝短裤+20号，疑为替补或误标；置信低→out_2），篮下起跳封盖"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "top",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4背对镜头，位于罚球线顶弧"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼HOU_10开阔，但未被利用",
+   "gravity_hint": "HOU_1吸引两人包夹（DAL_31+DAL_20）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation",
+  "key_players": [
+   "HOU_1",
+   "DAL_31"
+  ],
+  "space_creator": [
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_1"
+  ],
+  "actual_action": "HOU #1阿门·汤普森低位接球后强起中距离，DAL #31与另一蓝衣球员双人封堵",
+  "alternatives": [
+   {
+    "option": "传球右翼HOU_10空位三分",
+    "probability": 0.4
+   },
+   {
+    "option": "回传外线再导球",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充足（shot clock 7s），但选择强攻而非转移，反映个人终结偏好",
+  "counterfactual": "若HOU_10提前外切，HOU_1可分球形成wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

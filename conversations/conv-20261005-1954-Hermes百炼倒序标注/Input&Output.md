@@ -32,3 +32,13 @@
 - **全量发车**：4 workers，实测折合 **5.5s/帧**，264 帧预计 ~24 分钟跑完(20:27 启动)。
 - **看门狗**：Hermes crontab */10 * * * * watchdog.sh——进程死且 queue_remaining>0 则重启(断点续跑自动跳过已完成帧)。
 - 本地 ssh 包装会话因 nohup 持 stdin 挂起，已 TaskStop(远端进程不受影响, nohup 保护)。
+
+## Turn 3 (2026-10-05 20:40-21:00) — 会师完成，298/298 全覆盖
+
+**关键动作与结论**：
+- **坑修复**：发现队列构造 bug——forward_done 快照文件名不匹配（部署为 `_forward_done.json`，脚本读 `forward_done.json`），倒序队列未排除正序已完成 150 帧。刷新快照重启时踩 `pkill -f` 自杀坑（模式匹配到 ssh 远端 bash 自身，exit 255，runner 亦被杀）；再踩 pgrep 自匹配两连。均用 `[.]` 破自匹配+分步验证解决。
+- **重启后队列仅剩 3 帧**（done=104+fwd_skip=194）：双向夹击已覆盖几乎全部，watchdog 也在 20:40 自愈拉起过一次（flock 保证单实例）。3 帧（6441/6476/6511=正序当时未写完的缺口）20:38 全部完成，**倒序臂终态 107/107，0 失败，queue_remaining=0**。
+- **合并入库**：results_reverse.jsonl(107) → 拆逐帧 JSON：**新增 101**、重叠 6（会师区双标，正序优先，倒序版存 `_reverse_dups/`）、坏行 0；`_meta` 剥离（溯源留 Hermes/AutoDL 归档）。**全覆盖验证：帧目录 298 = 本地 JSON 298，缺口 0**。
+- **质量验收**：frame_010291（全场末帧）精确读出 Q4 13.7 + **HOU 111-107 DAL 终场比分与官方吻合**，回放横幅正确区分；7491(9球员/isolation)、9416(死球 honest unknown)均合格。全库健康：298 总 / 倒序臂 101 / players<3 共 19（死球特写属实）/ conf<0.6 共 40（回放帧如实降置信）。
+- build_corpus.py 不消费 frame_feats（文本语料专用），无重建依赖。
+- Hermes 看门狗保留（queue_remaining=0 时 no-op 自守）。

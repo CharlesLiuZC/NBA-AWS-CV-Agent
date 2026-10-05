@@ -1,0 +1,144 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007246.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "11:23",
+  "shot_clock": 24,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 11:23，24秒进攻时限；画面右上角横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（白球衣30号卡佩拉在罚球线附近持球，面向篮筐，准备发起进攻）",
+ "formation": "offense: horns；defense: man；白队30号与21号在高位形成双人站位，蓝队9号、21号、1号三人贴身盯防，22号（DAL_32？但号码模糊）在弱侧翼位协防",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，位于罚球线右侧高位，双手持球，面对DAL_21防守"
+  },
+  {
+   "id": "DAL_21",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#21加福德，正面贴防HOU_30，双臂张开"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，从后场向弧顶移动，背对镜头"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#32弗拉格，位于右侧45度三分线外，面向球场中央"
+  },
+  {
+   "id": "DAL_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣#1阿门·汤普森（注：此处为HOU球员误标？实际画面中#1为HOU球员，但该位置穿深蓝者应为DAL_9或DAL_2；因号码模糊，暂标out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "深蓝球衣无清晰号码，位于篮下左侧，背身卡HOU_30路线"
+  },
+  {
+   "id": "HOU_5",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#5范弗里特，位于左侧45度三分线外，观察持球人"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#31博格丹诺维奇，位于左底角，面向中场"
+  },
+  {
+   "id": "official_4",
+   "team": "unknown",
+   "zone": "elbow_low",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判#4，位于罚球线延长线下方，背对镜头"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_5开阔，右翼DAL_32未紧贴；油漆区拥挤",
+   "gravity_hint": "HOU_30吸引两人防守（DAL_21+内线协防者）",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_30",
+   "DAL_21"
+  ],
+  "space_creator": [
+   "HOU_5"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30在高位持球，面对DAL_21单防，弱侧HOU_5空位，但未传球；DAL收缩内线形成双人包夹趋势",
+  "alternatives": [
+   {
+    "option": "HOU_30传左翼HOU_5三分出手",
+    "probability": 0.4
+   },
+   {
+    "option": "HOU_30突破分球至底角",
+    "probability": 0.3
+   }
+  ],
+  "why": " horns阵型下高位持球人常吸引协防，左翼空间已打开但传球路径被DAL_9部分遮挡",
+  "counterfactual": "若HOU_5提前启动切出，可获得wide_open_three机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

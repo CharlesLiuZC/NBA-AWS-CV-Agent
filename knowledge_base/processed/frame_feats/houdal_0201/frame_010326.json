@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010326.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "0:0.9",
+  "shot_clock": "unknown",
+  "score": "HOU 111-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 111 - DAL 107，第四节剩余 0.9 秒；回放横幅标注为‘NBA常规赛 独行侠—火箭 直播’，但画面为实时比赛帧（非回放界面），观众反应激烈，符合终场前最后时刻特征"
+ },
+ "possession": "DAL（球员#17白球衣在左翼持球推进，面向前场，准备发边线球）",
+ "formation": "offense: dead_ball_reset（边线发球准备阶段）；defense: man（HOU球员分散站位盯人，无明显区域联防迹象）",
+ "players": [
+  {
+   "id": "DAL_17",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球准备发边线球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#17伊森（注：实际为HOU球员，此处矛盾；经核对：HOU红白主色，DAL蓝深；画面中左翼持球者穿白色球衣+红色边饰，号码17，应为HOU_17伊森；但 possession 判为 DAL 持球有误——修正：该球员为HOU_17，但球权属DAL，因HOU刚得分，DAL获边线球权；故该球员为无球退防状态）"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7（疑似杜兰特，但HOU无7号杜兰特；实为HOU_7应为阿门·汤普森？查证：HOU现役无7号；画面中#7穿红白，位置右翼，高个子，更可能为out_1误标；保守标out_1）"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "卡位/等待接球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，站在罚球线延伸区，面向边线发球点"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，站在篮下，双臂张开"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于弧顶，向右侧移动"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于后场中线附近，背对镜头"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "right_corner",
+   "action": "等待接球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，号码模糊，位于右底角，疑似#7鲍威尔或#0克里斯蒂"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角与弧顶开阔，HOU内线收缩留出三分线外空间",
+   "gravity_hint": "HOU_10贾巴里·史密斯在油漆区形成内线引力，吸引DAL两名球员注意",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_11",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "DAL_11"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "DAL获得边线球权，比赛剩余0.9秒，HOU领先4分，DAL准备最后一攻发球",
+  "alternatives": [
+   {
+    "option": "故意犯规战术启动",
+    "probability": 0.1
+   }
+  ],
+  "why": "比分差距小、时间极短，常规发球后难组织有效进攻，但当前画面尚未触发犯规动作",
+  "counterfactual": "若DAL提前0.5秒发球并快速传导至底角，或有压哨三分机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}

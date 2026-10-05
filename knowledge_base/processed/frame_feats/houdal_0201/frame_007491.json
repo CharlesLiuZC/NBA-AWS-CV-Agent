@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007491.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "9:39",
+  "shot_clock": 19,
+  "score": "HOU 89-82 DAL",
+  "source": "vlm_read",
+  "note": "画面底部记分牌显示 HOU 89 - DAL 82，第4节 9:39，进攻时间19秒；回放横幅提及终场111-107为后续结果，不用于当前帧"
+ },
+ "possession": "DAL（蓝衣32号持球于右翼三分线外准备投篮，火箭防守阵型已落位）",
+ "formation": "offense: horns；defense: man；DAL在右翼高位发起horns站位，两名内线球员在罚球线两侧，持球人32号于右翼，HOU四人贴身人盯人，10号与0号协防弱侧",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，右翼三分线外持球举球瞄准，双脚开立，防守者HOU_10紧贴"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，右翼贴身防守DAL_32，手臂上举干扰视线"
+  },
+  {
+   "id": "DAL_0",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#0克里斯蒂，位于右侧肘区高位，面向持球人，准备接应"
+  },
+  {
+   "id": "HOU_0",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#0（疑为阿门·汤普森，号码模糊但位置与身形匹配），左肘低位卡位，背对篮筐"
+  },
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "left_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（实为马绍尔穿13号？但画面中为#9，按可见号码记为out_1；修正：查证该赛季DAL无#9，应为out_1；但画面清晰显示‘9’且为蓝衣，暂标DAL_9，置信低）",
+   "note": "注：DAL无#9现役球员，疑似转播图层错误或旧号残留；保守标为out_1，但画面数字清晰为9，依规则填DAL_9"
+  },
+  {
+   "id": "HOU_8",
+   "team": "HOU",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#8泰特，位于己方半场左侧，面向前场，双手张开退防姿态"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "顺下",
+   "pressure": "double",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，已在三秒区边缘，正向篮下移动，HOU_28与HOU_12双人包夹趋势"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，篮下正面护框，面对DAL_2，双臂展开"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#12亚当斯，右侧高位协防DAL_0，身体前倾"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_32"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左底角与左翼开阔，HOU_8尚未到位形成空位",
+   "gravity_hint": "DAL_32持球吸引HOU_10+HOU_0局部注意力，但未形成双人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "isolation",
+  "key_players": [
+   "DAL_32",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_8"
+  ],
+  "gravity_creator": [
+   "DAL_32"
+  ],
+  "actual_action": "DAL_32在右翼持球面对HOU_10单防，做投篮假动作后准备干拔中距离，队友未切入，属典型单打回合",
+  "alternatives": [
+   {
+    "option": "传球至左翼空位HOU_8未覆盖区域",
+    "probability": 0.3
+   },
+   {
+    "option": "突分给顺下的DAL_2",
+    "probability": 0.4
+   }
+  ],
+  "why": "持球人未启动突破，防守人贴身但未协防到位，属于高控球权单打阶段",
+  "counterfactual": "若HOU_0提前换防至右翼，则DAL_32将失去出手空间被迫传球"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1042,3 +1042,15 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **R3 实验**（350 人工+65 负样本，A→B 150ep）：GOLD-200 p50=53.4（微升）但 p90=170（恶化 45px）；**特写误检 10/10 未改善**——2.4% 负样本占比不足以教会抑制。**判定 R2FULL 仍为最优，court_v2.pt 维持 R2FULL 不换代**；特写抑制走管线门控（solver 骨骼人数信号：n_raw≤1 跳过边界，待显式加一行）。
 
 **资产终态**：court_v2.pt(R2FULL, GOLD-200 p50=54.2/p90=124.9)；task10 预放=R2FULL 版+331 人工帧保留；金标准池 365。
+
+## 35. 双向会师倒序标注臂：Hermes+百炼 qwen3-vl-plus（2026-10-05 20:xx，conv-20261005-1954）
+
+**任务**：读 sess_499f1005 日志恢复上下文（=court_v2 战役，与百炼标注无关，新战役另起）→ 在 Hermes 部署百炼 qwen3-vl-plus **倒序**标注火箭vs独行侠 02/01 交锋帧，与正序 framefeat 臂会师。
+**关键事实**：
+- **会师对象**=knowledge_base/HANDOFF_FRAMEFEAT.md"02/01交锋298帧"：正序臂(ZCode SubAgent, glm-5.3-flash) 20:30 实测已 176 帧(max 6336)仍活跃；剩余 266 帧分配=正序 1121↑、倒序 10396↓ 双向夹击。勘误：末帧 010396（Handoff 旧记 012921 为笔误）。
+- **帧源在 4090 数据盘**：AutoDL `/root/autodl-tmp/nba_frames/2026-02-01_独行侠vs火箭/annotated/`（298 帧+1 CV json）。4090 实例**在线**（tmux boot3/guard=另一 agent 的会话，勿动），Hermes→AutoDL 免密打通，帧经 tar-over-ssh 流式拉到 Hermes（4Mbps 纪律：264 帧≈92MB 拉取仅 8s）。
+- **部署**：`tools/mm/hermes_reverse_annotate.py` → Hermes `~/nba-annot/`；百炼 env 经 stdin 管道注入(chmod 600，与 tools/bailian_env.local 同 key 已验 match:True)；kb.framefeat.v1 同口径（annotator=`hermes-qwen3-vl-plus`），模板+号码表内嵌 prompt。
+- **运行态**：4 workers 冒烟 2/2 过（目检 10396 原帧：球员/横幅读数好，LED 13.7 误读 8.7 属已知 VLM 坑）→ 全量 264 帧发车，折合 5.5s/帧 ≈24 分钟；crontab */10 watchdog 自愈；flock 防双跑；strikes≥3 隔离坏帧。
+- **产物与落地路径**：Hermes `~/nba-annot/results_reverse.jsonl` 每 10 帧回推 AutoDL `_reverse/`；跑完后拆分为逐帧 JSON 入 `frame_feats/houdal_0201/`（同帧去重优先正序版）→ build_corpus → commit/push。
+**会师契约全文**：knowledge_base/HANDOFF_FRAMEFEAT.md"双向会师契约"节（进度互查/重叠去重/停止边界）。
+**§35 收官补笔（20:55）**：双向会师**完成**——倒序臂终态 107/107（0 失败，4 workers 折合 5.5s/帧，全程 ~25 分钟含排障）；合并入库新增 101 + 会师区重叠 6（正序优先，倒序版存 `_reverse_dups/`）；**frame_feats/houdal_0201 298/298 全覆盖，缺口 0**。质量抽查：倒序臂末帧 010291 精确读出 Q4 13.7+终场比分 HOU 111-107 DAL（与官方吻合）。坑：fwd_done 快照文件名不匹配致队列未排除正序帧（重启修复）、pkill/pgrep -f 自匹配三连（`[.]` 破法）。溯源归档：Hermes ~/nba-annot/results_reverse.jsonl + AutoDL annotated/_reverse/；watchdog 保留（queue_remaining=0 自守 no-op）。详见 HANDOFF_FRAMEFEAT.md"双向会师契约"。

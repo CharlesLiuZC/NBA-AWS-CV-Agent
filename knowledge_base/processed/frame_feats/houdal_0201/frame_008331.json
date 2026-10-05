@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008331.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "6:04",
+  "shot_clock": 12,
+  "score": "HOU 99-88 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 88 - HOU 99，4th节 6:04，12秒进攻时间；顶部横幅为直播标题，非终场比分"
+ },
+ "possession": "HOU（#28申京持球于罚球线附近，面向篮筐，准备突破或分球）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位形成horns起手，DAL球员一对一盯防，无明显换防或包夹）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于罚球线右侧高位，双手持球，身体微屈准备突破"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特，位于左侧低位肘区，面向申京，准备接应或顺下"
+  },
+  {
+   "id": "HOU_17",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#17伊森，站在油漆区左侧边缘，背身顶防DAL#16"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于己方半场中线附近，面向前场，尚未完全落位"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁，位于油漆区右侧，贴身防守HOU#17"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森，站在三分线顶弧，观察局势"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "蓝深球衣#11欧文，位于右侧45度三分线外，正回撤至防守位置"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与顶弧开阔，HOU#1在顶弧、#7在左低位构成空间点",
+   "gravity_hint": "HOU#28持球吸引DAL#16与潜在协防者注意，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "HOU_28",
+   "HOU_7"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU#28在horns站位下持球，HOU#7从左低位上提作掩护假动作，实际为单打试探，DAL保持人盯人未换防",
+  "alternatives": [
+   {
+    "option": "horns pick-and-roll with #7 screening for #28",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation for #28 at elbow",
+    "probability": 0.55
+   }
+  ],
+  "why": "申京持球位置+杜兰特上提姿态符合horns起手，但无实际掩护接触，防守未响应，故更倾向单打试探",
+  "counterfactual": "若DAL#16提前换防，则可能触发真实挡拆并创造空切机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_006476.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "3:35",
+  "shot_clock": 24,
+  "score": "HOU 82-73 DAL",
+  "source": "vlm_read",
+  "note": "记分牌左下角显示 ESPN DAL 73 HOU 82，3RD 3:35 24；横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "DAL（蓝衣9号持球于左翼高位推进）",
+ "formation": "offense: horns；defense: man；独行侠9号持球发起挡拆，HOU 2号在罚球线附近协防，HOU 1号在弱侧底角外弹，DAL 30号在右翼空位等待",
+ "players": [
+  {
+   "id": "DAL_9",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#9（马绍尔），持球于左肘高位，面向篮筐，准备突破或分球"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1（阿门·汤普森），位于右底角三分线外，无球跑动后站定"
+  },
+  {
+   "id": "HOU_2",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#2（莱夫利？但HOU无#2；实为DAL #2莱夫利——误判；修正：画面中红白#2应为HOU球员，查表HOU无#2，故为out_1；但根据球衣颜色+号码+位置：红白短裤+2号黄鞋者为HOU球员，对照HOU名单无#2，可能为客队误穿或镜头反光；保守标out_1）→ 实际为HOU #28申京（黄鞋+28号常见搭配），但画面中该人背对镜头仅见2号数字，置信低 → id: out_1"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#30（未在DAL官方名单，疑为#32弗拉格误读；但画面中右翼蓝衣30号清晰可见，DAL无30号，应为out_2；结合实际：可能是摄像机叠加错误，或替补球员临时号码；保守标out_2）→ 重审：DAL球员中#30不存在，HOU亦无，应为out_2；但更可能为DAL #13马绍尔（常穿13，但此帧似30），无法确认 → id: out_2"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#28（申京），位于弧顶偏左，面向进攻方向，双手张开准备协防"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#11（欧文），位于左翼45度，向篮下斜切，未持球"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "elbow_low",
+   "action": "掩护",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣#10（贾巴里·史密斯），在左肘低位为队友做无球掩护"
+  }
+ ],
+ "ball": {
+  "zone": "elbow_high",
+  "with_player": "DAL_9"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼DAL out_2开阔，HOU 1号在右底角形成牵制点",
+   "gravity_hint": "DAL 9号持球吸引HOU 28号与10号双人注意，但未形成double",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "pick_and_roll",
+  "key_players": [
+   "DAL_9",
+   "HOU_10"
+  ],
+  "space_creator": [
+   "HOU_1"
+  ],
+  "gravity_creator": [
+   "DAL_9"
+  ],
+  "actual_action": "DAL 9号持球于左肘，HOU 10号上前作无球掩护，9号拟突破或分球至右翼空位",
+  "alternatives": [
+   {
+    "option": "isolation on DAL_9",
+    "probability": 0.4
+   },
+   {
+    "option": "handoff to DAL_11 cutting",
+    "probability": 0.3
+   }
+  ],
+  "why": "掩护者已到位、持球人未被包夹、弱侧有空位接应，符合挡拆启动特征",
+  "counterfactual": "若HOU 28号提前换防，则9号将被迫急停跳投"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.78
+}

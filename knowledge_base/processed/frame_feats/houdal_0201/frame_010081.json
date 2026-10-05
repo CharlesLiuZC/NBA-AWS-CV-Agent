@@ -1,0 +1,122 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_010081.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "14.5",
+  "shot_clock": "unknown",
+  "score": "HOU 109-107 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 109 - DAL 107，第四节剩余14.5秒；回放横幅为‘NBA常规赛 独行侠—火箭 直播’，非终场比分"
+ },
+ "possession": "HOU（红白球衣28号申京刚完成上篮，球已入网，HOU持球权刚转换）",
+ "formation": "offense: transition_early；defense: switch_heavy（HOU快攻终结后DAL球员正回退，28号在篮下出手，12号亚当斯在罚球线附近卡位，32号弗拉格从弱侧补防）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣28号申京（置信），刚完成上篮动作，身体仍在篮筐下方，双臂张开"
+  },
+  {
+   "id": "HOU_12",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣12号亚当斯（置信），站在罚球线延伸区，面向篮筐，双手张开准备抢板"
+  },
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣32号弗拉格（置信），跳起封盖未果，落地后转身回防"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣7号鲍威尔（置信），从左侧三分线外向篮下移动"
+  },
+  {
+   "id": "DAL_11",
+   "team": "DAL",
+   "zone": "top",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣11号欧文（置信），站在弧顶，观察局势"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣（号码模糊），右翼三分线外站立，手臂举起庆祝"
+  },
+  {
+   "id": "out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "推进",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣（号码不可辨），位于后场中线附近，面向前场"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "unknown"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼开阔，HOU一名球员举手庆祝未被盯防",
+   "gravity_hint": "HOU_28吸走DAL_32与另一协防者（画面中可见两人扑向篮下）",
+   "contest": "contested"
+  },
+  "F3_hint": {
+   "phase": "clock_pressure",
+   "transition": "yes"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "transition",
+  "key_players": [
+   "HOU_28",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "out_1"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "HOU_28接快攻传球篮下强起，DAL_32补防封盖未果，球进",
+  "alternatives": [
+   {
+    "option": "HOU_28选择分球右翼空位队友",
+    "probability": 0.3
+   }
+  ],
+  "why": "比赛剩14.5秒且HOU落后2分，进攻时间紧迫，优先终结而非传导",
+  "counterfactual": "若DAL_32提前落位并卡住位置，HOU_28可能被迫回传或失误"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

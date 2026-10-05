@@ -1,0 +1,108 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_009731.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "1:03",
+  "shot_clock": 19,
+  "score": "HOU 107-105 DAL",
+  "source": "vlm_read",
+  "note": "记分牌清晰显示 DAL 105 - HOU 107，第4节剩余1:03，进攻时间19秒；画面为直播实况非回放（CCTV5+ESPN标识、'直播'字样、无回放时间戳）"
+ },
+ "possession": "HOU（右侧球员#10贾巴里·史密斯持球站位，面向左侧，准备组织）",
+ "formation": "offense: horns；defense: man（HOU双人高位站位，DAL球员贴身盯防，无换防迹象）",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "top",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "DAL深蓝球衣32号（弗拉格），短发胡须，背对镜头侧脸可见，位于画面中央偏左，未持球，双手自然下垂"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣10号（贾巴里·史密斯），右臂纹身清晰，正面朝向左侧，右手持球于腰际，准备启动"
+  },
+  {
+   "id": "DAL_out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员（疑似#13马绍尔），仅上半身可见，左臂前伸指向HOU 10号，身体前倾施压"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "HOU白红球衣球员（仅见肩部与部分号码轮廓，疑似#1阿门·汤普森），位于HOU 10号左后方，面向篮筐"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "DAL深蓝球衣球员背部出镜（仅见蓝红条纹球衣+手臂），位于画面最左侧边缘"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "HOU_10"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "HOU右侧底角开阔，无DAL球员覆盖",
+   "gravity_hint": "HOU 10号吸引DAL左翼一人紧贴，但未形成双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "open_three"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "HOU_10",
+   "DAL_32"
+  ],
+  "space_creator": [
+   "HOU_out_1"
+  ],
+  "gravity_creator": [
+   "HOU_10"
+  ],
+  "actual_action": "HOU 10号在右翼持球，等待高位掩护或外弹机会，DAL执行人盯人防守未协防",
+  "alternatives": [
+   {
+    "option": "pick_and_roll",
+    "probability": 0.3
+   },
+   {
+    "option": "isolation",
+    "probability": 0.4
+   }
+  ],
+  "why": "HOU双人高位站位（horns）典型结构，持球人未启动突破，防守方未换防或收缩，属阵地战初期组织阶段",
+  "counterfactual": "若DAL提前换防或弱侧协防，则HOU 10号将被迫传球或仓促出手"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.87
+}

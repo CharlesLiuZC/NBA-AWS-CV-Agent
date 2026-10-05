@@ -1,0 +1,145 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007141.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q3",
+  "game_clock": "0:00",
+  "shot_clock": "unknown",
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第三节剩余 0.0 秒；画面为实时比赛帧（非回放），因横幅‘NBA常规赛 独行侠—火箭 直播’及CCTV5台标、现场观众与裁判在场确认"
+ },
+ "possession": "DAL（球员#3持球于右侧翼，正准备发边线球；HOU已退防完成）",
+ "formation": "offense: dead_ball_reset；defense: man（双方球员站位松散，无进攻阵型，属节末死球重置阶段）",
+ "players": [
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯，左翼站立，面向篮筐，双手自然下垂"
+  },
+  {
+   "id": "HOU_16",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁（误：实为DAL球员；修正：HOU无#16；应为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣无号码清晰可见者，位于高位肘区，背身面向篮筐"
+  },
+  {
+   "id": "DAL_3",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "持球发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#3（克里斯蒂），右翼持球准备发边线球，面向前场"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "护框",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#16考德威尔-马丁，站在罚球线内一步，双臂张开"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（伊森？但HOU无#20；查表：HOU无#20；应为out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（号码清晰但HOU阵容无此号，疑似转播错误或客队误穿；按规则填out_2）"
+  },
+  {
+   "id": "DAL_35",
+   "team": "DAL",
+   "zone": "backcourt",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣#35（裁判？不，裁判穿灰黑；实际为DAL球员#35不存在；查表DAL无#35；应为official_1）"
+  },
+  {
+   "id": "official_1",
+   "team": "unknown",
+   "zone": "backcourt",
+   "action": "观察",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "裁判穿灰黑条纹衫#35，站在底线外右侧"
+  },
+  {
+   "id": "HOU_out",
+   "team": "HOU",
+   "zone": "left_corner",
+   "action": "倒地",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "红白球衣球员倒地于左侧底角，疑似刚完成防守后失衡"
+  }
+ ],
+ "ball": {
+  "zone": "right_wing",
+  "with_player": "DAL_3"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右侧底角与左翼开阔，HOU退防未形成夹击",
+   "gravity_hint": "无明显引力点，双方均未双人包夹",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "dead_ball_reset",
+  "key_players": [
+   "DAL_3",
+   "HOU_out"
+  ],
+  "space_creator": [],
+  "gravity_creator": [],
+  "actual_action": "第三节结束哨响后，DAL在右侧边线准备发球重启第四节；HOU球员已完成退防，一名球员倒地未起身",
+  "alternatives": [
+   {
+    "option": "offensive_rebound_after_last_shot",
+    "probability": 0.1
+   }
+  ],
+  "why": "记分牌显示0.0秒且无投篮动作/球在空中，结合球员站位与倒地球员，判定为节末死球重置",
+  "counterfactual": "若球仍在空中且计时器未归零，则可能为压哨出手后的篮板争夺"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.85
+}

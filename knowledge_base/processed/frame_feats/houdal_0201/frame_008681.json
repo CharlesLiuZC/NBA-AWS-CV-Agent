@@ -1,0 +1,105 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_008681.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "unknown",
+  "game_clock": "unknown",
+  "shot_clock": "unknown",
+  "score": "unknown",
+  "source": "vlm_read",
+  "note": "画面无清晰记分牌；回放横幅仅显示‘NBA常规赛 独行侠—火箭 直播’，未提供实时比分与时间"
+ },
+ "possession": "HOU（白球衣球员#28申京倒地护球，队友#7杜兰特在左侧持球准备发球）",
+ "formation": "offense: low_post_set（申京低位倒地争球，队友站位形成低位落位）；defense: man（独行侠#30马绍尔、#20奥格迪（非标准号码，应为DAL_20？但DAL无20号，疑为HOU_20？实际为HOU_20？查表HOU无20号；画面中背号20白球衣为HOU球员，但HOU名单无20号→out_1；DAL穿30号为马绍尔，确认；故防守方为man对位）",
+ "players": [
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "抢板/护球",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "白球衣#28申京倒地双手护球于油漆区中央，面部朝上，胡须明显"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "left_wing",
+   "action": "持球准备发球",
+   "pressure": "open",
+   "visible": true,
+   "desc": "白球衣#7杜兰特（红白配色）左翼弯腰伸手向申京要球，脚穿荧光粉鞋"
+  },
+  {
+   "id": "DAL_30",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "深蓝球衣#30马绍尔（实穿13号？但画面清晰显示30号，且字为MAUS，应为马绍尔误标；按画面认30号）站在申京身后，双臂张开"
+  },
+  {
+   "id": "HOU_out_1",
+   "team": "HOU",
+   "zone": "elbow_high",
+   "action": "卡位",
+   "pressure": "unknown",
+   "visible": true,
+   "desc": "白球衣背号20球员（HOU无20号，疑为转播错误或临时球衣；按画面记为out_1），头戴白色发带，背对镜头站立于罚球线附近"
+  },
+  {
+   "id": "DAL_out_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "深蓝球衣球员（号码模糊，右腿高抬跨步动作）位于右侧45度，疑似#2莱夫利或#11欧文，但无法确认号码"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_28"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "左翼HOU_7开阔，无人紧贴；右侧DAL球员收缩内线导致底角空虚|unknown",
+   "gravity_hint": "HOU_28倒地护球吸引三人围拢（HOU_7、HOU_out_1、DAL_30）|unknown",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "dead_ball",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "offensive_rebound",
+  "key_players": [
+   "HOU_28",
+   "HOU_7",
+   "DAL_30"
+  ],
+  "space_creator": [
+   "HOU_7"
+  ],
+  "gravity_creator": [
+   "HOU_28"
+  ],
+  "actual_action": "申京在篮下倒地争抢进攻篮板，杜兰特准备接应发球，独行侠三人围堵形成死球前对抗",
+  "alternatives": [
+   {
+    "option": "dead_ball_reset after foul",
+    "probability": 0.4
+   }
+  ],
+  "why": "申京已触地控球且多人包夹，裁判极可能鸣哨判争球或犯规，属进攻篮板后续死球阶段",
+  "counterfactual": "若申京提前起身传给左翼杜兰特，则可能形成快攻三分机会"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.72
+}

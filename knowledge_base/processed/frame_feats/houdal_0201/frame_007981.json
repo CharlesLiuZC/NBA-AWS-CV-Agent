@@ -1,0 +1,123 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007981.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "7:10",
+  "shot_clock": 4,
+  "score": "HOU 94-85 DAL",
+  "source": "vlm_read",
+  "note": "画面底部ESPN记分牌显示：DAL 85 - HOU 94，4TH节 7:10，shot clock 4.0；顶部横幅为直播标题‘NBA常规赛 独行侠—火箭’，非终场比分"
+ },
+ "possession": "HOU（#30申京持球于篮下强攻，多人围抢）",
+ "formation": "offense: low_post_set；defense: man with double-team on paint",
+ "players": [
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "持球单打",
+   "pressure": "double",
+   "visible": true,
+   "desc": "红白球衣#30申京（置信），位于油漆区中央，双手持球对抗防守"
+  },
+  {
+   "id": "HOU_7",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#7杜兰特（置信），左侧油漆区边缘，背身卡位"
+  },
+  {
+   "id": "DAL_7",
+   "team": "DAL",
+   "zone": "paint",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "蓝深球衣#7鲍威尔（置信），贴防HOU_30右侧，伸手干扰"
+  },
+  {
+   "id": "DAL_16",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "退防",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#16考德威尔-马丁（置信），左翼回撤观察"
+  },
+  {
+   "id": "HOU_10",
+   "team": "HOU",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#10贾巴里·史密斯（置信），右翼三分线外站位"
+  },
+  {
+   "id": "HOU_1",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#1阿门·汤普森（置信），右底角准备接应"
+  },
+  {
+   "id": "DAL_31",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "协防轮转",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#31博格丹诺维奇（置信），高位肘区向内移动"
+  }
+ ],
+ "ball": {
+  "zone": "paint",
+  "with_player": "HOU_30"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右底角HOU_1与右翼HOU_10形成双侧开阔空间",
+   "gravity_hint": "HOU_30在篮下吸引至少两人包夹",
+   "contest": "tight"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "contested_mid"
+  }
+ },
+ "teacher": {
+  "event": "low_post_isolation_with_double",
+  "key_players": [
+   "HOU_30",
+   "DAL_7"
+  ],
+  "space_creator": [
+   "HOU_1",
+   "HOU_10"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "HOU_30低位持球强打，DAL_7与另一防守者（疑似DAL_13马绍尔，但号码不可辨）双人包夹，HOU_7卡位争抢前场板",
+  "alternatives": [
+   {
+    "option": "HOU_30分球右翼HOU_10三分",
+    "probability": 0.3
+   }
+  ],
+  "why": "进攻时间充裕（shot clock 4s），但HOU选择强攻内线而非传导，反映战术偏好终结",
+  "counterfactual": "若HOU_30提前分球至右底角HOU_1，可能形成wide_open_three"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.92
+}

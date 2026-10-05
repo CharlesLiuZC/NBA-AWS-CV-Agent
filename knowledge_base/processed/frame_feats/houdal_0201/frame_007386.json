@@ -1,0 +1,136 @@
+{
+ "schema": "kb.framefeat.v1",
+ "frame": "frame_007386.jpg",
+ "material_type": "real_game",
+ "game": {
+  "quarter": "Q4",
+  "game_clock": "10:31",
+  "shot_clock": 17,
+  "score": "HOU 87-82 DAL",
+  "source": "vlm_read",
+  "note": "记分牌显示 HOU 87 - DAL 82，第4节 10:31，进攻时间17秒；画面为实时直播（CCTV5+ESPN双屏），非回放终场比分"
+ },
+ "possession": "DAL（蓝衣23号持球于左翼推进，面向弧顶）",
+ "formation": "offense: horns；defense: man；独行侠在前场组织，双人高位站位，火箭四人落位半场人盯人",
+ "players": [
+  {
+   "id": "DAL_32",
+   "team": "DAL",
+   "zone": "elbow_high",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#32弗拉格，位于左肘高位，面向篮筐移动"
+  },
+  {
+   "id": "HOU_30",
+   "team": "HOU",
+   "zone": "paint",
+   "action": "卡位",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#30卡佩拉，站在油漆区左侧，背身顶防"
+  },
+  {
+   "id": "DAL_23",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#23（号码模糊但位置与动作匹配马绍尔/克里斯蒂，暂标23；实际应为#13马绍尔或#0克里斯蒂，此处因清晰度不足标out_1更稳妥→修正为out_1）"
+  },
+  {
+   "id": "out_1",
+   "team": "DAL",
+   "zone": "left_wing",
+   "action": "持球单打",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣，号码模糊（疑似13或0），左翼持球面对防守者"
+  },
+  {
+   "id": "HOU_28",
+   "team": "HOU",
+   "zone": "top",
+   "action": "协同防守",
+   "pressure": "tight",
+   "visible": true,
+   "desc": "红白球衣#28申京，位于三分线顶弧，面向持球人施压"
+  },
+  {
+   "id": "DAL_2",
+   "team": "DAL",
+   "zone": "right_wing",
+   "action": "无球跑动",
+   "pressure": "open",
+   "visible": true,
+   "desc": "蓝深球衣#2莱夫利，右翼空切路线启动"
+  },
+  {
+   "id": "HOU_20",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20（非标准名单，疑为替补或误标；HOU无20号常规轮换，应为out_2）"
+  },
+  {
+   "id": "out_2",
+   "team": "HOU",
+   "zone": "right_corner",
+   "action": "外弹",
+   "pressure": "open",
+   "visible": true,
+   "desc": "红白球衣#20，右底角站位，未参与当前攻防核心"
+  }
+ ],
+ "ball": {
+  "zone": "left_wing",
+  "with_player": "out_1"
+ },
+ "features": {
+  "F2_qual": {
+   "space_hint": "右翼与底角开阔，HOU_20外弹形成弱侧空间点",
+   "gravity_hint": "HOU_30在篮下吸引协防注意力",
+   "contest": "open"
+  },
+  "F3_hint": {
+   "phase": "set_play",
+   "transition": "no"
+  },
+  "F4_qual": {
+   "shot_quality_guess": "null"
+  }
+ },
+ "teacher": {
+  "event": "horns_set",
+  "key_players": [
+   "DAL_32",
+   "out_1",
+   "HOU_28"
+  ],
+  "space_creator": [
+   "out_2"
+  ],
+  "gravity_creator": [
+   "HOU_30"
+  ],
+  "actual_action": "DAL在左翼发起horns阵型，32号高位策应，持球人观察防守准备突破或分球",
+  "alternatives": [
+   {
+    "option": "pick_and_roll with DAL_32 screen for out_1",
+    "probability": 0.4
+   },
+   {
+    "option": "isolation on out_1 left wing",
+    "probability": 0.35
+   }
+  ],
+  "why": "高位双人站位+持球人未突入，符合horns初始阶段特征；无明显掩护动作发生",
+  "counterfactual": "若HOU收缩内线，则DAL可快速转移至右翼空位"
+ },
+ "annotator": "hermes-qwen3-vl-plus",
+ "confidence": 0.82
+}
