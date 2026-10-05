@@ -1,0 +1,45 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004061.jpg",
+  "video_time_s": 4061,
+  "zone_convention": "screen_relative(区域按画面左/右归类,非进攻方视角)",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "2:58(篮架计分屏读数)",
+    "shot_clock": 0,
+    "score": "HOU 52-44 DAL(比分牌未入画,按frame_004026推断)",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "死球/疑似回放画面(低角度变焦镜头):HOU球员油漆区举臂,双方散开回位;计分屏2:58早于frame_004026的2:49,时间倒挂→疑为转播回放镜头或得分后死球瞬间",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "paint", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色HOU球员(红鞋)右臂高举,似进球庆祝/示意,号码不可读;疑为HOU命中3分(49→52)的进球者或参与者"},
+    {"id": "20", "team": "HOU", "zone": "elbow_low", "action": "无球跑动", "pressure": "open", "visible": true, "note": "发带球员(20号+发带特征)禁区左前沿站位"},
+    {"id": "out_2", "team": "DAL", "zone": "left_wing", "action": "退防", "pressure": "open", "visible": true, "note": "深色球员行走回位,名字似KLAY号码似32,与用户名单冲突(32=弗拉格/31=克莱),未确证按out处理"},
+    {"id": "out_3", "team": "DAL", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true, "note": "深色球员(蓝鞋)罚球圈附近回位"},
+    {"id": "out_4", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色球员右翼站立,号码不可读"},
+    {"id": "out_5", "team": "HOU", "zone": "paint", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色球员在out_1身后偏左,号码不可读"}
+  ],
+  "ball": {"state": "not_visible", "carrier": null, "zone": "unknown", "note": "画面中未看到球(死球/回放瞬间)"},
+  "features": {
+    "F2_qual": "本帧无出手;死球/庆祝画面,变焦低角度镜头,号码可读性差(质量中低)",
+    "F3_hint": "无明确引力信号(死球瞬间,无攻防对抗)",
+    "F4_qual": "若为HOU 3分(49→52)后的庆祝回放,属比赛情绪节点:主场观众起立欢呼,气势高点;关键度中等"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1(HOU举臂庆祝者)"],
+    "space_creator": "无(死球)",
+    "gravity_creator": "无(死球)",
+    "actual_action": "白色HOU球员油漆区举臂庆祝/示意,观众起立,双方球员步行回位;篮架计分屏显示shot clock 0、比赛时间2:58(早于前一帧4026的2:49)→判断为HOU得分(49→52的3分)后的死球庆祝画面或该时刻的转播回放",
+    "alternatives": [
+      {"option": "HOU得分后庆祝死球直播画面", "probability": 0.45},
+      {"option": "转播回放镜头(回放此前得分瞬间)", "probability": 0.35},
+      {"option": "罚球/暂停前的reset画面", "probability": 0.2}
+    ],
+    "why": "shot clock显示0+全场观众站立+球员步行无对抗+镜头由高位战术视角切为低角度变焦,符合得分后死球或回放特征",
+    "counterfactual": "该3分使分差扩大至8分;若为直播死球,DAL下一回合大概率加速推进或立即执行既定战术以稳住节奏,避免被HOU气势压出连续失分"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.5
+}

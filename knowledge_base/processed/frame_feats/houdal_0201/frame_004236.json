@@ -1,0 +1,113 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004236.jpg",
+  "video_time_sec": 4236,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "1:19",
+    "shot_clock": 24,
+    "score": "HOU 54-48 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "unknown(死球, 球权待死球处理后确认)",
+  "formation": "死球散开: 一名DAL球员倒在左侧底线, 其余球员分散缓步回位, 无攻防阵型结构可读",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "left_corner",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣球员仰面倒在左侧底线'ROCKETS'字样附近, 背号不可读, 疑似对抗/犯规后倒地, 为本次死球主因"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "left_corner",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色球衣球员弯腰站立于倒地者身旁查看, 背号不可见"
+    },
+    {
+      "id": "32",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣背印FLAGG 32(弗拉格), 红色球鞋, 禁区内站定观望死球"
+    },
+    {
+      "id": "13",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣背印MARSHALL(马绍尔), 罚球线区域缓步走位"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣背号似'00', 与名单不匹配(或为#10威廉姆斯, 辨识不清), 中路缓步回位"
+    },
+    {
+      "id": "25",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣背印25(华盛顿), 右侧边线附近向后半场回位"
+    },
+    {
+      "id": "20",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#20发带球员, 右侧肘区站立观望死球"
+    },
+    {
+      "id": "17",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色背景中白色#17背印EASON(伊森), 右下角向回走位"
+    }
+  ],
+  "ball": {
+    "location": "unknown",
+    "state": "dead_ball",
+    "desc": "球不可见, 全场处于死球停滞状态"
+  },
+  "features": {
+    "F2_qual": "medium: FLAGG 32/MARSHALL/25/20/17可读, 倒地者out_1与'00'号out_3辨识不清",
+    "F3_hint": "球员倒地 + shot_clock=24复位 + 全员无对抗缓步走位, 三证据提示犯规/违例后死球; 跨帧连续性: 1:35(DAL刚得分)→1:19出现死球",
+    "F4_qual": "1080p全场远景, 光线良好, 底部比分条遮挡边线区域"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1(倒地DAL球员)", "out_2(查看倒地者的白色球员)", "DAL #32弗拉格"],
+    "space_creator": "unknown(死球)",
+    "gravity_creator": "unknown(死球)",
+    "actual_action": "对抗后深色球员倒在左侧底线, 白色球员上前弯腰查看, 弗拉格/马绍尔/华盛顿/发带球员/伊森等散开缓步回位, 比赛因犯规或违例进入死球暂停",
+    "alternatives": [
+      { "option": "dead_ball_reset", "probability": 0.8 },
+      { "option": "defense_set", "probability": 0.2 }
+    ],
+    "why": "倒地球员、24秒复位、全员静止走位三者同时出现, 排除活球攻防可能; 结合前一帧(4201)DAL刚得分, 本死球发生在DAL得分后的下一回合进程中",
+    "counterfactual": "若无犯规/违例发生, 倒地球员与全场停滞不会同时出现; 死球处理后预计由对方发球恢复, 解说可在此插入伤病/犯规判罚叙事"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

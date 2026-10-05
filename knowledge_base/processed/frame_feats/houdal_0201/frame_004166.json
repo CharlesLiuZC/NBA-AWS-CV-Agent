@@ -1,0 +1,95 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004166.jpg",
+  "video_time_sec": 4166,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "1:53",
+    "shot_clock": 24,
+    "score": "HOU 54-46 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL(推测, HOU刚得分后即将转换发球)",
+  "formation": "特写镜头, 全队阵型不可读; 可见HOU球员得分后松弛回场走位",
+  "players": [
+    {
+      "id": "1",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#1(阿门), 画面左侧, 得分后向本方半场回防走位"
+    },
+    {
+      "id": "10",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#10(画面模糊, 背向奔跑回场, 判读为史密斯), 中景"
+    },
+    {
+      "id": "20",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#20发带球员, 中近景, 边走边与队友互动(疑似庆祝手势/击掌)"
+    },
+    {
+      "id": "28",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#28(背印SENGUN, 申京), 画面右侧清晰, 回场走位"
+    },
+    {
+      "id": "off_frame_1",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "特写镜头, 场上其余球员均未入镜, 按纪律不编造身份"
+    },
+    {
+      "id": "off_frame_2",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "背景中仅见DAL替补席(蓝色训练服)与观众, 非场上球员"
+    }
+  ],
+  "ball": {
+    "location": "unknown",
+    "state": "unknown",
+    "desc": "特写镜头中球不可见"
+  },
+  "features": {
+    "F2_qual": "high(特写): SENGUN 28与#1清晰, #10模糊但可辨, #20发带特征明确",
+    "F3_hint": "比分52→54且shot_clock重置为24, 三重证据指向HOU刚完成得分(与4131帧右翼突破衔接); 全员无对抗走位证实死球",
+    "F4_qual": "1080p中近景特写, 背景观众虚化, 主体清晰无遮挡"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["HOU #28申京", "HOU #20发带球员", "HOU #1阿门"],
+    "space_creator": "unknown(死球走位, 无战术空间结构)",
+    "gravity_creator": "unknown(死球)",
+    "actual_action": "HOU得分后回场: 发带球员(#20)与申京(#28)边走边互动庆祝, 阿门(#1)与#10先行回防, 比赛进入死球/发球前间歇",
+    "alternatives": [
+      { "option": "dead_ball_reset", "probability": 0.85 },
+      { "option": "transition", "probability": 0.15 }
+    ],
+    "why": "比分+2、shot_clock=24复位、全员松弛无对抗走位, 三个独立证据一致指向刚结束的得分死球",
+    "counterfactual": "若进攻回合仍在延续, 不应出现24秒复位与全员走位画面; 该帧是比分流水(HOU 54-46)的可靠锚点, 可用于解说时间轴对齐"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.8
+}

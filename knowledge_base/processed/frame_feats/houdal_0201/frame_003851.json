@@ -1,0 +1,113 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003851.jpg",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "4:13",
+    "shot_clock": "21",
+    "score": "HOU 47-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL(发球推进过半场,HOU退防落位中)",
+  "formation": "DAL由左向右推进刚过半场:持球者在中圈logo偏左,2名队友沿左路/中路跟进;HOU五人已退回本半场呈人盯人落位:一人守弧顶,一人守FT圈,一人禁区左侧,一人禁区右侧被贴,一人沉底右角",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "推进",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色DAL球员在中圈logo偏左运球推进,号码不可读,无贴防"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员沿左路边线随推进移动,号码不可读"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员走在中路偏左,号码读似5(不在给定名单),深红球鞋醒目"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色HOU球员守于弧顶FT圈上方,号码不可读"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色HOU球员立于禁区左腰附近(深色发带),号码不可读"
+    },
+    {
+      "id": "out_6",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色HOU球员在禁区右侧与DAL内线贴身,号码不可读"
+    },
+    {
+      "id": "out_7",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色DAL内线(白色护具)站于禁区右侧卡位要球,号码不可读,疑为#21加福德或#2莱夫利之一,保守标out"
+    },
+    {
+      "id": "out_8",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员沉至右侧底角区域,号码不可读"
+    }
+  ],
+  "ball": {
+    "holder": "out_1(DAL持球推进者)",
+    "location": "backcourt",
+    "state": "live"
+  },
+  "features": {
+    "F2_qual": "none(推进阶段尚未形成出手)",
+    "F3_hint": "DAL持球者吸引HOU弧顶防守注意力;DAL内线(白色护具)已在禁区右侧卡住身位形成低位接球引力点,若接球将压缩HOU防线",
+    "F4_qual": "low-medium(第二节中段普通回合,但HOU刚靠罚球47-41拉开6分,DAL此攻有止损紧迫性)"
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_1(DAL持球者)", "out_7(DAL低位卡位内线)", "out_5(HOU禁区防守者)"],
+    "space_creator": "out_7在禁区右侧的深卡位为DAL持球人画出右上突破/喂球走廊",
+    "gravity_creator": "DAL低位内线要球姿态压制HOU弱侧收缩,持球者因此获得弧顶开阔起手空间",
+    "actual_action": "活球恢复:申京罚球得分后HOU 47-41,DAL底线发球,持球者运过半场尚无对抗;HOU五退防球员全部就位人盯人,DAL低位内线提前卡住禁区右侧要球,回合进入early offense组织阶段",
+    "alternatives": [
+      {"option": "defense_set", "probability": 0.6},
+      {"option": "transition", "probability": 0.25},
+      {"option": "zone_defense", "probability": 0.15}
+    ],
+    "why": "shot_clock 21且球刚过半场=进攻计时充裕的阵地推进;HOU全员已落回半场无回防追赶,排除fast_break;HOU对位一一贴靠形态为人盯人而非联防站位;HOU比分46→47与3816帧申京罚球叙事闭合",
+    "counterfactual": "若HOU此刻上前全场紧逼延误持球者,DAL推进将被迫横传消耗进攻时间;若DAL内线卡位再深半步,持球者可直接高吊喂球形成paint touch——HOU应对关键在out_5是否提前绕前"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

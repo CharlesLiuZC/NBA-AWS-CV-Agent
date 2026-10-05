@@ -1,0 +1,86 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004201.jpg",
+  "video_time_sec": 4201,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "1:35",
+    "shot_clock": 24,
+    "score": "HOU 54-48 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(推测, DAL刚得分后HOU后场发球)",
+  "formation": "特写镜头, 全队阵型不可读; 可见DAL #13马绍尔在篮架旁静态指挥落位",
+  "players": [
+    {
+      "id": "13",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣背印MAVERICKS 13(马绍尔), 白色护臂, 站于红色篮架旁, 左臂伸直指向一侧指挥队友落位(DAL刚得分46→48后的死球间歇)"
+    },
+    {
+      "id": "off_frame_1",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "近距特写, 场上其余球员均未入镜, 按纪律不编造身份"
+    },
+    {
+      "id": "off_frame_2",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "背景仅观众/工作人员, 无其他场上球员"
+    },
+    {
+      "id": "off_frame_3",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "死球间歇, 其余9名场上球员位置无法从本帧读出"
+    },
+    {
+      "id": "off_frame_4",
+      "team": "unknown",
+      "zone": "unknown",
+      "action": "unknown",
+      "pressure": "unknown",
+      "visible": false,
+      "desc": "同上, 补足players占位, 全部字段unknown"
+    }
+  ],
+  "ball": {
+    "location": "unknown",
+    "state": "unknown",
+    "desc": "特写镜头中球不可见; 推测处于发球前死球状态"
+  },
+  "features": {
+    "F2_qual": "high(特写): MAVERICKS 13背号与面容清晰, 无歧义",
+    "F3_hint": "比分46→48(DAL得分)且shot_clock=24复位; 马绍尔静态指向指挥, 提示死球后防守落位布置",
+    "F4_qual": "1080p近距特写, 篮架广告牌(NBA App)遮挡背景, 主体清晰"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["DAL #13马绍尔"],
+    "space_creator": "unknown(死球)",
+    "gravity_creator": "unknown(死球)",
+    "actual_action": "DAL得分后(46→48)死球间歇, 马绍尔站于篮架旁伸臂指向一侧, 组织队友退防落位/布置防守对位",
+    "alternatives": [
+      { "option": "dead_ball_reset", "probability": 0.7 },
+      { "option": "defense_set", "probability": 0.3 }
+    ],
+    "why": "比分变化(DAL+2)与shot_clock复位证实刚结束一个得分死球; 马绍尔作为老将后卫在死球期做静态指挥符合球队大脑角色",
+    "counterfactual": "若为活球攻防, 不会有球员停在篮架旁做静态长指向; 该帧确认了1:35时点的球权转换节点(HOU 54-48 DAL), 可作为解说叙事的节拍点"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.85
+}

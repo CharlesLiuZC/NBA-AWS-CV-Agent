@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004026.jpg",
+  "video_time_s": 4026,
+  "zone_convention": "screen_relative(区域按画面左/右归类,非进攻方视角)",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "2:49",
+    "shot_clock": 18,
+    "score": "HOU 52-44 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "过渡回合:HOU刚得3分(49→52),DAL发球推进(画面右侧为DAL前场),HOU已退防一对一落位;25号华盛顿居中指挥落位",
+  "players": [
+    {"id": "25", "team": "DAL", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true, "note": "华盛顿(25号可读)居中,伸臂指挥落位,是空中传球的可能接球点/下一组织点"},
+    {"id": "out_1", "team": "DAL", "zone": "top", "action": "推进", "pressure": "open", "visible": true, "note": "深色球员与25并行推进,号码不可辨"},
+    {"id": "13", "team": "DAL", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "note": "马绍尔(13号可读)拖后推进,与HOU 20号距离近"},
+    {"id": "out_2", "team": "DAL", "zone": "paint", "action": "无球跑动", "pressure": "tight", "visible": true, "note": "深色低位落位者被HOU球员贴住,号码似00,用户名单未含,未确证"},
+    {"id": "20", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "发带球员(20号+发带特征)高位回防,站位贴近拖后传球路线"},
+    {"id": "out_3", "team": "HOU", "zone": "top", "action": "退防", "pressure": "open", "visible": true, "note": "白色球员(红鞋)对位25号华盛顿"},
+    {"id": "out_4", "team": "HOU", "zone": "top", "action": "退防", "pressure": "open", "visible": true, "note": "白色球员(浅蓝鞋)中路回防落位"},
+    {"id": "out_5", "team": "HOU", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true, "note": "白色球员护框侧落位贴防out_2,号码似4/14,HOU名单未含,未确证"}
+  ],
+  "ball": {"state": "pass_in_air", "carrier": null, "zone": "top", "note": "球在空中(后场至前场横传),路线经过HOU 20号附近,存在被干扰/拦截风险"},
+  "features": {
+    "F2_qual": "本帧无出手;纯过渡画面,阵型可读但个体号码多数不可读(质量中)",
+    "F3_hint": "球权在DAL推进:25号华盛顿为弧顶接球组织点(持球后即成引力核心);HOU退防阵型完整,无明确引力失衡",
+    "F4_qual": "HOU刚命中3分(49→52)分差扩大至8,DAL进入需要回应的回合,属情绪节点后的首个进攻"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["25华盛顿(DAL指挥/接球点)", "out_2(DAL低位落位)", "20发带球员(HOU高位回防)"],
+    "space_creator": "暂无明确(球在空中,未成阵)",
+    "gravity_creator": "暂无明确(接球前的华盛顿25号为潜在引力点)",
+    "actual_action": "HOU命中3分后(49→52),DAL发球推进,球于空中横传经过HOU 20号(发带)附近,双方落位中,华盛顿(25)居中指挥",
+    "alternatives": [
+      {"option": "25号接球,DAL落入阵地半场进攻", "probability": 0.6},
+      {"option": "DAL early offense快速攻框", "probability": 0.25},
+      {"option": "横传被HOU 20号拦截/干扰", "probability": 0.15}
+    ],
+    "why": "shot clock 18充足,DAL无快攻人数优势;HOU退防已落位,强攻收益低;分差8分迫使DAL追求回合质量",
+    "counterfactual": "若横传被20号(发带)拦截,HOU将直接获得转换机会冲击DAL未落位的退防;若25号接球顺利,DAL将以他为核心打挡拆或落位阵地"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

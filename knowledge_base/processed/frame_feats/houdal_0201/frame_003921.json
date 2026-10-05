@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003921.jpg",
+  "video_time_s": 3921,
+  "zone_convention": "screen_relative(区域按画面左/右归类,非进攻方视角)",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "3:38",
+    "shot_clock": 12,
+    "score": "HOU 47-44 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU半场阵地(白):中路突破+多点拉开(申京28肘区/右翼/右底角接应);DAL(深):双人收缩护框+外线一对一跟防",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "paint", "action": "持球单打", "pressure": "double", "visible": true, "note": "白色持球人突入油漆区准备终结,号码不可读(背身+运动模糊),蓝色球鞋"},
+    {"id": "28", "team": "HOU", "zone": "elbow_high", "action": "卡位", "pressure": "open", "visible": true, "note": "申京(28号背身可读)站罚球线肘区观察突破路线,准备接应/冲抢"},
+    {"id": "21", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true, "note": "加福德(21)站禁区左侧收缩协防护框,同时贴住28"},
+    {"id": "out_2", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true, "note": "深色护框者紧贴突破者举臂干扰,号码不可读"},
+    {"id": "out_3", "team": "DAL", "zone": "elbow_high", "action": "退防", "pressure": "open", "visible": true, "note": "深色球员在篮架后高位回位观察,号码不可读"},
+    {"id": "out_4", "team": "DAL", "zone": "right_wing", "action": "协同防守", "pressure": "open", "visible": true, "note": "深色球员站右翼45度看守接应点"},
+    {"id": "out_5", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色球员右翼接应站位(红鞋),号码似13但HOU名单无13,未确证"},
+    {"id": "out_6", "team": "HOU", "zone": "right_corner", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色高个球员右底角/边线附近站位,号码不可读"}
+  ],
+  "ball": {"state": "held", "carrier": "out_1", "zone": "paint", "note": "持球人收球进油漆区,即将终结或分球"},
+  "features": {
+    "F2_qual": "即将油漆区终结:受双人收缩干扰,预计出手难度中高;号码半数不可读但动作与阵型清晰",
+    "F3_hint": "突破者强引力:DAL两人收进油漆区,右翼/右底角接应点处于被放空状态,申京(28)肘区牵制加福德",
+    "F4_qual": "Q2中段,分差5,罚球窗口后的常规阵地回合,非关键时刻"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1(HOU持球突破者)", "out_2(DAL贴身护框)", "21加福德(DAL收缩)"],
+    "space_creator": "out_5/out_6(右翼与右底角拉开)+28申京(肘区高位牵制)",
+    "gravity_creator": "out_1(持球突入油漆区吸引双人收缩)",
+    "actual_action": "罚球窗口后HOU阵地进攻:持球人中路突破进油漆区,DAL加福德与另一护框者双人收缩,申京(28)肘区观察,右翼右角留有传球出口",
+    "alternatives": [
+      {"option": "突破分球右翼/右底角三分(放空点)", "probability": 0.45},
+      {"option": "对抗中直接抛投/上篮终结", "probability": 0.35},
+      {"option": "收球过深被迫仓促传球或失误", "probability": 0.2}
+    ],
+    "why": "shot clock 12尚有决策时间;双人收缩证明突破引力成立,弱侧底角是空位来源;申京肘区可作二次中转点",
+    "counterfactual": "若加福德不收缩而改单防,持球人一对一攻框概率大增;若右翼接应点被贴死,包夹将直接推高失误风险"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004096.jpg",
+  "video_time_sec": 4096,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "2:28",
+    "shot_clock": 17,
+    "score": "HOU 52-46 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU半场阵地进攻4out1in: 持球人右翼45度, 史密斯(#10)禁区深位卡位, 阿门(#1)罚球线上提, 发带球员(#20)左翼牵制, 全队空间拉开",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "白色球衣持球人, 右翼三分线外面对贴身防守压低重心; 背号似'25/35'但与双方名单均不匹配, 辨识不清, 按纪律记out_1不编造为具体球员"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "深色球衣防守人, 弯腰贴防右翼持球人, 背号不可读"
+    },
+    {
+      "id": "10",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "白色#10(史密斯), 禁区内背身与防守人激烈卡位要深位"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "对位#10的深色内线, 背号不可读"
+    },
+    {
+      "id": "1",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#1(阿门), 罚球线区域向上提, 处于接应位置"
+    },
+    {
+      "id": "20",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#20发带球员, 左翼底角区域站位牵制, 防守人未贴"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "弧顶上方深色球员回位落防, 背号不可读"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "desc": "左侧低位深色球员协防站位, 背号不可读"
+    }
+  ],
+  "ball": {
+    "location": "right_wing",
+    "state": "live",
+    "desc": "在out_1白色持球人手中, 右翼三分线外, 17秒进攻时间充裕"
+  },
+  "features": {
+    "F2_qual": "medium: 近景号码#20/#10/#1可读, 持球人out_1与多数深色方背号不可读",
+    "F3_hint": "持球人右翼单挑站位 + 内线深位激烈卡位 + 弧顶阿门上提接应, 提示isolation起手或低位feed前置; shot_clock 17属回合早期",
+    "F4_qual": "1080p全场远景, 光线均匀, 底部比分条遮挡边线区域, 球员轻微运动模糊"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1(白色持球人)", "HOU #10史密斯", "HOU #1阿门"],
+    "space_creator": "HOU #10史密斯(禁区深位卡位牵制护筐者, 防止收缩)",
+    "gravity_creator": "out_1(右翼持球人, 贴身单防下的持球突破威胁)",
+    "actual_action": "右翼持球人面对单防持球对位, 史密斯禁区卡位要球, 阿门弧顶上提, 全队处于'单打或喂内线'的抉择点",
+    "alternatives": [
+      { "option": "isolation", "probability": 0.5 },
+      { "option": "pick_and_roll", "probability": 0.3 },
+      { "option": "post_feed", "probability": 0.2 }
+    ],
+    "why": "阵型4out1in且内线激烈卡位, 持球人获得清晰单挑空间; 本批后续帧(4166)显示HOU 52→54且shot_clock重置, 说明该回合进攻大概率执行成功",
+    "counterfactual": "若深色方此时对持球人包夹, 弱侧#20与上提的#1将形成4打3空位机会; 若单防被过, 收缩护筐的out_3将被迫放掉史密斯"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

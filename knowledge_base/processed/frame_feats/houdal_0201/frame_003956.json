@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003956.jpg",
+  "video_time_s": 3956,
+  "zone_convention": "screen_relative(区域按画面左/右归类,非进攻方视角)",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "3:21",
+    "shot_clock": 23,
+    "score": "HOU 49-44 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU快攻(白):中路持球推进+右翼快下+多人跟进;DAL(深):退防中未落位,13号马绍尔拖后",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "top", "action": "推进", "pressure": "open", "visible": true, "note": "白色持球人低运球向右(前场)推进,号码不可读(运动模糊)"},
+    {"id": "out_2", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "tight", "visible": true, "note": "白色快下者冲右翼,与深色退防者并行"},
+    {"id": "out_3", "team": "HOU", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色中路跟进者,落后持球人数步"},
+    {"id": "out_4", "team": "HOU", "zone": "left_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "近侧(画面下方)白色快下球员,区域归类低置信"},
+    {"id": "13", "team": "DAL", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "note": "马绍尔(13号背身可读)拖后回防,尚在后场"},
+    {"id": "out_5", "team": "DAL", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true, "note": "深色退防者贴住HOU右翼快下者"},
+    {"id": "out_6", "team": "DAL", "zone": "paint", "action": "退防", "pressure": "open", "visible": true, "note": "深色球员已先退至右篮护框位置"},
+    {"id": "out_7", "team": "HOU", "zone": "top", "action": "无球跑动", "pressure": "open", "visible": true, "note": "远侧白色球员跟进/回位,号码不可读"}
+  ],
+  "ball": {"state": "dribble", "carrier": "out_1", "zone": "top", "note": "低运球推进,球在持球人前方弹地,画面运动模糊"},
+  "features": {
+    "F2_qual": "本帧无出手;运动模糊明显,战术形态可辨但个体号码可读性差(质量中)",
+    "F3_hint": "持球推进者吸引退防收缩,右翼快下者牵制一名防守;深色护框者已回位,局部约2打2/3打3",
+    "F4_qual": "Q2中段,HOU领先5;shot clock重置23为全新回合,疑似DAL失误/被断后的转换回合,节奏价值高但非关键时刻"
+  },
+  "teacher": {
+    "event": "fast_break",
+    "key_players": ["out_1(HOU推进者)", "out_2(HOU右翼快下者)", "out_6(DAL先退护框者)"],
+    "space_creator": "out_2/out_3(右翼与中路拉开推进走廊)",
+    "gravity_creator": "out_1(持球推进迫使退防收缩护框)",
+    "actual_action": "HOU于47→49得分后(推断该球为3921帧突破打进)再获球权(疑似抢断/对方失误),持球人中路推进快攻,右翼快下者与防守并行,深色13号马绍尔拖后回防",
+    "alternatives": [
+      {"option": "分球右翼快下者直接攻框(上篮/扣篮)", "probability": 0.45},
+      {"option": "持球人自己推进攻框", "probability": 0.35},
+      {"option": "DAL退防落位,转入阵地进攻", "probability": 0.2}
+    ],
+    "why": "防守未落位时快攻收益最高;shot clock 23与比分变动(47→49)印证为转换回合;右翼已形成对位奔跑的接应点",
+    "counterfactual": "若马绍尔等退防者提前落位护框,快攻收益消失,HOU应提前减速转入阵地调度;若右翼快下者被完全锁死,中路推进将面对收缩护框"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

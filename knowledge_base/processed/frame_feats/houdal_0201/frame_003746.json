@@ -1,0 +1,104 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003746.jpg",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "4:15",
+    "shot_clock": "7",
+    "score": "HOU 46-41 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU(死球窗口,球在HOU白队内线球员手中,即将罚球/重新发球)",
+  "formation": "篮下低位集群卡位:HOU 3-4人+DAL 2-3人挤在油漆区,HOU #10立于右肘区张开手臂,1名DAL球员正退向后场,双方处于死球重置状态",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色HOU球员篮下双手持球,手臂有纹身,号码不可读;结合3781/3816帧连贯性疑为即将主罚的申京,本帧保守标out"
+    },
+    {
+      "id": "#28申京",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色28号背对镜头站于篮下人群中,身边有DAL防守者贴靠"
+    },
+    {
+      "id": "#13马绍尔",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色13号站于篮下持球者身后,深色独行侠球衣"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "unknown",
+      "visible": true,
+      "note": "深色00号站于篮下偏右,号码00不在给定名单"
+    },
+    {
+      "id": "#10史密斯",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色10号立于罚球线右肘附近,双臂张开占位"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色球员立于罚球线左侧偏内,面向镜头,号码不可读"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球员沿右侧走向后场,号码读似3(或为32弗拉格之遮挡);号码3不在给定名单,保守标out"
+    }
+  ],
+  "ball": {
+    "holder": "out_1(HOU白色球员)",
+    "location": "paint",
+    "state": "dead_ball"
+  },
+  "features": {
+    "F2_qual": "none(死球无出手)",
+    "F3_hint": "油漆区7-8人高密度聚集,篮下引力值最高;HOU #10右肘拉开为罚球后卡位预留空间",
+    "F4_qual": "low(第二节中段死球窗口;但申京本场1-9的犯规/罚球背景有中等叙事价值)"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1(HOU持球内线,疑申京)", "#28申京", "#13马绍尔"],
+    "space_creator": "HOU #10史密斯于右肘张开双臂占位,为罚球卡位争夺划清空间",
+    "gravity_creator": "篮下持球HOU内线吸引DAL两名球员贴身,油漆区引力峰值",
+    "actual_action": "死球窗口:球已交HOU白队内线球员手中,DAL球员陆续退向后场,HOU球员在油漆区抢占有利罚球卡位,裁判于底角与弧顶监视,等待罚球执行",
+    "alternatives": [
+      {"option": "dead_ball_reset", "probability": 0.75},
+      {"option": "offensive_rebound", "probability": 0.1},
+      {"option": "defense_set", "probability": 0.15}
+    ],
+    "why": "比分条时钟停在4:15且前一帧上下文为死球罚球窗口;篮下球员无跑动姿态而呈静止卡位;持球者立于限制区内无人施压,符合罚球前/死球递球状态;shot_clock显示7为死球残留值",
+    "counterfactual": "若此时为活球,持球内线在包夹中应立即外传右肘空位的#10史密斯重排进攻;若为HOU罚球,篮下DAL卡位者将在球离手瞬间向限制区冲抢篮板"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.68
+}

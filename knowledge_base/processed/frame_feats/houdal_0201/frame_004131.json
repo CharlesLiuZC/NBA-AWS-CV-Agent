@@ -1,0 +1,114 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_004131.jpg",
+  "video_time_sec": 4131,
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "2:10",
+    "shot_clock": 9,
+    "score": "HOU 52-46 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU半场进攻 late-clock: 持球人右翼启动突破杀向底线, 伊森(#17)左翼伸手指挥要球, 阿门(#1)左侧肘区, 发带球员(#20)弧顶回位, 深色方全员退防落位",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "right_wing",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "白色球衣持球人, 右翼向底线方向运球突破中, 背号不可读(与4096帧持球人疑似同一人)"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "desc": "深色球衣防守人, 沿右翼贴防追防持球突破"
+    },
+    {
+      "id": "17",
+      "team": "HOU",
+      "zone": "left_wing",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#17(伊森), 左翼伸臂指向/指挥, 处于空位牵制位"
+    },
+    {
+      "id": "1",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#1(阿门), 左侧罚球线延长线区域移动接应"
+    },
+    {
+      "id": "20",
+      "team": "HOU",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "desc": "白色#20发带球员, 弧顶偏右回位, 背向镜头"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色高个球员左侧禁区附近落位护筐, 背号不可读"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "elbow_high",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "desc": "深色球衣球员罚球线附近, 背号似'00'与名单不匹配(或为#10威廉姆斯, 辨识不清)"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "top",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "desc": "右侧弧顶上方深色球员回防落位, 背号不可读"
+    }
+  ],
+  "ball": {
+    "location": "right_wing",
+    "state": "live_dribble",
+    "desc": "在out_1持球人手中运球突破, 逼近右底线方向, shot_clock仅剩9秒"
+  },
+  "features": {
+    "F2_qual": "medium: #17/#1/#20可读, 持球人与深色方多数背号不可读",
+    "F3_hint": "shot_clock 9 + 持球人右翼启动强突, 典型late-clock单打决胜; 跨帧证据: 下一采样帧(4166)HOU 52→54, 突破大概率转化为得分",
+    "F4_qual": "1080p全场远景, 光线均匀, 底部比分条遮挡边线, 轻微运动模糊"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1(白色持球突破人)", "out_2(贴防者)", "HOU #17伊森"],
+    "space_creator": "HOU #17伊森(左翼空位牵制, 冻结弱侧协防)",
+    "gravity_creator": "out_1(持球突破人, 收缩防线的全部引力来源)",
+    "actual_action": "shot_clock 9秒, 右翼持球人压低重心向底线强行突破, 对位人贴身跟防, 左翼伊森伸手指挥示意接应",
+    "alternatives": [
+      { "option": "isolation_drive", "probability": 0.55 },
+      { "option": "pick_and_roll", "probability": 0.25 },
+      { "option": "kickout_three", "probability": 0.2 }
+    ],
+    "why": "进攻时间压缩到9秒, 阵地战术窗口关闭, 持球单打突破成为首选; 比分流水(52→54发生在本帧与4166之间)与该突破时间线吻合",
+    "counterfactual": "若底线协防提前收缩, 持球人需分球给左翼空位的伊森或弧顶#20; 若突破受阻, 9秒内大概率仓促出手, 实际结果是HOU得分, 说明协防未到位"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_003991.jpg",
+  "video_time_s": 3991,
+  "zone_convention": "screen_relative(区域按画面左/右归类,非进攻方视角)",
+  "game": {
+    "quarter": "Q2",
+    "game_clock": "3:03",
+    "shot_clock": 4.7,
+    "score": "HOU 49-44 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "HOU阵地晚节拍(shot clock 4.7):持球人中路突破+弱侧拉开(左底角20号发带/右翼/右上);DAL:一对一贴球+双人收缩护框",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "top", "action": "持球单打", "pressure": "tight", "visible": true, "note": "白色持球人(蓝鞋)突破迫近油漆区前沿,时钟压迫必须立即处理;疑与frame_003956快攻推进者为同一球员(同回合延续,未确证)"},
+    {"id": "20", "team": "HOU", "zone": "left_corner", "action": "无球跑动", "pressure": "open", "visible": true, "note": "发带球员(20号+发带双特征吻合)左底角站位接应,处于放空位"},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_high", "action": "协同防守", "pressure": "open", "visible": true, "note": "深色球员正面对位持球人,号码似0/00,用户名单无此号,未确证"},
+    {"id": "out_3", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true, "note": "深色护框者低位举臂收缩"},
+    {"id": "out_4", "team": "DAL", "zone": "elbow_low", "action": "协同防守", "pressure": "open", "visible": true, "note": "深色球员近侧禁区前沿协防站位"},
+    {"id": "out_5", "team": "DAL", "zone": "top", "action": "协同防守", "pressure": "open", "visible": true, "note": "深色高位球员弧顶防守,号码不可辨"},
+    {"id": "out_6", "team": "HOU", "zone": "right_wing", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色接应点右翼站位(红鞋)"},
+    {"id": "out_7", "team": "HOU", "zone": "right_corner", "action": "无球跑动", "pressure": "open", "visible": true, "note": "白色球员右上远端站位"}
+  ],
+  "ball": {"state": "held", "carrier": "out_1", "zone": "top", "note": "收球突破中,shot clock 4.7(红色)强制出手临近"},
+  "features": {
+    "F2_qual": "shot clock 4.7强制出手临近:突破抛投/急停类出手,受双人收缩干扰,难度中高",
+    "F3_hint": "持球人强引力:罚球线对位者与低位护框者双人收缩,左底角20号(发带)与右翼接应点均被放空",
+    "F4_qual": "分差5,Q2中段;进攻时限压迫回合(节拍紧迫但非比赛最后时刻)"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1(HOU持球突破者)", "out_3(DAL低位护框)", "20发带球员(HOU左底角空位)"],
+    "space_creator": "20发带球员(左底角)+out_6(右翼)拉开",
+    "gravity_creator": "out_1(中路强突吸引双人收缩)",
+    "actual_action": "快攻(frame_003956)未直接终结,同回合拖入阵地至shot clock 4.7,持球人中路强突,DAL罚球线与低位双人收缩,弱侧左底角20号(发带)处于空位",
+    "alternatives": [
+      {"option": "持球人自己抛投/急停强行终结", "probability": 0.5},
+      {"option": "分球左底角20号或右翼三分", "probability": 0.3},
+      {"option": "超时/仓促出手打铁或失误", "probability": 0.2}
+    ],
+    "why": "shot clock压迫下持球人倾向自己终结;但双人收缩后底角空位是质量更高的出手选择;分差5分该回合价值高",
+    "counterfactual": "若shot clock多5秒,HOU大概率重新组织而非强行终结;若DAL低位不收缩,持球人直接攻框概率显著上升"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}
