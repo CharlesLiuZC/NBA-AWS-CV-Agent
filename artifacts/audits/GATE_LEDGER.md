@@ -30,16 +30,18 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 
 全部 = **目标未运行**。V2 候选门数值（reproj ≤8px/edge ≤15px/foot ≤0.60m）为待确认提案，非官方标准。V4/V7/V8 见证由审计线在对应 Gate 跑测时执行；**测试后调参只能产生新版本，不得追认**。
 
-## 4. 红线扫描最新结果
+## 4. 红线扫描最新结果（2026-10-06 04:4x Round 5，working tree 含攒批）
 
-| 项 | 最新状态 | 日期 |
-|---|---|---|
-| 主链 no-bypass（make_demo/overlay import world_model） | 旁路仍在（T2 未落地，已知名） | 10-06 |
-| calibrated_probability 显示/非null | 未发现 | 10-06 |
-| 官方指标冒名（proxy 命名） | 未发现新违例（graph_builder gravity_proxy 已分名） | 10-06 |
-| 密钥入库 | 0（pre-commit 守卫在岗）；**用户侧 OSS/AutoDL 轮换未确认** | 10-06 |
-| future/hidden 泄漏 | builder ±2s 挂事件已知硬伤（配套②§4.2），修复归 T2 | 10-06 |
+| 项 | 最新状态 | 判定 | 证据 |
+|---|---|---|---|
+| **teacher.py xfg_est 契约** | SCHEMA_DESC L83 `xfg_est: 0.0-1.0或null` 邀请 Teacher 填未校准概率；配套③§6.3 裁定 not_for_display | **🔴 FAIL（契约层）→已上浮，修复权=world_model/知识库线（攒批在途，审计不代改）** | 本轮 grep+精读 L1-30/75-95 |
+| calibrated_probability | 全库（py）零出现 | ✅ PASS（字段未实现，无违规赋值） | grep world_model/cv/agent/tools/tests |
+| 官方指标冒名 | 无裸官方名赋值；`player_agent.py:120` gravity/xfg 输出诚实 N/A；`value.py` 内部键名 `gravity`/`mate_gravity` 装 proxy 值（头部注明 provenance） | 🟡 命名卫生建议（改 `_proxy` 后缀），非违例 | grep+精读 |
+| 主链 no-bypass | make_demo/overlay/commentator 均无 `import world_model` | NOT_RUN（T2 前预期，旁路已知，等卡5交付后验收负例） | grep 三文件 |
+| future/hidden 泄漏 | `state_builder.py:85` `abs(e["t"][0]-t)<=2.0` 确认仍在（攒批未触及 state_builder） | 已知硬伤在案，归 T2 修复 | grep+git diff --stat（仅 player_agent/schema 改动） |
+| 密钥入库 | 0（pre-commit 守卫在岗）；**用户侧 OSS/AutoDL 轮换仍未确认** | ⏳ 每轮复查 | 10-06 无新增 |
 
 ## 5. 独立复核日志（只记亲手跑过的）
 
 - 2026-10-06 03:2x：t0_manifest --verify 全项 MATCH；pytest tests/test_t0_manifest.py 5/5、tests/test_world_model.py 12/12（Python312）。命令与输出见 conv-20261004-0415-审计 Round 4。
+- 2026-10-06 04:4x（Round 5）：话语纪律扫描 v1 全量四项（命令与命中见同日志 Round 5）；产出 🔴 teacher.py xfg_est 契约发现 + 🟡 value.py 命名建议；确认 ±2s 泄漏未修。

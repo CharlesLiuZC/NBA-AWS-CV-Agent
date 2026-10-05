@@ -1113,3 +1113,19 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§41 冠军产品架构令强化——两配套审计入库+强制定位流程（2026-10-06 02:5x，conv-20261004-0435 主Agent 执行）**：用户令「把这几个文件推送到Github，以附件中的冠军产品架构与决赛方案为最高优先级，通知所有Agent和对话必须先读这个，详细分析和找到自己模块后再进行开发」。入库两份配套（方案 §4/§17 的事实底座，worktree dac6 产出）：①`docs/specs/2026-10-06-仓库架构现状审计.md`(SHA16=12ae509c,25KB——存在/接入/Gate 三层矩阵+主链旁路实证(make_demo 不 import world_model)+schema/时间/单位硬伤清单+P0-P2 优先级) ②`docs/specs/2026-10-06-赛事事实与官方指标核验.md`(SHA16=465e621d,27KB——赛事时间窗/AWS 三硬要求(private 仓库/CDK/CloudFront/Agent 服务)/xFG-Gravity-Leverage 官方定义与边界/未验证清单)。方案主文件 SHA 与已推版一致(fbc7545)未变。AGENTS.md 广播令强化为**强制工作流:先通读→详细分析→§4 能力矩阵定位现状缺口+§11.2 认领 A/B/C 角色+§14 T0-T11 认领任务卡 Owner/验收+§14.2 依赖图确认上下游→之后再开发;未定位先写码=违令返工**;MAST.md 指针同步强化。注:worktree 版 2026-10-05-黄金回合纵向切片.md 与主仓仅换行符差异,内容一致,未重推。
 **§36 过夜收官补笔（10-06 02:5x）**：sample 线 **10420/10420 零失败**入库 `frame_feats/houdal_0201_sample/`；交锋线 12-07 全场 247 + 01-04 浓缩 73 入库；**11-04 场 zzBe=纯音频无视频流**（YT 收割缺陷，视频重采 backlog）。framefeat 总库 11,038 帧；真实 flagged（Teacher 复核队列）：sample 311 / 0101:0 / 12-07:41，清单在各目录 `_qa_flagged.json`。质量报告器词表已扩 bench/sideline。下一轮：flagged 复核臂 → v5 混合训练（等 4090 开机令）。
+
+**§42 副Agent 派发令+T0 第一套产物跑通（2026-10-06 03:5x，主Agent，conv-20261004-0435）**：用户令主Agent 向副 Agent 发布定向指令+交付 T0 并跑通。①**agent/DISPATCH.md 六角色卡**(标注/知识库/4090/H800/world_model/AWS——每卡含新方案重定位+P0 交付+验收+纪律+状态回写行;AGENTS.md 已加指针=所有会话开工第一动作领卡);标注 Agent 重定位要点=**T1 黄金回合 9 时点纯人工小金标优先(禁模型预填)+正反例成对+unknown 诚实不猜+O/D/S/F 四类话语标注**,b1/b2 审阅降级支撑项。②**T0 Input Manifest 第一套产物**:tools/t0_manifest.py(生成+校验双模式)/主素材 run_manifest.json v1(source sha=4e805b04…c00e+ffprobe HEVC1080p 293588帧+四产物哈希链+packet present:false G5=NOT_RUN+exam_side=unknown 待抽签)/tests 5/5;**verify 自证全项 MATCH**(首跑抓出相对路径套娃 bug 并修复——"重跑可定位同一输入"验收达成)。改动攒批待批:tools/t0_manifest.py+tests/test_t0_manifest.py+agent/DISPATCH.md+AGENTS.md。
+
+## 33. 冠军架构重锚定 + court 线自主循环提示词（2026-10-06，用户令）
+
+**锚定结论**：本会话=court 几何线（B 角色）。已完成=标注生产线闭环/court_v2 producer/求解管线/评测纪律；缺口=V2 三指标分报、valid_H 区间产品化、接入唯一 builder、候选 episode 实弹。
+
+**下一轮 P0**：court 线升级为"V2 可验收几何证据层"——`agent/COURT_LOOP_PROMPT.md` 已落盘（commit 见上），含 6 项可执行验收命令（模型水位/V2 三指标/valid_H 覆盖/唯一入口 grep/几何撤回测试/硬不变量）、断点栈 BP1-5、降级路线、终止条件。下一动作=BP-1（court_h_eval.py）。
+
+## 32. 标注线锚定冠军架构+自主循环上线（2026-10-06 凌晨，conv-20261005-0040）
+- 通读冠军架构主文+审计文档并 git 核实基线后进展；锚定文档 `docs/specs/2026-10-06-标注线锚定冠军架构与自主循环.md`：已完成(存在/接入/Gate 分层)/下一轮重点=T1→T2→T3 P0 链（标注线是 B 线 blocker）/标注缺口 7 卡 A-1..A-7。
+- 任务栈 `agent/ANNOTATION_STACK.md` 上线（todo→claimed→done|blocked + FINAL_ACCEPTANCE 区块）。
+- 自主循环 automation-98be3f38-70fa-4c45-8850-cdb122412413（*/30 分钟）已建：领卡→Subagent 执行(≤3/波)→按卡验收→FINAL_ACCEPTANCE 全绿停机；红线=删除禁令/小金标禁模型预填/gold 角色分离/unknown 不猜。
+- 给用户：A-2(9时点小金标)/A-3(V2 held-out)/A-5(陌生片确认) 的人工裁决字段需要段老师/用户回填，循环只备料+校验。
+
+**§43 🔴审计发现：teacher.py xfg_est 契约邀请未校准概率进显示路径（2026-10-06 04:4x，审计线 Round 5）**：话语纪律扫描（SelfPrompt §4 #3）命中——`world_model/teacher.py` SCHEMA_DESC L83 `alternatives[{action, xfg_est: 0.0-1.0或null, ...}]`：Teacher 契约邀请 LLM 填 0-1 的 xFG 估计数。违反：配套③§6.3 明文「xfg_est=not_for_display，不得进入在线输入/PolicyResult/画面」+ 架构令 §2.1（F类官方事实需 packet；未校准概率不上屏）；且 SYSTEM 规则②要求数字来自时间轴（压力/引力/持球）而 xfg_est 无法推导——模型要么 null 要么编造。**修复建议（一行）**：官方 packet 前钉死 `xfg_est: null`（或改名 shot_difficulty_estimate 且显示层禁入）。修复权=world_model/知识库线（攒批在途，审计不代改）。同轮：calibrated_probability 全库零出现✅；player_agent L120 gravity/xfg 诚实 N/A✅；value.py 内部 `gravity` 键装 proxy 值🟡建议加 `_proxy` 后缀；state_builder.py:85 ±2s 未来泄漏确认仍在（归 T2）；主链 no-bypass 旁路仍在（T2 前预期）。台账已更新 `artifacts/audits/GATE_LEDGER.md` §4。
