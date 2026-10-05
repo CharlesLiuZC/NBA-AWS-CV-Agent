@@ -82,3 +82,11 @@
 2. `rm`/`rmtree`/清理脚本一律先出**清单**（路径+体积+判断依据）报用户，用户确认后才可执行；口头默认、自行推断"是垃圾/可重下"均无效。
 3. 管线代码中的自动清理逻辑（如"上云后删本地"）属例外，仅当：本次运行自己刚产生的临时件 + 已成功上传 OSS 且校验通过；失败件一律保留或移入隔离目录，不得删除。用户可随时叫停该例外。
 4. 磁盘紧张时上报用户等决策，不得自行"腾空间"。
+
+## 七、AutoDL/H800 训练实操纪律（2026-10-05 court_v2 战役沉淀）
+
+1. **关机**：容器内只有 `/usr/bin/shutdown`（`/sbin/shutdown` 不存在且 nohup 静默失败）；执行后 SSH banner 立失=已下电，TCP 端口残留= NAT 层假象；控制台状态为最终权威。
+2. **Windows→Linux 传包**：Git Bash tar 会把 symlink 打成死链——tarfile 必须 `dereference=True` 或先 copytree(symlinks=False) 物化；数据集 yaml 内嵌绝对路径，一律在目标机生成或发车脚本 sed 兜底。
+3. **Google Drive 大文件**：机房 IP（含学术加速/自建代理）一律 SSLEOF——家宽本地 gdown → tar 单文件流式上传；85 分钟长流会压垮 sshd（需控制台恢复），中断后用"服务器清单×本地 tar 差集"分片补传。
+4. **训练排队**：租用 GPU 一律 screen 链式脚本（run1→run2→完成 flag），验收/GT 组装放本地 CPU 与训练并行；ultralytics 微调默认 `optimizer=auto`（手调 lr0≥1e-3 实测训崩）。
+5. **数据飞轮**：评测集跨轮必须锁定（GOLD/gold.json 沿用键+泄漏校验）；人工多边形先 approxPolyDP 归 4 角+8 置换对齐角序再入 GT/比对。
