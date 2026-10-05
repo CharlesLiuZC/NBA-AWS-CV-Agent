@@ -1,0 +1,69 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005671",
+  "video": "videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "7:10",
+    "shot_clock": "24",
+    "score": "HOU 73-64 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "possession_confidence": "low(24秒回满+无球入画,按下一帧5706的DAL持球反推,也可能为HOU刚得分后发球)",
+  "formation": "transition_特写跟拍(两军交叉慢跑,无完整阵型入画)",
+  "players": [
+    {
+      "id": "HOU_7",
+      "team": "HOU",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色H-Town城市版球衣,面容/身形特征明确认定为杜兰特,跟在DAL深色球员身后匀速慢跑,无对抗姿态"
+    },
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "top",
+      "action": "无球跑动",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色MAVS球衣,左臂白色长护具,跑在杜兰特前方,号码不可读,不认定具体球员"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "backcourt",
+      "action": "退防",
+      "pressure": "unknown",
+      "visible": true,
+      "note": "画面左下角深色球衣局部入画(仅躯干,疑似号码含5),不可辨认"
+    }
+  ],
+  "players_note": "篮后特写跟拍机位,场上其余约7名球员未入画;players 仅列可见3人,不编造补足5人",
+  "ball": {
+    "visible": false,
+    "note": "球未入画;进攻时钟回满24,推测处于死球/发球后的重新推进阶段"
+  },
+  "features": {
+    "F2_qual": "N/A — 本帧无任何投篮/终结画面,纯推进跟拍",
+    "F3_hint": "杜兰特无球慢跑(引力未激活);比分73-64,火箭在本节已将65扩大到73,DAL 64",
+    "F4_qual": "low-medium — Q3 7:10,分差9分,非关键时刻"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["HOU_7", "out_1"],
+    "space_creator": "out_1 前插跑动(推测其前跑为接球/拉开纵深,具体战术不可读)",
+    "gravity_creator": "HOU_7 杜兰特(无球状态仍具常驻引力,但本帧无对位画面,属背景引力)",
+    "actual_action": "镜头跟拍两军交叉跑位:DAL深色护臂球员在前无球跑动,杜兰特在其身后匀速慢跑;比赛时钟7:10走表、进攻时钟24满、球未入画,推测为刚有得分/死球后的重新推进",
+    "alternatives": [
+      {"option": "dead_ball_reset", "probability": 0.2},
+      {"option": "defense_set", "probability": 0.15}
+    ],
+    "why": "进攻时钟回满24+双方匀速慢跑非冲刺+球不在画面,符合一方刚得分、另一方发球推进的节奏;特写机位通常跟随过半场持球人或刚完成得分的球员",
+    "counterfactual": "若此时是火箭整体退防,杜兰特应加速回位而非匀速;若是火箭快攻,杜兰特应前场落位而非殿后——故更接近死球后的常规推进,下一次传接球选择将决定本次进攻走阵地还是early offense"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.62
+}

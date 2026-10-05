@@ -1,0 +1,103 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005811",
+  "video": "videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "6:27",
+    "shot_clock": "24",
+    "score": "HOU 76-64 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "possession_confidence": "high(白队球员罚球线持球,死球罚球列阵)",
+  "formation": "free_throw_lineup(罚球列阵,双方沿禁区两侧卡位)",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "note": "罚球执行者,持球于罚球线;白色球衣号码可见'8'(或'28'的2被遮挡),给定名单无8号,疑为28申京,标记out待复核"
+    },
+    {
+      "id": "DAL_32",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣背部32号清晰可读(背名分辨率低,按名单认定为弗拉格),右侧罚球区卡篮板位"
+    },
+    {
+      "id": "DAL_25",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣右侧远端,号码25可读(与5776帧WASHINGTON一致),卡篮板位"
+    },
+    {
+      "id": "out_2",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣在32号身旁卡位,号码不可读,体型/站位疑似1阿门,待复核"
+    },
+    {
+      "id": "out_3",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色高个球员双手扶膝于罚球圈左侧,疑似12亚当斯/30卡佩拉,号码不可读"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员(头部似有发带)右肘区扶膝站位,疑似12亚当斯,号码不可读"
+    },
+    {
+      "id": "out_5",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣左侧禁区卡位,号码不可读,疑似21加福德/2莱夫利,不认定"
+    }
+  ],
+  "ball": {
+    "visible": true,
+    "note": "在罚球者out_1双手中,罚球线准备出手"
+  },
+  "features": {
+    "F2_qual": "low — 罚球无防守干扰,难度最低的出手类型;罚球次数不可读(1或2罚未知)",
+    "F3_hint": "禁区两侧卡位密集;弗拉格与华盛顿占据右侧卡位群,白队高个(疑似申京/亚当斯)保持进攻篮板威胁;比分仍76-64,本罚球为前回合上篮(5776)的犯规结果",
+    "F4_qual": "low-medium — Q3 6:27分差12,罚球结果将把分差推向14或11,影响节奏但不构成关键球"
+  },
+  "teacher": {
+    "event": "dead_ball_reset",
+    "key_players": ["out_1"],
+    "space_creator": "N/A(死球,无空间创造;真正的争夺点是禁区卡位群的篮板落点)",
+    "gravity_creator": "out_1 罚球引力不适用;DAL_32/DAL_25 的卡位决定防守篮板归属",
+    "actual_action": "火箭罚球准备:罚球者持球于罚球线,双方沿禁区两侧列阵卡位,裁判就位;进攻时钟回24,比分76-64未变,判定为上一上篮回合造成犯规后的罚球",
+    "alternatives": [
+      {"option": "offensive_rebound", "probability": 0.1}
+    ],
+    "why": "罚球线持球+禁区列阵+24秒回满+比分与6:35帧一致(76-64),符合上篮未中/加罚尚未计分的投篮犯规罚球死球重置",
+    "counterfactual": "若罚球命中,火箭领先扩大(至78-64或更多),独行侠或被迫提前调整防守策略;若两罚不中,独行侠卡位群(弗拉格/华盛顿)抢下篮板可直接发动一传快攻,是缩分差的最佳窗口"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.72
+}

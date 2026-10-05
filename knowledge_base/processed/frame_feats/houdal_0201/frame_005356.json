@@ -1,0 +1,47 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005356.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "9:00",
+    "shot_clock": "10",
+    "score": "HOU 65-57 DAL",
+    "source": "vlm_read",
+    "note": "ESPN记分牌清晰: DAL 57 / HOU 65 / 3RD 9:00 / 10秒; 底部战绩条 19-29(11th IN WEST) / 29-17(4th IN WEST), SATURDAY PRIMETIME"
+  },
+  "possession": "HOU",
+  "formation": "火箭低位轴心落位:申京(白长人)禁区弧/罚球线背身要位,左翼持球者举球观察准备喂球,杜兰特左肘区拉开,右侧底角/翼站射手位;独行侠人盯人贴防,弱侧收缩保护禁区;进攻方向画面右侧篮筐",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "left_wing", "action": "持球单打", "pressure": "tight", "visible": true, "desc": "白色持球者画面左翼,单手托球举起,似观察要位或准备喂球/虚晃,号码不可辨(疑为10史密斯/1阿门,置信低)"},
+    {"id": "out_2", "team": "DAL", "zone": "left_wing", "action": "协同防守", "pressure": "tight", "visible": true, "desc": "深蓝防守者贴住持球者,一手伸出干扰传球线路"},
+    {"id": "28_sengun", "team": "HOU", "zone": "paint", "action": "卡位", "pressure": "open", "visible": true, "desc": "白色长人在罚球线/禁区弧背身要位,号码不可辨,体型与位置吻合申京,置信中"},
+    {"id": "2_lively", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true, "desc": "深蓝长人在要位者身后顶防,号码部分似'2'(疑为莱夫利,置信中)"},
+    {"id": "7_durant", "team": "HOU", "zone": "elbow_high", "action": "无球跑动", "pressure": "open", "visible": true, "desc": "白色球员站左肘区附近拉开观察,胸前号似'7',与杜兰特弱侧站位习惯吻合,置信中"},
+    {"id": "out_6", "team": "DAL", "zone": "right_wing", "action": "协同防守", "pressure": "open", "visible": true, "desc": "深蓝球员右侧肘区落位协防,号码似'18'或'13'(疑为13马绍尔,名单无18号,置信低)"},
+    {"id": "out_7", "team": "HOU", "zone": "right_corner", "action": "无球跑动", "pressure": "open", "visible": true, "desc": "白色球员右侧底角/翼落位拉开,号码不可辨"},
+    {"id": "out_8", "team": "DAL", "zone": "paint", "action": "协同防守", "pressure": "open", "visible": true, "desc": "深蓝球员从高位向禁区移动收缩协防,号码不可辨"},
+    {"id": "out_9", "team": "HOU", "zone": "left_corner", "action": "unknown", "pressure": "open", "visible": true, "desc": "白色球员站远端左侧边线附近(画面左上),号码不可辨,似底角拉开位"}
+  ],
+  "ball": {"state": "held", "location": "画面左翼(持球者手中,举球观察)", "holder": "out_1"},
+  "features": {
+    "F2_qual": "low:无出手画面;潜在申京低位背身单打点,预期转身勾手/中距离,难度中",
+    "F3_hint": "medium_hint:申京低位要位形成收缩引力(防包夹/协防收拢),杜兰特弱侧肘区为次级引力;持球者举球牵动防守传球线路判断",
+    "F4_qual": "medium:Q3 9:00分差8,24秒仅剩10秒,本次喂球决策直接决定该回合成败,决策压力窗口"
+  },
+  "teacher": {
+    "event": "defense_set",
+    "key_players": ["out_1", "28_sengun", "2_lively"],
+    "space_creator": "7_durant(弱侧肘区拉开牵制协防)",
+    "gravity_creator": "28_sengun(低位深位要位吸收防守收缩)",
+    "actual_action": "左翼持球者举球观察申京低位/肘区背身要位,准备高低位喂球;独行侠顶防不绕前,弱侧一人收缩保护禁区,射手群落位等球",
+    "alternatives": [
+      {"option": "喂球申京背身单打/转身勾手", "probability": 0.5},
+      {"option": "假喂球后持球者借掩护突破", "probability": 0.2},
+      {"option": "横传弱侧杜兰特重新单打", "probability": 0.3}
+    ],
+    "why": "低位中锋背身卡位+外线四人拉开是标准低位战术落位;24秒仅剩10秒,喂球决策迫近;防守方顶防位+弱侧收缩,说明独行侠不惧低位单吃但优先封堵转身突破线路",
+    "counterfactual": "若申京接球遭遇包夹,可外弹/跨传右底角射手形成4打3;若喂球线路被切断,24秒告急将迫使持球者自行创造,进攻质量下降"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005776",
+  "video": "videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "unknown(本帧无比分条,按前后帧5741@6:35与5811@6:27推定约6:1x)",
+    "shot_clock": "unknown",
+    "score": "HOU 76-64 DAL",
+    "source": "vlm_read+邻近帧推定"
+  },
+  "possession": "HOU",
+  "possession_confidence": "high(白队球员上篮终结,深色球员防守)",
+  "formation": "halfcourt_finish_closeup(篮后低角度机位,疑似回放画面,阵型不可全读)",
+  "players": [
+    {
+      "id": "out_1",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "顺下",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色H-Town球衣,右手上篮终结瞬间(球举过头顶,起跳腿后摆);号码部分可见似'1',结合前帧5741伊森17号突破同波次,疑为17伊森或1阿门,不可完全确认,标记out"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色球衣白色长护臂,在终结者身后起跳干扰封盖,疑似21加福德/2莱夫利,号码不可读,不认定"
+    },
+    {
+      "id": "DAL_25",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "背部'WASHINGTON 25'清晰可读,从低位向禁区回收协防"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "right_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣号码13部分可读(画面中部背景),疑似13马绍尔,回收站位,待复核"
+    },
+    {
+      "id": "out_4",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "unknown",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣左侧45度驻足观察,高个年轻球员,疑似32弗拉格,号码不可读,不认定"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色球员在华盛顿身侧卡位抢篮板位,号码不可读"
+    },
+    {
+      "id": "out_6",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员右底角区域局部入画,号码不可读"
+    }
+  ],
+  "ball": {
+    "visible": true,
+    "note": "在终结者out_1右手中,篮筐上方出手前瞬间"
+  },
+  "features": {
+    "F2_qual": "high — 面对护框者起跳干扰的对抗上篮,出手点虽高但贴着防守完成,终结难度高",
+    "F3_hint": "终结者突破吸引起跳护框+华盛顿回收,弱侧底角白队球员处于潜在空位位;若分球即为高价值三分",
+    "F4_qual": "medium — Q3中段分差约12(推定);本回合即将改变比分(下一帧5811出现罚球,疑为本次上篮造成投篮犯规/加罚),回合价值中高"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["out_1", "out_2"],
+    "space_creator": "out_5 低位卡位+out_6 底角拉开,保持突破走廊清空",
+    "gravity_creator": "out_1 突破终结吸引护框起跳,禁区完全收缩",
+    "actual_action": "白队持球人突至禁区完成右手上篮出手,深色护框者在其身后起跳封盖干扰,华盛顿从低位回收,篮后低角度机位(疑似回放);与5741帧伊森突破为同一波次(35秒内)",
+    "alternatives": [
+      {"option": "fast_break", "probability": 0.25},
+      {"option": "pick_and_roll", "probability": 0.15}
+    ],
+    "why": "低角度篮后机位+画面无比分条+动作定格在终结瞬间,符合转播回放特征;5741帧伊森已突破至禁区,本帧为其终结的连续动作;但号码不可全读,不排除是另一次顺下终结",
+    "counterfactual": "若护框者不跳,终结者可用高抛打板;若华盛顿不回收而盯死底角,禁区将是一对一干净空间;此球若打进且加罚,比分将扩大到79-64,若被帽则独行侠获得推转换的窗口"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.68
+}

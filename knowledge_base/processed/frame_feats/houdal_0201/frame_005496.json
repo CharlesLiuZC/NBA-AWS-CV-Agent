@@ -1,0 +1,45 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005496.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "8:37",
+    "shot_clock": "24",
+    "score": "HOU 67-57 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "独行侠转换进攻: #21 加福德快下至篮下终结; 火箭三名退防球员(#28/#17/#10)收缩禁区观防, 另一名火箭球员站位禁区右侧, 火箭防守阵型尚未落位",
+  "players": [
+    {"id": "#21(加福德)", "team": "DAL", "zone": "paint", "action": "快下篮下扣篮/上篮终结", "pressure": "open", "visible": true},
+    {"id": "#28(申京)", "team": "HOU", "zone": "paint", "action": "退防护筐/卡位", "pressure": "open", "visible": true},
+    {"id": "#17(伊森)", "team": "HOU", "zone": "paint", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "#10(史密斯)", "team": "HOU", "zone": "elbow_low", "action": "退防", "pressure": "open", "visible": true},
+    {"id": "out_1", "team": "HOU", "zone": "elbow_low", "action": "退防站位观球(白色球衣, 站禁区右侧, 号码不可见)", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "location": "paint",
+    "description": "在 DAL #21 手中/篮筐上方, 扣篮(上篮)出手瞬间"
+  },
+  "features": {
+    "F2_qual": "篮下无人贴防的扣篮/上篮, 出手难度低",
+    "F3_hint": "火箭三人(#28/#17/#10)收缩禁区, 外线被独行侠快攻拉空; 加福德篮下终结点引力迫使防守整体收缩",
+    "F4_qual": "第三节中段、分差10分, 常规转换回合, 关键度低"
+  },
+  "teacher": {
+    "event": "fast_break",
+    "key_players": ["DAL #21 加福德"],
+    "space_creator": "加福德自后场快下直插篮下, 火箭防线未落位、禁区空旷",
+    "gravity_creator": "DAL #21 篮下终结点吸引火箭三人收缩, 底角与外线被放空",
+    "actual_action": "独行侠转换进攻中 #21 加福德篮下扣篮(上篮)终结",
+    "alternatives": [
+      {"option": "转换快攻篮下扣篮(fast_break)", "probability": 0.6},
+      {"option": "阵地战突破分球后的顺下终结(pick_and_roll)", "probability": 0.25},
+      {"option": "前场篮板后的二次进攻(offensive_rebound)", "probability": 0.15}
+    ],
+    "why": "进攻计时器显示24(新球权), 防守球员全部站定观球、未形成护筐对位, 加福德直接攻筐, 符合转换快攻特征",
+    "counterfactual": "若火箭退防及时在禁区形成双人护筐, 加福德此球难度大增, 独行侠需回传外线重打阵地"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.85
+}

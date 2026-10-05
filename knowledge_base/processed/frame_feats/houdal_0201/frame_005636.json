@@ -1,0 +1,46 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005636.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "7:27",
+    "shot_clock": "19",
+    "score": "HOU 73-62 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "火箭刚得分后(71→73)独行侠端线推进(篮筐在左): 1人右路持球推进, 1人已快下至前场左翼; 火箭4-5人回防落位中(画面下方另有35号裁判与吉祥物, 非球员); 转播弹出失误统计条 DAL 5 / HOU 1",
+  "players": [
+    {"id": "out_1", "team": "DAL", "zone": "backcourt", "action": "持球推进(右路深色大胡子持球者, 号码不可见)", "pressure": "open", "visible": true},
+    {"id": "out_2", "team": "DAL", "zone": "left_wing", "action": "快下落位前场左翼(深色, 胸前Mavericks, 号码不可见)", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "HOU", "zone": "elbow_low", "action": "退防落位左侧低位(白色, 背号似2/12不清)", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "HOU", "zone": "paint", "action": "中路退防(白色大个子, 号码不可见)", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "HOU", "zone": "top", "action": "退防落位(白色, 号码不可见)", "pressure": "open", "visible": true},
+    {"id": "out_6", "team": "HOU", "zone": "right_wing", "action": "退防(白色, 右侧, 号码不可见)", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "location": "backcourt",
+    "description": "在右路深色持球人手中, 正推进过半场(篮筐在左, 故球仍在后场)"
+  },
+  "features": {
+    "F2_qual": "本帧无出手, 暂无投篮难度信息",
+    "F3_hint": "独行侠已有球员先行落位前场左翼, 若持球人推进吸引防守, 快下者构成空接/篮下威胁",
+    "F4_qual": "第三节7:27, 分差11分; 转播正打出失误统计(DAL 5 / HOU 1), 常规回合, 关键度低"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["DAL 持球推进者(out_1)", "DAL 快下者(out_2)"],
+    "space_creator": "火箭回防阵型未落稳, 前场左翼已有独行侠快下点牵制",
+    "gravity_creator": "持球人推进牵引火箭防线整体后撤, 为快下者制造篮下空间",
+    "actual_action": "火箭得分后独行侠端线发球推进, 右路持球过半场, 前场球员先行落位, 火箭退防中",
+    "alternatives": [
+      {"option": "转换进攻推进(transition)", "probability": 0.6},
+      {"option": "死球发球重置(dead_ball_reset)", "probability": 0.25},
+      {"option": "直接长传快攻(fast_break)", "probability": 0.15}
+    ],
+    "why": "火箭刚得分(71→73)、双方球员走动回位、独行侠自后场推进, 属典型转换推进; 失误统计条弹出亦提示比赛流刚经历球权转换",
+    "counterfactual": "若火箭退防快速落定对位阵型, 独行侠将被迫提前落阵地, 前场快下点失去空接威胁"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.6
+}

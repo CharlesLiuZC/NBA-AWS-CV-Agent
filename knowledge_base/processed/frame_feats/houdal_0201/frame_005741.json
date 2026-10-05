@@ -1,0 +1,113 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005741",
+  "video": "videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "6:35",
+    "shot_clock": "16",
+    "score": "HOU 76-64 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "possession_confidence": "high(白色17号持球突破,深色全员退守落位)",
+  "formation": "halfcourt_HOU_drive(火箭阵地突破,4-out+低位卡位空间形态)",
+  "players": [
+    {
+      "id": "HOU_17",
+      "team": "HOU",
+      "zone": "paint",
+      "action": "持球单打",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色球衣17号,持球低运球突破进入禁区前沿,认定为本名单17号伊森"
+    },
+    {
+      "id": "out_1",
+      "team": "DAL",
+      "zone": "paint",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色球衣浅蓝球鞋,在伊森突破路径上后撤护框,疑似21加福德/2莱夫利(护具特征),号码不可读,不认定"
+    },
+    {
+      "id": "out_2",
+      "team": "DAL",
+      "zone": "left_wing",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣左侧45度缩防站位,疑似31克莱/10威廉姆斯,号码不可读"
+    },
+    {
+      "id": "out_3",
+      "team": "DAL",
+      "zone": "top",
+      "action": "协同防守",
+      "pressure": "open",
+      "visible": true,
+      "note": "深色球衣弧顶偏左回收协防位,号码不可读"
+    },
+    {
+      "id": "DAL_25",
+      "team": "DAL",
+      "zone": "elbow_low",
+      "action": "协同防守",
+      "pressure": "tight",
+      "visible": true,
+      "note": "深色球衣右侧低位贴身防守白队高个;本帧号码部分可见,结合下一帧5776背部'WASHINGTON 25'清晰可读认定为25华盛顿"
+    },
+    {
+      "id": "out_4",
+      "team": "HOU",
+      "zone": "elbow_low",
+      "action": "卡位",
+      "pressure": "tight",
+      "visible": true,
+      "note": "白色高大球员右侧低位要位卡住华盛顿,疑似28申京,号码不可读,不认定"
+    },
+    {
+      "id": "out_5",
+      "team": "HOU",
+      "zone": "elbow_high",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球员罚球线左侧外弹拉开,疑似12亚当斯/30卡佩拉,号码不可读"
+    },
+    {
+      "id": "out_6",
+      "team": "HOU",
+      "zone": "right_corner",
+      "action": "外弹",
+      "pressure": "open",
+      "visible": true,
+      "note": "白色球衣右侧底角/短角区拉开(蓝色球鞋),号码疑为1但不可完全确认,不认定(疑似阿门)"
+    }
+  ],
+  "ball": {
+    "visible": true,
+    "note": "在HOU_17伊森手中,突破中右手低运球"
+  },
+  "features": {
+    "F2_qual": "high — 伊森突入有护框者回位待命的禁区,预计对抗终结,难度偏高",
+    "F3_hint": "伊森持球突破吸走禁区防守注意力;右侧低位白队大个卡位牵制华盛顿;右底角白队球员拉开弱侧——典型突破引力分布",
+    "F4_qual": "medium — Q3 6:35,分差12分,非关键回合,但为该得分波次的前奏(下一帧即终结画面)"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["HOU_17", "out_1"],
+    "space_creator": "out_4 低位卡位+out_6 右底角拉开,为伊森清空中路/右路突破走廊",
+    "gravity_creator": "HOU_17 伊森持球突破,迫使护框人后撤、弱侧收缩",
+    "actual_action": "火箭阵地进攻:伊森中路偏右持球突破进入禁区,防守人沿突破路径后撤护框;右侧低位双方卡位要位,其余球员外弹拉开;进攻时钟16,回合中段发动的单兵突分",
+    "alternatives": [
+      {"option": "pick_and_roll", "probability": 0.3},
+      {"option": "transition", "probability": 0.15}
+    ],
+    "why": "防守五人已落位(排除快攻);画面中无明确挡拆墙(降权pick_and_roll);伊森持球单兵突破、队友全部拉开,是标准单打/突分起手;进攻时钟16说明回合已运行8秒左右",
+    "counterfactual": "若护框人out_1上前贴防而非后撤,伊森可急停中距离;若弱侧从左侧轮转协防,伊森分球左侧45度的out_2或右底角的out_6将产生空位三分;低位out_4卡位成功则还有击地吊传的第二个选项"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.75
+}

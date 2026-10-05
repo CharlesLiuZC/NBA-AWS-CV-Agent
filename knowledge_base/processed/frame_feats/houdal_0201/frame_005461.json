@@ -1,0 +1,44 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005461.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "8:55",
+    "shot_clock": "23",
+    "score": "HOU 67-57 DAL",
+    "source": "vlm_read",
+    "note": "ESPN记分牌: DAL 57 / HOU 67 / 3RD 8:55 / 23秒; 比分较上帧66→67=火箭两罚全中,独行侠后场发球推进,比赛恢复(shot clock 23=球权刚归属)"
+  },
+  "possession": "DAL",
+  "formation": "攻防转换初期:独行侠弗拉格后场(画面右)持球推进,火箭全员退防回己方半场(画面左,为独行侠进攻方向/Q3独行侠攻画面左筐),退防阵型未稳;画面中圈附近有裁判随球",
+  "players": [
+    {"id": "32_flagg", "team": "DAL", "zone": "backcourt", "action": "推进", "pressure": "open", "visible": true, "desc": "深蓝球衣浅金发球员运球推进,球衣号似'32'(部分可见),身形与弗拉格吻合,置信中高;刚过中线附近,无贴防,身前视野开阔"},
+    {"id": "out_2", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "desc": "白色球员在持球者左后方回追,红色球鞋,号码不可辨,回追中尚未形成贴身施压"},
+    {"id": "out_3", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "desc": "白色高个球员在中圈标志附近退防跑动,号码不可辨(疑为10史密斯/28申京,置信低)"},
+    {"id": "out_4", "team": "HOU", "zone": "backcourt", "action": "退防", "pressure": "open", "visible": true, "desc": "画面左缘白色球员向己方半场回撤落位,号码不可辨"},
+    {"id": "out_5", "team": "HOU", "zone": "right_wing", "action": "退防", "pressure": "open", "visible": true, "desc": "白色球员站画面右侧(独行侠后场前沿)回防落位,号码不可辨,提前回收保护后场"},
+    {"id": "out_6", "team": "unknown", "zone": "backcourt", "action": "unknown", "pressure": "unknown", "visible": true, "desc": "中圈附近黑衣裁判随球移动(非球员)"}
+  ],
+  "ball": {"state": "live", "location": "独行侠后场右翼(弗拉格运球推进中)", "holder": "32_flagg"},
+  "features": {
+    "F2_qual": "n/a(无投篮画面,攻防转换推进中)",
+    "F3_hint": "medium_hint:弗拉格持球推进即独行侠转换引力源;火箭退防阵型未稳(可见回撤者施压不足),潜在错位/早期进攻窗口",
+    "F4_qual": "medium:Q3 8:55分差10(67-57),火箭两罚全中后气势上升,本回合为独行侠止血回应起点"
+  },
+  "teacher": {
+    "event": "transition",
+    "key_players": ["32_flagg", "out_2", "out_3"],
+    "space_creator": "32_flagg(持球推进吸引回防注意力,牵动退防阵型)",
+    "gravity_creator": "32_flagg(推进中必引回追者+前场落位者关注)",
+    "actual_action": "两罚全中后独行侠后场发球,弗拉格后场右翼持球推进,一名火箭球员贴身回追但施压不足,其余火箭球员加速退回半场落位;比赛时钟8:55恢复走动",
+    "alternatives": [
+      {"option": "落稳阵地由弗拉格/欧文发起挡拆", "probability": 0.5},
+      {"option": "早期进攻(趁退防未稳突分)", "probability": 0.3},
+      {"option": "长传/快速反击直塞前场", "probability": 0.2}
+    ],
+    "why": "发球后持球者未遇贴身逼抢(火箭选择退防优先而非全场紧逼),shot clock 23显示球权刚归属;人数双方均衡非纯粹快攻,更可能转早期进攻/阵地",
+    "counterfactual": "若火箭退防漏掉一名射手,弗拉格可early-pass直塞底角三分;若回追者上前紧逼,独行侠可能被迫停球重新组织,节奏落入火箭掌控"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.8
+}

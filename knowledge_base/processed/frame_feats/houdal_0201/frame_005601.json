@@ -1,0 +1,48 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005601.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "7:45",
+    "shot_clock": "15",
+    "score": "HOU 71-62 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "DAL",
+  "formation": "独行侠半场阵地落位(篮筐在左): 弧顶#25华盛顿 + 右肘#21加福德(高位策应/掩护点) + 右翼低姿持球点(疑似#11欧文), 左翼一人跑动落位; 火箭人盯人对位, 大个子分别落罚球圈与左侧低位",
+  "players": [
+    {"id": "#25(华盛顿)", "team": "DAL", "zone": "top", "action": "弧顶站位/组织发起(背部清晰可读 WASHINGTON 25)", "pressure": "open", "visible": true},
+    {"id": "#21(加福德)", "team": "DAL", "zone": "elbow_high", "action": "右侧肘区站位, 准备掩护/顺下", "pressure": "open", "visible": true},
+    {"id": "out_1", "team": "DAL", "zone": "right_wing", "action": "右翼低姿落位, 疑似持球单打准备(浅蓝鞋, 疑似#11欧文, 号码不可见)", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "DAL", "zone": "left_wing", "action": "左翼跑动落位(深色, 号码不可见)", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "HOU", "zone": "elbow_low", "action": "左侧低位卡位防守(白色大个子, 疑似#12亚当斯/#30卡佩拉)", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "HOU", "zone": "elbow_high", "action": "罚球圈站位防守(白色大胡子, 疑似#28申京)", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "HOU", "zone": "right_wing", "action": "对位防守右翼持球点(白色高大者, 疑似#7杜兰特)", "pressure": "tight", "visible": true},
+    {"id": "out_6", "team": "HOU", "zone": "top", "action": "弧顶防守落位(白色后卫, 号码不可见)", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "location": "unknown",
+    "description": "球体在本帧画面中不可辨, 疑似在右翼低姿态持球人手中或弧顶#25处(推测)"
+  },
+  "features": {
+    "F2_qual": "本帧无出手, 暂无投篮难度信息",
+    "F3_hint": "加福德站肘部形成高位策应/掩护引力, 火箭大个子被拉高至罚球圈; 弧顶与右翼双人牵制防守对位, 弱侧空间扩大",
+    "F4_qual": "第三节7:45, 分差9分, 常规阵地回合, 关键度低"
+  },
+  "teacher": {
+    "event": "pick_and_roll",
+    "key_players": ["DAL #21 加福德", "DAL #25 华盛顿", "DAL 右翼持球点(out_1, 疑似欧文)"],
+    "space_creator": "加福德肘部落位为持球人提供掩护/策应双选择, 左翼跑动拉空强侧",
+    "gravity_creator": "持球点与肘部掩护点组合吸引火箭防守上提, 弱侧与底角空间扩大",
+    "actual_action": "独行侠半场阵地三点站位(弧顶-肘部-右翼), 疑似正准备发起肘部挡拆或右翼单打",
+    "alternatives": [
+      {"option": "肘部/右翼挡拆发起(pick_and_roll)", "probability": 0.4},
+      {"option": "右翼持球单打(isolation)", "probability": 0.35},
+      {"option": "静态对位落位阶段(defense_set)", "probability": 0.25}
+    ],
+    "why": "球权在独行侠, 进攻计时15秒, 持球点低姿蓄势、肘部有明确掩护/策应点, 火箭对位人贴防, 处于挡拆/单打发起前夕",
+    "counterfactual": "若火箭挡拆选择换防, 加福德顺下将错位对上外线球员; 若火箭绕防, 持球人将获得中距离出手空间"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.65
+}

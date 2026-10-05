@@ -1,0 +1,46 @@
+{
+  "schema": "kb.framefeat.v1",
+  "frame": "frame_005566.jpg",
+  "game": {
+    "quarter": "Q3",
+    "game_clock": "8:02",
+    "shot_clock": "17",
+    "score": "HOU 69-62 DAL",
+    "source": "vlm_read"
+  },
+  "possession": "HOU",
+  "formation": "火箭阵地进攻: 右侧低位清空单打点, 弧顶与左翼拉开空间; 独行侠人盯人, 一人贴防低位持球点, 中路一人收缩护筐",
+  "players": [
+    {"id": "out_1", "team": "HOU", "zone": "elbow_low", "action": "右侧低位区域跳投出手(转身/翻身投篮, 号码不清, 疑似#28申京或#7杜兰特)", "pressure": "tight", "visible": true},
+    {"id": "out_2", "team": "DAL", "zone": "elbow_low", "action": "贴防并抬手封盖干扰(深色球衣, 背号似7)", "pressure": "open", "visible": true},
+    {"id": "out_3", "team": "DAL", "zone": "paint", "action": "收缩协防护筐(浅蓝球鞋, 号码不可见)", "pressure": "open", "visible": true},
+    {"id": "out_4", "team": "DAL", "zone": "top", "action": "协防站位/准备回收篮板(背号似10)", "pressure": "open", "visible": true},
+    {"id": "out_5", "team": "HOU", "zone": "left_wing", "action": "外弹落位等待接应(白色大胡子红鞋, 疑似#7杜兰特)", "pressure": "open", "visible": true},
+    {"id": "out_6", "team": "HOU", "zone": "top", "action": "弧顶落位(白色后卫, 号码不可见)", "pressure": "open", "visible": true}
+  ],
+  "ball": {
+    "location": "elbow_low",
+    "description": "在右侧低位射手手中/刚出手离手(画面有运动模糊)"
+  },
+  "features": {
+    "F2_qual": "低位区域受贴防并有封盖干扰的跳投/勾手, 难度中高",
+    "F3_hint": "右侧单打点吸引贴防与中路收缩, 左翼外弹者(疑似杜兰特)持有关键引力, 若分球则弧顶/底角受益",
+    "F4_qual": "第三节8:02, 分差7分, 常规阵地回合, 关键度低中"
+  },
+  "teacher": {
+    "event": "isolation",
+    "key_players": ["HOU 低位单打点(out_1, 疑似申京)", "DAL 贴防者(out_2)"],
+    "space_creator": "火箭弧顶与左翼拉开, 右侧低位清空形成单打空间",
+    "gravity_creator": "低位持球者引力迫使独行侠中路收缩协防, 左翼外弹点被激活",
+    "actual_action": "火箭将球喂至右侧低位, 持球点转身跳投出手, 独行侠贴防并中路协防",
+    "alternatives": [
+      {"option": "低位单打(isolation)", "probability": 0.55},
+      {"option": "挡拆错位后的低位attack(pick_and_roll)", "probability": 0.25},
+      {"option": "传切后的接球投篮", "probability": 0.2}
+    ],
+    "why": "持球人在右侧低位独立持球, 防守贴身+中路收缩, 其余队友四散拉开站位, 符合低位单打形态",
+    "counterfactual": "若独行侠坚决单防不协防, 中路收缩者本可守住弱侧空切; 若火箭低位吸引包夹, 左翼外弹者将获得大空位三分机会"
+  },
+  "annotator": "zcode-glm-5.3-flash",
+  "confidence": 0.7
+}
