@@ -10,7 +10,7 @@
 |---|---|---|---|
 | T0 Input Manifest | P0/A 主Agent | **PASS**（结构层） | 2026-10-06 03:2x 亲手复跑：`t0_manifest.py --verify` 全项 MATCH（主素材 sha=4e805b04…c00e + 四产物哈希链）；pytest test_t0_manifest 5/5。边界：exam_side=unknown 待抽签、packet 未到 official 关闭——待正式素材后须重跑 |
 | T1 Episode+Gold | P0/B+C 标注线 | NOT_RUN | Top3 证据卡未冻结；9 时点小金标未产。前置：gate6 v2 攒批待用户批 commit |
-| T2 Sole Builder | P0/B（DISPATCH 卡5 待认领） | NOT_RUN | 配套②实证 make_demo 不 import world_model（旁路在）；world_model 五文件 gate6 v2 攒批在途（tests 12/12 本轮亲跑通过） |
+| T2 Sole Builder | P0/B self-loop(conv-0321) | **PASS（切片1·结构层，独立复核 10-06 03:5x）** | 审计亲跑：①make_demo.py:126 `from world_model.pipeline_entry import build_worldstate`（进程内 import）②`world_model/no_bypass_guard.py` 亲执行 exit=0（干净5/已知缺口1=overlay归T5/新违规0）③±2s 泄漏已根治（state_builder.py:113 严格 as-of `0<=t-e_t<=窗`）④pytest tests/ 全量 **33/33**。**剩余（不阻塞切片1判定）**：BP5 v2 shadow 挂起（攒批五文件+T2四文件+守卫待用户批 commit）；既有 run worldstate.jsonl 旧版待重建；narrate fixture 迁移归 T5/T6 |
 | T3 WindowRace P0 | P0/B | NOT_RUN | 10/7 行程 |
 | T4 Claim/Withdrawal | P0/C+A | NOT_RUN | — |
 | T5 Timeline/VisualSpec | P0/C+B | NOT_RUN | — |
@@ -30,18 +30,19 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 
 全部 = **目标未运行**。V2 候选门数值（reproj ≤8px/edge ≤15px/foot ≤0.60m）为待确认提案，非官方标准。V4/V7/V8 见证由审计线在对应 Gate 跑测时执行；**测试后调参只能产生新版本，不得追认**。
 
-## 4. 红线扫描最新结果（2026-10-06 04:4x Round 5，working tree 含攒批）
+## 4. 红线扫描最新结果（2026-10-06 03:5x Round 6；Round 5 实际时间勘误：原记 04:4x 实为 03:4x）
 
 | 项 | 最新状态 | 判定 | 证据 |
 |---|---|---|---|
-| **teacher.py xfg_est 契约** | SCHEMA_DESC L83 `xfg_est: 0.0-1.0或null` 邀请 Teacher 填未校准概率；配套③§6.3 裁定 not_for_display | **🔴 FAIL（契约层）→已上浮，修复权=world_model/知识库线（攒批在途，审计不代改）** | 本轮 grep+精读 L1-30/75-95 |
-| calibrated_probability | 全库（py）零出现 | ✅ PASS（字段未实现，无违规赋值） | grep world_model/cv/agent/tools/tests |
-| 官方指标冒名 | 无裸官方名赋值；`player_agent.py:120` gravity/xfg 输出诚实 N/A；`value.py` 内部键名 `gravity`/`mate_gravity` 装 proxy 值（头部注明 provenance） | 🟡 命名卫生建议（改 `_proxy` 后缀），非违例 | grep+精读 |
-| 主链 no-bypass | make_demo/overlay/commentator 均无 `import world_model` | NOT_RUN（T2 前预期，旁路已知，等卡5交付后验收负例） | grep 三文件 |
-| future/hidden 泄漏 | `state_builder.py:85` `abs(e["t"][0]-t)<=2.0` 确认仍在（攒批未触及 state_builder） | 已知硬伤在案，归 T2 修复 | grep+git diff --stat（仅 player_agent/schema 改动） |
-| 密钥入库 | 0（pre-commit 守卫在岗）；**用户侧 OSS/AutoDL 轮换仍未确认** | ⏳ 每轮复查 | 10-06 无新增 |
+| **teacher.py xfg_est 契约**（Round5 🔴） | **已闭环 ✅**——三层钉死：L84 schema 恒null声明 + SYSTEM 规则②'amend + L126 话语纪律兜底函数（LLM 填了数值也钉死） | PASS（审计亲读源码确认，非转述） | grep+精读 teacher.py L6/84/92/126 |
+| calibrated_probability | 全库零出现 | ✅ PASS | Round 5 grep（无新代码引入） |
+| 官方指标冒名 | player_agent L120 诚实 N/A ✅；value.py 内部 `gravity`/`mate_gravity` 装 proxy 值 | 🟡 命名卫生建议仍开放（未修，不阻塞） | Round 5 精读 |
+| 主链 no-bypass | **守卫亲跑 exit=0**（干净5/overlay已知缺口归T5/新违规0）；make_demo 已进程内 import builder | ✅ PASS（切片1口径；overlay 缺口归 T5） | 亲执行 no_bypass_guard.py |
+| future/hidden 泄漏 | **±2s 已根治**（state_builder.py:113 严格 as-of）；主Agent 132轮报 155/742 帧未来事件移除 | ✅ 修复确认（155 帧数字为主Agent自报，审计已核代码路径；帧级复跑归 V1 正式 Gate） | 亲读源码 |
+| 密钥入库 | 0；**用户侧 OSS/AutoDL 轮换仍未确认** | ⏳ 每轮复查 | 10-06 无新增 |
 
 ## 5. 独立复核日志（只记亲手跑过的）
 
-- 2026-10-06 03:2x：t0_manifest --verify 全项 MATCH；pytest tests/test_t0_manifest.py 5/5、tests/test_world_model.py 12/12（Python312）。命令与输出见 conv-20261004-0415-审计 Round 4。
-- 2026-10-06 04:4x（Round 5）：话语纪律扫描 v1 全量四项（命令与命中见同日志 Round 5）；产出 🔴 teacher.py xfg_est 契约发现 + 🟡 value.py 命名建议；确认 ±2s 泄漏未修。
+- 2026-10-06 03:2x（Round 4）：t0_manifest --verify 全项 MATCH；pytest test_t0_manifest 5/5 + test_world_model 12/12。
+- 2026-10-06 03:4x（Round 5，原误记 04:4x）：话语纪律扫描 v1 四项全量；产出 🔴 teacher.py xfg_est + 🟡 value.py 命名；确认 ±2s 未修（当时）。
+- 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
