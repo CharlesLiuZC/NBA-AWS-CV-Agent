@@ -14,7 +14,7 @@ from nbaws.backend_stack import BackendStack
 from nbaws.frontend_stack import FrontendStack
 from nbaws.agent_stack import AgentStack
 
-DEFAULT_REGION = "ap-southeast-1"
+DEFAULT_REGION = "us-east-1"
 
 
 def _target_environment() -> cdk.Environment:
