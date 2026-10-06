@@ -1259,3 +1259,21 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **欠账/裁量**：①AOCI maintain 两次超时+report 被 volume_read_only 拒，三文件 Entry 待下次批次 ②P0复核方案§7（执行中入库）要求 StateRef 保留 schema/timebase，超出派发令字段清单，未扩范围待主Agent裁 ③改动未提交 git。
 **§43-12 审计Round17（10-07 01:5x）**：第⑤必读消化入账（七步令=审计基线、五处强制修改=新检查项、P0-Page~P1-Search 门纳入 V 跟踪）；V 编号维持架构令§13（D4 争议关闭）。基线 t0 MATCH+pytest 92p。A2/S1 悬置 6h+（§43-11 升级维持）。
 **§43-13 审计Round18（10-07 02:3x）· 用户裁定"1"执行**：§43-11 选项①落地——**A2 修复正式派发卡5**（DISPATCH 卡5 状态行已记派发令+三点修复要求+验收归审计线复核；承接窗口建议=conv-20261006-0130-BP5v2shadow迁移）。基线 t0 MATCH+pytest 92p/1skip。S1 口令轮换仍待用户控制台操作。
+
+- [10-07 02:5x] T3/T4 未提交代码保命入库(用户令): 37ec779e(T3 window_race 842行)+fef67a97(T4 claim_graph 1021行+样例), tests 23p, 已推 GitHub; 提交前密钥零命中; 下一步=A2守卫修后 no-bypass 收口+M1 撤回接真。
+
+## 36. H800 实例更换+无卡模式数据重建（2026-10-07 凌晨）
+
+**事件**：原 H800（westb:35048/court_v2 实例）失联——SSH 指向旧 4090 实例（hostname 不同）。18 模型训练 runs/Court48(0.986)权重/SportCenter 44k 丢失。用户确认新 H800（westc:33115）无卡模式开机。
+
+**本地资产完好**：court_v2.pt(R2FULL 54.2px)+table+scripts+GATEREPORT 全在本地/git。
+
+**新实例数据重建**：
+- 核心上传✅：court_v2.pt/court_kpt.pt/court_v2_table.json/kpt_world_map/observation(b1+b2)/synth脚本/eval脚本
+- Roboflow 6 集到位：court48_coco(850img)+courtkey(2487)+shottype(2400)+referee(2716)+nbaball(2000)+ball/opencv_abu(14985)
+- court_big(statslane 8640 keypoint) 下载失败（我误删了下载中的 zip）
+- ball_big(14881)/player_big(9900) 未拉取
+
+**L3 COURT48 关键发现（丢失前记录）**：Box mAP50=**0.986**/R=0.991/Pose mAP50=0.507——NBA 转播域 33 关键点检测近满分，证明高质量精标>>大量合成（L1 合成标签稀释到 0.410）。
+
+**等 GPU 模式开机后的重建计划**：court48 重训（数据已到位 850 图）→ b1/b2 全量推理 → 伪标签扩量 → COURT48-v2。
