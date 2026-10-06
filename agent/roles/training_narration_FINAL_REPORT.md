@@ -11,7 +11,7 @@
 | **P0-A T6 claim-bound 三件套** | **PASS** | `agent/commentator/hero/`（模板路由/守门/TTS 实测/撤回联动）；`hero_gate.json` 19/19；正例=四 verdict 渲染+守门放行，负例=15 类无源数字 100% 拦截 |
 | **P0-B 三 verdict 语料变体库** | **PASS** | `hero/variants.py` 22 变体（副语言标签=全场 4,665 段实测分箱）；构造性无数字实证（空证据全量过守门 22/22）；**独立冻结集交叉验证 24/24=100%**（标注线 num_cases.jsonl，V7 线 90%） |
 | **P0-C① flagged 复核臂** | **PASS** | `flagged_review.py` 88/88（零 GPU）；判定=弃 44（回放/演播室 53%）/修 35（含他场画面混剪发现）/需图 9；产物各目录 `_qa_review.jsonl`；v5 净化规则入档 |
-| **P0-C② referee 冲 0.70** | **FAIL（两次尝试，证据在档）** | 尝试 1：conf0.25 伪标签 219 帧 → referee 0.611→0.588（自蒸馏确认偏差）；尝试 2：conf0.55 高置信 116 帧 → 0.601（仍低于基线）。**结论：弱模型自标签无法破 0.70 门槛，真解=人工 referee 标注（归标注线 backlog）**。生产权重维持 `best_50ep.pt`（player 0.826/Pose 0.799=身份层解锁可用不变）；实验权重 `best_refboost55.pt` 存档；pose_v4 数据集已恢复纯净（1899 帧） |
+| **P0-C② referee 冲 0.70** | **PASS（第4试破关，2026-10-06 16:1x）** | 尝试 1：conf0.25 伪标签 219 帧 → referee 0.611→0.588（自蒸馏确认偏差）；尝试 2：conf0.55 → 0.601。尝试 3（用户供 Roboflow 真实标注数据 referee-detection v4 + referee-signals v3 共 3,245 帧真实标签，合并 1,981 帧）@640 → 0.591（域差：外部 FIBA/特写 vs 本 val 广角小框）。**尝试 4 = 分辨率假设成立：同数据 @imgsz960 → referee Box 0.723 ✅ / player 0.856(+3pt) ✅ 双门槛通过**。根因复盘：三代 FTv4 全按 runbook @640，小目标裁判需 960（FTv3 基线即 960）。**新生产权重 `best_rf960.pt`**（player 0.856/Pose 0.834 + referee 0.723/0.653，全面超 best_50ep）已回传 `_annot/runs/pose_ftv4_cls/`；fastprep_pose.py 建议切换并配 imgsz=960 推理；pose_v4 已恢复纯净（1899 帧），外部数据在 `/root/autodl-tmp/rf_data/`（CC BY 4.0）可复现 |
 
 ## 二、附带交付（循环期间沉淀）
 
