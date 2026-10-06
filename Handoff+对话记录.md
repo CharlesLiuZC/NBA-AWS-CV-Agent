@@ -1190,3 +1190,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§51 训练/解说语音 Agent 自迭代 R7（10-06 :25 cron）**：**P0-C② GPU-free 前缀完成——referee 增样本挖矿**（`tools/mm/mine_referee.py` 本地 4070）：tags_53 比赛段 197 锚点×2=394 帧 → FTv4-50ep 推理 conf0.25 → **219 帧含 referee / 824 框**（原数据集 referee 仅 1,741 实例，+47%）→ 伪标签数据集 `tools/golden_data/referee_boost/`（YOLO pose 格式，pseudo_ 前缀+README 诚实声明，合并裁量交 Owner）。**下次 GPU 开机 20ep 重训的弹药全部就绪**（合并 referee_boost → 冲 0.70 门槛）。4090 本轮仍关机。P0-C② 剩余=纯重训（~10min GPU）。
 **§43-4 审计Round9（09:5x）**：①C线 claim 词表冻结稿亲读=PASS（四类话语/概率禁令/forbidden_phrases/降级路径齐全，显示层闸门高质量）②🟡建议：pro_annotate 反事实类产物（counterfactual_pro.json 的 alternatives.probability=0.45等、space_gravity.json 的 gravity_rank）**均无 role/not_for_display 源标记**——KB 数据本身合规，但卡2 RAG 索引时应过滤 probability/xfg_est 字段防原句漏进解说候选（参照 teacher.py L126 源头钉死先例）。修复建议归 annotate 线+卡2，审计不代改。基线：t0 MATCH+35p/1skip。触发门无变化。
+
+**§52 训练/解说语音 Agent 自迭代 R8（10-06 :25 cron，维持轮）**：4090 仍关机；任务栈无本地未决项（P0-A/B/C①✅，C②弹药就绪等 10min GPU）。审计 R9 提醒的"probability/xfg_est 防漏进解说"已核对本线防线：守门器 v2 天然免疫（N17"获胜概率 73.5%"即被拦用例）+ 变体库构造性无数字，无需动作（源头修复归卡2/annotate 线，遵守隔离）。
