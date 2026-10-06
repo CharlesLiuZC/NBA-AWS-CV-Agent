@@ -79,3 +79,12 @@
 - 已推 OSS `train_data/ball_yolo.zip`（164MB ✓ 验证）；boot5_chain.sh 重写 **v2=OSS 取数版**（拉包→解包→服务器端 data.yaml 单类→yolo11n@960 60ep cos_lr patience20→val→产物存在才 ALL-DONE）；guard5 路径更新（ball_det_v1，有产物才备份+关机）
 - **盒又自动关机**（boot5 失败分支）→ 开机探针已挂（5min 轮询，6h 窗口），用户开机即自动接管：部署→发车→探针照旧
 - 待用户：**再开一次 4090**（其余全自动）
+
+## Round 11（06:4x）— 球检测训练成功收官 ✅
+
+- boot5 v2 全链 11 分钟完赛（18:34-18:45）：nano 模型@960 + 单类简单数据 + patience 早停 → **合法快速**
+- **验收：ball Box mAP50 = 0.865 / mAP50-95 = 0.537（166 val 实例）**，起步线 0.5 大幅破线 PASS
+- best.pt + val 日志 → OSS `kb/train_backup/ball_det_v1/` ✓；18:46 设计性关机零空转
+- 守卫日志双段对账：17:43 段=首败关机（RF key 吊销）/ 18:46 段=成功关机，无异常
+- P0 价值落地：ball 检测可用 → possessor 置信 → T3 WindowRace 持球前提解锁（卡4① 达成，执行器=4090）
+- 下一步：best.pt 接入 state_builder/possession 链（B 线）
