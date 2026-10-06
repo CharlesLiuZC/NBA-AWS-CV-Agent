@@ -36,10 +36,10 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 |---|---|---|---|
 | **teacher.py xfg_est 契约**（Round5 🔴） | **已闭环 ✅**——三层钉死：L84 schema 恒null声明 + SYSTEM 规则②'amend + L126 话语纪律兜底函数（LLM 填了数值也钉死） | PASS（审计亲读源码确认，非转述） | grep+精读 teacher.py L6/84/92/126 |
 | calibrated_probability | 全库零出现 | ✅ PASS | Round 5 grep（无新代码引入） |
-| 官方指标冒名 | player_agent L120 诚实 N/A ✅；value.py 内部 `gravity`/`mate_gravity` 装 proxy 值 | 🟡 命名卫生建议仍开放（未修，不阻塞） | Round 5 精读 |
-| 主链 no-bypass | **守卫亲跑 exit=0**（干净5/overlay已知缺口归T5/新违规0）；make_demo 已进程内 import builder | ✅ PASS（切片1口径；overlay 缺口归 T5） | 亲执行 no_bypass_guard.py |
+| 官方指标冒名 | player_agent L120 诚实 N/A ✅；value.py 内部 `gravity`/`mate_gravity` 装 proxy 值；**T4：gatekeeper.py 无 probability 字段过滤**（N17 属短语级，24/24 仍有效；MAST 声称的字段级保护不存在） | 🟡 命名卫生+🟡 字段级防线待建（归卡3/T6） | Round5 精读+Round14 亲验 gatekeeper 源码 |
+| 主链 no-bypass | **A2 盲区实锤（姊妹审计+审计亲验）**：`no_bypass_guard.py:41` 正则仅 `tracks\.jsonl`，events.json 通道（teacher.py:145/make_demo.py:115）不在黑名单→漏报=虚假 PASS | **🔴 DEGRADED——纠正本台账 Round6/11/12 的 PASS 认证**；修复归卡5（PAT 扩 events.json+bus 消费侧+黑名单补 gate6_preview/space_control/fullgame_adapter） | 亲读守卫源码+姊妹审计 A2 双确认 |
 | future/hidden 泄漏 | **±2s 已根治**（state_builder.py:113 严格 as-of）；主Agent 132轮报 155/742 帧未来事件移除 | ✅ 修复确认（155 帧数字为主Agent自报，审计已核代码路径；帧级复跑归 V1 正式 Gate） | 亲读源码 |
-| 密钥入库 | 0；**用户侧 OSS/AutoDL 轮换仍未确认** | ⏳ 每轮复查 | 10-06 无新增 |
+| 密钥入库 | **🔴 S1 新泄密**：`tools/cloud/cvat-compose.yml:59` DJANGO_SUPERUSER_PASSWORD=NbaCvat2026!（云CVAT管理员口令）已跟踪+已推送（10-04修复时未入库，后被补交）；S2：CVAT Postgres trust+ALLOWED_HOSTS=* 公网暴露。S5 排查：LTAI/token 等已知大值其余零命中 | **🔴 已上浮（§43-9）**：用户侧轮换口令为根治+改 secret 注入；历史 purge 可选 | git grep HEAD 亲验 |
 
 ## 5. 独立复核日志（只记亲手跑过的）
 
@@ -53,4 +53,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-06 13:5x（Round 11 续）：push 通道 4 连败挂起（直连 schannel/HTTP1.1/代理7897×schannel+openssl 全部 TLS 失败；Clash curl 200 但 git 握手被切）——本地 commit 链安全待推（Round11+本条），下轮 cron 自动重试；若下轮仍败上浮🟡网络红线（影响全队 GitHub 同步）。
 - 2026-10-06 15:5x（Round 12）：基线 t0 MATCH+pytest 35p/1skip；**CloudFront 亲测 200**（V10 第2项独立证据）；push 闭环（远端=本地 9f80ca33，上轮挂起解除）。跨线观察：训练/解说语音Agent **终局诚实收档**（referee 两试 FAIL 证据链全+FINAL_REPORT+循环自删+4090 可关机）——诚实失败归档符合 §14.3 Done 定义；H800 卡4 双链（m-pose✅→MB150ep→BALL50ep 排队）+Roboflow 四数据集落盘。
 - 2026-10-06 17:5x（Round 13）：T1 基础设施独立核验全绿（冻结件 schema/SHA链/诚实状态/无预填 + validate_gold 正反例双验）。同期：v5 新王（锁定场44.1%超v4）、H800 批次2收官（REFEREE 0.987 清债/SHOTTYPE 99.6%/BALL2 0.921/COURTKEY 0.696）、T3 WindowRace 子Agent 在途（counterfactual/ 未落盘，MAST 定为下轮首动作验收）、标注器 v2 修坐标映射偏移。⚠️MAST 内部时间标注超前墙钟（179轮标 10-07 01:1x vs 实际 10-06 17:49），以审计墙钟为准记录。
+- 2026-10-06 19:5x（Round 14，本台账最重要一轮）：姊妹审计（docs/architecture/2026-10-06/，worktree 快照 f4274ee0）交叉复核——三项亲验实锤：🔴S1 cvat-compose 口令入库、🔴A2 守卫盲区（**纠正本台账三轮 PASS 认证为 DEGRADED**）、🟡T4 gatekeeper 无字段过滤。S5 已知大值余查零命中。姊妹审计注册为本线权威参考（注意其快照早于主仓 8eeca746，D9/T5 等 stale 项不采信；A3/A4/A7/A8/T1-T3/T6-T8 待逐项复核入账）。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
