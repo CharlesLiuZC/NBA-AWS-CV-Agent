@@ -1,0 +1,137 @@
+// 模块耦合图 — 跨层"到底怎么连起来的"（现状，非期望）
+// 路由: system-modeler + graphviz ｜ 生成: 2026-10-05
+// 读法: 实线=代码里真实存在的连接；虚线=目标态/断链；点线=缺失物。边标签写明耦合机制。
+// 关键结论: 本仓库没有跨包 import，全部跨层连接靠 sys.path.insert + subprocess + 共享 JSON 文件。
+digraph modulemap {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="模块耦合图（现状）— 无跨包 import：全靠 sys.path.insert / subprocess / JSON 文件",
+           nodesep=0.45, ranksep=1.4];
+    node  [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff", color="#4b5563"];
+    edge  [fontname="Microsoft YaHei", fontsize=9, color="#4b5563"];
+
+    videosrc [label="videos/*.mp4\n(11750s 全场, gitignore)", shape=cylinder, fillcolor="#dbeafe"];
+
+    subgraph cluster_cv {
+        label="cv/  感知层（无 __init__.py）"; fontsize=12; color="#9333ea"; style=dashed;
+        rtpipe   [label="rtchain/pipeline.py\nRealtimePipeline + 线程"];
+        rtcore   [label="rtchain/core\nbounded_queue / segments / state_store"];
+        rtpose   [label="rtchain/perception/tracker.py\nYOLO11-pose + bytetrack"];
+        rtscript [label="scripts/\nrun_pipeline · detect_events\ncalibrate_video · benchmark"];
+        spatial  [label="spatial/\ncalibrator(单应) · court_model\nkeypoint_map · alignment"];
+        evt      [label="events/\npose_shot · scoreboard · audio_keyword\ncourt_filter · fusion(多源投票)"];
+        ident    [label="identity/team_assign.py\n躯干 HSV 三聚类→队色"];
+        metrics  [label="metrics/official_adapter.py\n(仅测试引用)"];
+        render   [label="render/overlay.py\n九层叠加/定格/弹道扇形"];
+    }
+
+    subgraph cluster_wm {
+        label="world_model/  世界模型层（状态=存在，非接入）"; fontsize=12; color="#b45309"; style=dashed;
+        wmschema [label="schema.py\npydantic FrameState\n(唯一 writer=state_builder, ADR-0006)"];
+        wmbuild  [label="state_builder.py\n→ worldstate.jsonl"];
+        wmextra  [label="attention_cone · graph_builder\nball_possession · player_agent"];
+        wmteach  [label="teacher.py → qwen3.8-max"];
+    }
+
+    subgraph cluster_missing {
+        label="地图 §1 声明但仓库不存在"; fontsize=12; color="#dc2626"; style=dashed;
+        cfdir    [label="counterfactual/\naction_space·candidates·value·contribution\n→ 0 实现（冠军核心）", fillcolor="#fee2e2"];
+        playerdir[label="agents/player/\n（实际落在 world_model/player_agent.py）", fillcolor="#fee2e2"];
+        kinstar  [label="world_model/kinematics·pressure·space_control·gravity_proxy\n→ 未创建", fillcolor="#fee2e2"];
+    }
+
+    subgraph cluster_agent {
+        label="agent/  解说与运维"; fontsize=12; color="#0e7490"; style=dashed;
+        kern   [label="commentator/agent.py\nbuild_prompt + parse_narration"];
+        rt     [label="runtime/cli.py · http_server.py:8080"];
+        tools  [label="tools/ 四工具\nquery_events · replay_moment\nofficial_metric · similar_plays"];
+        busrd  [label="tools/_bus.py\n读 settings.ANNOT_BUS"];
+        voice  [label="voice/\nbridge(Mock/NotImplemented)\ntts_fallback(Polly) · caption"];
+        ev     [label="eval/\nrun_eval · make_fixture_from_run"];
+        super  [label="supervisor/supervisor.py\ncron 状态机 + 微信审批"];
+    }
+
+    subgraph cluster_data {
+        label="共享 JSON 事实（真正的层间契约）"; fontsize=12; color="#1f6feb"; style=dashed;
+        tracks [label="tracks.jsonl\n契约源: cv/rtchain/contracts.py\n+ schemas/frame_record.schema.json", shape=cylinder, fillcolor="#dbeafe"];
+        evjson [label="events.json\n(无 JSON Schema!)", shape=cylinder, fillcolor="#fef3c7"];
+        wst    [label="worldstate.jsonl / _cone / _graph / _ball", shape=cylinder, fillcolor="#fef3c7"];
+        busj   [label="Annotation 总线 JSON\nschemas/annotation.schema.json\nDATA_CONTRACT 自称 SSOT", shape=cylinder, fillcolor="#dcfce7"];
+        narr   [label="narration.json → narration_guarded.json", shape=cylinder, fillcolor="#dbeafe"];
+        out    [label="成片 mp4 + 字幕", shape=note, fillcolor="#f3f4f6"];
+        kps    [label="schemas/court_keypoints.json\n→ 文件不存在", shape=cylinder, fillcolor="#fee2e2"];
+    }
+
+    subgraph cluster_kb {
+        label="knowledge_base/scripts  唯一代码模块（离线构建）"; fontsize=12; color="#16a34a"; style=dashed;
+        kfetch [label="fetch_espn · fetch_nbacn · fetch_espn_pbp\nfetch_nba_rules · ingest_legacy_stats"];
+        kidx   [label="index_vector(bge-m3→vectors.npy)\nindex_lightrag(图层) · build_kg"];
+        kcorp  [label="processed/ + kg/ + lightrag_data/\n(≈300MB+ 数据资产)", shape=cylinder, fillcolor="#dcfce7"];
+    }
+
+    subgraph cluster_tools {
+        label="tools/  服务·飞轮·外部集成"; fontsize=12; color="#ea580c"; style=dashed;
+        annot  [label="fast_annotator.py\nstdlib HTTP :8127"];
+        golden [label="golden_harvest → retrain → queue"];
+        courtv [label="court_v2/ 01-08 GOLD 多边形链"];
+        mm     [label="mm/ GLM 预标注·ASR 修复链"];
+        deploy [label="deploy/autodl + cloud/cvat-compose\nrun_batch.sh(6 步上云)"];
+        vendored[label="ext/xany · mmpose-main · rag-frameworks\nsupervisely-master · cvat-develop\n≈7,000 文件：只读参考，无入边", fillcolor="#f3f4f6"];
+    }
+
+    skills   [label="skills/ 6 包\npre-annotate · cvat-rescue\nglm-kb-annotate · pro-annotate ..."];
+    schemas  [label="schemas/validate.py"];
+
+    // ---- cv 内部 ----
+    videosrc -> rtscript [label="文件输入"];
+    rtscript -> rtpipe  [label="sys.path.insert\nrun_pipeline.py:18-29"];
+    rtpipe  -> rtcore;
+    rtpipe  -> rtpose   [label="加载 best.pt"];
+    evt     -> spatial  [label="court_filter"];
+    ident   -> tracks;
+
+    // ---- 产物链 ----
+    rtscript -> tracks  [label="writes", color="#1f6feb"];
+    rtscript -> evjson  [label="writes", color="#1f6feb"];
+    tracks  -> wmbuild  [label="reads"];
+    evjson  -> wmbuild  [label="reads"];
+    wmschema -> wmbuild;
+    wmbuild -> wst      [label="writes"];
+    wst     -> wmextra;
+    wmextra -> wmteach;
+    wmteach -> kfetch   [style=invis];
+
+    // ---- 旁路（已登记缺口）----
+    render  -> tracks   [label="直读 tracks", color="#dc2626", style=dashed];
+    render  -> evjson   [label="直读 events（旁路 WorldState）", color="#dc2626", style=dashed];
+    wst     -> render   [label="无连线 ✗", color="#dc2626", style=dotted];
+
+    // ---- agent 侧 ----
+    evjson  -> ev       [label="make_fixture_from_run.py:29"];
+    ev      -> busj     [label="灌 narr_fixture"];
+    busrd   -> busj     [label="只读"];
+    tools   -> busrd;
+    kern    -> tools;
+    kern    -> rt;
+    rt      -> narr;
+    narr    -> render   [label="字幕/时间戳"];
+    render  -> out;
+    voice   -> narr;
+    tools   -> kcorp    [label="✗ 断链: KB_API_URL 无服务端\n降级本地 fixture", color="#dc2626", style=dashed];
+
+    // ---- 目标态 ----
+    wst     -> cfdir    [label="目标态输入", style=dashed, color="#16a34a"];
+    cfdir   -> kern     [label="目标态", style=dashed, color="#16a34a"];
+
+    // ---- 数据/工具 ----
+    annot   -> busj     [label="labels.json 产出", color="#1f6feb"];
+    golden  -> annot    [label="GET /api/labels", color="#ea580c"];
+    golden  -> rtpose   [label="回填 best.pt", color="#ea580c"];
+    courtv  -> spatial  [label="court_v2.pt（未被 cv 消费）", style=dotted, color="#b45309"];
+    mm      -> annot;
+    deploy  -> annot;
+    skills  -> kfetch    [label="sys.path.insert", color="#16a34a"];
+    skills  -> annot;
+    schemas -> busj      [label="校验", color="#16a34a"];
+    spatial -> kps       [label="keypoint_map.py:62 引用缺失文件", color="#dc2626", style=dotted];
+    metrics -> evt       [label="仅 cv/tests 引用 ✗", color="#dc2626", style=dotted];
+}

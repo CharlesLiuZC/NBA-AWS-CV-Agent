@@ -40,22 +40,27 @@
 
 契约规则:①产出物只经声明路径流转,不手工拷贝 ②活状态写 status.json 不写 config ③新增轨道先在本表登记再动工 ④supervisor 的 config.json 与本表保持同源(改一处必改另一处)
 
-## 4. 任务栈(倒排优先级,你维护)
+## 4. 任务栈(2026-10-06 重排,对齐冠军产品架构令 T0-T11;旧栈项已映射保留)
 
-**P0(初赛生死线)**:
-1. [进行中] omni 冒烟→正式 LoRA(并行会话主攻;你只盯状态,完成即验收:runs 出 checkpoint+loss 曲线)
-2. [ ] pairs 正式组装(train.jsonl 全量,事件×副语言条件标签)
-3. [ ] ftv4 正式训练(等 b1 审阅数据回笼;先确认 golden_harvest 进度)
-4. [ ] visualize 渲染器第一帧(cv/render/,overlay-DSL;若无会话认领,你亲自推)
-5. [ ] eval 分桶分析:按 make/miss/引力/诚实边界四桶出弱项表→learning proposals
-6. [ ] 密钥轮换(审计 P0:Handoff 历史 commit 含 OSS Key、autodl_tunnel.py 含 root 密码)——转 L3
+> 主Agent 定位(§14 依赖图):任务卡 Owner 协调+Gate 状态监督+可代办 A 线卡;不持有 B/C 线产品模块。
+> 每项标注 [T卡/Owner/状态];Owner=开发会话/用户/主Agent。
 
-**P1**:
-7. [ ] bili 二轮采集扩量+验收(时长/去重/净增)
-8. [ ] 英文 26 场 MP4 走 OSS 中转上云
-9. [ ] agent/ 目录整体 git 入库(supervisor/MAST 尚未提交)——转 L3 或征得同意后代提交清单
+**P0(§11.1 缺一不可,按依赖图倒排)**:
+1. [T0/A/可代办] Input Manifest:锁定场视频 SHA256+ffprobe 元数据+`exam_side` 占位→run_manifest——**主Agent 亲自**,验收=重跑可定位同一输入、原件只读
+2. [T8α/A/卡] AWS 最小探针(CloudFront+Agent invoke):**被 IAM CreateRole 显式拒绝卡**——等用户联系主办方;每轮复验 SSO token;不 bootstrap、保 boundary
+3. [T1/B+C/等人] Episode+Gold:9 时点纯人工小金标——等用户/标注组;gate6 v2 top5 可作 Top3 证据卡候选预填
+4. [T2/B/第一工程门] Sole Builder:make_demo 旁路修复+versioned v2 shadow(unknown 不压 false)——归 B 线开发会话;主Agent 监督"无旁路"
+5. [T3/B] Prefix+WindowRace P0:gate6 v2(第124轮,SCV 跨度窗口+DV 接入)为其决策候选前身;**DV 稀疏瓶颈**(仅12%帧可算,跟踪密度+视锥严格)已记录
+6. [T4-T6/C] Claim 撤回/VisualSpec/Narration——等 T2 过门
+7. [攒批待批] world_model 五文件(gate6 v2+tests 12/12)——等用户批准后 commit(需用户令,主Agent 不自行 push)
 
-**P2**:ASR 语料入 KB / similar_plays 接 KB / TTS 与画面时间轴对齐实测
+**P1(旧栈遗留映射,不阻塞 P0)**:
+8. [ftv4] 正式训练等 b1 人工审阅(用户/标注组排班)
+9. [flagged 复核臂] sample 311+12-07:41 条 Teacher 复核(等 4090 开机令)
+10. [密钥轮换] 转 L3(用户控制台:OSS AK/SK+AutoDL 密码)
+11. [T9-T11] E2E 降级/ResponseEnvelope(P1)/Demo 路演——10/8 后按冻结表
+
+**四日对齐(§11.2)**:10/6=A:region guard✅(a294e244)+T0 manifest+CloudFront 探针(卡 IAM);B:Top3 目验+小金标;C:Hero 单洞见+claim 词表 | 10/7=WindowRace P0 | 10/8=Hero+E2E+AWS | 10/9=RC1 冻结
 
 ## 5. 运行循环(每轮)
 

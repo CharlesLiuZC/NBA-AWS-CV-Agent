@@ -1,0 +1,43 @@
+// 数据飞轮（黄金链路）— 标注 → 收割 → 重训 → 排队 → 复核 的闭环与基准独立性约束
+// 路由: system-modeler + graphviz ｜ 生成: 2026-10-05 ｜ 口径: 现状（本机 Windows 为主执行位）
+digraph flywheel {
+    graph [rankdir=TB, fontname="Microsoft YaHei", labelloc=t,
+           label="黄金链路飞轮：labels → harvest → retrain → queue → 人工复核（含基准独立性铁律）",
+           nodesep=0.45, ranksep=0.75];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    prep   [label="① 批次备料 run_batch.sh b<n> t0 t1\nfastprep_extract → fastprep_pose（本机 anaconda GPU）", fillcolor="#dbeafe"];
+    upcloud[label="② 上云 scp → /opt/nba/fast_data/<b>/\n③ ossutil cp → oss://nba-aws/<b>/img/ 后删服务器 img", fillcolor="#dbeafe"];
+    serve  [label="④ 云端标注器 https://…/annot/?batch=<b>\nThreadingHTTPServer:8127 ← Caddy；图片 302 OSS 预签名", fillcolor="#e0e7ff"];
+    hum    [label="人工复核（质量顺序铁律\n人审 > 模型预标 > 检测器原始输出）\n小金标一律纯人工 ADR-0002/0005", shape=hexagon, fillcolor="#fde68a"];
+    labels [label="labels.json + queue.json ⚡\n/tools/fast_data/<b>/", shape=cylinder, fillcolor="#dcfce7"];
+    harvest[label="golden_harvest.py\nGET /annot/api/labels?batch=<b>（token 鉴权）\n→ golden_data/{train,val} + data.yaml(kpt_shape[17,3])", fillcolor="#dcfce7"];
+    retrain[label="golden_retrain.py（本机 GPU）\nFTv3 best.pt 暖启动, 30ep cos_lr\n→ pose_ftv4_*/weights/best.pt + LAST_MODEL.txt", fillcolor="#dcfce7"];
+    queue  [label="golden_queue.py --deploy\n按 0检测/低置信/其余 分层打分\n→ queue.json, scp→/tmp→sudo cp 上云", fillcolor="#dcfce7"];
+    deployw[label="权重回灌 cv/scripts/run_pipeline.py\n_annot/runs/pose_finetune/weights/best.pt", fillcolor="#e0e7ff"];
+
+    prep -> upcloud -> serve -> hum -> labels -> harvest -> retrain -> queue -> serve;
+    retrain -> deployw [label="换代 task10: 替换 2107/保留 331"];
+    serve -> labels [label="低置信优先消费 ⚡", style=dashed];
+
+    subgraph cluster_parallel {
+        label="并行的第二条飞轮（球场几何 & 多模态预标）"; fontsize=12; color="#7c3aed"; style=dashed;
+        cvatj  [label="CVAT 9 容器 :8443\nannotator01-05 分工 19 job", shape=cylinder, fillcolor="#dbeafe"];
+        rescue [label="skills/cvat-rescue\n低置信骨骼/球场 → glm-5.3-flash 二次辅助\n→ 渲染复核图 → 人审 → 导出 CVAT 预标注"];
+        courtv [label="tools/court_v2 01-08\nGOLD 多边形标定 → 06_train.sh → 07_eval_gold\nR2FULL p50=54.2 / p90=124.9"];
+        mmpre  [label="tools/mm/pre_annotate + vlm_scene_tag53\n画面标注选型=glm-5.3-flash（9/9 盲评全胜）"];
+        autodl [label="AutoDL tmux: asr/omni/ftv4/bili\nboot3_chain / lr_sweep / autoshutdown_guard", fillcolor="#dbeafe"];
+        cvatj -> rescue -> courtv;
+        mmpre -> cvatj [label="预标注导入", style=dashed];
+        courtv -> autodl [label="paramiko SSH", style=dashed];
+    }
+
+    subgraph cluster_discipline {
+        label="飞轮的三条硬约束（会改变架构选择，不是流程建议）"; fontsize=12; color="#dc2626"; style=dashed;
+        d1 [label="基准独立性：同一家模型不得同时充当\n小金标预标 + 画面标注 + Teacher 复核 + Student 蒸馏源", fillcolor="#fee2e2"];
+        d2 [label="Key 只读 ZHIPU_API_KEY / BAILIAN_* 环境变量\n严禁明文入库；并发安全 6-7 路，429 退避", fillcolor="#fee2e2"];
+        d3 [label="用户优先让路令：用户在线时批处理链立即让路\n→ 所有长链必须断点可续跑", fillcolor="#fee2e2"];
+        d4 [label="删除禁令：清理脚本先出清单报用户\n失败件保留或移隔离目录", fillcolor="#fee2e2"];
+    }
+}

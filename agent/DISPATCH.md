@@ -25,7 +25,7 @@
 - **重新定位**:packet 到场前 **G5=NOT_RUN,官方层显式关闭**——不做任何"已接官方数据"宣称;`api.nba.cn` 滑窗结果只能带 rehearsal 标签。
 - **P0 交付**:①packet 到场 24h 内只读落盘(path/size/SHA/接收时刻)+mapping manifest(字段/dtype/单位/grain/时间锚)+typed exact join+quarantine(歧义不选第一条,方案 §8 表);②C 线解说支撑:三 verdict 模板(robust_open/robust_closed/indeterminate)语料与 claim 词表(方案 §9.2 模板已给骨架)。
 - **纪律**:xFG/Gravity/Leverage 官方定义见配套核验文档 §5;自研 proxy 严禁冒名;范围仍 HOU/DAL。
-- 状态:**已认领 ✅**(kb-rag 会话 2026-10-06 05:4x, conv-20261006-0545-kb-rag-line; 分工=本卡①T7 packet 合同预置②C线 claim 词表素材(源自 houdal 五件套); 卡3 的 P0-B 变体库=下游消费者, 不重复其模板路由工作)
+- 状态:**已认领 ✅**(kb-rag 会话 2026-10-06 05:4x, conv-20261006-0545-kb-rag-line; 分工=本卡①T7 packet 合同预置②C线 claim 词表素材(源自 houdal 五件套); 卡3 的 P0-B 变体库=下游消费者, 不重复其模板路由工作)。②已由 pro-annotate 线代交付(c4c59dbc:claim 词表 12 类+三 verdict 模板 v1,卡7 Round9 冻结稿 PASS);**Round9 转来两条待办:pro_annotate 产物补 role 源标记(annotate 线)/RAG 侧过滤 probability 字段(本卡)**
 
 ## 卡3 · 4090 训练标注 Agent(Hermes 倒序臂) → flagged 复核 + FTv4 支撑(B 线支撑)
 

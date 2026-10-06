@@ -1,0 +1,62 @@
+// 数据血缘图 — 一份逐帧状态如何流到成片；以及"字段有形状、机制未证实"的红线
+// 路由: system-modeler + graphviz ｜ 生成: 2026-10-05 ｜ 口径: 现状（含已登记缺口）
+// 读法: 圆柱=数据对象；实线=已被代码读写；红虚线=契约要求但未落实；灰点线=字段存在但无消费者
+digraph lineage {
+    graph [rankdir=TB, fontname="Microsoft YaHei", labelloc=t,
+           label="数据血缘：Broadcast Video → tracks → events → WorldState → 总线 → 渲染/解说（现状）",
+           nodesep=0.4, ranksep=0.7];
+    node  [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge  [fontname="Microsoft YaHei", fontsize=9];
+
+    vid    [label="源视频 11750s\n(HOU vs DAL 预演素材)", shape=cylinder, fillcolor="#dbeafe"];
+    frame  [label="抽帧 2Hz(离线) / 逐帧(在线)\n⚠ 2Hz 不得冒充在线采样 PRD NFR-7", shape=cylinder, fillcolor="#fef3c7"];
+    track  [label="tracks.jsonl\n{frame,t,seg_id,players[id,bbox,conf,kpts17]}\nwriter: jsonl_writer.py  reader: 4 处", shape=cylinder, fillcolor="#dcfce7"];
+    calib  [label="segment 单应 H + reproj_err + offense_direction\ncourt_kpt.pt 48 点 → RANSAC（ECC 已实测停用）", shape=cylinder, fillcolor="#dcfce7"];
+    team   [label="team_map.json  HSV 三聚类 HOU/DAL/REF", shape=cylinder, fillcolor="#dcfce7"];
+    event  [label="events.json  25 事件/742 帧\nfusion 多源投票(pose+scoreboard+audio+vlm)\n⚠ 无 JSON Schema，dict 直出", shape=cylinder, fillcolor="#fef3c7"];
+    ws     [label="worldstate.jsonl  FrameState(pydantic)\n唯一 writer=state_builder(ADR-0006)", shape=cylinder, fillcolor="#fef3c7"];
+    wsx    [label="+ _cone(注意力锥) · _graph(压力/引力/边)\n+ _ball(orange_blob)", shape=cylinder, fillcolor="#fef3c7"];
+    tl     [label="teacher_labels/  qwen3.8-max 严格 JSON\n⚠ 零代码消费者", shape=cylinder, fillcolor="#f3f4f6"];
+    bus    [label="Annotation 总线 JSON\nmeta/segments/tracks/ball/events/metrics/game_state/narration/provenance\n文档自称全系统 SSOT", shape=cylinder, fillcolor="#dcfce7"];
+    narr   [label="narration.json\n[{t,text}] — t 必须逐字抄自事件", shape=cylinder, fillcolor="#dcfce7"];
+    guard  [label="narration_guarded.json\n数字守门：每个数字须能在总线里查到出处", shape=cylinder, fillcolor="#dcfce7"];
+    movie  [label="成片 mp4（overlay 九层 + 定格 + 字幕 + TTS）", fillcolor="#e0e7ff"];
+
+    vid -> frame -> track;
+    track -> calib [label="alignment L2↔L4 join"];
+    track -> team;
+    track -> event;
+    calib -> event [label="court_filter"];
+    track -> ws;
+    event -> ws;
+    team -> ws;
+    ws -> wsx;
+    wsx -> tl [label="teacher.py 读图+状态"];
+
+    event -> bus  [label="make_fixture_from_run 灌入", color="#b45309"];
+    bus -> narr   [label="_bus.py 只读 → commentator"];
+    narr -> guard;
+    guard -> movie;
+    bus -> movie  [label="时间轴 time_map"];
+
+    // 契约要求 vs 现实：红线
+    ws -> bus     [label="✗ 契约要求 WorldState 入总线\n现实: make_demo 直读 tracks/events 旁路", color="#dc2626", style=dashed];
+    tl -> bus     [label="灰点线: 无消费者", color="#6b7280", style=dotted];
+
+    subgraph cluster_quality {
+        label="742 帧 run 的实测数据质量（缺口合同 §1.1 — 结构存在 ≠ 机制可信）"; fontsize=12; color="#dc2626"; style=dashed;
+        q1 [label="court_xy 填充 0/4468", fillcolor="#fee2e2"];
+        q2 [label="球地面坐标 0 帧；source 100% = orange_blob 候选", fillcolor="#fee2e2"];
+        q3 [label="官方指标 742/742 = none", fillcolor="#fee2e2"];
+        q4 [label="149 帧球点为空但 possessor 非空\n248 帧 possessor 不在该帧球员列表（旧 holder 沿用反模式）", fillcolor="#fee2e2"];
+        q5 [label="单位冲突: court_xy 英尺 vs contract 米制（同字段名）", fillcolor="#fee2e2"];
+        q6 [label="契约不变量 I-1..I-5 目前无校验器强制\n(schemas/validate.py 未接入生产链)", fillcolor="#fef3c7"];
+    }
+
+    ws -> q1 [style=invis];
+    wsx -> q2 [color="#dc2626", style=dotted];
+    event -> q3 [color="#dc2626", style=dotted];
+    wsx -> q4 [color="#dc2626", style=dotted];
+    ws -> q5 [color="#dc2626", style=dotted];
+    bus -> q6 [color="#dc2626", style=dotted];
+}

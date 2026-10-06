@@ -1,0 +1,97 @@
+// 运行时拓扑（容器级现状）— 四台机器 + OSS + 目标态 AWS
+// 路由: system-modeler + graphviz（深度运行时剖析请再走 deployment-topology-analyzer）
+// 生成: 2026-10-05 ｜ 口径: 现状实线；AWS/CI 灰虚线=目标态且 aws/、.github/ 尚未 git 入库
+digraph runtime {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="运行时拓扑：本机编排 → 云服务器标注/CVAT → GPU 训练 → OSS 存储 →（目标）AWS",
+           nodesep=0.5, ranksep=1.6];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    user [label="评委 / 标定员×5 / 运维", shape=hexagon, fillcolor="#fde68a"];
+
+    subgraph cluster_local {
+        label="本机 Windows（D:\\Desktop\\NBA AWS）\nPython = D:/anaconda3/python.exe (3.12) + GPU 4090（已二次关机）";
+        fontsize=12; color="#0e7490"; style=dashed;
+        make  [label="tools/make_demo.py\n全链唯一驱动(subprocess)", fillcolor="#e0e7ff"];
+        gold  [label="golden_harvest / retrain / queue\nfastprep_extract / fastprep_pose", fillcolor="#dcfce7"];
+        cv    [label="cv/ 感知管线 + overlay 渲染\n权重 _annot/runs/*.pt (gitignore)"];
+        kbuild[label="knowledge_base/scripts\nbge-m3 索引 + LightRAG（离线构建）"];
+        superV[label="agent/supervisor + tools/deploy\nparamiko/scp/ossutil 发起端"];
+    }
+
+    subgraph cluster_cloud {
+        label="云服务器 ubuntu@1.14.209.83 = buge.charlesliuzc.cloud\nDocker；只动 nba-*/cvat_* 资源（buge-*/yueyou-* 勿碰）";
+        fontsize=12; color="#ea580c"; style=dashed;
+        caddy [label="Caddy（:443 / :8443 发布）\n/annot/* → reverse_proxy；/api|/func|/git… → cvat-server:8080", fillcolor="#e0e7ff"];
+        annot [label="容器 nba-annotator\nstdlib HTTP :8127（不发布端口）\n挂载 /opt/nba/fast_data → /data\nenv: ANNOT_AUTH_TOKEN/OSS_BASE/FTV3_WEIGHTS", fillcolor="#dcfce7"];
+        netw  [label="docker network: buge_default（内部可达）", shape=component, fillcolor="#f3f4f6"];
+        cvats [label="cvat_server v2.77.0（uvicorn+nginx :8080）\ncommand: init run server nginx", fillcolor="#dbeafe"];
+        cvatu [label="cvat_ui :8000（i18n 补丁）", fillcolor="#dbeafe"];
+        opa   [label="OPA :8181（权限策略）", fillcolor="#dbeafe"];
+        wk    [label="workers: import/chunks/export\n缺 chunks worker → 图片 429", fillcolor="#dbeafe"];
+        pg    [label="Postgres 16 (cvat)\n⚠ POSTGRES_HOST_AUTH_METHOD=trust", shape=cylinder, fillcolor="#fee2e2"];
+        kv    [label="kvrocks + redis（in-mem）", shape=cylinder, fillcolor="#dbeafe"];
+        caddy -> annot [label="reverse_proxy nba-annotator:8127"];
+        caddy -> cvats;
+        caddy -> cvatu;
+        cvats -> pg;
+        cvats -> kv;
+        cvats -> opa;
+        cvats -> wk;
+        annot -> netw;
+        cvats -> netw;
+    }
+
+    subgraph cluster_autodl {
+        label="AutoDL GPU（connect.westc.seetacloud.com:33115, root）\ntmux: asr/omni/ftv4/bili；断点续跑设计"
+        fontsize=12; color="#7c3aed"; style=dashed;
+        ad1 [label="3 个 venv + HF 镜像\nrequirements-{asr,omni,yolo}.txt"];
+        ad2 [label="autoshutdown_guard.sh\n60s 轮询 DONE → OSS 备份 → shutdown"];
+    }
+
+    subgraph cluster_hermes {
+        label="Hermes 203.195.197.190（agent 开发期 + 巡检）"; fontsize=12; color="#16a34a"; style=dashed;
+        h1 [label="monitor_hermes.sh / monitor_autodl_v2.sh\n30min cron + md5 去重"];
+        h2 [label="agent runtime 雏形\ncommentator + eval（v1 已端到端跑通）"];
+        h3 [label="微信通知：训练修复走 pending/ 提案人工审批\nrestart_cap_per_day=3；预算守卫 rate_yuan_hour/daily_budget_yuan"];
+    }
+
+    oss [label="Aliyun OSS nba-aws (oss-cn-beijing)\n<b>/img · kb/<domain> · kb/train_backup · datasets/sportcenter\n⚠ 欠费事故已登记（Handoff §22）", shape=cylinder, fillcolor="#fef3c7"];
+
+    subgraph cluster_aws {
+        label="AWS 账号 405496568869 —— 目标态（aws/ 骨架 24 py 已入库、agent-runtime 载荷 21 py 与 .github/ 仍未入库；region 口径不一致 ap-southeast-1 vs us-east-2）";
+        fontsize=12; color="#6b7280"; style=dashed;
+        cd   [label="CDK 三栈 synth 全绿\ncdk/nbaws/{frontend,backend,agent}_stack.py"];
+        rt   [label="AgentCore Runtime 容器\ncommentator runtime http_server:8080 /invocations /ping"];
+        lam  [label="api-lambdas submit/status/finalize/chat/raw_event\ntool-lambdas + pipeline-worker(→S3/DynamoDB)"];
+        bd   [label="Bedrock claude-sonnet-4-6 + Nova Sonic 双向流", fillcolor="#f3f4f6"];
+        gw   [label="AgentCore Gateway(MCP 同名四工具) + Memory + Identity/Secrets", fillcolor="#f3f4f6"];
+        oidc [label="GitHub OIDC role-to-assume\nenvironment: aws-production（本地文件，未入库）", fillcolor="#f3f4f6"];
+        cd -> rt; cd -> lam; rt -> bd; rt -> gw; oidc -> cd;
+    }
+
+    glm [label="智谱 GLM open.bigmodel.cn\nanthropic 端点(5.3 系) / paas(4.6v)", shape=component, fillcolor="#dbeafe"];
+    bl  [label="百炼 MaaS qwen3.8-max / qwen3-vl-plus", shape=component, fillcolor="#dbeafe"];
+    nba [label="ESPN site.api + api.nba.cn inside", shape=component, fillcolor="#dbeafe"];
+
+    user -> caddy [label="HTTPS /annot/ 与 :8443 CVAT"];
+    make -> cv;
+    gold -> annot [label="GET /api/labels", color="#ea580c"];
+    gold -> oss   [label="ossutil cp/ls"];
+    gold -> pg    [label="CVAT REST + DB 备份", style=dashed];
+    superV -> annot [label="scp → docker cp → restart", color="#ea580c"];
+    superV -> ad1   [label="paramiko SSH", color="#7c3aed"];
+    superV -> caddy [label="docker compose / django-admin migrate", style=dashed];
+    ad1 -> oss      [label="训练备份"];
+    ad2 -> oss;
+    h1 -> ad1       [label="ssh 巡检"];
+    h2 -> superV;
+    cv -> glm       [label="画面/事件标注（skills）", color="#0e7490"];
+    kbuild -> bl    [label="图层抽取 glm-4-flash / Teacher qwen", style=dashed];
+    kbuild -> nba;
+    kbuild -> oss   [label="kb 五件套", style=dashed];
+    h3 -> ad1       [style=dashed];
+    rt -> bd        [label="目标态", style=dashed, color="#6b7280"];
+    annot -> oss    [label="302 预签名图片", color="#1f6feb"];
+}
