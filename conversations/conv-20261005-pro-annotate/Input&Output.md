@@ -79,6 +79,6 @@ DISPATCH 卡2 要求：
 - **246 产物 0 坏碎片**；7 份 raw.txt 诊断留痕
 - 质量抽检 frame_008681（Q4 最晚帧）：申京"倒地拼抢+低位引力钉死双塔"归因链 + 冠军叙事模板解说（奥科吉无球站位让防守收力）——pro 级深度达成
 
-**收尾**：HANDOFF_ANNOTATE_FINAL.md Q4 阻断记录改写为已解除+终态表；GitHub 推送。
+**收尾**：HANDOFF_ANNOTATE_FINAL.md Q4 阻断记录改写为已解除+终态表；memory glm53-model-choice-feedback 追加终局修复记录（10-05 误诊更正+自愈机制+散文输出新坑）；GitHub 推送 `c4c59dbc`（251 文件/9965 行：pro_annotate 全部产物+三脚本修复+audit/probe 工具+claim 词表 spec+会话日志）。
 
 （后续每轮追加）
