@@ -72,3 +72,10 @@
 - guard5 按失败分支走：无产物跳过备份 → 盒自动关机止损（零损失）；链与脚本已备好，新 key 一到即重发
 - 球数据二选一待用户：①提供有效 Roboflow API key（roboflow.com→Account→Keys）②开 H800 从其数据盘 /root/autodl-tmp/ball/(662MB) 拷出；OSS 无备份（已查证）
 - **HTML 修第二处 bug**：collect() 原会用当前面板值覆盖全部 9 帧的 possession → 改为 change 事件逐帧写回（刷新后生效）
+
+## Round 10（06:3x）— 球检测改道 OSS 取数版（用户令：4090 从 Roboflow 爬数据+训练）
+
+- RF key 已吊销（401）→ 发现**更优解**：训练线 Agent 已备 `boot6_ball.sh`+`ball_fetch_roboflow.py`（BALL_STATE_PLAN 方案 B）——**本地 HF 镜像包** `_pack/ball_det/ball_yolo.zip`（164MB，NBA 广播帧域、ball 单类 1945 框、CC BY 4.0），完全不需要 RF key
+- 已推 OSS `train_data/ball_yolo.zip`（164MB ✓ 验证）；boot5_chain.sh 重写 **v2=OSS 取数版**（拉包→解包→服务器端 data.yaml 单类→yolo11n@960 60ep cos_lr patience20→val→产物存在才 ALL-DONE）；guard5 路径更新（ball_det_v1，有产物才备份+关机）
+- **盒又自动关机**（boot5 失败分支）→ 开机探针已挂（5min 轮询，6h 窗口），用户开机即自动接管：部署→发车→探针照旧
+- 待用户：**再开一次 4090**（其余全自动）

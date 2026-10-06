@@ -11,13 +11,13 @@ while true; do
   sleep 60
 done
 sleep 5
-if [ -f $T/runs/ball_v1/weights/best.pt ]; then
+if [ -f $T/runs/ball_det_v1/weights/best.pt ]; then
   $T/nba_dl/venv/bin/python - << 'PYEOF' >> $GL 2>&1
 import oss2
 env = dict(l.split('=',1) for l in open('/root/autodl-tmp/nba_dl/oss_env.local',encoding='utf-8') if '=' in l and not l.startswith('#'))
 b = oss2.Bucket(oss2.Auth(env['OSS_AK'].strip(), env['OSS_SK'].strip()), env['OSS_ENDPOINT'].strip(), env['OSS_BUCKET'].strip())
-b.put_object_from_file('kb/train_backup/ball_v1/best.pt', '/root/autodl-tmp/runs/ball_v1/weights/best.pt')
-b.put_object_from_file('kb/train_backup/ball_v1/val_log.txt', '/root/autodl-tmp/logs/ball_val.log')
+b.put_object_from_file('kb/train_backup/ball_det_v1/best.pt', '/root/autodl-tmp/runs/ball_det_v1/weights/best.pt')
+b.put_object_from_file('kb/train_backup/ball_det_v1/val_log.txt', '/root/autodl-tmp/logs/ball_val.log')
 print('backup ok', flush=True)
 PYEOF
 else
