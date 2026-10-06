@@ -1212,3 +1212,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **排障 3 红全修**：①MB 撞 runs/pose/ 前缀（MA 权重实际路径 runs/pose/runs/court_v2/MA/）②ball data.yaml 被 sed 覆盖掉 train: 首行（ball yaml 首行是 train 非 path）→ 重写 yaml ③ball.flag 误留 → 清 flag 重排链。
 
 **待办**：MB/BALL 完赛验收（MB 对比 R2FULL 54.2px 看升尺寸增益；BALL 看 basketball 类 mAP50）→优者打包。
+
+**§56 训练/解说语音 Agent 自迭代 R12（10-06 :25 cron，维持轮）**：4090 仍关机（开机令已下发，待用户操作）。boot5 待命不变。
