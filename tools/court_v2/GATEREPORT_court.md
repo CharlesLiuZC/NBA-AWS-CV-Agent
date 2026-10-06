@@ -36,3 +36,14 @@
 
 - 排障：分类任务 data= 目录非 yaml；yolo CLI 权重路径含 runs/{task}/ 前缀（第四次踩）
 - 权重位置：runs/classify/runs/court_v2/SHOTTYPE、runs/detect/runs/court_v2/{REFEREE,BALL2,COURTKEY}
+
+## 批次3 · 高分辨率二阶段 · 2026-10-06 深夜
+
+| # | 模型 | 指标 vs 一阶段 | 判定 |
+|---|---|---|---|
+| K2 REFEREE2（1280px 30ep） | mAP50=**0.991** vs J2=0.987 | ✅ 微升——裁判检测饱和 |
+| K3 COURTKEY2（1280px 50ep） | mAP50=0.685 vs J4=0.696 | 🟡 持平——数据上限已现（非分辨率瓶颈） |
+| K4 SHOTTYPE2（960px 25ep 早停@9） | top1=**99.2%** vs J1=99.6% | ✅ 640px 版即最优（更大分辨率无增益且更慢） |
+
+- 排障：referee yaml 又被 sed 覆盖首行 train: → 重写+链式重启（第三次同类坑，需固化"插入 path 而非覆盖首行"）
+- 全部链完赛，GPU 归零待令
