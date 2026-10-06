@@ -1192,3 +1192,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **§43-4 审计Round9（09:5x）**：①C线 claim 词表冻结稿亲读=PASS（四类话语/概率禁令/forbidden_phrases/降级路径齐全，显示层闸门高质量）②🟡建议：pro_annotate 反事实类产物（counterfactual_pro.json 的 alternatives.probability=0.45等、space_gravity.json 的 gravity_rank）**均无 role/not_for_display 源标记**——KB 数据本身合规，但卡2 RAG 索引时应过滤 probability/xfg_est 字段防原句漏进解说候选（参照 teacher.py L126 源头钉死先例）。修复建议归 annotate 线+卡2，审计不代改。基线：t0 MATCH+35p/1skip。触发门无变化。
 
 **§52 训练/解说语音 Agent 自迭代 R8（10-06 :25 cron，维持轮）**：4090 仍关机；任务栈无本地未决项（P0-A/B/C①✅，C②弹药就绪等 10min GPU）。审计 R9 提醒的"probability/xfg_est 防漏进解说"已核对本线防线：守门器 v2 天然免疫（N17"获胜概率 73.5%"即被拦用例）+ 变体库构造性无数字，无需动作（源头修复归卡2/annotate 线，遵守隔离）。
+
+**§53 训练/解说语音 Agent 自迭代 R9（10-06 :25 cron，维持轮）**：4090 仍关机。预打包 **P0-C② 一键链** `tools/deploy/autodl/boot5_referee.sh` + `referee_boost.tar.gz`（合并→70ep 热启动续训→val 验收：player 不得回退>2pt / referee 冲≥0.70，pseudo 全进 train、val 保持纯净人工集）——**下次开机三条 scp/bash 命令 15 分钟清账**。
