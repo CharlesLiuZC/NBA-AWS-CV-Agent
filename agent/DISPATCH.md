@@ -61,7 +61,7 @@
 - **交付**:①`artifacts/audits/GATE_LEDGER.md` 唯一台账(T0-T11×G0-G7×V0-V10×存在/接入/Gate三层状态词,每轮刷新)②红线扫描零容忍(calibrated_probability恒null/官方不冒名/no-bypass/future泄漏/密钥)③T2 no-bypass负例验收、T1小金标抽验、V4/V7/V8见证。
 - **纪律**:只读业务资源;产物只落 artifacts/audits/ 与 docs/audit/;🔴发现立即上浮。
 - 运行合同:`docs/specs/2026-10-06-审计线自主迭代SelfPrompt.md`(每2h自迭代循环 automation-335159ec 已挂)。
-- 状态:✅ 台账v0+Round5红线扫描(🔴xfg_est已上浮);**Round6(03:5x) T2切片1独立复核 PASS**——守卫亲跑exit0(干净5/overlay归T5/新违规0)+pytest 33/33+make_demo:126 import实证+🔴三层钉死闭环确认+±2s as-of确认,三方一致;Round7卡3增量扫描零违例+hero19/19亲跑;Round8守门24/24+样例包审计通过(T6齐装);Round9词表冻结稿PASS+pro_annotate🟡标记建议;Round10 R9回应闭环;Round11(13:5x)攒批入库亲核8eeca746+守卫复跑exit0→BP5解锁;剩余门控:v2 shadow(攒批待用户批)/overlay归T5/T1小金标抽验(等卡1冻结)/V4见证(等T3) ▢
+- 状态:✅ 台账v0+Round5红线扫描(🔴xfg_est已上浮);**Round6(03:5x) T2切片1独立复核 PASS**——守卫亲跑exit0(干净5/overlay归T5/新违规0)+pytest 33/33+make_demo:126 import实证+🔴三层钉死闭环确认+±2s as-of确认,三方一致;Round7卡3增量扫描零违例+hero19/19亲跑;Round8守门24/24+样例包审计通过(T6齐装);Round9词表冻结稿PASS+pro_annotate🟡标记建议;Round10 R9回应闭环;Round11攒批入库亲核→BP5解锁;Round12(15:5x)CloudFront亲测200+push闭环+V10前2/4绿(T8α PASS);剩余门控:v2 shadow(攒批待用户批)/overlay归T5/T1小金标抽验(等卡1冻结)/V4见证(等T3) ▢
 
 ---
 

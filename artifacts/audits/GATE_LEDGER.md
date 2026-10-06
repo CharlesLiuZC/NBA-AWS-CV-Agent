@@ -16,8 +16,8 @@
 | T5 Timeline/VisualSpec | P0/C+B | NOT_RUN | — |
 | T6 Narration/TTS | P0/C | NOT_RUN | 训练/解说语音Agent 推进中（三verdict模板路由/数字守门） |
 | T7 Official Adapter | P0/A 知识库线 | NOT_RUN | G5 合同态：packet 未到，official 显式关闭；api.nba.cn 仅 rehearsal 标签 |
-| T8α AWS 探针 | P0/A | **BLOCKED(IAM)** | region guard 已修（a294e244 亲核入 git log）；IAM CreateRole 显式拒绝=等用户联系主办方；runbook 预置 |
-| T8β 内容接入 | P0/A | NOT_RUN | 等 T5/T6 |
+| T8α AWS 探针 | P0/A 主Agent+子Agent | **PASS（10-06 15:5x 审计复测）** | CDK 三栈 CREATE_COMPLETE 一次成功（IAM 卡点经 NBAWS_IMAGE_SOURCE=ecr 开关绕行）；**CloudFront https://d93lj63gvn208.cloudfront.net/ 审计亲测 HTTP 200/10862B/0.71s**（本机直测，非转述）；架构裁决=ecr=部署/codebuild=CI |
+| T8β 内容接入/V10 | P0/A | **DEGRADED（2/4 绿）** | ✅us-east-1 部署+✅CloudFront 外网可访问（均独立复核）；⏳Agent 实际 invoke、⏳日志/输出——A 线待办（MAST 155轮后），补齐后审计复核 V10 全项 |
 | T9 E2E/Degrade | P0/A+B+C | NOT_RUN | 10/8 |
 | T10 ResponseEnvelope | P1 | NOT_RUN | 仅 10/8 中午 P0 全绿才排 |
 | T11 Demo/Q&A | P0/C | NOT_RUN | 10/9 |
@@ -51,4 +51,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-06 11:5x（Round 10）：基线 t0 MATCH + pytest 35p/1skip。**R9🟡回应复核闭环**：卡3 §52 核对"T6 防线天然免疫"（守门器 N17 获胜概率拦截=我 Round 8 亲跑的 24/24 冻结集证据；变体库构造性无数字）——与审计判定一致，PASS。源头修复仍开放（annotate 线补标记/卡2 RAG 过滤，等其管线落地时审计跟进）。正面观察：boot5 referee 一键链写入 val 纯净纪律（pseudo 全进 train/val 纯人工集）= 10-04 审计 R5 泄漏风险在数据设计层被遵守。
 - 2026-10-06 13:5x（Round 11）：基线 t0 MATCH+pytest 35p/1skip；**攒批入库独立复核 PASS**——8eeca746 亲核（23文件+1318/-15 含 teacher/value/T0/守卫/metamorphic）+ 入库后 no_bypass_guard 复跑 exit=0（干净5/新违规0）。同期 AWS 探测突破（主Agent 155轮：WorkloadRole 白名单 Sonnet4.6+Qwen3-VL-235B、SageMaker Job 通道成立、S3/CloudFront us-east-1 通、g5b 验证作业 InProgress；CDK CreateRole 仍卡）——T8α 的 CloudFront 侧现实验证归 A 线，审计待其产物后复核 V10。R4 目验双标准推荐（cand5 vs cand4）仍待用户一词冻结=T1 解锁键。
 - 2026-10-06 13:5x（Round 11 续）：push 通道 4 连败挂起（直连 schannel/HTTP1.1/代理7897×schannel+openssl 全部 TLS 失败；Clash curl 200 但 git 握手被切）——本地 commit 链安全待推（Round11+本条），下轮 cron 自动重试；若下轮仍败上浮🟡网络红线（影响全队 GitHub 同步）。
+- 2026-10-06 15:5x（Round 12）：基线 t0 MATCH+pytest 35p/1skip；**CloudFront 亲测 200**（V10 第2项独立证据）；push 闭环（远端=本地 9f80ca33，上轮挂起解除）。跨线观察：训练/解说语音Agent **终局诚实收档**（referee 两试 FAIL 证据链全+FINAL_REPORT+循环自删+4090 可关机）——诚实失败归档符合 §14.3 Done 定义；H800 卡4 双链（m-pose✅→MB150ep→BALL50ep 排队）+Roboflow 四数据集落盘。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
