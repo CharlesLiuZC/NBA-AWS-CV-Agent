@@ -42,3 +42,12 @@
 - boot4_chain.sh：组装→v4 热启动×5e-5×cosine×1ep→双评估（锁定场 vs 42.1%/干净域 vs 43.6%）；guard4=4h 超时保险→OSS kb/train_backup/v5/→自动关机
 - 16:40 发车，GPU 61%/18.8GB；**ETA：训练 ~30-40min + 评估 ~15min ≈ 17:30 ALL-DONE → ~17:45 关机**
 - 探针计划：17:00 中程（loss 定拍）→ 17:25 尾段 → 17:35+ 密探 eval 结果
+
+## Round 6（04:5x）— v5 训练早夭 + 盒自动关机（止损回报）
+
+- 16:41 探针 GPU 61%/18.8GB 正常 → ~16:50 起 SSH banner 立失（Hermes 对照正常）= **盒已下电**
+- **最可能链路**：v5_train 早夭（原因待取证）→ 链无条件走完 → ALL-DONE → guard4 备份空目录 → sleep30 → shutdown（~16:47）
+- **待取证**：重启后 `tail /root/autodl-tmp/logs/v5_train.log`（崩溃堆栈）+ boot4.log + autoshutdown4.log 时间戳
+- 疑点清单：VRAM OOM（18.8/24GB 边缘）/ en 对长度触发截断异常 / data 校验拒收合成对
+- **止损**：连败 1 次；唤醒条件=用户控制台确认状态并开机 → 我立即取日志定位 → 修复 → 重发车
+- 成本损失：~¥0.5 GPU；guard4 的 OSS 备份为空目录（无产物损失）
