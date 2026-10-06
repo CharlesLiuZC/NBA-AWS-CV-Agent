@@ -27,3 +27,10 @@
 - 复核臂完成: 224/224 唯一 flagged 100% 覆盖（193+31，flagged 条目数 352 含同帧多违规）
 - 应用修正 224 帧逐帧 JSON（game/possession/material_type + confidence，`_review` 标记）
 - 复跑验证器: **sample 311→83 (0.8%)、12-07 41→5 (2.0%)**——预注册验收线（≥95% 覆盖 + 显著下降）双 PASS
+
+## Round 4（03:5x）Agent 目验臂 — 用户令"执行下一步"
+
+- eyetest_candidates.py: 5 候选×4 帧 VLM 打分。**关键发现：污染=yes 全员一致（台标/比分条=转播固有，不作淘汰项）**。
+- 双标准推荐：分数 Top=**cand5**（t=3341.83，clarity9/suit7）；规格契合 Top=**cand4**（t=3301.01，挡拆+轮转=方案§5 WindowRace 原型，identity9 利好 V3）。
+- 待用户一词冻结（「4」或「5」）→ 触发小金标量产（prefill 建议→人工确认→V3）。
+- 发现并修复：artifacts/gold_prep 被 gitignore，GATEREPORT 等小文件此前未入库——已 -f 强制入库（862f1a4a）。
