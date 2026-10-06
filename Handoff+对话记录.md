@@ -1258,3 +1258,4 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 - **⚠️事故（已恢复）**：对比脚本首次运行时 git HEAD 旧 builder CLI（无 out 参数）直写 run 目录，把 20261002-164143 全量 worldstate.jsonl（742帧 pre-asof）覆盖成 108 帧窗口版；已用 77d70a5e（pre-asof）+原输入重建 742 帧恢复，与 v2asof 差 155帧/224实例=T2切片1 存档证据逐数吻合（等价原件）。教训：跑历史版 builder 必须隔离输入/输出目录。
 - **欠账/裁量**：①AOCI maintain 两次超时+report 被 volume_read_only 拒，三文件 Entry 待下次批次 ②P0复核方案§7（执行中入库）要求 StateRef 保留 schema/timebase，超出派发令字段清单，未扩范围待主Agent裁 ③改动未提交 git。
 **§43-12 审计Round17（10-07 01:5x）**：第⑤必读消化入账（七步令=审计基线、五处强制修改=新检查项、P0-Page~P1-Search 门纳入 V 跟踪）；V 编号维持架构令§13（D4 争议关闭）。基线 t0 MATCH+pytest 92p。A2/S1 悬置 6h+（§43-11 升级维持）。
+**§43-13 审计Round18（10-07 02:3x）· 用户裁定"1"执行**：§43-11 选项①落地——**A2 修复正式派发卡5**（DISPATCH 卡5 状态行已记派发令+三点修复要求+验收归审计线复核；承接窗口建议=conv-20261006-0130-BP5v2shadow迁移）。基线 t0 MATCH+pytest 92p/1skip。S1 口令轮换仍待用户控制台操作。

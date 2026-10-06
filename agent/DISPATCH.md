@@ -46,6 +46,7 @@
 - **注意**:world_model 五文件攒批改动(gate6 v2+tests 12/12,Handoff §39)在途,先 rebase 该批再动 T2,避免双写冲突。
 - **验收**:no-bypass 负例(renderer 直读 tracks=FAIL)、V0/V1(来源完整/硬不变量零)。
 - 状态:**已认领 ✅**(2026-10-06 03:3x, self-loop 会话=conv-20261006-0321-self-loop通用自主迭代协议;**Round1 BP1-BP4 全绿**(03:4x,world_model/GATEREPORT_T2.md):BP2 teacher.py xfg_est 红线闭环(§43,解析端钉死 null)+BP3 ±2s 泄漏根治(as-of)+BP4 make_demo 经唯一 builder+--facts-only+no-bypass 守卫(干净6/缺口1归T5/新违规0),全套回归 29/29;**BP5 v2 shadow 挂起**=动攒批五文件等用户批准 commit;remaining gap=既有 run worldstate.jsonl 旧 abs 版待重建+narrate fixture 迁移归 T5/T6)
+- **🔴A2 修复派发令(2026-10-07 02:3x 用户裁定'1'=选项①,审计线代记)**: no_bypass_guard.py 守卫盲区修复归卡5 续作窗口(原 conv-0321 已停滞,可由 BP5v2shadow 迁移窗口 conv-20261006-0130 承接): ①PAT 由仅 tracks.jsonl 扩 events.json ②消费者黑名单补 gate6_preview/space_control/fullgame_adapter ③守卫自测负例(teacher.py:145 读 events.json 应命中)。修后审计线复核方可回 PASS。S1(口令轮换)仍等用户控制台。
 - **卡4→卡5 协作交付(2026-10-06 03:5x)**: `tools/pred_court/court_h_observation.json` 已入库(每帧 H world_ft→px+valid+quad_px+206切镜段表+provenance; 验收证据 tools/court_v2/GATEREPORT_court.md BP-2)——T2 消费请作 observation source,勿另算 H; invalid 3 帧原因在 invalid_reason 字段。合同细节找卡4(conv-20261006-0329-court-v2-h800)
 
 ## 卡6 · AWS/CDK Agent → T8α 最小探针(A 线)
