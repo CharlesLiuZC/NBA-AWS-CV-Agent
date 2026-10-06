@@ -88,8 +88,9 @@ def build(run_dir: Path = None, t0=None, t1=None, *,
                 pl = PoseLite(
                     ankle_l=pt(k, 15), ankle_r=pt(k, 16),
                     hip_mid=PosePoint(xy=hip_mid(p)) if hip_mid(p) else PosePoint(visible=False),
-                    shoulder_mid=PosePoint(xy=((k[5][0] + k[6][0]) / 2, (k[5][1] + k[6][1]) / 2)
-                                           if len(k) > 6 and k[5][:2] != [0, 0] else PosePoint(visible=False)),
+                    shoulder_mid=(PosePoint(xy=((k[5][0] + k[6][0]) / 2, (k[5][1] + k[6][1]) / 2))
+                                  if len(k) > 6 and k[5][:2] != [0, 0] and k[6][:2] != [0, 0]
+                                  else PosePoint(visible=False)),
                     nose=pt(k, 0))
                 # 速度: 像素/0.12s(粗);球场系速度待 L2 单应接入后回填 v1
                 pv = next((q for q in prev if q["id"] == p["id"]), None)
