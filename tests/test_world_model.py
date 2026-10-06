@@ -92,6 +92,43 @@ def test_policy_low_pressure_prefers_shoot():
     assert top in ("shoot", "drive")
 
 
+# ── value_block(DV 接入 decide) ──
+
+def test_decide_includes_value_block():
+    me = PlayerState(player_id="a", team="DAL", possession=True,
+                     pose={"hip_mid": {"xy": (0, 0)}}).model_dump()
+    m1 = PlayerState(player_id="m1", team="DAL", pose={"hip_mid": {"xy": (200, 0)}},
+                     pressure={"open_px": 500.0}).model_dump()
+    m2 = PlayerState(player_id="m2", team="DAL", pose={"hip_mid": {"xy": (400, 0)}},
+                     pressure={"open_px": 100.0}).model_dump()
+    opp = PlayerState(player_id="b", team="HOU",
+                      pose={"hip_mid": {"xy": (80, 0)}},
+                      pressure={"pressure_score": 0.9}).model_dump()
+    r = decide(_fs([me, m1, m2, opp], holder="a"), "a")
+    v = r["value"]
+    assert v["best_pass"]["target"] == "m1", "open_px 更大的队友应为最佳传球目标"
+    assert v["dv"] is not None, "≥2 候选时 DV 必须可算"
+    assert v["gravity"] == "N/A" and v["xfg"].startswith("N/A")
+
+
+def test_value_block_no_mates_honest():
+    me = PlayerState(player_id="a", team="DAL", possession=True,
+                     pose={"hip_mid": {"xy": (0, 0)}}).model_dump()
+    opp = PlayerState(player_id="b", team="HOU",
+                      pose={"hip_mid": {"xy": (80, 0)}}).model_dump()
+    r = decide(_fs([me, opp], holder="a"), "a")
+    assert r["value"]["dv"] is None and r["value"]["best_pass"] is None
+
+
+def test_observation_carries_open_px():
+    me = PlayerState(player_id="a", team="DAL", possession=True,
+                     pose={"hip_mid": {"xy": (0, 0)}}).model_dump()
+    m1 = PlayerState(player_id="m1", team="DAL", pose={"hip_mid": {"xy": (200, 0)}},
+                     pressure={"open_px": 320.5}).model_dump()
+    obs = observation(_fs([me, m1], holder="a"), "a")
+    assert obs["visible_teammates"][0]["open_px"] == 320.5
+
+
 # ── state_builder / graph 产物健全性(若产物存在) ──
 
 def test_worldstate_product_sanity():

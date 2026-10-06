@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 import math
 
+from value import value_action, decision_value  # noqa: E402
+
 
 def _dist(a, b):
     pa = a.get("pose", {}).get("hip_mid", {}).get("xy")
@@ -49,7 +51,8 @@ def observation(fs, pid, R_px=600):
                 rel = abs((ang - center + 180) % 360 - 180)
                 if rel > cone.get("peripheral", 90):
                     continue  # 视锥外=不可观测(纪律:不喂全局真值)
-        item = {"player_id": o["player_id"], "team": o.get("team"), "dist_px": round(d, 1)}
+        item = {"player_id": o["player_id"], "team": o.get("team"), "dist_px": round(d, 1),
+                "open_px": (o.get("pressure") or {}).get("open_px")}
         if o.get("team") == me.get("team"):
             vis_t.append(item)
         else:
@@ -99,6 +102,24 @@ def rule_policy(obs):
             "rationale": f"pressure={press} open_mates={len(open_mates)} defenders={len(opps)}"}
 
 
+def value_block(obs):
+    """传球价值评估(手册 §8.3): V(best pass) − E[V(alternatives)];gravity/xfg 诚实 N/A"""
+    mates = obs["visible_teammates"]
+    if not mates:
+        return {"best_pass": None, "dv": None, "reason": "no_visible_teammates"}
+    nd = obs["nearest_defender"]
+    scored = []
+    for m in mates:
+        v, comp = value_action(m, nd, 0.0)  # 引力边不在局部观测,按 0 计并显式声明
+        scored.append({"target": m["player_id"], "dist_px": m["dist_px"], "v": v,
+                       "components": comp})
+    scored.sort(key=lambda x: -x["v"])
+    best, alts = scored[0], scored[1:]
+    dv = decision_value(best["v"], [a["v"] for a in alts]) if alts else None
+    return {"best_pass": best, "pass_candidates": len(scored), "dv": dv,
+            "gravity": "N/A", "xfg": "N/A(I-2 禁猜)"}
+
+
 def decide(fs, pid):
     """v0.2: phase 门控——仅当"当帧看见球且置信≥0.5"才决策(花絮/暂停帧 skip)"""
     ball = fs.get("ball", {})
@@ -112,7 +133,7 @@ def decide(fs, pid):
         return None
     if not obs["self"]["possession"]:
         return {"skip": "not_possessor", "observation": obs}
-    return {"observation": obs, **rule_policy(obs)}
+    return {"observation": obs, **rule_policy(obs), "value": value_block(obs)}
 
 
 if __name__ == "__main__":

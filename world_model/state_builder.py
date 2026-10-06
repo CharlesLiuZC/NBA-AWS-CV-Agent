@@ -8,6 +8,11 @@
 
 v0 范围(诚实边界):players/court_xy/velocity/kpts→pose子集/team_map 分队/events 窗口挂载;
 orientation/attention_cone/pressure/space 待 v1(kinematics/cone/pressure 接入后回填)。
+
+T2 切片1(2026-10-06):①事件挂载改严格 as-of——只挂 t_event <= t_frame 的过去事件
+(默认 2s 回看窗,asof_window_s 可配),修复审计§4.2 future 泄漏硬伤;②build() 支持
+显式 tracks/events/team_map/out 路径(供 world_model/pipeline_entry.py 唯一入口
+进程内调用),run_dir 位置签名保持兼容。本文件仍是唯一 FrameState writer(方案§2.3)。
 """
 import argparse
 import json
@@ -34,19 +39,39 @@ def pt(k, i):
         return PosePoint(visible=False)
 
 
-def build(run_dir: Path, t0=None, t1=None):
-    events = json.loads((run_dir / "events.json").read_text(encoding="utf-8"))["events"]
+def build(run_dir: Path = None, t0=None, t1=None, *,
+          tracks_jsonl=None, events_json=None, team_map_json=None,
+          out_path=None, asof_window_s: float = 2.0):
+    """唯一 FrameState writer。
+
+    输入两种等价给法:
+      - run_dir: 读 <run_dir>/{tracks.jsonl, events.json, team_map.json},写 <run_dir>/worldstate.jsonl
+      - 显式路径 tracks_jsonl/events_json/out_path(优先于 run_dir;team_map_json 可缺省
+        或指向不存在的文件 → 无分队信息,按 unknown 处理,不编造)
+    as-of 纪律(审计§4.2 修复): 只挂 0 <= t_frame - t_event <= asof_window_s 的
+    过去事件(默认 2s 回看窗,可配);未来事件绝不进入当前帧(future isolation,方案§2.2)。
+    返回输出文件 Path。
+    """
+    if run_dir is not None:
+        run_dir = Path(run_dir)
+    elif tracks_jsonl is None or events_json is None or out_path is None:
+        raise ValueError("build(): 需要 run_dir,或显式给出 tracks_jsonl/events_json/out_path")
+    tracks_jsonl = Path(tracks_jsonl) if tracks_jsonl is not None else run_dir / "tracks.jsonl"
+    events_json = Path(events_json) if events_json is not None else run_dir / "events.json"
+    team_map_json = Path(team_map_json) if team_map_json is not None else run_dir / "team_map.json"
+    out_path = Path(out_path) if out_path is not None else run_dir / "worldstate.jsonl"
+
+    events = json.loads(events_json.read_text(encoding="utf-8"))["events"]
     team = {}
-    tm = run_dir / "team_map.json"
-    if tm.exists():
+    if team_map_json.exists():
         team = {int(k): v["team"] for k, v in
-                json.loads(tm.read_text(encoding="utf-8"))["tracks"].items()}
+                json.loads(team_map_json.read_text(encoding="utf-8"))["tracks"].items()}
     frames = {}
-    with open(run_dir / "tracks.jsonl", encoding="utf-8") as f:
+    with open(tracks_jsonl, encoding="utf-8") as f:
         for line in f:
             d = json.loads(line)
             frames.setdefault(d["t"], []).extend(d.get("players", []))
-    out = run_dir / "worldstate.jsonl"
+    out = out_path
     n = 0
     with out.open("w", encoding="utf-8") as f:
         for t in sorted(frames):
@@ -79,10 +104,13 @@ def build(run_dir: Path, t0=None, t1=None):
                     pose=pl,
                     velocity=vel_px,
                     speed=math.hypot(*vel_px) if vel_px else None))
+            # as-of 事件挂载:只挂已发生(0 <= t - e_t <= asof_window_s,默认 2s)的事件。
+            # 未来事件进窗口 = future isolation 泄漏(架构令:决策特征只读 [T0-2s,T0],
+            # 真实结果严禁倒灌排序;审计§4.2 硬伤)
             win = [EventRecord(id=e["id"], type=e["type"], t=e["t"][0],
                                actors=[f"track_{a[-1]}" for a in e.get("actors", [])],
                                zone=e.get("zone") or None, conf=e.get("conf"))
-                   for e in events if abs(e["t"][0] - t) <= 2.0]
+                   for e in events if 0 <= t - e["t"][0] <= asof_window_s]
             # phase_hint(场景标签体系 v0): 按事件类型推断(手册 EVENT_TAXONOMY 对齐起步)
             types = {e.type for e in win}
             if {"make", "shot"} & types:
@@ -101,12 +129,15 @@ def build(run_dir: Path, t0=None, t1=None):
             n += 1
     print(f"WorldState v0: {n} 帧 → {out}")
     print(f"players均值: {sum(len(f2) for f2 in frames.values()) / max(len(frames), 1):.1f}")
+    return out
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--window", nargs=2, type=float, default=None)
+    ap.add_argument("--asof-window", type=float, default=2.0,
+                    help="as-of 回看窗秒数:只挂 [t-窗, t] 的过去事件,默认 2")
     a = ap.parse_args()
     rd = Path(a.run_dir)
-    build(rd, *(a.window if a.window else (None, None)))
+    build(rd, *(a.window if a.window else (None, None)), asof_window_s=a.asof_window)

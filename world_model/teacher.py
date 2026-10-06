@@ -3,7 +3,7 @@
 """Teacher JSON 产出器(手册 §9.1)——video keyframes + WorldState → 百炼 qwen3.8-max → 严格 JSON ground truth candidate
 输出 schema(手册 §10 事件标签集,人审只改关键字段):
   {event_id, t_window, event, key_players[], space_creator[], gravity_creator[],
-   actual_action, alternatives[{action,xfg_est,risk,space_delta}], why, counterfactual, confidence}
+   actual_action, alternatives[{action,xfg_est(恒null),risk,space_delta}], why, counterfactual, confidence}
 用法: python world_model/teacher.py --run-dir artifacts/runs/<id> [--event-id eee4ad2] [--model qwen3.8-max]
 产出: artifacts/runs/<id>/teacher_labels/<event_id>.json"""
 import argparse
@@ -81,7 +81,7 @@ SCHEMA_DESC = """{
  "space_creator": ["P45", ...],
  "gravity_creator": ["P45", ...],
  "actual_action": "shoot|drive|pass|screen|cut|hold|other",
- "alternatives": [{"action": "pass_corner", "xfg_est": 0.0-1.0或null, "risk": "low|mid|high", "space_delta": "±m²或null"}],
+ "alternatives": [{"action": "pass_corner", "xfg_est": "恒null(官方xFG未接入,禁止估计,not_for_display)", "risk": "low|mid|high", "space_delta": "±m²或null"}],
  "why": "≤40字,基于时间轴证据(引用压力/引力数字)",
  "counterfactual": "≤40字,若走首选alternative会发生什么",
  "confidence": 0.0-1.0
@@ -89,7 +89,7 @@ SCHEMA_DESC = """{
 
 SYSTEM = """你是 NBA 战术分析 Teacher(冠军路线手册 §9.1)。输入=关键帧+WorldState 时间轴。
 任务:产出**严格 JSON** 的 ground truth candidate(供人工仅修正关键字段)。
-规则:①只输出一个 JSON 对象,无任何其他文字/代码围栏 ②数字必须来自时间轴(压力prs/引力grav/持球),禁止编造 ③不确定字段=null ④why/counterfactual 必须引用具体证据(如"grav+0.25 吸走协防") ⑤I-2 禁猜"""
+规则:①只输出一个 JSON 对象,无任何其他文字/代码围栏 ②数字必须来自时间轴(压力prs/引力grav/持球),禁止编造;xfg_est 一律 null(官方 packet 未接入) ③不确定字段=null ④why/counterfactual 必须引用具体证据(如"grav+0.25 吸走协防") ⑤I-2 禁猜"""
 
 
 def call_teacher(model, kf, tl_text, event_hint):
@@ -120,6 +120,16 @@ def parse_json_loose(txt):
         return json.loads(m.group(0))
     except json.JSONDecodeError:
         return None
+
+
+def sanitize(obj):
+    """话语纪律兜底:xfg_est 在官方 packet 接入前恒 null——LLM 填了数值也钉死(Handoff §43 红线)。"""
+    if not isinstance(obj, dict):
+        return obj
+    for alt in obj.get("alternatives") or []:
+        if isinstance(alt, dict) and alt.get("xfg_est") is not None:
+            alt["xfg_est"] = None
+    return obj
 
 
 def main():
@@ -176,7 +186,7 @@ def main():
     hint = (f"CV 检测到 {ev['type']}" + (f",区域{ev['zone']}" if ev.get("zone") else "")
             + f",conf={ev.get('conf')},make={ev.get('make')}")
     txt, dt, tok = call_teacher(a.model, kf, timeline(win), hint)
-    obj = parse_json_loose(txt)
+    obj = sanitize(parse_json_loose(txt))
     out_dir = rd / "teacher_labels"
     out_dir.mkdir(exist_ok=True)
     (out_dir / f"{ev['id']}.json").write_text(

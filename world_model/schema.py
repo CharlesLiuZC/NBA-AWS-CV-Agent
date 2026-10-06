@@ -65,6 +65,7 @@ class PressureState(BaseModel):
     distance_ft: Optional[float] = None
     closing_speed: Optional[float] = None         # ft/s
     pressure_score: Optional[float] = None        # gravity_proxy 填充,勿用 distance 冒名(纪律#5)
+    open_px: Optional[float] = None               # 离最近异队者像素距离(space_control 填充,value.py 消费)
 
 
 class PlayerState(BaseModel):

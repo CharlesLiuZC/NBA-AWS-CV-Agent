@@ -94,6 +94,8 @@ def main():
     ap.add_argument("--freeze-top", type=int, default=2)
     ap.add_argument("--narrate", action="store_true", help="生成解说词(直连事件JSON)+数字守门")
     ap.add_argument("--style", default=None)
+    ap.add_argument("--facts-only", action="store_true",
+                    help="止于事实层(经唯一 builder 产 worldstate.jsonl,不渲染)——T3/T4 消费者入口")
     a = ap.parse_args()
 
     if a.run_dir:
@@ -116,8 +118,23 @@ def main():
             cmd += ["--audio", a.audio]
         sh(cmd)
 
+    # T2 切片1(no-bypass 第一刀): CV 产出 tracks/events 后,进程内 import 唯一入口
+    # 生成 FrameState(worldstate.jsonl,严格 as-of)。唯一 writer 仍是
+    # world_model/state_builder.py(唯一入口=world_model/pipeline_entry.py,其薄封装);
+    # make_demo 从此 import world_model,不再以子进程/手动命令方式旁路调用 builder。
+    sys.path.insert(0, str(ROOT))
+    from world_model.pipeline_entry import build_worldstate
+    build_worldstate(run_dir / "tracks.jsonl", run_dir / "events.json",
+                     run_dir / "team_map.json", run_dir / "worldstate.jsonl")
+
     if a.narrate:
         narrate(run_dir, a.style)
+
+    if a.facts_only:
+        ws = run_dir / "worldstate.jsonl"
+        assert ws.exists() and ws.stat().st_size > 0, "facts-only 模式下 worldstate.jsonl 必须已产出"
+        print(f"[make_demo] facts-only 完成: {ws} ({ws.stat().st_size} B)")
+        return
 
     cmd = [PY, "cv/render/overlay.py", "--run-dir", run_dir,
            "--freeze-top", a.freeze_top]
