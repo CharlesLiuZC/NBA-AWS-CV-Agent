@@ -161,11 +161,11 @@ function render(){let f=F();
   t.appendChild(tr);});
  let pl=$("plist");pl.innerHTML="";pl.appendChild(t);
  $("bpos").textContent=f.ball.image_xy?`球@${f.ball.image_xy}`:"球未标";}
+$("pholder").addEventListener("change",()=>{F().possession.holder=$("pholder").value||"unknown";});
+$("pstate").addEventListener("change",()=>{F().possession.state=$("pstate").value;});
 function collect(){
  D.annotator=$("ann").value;
  TP.forEach(t=>{let f=D.frames["t="+t];
-  f.possession.holder=$("pholder").value||"unknown";
-  f.possession.state=$("pstate").value;
   if(f.possession.state==="controlled"&&!String(f.possession.holder).startsWith("track_"))
    f.possession.state="unknown";});
  return D;}

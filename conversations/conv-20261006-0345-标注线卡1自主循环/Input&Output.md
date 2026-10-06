@@ -65,3 +65,10 @@
 - **cand4 工作冻结**（agent 冻结+用户可否决）：episode 3292-3310s，9 时点 [3293..3309 步长2]，帧已就位；user_veto 字段写明可一句话改选 cand5（管线仅改配置）。
 - **T1 标注器交付**：`artifacts/gold_prep/episode_cand4/annotator.html`（单文件离线页：球场语义点/球员脚点+号码队属/球四态/持球/导出 gold JSON 直配 validate_gold.py；annotator 强制真人；纪律内嵌）。
 - 依据：用户连续三次"推进"=操作裁决下放；架构红线不动——金标**确认权仍在人**（annotator=真人 + validate_gold 强校验）。
+
+## Round 9（05:4x）— boot5 球检测发车受挫（RF key 吊销）+ HTML collect bug 修复
+
+- 用户令发车球检测 → 部署 boot5_chain.sh+guard5.sh+RF key(stdin, 34B) → **SDK 401 "key revoked"**（cloud_env.local 的 ROBOFLOW_KEY 已失效）
+- guard5 按失败分支走：无产物跳过备份 → 盒自动关机止损（零损失）；链与脚本已备好，新 key 一到即重发
+- 球数据二选一待用户：①提供有效 Roboflow API key（roboflow.com→Account→Keys）②开 H800 从其数据盘 /root/autodl-tmp/ball/(662MB) 拷出；OSS 无备份（已查证）
+- **HTML 修第二处 bug**：collect() 原会用当前面板值覆盖全部 9 帧的 possession → 改为 change 事件逐帧写回（刷新后生效）
