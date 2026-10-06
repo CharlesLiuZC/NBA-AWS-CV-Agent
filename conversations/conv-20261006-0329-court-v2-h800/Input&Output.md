@@ -23,3 +23,9 @@
 - 验收线自纠：原子内验 1e-3px 未计 quad 0.1px 舍入 → 修为 ≤0.1px（实 max 0.047px）
 - 产物：court_h_observation.json（2500 帧 2497 valid / 206 段表 / provenance）；QUADS 基线 sha 未动
 - BP-3 改判：T2 唯一 writer 是卡5 地盘 → 转"合同交付+DISPATCH 留言"，等卡5 认领（挂起点，唤醒条件=卡5 认领或用户指派本线兼领 T2）
+
+## 轮3 · H800 开机令 → BP-2b b2 收尾（全绿 ✅）
+
+- 执行：b2 上传 H800(191s)→GPU 推理 2501 帧(90s)→solver 批次参数化(COURT_BATCH=b2, BATCH 块上移修 NameError)→solve(51% 真实解/49% default=b2 特写段特性)→task11 单 zip 容器内建+预放+分配 10 job→三 job 抽验 6/6（首轮 5/6=frame 名映射假设误）→task10 降级改名
+- 挂起：球检测微调（卡4 交付①）无 Roboflow API key——需用户提供 key 或从 universe.roboflow.com 手动下载篮球检测集（CC BY 4.0）后传我
+- GPU 现状：H800 空闲待令（b2 已收尾；球训练数据未到）

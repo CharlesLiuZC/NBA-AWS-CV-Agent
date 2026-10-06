@@ -17,3 +17,10 @@
 - 结构：frames×2500 {seg_id, H(world_ft→px), quad_px, valid, src, invalid_reason} + segs×206 切镜段表(起止帧/has_H) + provenance
 - 验收证据：①原子内验 H@ft四角 vs quad_px 5帧 max=0.047px（≤0.1px 舍入上界，线由 1e-3 修正——原线未计 quad 0.1px 舍入）②跨 run 确定性 vs 部署 quads p50=0/max=0px（solve 完全可复现实证）③valid 2497/2500（refine 1426/win 1029/pooled 42；invalid 3=b0 兜底，原因字段完整）
 - 教训：obs 初版 H 方向注释反（实证法定位：ft 四角双向投影）；验收线必须先推数学上界再定
+
+## BP-2b 卡4交付② b2 收尾 · 2026-10-06T04:3x
+
+- 链路：b2 2501 帧上传 H800（397MB/191s）→ court_v2 GPU 推理（90 秒）→ 本地 solve（COURT_BATCH=b2 参数化）→ CVAT task11（单 zip 容器内上传 2501 帧 + 预放 b2_quads_v2 + 10 job 分 5 人）
+- solve 分布：refine 156 / win 881 / pooled 233 = 51% 真实解；default 1231（49%，b2 段特写/难帧占比高，预放为默认框待人工）
+- 验收：task11 三 job 抽验 6/6 逐位一致（首轮 5/6 为 frame 名映射假设误，按服务器 meta 名序复验全过）；task10 更名"[⭐b1 已审完毕·补漏]"降级
+- 产物：tools/pred_court/{b2_v2.csv, b2_quads_v2.json}

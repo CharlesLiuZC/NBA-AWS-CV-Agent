@@ -48,12 +48,19 @@ W48 = {
 # 点出现在远端等系统矛盾，fastprep 41.7% 退化根源）；且点集含界外固定结构
 # （篮架/记录台，如 p16=(61.8,78.2) 出界但跨帧自洽<1ft）。相对几何可靠，绝对
 # 标定 ~5-10ft（受人工 poly 初始化质量限制），队员拖正结果可反哺精化。
+import os as _os0
+BATCH = _os0.environ.get("COURT_BATCH", "b1")
+IMG_DIR = TOOLS / "fast_data" / BATCH / "img"
+T0_FALLBACK = 3300.0 if BATCH == "b1" else 3600.0
+
+_tmap = None
+
 # COURT_MODEL=v2 → court_v2.pt（27 语义点，A 预训练+B 微调，GOLD p50=52.6px）
 import os as _os
 if _os.environ.get("COURT_MODEL") == "v2":
     COURT_KPT = ROOT / "_annot" / "spatial" / "court_v2.pt"
-    CSV = OUT_DIR / "task10_v2.csv"
-    QUADS = OUT_DIR / "task10_quads_v2.json"
+    CSV = OUT_DIR / ("task10_v2.csv" if BATCH == "b1" else f"{BATCH}_v2.csv")
+    QUADS = OUT_DIR / ("task10_quads_v2.json" if BATCH == "b1" else f"{BATCH}_quads_v2.json")
     _t = json.loads((ROOT / "_annot" / "spatial" / "court_v2_table.json")
                     .read_text(encoding="utf-8"))
     WMAP = {i: tuple(v) for i, v in enumerate(_t["world_nba_ft"])}
@@ -71,12 +78,11 @@ DEFAULT_QUAD = [[153.6, 972.0], [1766.4, 972.0], [1766.4, 259.2], [153.6, 259.2]
 SAN_X, SAN_Y = 4500.0, 3500.0
 
 
-def frames2500():
+def frames_sel():
     files = sorted(p.name for p in IMG_DIR.glob("s*.jpg"))
     return files[::STRIDE]
 
 
-_tmap = None
 
 
 def t_of(name):
@@ -84,19 +90,19 @@ def t_of(name):
     global _tmap
     if _tmap is None:
         _tmap = {}
-        for f in (TOOLS / "fast_data" / "b1" / "pose").glob("chunk_*.json"):
+        for f in (TOOLS / "fast_data" / BATCH / "pose").glob("chunk_*.json"):
             try:
                 for k, v in json.load(open(f, encoding="utf-8")).items():
                     if isinstance(v, dict) and v.get("t") is not None:
                         _tmap[k] = float(v["t"])
             except Exception:
                 pass
-    return _tmap.get(name, 3300.0 + (int(name[1:9]) - 1) / 25.0)
+    return _tmap.get(name, T0_FALLBACK + (int(name[1:9]) - 1) / 25.0)
 
 
 def cmd_infer():
     from ultralytics import YOLO
-    files = frames2500()
+    files = frames_sel()
     model = YOLO(str(COURT_KPT))
     OUT_DIR.mkdir(exist_ok=True)
     with open(CSV, "w", encoding="utf-8", newline="") as f:
@@ -154,7 +160,7 @@ def _fit(pairs, thresh, min_in, min_span=15.0):
 def solve_all():
     import cv2
     court = load_court()
-    names = frames2500()
+    names = frames_sel()
 
     # —— 镜头切分：下采样灰度差分（b1 连续视频，相邻帧必同机位，物理上最稳）——
     small = {}
@@ -275,7 +281,7 @@ def solve_all():
 
     # pose 块健康边界兜底（与 cvat_quad_task.load_boundaries 同判据）
     pose_ok = {}
-    for f in sorted((TOOLS / "fast_data" / "b1" / "pose").glob("chunk_*.json")):
+    for f in sorted((TOOLS / "fast_data" / BATCH / "pose").glob("chunk_*.json")):
         for k, v in json.load(open(f, encoding="utf-8")).items():
             b = v.get("boundary")
             if b:
@@ -383,7 +389,7 @@ def solve_all():
 
     import os as _o
     if _o.environ.get("COURT_OBS") == "1":
-        obs_path = OUT_DIR / "court_h_observation.json"
+        obs_path = OUT_DIR / ("court_h_observation.json" if BATCH == "b1" else f"court_h_observation_{BATCH}.json")
         json.dump({"provenance": {"solver": "court_quad_solver solve_all+shotseg",
                                   "H_direction": "world_ft(0-50 x, 0-94 y)->px",
                                   "note": "valid=true 仅当该帧有自动H; b0/pose/default 兜底帧 valid=false+reason; 切镜段表=segs"},
@@ -437,7 +443,7 @@ def cmd_upload():
                  json.load(open(prev_file, encoding="utf-8")).items()}
     else:
         bmap0 = {}
-        for f in sorted((TOOLS / "fast_data" / "b1" / "pose").glob("chunk_*.json")):
+        for f in sorted((TOOLS / "fast_data" / BATCH / "pose").glob("chunk_*.json")):
             for k, v in json.load(open(f, encoding="utf-8")).items():
                 b = v.get("boundary")
                 if b:
