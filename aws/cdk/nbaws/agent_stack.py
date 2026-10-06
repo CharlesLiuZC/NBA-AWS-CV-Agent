@@ -23,7 +23,7 @@ from aws_cdk import (
 )
 from constructs import Construct
 
-from .infra import ecr_codebuild_image
+from .infra import IMAGE_SOURCE_ECR, ecr_codebuild_image, image_tag
 from .roles import make_agentcore_role
 
 AGENT_RUNTIME_DIR = os.path.normpath(
@@ -82,6 +82,18 @@ TOOL_SCHEMAS = {
             "required": ["desc"],
         },
     },
+    "repo_cognition": {
+        "name": "repo_cognition",
+        "description": "检索仓库认知索引(AOCI)：模块职责/强关系/接口/非显然约束——回答本系统架构类问题",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "关键词(空格分隔多词,如 state_builder 唯一 writer)"},
+                "max_results": {"type": "number", "description": "最多返回条数", "default": 8},
+            },
+            "required": ["query"],
+        },
+    },
 }
 
 
@@ -120,6 +132,7 @@ class AgentStack(Stack):
         construct_id: str,
         site_bucket,
         enable_image_builds: bool = False,
+        image_source: str = IMAGE_SOURCE_ECR,
         **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -138,7 +151,7 @@ class AgentStack(Stack):
             removal_policy=RemovalPolicy.RETAIN,
         )
 
-        # ② 云端构建 Agent 容器
+        # ② 镜像源（默认 ecr：本地构建推送 + from_lookup 静态引用；codebuild=云端构建）
         repo, image_build = ecr_codebuild_image(
             self,
             "AgentImage",
@@ -146,6 +159,7 @@ class AgentStack(Stack):
             repo_name="nbaws-commentator",
             arm=True,
             enable_build=enable_image_builds,
+            image_source=image_source,
         )
 
         # ③ AgentCore 执行角色（官方策略 + 密钥/标注总线读）
@@ -172,7 +186,9 @@ class AgentStack(Stack):
             self,
             "CommentatorRuntime",
             runtime_name=RUNTIME_NAME,
-            agent_runtime_artifact=agentcore.AgentRuntimeArtifact.from_ecr_repository(repo, "latest"),
+            agent_runtime_artifact=agentcore.AgentRuntimeArtifact.from_ecr_repository(
+                repo, image_tag()
+            ),
             execution_role=role,
             network_configuration=agentcore.RuntimeNetworkConfiguration.using_public_network(),
             protocol_configuration=agentcore.ProtocolType.HTTP,
@@ -190,7 +206,8 @@ class AgentStack(Stack):
                 "MEMORY_COMMENTATOR_ID": memory.memory_id,
             },
         )
-        runtime.node.add_dependency(image_build)
+        if image_build is not None:
+            runtime.node.add_dependency(image_build)
 
         # ⑥ Gateway：托管 MCP 端点 + 4 个 Lambda 工具
         gateway = agentcore.Gateway(

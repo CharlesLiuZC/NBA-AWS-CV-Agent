@@ -4,5 +4,6 @@ from .official_metric import official_metric
 from .query_events import query_events
 from .replay_moment import replay_moment
 from .similar_plays import similar_plays
+from .repo_cognition import repo_cognition
 
-TOOLS = [query_events, replay_moment, official_metric, similar_plays]
+TOOLS = [query_events, replay_moment, official_metric, similar_plays, repo_cognition]

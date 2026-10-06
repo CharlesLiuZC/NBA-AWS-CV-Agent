@@ -14,6 +14,10 @@ env:
   NBAWS_AWS_REGION: ${{ vars.AWS_REGION || 'ap-southeast-1' }}
   # Synth includes deploy-time CodeBuild custom resources for review only; CI never assumes AWS credentials.
   NBAWS_ENABLE_IMAGE_BUILDS: 'true'
+  # CI synth stays on the codebuild path so the full template keeps being validated;
+  # deploy default is ecr (local build+push) because the hackathon permissions boundary
+  # blocks CodeBuild's global ecr/s3 APIs. Requires no repository lookups at synth time.
+  NBAWS_IMAGE_SOURCE: 'codebuild'
 
 jobs:
   validate:
@@ -39,6 +43,10 @@ jobs:
         run: |
           ./aws/sync-code.ps1
           ./aws/sync-code.ps1 -Check
+      - name: AOCI cognition index present
+        run: |
+          test -s aoci.txt && test -s aoci.meta.txt && test -s aoci.code.txt
+          echo "aoci volumes ok ($(wc -l < aoci.code.txt) lines)"
       - name: Compile and test
         run: |
           python -m compileall -q aws agent/commentator agent/personality

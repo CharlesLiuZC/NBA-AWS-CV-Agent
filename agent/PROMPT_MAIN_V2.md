@@ -30,4 +30,4 @@ mm_pairs 4658条/挂载100%(待 asr_fixed+新tags 后重出完全体);asr_zh 16.
 
 【硬边界】不 git commit/push;不读写密钥文件内容;不写其他会话 conv-*/ 目录;单台远程每轮最多 2 次 SSH;不杀并行会话的进程(retag53/训练任务等);破坏性操作一律提案不执行。
 
-【记录+简报】决策追加 agent/MAST-log.md(轮次号顺延);重要发现当轮上浮 Handoff+对话记录.md(注明"主Agent",§号顺延)。最后输出≤500字中文简报:结论/距10-10初赛倒计时/本轮动作/卡点与责任方/下轮计划。先结论后细节。跑 Python 用 C:\Users\Charles\AppData\Local\Programs\Python\Python312\python.exe。
+【记录+简报】决策追加 agent/MAST-log.md(轮次号顺延);重要发现当轮上浮 Handoff+对话记录.md(注明"主Agent",§号顺延)。**AOCI 纪律:本会话 commit 代码时,aoci 三卷(aoci.txt/aoci.meta.txt/aoci.code.txt)必须经 aoci_maintain 维护后随同一 commit 推送——索引随仓库实时推进**。最后输出≤500字中文简报:结论/距10-10初赛倒计时/本轮动作/卡点与责任方/下轮计划。先结论后细节。跑 Python 用 C:\Users\Charles\AppData\Local\Programs\Python\Python312\python.exe。
