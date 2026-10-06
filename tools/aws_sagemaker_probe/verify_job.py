@@ -31,7 +31,7 @@ for tag, mid in [("bedrock_claude", "global.anthropic.claude-sonnet-4-6"),
                  ("bedrock_qwen_vl", "qwen.qwen3-vl-235b-a22b")]:
     try:
         r = br.converse(modelId=mid, messages=[{"role": "user", "content": [
-            {"text": f"reply with exactly: OK-{tag}"}]}], maxTokens=2000,
+            {"text": f"reply with exactly: OK-{tag}"}]}],
             inferenceConfig={"maxTokens": 2000})
         report[tag] = r["output"]["message"]["content"][0]["text"][:100]
     except Exception as e:  # noqa: BLE001

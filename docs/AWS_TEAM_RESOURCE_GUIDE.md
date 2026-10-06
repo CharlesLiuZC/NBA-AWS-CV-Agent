@@ -198,11 +198,22 @@ s3://nba-hackathon-766815611718-team41/     # 队伍共享桶(实测在)
 
 ---
 
-## 8. 验证作业实况(本文档一切结论的来源)
+## 8. 验证作业终态(本文档一切结论的来源)
 
-- `nbaws-probe-g5-131436`:❌ Failed(镜像 tag 404,教训已写进 §5.1)
-- `nbaws-probe-g5b-132045`:🟢 **InProgress**(py310 正确 tag;容器内依次实测 ①WorkloadRole 身份 ②GPU 型号 ③Claude Converse ④Qwen3-VL Converse,报告自动写 `s3://.../probe/out/`)
-- 结果读法:`aws s3 cp s3://nba-hackathon-766815611718-team41/probe/out/nbaws-probe-g5b-132045/output/output.tar.gz . --profile nba` 解开即 `verify_report.json`
-- **Guardrails 策略原文**(供深究):ParticipantRole inline `ParticipantGuardrails` 10 语句;WorkloadRole inline `BedrockModelAllowlist`(NotResource 豁免两模型)+`RegionGuardrails`+`AccountGuardrails`
+| 作业 | 结果 | 结论 |
+|---|---|---|
+| `nbaws-probe-g5-131436` | ❌ Failed | 镜像 tag 404(§5.1 血泪教训) |
+| `nbaws-probe-g5b-132045` | ❌ Failed | 脚本在 /opt/ml/code 找不到(裸 API 需 `SAGEMAKER_SUBMIT_DIRECTORY`+绝对路径入口,§5.2 模板已含) |
+| `nbaws-probe-g5c-133144` | ✅ Completed | 身份+GPU 实证;Bedrock 报参数 bug(脚本层) |
+| **`nbaws-probe-g5d-134429`** | ✅ **Completed 四项全绿** | **identity=WorkloadRole ✅ / GPU=NVIDIA A10G 23028MiB ✅ / Claude Sonnet 4.6 Converse=OK ✅ / Qwen3-VL-235B Converse=OK ✅** |
+
+**终验报告原文**(g5d,2026-10-06 13:5x):
+```json
+{"identity":"arn:aws:sts::766815611718:assumed-role/NBAHackathonWorkloadRole/SageMaker",
+ "gpu":"NVIDIA A10G, 23028 MiB",
+ "bedrock_claude":"OK-bedrock_claude","bedrock_qwen_vl":"OK-bedrock_qwen_vl"}
+```
+复盘读法:`aws s3 cp s3://nba-hackathon-766815611718-team41/probe/out/nbaws-probe-g5d-134429/output/output.tar.gz . --profile nba`(Git Bash 加 `export MSYS_NO_PATHCONV=1` 防路径转换;Clash SSL 偶发 EOF 重试即可)。
+另:本地 anaconda python 走 Clash 常掐 SSL——AWS 查询优先用 CLI v2 全路径 `C:\Program Files\Amazon\AWSCLIV2\aws.exe`。
 
 > 有新发现(配额上限/别的可用模型形态/更好镜像)直接更新本文档并在 REPORT_BOARD 说一声。
