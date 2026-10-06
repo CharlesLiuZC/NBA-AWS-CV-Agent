@@ -9,7 +9,7 @@
 | 卡 | 优先级/Owner | 状态 | 证据（审计亲核） |
 |---|---|---|---|
 | T0 Input Manifest | P0/A 主Agent | **PASS**（结构层） | 2026-10-06 03:2x 亲手复跑：`t0_manifest.py --verify` 全项 MATCH（主素材 sha=4e805b04…c00e + 四产物哈希链）；pytest test_t0_manifest 5/5。边界：exam_side=unknown 待抽签、packet 未到 official 关闭——待正式素材后须重跑 |
-| T1 Episode+Gold | P0/B+C 标注线 | NOT_RUN | Top3 证据卡未冻结；9 时点小金标未产。前置：gate6 v2 攒批待用户批 commit |
+| T1 Episode+Gold | P0/B+C 标注线 | **基础设施 PASS（10-06 17:5x 审计核验）；gold 量产中** | cand4 冻结件亲核：schema=nba.gold_episode.v0、**source SHA=T0 主素材链一致（4e805b04…c00e）**、状态=WORKING_FROZEN_agent_待用户否决（用户一词可改 cand5，管线仅改配置）、无模型预填、9时点+9帧齐。校验器正反例双验亲跑：正例 PASS（9时点/27球员/45球场点），反例三处精确拒绝（超范围队名LAL/猜名申京/话语类型非ODSF）——**unknown 不猜纪律=校验器强制**。剩余：人工 A-2 标注产 gold → 届时审计抽验 |
 | T2 Sole Builder | P0/B self-loop(conv-0321) | **PASS（切片1·结构层，独立复核 10-06 03:5x）** | 审计亲跑：①make_demo.py:126 `from world_model.pipeline_entry import build_worldstate`（进程内 import）②`world_model/no_bypass_guard.py` 亲执行 exit=0（干净5/已知缺口1=overlay归T5/新违规0）③±2s 泄漏已根治（state_builder.py:113 严格 as-of `0<=t-e_t<=窗`）④pytest tests/ 全量 **33/33**。**更新 10-06 13:5x：攒批已获用户批准全量入库（8eeca746，23文件+1318/-15，审计亲核 stat+守卫入库后复跑 exit=0）→ BP5 v2 shadow 解锁（归卡5）。仍余：既有 run worldstate.jsonl 旧版待重建；narrate fixture 迁移归 T5/T6；overlay 缺口归 T5 |
 | T3 WindowRace P0 | P0/B | NOT_RUN | 10/7 行程 |
 | T4 Claim/Withdrawal | P0/C+A | NOT_RUN | — |
@@ -52,4 +52,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-06 13:5x（Round 11）：基线 t0 MATCH+pytest 35p/1skip；**攒批入库独立复核 PASS**——8eeca746 亲核（23文件+1318/-15 含 teacher/value/T0/守卫/metamorphic）+ 入库后 no_bypass_guard 复跑 exit=0（干净5/新违规0）。同期 AWS 探测突破（主Agent 155轮：WorkloadRole 白名单 Sonnet4.6+Qwen3-VL-235B、SageMaker Job 通道成立、S3/CloudFront us-east-1 通、g5b 验证作业 InProgress；CDK CreateRole 仍卡）——T8α 的 CloudFront 侧现实验证归 A 线，审计待其产物后复核 V10。R4 目验双标准推荐（cand5 vs cand4）仍待用户一词冻结=T1 解锁键。
 - 2026-10-06 13:5x（Round 11 续）：push 通道 4 连败挂起（直连 schannel/HTTP1.1/代理7897×schannel+openssl 全部 TLS 失败；Clash curl 200 但 git 握手被切）——本地 commit 链安全待推（Round11+本条），下轮 cron 自动重试；若下轮仍败上浮🟡网络红线（影响全队 GitHub 同步）。
 - 2026-10-06 15:5x（Round 12）：基线 t0 MATCH+pytest 35p/1skip；**CloudFront 亲测 200**（V10 第2项独立证据）；push 闭环（远端=本地 9f80ca33，上轮挂起解除）。跨线观察：训练/解说语音Agent **终局诚实收档**（referee 两试 FAIL 证据链全+FINAL_REPORT+循环自删+4090 可关机）——诚实失败归档符合 §14.3 Done 定义；H800 卡4 双链（m-pose✅→MB150ep→BALL50ep 排队）+Roboflow 四数据集落盘。
+- 2026-10-06 17:5x（Round 13）：T1 基础设施独立核验全绿（冻结件 schema/SHA链/诚实状态/无预填 + validate_gold 正反例双验）。同期：v5 新王（锁定场44.1%超v4）、H800 批次2收官（REFEREE 0.987 清债/SHOTTYPE 99.6%/BALL2 0.921/COURTKEY 0.696）、T3 WindowRace 子Agent 在途（counterfactual/ 未落盘，MAST 定为下轮首动作验收）、标注器 v2 修坐标映射偏移。⚠️MAST 内部时间标注超前墙钟（179轮标 10-07 01:1x vs 实际 10-06 17:49），以审计墙钟为准记录。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
