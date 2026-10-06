@@ -1223,3 +1223,11 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **§43-7 审计Round12（15:5x）**：push 闭环（远端=本地 9f80ca33）；**V10 前两项独立复核过**——CDK 三栈 CREATE_COMPLETE + CloudFront 审计亲测 HTTP 200/0.71s（本机直测）；V10=DEGRADED 2/4，剩 Agent invoke+日志待 A 线。跨线：训练/解说语音Agent 终局诚实收档（referee FAIL 证据链全+循环自删），符合 §14.3；H800 卡4 双链推进中。台账 T8 行已更新。
 
 **§58 referee 门槛破关（2026-10-06 16:1x，用户供 Roboflow 数据）**：用户两数据集（belastungsanalyse/referee-detection v4 单类 referee 1,210 train + tfg-iz8nx/referee-signals v3 十三类裁判手势 2,035 train，均 CC BY 4.0，4090 直连下载 329M）。四试终局：伪标签 0.588/0.601 → 真实数据@640 0.591（域差）→ **真实数据@imgsz960 referee Box mAP50=0.723 ✅ + player 0.856(+3pt) ✅ 双门槛 PASS**。根因=runbook 钉死 640 而裁判是小目标（FTv3 基线本就 960）。**新生产权重 best_rf960.pt**（referee 0.723/0.653 + player 0.856/0.834 全面超越）已回传；**fastprep_pose.py 接线=换权重+推理 imgsz 960**；pose_v4 恢复纯净；FINAL_REPORT P0-C② 已改 PASS。4090 GPU 空闲（本轮无剩余训练项，可关机；卡4①球检测数据 opencv_abu 仍不在任何盘上）。
+
+## 35. 全网数据搜集收官 + 双模型验收（2026-10-06 晚）
+
+**新增数据资产（H800 /root/autodl-tmp/）**：
+- Roboflow 四集：rf/courtkey(2487图9类NBA转播地标)+rf/shottype(2400图机位二分类)+rf/referee(2716图)+rf/nbaball(2000图MIT)
+- 全网四集：web/nba-movement(SportVu 558M 追踪坐标——T3 scenario_ranges 的真实速度先验源!)+web/hf_balltrack(197M 球追踪)+web/hf_playerdet(98M COCO 球员检测@92%)+web/hf_events_meta(事件VLM标注13件)
+**验收**：①MB(m-pose升尺寸) GOLD-200 p50=72.6/p90=165 **劣于** R2FULL(54.2/124.9)——大模型在此数据量无增益，R2FULL 维持 court_v2.pt；②BALL(yolo11n球检测) **basketball 类 mAP50=0.923/P=0.924/R=0.907**——卡4交付①达标（BallState 阶段2 模型就绪，集成归卡3/卡5线）
+**通道经验**：HF hub 2.x Windows 多进程 bug(process kwarg)→自写 hf-mirror 直连 fetcher（tree API+resolve 循环）；GitHub H800 代理拉取不稳→本地 Clash(7897) 下载+SFTP 上传；hf-mirror SSL 间歇 EOF→重试收敛。
