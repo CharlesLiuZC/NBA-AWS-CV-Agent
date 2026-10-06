@@ -76,17 +76,18 @@ def get_model():
         root = os.environ.get("HF_YT_ASR_ROOT") or str(BASE / "models" / "hf")
         chain = (("cpu", "int8"),) if os.environ.get("ASR_FORCE_CPU") else \
                 (("cuda", "float16"), ("cuda", "int8_float16"), ("cpu", "int8"))
-        # 本地缓存布局尝试: HF_HOME(hub/) 布局 -> download_root 平铺布局 -> 在线(hf-mirror)
-        for attempt in ("hf_home", "dl_root", "online"):
+        # 布局尝试: download_root 平铺(服务器) -> HF_HOME hub/(本地) -> 在线(hf-mirror)
+        for attempt in ("dl_root", "hf_home", "online"):
+            old_hf_home = os.environ.get("HF_HOME")
             try:
                 for dev, ct in chain:
                     try:
-                        if attempt == "hf_home":
-                            os.environ["HF_HOME"] = root
-                            m = WhisperModel("medium", device=dev, compute_type=ct, local_files_only=True)
-                        elif attempt == "dl_root":
+                        if attempt == "dl_root":
                             m = WhisperModel("medium", device=dev, compute_type=ct,
                                              download_root=root, local_files_only=True)
+                        elif attempt == "hf_home":
+                            os.environ["HF_HOME"] = root  # 仅本次尝试内生效, finally 恢复
+                            m = WhisperModel("medium", device=dev, compute_type=ct, local_files_only=True)
                         else:
                             m = WhisperModel("medium", device=dev, compute_type=ct, download_root=root)
                         _model = m
@@ -96,6 +97,11 @@ def get_model():
                         log(f"[asr] {attempt}/{dev}/{ct}: {repr(e)[:70]}")
             except Exception as e:
                 log(f"[asr] {attempt} outer fail: {repr(e)[:70]}")
+            finally:
+                if old_hf_home is None:
+                    os.environ.pop("HF_HOME", None)
+                else:
+                    os.environ["HF_HOME"] = old_hf_home
         raise RuntimeError("no ASR backend")
     return _model
 

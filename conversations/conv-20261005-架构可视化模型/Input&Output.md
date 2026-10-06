@@ -48,3 +48,39 @@
 
 - 交接风险 2 是否要立刻 commit（`aws/`、`world_model/` 5 文件、`CONTEXT.md`）——需用户逐次确认，且工作树 694 个删除条目要甄别。
 - 深挖路由：`flow-visualizer`（20 步冠军画面逐步核验）/ `dependency-impact-analyzer`（改 schema 的爆炸半径）/ `risk-quality-reviewer`（四处张力处置优先级）。
+
+---
+
+## 轮 2
+
+**用户输入原文（一字不差）**
+
+> Zcode已经推送到Github了，你可以扫描检查一下。
+> 本机安装Graphviz进行SVG渲染
+
+**助手输出（要点）**
+
+改走 `architecture-health`（时效+溯源复核）+ `verification-before-completion`（渲染结论必须有当轮命令证据）。
+两件事并行：① 用新 `HEAD` 重扫跟踪状态，逐条复验模型锚点；② winget 装 Graphviz 16.1.0 并出 SVG/PNG。
+结果：我 20:21 的"未入库"结论**大部分被 ZCode 的推送推翻**（已就地修正 evidence §1/§5、summary §5/§7、DSL 描述），但暴露出 4 组仍然缺失的东西；渲染修掉两个真实缺陷（`shape=cloud` 不存在、版式 7.2:1 横条违反 contract）。
+
+**关键工具动作摘要**
+
+1. `git fetch` / `git ls-remote` 均报 `schannel: failed to receive handshake, SSL/TLS connection failed` → **GitHub 服务端状态本轮无法独立核验**，只有本地 remote-tracking ref 前进到 `3a13bb57`（与 HEAD 同点）。已在健康报告 §E 记为未闭合项，不写成"已确认推送成功"。
+2. 跟踪状态复扫：`world_model` 7/7、`CONTEXT.md`、`aws/` 38 文件、`skills` 27、`agent/supervisor` 6、`tools/mm` 42、`docs` 61 均已入库；跟踪文件 19,973→19,534→**19,546**（3 分钟内又变，并发会话在提交，绝对数字只能当瞬时值）。
+3. 新暴露缺口（实测）：`.github/workflows/{aws-ci,aws-deploy}.yml` 磁盘存在但 `git ls-files .github`=0 且未被 `.gitignore` 覆盖=**纯漏提交**；`aws/` 磁盘 45 py / 入库 24 py → **agent-runtime/commentator 21 个 py 未入库**；`docs/adr/`（6 条 ADR）、`docs/specs/`、`docs/champion_gap_analysis/`、`docs/WORLDSTATE_INTEGRATION_GAPS_AND_GATES.md` 全部 0 跟踪。
+4. 锚点复验 7 处全过：`state_builder.py:37/102`、`make_demo.py:104/114/122`、`similar_plays.py:18/21`、`fast_annotator.py:813`、`run_pipeline.py:32/40`、`detect_events.py:39`。
+5. 结论再取证（非沿用）：`grep -rln worldstate --include=*.py` 排除 `world_model/` 后**仍只有 `tests/test_world_model.py`** → 旁路结论成立；`KB_API_URL/search` 仍无服务端（`fetch_*_search` 是出向抓取）；`counterfactual/`、`agents/player/` 仍不存在，但 `skills/pro-annotate/scripts/pro_common.py:63` 标注 schema 已含 `alternatives[].probability` 与 `counterfactual` 字段 → 表述升级为"引擎 0 实现、数据契约已预留"。
+6. Graphviz：`winget install Graphviz.Graphviz` → 16.1.0，安装程序哈希已验证，装到 `C:\Program Files\Graphviz`。
+7. 渲染：4 张 DOT 全部 `dot -Tcanon`/`-Tsvg`/`-Tpng` `exit 0`；修 `shape=cloud`→`component`（16 版无此形状，曾静默降级成 box）；修版式——在 `.dot` **源内**写 `newrank=true` + 放大 `ranksep`，`module-map` 长宽比 7.2→2.0、`runtime-topology` 5.9→3.9；`module-map.png`/`runtime-topology.png` 目视确认中文与簇框正常。一次 PNG 覆写 `Permission denied`（预览句柄占用），改临时名渲染后 `mv -f` 成功。
+
+**产物变化**
+
+- 新增：`architecture-health-report.md` + 4 组 `.svg`/`.png`
+- 修正：`system-model.evidence.md` §1/§5、`system-model.summary.md` 头部/§0/§4/§5/§7、`system-model.structurizr.dsl`（AWS 入库描述）、`runtime-topology.dot`（形状+版式）、`module-map.dot`（版式）
+
+**待用户裁定（未擅自动作）**
+
+1. 是否提交那 4 组漏提交件（`.github/workflows`、`aws/agent-runtime`、`docs/adr`+`specs`+`champion_gap_analysis`、`WORLDSTATE_INTEGRATION_GAPS_AND_GATES.md`）。
+2. 我本轮自写的 `_tmp_arch_lint.py`（根目录）与移到 `/tmp` 的 4 个 `probe_*.png` 是否清理——按 §六 删除禁令，等逐次确认。
+3. 建议但未建：`scripts/arch_freshness.sh`（canon+渲染+跟踪漂移+WorldState 接入度四查）与图元素级 `nodes.json` 证据表，使"缺证据"变成确定性 CI 失败。

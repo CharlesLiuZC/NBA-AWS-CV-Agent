@@ -45,3 +45,44 @@
 - D 盘长期 99%：另一会话链与大文件持续写入，建议用户裁决清理候选（本次未动任何文件）。
 - `tools/viz_ref/glm_out` 里首跑的空壳 .md 已被镜像覆盖为完整版；C盘 Temp/viz_glm_out 为等价镜像，可留作备份。
 - 后续可把 §6 Schema 落成 `skills/pre-annotate` 的输出契约，供段老师标注与 GLM 读规则直接消费。
+
+## Turn 4 (2026-10-05 03:10) — Subagent 标注派发
+
+**用户输入原文**：
+> 在本地Zcode派发subagent继续完成标注
+
+**动作**：按 AGENTS.md 四·五⑤ 标注路由（ZCode 内标注优先 Subagent，走会话模型不占 GLM API 配额），并行派发 8 个 subagent 标注 32 个关键帧 → `tools/viz_ref/annotations/{x_video,conf1,conf2}/*.json`：
+- A1/A2: X视频 10 关键帧（overlay 系统规范标注，按状态相位 setup→contact→timer→xfg→gap→17ft→freeze→flight→rebound）
+- A3: conf1_w02 手绘挡拆 3帧 + w04 gravity 2帧；A4: conf1_w08 强弱侧 3帧 + w12 拉片 3帧；A5: conf1_w15 标注平台 4帧
+- A6: conf2_w05 KDB 3帧 + w06 特奥多西奇 2帧；A7: conf2_w09 危险区域 3帧 + w11 世界模型 3帧；A8: conf2_w03 顿挫 3帧 + w07 agent架构 3帧
+- Schema=文档②§6 的逐帧轻量化版；诚实规则（unknown 允许、禁编造）；完成后本地合并校验成 all_annotations.jsonl。
+
+**结果（同轮收尾）**：
+- 首波 8 个并行只有 3 个起跑（**新坑：Subagent 并发上限，8 并行触发 user concurrency limit**）→ 改 3+2 两波重派，全部成功。
+- **42/42 帧 JSON 全部落盘且解析通过**（10 X视频 + 15 会议1 + 17 会议2）→ `tools/viz_ref/annotations/{x_video,conf1,conf2}/*.json`，合并件 `all_annotations.jsonl`，索引与质量说明 `annotations/README.md`。
+- 标注质量亮点（诚实规则生效）：x_0130 识破出手瞬间慢放（GAP/17FT 仍在、球未离手→按像素实况标 shot_prep）；conf1_w15_001 识别"尚未切到 CVAT"如实降级；conf1_w12 识别 Charles 会议批注笔手绘=overlay 本体双重身份；conf2_w05 识破五帧非同一回合（4-0 与 3-0 两段）；conf2_w11 识破绿色 court_poly 填充染色导致球衣不可辨→实体按 other。
+- frame_type 分布：game_video 20 / platform_ui 7 / data_page 5 / X 视频按 phase（setup 2, drive_to_screen 1, screen_contact 1, shot_prep 4, ball_flight 1, rebound 1）。
+
+## Turn 5 (2026-10-06 03:2x) — 冠军架构锚定 + 标注线自主循环
+
+**用户输入原文**：
+> 读取冠军产品架构内的内容，新锚定一下基于新的架构体系，下一轮要开发的重点是什么，然后以及目前已经完成了哪些点。然后，你是一个自主迭代的Agent，给自己写好相关的提示词，循环工具的调用，具体验收结束的一个评估标准。然后，你先要判断，基于我们这个架构进行数据标注，还需要进行哪些方面呢？你下一步的任务要做什么
+
+**动作与结论**：
+- 按架构令强制流程通读 `docs/specs/2026-10-06-冠军产品架构与决赛方案.md` 全文 + `2026-10-06-仓库架构现状审计.md`；git 核实审计基线(1febbb3e)后进展：区域/账号 P0 修正(b8985707,a294e244)、framefeat 过夜双线 10420+247+73 帧入库(2945dbbf)、架构令入库(615d7756,e8c0c78e)。
+- 锚定产出：`docs/specs/2026-10-06-标注线锚定冠军架构与自主循环.md`——①已完成(存在/接入/Gate 分层：底座大量存在、make_demo 旁路未修、无 RunBundle/小金标、G0-G7 全 NOT_RUN)；②下一轮重点=T1→T2→T3 P0 链，标注线是 B 线 blocker（10/6 停止条件：StateRef/几何/身份不可回溯则不写 WindowRace）；③标注缺口 7 卡 A-1..A-7（黄金回合一集三卡/9时点纯人工小金标包/V2 held-out 点集/六类撤回构造表/陌生片×2/V7 数字守门集/seed 扩量）；④循环合同+提示词全文+FINAL_ACCEPTANCE 8 项停机标准。
+- 任务栈：`agent/ANNOTATION_STACK.md`（todo→claimed→done|blocked 状态机+FINAL_ACCEPTANCE 区块+轮次日志）。
+- CronCreate：**automation-98be3f38-70fa-4c45-8850-cdb122412413**（*/30 * * * *，recurring）——领卡→执行→验收→停机检查，含删除禁令/禁预填/并发≤3/D盘满落C盘/429让路红线。
+- 纪律强调：A-2/A-3/A-5 人工裁决字段禁模型预填；gold 角色分离(demo_input vs benchmark)；unknown 不猜。
+
+- automation-98be3f38 第2轮（04:1x）: A-2 小金标包 done（blank PASS 70 checks）——执行明细见 conv-20261006-0328 日志轮2；Handoff §44。
+
+- automation-98be3f38 第3轮（04:2x）: A-3 held-out 点集包 done（blank PASS 22 checks）——明细见 conv-20261006-0328 轮3；Handoff §45。
+
+- automation-98be3f38 第4轮（04:5x）: A-4 六类撤回构造表 done（--list 6/6 NOT_RUN + pytest 2p/1s 无假绿）——明细见 conv-20261006-0328 轮4；Handoff §46。
+
+- automation-98be3f38 第5轮（05:2x）: A-5 陌生片×2 done（eligible+degraded 双路径, PASS 20 checks）——明细见 conv-20261006-0328 轮5；Handoff §47。
+
+- automation-98be3f38 第6轮（05:5x）: A-6 数字守门集 done（24 cases PASS）——明细见 conv-20261006-0328 轮6；Handoff §48。
+
+- automation-98be3f38 第7轮（06:2x）: A-7 defer（理由入栈）→ **FINAL_ACCEPTANCE 全绿（6 done+1 deferred）**，下轮循环自报可删除；明细见 conv-20261006-0328 轮7；Handoff §49。
