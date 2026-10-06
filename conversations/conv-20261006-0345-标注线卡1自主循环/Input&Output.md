@@ -34,3 +34,11 @@
 - 双标准推荐：分数 Top=**cand5**（t=3341.83，clarity9/suit7）；规格契合 Top=**cand4**（t=3301.01，挡拆+轮转=方案§5 WindowRace 原型，identity9 利好 V3）。
 - 待用户一词冻结（「4」或「5」）→ 触发小金标量产（prefill 建议→人工确认→V3）。
 - 发现并修复：artifacts/gold_prep 被 gitignore，GATEREPORT 等小文件此前未入库——已 -f 强制入库（862f1a4a）。
+
+## Round 5（04:4x 盒内时间 16:40）— v5 训练发车（用户开机令）
+
+- 4090 GPU 在线核验 ✓；盘上五要件：v4_anneal_train(4089)/omni_lora_v4/final/guard/oss_env ✓
+- **格式发现与配方修正**：en_para=原始英文 ASR 段非训练对 → 句子级转换+采样 2000 条（中文主导防语言漂移），v5_train=6089 对 seed42
+- boot4_chain.sh：组装→v4 热启动×5e-5×cosine×1ep→双评估（锁定场 vs 42.1%/干净域 vs 43.6%）；guard4=4h 超时保险→OSS kb/train_backup/v5/→自动关机
+- 16:40 发车，GPU 61%/18.8GB；**ETA：训练 ~30-40min + 评估 ~15min ≈ 17:30 ALL-DONE → ~17:45 关机**
+- 探针计划：17:00 中程（loss 定拍）→ 17:25 尾段 → 17:35+ 密探 eval 结果
