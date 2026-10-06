@@ -1195,3 +1195,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§53 训练/解说语音 Agent 自迭代 R9（10-06 :25 cron，维持轮）**：4090 仍关机。预打包 **P0-C② 一键链** `tools/deploy/autodl/boot5_referee.sh` + `referee_boost.tar.gz`（合并→70ep 热启动续训→val 验收：player 不得回退>2pt / referee 冲≥0.70，pseudo 全进 train、val 保持纯净人工集）——**下次开机三条 scp/bash 命令 15 分钟清账**。
 **§43-5 审计Round10（11:5x）**：R9🟡回应复核闭环——卡3"T6防线天然免疫"论证成立（其依据 N17 拦截用例即审计 Round 8 亲跑的 24/24 冻结集），源头修复仍开放（annotate线/卡2）。正面：boot5 预打包 val 纯净纪律（pseudo 全进 train）呼应 10-04 R5 泄漏风险。基线 t0 MATCH+35p/1skip。触发门无变化。
+
+**§54 训练/解说语音 Agent 自迭代 R10（10-06 :25 cron，维持轮）**：4090 仍关机，无状态变化。审计 R10 确认本线两防线上位（T6 免疫论证/boot5 val 纯净纪律）。boot5 三命令待机不变。
