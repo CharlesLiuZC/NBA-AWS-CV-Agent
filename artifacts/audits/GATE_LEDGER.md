@@ -11,8 +11,8 @@
 | T0 Input Manifest | P0/A 主Agent | **PASS（10-07 04:2x 审计恢复并复验）**：主素材经 OSS 拉回 2363,175,097B，SHA256=4e805b04…c00e 与 manifest 一致（字节同源）；t0 verify 复跑 MATCH；标注器首帧 200/255KB 自愈。事故史：10-07 用户批准删除（MAST215）→ OSS UserDisable 3h（§43-15）→ 用户续费恢复 → 审计执行拉回。原 PASS 结构层证据： | 2026-10-06 03:2x 亲手复跑：`t0_manifest.py --verify` 全项 MATCH（主素材 sha=4e805b04…c00e + 四产物哈希链）；pytest test_t0_manifest 5/5。边界：exam_side=unknown 待抽签、packet 未到 official 关闭——待正式素材后须重跑 |
 | T1 Episode+Gold | P0/B+C 标注线 | **基础设施 PASS（10-06 17:5x 审计核验）；gold 量产中** | cand4 冻结件亲核：schema=nba.gold_episode.v0、**source SHA=T0 主素材链一致（4e805b04…c00e）**、状态=WORKING_FROZEN_agent_待用户否决（用户一词可改 cand5，管线仅改配置）、无模型预填、9时点+9帧齐。校验器正反例双验亲跑：正例 PASS（9时点/27球员/45球场点），反例三处精确拒绝（超范围队名LAL/猜名申京/话语类型非ODSF）——**unknown 不猜纪律=校验器强制**。剩余：人工 A-2 标注产 gold → 届时审计抽验 |
 | T2 Sole Builder | P0/B self-loop(conv-0321) | **PASS（切片1·结构层，独立复核 10-06 03:5x）** | 审计亲跑：①make_demo.py:126 `from world_model.pipeline_entry import build_worldstate`（进程内 import）②`world_model/no_bypass_guard.py` 亲执行 exit=0（干净5/已知缺口1=overlay归T5/新违规0）③±2s 泄漏已根治（state_builder.py:113 严格 as-of `0<=t-e_t<=窗`）④pytest tests/ 全量 **33/33**。**更新 10-06 13:5x：攒批已获用户批准全量入库（8eeca746，23文件+1318/-15，审计亲核 stat+守卫入库后复跑 exit=0）→ BP5 v2 shadow 解锁（归卡5）。仍余：既有 run worldstate.jsonl 旧版待重建；narrate fixture 迁移归 T5/T6；overlay 缺口归 T5 |
-| T3 WindowRace P0 | P0/B | NOT_RUN | 10/7 行程 |
-| T4 Claim/Withdrawal | P0/C+A | NOT_RUN | — |
+| T3 WindowRace P0 | P0/B self-loop | **实现入库+测试级验收 PASS（10-07 04:3x 审计亲跑）** | 37ec779e（842行）；pytest test_window_race 亲跑 **14/14 双跑无flake**：确定性replay hash/重叠→indeterminate禁最佳/insufficient保留原因/future隔离/五值verdict合同/guard band 双向判定/unsupported abstain/联合情景绑定（禁极值拼接）/**cand4 冻结episode实弹envelope**+gold bundle schema。整卡 Gate 仍待：冻结 run 的 envelope 产物+三指标分报（§14.3 测试≠整卡） |
+| T4 Claim/Withdrawal | P0/C+A | **实现入库+六类撤回测试级 PASS（10-07 04:3x 审计亲跑）** | fef67a97（1021行）；pytest test_claim_graph 亲跑 **9/9**：**架构令§8 六类撤回全覆盖**（future隔离/走廊证据移除/几何失效/身份遮蔽/假设扰动/官方join歧义）+撤回纯函数幂等+CLI episode/gold 产物 |
 | T5 Timeline/VisualSpec | P0/C+B | NOT_RUN | — |
 | T6 Narration/TTS | P0/C | NOT_RUN | 训练/解说语音Agent 推进中（三verdict模板路由/数字守门） |
 | T7 Official Adapter | P0/A 知识库线 | NOT_RUN | G5 合同态：packet 未到，official 显式关闭；api.nba.cn 仅 rehearsal 标签 |
@@ -28,7 +28,7 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 
 ## 3. V0-V10 预注册验证（架构令 §13）
 
-全部 = **目标未运行**。V2 候选门数值（reproj ≤8px/edge ≤15px/foot ≤0.60m）为待确认提案，非官方标准。V4/V7/V8 见证由审计线在对应 Gate 跑测时执行；**测试后调参只能产生新版本，不得追认**。
+**V4 WindowRace 合同 = 测试级 PASS（10-07 04:3x）**：①同输入确定性 replay hash ②联合情景枚举绑定 ③区间重叠输出'最佳路线'=0 ④六类撤回——23/23 亲跑双跑无flake（test_window_race 14+test_claim_graph 9）。边界：测试级见证；整卡 PASS 仍需冻结 run 的 envelope/gold 产物与分报。其余 V 项 = 目标未运行。V2 候选门数值（reproj ≤8px/edge ≤15px/foot ≤0.60m）为待确认提案，非官方标准。V4/V7/V8 见证由审计线在对应 Gate 跑测时执行；**测试后调参只能产生新版本，不得追认**。
 
 ## 4. 红线扫描最新结果（2026-10-06 03:5x Round 6；Round 5 实际时间勘误：原记 04:4x 实为 03:4x）
 
@@ -61,4 +61,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-07 03:5x（Round 19，T0 断链事件）：t0 verify 首现 MISMATCH（source 视频不存在）。根因查证=**用户批准删除**（MAST 215轮"仅此一项"，D盘 552MB 危急时逐项裁决；非管线误伤；10-05 误伤事件另案在 §23 未结）。OSS 备份完好。影响面：T0 锚定链/MVP 渲染/WindowRace 实弹验证/换料演练均需原片。**选项A执行被阻（03:5x 实测）：OSS 账号 UserDisable——签名URL正确但返回 403 账号禁用页；云端标注器图片链同样 403（302→OSS→禁用），b1 审阅瘫痪。修正 Round19'备份完好'为'备份存在但不可达'。根治=用户阿里云控制台查因（欠费/风控/实名）后恢复或迁云。**同轮：T3/T4 tests 亲跑 92p/1skip 含新增 23 项（window_race 12+claim_graph 11）。
 - 2026-10-07 04:0x（Round 19 续·🔴OSS 停用事故）：执行选项A——签名URL构造正确，但 OSS 返回 **UserDisable**（账号级禁用，非网络/签名问题）；连带实测：**云端标注器图片链 403 死**（UI/API 200 活、img 302→OSS 禁用页），b1/b2 团队审阅瘫痪；全部 OSS 资产不可达。垃圾响应 329B 已隔离 $TEMP。**根治归用户：阿里云控制台查停用原因（最常见=欠费，10-05 曾充值过一次）**。同轮：A2 修复仍悬（卡5），S1 口令轮换悬。
 - 2026-10-07 04:2x（Round 20，事故闭环）：用户恢复 OSS 后审计执行拉回——2363,175,097B 落盘，SHA256 与 manifest 全等，t0 verify 复 MATCH，标注器 img 链 200 自愈，D盘 54G。T0 回 PASS。**同时存档的运维事实**：OSS 欠费阈值需监控（10-05 充值→10-07 耗尽，b1/b2 预签名直连流量为主因）——建议主Agent 把 OSS 余额纳入 30min 督察探针。
+- 2026-10-07 04:3x（Round 21，V4 见证轮）：T3/T4 正式验收（触发=T3 落地）——亲跑 23/23 双跑无flake，V4 四子项+六类撤回全表+cand4 实弹集成全过；按 §14.3 分级记"测试级 PASS"（整卡待冻结 run 产物）。T3/T4 行+V4 段已更新。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
