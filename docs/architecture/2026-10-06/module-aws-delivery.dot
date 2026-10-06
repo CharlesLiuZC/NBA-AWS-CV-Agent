@@ -1,0 +1,68 @@
+// 模块详图 M6 云交付层 aws/ + .github（51 个自有 py）
+digraph awsdelivery {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M6 云交付 —— CDK 3 栈（6 栈是提案）；worker 只烧 banner；bus/ 全仓无人写；CI 与 deploy 区域/账号不一致",
+           nodesep=0.55, ranksep=1.05];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_cdk {
+        label="aws/cdk —— app.py:18 DEFAULT_REGION=us-east-1 · 账号必填12位 · 区域正则校验"; color="#16a34a"; style=dashed; fontsize=12;
+        be [label="BackendStack\nDDB(RETAIN) + 1AZ/0NAT VPC\nFargate 4vCPU/16GB\nSFN: EcsRunTask(WAIT_FOR_TASK_TOKEN)\n→ LambdaInvoke(finalize)\n5 Lambda + REGIONAL REST API\n⚠ CORS 全开"];
+        fe [label="FrontendStack\nRETAIN 私有桶 + CloudFront(OAC)\n/api/* → RestApiOrigin\nEventBridge 只监听 raw/\nSSM /nbaws/site/bucket"];
+        ag [label="AgentStack\nSecrets + ECR(ARM)\nAgentCore Memory + Runtime\nBEDROCK_MODEL_ID 默认\nus.anthropic.claude-sonnet-4-6\nGateway + 4 Lambda target"];
+        img[label="镜像保护 infra.py:30-74\nNBAWS_IMAGE_SOURCE=ecr(默认,零CodeBuild)\ncodebuild 才需 ENABLE_IMAGE_BUILDS=true\nIMAGE_TAG 默认 manual-v1"];
+        rol [label="roles.py:28-102\n信任 bedrock-agentcore.amazonaws.com\necr:GetAuthorizationToken\nbedrock:InvokeModel on resources=[\"*\"]\n⚠ 通配资源待收口"];
+    }
+
+    subgraph cluster_flow {
+        label="云端数据流（现状）"; color="#b45309"; style=dashed; fontsize=12;
+        raw [label="S3 raw/{job}.mp4", shape=cylinder];
+        wk  [label="pipeline-worker/worker.py:37-103\nSSM→桶 → 下载 → 读 bus/default/events.json\n→ ffmpeg drawtext banner+≤40条字幕\n→ 上传 staging/{job}/\nsend_task_success/failure\n⛔ 只 import boto3+subprocess\n⛔ MODE=full 只是字符串\n(Dockerfile:14-17 依赖被注释)"];
+        fin [label="finalize.py:22-53\nstaging → media + DONE/FAILED"];
+        pub [label="published/current.json 原子指针\n（方案 §7.4 要求，现状未见写入）", style=dotted];
+    }
+
+    subgraph cluster_lam {
+        label="Lambda 与工具（全部已接线）"; color="#7c3aed"; style=dashed; fontsize=12;
+        l1 [label="submit.py:51-91\n/api/upload 预签名PUT 900s\n/api/jobs DDB if_not_exists\n+ start_execution 幂等"];
+        l2 [label="status.py:11-27 查 DDB"];
+        l3 [label="chat.py:42-61\nSSM 取 ARN\ninvoke_agent_runtime(qualifier=DEFAULT)\n⚠ 传 runtimeSessionId\n   而 runtime 读 payload[sessionId]\n   → 会话记忆接不上(inferred)"];
+        l4 [label="tool-lambdas ×4\n_common.py:3-7 读\nbus/default/{events,moments,\nofficial,similar}.json\n⛔ 全仓无人写 bus/ → 恒空默认值"];
+    }
+
+    subgraph cluster_rt {
+        label="AgentCore Runtime 载荷"; color="#0e7490"; style=dashed; fontsize=12;
+        r1 [label="aws/agent-runtime/commentator/**\n= agent/commentator/ 逐字节副本\n(diff 仅多一个 .keep)"];
+        r2 [label="sync-code.ps1:9-30\n同步 + 密钥字面量扫描 + hash 校验"];
+        r3 [label="runtime/http_server.py:37-46\nBedrockAgentCoreApp + @app.entrypoint\n:85-95 ImportError 时静默降级 stdlib\n/ping 返回 HealthyBusy"];
+    }
+
+    web [label="aws/web/index.html (203 行单文件)\n播放器+3按钮+可点时间轴+聊天\n⚠ :103-109 硬编码\"官方深度数据\"卡片\n⚠ :113 宣称 CodeBuild(实际零)\n⛔ 无证据抽屉/无来源标注/无 demo 披露", fillcolor="#fecaca"];
+
+    subgraph cluster_ci {
+        label=".github/workflows（磁盘有、git 未跟踪）"; color="#dc2626"; style=dashed; fontsize=12;
+        c1 [label="aws-ci.yml:3-20\nPR/push/dispatch, 无 id-token\n:13 账号 405496568869\n:14 区域默认 ap-southeast-1 \n:16 IMAGE_BUILDS=true :20 source=codebuild\n→ CI 校验的是另一个区域的模板"];
+        c2 [label="aws-deploy.yml:3-39\n仅手动 dispatch, id-token: write\n:16/39 断言 us-east-1\n:38 断言账号 766815611718\n:72/:79 allowed-account-ids + STS 校验\n⚠ 与 CI 默认账号不一致"];
+        c3 [label="cdk.json:2 app 指向\n.venv\\Scripts\\python.exe\n⛔ Linux runner 必挂"];
+        c4 [label="部署需 CDKToolkit 资产角色\ngithub-oidc-role.template.yaml:88-91\n预设 cdk-*-deploy/file-publishing/\nimage-publishing/lookup-role\n⚠ 参赛者 boundary 会挡（cdk.json:40-42）"];
+        c5 [label="validate_templates.py:30-151 校验\n3 模板/1 ECS Cpu=4096/必需 IAM action\n1 桶+CORS PUT/raw 规则/BEDROCK_REGION\n无占位密钥/无 OIDC provider 入栈\n⛔ 不校验 region 与 account"];
+    }
+
+    be -> wk [label="SFN 起 Fargate"];
+    raw -> wk;
+    wk -> fin -> pub;
+    be -> l1; be -> l2; be -> l3; be -> l4;
+    l3 -> ag;
+    ag -> r3;
+    r1 -> r2 -> r3;
+    fe -> web;
+    l4 -> web [label="前端宣称实时读取, 实际空", color="#dc2626", style=dashed];
+    c1 -> be [label="synth 校验", color="#dc2626"];
+    c2 -> be [label="cdk deploy --all"];
+    c3 -> c1 [style=dotted];
+    c4 -> c2 [style=dotted];
+    c5 -> c1 [label="只查形状", style=dashed];
+    img -> be;
+    rol -> ag;
+}

@@ -1,0 +1,42 @@
+// 模块详图 M3 智能层：方案要求 vs 现有零件（缺口对照）
+digraph intel {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M3 智能层 —— 冠军增量的实现度：WindowRace / ResponseEnvelope / Director 均零实现，claim 雏形在解说侧",
+           nodesep=0.55, ranksep=1.1];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_req {
+        label="方案要求（架构令 §5-§8）"; color="#7c3aed"; style=dashed; fontsize=12;
+        r1 [label="T0 决策前缀\n只读 [T0-2s, T0]\n真实结果禁倒灌", fillcolor="#f3f4f6"];
+        r2 [label="WindowRaceEnvelope\nτ_release/τ_travel/接球同步\n沿途截线 t_intercept(s)\n联合情景(禁独立极值拼接)\nverdict 五值", fillcolor="#f3f4f6"];
+        r3 [label="ResponseEnvelope (P1)\n最小修改 + 防守响应集合\nstay_home/switch/help_then_recover\n/show_and_recover/trap\nrobust_beneficial…", fillcolor="#f3f4f6"];
+        r4 [label="Claim Graph\nkind O/D/S/F + status\nactive/degraded/withdrawn\nevidence_refs + forbidden_phrases", fillcolor="#f3f4f6"];
+        r5 [label="Evidence Director\n① 事实门 ② 篮球关键度轴\n③ 可讲清楚轴（Pareto）\n禁乘法 StoryScore", fillcolor="#f3f4f6"];
+        r6 [label="六类 metamorphic 撤回\nfuture isolation / 走廊证据移除\n几何失效 / 身份遮蔽\n假设扰动 / 官方 join 歧义", fillcolor="#f3f4f6"];
+    }
+
+    subgraph cluster_have {
+        label="仓库现有零件（可复用，但口径不符）"; color="#16a34a"; style=dashed; fontsize=12;
+        h1 [label="state_builder --asof-window\n✅ 有 as-of 参数\n⚠ 事件仍 abs(t-T)≤2s 挂接\n→ 未来事件可入当前状态", fillcolor="#fef9c3"];
+        h2 [label="space_control 24×13 控制格\nopen_px（像素）\ngraph_builder 压力/引力(像素)", fillcolor="#e0e7ff"];
+        h3 [label="value.py\ndecision_value / creation_value\n纯函数, 无候选生成", fillcolor="#e0e7ff"];
+        h4 [label="player_agent.rule_policy\n输出字段名叫 p\n⚠ 未校准即冒充概率", fillcolor="#fecaca"];
+        h5 [label="gate6_preview\n按 SCV 排 top-N\n≈ Director 的雏形\n⚠ 单轴排序", fillcolor="#e0e7ff"];
+        h6 [label="agent/commentator/hero/\ntemplates(discourse 只 O/D)\ngatekeeper v2 数字守门\nwithdraw 分级撤回\n⛔ 只在 examples/测试里被调用", fillcolor="#fef9c3"];
+        h7 [label="counterfactual/ 目录\n⛔ 不存在\nagents/player/ 目录 ⛔ 不存在", fillcolor="#fee2e2"];
+    }
+
+    r1 -> h1;
+    r2 -> h7 [label="无对应实现", color="#dc2626"];
+    r2 -> h2 [label="可作输入但需换米制", style=dashed];
+    r3 -> h7 [label="无对应实现", color="#dc2626"];
+    r4 -> h6 [label="部分等价, 位置错层", color="#b45309"];
+    r5 -> h5 [label="单轴, 缺事实门", color="#b45309"];
+    r6 -> h6 [label="撤回逻辑已写未接", color="#b45309"];
+    h1 -> h2 [label="前缀→状态"];
+    h2 -> h3;
+    h3 -> h4;
+    h4 -> h5;
+    h5 -> h6 [label="claim 化", style=dashed];
+}

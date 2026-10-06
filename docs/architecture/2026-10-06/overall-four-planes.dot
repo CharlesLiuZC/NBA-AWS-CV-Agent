@@ -1,0 +1,98 @@
+// 总体技术架构 · 四平面（现状叠加目标态）
+// 路由 system-modeler + graphviz ｜ 快照 HEAD f4274ee0 (2026-10-06 16:42) ｜ 只读审计产物
+// 颜色语义: 绿=已实现且接入主链 ｜ 橙=存在但部分接入/旁路 ｜ 红=方案要求但代码缺失 ｜ 灰=目标态/未部署
+digraph planes {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="NBA-AWS 球场之声 · 四平面总图（真相→智能→体验→交付）\n依据 docs/specs/2026-10-06-冠军产品架构与决赛方案.md §2-§11 + 2026-10-06-可实现技术栈与架构方案.md §4",
+           nodesep=0.55, ranksep=1.1];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    // ---------- 输入 ----------
+    vid    [label="videos/*.mp4\n全场 11750s 预演素材\n(gitignore, 不在 GitHub)", shape=cylinder, fillcolor="#dbeafe"];
+    packet [label="10/10 正式 packet\n字段/粒度/时钟 = UNKNOWN\n(核验 §4 L103)", shape=cylinder, fillcolor="#f3f4f6"];
+    gold   [label="人工小金标\n纯人工直标, 禁模型预填\nADR-0002/0005", shape=note, fillcolor="#fde68a"];
+    pubapi [label="api.nba.cn / ESPN\nrehearsal 源, 永不称 official", shape=component, fillcolor="#dbeafe"];
+
+    // ---------- TRUTH ----------
+    subgraph cluster_truth {
+        label="TRUTH 真相平面 —— 唯一可写事实的地方（方案 §2.3）"; fontsize=13; color="#16a34a"; style=dashed;
+        perc   [label="cv/rtchain 感知\nYOLO11-pose+ByteTrack\n→ tracks.jsonl + meta.json", fillcolor="#dcfce7"];
+        geom   [label="cv/spatial 几何\n48点→RANSAC 单应\n→ H / zone / reproj_err", fillcolor="#fef9c3"];
+        evd    [label="cv/events 事件\npose+比分牌+音轨 投票\n→ events.json (无 Schema)", fillcolor="#dcfce7"];
+        ident  [label="cv/identity\nHSV k=3 → team_map.json\n⚠ 未接入 make_demo 链", fillcolor="#fef9c3"];
+        build  [label="world_model/state_builder.py\nADR-0006 唯一 FrameState writer\n经 pipeline_entry 入主链", fillcolor="#dcfce7"];
+        writers[label="⛔ 事实上的第 2~5 个 writer\nattention_cone / graph_builder\nball_possession / space_control\n各自读改写并追加 schema 外字段", fillcolor="#fee2e2"];
+        ws     [label="WorldState (v1)\n⛔ 无 StateRef / EntityRef\nframe_id=int(t*100) 违禁", shape=cylinder, fillcolor="#fee2e2"];
+        official[label="cv/metrics/official_adapter\n滑窗模糊匹配\n⛔ 仅自测引用, 生产未接", fillcolor="#fee2e2"];
+    }
+
+    // ---------- INTELLIGENCE ----------
+    subgraph cluster_intel {
+        label="INTELLIGENCE 智能平面（方案 §5-§7）"; fontsize=13; color="#7c3aed"; style=dashed;
+        prefix [label="T0 决策前缀 [T0-2s, T0]\nstate_builder --asof-window 已有\n⚠ 事件仍按 abs(t-T)<=2s 挂接", fillcolor="#fef9c3"];
+        wr     [label="WindowRaceEnvelope\n走廊/截线/接球同步/联合情景\n⛔ 零实现（冠军核心增量）", fillcolor="#fee2e2"];
+        re     [label="ResponseEnvelope (P1)\n最小修改 + 防守响应集合\n⛔ counterfactual/ 目录不存在", fillcolor="#f3f4f6"];
+        claim  [label="Claim Graph\nO/D/S/F + evidence_refs + 撤回\n⚠ agent/commentator/hero/ 有雏形\n但未接线且只产 O/D", fillcolor="#fef9c3"];
+        dir    [label="Evidence Director\n事实门 → 双轴(关键度/可讲清度)\n⛔ 未实现", fillcolor="#fee2e2"];
+        parts  [label="已有等价零件\nspace_control 控制格\nevent_detector R1/R2/R4\nvalue DV/CV 纯函数\ngate6_preview SCV 窗口\n⚠ 无消费者", fillcolor="#e0e7ff"];
+    }
+
+    // ---------- EXPERIENCE ----------
+    subgraph cluster_exp {
+        label="EXPERIENCE 体验平面（方案 §9 Hero / §12 Visualize+Narrate）"; fontsize=13; color="#ea580c"; style=dashed;
+        render [label="cv/render/overlay.py\n九层叠加/定格/弹道扇形\n⚠ 直读 tracks+events\n= guard 唯一已知旁路", fillcolor="#fed7aa"];
+        narr   [label="agent/commentator\nLLM 快车道 → {t,text} 裸数组\n⛔ 不读 WorldState/claim", fillcolor="#fed7aa"];
+        hero   [label="commentator/hero/\ntemplates+gatekeeper v2\n+withdraw 分级撤回\n⛔ 仅 examples/测试调用", fillcolor="#fee2e2"];
+        voice  [label="语音\nSonic=NotImplementedError\nPolly=已写未调\n实测只有 edge-tts 量时长", fillcolor="#fee2e2"];
+        web    [label="aws/web/index.html 单页\n播放器+时间轴+聊天\n⚠ 硬编码官方数据卡片\n无证据抽屉", fillcolor="#fed7aa"];
+    }
+
+    // ---------- DELIVERY ----------
+    subgraph cluster_del {
+        label="DELIVERY 交付平面（目标 us-east-1；现状本机+云服务器）"; fontsize=13; color="#6b7280"; style=dashed;
+        local  [label="本机 Windows + 云服务器\n1.14.209.83: 标注器:8127 + CVAT 9容器\nAutoDL / Hermes 巡检", fillcolor="#dcfce7"];
+        kb     [label="knowledge_base 双层 RAG\n向量层 14,831 chunks + LightRAG 图层\n⛔ 离线构建, 无 /search 服务端", fillcolor="#fee2e2"];
+        flywheel[label="黄金链路飞轮\nharvest→retrain→queue\n⚠ FTv4 权重需手工换", fillcolor="#fef9c3"];
+        cdk    [label="AWS CDK 3 栈（非6）\nBackend SFN+Fargate / Frontend CF\nAgent AgentCore Runtime+Gateway\n代码默认 us-east-1", fillcolor="#f3f4f6"];
+        worker [label="pipeline-worker\n只烧 banner+≤40条字幕\n⛔ 不 import cv/world_model\n⛔ 全仓无人写 bus/ → 工具读空", fillcolor="#fee2e2"];
+        ci     [label=".github/workflows\naws-ci.yml:14 默认 ap-southeast-1\naws-deploy 断言 us-east-1\n账号 405496568869 vs 766815611718", fillcolor="#fee2e2"];
+    }
+
+    gates    [label="G0-G7 Gate 合同 + V0-V10 预注册验收\n当前 checkout 无 artifacts/runs|gates\n→ 全部 NOT_RUN / DEGRADED", shape=note, fillcolor="#f3f4f6"];
+
+    vid -> perc;
+    evd -> geom [label="zone 过滤"];
+    perc -> build [label="tracks"];
+    evd -> build [label="events"];
+    ident -> build [label="team_map"];
+    gold -> build [label="人工观测"];
+    pubapi -> official [label="rehearsal"];
+    official -> build [label="⛔ 未接", color="#dc2626", style=dotted];
+    packet -> build [label="⛔ 10/10 才到", style=dotted, color="#6b7280"];
+    build -> ws;
+    ws -> writers [label="旁生写入", color="#dc2626", style=dashed];
+    ws -> prefix;
+    prefix -> wr;
+    wr -> claim;
+    re -> claim [label="P1", style=dotted, color="#6b7280"];
+    claim -> dir;
+    dir -> render;
+    dir -> narr;
+    parts -> wr [label="可复用但单位是像素", color="#7c3aed", style=dashed];
+    ws -> render [label="方案要求", style=dotted, color="#16a34a"];
+    ws -> narr [label="方案要求", style=dotted, color="#16a34a"];
+    perc -> render [label="⚠ 实际直读 raw", color="#dc2626"];
+    evd -> render [label="⚠ 实际直读 raw", color="#dc2626"];
+    evd -> narr [label="⚠ 经 fixture 灌总线", color="#dc2626"];
+    hero -> narr [label="⛔ 未接线", color="#dc2626", style=dotted];
+    narr -> voice;
+    render -> web;
+    claim -> kb [label="⛔ 断链", color="#dc2626", style=dotted];
+    flywheel -> perc [label="回填权重"];
+    render -> worker;
+    cdk -> worker;
+    ci -> cdk [label="synth 校验另一区域", color="#dc2626"];
+    local -> cdk [label="待部署", style=dotted];
+    gates -> dir [label="放行条件", style=dashed, color="#6b7280"];
+}

@@ -1,0 +1,56 @@
+// 模块详图 M2 世界模型 world_model/（14 个 py，两条互不相交的链）
+digraph wmmodule {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M2 world_model/ —— 链A 已接主链，链B 靠文件名约定手工串；唯一 writer 只在 pydantic 意义上成立",
+           nodesep=0.5, ranksep=1.0];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_a {
+        label="链A 演示链（make_demo 唯一调用的世界模型入口）"; color="#16a34a"; style=dashed; fontsize=12;
+        entry [label="pipeline_entry.py:31-45\n仅转发 build()，不做派生\n✅ make_demo.py:126 已接入"];
+        build [label="state_builder.py:42-132\n唯一 pydantic FrameState 落盘者\n--run-dir --window --asof-window"];
+        ws    [label="worldstate.jsonl", shape=cylinder, fillcolor="#dcfce7"];
+    }
+
+    subgraph cluster_b {
+        label="链B 富化链（每个都是独立 CLI，无人程序化调用）"; color="#b45309"; style=dashed; fontsize=12;
+        cone  [label="attention_cone.py:44-67\n鼻+肩中点求画面角\n⚠ cone confidence 未落盘\n⚠ 无速度/遮挡/H → 只能称 2D 候选"];
+        gbuild [label="graph_builder.py:59-116\n⚠ 距离单位=像素, 150px 当半场\n⚠ 最近异队即 marking=True\n⚠ 同队中位数差 = gravity_proxy\n禁称官方 Gravity"];
+        ball  [label="ball_possession.py:76-125\nffmpeg+HSV 橙团 3帧投票\n⚠ :115 possessor or last_holder\n⚠ 临时 JPEG 立即 unlink(违删除禁令)\n⚠ 并列取 max 依赖集合迭代序"];
+        space [label="space_control.py:54-76\n24×13 控制格 + open_px\n⚠ :42 把 REF 当客队计入压力\n⚠ :18 单位仍是像素"];
+        evd   [label="event_detector.py:20-65\nR1 持球变更 R2 压力突增 R4 快攻\n→ event_candidates.jsonl\n⛔ 零消费者"];
+        g6    [label="gate6_preview.py:19-88\n持球切换 SCV 窗口 top-N\n→ 只有文档/看板读, 代码无消费者"];
+        val   [label="value.py:24-47\nvalue_action / decision_value / creation_value\n纯函数; main 只有 demo()\n⚠ :50 硬编码路径"];
+        teach [label="teacher.py:135-195\nqwen3.8-max 严格 JSON\nsanitize: xfg→null ✅\n⚠ :162 硬编码解释器绝对路径"];
+        agent [label="player_agent.py:34-136\n可见性裁剪局部观测 + 规则策略\n⚠ 单帧固定 R_px=600\n⚠ unknown team 落入 opponents\n⚠ 规则分写成字段名 p（未校准）\n⛔ 门控要求 ball.source=orange_blob\n   而 builder 写 cv_track → 自产数据过不了自己的门"];
+        fg    [label="fullgame_adapter.py:283-432\nAWS G1 tracks_all.jsonl\n→ 归一/分片 → 并行唯一入口 → 拼接\n⛔ 只串到 state_builder，不跑链B\n⛔ 唯一调用者是它的测试\n⚠ 仍 ?? 未提交"];
+    }
+
+    subgraph cluster_contract {
+        label="合同层缺口（方案 §7.2 / 缺口合同 §2,§6,§7）"; color="#dc2626"; style=dashed; fontsize=12;
+        sch   [label="schema.py:101-111 FrameState\ncamera/game/ball/players/space/\nofficial_stats/events/phase_hint"];
+        norefs[label="⛔ StateRef / EntityRef / run_id\n全库自有 py 仅 1 处命中\n(tools/gold/extract_heldout_points.py)"];
+        fake  [label="⛔ frame_id = int(t*100)\nstate_builder.py:123 合同明令禁止\n无 seg_id 输出 · 裸 t 聚合"];
+        units [label="⚠ 单位混用\nschema :27 英尺 / :36 像素 / :75 英尺\nstate_builder :94-99 px/s 写进无单位字段"];
+        bool  [label="⚠ possession: bool = False (:82)\nunknown/not-visible 被压成 false"];
+        nosch [label="⛔ 无 FrameState JSON Schema\nschemas/ 只有 annotation + frame_record\nbuilder 与 adapter 都不校验"];
+    }
+
+    entry -> build -> ws;
+    ws -> cone -> gbuild -> ball -> space;
+    space -> evd; space -> g6; space -> val;
+    gbuild -> agent; val -> agent;
+    ws -> teach;
+    fg -> entry [label="批量分片调用"];
+    build -> sch;
+    sch -> norefs [color="#dc2626", style=dotted];
+    build -> fake [color="#dc2626", style=dotted];
+    sch -> units [color="#dc2626", style=dotted];
+    sch -> bool  [color="#dc2626", style=dotted];
+    sch -> nosch [color="#dc2626", style=dotted];
+    cone -> ws [label="读改写 + 追加 schema 外字段", color="#b45309"];
+    gbuild -> ws [label="追加 edges", color="#b45309"];
+    ball -> ws [label="追加 ball.confidence", color="#b45309"];
+    space -> ws [label="追加 space.grid/note", color="#b45309"];
+}

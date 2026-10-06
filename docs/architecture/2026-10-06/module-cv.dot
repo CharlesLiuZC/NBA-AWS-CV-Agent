@@ -1,0 +1,75 @@
+// 模块详图 M1 感知层 cv/（42 个自有 py）+ _annot 遗留链
+// 每个节点带实测阈值；⚠ 处为代码自身缺陷，⛔ 处为无消费者
+digraph cvmodule {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M1 感知层 cv/ —— 组件、阈值与产物（全部 file:line 见 evidence.md）",
+           nodesep=0.45, ranksep=0.95];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_rt {
+        label="cv/rtchain  实时跟踪链（实为离线批处理）"; color="#16a34a"; style=dashed; fontsize=12;
+        src   [label="sources/video_file.py:25-29\n唯一帧源=本地文件\n⛔ 无 rtsp/socket/http 摄入"];
+        pace  [label="pacing=realtime 只是 sleep 1/fps\n:62-66 → 不证明在线性"];
+        pipe  [label="pipeline.py:63-149\nproducer 线程 + _consume 循环\nwarmup 合成 720p 帧"];
+        q     [label="core/bounded_queue.py\ndrop_oldest | block"];
+        seg   [label="core/segments.py\nContentDetector 27\nHSV corr<0.5 · cooldown 0.5s"];
+        store [label="core/state_store.py\n(seg_id,track_id) 新鲜度\n⛔ snapshot 无生产调用者\n→ 不变量 I-3 未被行使"];
+        trk   [label="perception/tracker.py:19-45\nYOLO11-pose + bytetrack.yaml\nconf=0.25 iou=0.5 imgsz=640 device=cpu\nreset→persist=False"];
+        wri   [label="writers/jsonl_writer.py:21-42\n→ tracks.jsonl + meta.json"];
+        met   [label="benchmark/metrics.py\nstate_age_ms / queue 分布 p50 p95"];
+    }
+
+    subgraph cluster_sp {
+        label="cv/spatial  球场几何"; color="#7c3aed"; style=dashed; fontsize=12;
+        kmap  [label="keypoint_map.py\n48 点索引→世界坐标表\n(24 条映射, 15 条带坐标)\n⛔ schemas/court_keypoints.json 不存在"];
+        cal   [label="calibrator.py:32-206\nMIN_POINTS_H=4 · RANSAC_THRESH_FT=1.0\nREPROJ_OK≤8px EDGE≤15px thin=inliers<6\nkpt_conf=0.15 · 多尺度 640→960(n<6)\n兜底低置信×0.66 · 前向填充≤10帧\n⚠ self.usable 算了没人读\n⚠ ECC 分支从未被 process_frame 调用"];
+        court [label="court_model.py:36-49\n半场英尺常量 + zone_of"];
+        align [label="alignment.py:34-121\nCalibrationTimeline\nMAX_DT_S=0.5 · margin 6ft · 跨cut拒用"];
+    }
+
+    subgraph cluster_ev {
+        label="cv/events  多源投票事件"; color="#ea580c"; style=dashed; fontsize=12;
+        pose  [label="pose_shot_detector.py\nUP_HOLD_S=0.15 JUMP_LOOKBACK=0.6\nJUMP_MIN_FRAC=0.04 kpt_conf=0.35\nmin_person_h=130 conf .62(+.13起跳)"];
+        score [label="scoreboard_source.py:23-119\n底部条带差分 min_white_px=4000\nchange_frac=.25 confirm=2帧\n只报 delta>0\n⚠ 注释说值回填交给 official → 从未接"];
+        audio [label="audio_keyword_source.py\nfaster-whisper small\n固定 prob=0.7 window 1.5s"];
+        filt  [label="court_filter.py:24-27\nMAX_SHOT_DIST_FT=35 EDGE_FT=2\nOFFCOURT_MAX_FT=60 BURST 1.5s"];
+        fuse  [label="fusion.py:19-86\nW pose.45 / scoreboard.55 / audio.30\nnarrate 需 conf≥0.6 且 ≥2源\n硬证据下限 0.75 · MATCH_WINDOW 3s\nmake_window 5.0\n⛔ 无物理球源参与\n⛔ 输出无 JSON Schema"];
+    }
+
+    subgraph cluster_id {
+        label="cv/identity + metrics + render"; color="#0e7490"; style=dashed; fontsize=12;
+        team  [label="identity/team_assign.py:27-117\n躯干ROI(kpts 5/6/11/12 否则 bbox 上55%)\n≤40样本 HSV中位数 kmeans k=3\n最亮→HOU 最暗→DAL 中间→REF\n⚠ 颜色队名（合同禁语）\n⚠ 不在 make_demo 链内, 需手工跑"];
+        off   [label="metrics/official_adapter.py:29-174\napi.nba.cn/nba-web/api/web/inside/\nalign_shots 滑窗(命中.6+xFG一致.4>.5)\nsrc=official_cn_api\n⛔ 唯一 import 者是它的测试"];
+        ren   [label="render/overlay.py\n尾迹2.5s≤32点 · 事件金框+中文条\n16采样贝塞尔弹道扇(篮筐(25,5.25))\n定格0.9s→0.5×慢放1.2s\n时间对齐 int(t*1000)±200ms\nimgsz=1280 私有标定"];
+    }
+
+    subgraph cluster_w {
+        label="权重依赖（全部 gitignore → GitHub clone 拿不到）"; color="#dc2626"; style=dashed; fontsize=12;
+        w1 [label="_annot/runs/pose_finetune/weights/best.pt\nFTv3 硬编码于 4 处\n兜底 yolo11n-pose.pt", shape=cylinder, fillcolor="#fee2e2"];
+        w2 [label="_annot/spatial/court_kpt.pt\ncv 实际用的标定权重", shape=cylinder, fillcolor="#fee2e2"];
+        w3 [label="_annot/spatial/court_v2.pt\np50 54.2px 的新模型\n⛔ cv/ 不消费, 只有 tools/ 用", shape=cylinder, fillcolor="#fecaca"];
+        w4 [label="runs/ball_det/weights/best.pt\n球检测 mAP50 0.923\n⛔ 无任何 py 消费者", shape=cylinder, fillcolor="#fecaca"];
+    }
+
+    subgraph cluster_leg {
+        label="_annot 遗留链（与 cv/rtchain 参数同源，README 自认）"; color="#6b7280"; style=dashed; fontsize=12;
+        l1 [label="run_track.py:7-27\n硬编码切片/T0/ROI=278"];
+        l2 [label="spatial/spatial_pipeline.py\n手工4点单应·zone·torso 聚类\n三处重复实现 cv/ 已有能力"];
+        l3 [label="feature_pipeline.py\nbatch_annotate.py\nbuild_yolo_dataset.py\ntrain_finetune.py"];
+    }
+
+    src -> pipe; pace -> pipe; pipe -> q; pipe -> seg; pipe -> trk; trk -> wri;
+    wri -> store; wri -> met;
+    trk -> w1 [label="加载"];
+    kmap -> cal; court -> cal; cal -> align;
+    src -> pose; wri -> pose; pose -> fuse;
+    score -> fuse; audio -> fuse; align -> filt; filt -> fuse;
+    w2 -> cal [label="48点检测"]; w2 -> ren;
+    wri -> ren; fuse -> ren; team -> ren [label="队色"];
+    off -> fuse [label="⛔ 未接", style=dotted, color="#dc2626"];
+    w3 -> l2 [label="只有 tools/ 路径", style=dashed];
+    l1 -> w1 [label="训练喂权重", style=dashed];
+    l2 -> cal [label="重复实现", style=dotted, color="#6b7280"];
+    l3 -> w1 [label="数据集/权重", style=dashed];
+}

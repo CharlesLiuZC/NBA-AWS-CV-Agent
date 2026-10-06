@@ -1,0 +1,58 @@
+// 演进图：数据密集 → 服务密集 的切片依赖与闸门
+// 绿=阶段0(10/9前, 只读暴露型) ｜ 蓝=阶段1(赛后, 事件驱动) ｜ 紫=阶段2(人与标注服务化) ｜ 红=P0 缺陷(被修对象)
+digraph evolution {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="迁移路径：契约先行 → 唯一 writer 服务化（闸门）→ 智能层/体验层只读 Claim → 人与标注队列化\n目标态全部 PROPOSED；10/9 冻结线内只允许 S0-*",
+           nodesep=0.5, ranksep=1.0];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_p0 {
+        label="被修对象（P0，逐行复验）"; color="#dc2626"; style=dashed; fontsize=12;
+        a3 [label="A3 五个 writer\ngraph:112 / ball:117\ncone:63 / space", fillcolor="#fee2e2"];
+        a4 [label="A4 无 StateRef\nstate_builder:123 int(t*100)\n无 seg_id", fillcolor="#fee2e2"];
+        t1 [label="T1 unknown→false\nschema:82 / ball:115\nplayer_agent:71 / value:21", fillcolor="#fee2e2"];
+        t3 [label="T3 单位混用\nschema:27/68/75\nstate_builder:99-106 px/0.12s", fillcolor="#fee2e2"];
+        a1 [label="A1 渲染/解说旁路\noverlay:87,90", fillcolor="#fee2e2"];
+        a6 [label="A6 claim 未接线\nagent.py:28-31", fillcolor="#fee2e2"];
+        a7 [label="A7 bus/ 无人写", fillcolor="#fee2e2"];
+        a8 [label="A8 RAG 无服务端", fillcolor="#fee2e2"];
+    }
+
+    subgraph cluster_s0 {
+        label="阶段 0（现在→10/9，不上 AWS）"; color="#16a34a"; style=dashed; fontsize=12;
+        s03 [label="S0-3 RunBundle+StateRef\nmanifest.json + SHA\nmerge-owner 收敛 writer", fillcolor="#dcfce7"];
+        s02 [label="S0-2 Claim 接缝\nhero/ 成唯一 narration 出口\nLLM 降级为候选生成器", fillcolor="#dcfce7"];
+        s01 [label="S0-1 KB Search API\n暴露 vectors+LightRAG\np95<800ms", fillcolor="#dcfce7"];
+        freeze [label="10/9 冻结线\nP0 未全绿 → 砍 S0-1/S0-2", shape=note, fillcolor="#fef9c3"];
+    }
+
+    subgraph cluster_s1 {
+        label="阶段 1（赛后一周，事件驱动）"; color="#1f6feb"; style=dashed; fontsize=12;
+        m1 [label="M1 InputManifest→S3 landing\nEventBridge 只监听 landing/\nSFN 启动（幂等）", fillcolor="#dbeafe"];
+        m2 [label="M2 perception 容器化\nFargate CPU + ECR immutable\n禁 latest", fillcolor="#dbeafe"];
+        m3 [label="M3 state_builder 独立 stage\n= 唯一写 WorldState 的服务\nsidecar 由它 merge", fillcolor="#bbf7d0"];
+        m4 [label="M4 WindowRace/Claim/Director\n输出 Claim ledger\nrenderer+narrator 只读 Claim", fillcolor="#dbeafe"];
+        m5 [label="M5 QA stage\nV0-V10 + GateReport\nPASS 才写 published 指针", fillcolor="#dbeafe"];
+    }
+
+    subgraph cluster_s2 {
+        label="阶段 2（人与标注服务化）"; color="#7c3aed"; style=dashed; fontsize=12;
+        q1 [label="飞轮队列化\nqueue→SQS\nretrain 事件→自动换权重", fillcolor="#ede9fe"];
+        q2 [label="去机器绑定\nCVAT/标注器/KB 构建容器化\n删硬编码路径", fillcolor="#ede9fe"];
+        q3 [label="Agent 服务化\nAgentCore Runtime + Gateway\n六工具只读 RunBundle", fillcolor="#ede9fe"];
+    }
+
+    gate [label="闸门：M3 不过 → M4/M5 不开工\n（服务化不放大未闭合事实链）", shape=note, fillcolor="#fef9c3"];
+
+    a3 -> s03; a4 -> s03; t1 -> s03; t3 -> s03;
+    a6 -> s02; a8 -> s01;
+    s03 -> m1; s03 -> m3;
+    m1 -> m2 -> m3;
+    m3 -> gate; gate -> m4 -> m5;
+    a1 -> m4;
+    a7 -> q3;
+    m5 -> q1; m5 -> q2; m5 -> q3;
+    freeze -> s01 [label="停止条件", style=dashed];
+    freeze -> s02 [label="停止条件", style=dashed];
+}

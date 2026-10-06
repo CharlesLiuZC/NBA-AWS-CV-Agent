@@ -1,0 +1,64 @@
+// 模块详图 M4 解说层 agent/（44 个自有 py）—— 生产路径 vs 未接线的 claim 子系统
+digraph agentmodule {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M4 解说层 —— 本轮最关键发现：claim 纪律是一套平行离线子系统，生产 LLM 路径完全不碰它",
+           nodesep=0.5, ranksep=1.0];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_prod {
+        label="生产路径（实际会跑）"; color="#ea580c"; style=dashed; fontsize=12;
+        bus  [label="settings.py:17 ANNOT_BUS\n默认 agent/eval/fixtures/plays_b1_sample.json"];
+        cache[label="tools/_bus.py:9-12\n@lru_cache(maxsize=8) 按路径缓存\n⚠ 长驻运行时永不重读新总线"];
+        prom [label="agent.py:18-32 build_commentary_prompt\n只筛 narrate=true 的事件"];
+        soul [label="personality.py:13-27\nSOUL.md + styles/*.md + _voice.json\n✅ 人格是数据不是代码\n⚠ SOUL 的 few-shot 自己编了 xFG 0.42"];
+        call [label="agent.py:62-66 direct_client()\nOpenAI 兼容 temp=0.4 max_tokens=1200\nenv: DEEPSEEK_BASE_URL/MODEL/API_KEY\n兜底 strands Agent + TOOLS"];
+        parse[label="agent.py:35-44 parse_narration\n贪婪正则 \\[.*\\] + json.loads\n失败返回 []"];
+        out  [label="输出 [{t, text}]\n⛔ 无 kind / evidence_refs / claim_ref", fillcolor="#fecaca"];
+        guard[label="数字守门在链外：\ntools/make_demo.py:56-81 内联白名单\n⚠ 不用 hero/gatekeeper v2\n→ 两套真相", fillcolor="#fed7aa"];
+    }
+
+    subgraph cluster_hero {
+        label="平行子系统 commentator/hero/（已写好，无人调用）"; color="#7c3aed"; style=dashed; fontsize=12;
+        tpl  [label="templates.py:24-66\nHeroLine{discourse, claim_ref}\n⚠ discourse 只会是 O 或 D\nS/F 从未产出"];
+        gk   [label="gatekeeper.py:96-130 gate_numbers_v2\n时段/归因方向/禁读心词表\n⛔ MAST-log:1039 声称它过滤\n   probability 字段 —— 代码里没有"];
+        wd   [label="withdraw.py:8-32 apply_withdrawals\n分级撤回, 有单测\n⛔ 调用者只有 examples/hero_demo.py"];
+        var  [label="variants.py:9-11\n模板天然不含数字 ✅"];
+        dur  [label="duration.py:15-34\nedge-tts 实测时长\n⚠ 会 mkdir 写 mp3 进 eval/fixtures/tts_tmp"];
+    }
+
+    subgraph cluster_tools {
+        label="四工具 vs 方案 §9.2 六个只读 MCP 签名：0/6 匹配"; color="#dc2626"; style=dashed; fontsize=12;
+        t1 [label="query_events(event_types,t0,t1)\n⛔ 无 run_id/artifact_version"];
+        t2 [label="replay_moment(t, window)\nvs 方案 (run_id, occurrence_id, speed)\n⚠ 同名不同参"];
+        t3 [label="official_metric(name, scope)\nvs (run_id, metric_name, claim_id)"];
+        t4 [label="similar_plays(description, k)\nGET {KB_API_URL}/search\n⛔ 无服务端 → 恒降级本地 fixture"];
+        t5 [label="方案要求但缺失\nget_run_manifest / get_claim\nget_evidence / explain_layer"];
+        t0 [label="tools/__init__.py:2 自称\n\"与 AgentCore Gateway MCP 同名同参\"\n⚠ 4 个里 3 个不成立"];
+    }
+
+    subgraph cluster_support {
+        label="runtime / voice / eval / learning / supervisor"; color="#0e7490"; style=dashed; fontsize=12;
+        rt [label="runtime/cli.py:48-62 replay|chat\nruntime/http_server.py:98 :8080\n/invocations /ping (AgentCore 契约)"];
+        mem[label="memory/session.py:23 jsonl\n⛔ history 从不被 agent 读"];
+        vc [label="voice/bridge.py:27-31 NotImplementedError\nMockBridge 只打印\nvoice/tts_fallback.py:17-26 Polly 已写未调\nvoice/caption.py CaptionSink 无调用者"];
+        ev [label="eval/run_eval.py:15-56\nLLM-as-judge + rubric.md\n⚠ 编造只被另一个模型软打分\n无机器化 evidence 校验"];
+        lr [label="learning/__init__.py:28-62\nmine→proposals/*.md\napply 只往 state.json 记名字\n⛔ 不改代码；夜间调度不存在"];
+        sv [label="supervisor/ AutoDL 训练看门狗\nSSH + 微信审批\n⚠ 与解说无关却被放在 agent/ 下"];
+    }
+
+    dup [label="aws/agent-runtime/commentator/**\n= agent/commentator/ 逐字节副本\n由 aws/sync-code.ps1 同步并扫密钥\n⚠ 双份真相, 静默漂移风险", shape=note, fillcolor="#fee2e2"];
+
+    bus -> cache -> prom -> soul -> call -> parse -> out -> guard;
+    out -> rt;
+    tpl -> gk; tpl -> var; dur -> tpl;
+    wd -> tpl;
+    prom -> t1; prom -> t3; prom -> t4;
+    t1 -> t0; t2 -> t0; t3 -> t0;
+    t5 -> prom [label="⛔ 未实现", style=dotted, color="#dc2626"];
+    gk -> guard [label=" 生产未使用它", style=dotted, color="#dc2626"];
+    rt -> vc; rt -> mem;
+    call -> ev; ev -> lr;
+    lr -> sv [label="训练侧联动", style=dashed];
+    out -> dup [label="同一份代码两处部署", style=dashed];
+}

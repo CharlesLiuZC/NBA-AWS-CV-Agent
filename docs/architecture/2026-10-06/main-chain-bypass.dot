@@ -1,0 +1,37 @@
+// 主链与旁路 —— 以 tools/make_demo.py 为唯一全链驱动，标注每一跳是否满足"消费者只读 WorldState"
+// 证据：no_bypass_guard.py 本轮实跑 exit 0（干净5 / 已知缺口1 / 新违规0）
+digraph mainchain {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="主链旁路现状（2026-10-06）\n绿=已接唯一入口 ｜ 橙=已登记已知旁路 ｜ 红=方案要求但无连线",
+           nodesep=0.5, ranksep=1.0];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    demo  [label="tools/make_demo.py\n唯一全链驱动（subprocess）", fillcolor="#e0e7ff"];
+    s1    [label=":106 cv/scripts/run_pipeline.py\n→ tracks.jsonl + meta.json", fillcolor="#dcfce7"];
+    s2    [label=":116 cv/scripts/detect_events.py\n→ events.json", fillcolor="#dcfce7"];
+    s3    [label=":126 world_model/pipeline_entry.py:31-45\n仅转发 state_builder.build\n→ worldstate.jsonl  ✅ T2 已接", fillcolor="#bbf7d0"];
+    s4    [label=":139 cv/render/overlay.py → 成片.mp4", fillcolor="#fed7aa"];
+    fix   [label="make_demo.py:56-81\n另写一套内联数字白名单\n⚠ 不用 hero/gatekeeper v2", fillcolor="#fed7aa"];
+    fix2  [label="agent/eval/make_fixture_from_run.py\nevents.json → narr_fixture.json → 总线", fillcolor="#fed7aa"];
+
+    ov1   [label="overlay.py:90 open(tracks.jsonl)\noverlay.py:87 open(events.json)\noverlay.py:249 私有 CourtCalibrator", fillcolor="#fecaca"];
+    ag1   [label="agent/commentator/agent.py:18-32\n组 prompt → LLM → {t,text}\n⛔ agent/ 内 0 处 import world_model", fillcolor="#fecaca"];
+
+    guard [label="world_model/no_bypass_guard.py:44-73\n黑名单 6 文件, 正则只匹配 tracks.jsonl\n本轮实跑: PASS exit 0\n⚠ 盲区: events.json 不匹配\n⚠ teacher.py:145 / make_demo.py:115 读 events 不计违规", shape=note, fillcolor="#f3f4f6"];
+
+    adr   [label="ADR-0006 + 方案 §2.3\n消费者直读 tracks/CSV/API = 旁路\n→ 渲染与解说两侧仍未达标", shape=note, fillcolor="#fee2e2"];
+
+    demo -> s1 -> s2 -> s3;
+    demo -> s4 [label="渲染"];
+    s3 -> s4 [label="方案要求: 画面只吃 WorldState", color="#16a34a", style=dashed];
+    s2 -> fix2 [label="事实来源仍是 raw events", color="#dc2626"];
+    fix2 -> ag1;
+    ag1 -> fix [label="数字守门在链外"];
+    s4 -> ov1 [label="⚠ 旁路", color="#dc2626"];
+    s1 -> ov1 [label="⚠ 旁路", color="#dc2626"];
+    guard -> ov1 [label="列为 KNOWN_GAPS 行[2,90]", style=dashed];
+    guard -> s3 [label="入口检查", style=dashed];
+    adr -> ov1 [label="违例点", color="#dc2626", style=dotted];
+    adr -> ag1 [label="违例点", color="#dc2626", style=dotted];
+}

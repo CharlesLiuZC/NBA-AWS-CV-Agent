@@ -1,0 +1,72 @@
+// 模块详图 M5 知识库 + 标注服务 + 数据飞轮
+digraph kbflywheel {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M5 知识与数据侧 —— 双层 RAG 是离线资产（运行时不可达）；黄金链路能转但换权重要手工",
+           nodesep=0.5, ranksep=1.0];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_ingest {
+        label="抓取（全部落 processed/<group>/*.md，YAML 头带 source/url/license）"; color="#16a34a"; style=dashed; fontsize=12;
+        i1 [label="fetch_espn.py 1330 场/名单\nfetch_espn_pbp.py 900 篇"];
+        i2 [label="fetch_nbacn.py:7,40\napi.nba.cn/nba-web/api/web"];
+        i3 [label="fetch_nba_rules.py:39,56\nofficial.nba.com + ak-static PDF"];
+        i4 [label="bili_up_pipeline.py:30-231\nB站战术五件套\n+ OSS 镜像 kb/bili_tactics"];
+        i5 [label="ingest_legacy_stats.py:66,105\nbasketball-reference / stats.nba.com"];
+        proc [label="knowledge_base/processed/\n(tracked)", shape=cylinder, fillcolor="#dcfce7"];
+    }
+
+    subgraph cluster_build {
+        label="构建（离线，产物多数 gitignore）"; color="#7c3aed"; style=dashed; fontsize=12;
+        b1 [label="index_vector.py:13,86\nCHUNK=700 OVERLAP=120\nbge-m3 CUDA→CPU 兜底\n→ vectors.npy + chunks.jsonl"];
+        b2 [label="index_lightrag.py:18,63,111,125\nGRAPH_CAP=300 chunk_token=1100\nGLM 流式抽实体\n→ lightrag_data/ + inserted_ids.json"];
+        b3 [label="build_kg.py\n→ kg/nodes.jsonl edges.jsonl graphml\n(确定性, 不用 LLM)"];
+        b4 [label="build_aws_kb.py → aws_kb/\n⚠ 与 b1 重复实现同一套分块+cosine"];
+        st1 [label="vectors.npy 14,831 chunks\n(gitignored)", shape=cylinder, fillcolor="#f3f4f6"];
+        st2 [label="lightrag_data/ (gitignored)", shape=cylinder, fillcolor="#f3f4f6"];
+        st3 [label="kg/ (tracked)", shape=cylinder, fillcolor="#dcfce7"];
+    }
+
+    subgraph cluster_runtime {
+        label="运行时接缝：只有一条，且是断的"; color="#dc2626"; style=dashed; fontsize=12;
+        seam [label="agent/.../similar_plays.py:16-22\nGET {KB_API_URL}/search?q=&k=\nBearer KB_API_TOKEN"];
+        srv  [label="⛔ 仓库内无任何服务实现 /search\nfetch_*_search 是出向抓取不是服务端\n→ 永远走 _local_search 字符重合", fillcolor="#fee2e2"];
+    }
+
+    subgraph cluster_annot {
+        label="云端标注器 tools/fast_annotator.py"; color="#ea580c"; style=dashed; fontsize=12;
+        a1 [label=":813 ThreadingHTTPServer :8127\nstdlib（文档称 Flask 有误）"];
+        a2 [label="鉴权 ANNOT_AUTH_TOKEN\nBearer 或 ?token=  :34,648-654"];
+        a3 [label="/api/{batches,manifest,pose,labels,\nframe,save_frame,save_flag,save_anchor,\ntrack_op,add_pose,breview_stats}\nadd_pose 服务端跑 YOLO"];
+        a4 [label="/img/<batch>/<file> :746\n→ 302 OSS V1 预签名 GET :43-58\n带宽不过本机\n⚠ AK 在 query string, 会进访问日志"];
+        a5 [label="/cvlogin :675 → CVAT :8443/api/auth/login\n播种 cookie 后 302 /jobs"];
+        a6 [label="labels.json 原子写 tmp+os.replace\n读写锁 + 坏文件自愈 :104-133", shape=cylinder, fillcolor="#dcfce7"];
+    }
+
+    subgraph cluster_fly {
+        label="黄金链路飞轮（本机 Windows 为主执行位）"; color="#0e7490"; style=dashed; fontsize=12;
+        f1 [label="golden_harvest.py:26-30,85\n取 status==reviewed\n→ golden_data/{train,val}+data.yaml"];
+        f2 [label="golden_retrain.py:10,45,48\nFTv3 暖启动 30ep → FTv4\n写 golden_data/LAST_MODEL.txt"];
+        f3 [label="golden_queue.py:16,23,78-87\n漏检>低置信>其余 → queue.json\n--deploy: scp+ssh cp 上云"];
+        f4 [label="⚠ 环没真正闭合\nrun_pipeline:34 / fast_annotator:31\nfastprep_pose:20 / golden_retrain:13\n全硬编码 FTv3\n→ 换 FTv4 推理要手工拷贝", fillcolor="#fee2e2"];
+        f5 [label="CVAT 侧\nrtmlib 17点预标 · 绿框 quad 预放\nreferee mAP 0.611<0.70 待修"];
+    }
+
+    subgraph cluster_ops {
+        label="部署与巡检"; color="#6b7280"; style=dashed; fontsize=12;
+        o1 [label="run_batch.sh 6 步\n本机抽帧→本机pose→scp→\nsudo mv + ossutil→删服务器img→校验"];
+        o2 [label="AutoDL boot*.sh 训练\nautoshutdown_guard: 轮询 DONE\n→ OSS 备份 → shutdown now"];
+        o3 [label="Hermes cron 每 30min\nssh autodl 取 latest.json\n→ 微信推送"];
+        o4 [label="⚠ 机器绑定\nPath(r\"D:\\Desktop\\NBA AWS\") ×4\nRAG_PKGS=D:/Tools/py_pkgs\nKEY=/d/下载/yuexiu.pem"];
+    }
+
+    i1 -> proc; i2 -> proc; i3 -> proc; i4 -> proc; i5 -> proc;
+    proc -> b1 -> st1; proc -> b2 -> st2; proc -> b3 -> st3; proc -> b4;
+    st1 -> seam [label="⛔ 无服务暴露", style=dotted, color="#dc2626"];
+    seam -> srv;
+    a1 -> a2 -> a3; a3 -> a4; a3 -> a6; a3 -> a5;
+    a6 -> f1 -> f2 -> f3 -> a3 [label="queue 回灌 ⚡"];
+    f2 -> f4;
+    f5 -> a6 [label="标注来源", style=dashed];
+    f1 -> o1; o1 -> o2; o2 -> o3; o4 -> o1 [label="可移植性风险", style=dotted];
+}

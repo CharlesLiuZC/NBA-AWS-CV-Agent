@@ -1,0 +1,78 @@
+// 模块详图 M7 约束层：话语四类 → claim 词表 → verdict → Gate → 降级模式 → ADR
+// 这是"画图与写解说都必须服从"的宪法层，来源：架构令 §2/§5/§7/§11、C线claim词表、缺口合同 §11.2、ADR-0001..0006
+digraph constraints {
+    graph [rankdir=TB, newrank=true, fontname="Microsoft YaHei", labelloc=t,
+           label="M7 约束层 —— 四类话语决定能画什么线、能说多强的话；G0-G7 与 V0-V10 是两套编号，不可合并",
+           nodesep=0.5, ranksep=1.0];
+    node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef2ff"];
+    edge [fontname="Microsoft YaHei", fontsize=9];
+
+    subgraph cluster_disc {
+        label="话语四类（每句话先标类型）"; color="#7c3aed"; style=dashed; fontsize=12;
+        O [label="O 观测事实\n实线·原色·事实徽标\n身份不明只写角色/轨迹号", fillcolor="#dcfce7"];
+        D [label="D 派生推断\n虚线·区间带·自算徽标\n依赖缺失则隐藏本图层", fillcolor="#fef9c3"];
+        S [label="S 情景假设\n半透明分支·情景徽标\ncausal_claim=false\n不说\"本来会进\"", fillcolor="#fed7aa"];
+        F [label="F 官方事实\n官方色与原值\nunmatched/ambiguous 关层", fillcolor="#dbeafe"];
+    }
+
+    subgraph cluster_claim {
+        label="claim_type 12 类（词表 v1 冻结）"; color="#0e7490"; style=dashed; fontsize=12;
+        c01 [label="C01 player_identity\nC02 zone_fact\nC03 scoreboard\nC04 possession"];
+        c05 [label="C05 corridor_open\nC06 window_race\nC07 interception_threat\nC08 budget_state"];
+        c09 [label="C09 official_stat\nC10 joint_attribution\nC11 counterfactual_response\nC12 actual_result\n⚠ C11 依赖 P1 的 ResponseEnvelope\n⚠ C12 只允许 18-22s 槽位"];
+    }
+
+    subgraph cluster_verdict {
+        label="verdict 五值 + 三模板"; color="#ea580c"; style=dashed; fontsize=12;
+        v1 [label="robust_open\n\"即使把{假设}在这组范围内扰动\n球仍然先到——{target}这条路是稳的\"", fillcolor="#dcfce7"];
+        v2 [label="robust_closed\n\"看起来空，但{关键证据}\n这条路线怎么扰动都送不到\"", fillcolor="#fee2e2"];
+        v3 [label="indeterminate\n\"区间有重叠，我们不猜\"", fillcolor="#fef9c3"];
+        v4 [label="insufficient\n\"缺少{missing_reasons 首项}，\n这一层我们不算\"", fillcolor="#f3f4f6"];
+        v5 [label="unsupported_action\ndrive/handoff/shoot 本版不支持\n（仅 60-90s 展开版）", fillcolor="#f3f4f6"];
+        st [label="status: active → degraded → withdrawn\n撤回必须能追溯到被移除的证据", shape=note];
+    }
+
+    subgraph cluster_gate {
+        label="G0-G7 逐 Gate 证据（缺口合同 §11.2）"; color="#16a34a"; style=dashed; fontsize=12;
+        g0 [label="G0 来源/合同\n回源 media hash/run/seg/frame/PTS\nunknown 必须有 reason"];
+        g1 [label="G1 几何/身份\nH 轴向+有效区间+三类误差分报\n身份可空 · 52.6/148.8px 未重跑"];
+        g2 [label="G2 球/持球\n四态+TTL+reset\n矛盾帧必须归零"];
+        g3 [label="G3 强 WorldState\n唯一 builder round-trip\nfuture/hidden/no-bypass 负例"];
+        g4 [label="G4 局部 Agent\ntrailing 2s 同段+mask 重算\n无 held-out 校准则 probability=null"];
+        g5 [label="G5 官方\npacket 缺席 = NOT_RUN\nofficial_stats=[] 官方层关闭"];
+        g6 [label="G6 消费者\nfreeze/repeat/reverse 各 occurrence\nclaim 带 refs"];
+        g7 [label="G7 10/10 换料\n只换 source/packet config\n禁手改 JSON/复用旧 H/unlink"];
+    }
+
+    subgraph cluster_mode {
+        label="四种降级模式（整条运行路线，claim 级降级另算）"; color="#6b7280"; style=dashed; fontsize=12;
+        mA [label="A Full World Model\n证据完整+窗口过门", fillcolor="#dcfce7"];
+        mB [label="B 2D + Rule Policy\n规则可复算，解释从简", fillcolor="#fef9c3"];
+        mC [label="C 2D + Teacher\n⚠ 工程版把 C 定义成\"只看观测\"\n两份文档对 LLM 态度相反", fillcolor="#fee2e2"];
+        mD [label="D Official+Renderer+解说\n须 packet exact join\n不可伪造 D", fillcolor="#dbeafe"];
+    }
+
+    subgraph cluster_adr {
+        label="ADR 0001-0006（不可逆决策，画图必须尊重）"; color="#b45309"; style=dashed; fontsize=12;
+        ad1 [label="0001 纵向切一个黄金回合\n\"P0 完成度%\" 不算进展"; shape=note];
+        ad2 [label="0002 小金标=人工一次性标定\n不得当生产准确率", shape=note];
+        ad3 [label="0003 比赛日几何层人工工具化\n标定不得跨 seg_id", shape=note];
+        ad4 [label="0004 反事实=规则算数\nTeacher 说话不显百分比", shape=note];
+        ad5 [label="0005 预标只服务现场标定\n小金标保持纯人工\n第三选项\"无法确认\"必选", shape=note];
+        ad6 [label="0006 state_builder 唯一 writer\n渲染链必须读 WorldState", shape=note];
+    }
+
+    O -> c01; D -> c05; S -> c09; F -> c09;
+    c05 -> v1; c05 -> v2; c05 -> v3;
+    c06 -> v1; c06 -> v2; c06 -> v3;
+    c08 -> v4; c11 -> v5;
+    v1 -> st; v2 -> st; v3 -> st;
+    g0 -> g1 -> g2 -> g3 -> g4 -> g5 -> g6 -> g7;
+    g4 -> v1 [label="放行条件", style=dashed];
+    g3 -> mA [label="未过则降 B/C", style=dashed];
+    g5 -> mD [label="无 packet 则不可进 D", style=dashed];
+    ad6 -> g3 [style=dashed];
+    ad2 -> g1 [style=dashed];
+    ad5 -> g2 [style=dashed];
+    ad4 -> v1 [style=dashed];
+}
