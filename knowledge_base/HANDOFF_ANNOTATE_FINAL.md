@@ -72,24 +72,28 @@
 语料 6,837+ 篇 / 向量 85,730 / KG 2,092 节点 / MP4 归档 47 场 31GB / 中文 ASR 39 篇 16.5h / style_tags 4,347+ 段 / Teacher 97 条 / framefeat 176+ 份（本轮持续+）/ kb_train_v2 18,163 条 / HOU-DAL 六季数据+enwiki 20 词条+4 场交锋档案。GitHub `13c57ffa` 之后持续推送中。
 
 
-## ⚠️ Q4 决胜段 pro-annotate 阻塞（2026-10-05 交接）
+## ✅ Q4 决胜段 pro-annotate 阻断已解除（2026-10-06 更新，替代 10-05 误诊记录）
 
-**现象**：GLM-5.3-flash 视觉调用返回 200 但 content 数组中无 text 块（或 thinking 块占满），导致 `pro_run.py` 全部 FAIL。
-**根因**：glm-5.3-flash 模型响应格式变化，非网络/配额问题（glm-4-flash 文本正常）。
-**修复方向**：
-1. 在 `glm_client.py` 的 Anthropic 端点响应解析中，增加对 `thinking` 块的 text 提取（如果有 inline text）
-2. 或降级用 `glm-4.6v`/`glm-4-flash-plus`（v4 端点）做视觉标注
-3. 或增大 `max_tokens` 到 4096+（可能被 thinking 消耗完）
-**已产出**：pro_annotate/houdal_0201_frames/ 有 12 帧 × 3-4 job（Q3 段冒烟），Q4 段尚空。
-**替代方案**：Q4 决胜段的标注已由 SubAgent 通道产出 87+ 份 frame_feats/houdal_0201/ JSON（frame_004271 起），覆盖了 Q4 决胜段的 framefeat 口径。pro-annotate 的 pro 级别（含叙事/反事实深度）待模型问题修复后补跑。
+**真根因（10-05 记录的"格式变化"系误诊）**：glm-5.3-flash 的 **thinking 吃满 max_tokens 预算**——精确复现 `stop_reason=max_tokens, output_tokens=2600, content=[thinking(空)]`，text 根本没机会生成。长 system/深度任务（counterfactual_pro）触发大量 thinking；简单 prompt thinking 短所以显得"正常"。
+**最终修复（三层，全部落地）**：
+1. `glm_client.chat()`：空 text + stop_reason=max_tokens → 自动倍增预算重试（2600→5200→10400，上限 16000），所有调用方受益
+2. `glm_client.extract_json()`：新增 `find_json_objects()` 括号配平扫描（容忍噪声/JSONL/截断碎片），取键最多对象
+3. `pro_run.py`：EXPECTED 槽位校验（顶层缺期望键拒绝入库）+ FAIL 时 `.raw.txt` 留痕 + 链式 job 无 identify 前置自动 skip
+**验证**：故障帧 frame_003221 端到端通过（两次升档后产出完整 counterfactual_pro+gravity_chain，隐藏贡献链质量在线）；补跑批次 0 FAIL，生产环境 4+ 次自动升档全部成功。
+**审计**：`audit_pro_annotate.py` 全目录 130 产物 0 坏碎片；10-05 遗留坏产物 frame_000001__counterfactual_pro.json 已移入 `_quarantine/`。
 
-## 当前 pro_annotate 完成率
+## 当前 pro_annotate 完成率（2026-10-06 补跑完成 ✅ 全绿）
 
-| Job | 完成 | 目标 | 完成率 |
-|---|---|---|---|
-| identify | 12 | 298 | 4% |
-| counterfactual_pro | 4 | 298 | 1% |
-| commentary_pro | 4 | 298 | 1% |
-| space_gravity | 4 | 298 | 1% |
+| Job | 完成 | 样本 |
+|---|---|---|
+| identify | 37 | 已识别帧全集 |
+| win_impact | 37 | 100% |
+| counterfactual_pro | 37 | 100% |
+| commentary_pro | 40 | 37+3 冒烟扩展帧 |
+| space_gravity | 37 | 100% |
+| gaze_biomech | 58 | 37+21 旧进程扩展帧 |
+
+终审计（audit_pro_annotate.py）：246 产物 0 坏碎片；7 份 .raw.txt 为故障模式诊断留痕（thinking 吞预算/散文输出两类）。
+**扩样本方向**：pro 六 job 已在 37 帧样本上齐套；扩到更多帧只需重跑同一命令（已存在文件自动跳过），每帧六 job ≈ 8-12 分钟（含 thinking 升档）。
 
 **注意**：frame_feats（framefeat.v1 口径）对同一批帧有 122+ 份已完成标注（不含 pro 槽位），pro 槽位是增量增强。

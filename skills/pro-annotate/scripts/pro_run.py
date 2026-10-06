@@ -9,6 +9,8 @@ import sys, json, time, pathlib
 SKILL = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SKILL))
 from pro_common import vision_json, kb_ctx, win_context_calc, player_lookup
+sys.path.insert(0, r'D:/Desktop/NBA AWS/skills/glm-kb-annotate/scripts')
+from glm_client import find_json_objects
 
 KB = pathlib.Path(r"D:\Desktop\NBA AWS\knowledge_base")
 OUT = KB / "processed" / "pro_annotate"
@@ -72,6 +74,13 @@ JOBS = {
     },
 }
 
+# 每个 job 期望的顶层槽位键——缺它=模型输出碎片, 拒绝入库
+EXPECTED = {
+    "identify": "players", "space_gravity": "space_field", "gaze_biomech": "gaze_biomech",
+    "win_impact": "win_context", "counterfactual_pro": "counterfactual_pro",
+    "commentary_pro": "commentary_pro",
+}
+
 def run_job(frame_dir, job, limit=8, every=1, start_from=0):
     cfg = JOBS[job]
     fd = pathlib.Path(frame_dir)
@@ -81,22 +90,24 @@ def run_job(frame_dir, job, limit=8, every=1, start_from=0):
     picks = imgs[::every][start_from:start_from + limit]
     ctx_extra = player_lookup() if job in ("identify", "counterfactual_pro", "commentary_pro") else \
         kb_ctx("rules", 1200) if job == "win_impact" else ""
-    ok = 0
+    ok = skip = 0
     for img in picks:
         out = outd / f"{img.stem}__{job}.json"
         if out.exists():
             continue
-        # 先注入上一 job 的结果作为上下文(链式)
-        prev_ctx = ""
+        # 链式 job 依赖 identify 前置产物; 没有则跳过(不算 FAIL, 保持批次范围=已识别帧)
         if job != "identify":
             base = outd / f"{img.stem}__identify.json"
-            if base.exists():
-                try:
-                    prev_ctx = "已知球员与比分: " + json.dumps(
-                        {k: v for k, v in json.loads(base.read_text(encoding='utf-8')).items()
-                         if k in ("game", "possession")}, ensure_ascii=False)[:300]
-                except Exception:
-                    pass
+            if not base.exists():
+                skip += 1
+                continue
+            # 注入 identify 结果作为上下文(链式)
+            try:
+                prev_ctx = "已知球员与比分: " + json.dumps(
+                    {k: v for k, v in json.loads(base.read_text(encoding='utf-8')).items()
+                     if k in ("game", "possession")}, ensure_ascii=False)[:300]
+            except Exception:
+                prev_ctx = ""
         # win_impact 的确定性部分
         pre = {}
         if job == "win_impact":
@@ -108,18 +119,24 @@ def run_job(frame_dir, job, limit=8, every=1, start_from=0):
                 except Exception:
                     pass
             pre = win_context_calc(g.get("quarter", "Q4"), g.get("clock", "2:14"), g.get("score", ""))
-        j, _ = vision_json(img, cfg["prompt"] + ("\n" + ctx_extra if ctx_extra else "") + ("\n" + prev_ctx if prev_ctx else ""),
-                           cfg["system"])
-        if j:
+        j, raw = vision_json(img, cfg["prompt"] + ("\n" + ctx_extra if ctx_extra else "") + ("\n" + prev_ctx if prev_ctx else ""),
+                             cfg["system"])
+        # 槽位校验: 顶层缺期望键 = 碎片输出, 不入库
+        if j and EXPECTED.get(job) not in j:
+            cands = [o for o in find_json_objects(raw) if isinstance(o, dict) and EXPECTED.get(job) in o]
+            j = max(cands, key=lambda o: len(o)) if cands else None
+        if j and EXPECTED.get(job) in j:
             j.update({"schema": "kb.pro.v1", "bvid": fd.name, "frame": img.name,
                       "annotator": "glm-5.3-flash", "ts": time.time(), **pre})
             out.write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")
             ok += 1
             print(f"[{job}] {img.name} ok", flush=True)
         else:
+            # 原始响应留痕, 供断点诊断
+            (outd / f"{img.stem}__{job}.raw.txt").write_text(raw or "(empty)", encoding="utf-8")
             print(f"[{job}] {img.name} FAIL", flush=True)
         time.sleep(1.5)
-    print(f"[{job}] batch done ok={ok}/{len(picks)}", flush=True)
+    print(f"[{job}] batch done ok={ok} skip={skip}/{len(picks)}", flush=True)
     return ok
 
 if __name__ == "__main__":

@@ -1,0 +1,42 @@
+{
+ "win_context": {
+  "score_diff": null,
+  "leader": null,
+  "time_sec": null,
+  "quarter": null,
+  "shot_clock": null,
+  "possessions_left_est": null,
+  "avg_possession_sec": 14.6,
+  "scoring_event": {
+   "team": null,
+   "points": 3,
+   "outcome": "attempt_in_flight",
+   "new_diff": null,
+   "impact_qual": "一次迎防守三分出手, 球已离手飞向篮筐; 若命中可跨越两个2分回合的时间账, 直接改变one-possession/two-possession状态",
+   "win_prob_shift_qual": "insufficient_data"
+  },
+  "leverage_qual": "unknown"
+ },
+ "frame_facts": {
+  "broadcast": "CCTV5 直播, NBA常规赛",
+  "matchup_banner": "独行侠 — 火箭 (DAL vs HOU)",
+  "visible_scoreboard": false,
+  "score_time_shotclock_on_screen": "本帧无任何比分/节次/时间/进攻钟信息, 顶部横幅仅有赛事与对阵",
+  "offense_team_ident": "白色球衣 (背后 SMITH JR, 结合对阵疑为火箭 Jabari Smith Jr.), 正处于出手瞬间",
+  "defense_team_ident": "深蓝色球衣 (疑为独行侠), 高举单臂封盖干扰, 另有一名深色球衣球员在侧翼观察落点",
+  "action": "三分/长两分出手已出手的瞬间, 球在飞行弧线上, 命中与否本帧不可判定"
+ },
+ "conditional_analysis": {
+  "clutch_trigger_rule": "分差≤5 且处于Q4/Q5最后5分钟 → leverage=clutch; 本帧缺比分与时间, 无法触发判定",
+  "possession_math_rule": "剩余回合数 = 剩余秒 / 14.6; 因 time_sec 缺失, possessions_left_est 无法计算",
+  "if_make": "若为末段关键三分命中: 追至/拉开到 one-possession, win_prob shift = high (单回合约±4-6%量级)",
+  "if_miss": "若打铁: 长篮板易被防守方收下并转入转换, win_prob shift = moderate, 出手方仍保持位置感",
+  "block_or_airball": "若被封盖/三不沾: 防守方直接推快攻, swing 幅度取决于剩余时间, 末段同样为 high"
+ },
+ "confidence_note": "对阵与进攻方向可信度高 (转播横幅+球衣), 比分/时间/回合数与leverage等级全部为 null, 需带记分牌帧或外部比分数据方可完成量化。",
+ "schema": "kb.pro.v1",
+ "bvid": "houdal_0201_frames",
+ "frame": "frame_008016.jpg",
+ "annotator": "glm-5.3-flash",
+ "ts": 1791231136.9007633
+}

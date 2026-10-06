@@ -49,7 +49,12 @@ def chat(model, prompt, image_path=None, temperature=0.2, max_tokens=2048, syste
         d = _post(API_ANTH, body, {"x-api-key": key, "anthropic-version": "2023-06-01",
                                    "Content-Type": "application/json"}, timeout=180)
         blocks = d.get("content") or []
-        return "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
+        text = "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
+        # glm-5.3 系 thinking 吃满 max_tokens 时不产出 text(stop=max_tokens)——倍增预算重试
+        if not text and d.get("stop_reason") == "max_tokens" and max_tokens < 16000:
+            print(f"  [thinking ate budget {max_tokens}] retry with {max_tokens*2}", flush=True)
+            return chat(model, prompt, image_path, temperature, max_tokens * 2, system)
+        return text
     content = [{"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(pathlib.Path(image_path).read_bytes()).decode()}"}}
                ] if image_path else []
     msgs = ([{"role": "system", "content": system}] if system else []) + \
@@ -59,14 +64,47 @@ def chat(model, prompt, image_path=None, temperature=0.2, max_tokens=2048, syste
     d = _post(API_V4, body, {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, timeout=180)
     return d["choices"][0]["message"]["content"]
 
+def find_json_objects(text):
+    """按括号配平扫描全部顶层 JSON 对象(容忍前后噪声/JSONL/截断后仍完整的碎片)。"""
+    objs, depth, start, in_str, esc = [], 0, -1, False, False
+    for i, ch in enumerate(text):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "}":
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and start >= 0:
+                    try:
+                        objs.append(json.loads(text[start:i + 1]))
+                    except Exception:
+                        pass
+                    start = -1
+    return objs
+
 def extract_json(text):
-    """从模型输出提取 JSON(容错 ```json 围栏/前后噪声)。"""
+    """从模型输出提取 JSON(容错 ```json 围栏/前后噪声/JSONL/嵌套碎片)。"""
     m = re.search(r"\{.*\}", text, re.S)
-    if not m:
+    if m:
+        try:
+            return json.loads(m.group(0))
+        except Exception:
+            pass
+    objs = find_json_objects(text)
+    if not objs:
         return None
-    try:
-        return json.loads(m.group(0))
-    except Exception:
-        return None
+    # 取键最多的对象(顶层完整对象键数 > 嵌套碎片)
+    return max(objs, key=lambda o: len(o) if isinstance(o, dict) else -1)
 
 import re  # noqa: E402

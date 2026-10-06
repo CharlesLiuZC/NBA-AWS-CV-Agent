@@ -27,7 +27,9 @@ def kb_ctx(key, cap=2500):
 def vision_json(img_path, prompt, system, temperature=0.1, max_tokens=2600, retries=2):
     for att in range(retries + 1):
         try:
-            txt = chat("glm-5.3-flash", prompt, image_path=str(img_path),
+            # 重试时附加严格 JSON 纠偏(模型偶发输出散文/标题而非 JSON)
+            extra = "\n\n【重要】只输出一个合法 JSON 对象, 不要任何散文/标题/解释/代码围栏。" if att > 0 else ""
+            txt = chat("glm-5.3-flash", prompt + extra, image_path=str(img_path),
                        system=system, temperature=temperature, max_tokens=max_tokens)
             j = extract_json(txt)
             if j:
@@ -43,6 +45,9 @@ def vision_json(img_path, prompt, system, temperature=0.1, max_tokens=2600, retr
                         pass
             if len(arr) == 1:
                 return arr[0], txt
+            if att < retries:
+                print(f"  [json retry {att}] non-JSON prose output", flush=True)
+                time.sleep(8)
         except Exception as e:
             print(f"  [glm retry {att}] {repr(e)[:70]}", flush=True)
             time.sleep(20 + att * 25)
