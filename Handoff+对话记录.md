@@ -1214,3 +1214,5 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 **待办**：MB/BALL 完赛验收（MB 对比 R2FULL 54.2px 看升尺寸增益；BALL 看 basketball 类 mAP50）→优者打包。
 
 **§56 训练/解说语音 Agent 自迭代 R12（10-06 :25 cron，维持轮）**：4090 仍关机（开机令已下发，待用户操作）。boot5 待命不变。
+
+**§57 训练/解说语音 Agent 终局（10-06 15:1x，boot5 发车日）**：4090 开机 → boot5 一键链 6 分钟完 → **referee 冲关两试 FAIL 诚实收档**（conf0.25 伪标签 219 帧→0.588 确认偏差；服务器 conf0.55 重挖 116 帧→0.601 仍低；结论=弱模型自标签破不了 0.70，人工标注归标注线 backlog；player 0.826 生产位不动，pose_v4 已恢复纯净 1899 帧，实验权重 best_refboost55.pt 本地存档）。**FINAL_REPORT 出具**：P0-A/B/C① PASS（hero 19/19+冻结集 24/24+复核臂 88/88）+ P0-C② FAIL 带证据链；循环 automation-161b5b63 已自删。**4090 GPU 已空闲可关机**。Remaining gaps：referee 人工标 200-300 框/needs_image 9 条/v5 组装待 Owner 回填 fix35/Nova Sonic 桥等 IAM。

@@ -32,7 +32,7 @@
 - **重新定位**:训练数据服务的是 **T2/T3 的 CV 质量解锁**,不是独立目标。已知瓶颈:DV 仅 12% 帧可算=跟踪密度(5-9/10 人)+场边人误标(审计 §4.4)。
 - **P0 交付**:①flagged 复核臂(sample 311 + 12-07:41 条,Teacher 复核后入 v5);②FTv4 player/referee 二类=身份层解锁(去场边人误标)——**等 b1 审阅数据**,催排班但不抢 T1 人力。
 - **冻结线**:10/8 中午 P0 未全绿→训练项全部让位(方案 §11.2)。
-- 状态:framefeat 11,038 帧已入库 ✅(复核臂已由卡1窗口发车:review_flagged.py 352帧链式复核中,conv-20261006-0345);**FTv4 二类已完成 ✅**(2026-10-05 boot3:player Box 0.826/Pose 0.799 达标=身份层解锁可用,best_50ep.pt 在 `_annot/runs/pose_ftv4_cls/`;referee 0.611 未达 0.70=数据失衡欠账,增样本方案已备,仅 T1 人力空闲时做);复核臂 ✅(88/88,零GPU: 弃44/修35/需图9, §50; v5净化规则入档)。**本卡认领:训练/解说语音 Agent**(`agent/roles/training_narration.md` 锚定,自迭代循环已挂;同时承担 T6 语音支撑:三 verdict 模板路由+数字守门+TTS 实测,本地推进中)
+- 状态:framefeat 11,038 帧已入库 ✅(复核臂已由卡1窗口发车:review_flagged.py 352帧链式复核中,conv-20261006-0345);**FTv4 二类已完成 ✅**(2026-10-05 boot3:player Box 0.826/Pose 0.799 达标=身份层解锁可用,best_50ep.pt 在 `_annot/runs/pose_ftv4_cls/`;referee 0.611 未达 0.70=数据失衡欠账,增样本方案已备,仅 T1 人力空闲时做);复核臂 ✅(88/88,零GPU: 弃44/修35/需图9, §50; v5净化规则入档)。**本卡终态:训练/解说语音 Agent 已出 FINAL_REPORT**(卡3 全任务落定: P0-C② referee 两试 FAIL(conf0.25→0.588/conf0.55→0.601,自蒸馏天花板,真解=人工标注归标注线 backlog;生产权重维持 best_50ep.pt player 0.826);P0-A/B/C① 全 PASS 详见 `agent/roles/training_narration_FINAL_REPORT.md`; 循环已自删)
 
 ## 卡4 · H800 训练 Agent → BallState 阶段2 + court_v2(B 线支撑)
 

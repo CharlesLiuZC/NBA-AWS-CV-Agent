@@ -52,7 +52,7 @@ def main():
     from ultralytics import YOLO
     model = YOLO(str(MODEL))
     results = model.predict([str(fp) for _, fp in frames if fp.exists()],
-                            conf=0.25, imgsz=640, device=0, verbose=False, stream=True)
+                            conf=0.55, imgsz=640, device=0, verbose=False, stream=True)
     n_ref_frames = n_ref_boxes = n_kept = 0
     for (sec, fp), r in zip([x for x in frames if x[1].exists()], results):
         names = r.names  # {0: player, 1: referee}
