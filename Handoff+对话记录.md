@@ -1202,3 +1202,13 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§55 训练/解说语音 Agent 自迭代 R11（10-06 :25 cron）**：4090 探测仍关机，但主 Agent 已获用户"批准+训练"授权且开机指令已交用户（boot5 referee 链列 4090 优先，Handoff §44）。**本线进入触发待命**：机器一上线即执行 boot5 三命令（合并+70ep+验收，15 分钟清 0.611 欠账→触发 §5 终止→FINAL_REPORT）。无其他动作。
 **§43-6 审计Round11（13:5x）**：攒批入库独立复核 PASS——8eeca746（23文件+1318/-15）亲核+入库后 no_bypass_guard 复跑 exit=0；**BP5 v2 shadow 解锁（归卡5）**。基线 t0 MATCH+35p/1skip。AWS 侧记录：探测突破（SageMaker Job 通道成立/CloudFront 通）待 A 线产物后审计复核 V10；R4 双标准推荐（cand5 vs cand4）待用户一词冻结=T1 解锁键。
+
+## 34. 卡4 H800 双训练链发车（2026-10-06 下午，开机令+Roboflow key）
+
+**链（screen mbfix，GPU 100%/63GB）**：MA(yolo11m-pose A 预训练 4ep/34min ✅) → MB(m-pose B 微调 150ep 进行中) → BALL(yolo11n 球检测 50ep，等 mab.flag 接力)。
+
+**Roboflow 球数据集到手**：opencv_abu v33（用户 key；REST 导出端点反复回退 project JSON——SDK `roboflow.Roboflow` 一次成功），662MB，train 13272/valid 1219/test 494，4 类含 basketball 3748 实例，CC BY 4.0，已落 H800 /root/autodl-tmp/ball/。
+
+**排障 3 红全修**：①MB 撞 runs/pose/ 前缀（MA 权重实际路径 runs/pose/runs/court_v2/MA/）②ball data.yaml 被 sed 覆盖掉 train: 首行（ball yaml 首行是 train 非 path）→ 重写 yaml ③ball.flag 误留 → 清 flag 重排链。
+
+**待办**：MB/BALL 完赛验收（MB 对比 R2FULL 54.2px 看升尺寸增益；BALL 看 basketball 类 mAP50）→优者打包。
