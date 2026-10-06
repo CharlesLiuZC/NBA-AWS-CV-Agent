@@ -24,3 +24,15 @@
 - solve 分布：refine 156 / win 881 / pooled 233 = 51% 真实解；default 1231（49%，b2 段特写/难帧占比高，预放为默认框待人工）
 - 验收：task11 三 job 抽验 6/6 逐位一致（首轮 5/6 为 frame 名映射假设误，按服务器 meta 名序复验全过）；task10 更名"[⭐b1 已审完毕·补漏]"降级
 - 产物：tools/pred_court/{b2_v2.csv, b2_quads_v2.json}
+
+## 批次2 · 卡4批量训练 · 2026-10-06 晚
+
+| # | 模型 | 验收指标 | 判定 |
+|---|---|---|---|
+| J1 SHOTTYPE（yolo11n-cls 机位门控） | **top1 acc=99.6%**（480 valid 图二分类） | ✅ 超预期——特写/全景帧一判即中 |
+| J2 REFEREE（yolo11n 裁判检测 960px） | **mAP50=0.987 / P=0.98 / R=0.96**（527 valid） | ✅ 卡3 referee 债务直接清偿（此前 0.611） |
+| J3 BALL2（BALL→nbaball 广播域二阶段） | **ball mAP50=0.921 / P=0.942 / R=0.837** | ✅ 广播域补丁成功 |
+| J4 COURTKEY（yolo11s 9 类 NBA 转播地标） | mAP50=0.696 / P=0.706 / R=0.725 | 🟡 可用（9 类含小目标 elbow/block；后续作 court_v2 陪练/伪标签源） |
+
+- 排障：分类任务 data= 目录非 yaml；yolo CLI 权重路径含 runs/{task}/ 前缀（第四次踩）
+- 权重位置：runs/classify/runs/court_v2/SHOTTYPE、runs/detect/runs/court_v2/{REFEREE,BALL2,COURTKEY}

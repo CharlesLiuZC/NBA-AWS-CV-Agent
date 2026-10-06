@@ -38,7 +38,7 @@
 
 - **重新定位**:球检测(YOLO11n+Roboflow)= **Teacher 地基**(ball/pressure 覆盖决定 Teacher 质量,Handoff 前证:好数据窗 vs 差数据窗判若两模型);court_v2 支撑几何 eligibility(V2:reprojection≤8px/foot≤0.60m 三指标分报)。
 - **P0 交付**:①球检测微调(ball xy 覆盖↑→possessor 置信↑→T3 WindowRace 持球前提);②court_v2 b2 收尾。同样服从 10/8 冻结线。
-- 状态:**已认领 ✅**(2026-10-06 03:2x, court/H800 会话=conv-20261006-0329-court-v2-h800;前身已交付 court_v2.pt A→B 模型 GOLD-200 p50=54.2px/p90=124.9+task10 换代+`agent/COURT_LOOP_PROMPT.md`;BP-1 ✅(03:33: V2三指标分报①corner 57.6/171.2px@190/200②line_dist p50=0.7ft/p90=2.7ft@15簇x8点待预注册③foot N/A等卡1金标; SHA 链入 GATEREPORT_court.md); BP-2 ✅(03:5x: court_h_observation.json 2497/2500 valid+206切镜段表, 原子内验0.047px, 跨run复现p50=0/max=0; H=world_ft→px); BP-2b ✅(04:3x: b2 收尾全链——GPU推理90s+solve 51%真实解+CVAT task11 预放分配10job, 抽验6/6); 卡4交付②完成｜交付①球检测=挂起(无 Roboflow API key, 待用户提供或手动下载数据集); GPU 待令——球检测微调项待开机令+ball 数据盘点后另报)
+- 状态:**已认领 ✅**(2026-10-06 03:2x, court/H800 会话=conv-20261006-0329-court-v2-h800;前身已交付 court_v2.pt A→B 模型 GOLD-200 p50=54.2px/p90=124.9+task10 换代+`agent/COURT_LOOP_PROMPT.md`;BP-1 ✅(03:33: V2三指标分报①corner 57.6/171.2px@190/200②line_dist p50=0.7ft/p90=2.7ft@15簇x8点待预注册③foot N/A等卡1金标; SHA 链入 GATEREPORT_court.md); BP-2 ✅(03:5x: court_h_observation.json 2497/2500 valid+206切镜段表, 原子内验0.047px, 跨run复现p50=0/max=0; H=world_ft→px); BP-2b ✅(04:3x: b2 收尾全链——GPU推理90s+solve 51%真实解+CVAT task11 预放分配10job, 抽验6/6); 卡4交付②完成✅(b2 task11 建成)｜交付①球检测✅ BALL mAP50=0.923 + 广播补丁 BALL2 0.921｜批量批次2收官: SHOTTYPE机位门控 acc 99.6% + REFEREE 0.987(卡3债务代偿) + COURTKEY 0.696(9类NBA地标)｜GPU 待令——球检测微调项待开机令+ball 数据盘点后另报)
 
 ## 卡5 · world_model B 线 Agent → T2 Sole Builder(第一工程门)
 
