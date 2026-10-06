@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>T1 小金标注释器 · gold_ep_001 (cand4 挡拆)</title>
+<style>
+body{font-family:Consolas,'Microsoft YaHei',monospace;background:#111;color:#ddd;margin:0;padding:10px;font-size:13px}
+#wrap{display:flex;gap:10px}
+#left{flex:0 0 62%}
+#cv{cursor:crosshair;max-width:100%;border:1px solid #444}
+#right{flex:1;overflow-y:auto;max-height:92vh}
+button{background:#2a4d69;color:#fff;border:0;padding:4px 10px;margin:2px;cursor:pointer}
+button.on{background:#e2574c}
+.sel{background:#193042;padding:6px;margin:4px 0}
+input,select{background:#000;color:#0f0;border:1px solid #444;padding:2px}
+table{width:100%;font-size:12px}td{padding:1px 3px;border-bottom:1px solid #222}
+.del{color:#e2574c;cursor:pointer}
+h3{color:#7fb3d5;margin:8px 0 4px}
+#msg{color:#0f0;min-height:18px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="left">
+  <div>
+    <span>时点:</span><span id="tpbtns"></span>
+    <button onclick="nav(1)">▶</button><button onclick="nav(-1)">◀</button>
+    <span id="tpinfo"></span>
+  </div>
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div>模式:
+    <button id="m_court" class="on" onclick="setMode('court')">球场语义点</button>
+    <button id="m_foot" onclick="setMode('foot')">球员脚点</button>
+    <button id="m_ball" onclick="setMode('ball')">球位置</button>
+    <span id="msg"></span>
+  </div>
+</div>
+<div id="right">
+  <h3>会话</h3>
+  <div class="sel">标注人(真人姓名,必填): <input id="ann" placeholder="如 Charles"></div>
+  <h3>当前帧 · 球场语义点 <span id="cpt"></span></h3>
+  <div class="sel">点词汇:
+    <select id="courtname"></select>
+    <button onclick="delLast('court_points')">删最后</button>
+    <span style="color:#888">选中词后点图放置</span>
+  </div>
+  <div id="courtlist"></div>
+  <h3>当前帧 · 球员 <span id="plt"></span></h3>
+  <div class="sel">
+    track:<input id="ptid" size="7" placeholder="track_46">
+    号码:<input id="pjer" size="3" placeholder="28">
+    队:<select id="pteam"><option>HOU</option><option>DAL</option><option>official</option><option>unknown</option></select>
+    遮挡:<input id="pocc" type="checkbox">
+  </div>
+  <div class="sel" style="color:#888">模式切「球员脚点」后点图放置脚点</div>
+  <div id="plist"></div>
+  <h3>当前帧 · 球</h3>
+  <div class="sel">state:
+    <select id="bstate" onchange="ballSync()">
+      <option>controlled</option><option>loose</option><option>unknown</option><option>not_visible</option>
+    </select>
+    <span style="color:#888">controlled/loose 须点图标球位置;地面坐标留空(空中/手中禁标)</span>
+    <span id="bpos"></span>
+  </div>
+  <h3>持球</h3>
+  <div class="sel">holder:<input id="pholder" size="8" placeholder="track_46">
+    state:<select id="pstate"><option>controlled</option><option>loose</option><option>unknown</option><option>not_visible</option></select>
+  </div>
+  <h3>导出</h3>
+  <button onclick="exportGold()">导出/更新 gold JSON</button>
+  <button onclick="loadDraft()">载入草稿</button>
+  <input type="file" id="draftfile" style="display:none" onchange="loadDraftFile(this)">
+  <div id="msg2"></div>
+  <h3>纪律</h3>
+  <ul style="color:#888;font-size:12px;padding-left:18px">
+    <li>号码认不出=unknown, <b>绝不猜球员名</b></li>
+    <li>球在空中/手中: ground 不标; 不可见: state=not_visible</li>
+    <li>9 时点全标完才能导出 PASS</li>
+    <li>导出后跑: python tools/mm/validate_gold.py &lt;json&gt;</li>
+  </ul>
+</div>
+</div>
+<script>
+const TP=[3293,3295,3297,3299,3301,3303,3305,3307,3309];
+const VOCAB=["top","center","paint","left_corner","right_corner","left_wing","right_wing",
+"left_elbow_high","right_elbow_high","left_elbow_low","right_elbow_low","left_ft","right_ft",
+"left_hash","right_hash","left_baseline","right_baseline","backboard","halfcourt_logo"];
+const D={schema:"nba.gold_episode.v0",episode_id:"gold_ep_001",
+ source:{video_sha256:"4e805b04fb29a2261c201a5dd1b02b79d232e9d847766d6cbc5eaa068cbdc00e",seg:[3292,3310]},
+ timepoints:TP,pairing:{make:"gold_ep_001",miss:"gold_ep_002"},role:"demo_input",annotator:"",frames:{}};
+let cur=0,mode="court";
+const sel=document.getElementById("courtname");
+VOCAB.forEach(v=>{let o=document.createElement("option");o.textContent=v;sel.appendChild(o);});
+TP.forEach((t,i)=>{let b=document.createElement("button");b.textContent=t;b.onclick=()=>go(i);
+ document.getElementById("tpbtns").appendChild(b);
+ D.frames["t="+t]={frame_file:`frame_${String(t).padStart(6,"0")}.jpg`,court_points:{},players:[],
+   ball:{image_xy:null,state:"unknown",ground_xy:null},possession:{holder:"",state:"unknown"},utterance_type:{}};});
+function F(){return D.frames["t="+TP[cur]];}
+function go(i){cur=(i+TP.length)%TP.length;draw();render();}
+function nav(d){go(cur+d);}
+function setMode(m){mode=m;["court","foot","ball"].forEach(x=>document.getElementById("m_"+x).classList.toggle("on",x===m));}
+function draw(){
+ let f=F(),img=new Image();
+ img.onload=()=>{let c=document.getElementById("cv"),g=c.getContext("2d");
+  g.drawImage(img,0,0,c.width,c.height);
+  g.font="12px Consolas";
+  Object.entries(f.court_points).forEach(([k,p])=>{g.fillStyle="#ffd700";g.fillRect(p[0]*c.width/1920-3,p[1]*c.height/1080-3,6,6);g.fillText(k,p[0]*c.width/1920+5,p[1]*c.height/1080);});
+  f.players.forEach((p,i)=>{if(!p.foot)return;g.fillStyle="#4fc3f7";g.beginPath();g.arc(p.foot[0]*c.width/1920,p.foot[1]*c.height/1080,5,0,7);g.fill();g.fillText((p.jersey||"?")+"/"+p.team,p.foot[0]*c.width/1920+6,p.foot[1]*c.height/1080-4);});
+  if(f.ball.image_xy){g.fillStyle="#ff5252";g.beginPath();g.arc(f.ball.image_xy[0]*c.width/1920,f.ball.image_xy[1]*c.height/1080,6,0,7);g.fill();}
+ };
+ img.src="frames/"+f.frame_file;
+ document.getElementById("tpinfo").textContent=`[${cur+1}/9] t=${TP[cur]}s ${f.frame_file}`;
+}
+document.getElementById("cv").onclick=e=>{
+ let c=document.getElementById("cv"),r=c.getBoundingClientRect();
+ let x=Math.round((e.clientX-r.left)*1920/c.width),y=Math.round((e.clientY-r.top)*1080/c.height);
+ let f=F();
+ if(mode==="court"){let k=sel.value;f.court_points[k]=[x,y];sel.selectedIndex=(sel.selectedIndex+1)%sel.length;}
+ else if(mode==="foot"){f.players.push({track_id:ptid.value||("track_?"+Math.floor(Math.random()*90+10)),
+   jersey:pjer.value||"unknown",team:pteam.value,foot:[x,y],occluded:pocc.checked});}
+ else if(mode==="ball"){f.ball.image_xy=[x,y];if(f.ball.state==="unknown")f.ball.state="controlled";}
+ draw();render();
+};
+function delLast(w){let f=F(),ks=Object.keys(f.court_points);if(ks.length)delete f.court_points[ks[ks.length-1]];draw();render();}
+function ballSync(){let f=F();f.ball.state=bstate.value;
+ if(bstate.value==="not_visible"||bstate.value==="unknown")f.ball.image_xy=null;draw();render();}
+function render(){
+ let f=F();
+ document.getElementById("courtlist").textContent="已标: "+Object.keys(f.court_points).join(", ");
+ let t=document.createElement("table");
+ f.players.forEach((p,i)=>{let tr=document.createElement("tr");
+  tr.innerHTML=`<td>${p.track_id}</td><td>#${p.jersey}</td><td>${p.team}</td><td>${p.occluded?"遮":"可见"}</td><td class="del" onclick="delP(${i})">删</td>`;
+  t.appendChild(tr);});
+ let pl=document.getElementById("plist");pl.innerHTML="";pl.appendChild(t);
+ document.getElementById("bpos").textContent=f.ball.image_xy?`球@${f.ball.image_xy}`:"球未标";
+}
+function delP(i){F().players.splice(i,1);draw();render();}
+function collect(){
+ D.annotator=document.getElementById("ann").value;
+ TP.forEach(t=>{let f=D.frames["t="+t];
+  f.possession.holder=document.getElementById("pholder").value||"unknown";
+  f.possession.state=document.getElementById("pstate").value;
+  if(f.possession.state==="controlled"&&!f.possession.holder.startsWith("track_"))
+   {f.possession.state="unknown";}});
+ return D;
+}
+function exportGold(){
+ if(!document.getElementById("ann").value){alert("先填真人标注人!");return;}
+ let incomplete=TP.filter(t=>Object.keys(D.frames["t="+t].court_points).length<4);
+ if(incomplete.length&&!confirm("以下时点 court 点<4 仍导出?\n"+incomplete.join(",")))return;
+ let b=new Blob([JSON.stringify(collect(),null,1)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(b);
+ a.download="gold_ep_001.json";a.click();
+ document.getElementById("msg2").textContent="导出完成→跑 validate_gold.py 验收";
+}
+function loadDraft(){document.getElementById("draftfile").click();}
+function loadDraftFile(inp){let f=inp.files[0];if(!f)return;
+ let r=new FileReader();r.onload=e=>{Object.assign(D,JSON.parse(e.target.result));
+  document.getElementById("ann").value=D.annotator||"";draw();render();};r.readAsText(f);}
+setMode("court");go(0);
+</script>
+</body>
+</html>
