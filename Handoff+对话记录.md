@@ -1369,3 +1369,27 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-28 🟡审计Round32（10-08 01:5x 冻结日）测试套件被阻断**：`pytest tests/` 首现 collection error——basketjev 线新测试 `tests/test_basketjev_pipeline.py:12` 顶部 `import pandas`，共享 Python312 无 pandas → **整个套件中断，113 个测试全部停跑**（冻结日回归信号全灭）。修复建议（二选一，归 basketjev 线）：①文件顶部加 `pytest.importorskip("pandas")`（最小改）②或该测试迁至其自带 venv 的测试位。修复前审计基线降级：t0 MATCH 仍有效，pytest 项记 DEGRADED(收集错误阻断)。
 **§43-29 审计Round33（10-08 02:0x）用户令：仓库对齐+主Agent系统汇报制**：审计已完成仓库对齐（本地=远端 0/0）与五项问题复核（pytest 阻断/A2/S1/T1 gold=0/t0+CloudFront 健康），全部报 REPORT_BOARD。**用户裁定（新流程）**：存在问题→报主Agent→**主Agent 系统扫描仓库+最新进度→汇报用户→由用户判断**。主Agent 本轮按此执行，勿自行修复代码类问题。
 **§43-30 审计Round34（10-08 02:1x）pytest 阻断根因钉死**：basketjev 会话（活跃，编排 H800 过夜训练）23:27 为 H800 venv 写测试误入共享 tests/——本地无可用 pandas（Python312缺/anaconda3 numpy ABI坏）→ collection error 中断全套件；会话不读汇报板故未响应。**连锁风险：commit 后 CI 同步炸**（runner 无 pandas+untracked 包，与 4e1cef29f 同类）。修复建议 A=importorskip 双保险（归 basketjev，5min）。已报 REPORT_BOARD 供主Agent 汇总。
+
+
+---
+
+## §BasketJEV 训练线（2026-10-08 03:4x，conv-20261007-2312 收官上浮）
+
+**定位**：用户直令线（GPT6Astra v2 统一方案），commit `113b9ce72` 已 push main；H800 实例 connect.westb.seetacloud.com:42877（key=~/.ssh/id_h800_basketjev）。
+
+**首轮成果（全部真实运行，reports/20261008_h800_run1/）**：
+- 数据：SportVU 2015-16（linouk23 镜像）636 场下载、624 场构建，game-level split 417/96/111；管线含结构性 future isolation（单测锁死）+ 6 场被因果检查主动拒绝的记录
+- 模型：16.3M（Temporal6+Graph3+4heads）；pretrain valADE 2.7014<恒速 3.1276；**test acc 92.43%/macroF1 88.31%/ECE 0.09%**（111 场未见比赛）
+- LAYA zero-shot 对照 24.75%（随机下限）；LAYA env 独立（0.4.0+transformers4.57.6）
+- 无人值守链 auto_night.sh（Gate→finetune→校准→评估→自动关机）已实战闭环一次
+
+**关键裁定/坑（跨会话复用）**：
+1. **T0=动作起始帧**：指标语义是"起始帧识别"非"提前预测"，README 已声明；v1.1 前移消融是下一个最重要实验
+2. AutoDL 容器 cgroup 内存上限 128GB（非宿主显示）——DataLoader 必须走 memmap（mmap_convert）而非 npz shard 随机访问
+3. NaN 教训：y_traj 的 NaN 必须 nan_to_num（NaN×0=NaN 传染）
+4. ssh 远程命令串内 kill/pgrep -f 必然自匹配自杀——kill/convert/start 拆独立调用
+5. Clash TUN fake-ip 劫持 DNS 时用 DoH 拿真 IP；AutoDL 关机后 TCP 端口残留=假象
+6. 阿里云 pytorch 镜像单连接限速，24 段 curl range 并行可破
+
+**下一步**（按 v2 执行顺序）：T0 前移消融 → Rule/MLP 传统基线 → LAYA basketball FT（P4）→ Jev-Omni selective teacher（P5）→ ablation → 10-Agent runtime 延迟实测 → target-domain（赛事视频→WorldState adapter，须遵守唯一 writer/旁路禁令，S1 报告在 conv 日志）
+**§43-30 审计Round36（10-08 03:5x）**：basketjev v1 H800 首训收官入库（92.43%/ECE 0.09%/game-split防泄漏/**T0语义诚实标注=起始帧识别非提前预测**）——红线快扫零命中，诚实纪律范本。基线 t0 MATCH+113p/2skip。S1 脱敏未 commit、T1 gold=0 维持。
