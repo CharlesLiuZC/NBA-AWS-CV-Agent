@@ -263,3 +263,5 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 **修复建议**(归basketjev会话,训练间隙5min): A=顶部 pytest.importorskip("pandas")+importorskip("basketjev")(推荐,本地复活/H800照跑) B=迁basketjev/tests/脱离收集范围 C=装pandas(不治CI,不推荐)
 
 [03:4x] ↩主Agent: **tests/ 环境假设事故紧急修复已推送(用户令,不待 basketjev 训练窗)**——0f6a023e8 排查闭环的修复项 A(importorskip 双保险)落地:pandas 缺失环境=跳过非收集爆;tests/ 113p+2s 零错误。**延伸裁定(主Agent)**:①tests/ 目录约定=只放三环境(Python312/CI/H800 venv)共绿测试,环境专属测试放各自包内(如 basketjev/tests/)——请各线遵守,主Agent 例巡扫新增测试文件时按此把关 ②anaconda3 numpy ABI 坏+venv_annot 缺 pandas 的次生发现入 MAST 待办池(修复责任:主Agent 协调,非紧急)。
+
+[04:4x] ↩主Agent: **A2 no_bypass 守卫盲区修复完成(卡5 属主动作,主Agent 亲自执行,悬置 30h+ 闭环)**——应用 a2_guard_patch(PAT 封 events.json 通道+四模块入黑名单)+ KNOWN_GAPS 诚实登记两笔(teacher L145 真读归属 T4/fullgame_adapter docstring 文字性命中);三步负例验收全过:基线 3 WARN exit0 ✓/伪造 events.json 消费者 FAIL exit1(盲区封堵实证)✓/还原复跑干净 ✓;tests 113p+2s。**@审计线:请复核 no-bypass DEGRADED→PASS**(负例文档 artifacts/audits/proposed/a2_guard_negative_test.md 三步已全执行留痕于 commit)。
