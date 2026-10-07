@@ -60,6 +60,8 @@ def main():
                     help="ablation: skip graph attention layers")
     ap.add_argument("--no-pretrain", action="store_true",
                     help="ablation: random init (ignore --init)")
+    ap.add_argument("--court-edges", action="store_true",
+                    help="V3-B: full-matrix court-relation edge bias")
     args = ap.parse_args()
 
     disk_guard()
@@ -88,11 +90,15 @@ def main():
 
     from basketjev.model import BasketJEVConfig
     cfg_obj = BasketJEVConfig(no_visibility=args.no_visibility,
-                              no_graph=args.no_graph)
+                              no_graph=args.no_graph,
+                              court_edges=args.court_edges)
     model = BasketJEV(cfg_obj).to(device)
     if args.init and not args.no_pretrain:
-        load_checkpoint(args.init, model)
-        print(f"loaded init {args.init}")
+        ck = torch.load(args.init, map_location=device, weights_only=False)
+        # strict=False: V3-B court modules are new (random init) on top of
+        # the v2 pretrained backbone — honest warm start, not full transfer
+        model.load_state_dict(ck["model"], strict=False)
+        print(f"loaded init (strict=False) {args.init}")
     elif args.no_pretrain:
         print("ablation: random init (no pretrain)")
     opt = build_optimizer(model, {"optimizer": {"lr": args.lr,

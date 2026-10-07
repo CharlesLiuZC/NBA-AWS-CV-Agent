@@ -56,6 +56,8 @@ class BasketJEVConfig:
     # ablation switches (v2 §66): structurally disable one module at a time
     no_visibility: bool = False   # feed all-visible (bypass attention cone)
     no_graph: bool = False        # skip graph/set attention layers
+    # V3-B: full-matrix court-relation edge bias (basketball pair features)
+    court_edges: bool = False
 
     def to_dict(self):
         return asdict(self)
@@ -106,22 +108,34 @@ class GraphAttentionLayer(nn.Module):
         self.ffn = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(),
                                  nn.Linear(4 * d, d), nn.Dropout(cfg.dropout))
         self.norm_e = nn.LayerNorm(cfg.rel_feat)
+        # V3-B court edge channel (created lazily only when used)
+        self.court_mlp = None
+        self.norm_court = None
+
+    def enable_court_edges(self, court_feat_dim: int):
+        d = self.cfg.hidden_dim
+        self.court_mlp = nn.Sequential(
+            nn.Linear(court_feat_dim, d), nn.GELU(),
+            nn.Linear(d, self.cfg.num_heads)).to(
+            next(self.parameters()).device)
+        self.norm_court = nn.LayerNorm(court_feat_dim).to(
+            next(self.parameters()).device)
 
     def forward(self, h: torch.Tensor, edges: torch.Tensor,
-                vis: torch.Tensor) -> torch.Tensor:
-        # h: [B, S, D] (S=10 entity tokens); edges: [B, 9, 7] rel feats of
-        # slots 1..9 w.r.t. slot 0 (actor); vis: [B, 9]
+                vis: torch.Tensor, court: torch.Tensor = None) -> torch.Tensor:
+        # h: [B, S, D]; edges: [B, 9, 7] actor-row rel feats; vis: [B, 9]
+        # court: [B, S, S, K] full-matrix pair features (V3-B, optional)
         B, S, D = h.shape
         H = self.cfg.num_heads
         qkv = self.qkv(h).reshape(B, S, 3, H, D // H).permute(2, 0, 3, 1, 4)
         q, k, v = qkv[0], qkv[1], qkv[2]           # [B, H, S, d]
 
-        # edge bias matrix [B, H, S, S]: only actor-row edges are observed,
-        # other rows use zero-bias (plain attention) — actor-row is the one
-        # that feeds the policy heads.
         bias = torch.zeros(B, H, S, S, device=h.device, dtype=q.dtype)
         e = self.edge_mlp(self.norm_e(edges))      # [B, 9, H]
         bias[:, :, 0, 1:] = e.permute(0, 2, 1)
+        if court is not None and self.court_mlp is not None:
+            c = self.court_mlp(self.norm_court(court))      # [B,S,S,H]
+            bias = bias + c.permute(0, 3, 1, 2)
         # visibility: block invisible others from the actor's attention row
         # (slot 0 = self stays attendable)
         inv = (~vis.to(torch.bool)).reshape(B, 1, 1, S - 1)
@@ -145,6 +159,13 @@ class BasketJEV(nn.Module):
         self.graph = nn.ModuleList([GraphAttentionLayer(c)
                                     for _ in range(c.graph_layers)])
         self.time_attn = nn.Linear(c.hidden_dim, 1)  # attention pooling over T
+        if c.court_edges:
+            from basketjev.relations.court_geometry import CourtEdgeFeatures
+            self.court_feats = CourtEdgeFeatures()
+            for layer in self.graph:
+                layer.enable_court_edges(13)
+        else:
+            self.court_feats = None
         self.fusion = nn.Sequential(
             nn.Linear(2 * c.hidden_dim, c.hidden_dim), nn.GELU(),
             nn.Dropout(c.dropout))
@@ -221,9 +242,11 @@ class BasketJEV(nn.Module):
         ent = (h * w).sum(dim=2)                             # [B,S,D]
 
         r_last = r[:, :, -1, :]                              # [B,9,7]
+        court = (self.court_feats(X).to(h.dtype)
+                 if self.court_feats is not None else None)
         if not self.cfg.no_graph:
             for layer in self.graph:
-                ent = layer(ent, r_last, vis)
+                ent = layer(ent, r_last, vis, court=court)
 
         actor = ent[:, 0]                                    # [B,D]
         # target head consumes actor + each other entity
