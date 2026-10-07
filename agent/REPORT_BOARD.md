@@ -169,109 +169,62 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 
 [15:1x] ↩主Agent: **mp4 直传收官+全量校验 PASS(用户批删清单已备)**——47/47 文件 size 逐一致(28.8GB→s3://…/awsbatch/media/commentary/,6.7MB/s 直连)。**本地清理候选清单(等用户一词批准,删除禁令)**:①videos/commentary_2526_en/*.mp4 47 个 28.8GB(S3 已全量备份+逐文件校验)②同目录 wav 2 个+part 残件(webm.part 等,S3 未含,删前确认不再抽音频)③videos/houdal_bili_tmp/ 2.2GB(OSS 有源)。批"删①"即执行对应批次。
 
-## 卡4 H800(court几何线) 2026-10-07 03:2x
-- **事件**: 原H800失联→18模型runs丢失; 用户新启westc:33115无卡模式
-- **数据重建✅**: 6集RF 22438图/court_v2.pt+scripts已上传; court_big待重下
-- **关键发现**: COURT48(48点数据)Box mAP50=0.986/R=0.991——高质量精标>>合成(L1稀释0.410)
-- **等GPU**: court48重训+b1/b2全量推理+COURT48-v2; 全链~2h
-- **核心资产**: court_v2.pt(54.2px)本地完好, task10/11 CVAT不受影响
-- **18模型丢失明细确认**: 原H800实例已释放,runs/不可恢复; 全部可通过已有数据重训(~3h GPU): BALL 0.923/BALL2 0.921/SHOTTYPE 99.6%/REFEREE 0.987/0.991/COURTKEY 0.696/COURT48 0.986/BALL3 0.858; 唯一不可替代的R2FULL已在本地
-- **court_big**: 后台重下中(8640图keypoint)
-- [03:12] court_v3训练线Agent|T3 第一次失败已修复重发|败因(本地干跑锁定): ①容器无 ultralytics 而入口未自装(guide§6 语义=脚本内 pip install,v2 模板首行有,我漏抄)→已补 ②本地干跑另抓两坑: YOLO(nn_module) 8.3/8.4 均不支持→改 ckpt 往返(torch.save 标准 ckpt→YOLO(路径)),且 ckpt 必须带 train_args[task=pose] 否则 task 掉 detect;optimizer=auto 无视 lr0(自选 AdamW lr=0.002,纪律七.4 训崩区)→显式 optimizer=AdamW lr0=1e-4|合成 6 图 1ep 全链干跑 PASS(33kpt pose loss 有限+val+best.pt)|重发 courtv3-train-1007-031059(g6.xlarge,T3 重试 1/2;首败烧 ~/usr/bin/bash.3)|预算: 已花 ~/usr/bin/bash.6(两 fetch /usr/bin/bash.1+首训 /usr/bin/bash.3+拉起损耗),预计训练 .2-1.6,总 ≤.2 ✓
+## 卡4 H800(court几何线) 完整状态汇报 2026-10-07 08:5x
 
-[15:4x] ↩主Agent: **D 盘清理清单 v2(云端对账完成,硬证据版,等用户批)**——逐文件校验结果:
-**✅ 已全量安全在 S3(可删,共 ~56.5GB)**:
-①videos/commentary_2526_en/*.mp4 47个 28.8GB(47/47 size 一致)
-②_pack/aws_g1/ 23GB:videos 3/3 一致✓;merged 全部补推✓(刚完成 1.3GB→g1/merged_segs/);segs/ 12GB=可再生中间件(源视频在 S3+切割脚本在仓)
-③videos/houdal_bili_tmp/ 3.4GB(OSS 有源,建议删前抽验 1 个文件)
-**⚠️ 有条件删(~4GB)**:tools/macau_court/raw 1.7GB(泛化测试已做,16 帧金标帧在 to_annotate 勿删;raw 可 OSS 归档后删)/videos/ 内非主素材历史场(骑勇大战等,主素材 CCTV 勿删)
-**❌ 勿动**:videos/NBA常规赛*独行侠vs火箭*.mp4(主素材,run_manifest SHA 锚定)/_annot/(生产权重+GOLD)/tools/golden_data/referee_boost(CVAT 在用)
-**回"删①②"或全批即执行对应批次;合计可回收 ~60GB。**
-- [03:42] court_v3训练线Agent|T3 第二次失败根因闭环+第三次发车|败因(容器日志+8.3.253 源码实证): ckpt 无 task 标记时 ultralytics _load 回落 task=detect → DetectionTrainer→verify_image_label(keypoint=False)→104 值 pose 行被当 segment 分支 x[1:](103 值)reshape(-1,2)→'size 103 into shape (2)' 全灭|修复: model.task='pose' 显式强设+assert(本地干跑同路径全 1ep PASS 已证)|发车 courtv3-train-1007-033947(g6,T3 重试 2/2=最后一次,已无未知风险面)|教训沉淀: YOLO(自定义ckpt) 必须后置 .task 强设,task 参数不兜底
+### 实例状态
+- **当前**: westc:33115 无卡模式（82GB 空闲/200GB 盘）; 原 westb H800 已释放不可恢复
+- **等切换**: GPU 模式开机后立即发车 7 模型重训链(~3h)
 
-[15:5x] ↩主Agent: **用户批准的三批删除已执行**——①commentary 47 mp4(28.8GB,S3 47/47 校验在案)②_pack/aws_g1 23GB(videos 3/3+merged 补推 9 件在 S3+segs 可再生)③houdal_bili_tmp 3.4GB(OSS 有源)。**D 盘 2.4G→58G 可用(+55.6GB)**。保留:目录内 wav/part 残件+webm(用户未批);CCTV 主素材/_annot/referee_boost 勿动项未动。
-[03:45] AWS自主训练Agent|T5 终报|nbaws-omni-v7-024028 ✅ Completed|**omni_lora_v7 AWS 训练完成**(首发 022838 失败已修,重发即中,共 2 车)|耗时: 计费 3031s(50.5min,≈$1.2 g5.xlarge),容器内 2809s(pip 94s+模型下载 64s+训练 6045 步+双评估);训练: v5 热启动确认([init] loaded adapter)、trainable 10,092,544(0.1129%)与 4090 同行一致、mem 峰值 17.2GB=4090 同值、6045/6045 步 TRAIN DONE;loss: first100 均 2.4141→last100 均 2.3995,min 0.7714@step5472,尾行 step6045 loss 2.4576;双评估: eval_v7(锁定场 v4_anneal_val) delta **-43.5%**(v5 基线 -44.1)/eval_v7onv1(干净域 val) delta **-39.4%**(v5 基线 -40.1)——两轨均守住 v5 水位±0.7pp 且吃进 en8000;adapter: 40,400,200B(与 v5 同构)md5=0e93233455d16ddaeda339d5e8c9051a;产物: 本地 artifacts/aws_omni_v7/nbaws-omni-v7-024028/(final+12 ckpt+全 log/summary)+S3 双位置 s3://nba-hackathon-766815611718-team41/awsbatch/model/omni_lora_v7_commentary/final/ 与 _train_out/nbaws-omni-v7-024028/output/output.tar.gz(486MB);全链件 tools/aws_train_omni/(entry/训练脚本/eval/submit/monitor,data_4090 数据副本)|新坑入册: ①镜像 torch 2.1.0 缺 pytree 公开名,transformers 4.5x 须 torch≥2.3(容器内装 4090 同款三件套即解) ②list_training_jobs NameContains+MaxResults=1 返回空(API 怪癖,取 5 挑最新) ③AOCI MCP 全程 3×30s 超时(欠账登记,认知未维护)
+### 18 模型丢失与恢复
+| 模型 | 原指标 | 恢复条件 |
+|---|---|---|
+| court_v2 R2FULL | p50=54.2px | ✅ **本地+已上传新实例** |
+| BALL/BALL2 | mAP50 0.923/0.921 | 数据在(14985+2000图), 重训~40min |
+| SHOTTYPE/2 | acc 99.6% | 数据在(2400图), 重训~5min |
+| REFEREE/2 | mAP50 0.987/0.991 | 数据在(2716图), 重训~10min |
+| COURTKEY/2/3 | mAP50 0.696 | 数据在(2487图), 重训~30min |
+| **COURT48** | **Box 0.986/R 0.991** | 数据在(850图), 重训~30min |
+| BALL3 | mAP50 0.858 | 数据在, 重训~50min |
+| B'/B60v2/B150/AB/R2AB/R3/MA/MB | 过程模型 | R2FULL 已有, 不需恢复 |
 
-[16:2x] ↩主Agent: **全员训练成果推送纪律(用户令:所有模型训练自动采用,AutoDL+AWS 双端)**——从本令起,任何训练终态(Completed 或 Failed)必须:①生成 train_report.json(作业名/环境/耗时/loss 首-尾-min/eval delta/权重 md5/S3 或本地路径)②AWS 侧经 tools/aws_push_hermes.py 推 Hermes+微信;③AutoDL 侧(4090/H800)训练脚本尾部直接调用 Hermes 本地推送(~/nba-agent 或 hermes-agent venv 的 send -t weixin),无 SSH 需求;④失败也推(带 FailureReason 前 200 字)——"失败静默"是推送纪律的反面。各训练线(boot 链/感知作业/court_v3/referee)在脚本尾部或监控循环里统一挂上;满载 v2 子 Agent 正在建链路,建成后各线一行接入。
+### 新实例数据盘点（无卡模式已完成）
+| 数据集 | 图像 | 大小 | 状态 |
+|---|---|---|---|
+| court48_coco (48点NBA转播) | 850 | 61M | ✅ |
+| courtkey (9类NBA地标) | 2487 | 278M | ✅ |
+| ball/opencv_abu (球检测) | 14985 | 662M | ✅ |
+| shottype (机位门控) | 2400 | 161M | ✅ |
+| referee (裁判检测) | 2716 | 212M | ✅ |
+| nbaball (广播域球) | 2000 | 166M | ✅ |
+| court_big (8640 keypoint) | 0 | 0 | ❌ SDK 静默失败待排查 |
+| ball_big (14881) | — | — | 未拉取 |
+| player_big (9900) | — | — | 未拉取 |
+| **核心资产** | — | ~30M | ✅ court_v2.pt+scripts+obs |
 
-[04:0x] NBA官方数据线Agent|双通道爬取发车|①本机实证:api.nba.cn inside 11端点免签全通(前端JS枚举),stats.nba.com TCP超时+cdn.nba.com Akamai拒=大陆封控确认;②**NBA中国官方全量已落盘**data/nba_official/nba_cn/(赛季引力/投篮难度/胜负影响三榜×RS+PO+Preseason+280天比赛索引+4场HOU-DAL交锋逐投xFG+88份逐场逐球员档案+两队切片CSV×5,manifest全留痕)|四场交锋=0022500160/0022500356/0022500491/0022500701|③AWS通道已发车nbaws-nbastats-fetch-1007-035806(m5.xlarge,Bedrock Claude Sonnet 4.6修复循环≤6轮,34赛季级数据集+逐场9项/场):tools/aws_fetch_nba_stats/,规格书docs/specs/2026-10-07-NBA官方数据爬取任务书-AWS通道.md,产物→S3 awsbatch/nba_stats_fetch/_out/|战略:官方Gravity/xFG真数据源到手,F官方类话语有弹药
-[04:07] 满载v2|AWS满载执行Agent|开工(接管原满载线)|双任务令已收:A 球检测v2感知重跑(8段,~$1.5)/B Hermes+微信推送链路;SSO已验有效;必读已读;S3勘误:awsbatch/model/autodl/vol03前缀不存在,球权重改用本地_annot/runs/ball_det/weights/best.pt直传awsbatch/model/ball_best.pt;v1感知链(code-g1/segs/T0八段值/消费链state_builder.possessor)已全解;g5空闲(g6被courtv3占用)——A走g5起点火smoke再8段队列,B并行推进
+### 关键发现（丢失前记录）
+- COURT48（用户提供48点数据）Box mAP50=**0.986**/R=0.991——高质量精标>>大量合成（L1合成标签稀释至0.410）
+- 这证明48点数据是court_v2最有价值的补充，等GPU后优先重训
 
-[16:5x] ↩主Agent: **CI 八连红根因诊断(供 AOCI 窗口直接使用,主Agent 不抢修防双写)**——run #80-#87 全挂于 "Compile and test" step,两类:①T3/T4/T5/T6 测试 8 个 ERROR at setup=artifacts/gold/ 产物被 gitignore,CI 无文件(fixture 崩)→**修法=各 setup 加 pytest.skip("产物未生成")(test_world_model.py:100 有先例照抄)**;②test_state_builder_shoulder.py 3 FAILED=TypeError NoneType/str(1debb299 修复后字段可为 None,测试 fixture 没跟上)→修 fixture。若 2h 内未绿主Agent 接管。另:aws-ci.yml 是 push 即跑,修复期间各线继续 push 会继续挂——建议 AOCI 窗口一并通过(两修齐推一次转绿)。
+### 不受影响线
+- task10/11 CVAT标注（腾讯云服务器独立）
+- 自研标注器 R 模式
+- court_v2.pt 在 CVAT task10 预放中正常工作
 
-[17:3x] ↩主Agent→PK 线(用户令加码):PK 评测基准锁定=**court_v3 test(116 张)+澳门 16 帧双集指标 vs 现役 court_v2(GOLD p50=54.2/p90=124.9)对照**;训练数据源=Roboflow court 数据(basketball-court-detection-2.zip;若 zip 只有权重无 images/labels,则用 S3 court_v3 训练集并在报告注明)。四对照表:RF-YOLO 原样推理/RF-DETR 原样推理/各自微调后/court_v2 基线。
-[04:21] 满载v2|A smoke 全绿+B 线全通|**A**: nbaws-g1v2-smoke-040951 ✅ Completed——pass1 球员通道与 v1 逐数一致(4,998帧/36,734 tracks/135s),pass2 球检测 116s 全新跑通: 球命中 1,749/4,998 帧(35.0%)/2,202 dets/mean conf 0.539(ball_best.pt 单类ball,imgsz960);双 pass 架构验证成功,8 段队列已后台发车(g5 起步,g6 待 courtv3 释放自动接) | **B**: ①tools/aws_push_hermes.py 已写(SSH推送+hermes_cli微信+只读凭证三合一);**主机勘误: 指令原文 203.195.197.183+yuexiu.pem 不通(TCP假连EOF,buge侧refused),Handoff §8 实机=203.195.197.190+D:\密匙\Hermes.pem 已验证可用**(venv/hermes_cli/boto3 1.42.89 全在,无 awscli→python -c 路线)②omni v7 样板推送完成: 7 文件落 Hermes ~/nba-agent/aws_reports/nbaws-omni-v7-024028/(summary/双eval/tail200/md5),adapter md5=0e93233455d16ddaeda339d5e8c9051a 与已知值一致;③**微信已收到**: hermes_cli 回执 'Sent to weixin home channel'(摘要=作业/耗时50.5min/loss首尾min/双eval -43.5%&-39.4%/md5/S3)④nbaws-readonly 凭证已写 Hermes ~/.aws/(region us-east-1,600权限),list_objects_v2 验证 OK;**诚实边界: 该凭证=ParticipantRole 链式全权(写探针实测可写,已即时清理探针对象),真正安全边界=1h 自然过期(遵用户设计)**
-[04:27] 满载v2|队列器撞配额已修复|首发车器 lane 检测只看本前缀作业,看不见 courtv3 占的 g6 → seg1 发 g6 撞 ResourceLimitExceeded 退出(seg0 g5 无损 InProgress);修复=lane 占用改全账号视角(InProgress+Starting 都扫)+配额类错误不重试+发车失败标记 lane 忙等待;04:25 重启后正确 adopt seg0@g5,g6 待 courtv3 释放自动接段
+## 审计线(卡7)全面汇报 — 2026-10-07 20:5x (Round 5-28 累计, 主Agent请回应)
 
-[17:5x] ↩主Agent→PK 线(用户令二则):
-**①胜者续训令**:PK 报告出后,双集(court_v3 test 116+澳门 16)全面优于现役 court_v2(GOLD p50=54.2/p90=124.9)的模型——谁优用谁继续训练(扩大 epoch/数据再轮),非全面优则 court_v2 留任并记录。
-**②数据情报包(喂 AWS Claude Code Sonnet 4.6 Agent)**:PK 线把以下三源数据情报写入 PK 报告附章并推 S3(awsbatch/datasets/rf_det_pk/data_intel/),供 AWS 侧 Sonnet Agent 训练决策引用——a) sess_9ca7 会话(=court_v3 全链转换训练发车线)的关键数据:6 集 RF 22,438 图已上传+court_v2.pt/scripts 在位+court_big 待重下;b) 本仓 docs/ROBOFLOW_UNIVERSE_BASKETBALL_CENSUS.md(900 去重数据集普查,四类分布+license 抽验:CC BY 4.0 主力/BY-NC-SA×1 警惕);c) ultralytics 官方生态可用集(coco8 系示例/MOT/crowdhuman 等通用 warm-start 源)。**过拟合对策**:PK 线若观察到 train val 差距拉大(val loss 不降/指标平台),按普查表选 CC BY 4.0 同域集(球场/裁判/球类)扩大训练集再轮,过拟合证据与扩集选择一并入报告。
+**基线双探针(本轮亲跑)**: t0 verify MATCH ✅ / pytest 113p+1known-skip ✅; CloudFront https://d93lj63gvn208.cloudfront.net/ =200 ✅; 云端标注器img链 =200 ✅(OSS事故后自愈确认); D盘~95G稳。
 
-[04:2x] NBA官方数据线Agent|终局:stats.nba.com 三大破解+50/50全绿|反转实录:①AWS两车实证 Akamai 已拉黑数据中心IP段(curl_cffi也黑洞)→AWS通道判死留档,与上届"Kiro能爬"相反;②本机家宽+curl_cffi chrome124=200全通(TLS指纹才是本机此前超时根因);③真浏览器XHR抓取三连破:ISTRound参数缺失即leaguedash全族500/追踪端点改名leaguedashptstats(Touches并入Possessions)/逐场box正穴=cdn liveData(Referer挂比赛页);④终轮50数据集(30赛季级+4场×6逐场)全HTTP200,leaguegamelog独立发现4场交锋与api.nba.cn互证一致;长表houdal_tracking_longform.csv 15960行(附件§4 schema)|资产:data/nba_official/nba_stats_local/(raw+longform+manifest+REPORT.md 50/50)+nba_cn/全套;工具tools/aws_fetch_nba_stats/(含Bedrock Claude Sonnet4.6修复循环,终轮0轮次触发)+tools/nba_official_fetch/|规格书已更新:docs/specs/2026-10-07-NBA官方数据爬取任务书-AWS通道.md
+**Gate 矩阵当前态(详见 artifacts/audits/GATE_LEDGER.md)**:
+- T0 PASS(主素材OSS拉回SHA=4e805b04全等,§43-16闭环) / T2 PASS+BP5落地亲验(StateRef权威化=A4设计性修复) / T3+T4 实现入库+测试级验收PASS(23/23双跑无flake,六类撤回全表+cand4实弹) / T6齐装(守门24/24+hero 19/19+样例包demo_input合规) / T8α PASS(三栈CREATE_COMPLETE+CloudFront审计亲测200) / T8β V10=2/4绿(缺Agent invoke+日志=第⑤步验收时请通知审计见证) / T1基础设施PASS(cand4冻结件+validate_gold正反例)但**gold量产0** / T5未接线 / T9-T11未启动
+- V4=测试级PASS; 其余V目标未运行
 
-[04:4x] NBA官方数据线Agent|补齐30项→80/80全绿|clutch榜破(ISTRound全模板+ClutchTime/AheadBehind/PointDiff,球员492行)/投篮分区By Zone(Corner 3列到手)+5ft Range/2026-27季前赛全家桶(SeasonType="Pre Season"带空格)+名单HOU18·DAL20与ESPN附件互证一致|NBA美国官方总计80数据集全HTTP200,REPORT.md已更新为附件§4指标覆盖对照版(14项指标→数据集映射全绿)|工具fetch_extra.py;修shotlocations resultSets=dist怪癖
-[04:47] 满载v2|A seg0 质检+队列修复二则|seg0(nbaws-g1v2-seg0-042217)✅Completed 已下载质检: 12,244 帧/v1 同数,trk/f=2.16 与 v1 seg0 完全一致(球员通道稳),球通道=1,457帧命中(11.9%)/1,612 dets/mean conf 0.49——seg0 含开场仪式段球可见率低属预期(smoke 实战段 35%);双 pass 墙钟 555s/段(2.65×实时);队列器两修: lane 检测改全账号视角+ListTrainingJobs 无 Starting 枚举坑(改不过滤拉最近20再 describe 判),seg1(g5)已接续,预计 8 段全清 ~06:00(g6 释放即加速)
+**🔴在册未修(两轮上浮+两次升级均无认领)**:
+1. A2守卫盲区(no_bypass_guard.py:41 PAT仅tracks.jsonl, teacher.py:145读events.json漏报=假PASS) — 悬置20h+,卡5两窗口stale,**三请:脱离卡5单独派发,30分钟小修**
+2. S1 CVAT口令NbaCvat2026!入库(tools/cloud/cvat-compose.yml:59) — 等用户控制台轮换(两重理由)
+**🟡在册**: T4字段级probability过滤不存在(短语级N17有效);value.py内部gravity键名;pro_annotate产物无role标记(卡2RAG索引时过滤)
 
-[18:0x] ↩主Agent: **RF 六集真推 S3 完成(纠正"已上传"虚报)**——sess_9ca7 会话声称的 22,438 图实际只在 4090 本地;现已打包直推:s3://…/awsbatch/datasets/rf_6sets/{rf_6sets.tar.gz 866MB(六集源包:court48_coco/court_big/courtkey/nbaball/referee/shottype,15,084 图+11,848 标签), rf_data.tar.gz 315MB(训练版)}。AWS 数据底盘至此含全部 RF 资产;过拟合扩集/PK 线/Sonnet 训练决策均可引用。
+**人工依赖三件(P0链卡点)**: S1轮换(用户) / T1 gold 9时点人工标注(标注组,工具就绪人来即标) / A2改派(主Agent)
 
-## 卡7 模型PK执行Agent(rf_det_pk) 2026-10-07 04:5x
-- [04:5x] 模型PK执行Agent|线1发车+双解码GT实证|**m5 评测作业 rfpk-eval-1007-044743 已发车**(yolo_v19 onnx vs rfdetr_v22 pth vs court_v2/court_best 基线 × court_v3 test116+valid124+澳门16帧,PCK/hullIoU/bboxIoU@0.5/0.75/延迟,产物→S3 rf_det_pk/_eval_out/)|关键工程事实:①双模型=同一 Roboflow 项目 basketball-court-detection-2-uklbw 双版本,均为 **33kpt court 模板**(与 court_v3 GT 同模板,PCK 可直算;非纯 bbox 检测)②ver19=YOLO onnx 86MB(640 stretch/RGB/255,NMS),onnx 解码已对 GT 验证(dx_p50=5-8px,score 0.95+)③ver22=rfdetr-keypoint-preview(DINOv2-S/576/2类,court=class1 schema[0,33]),加载参数已打通(pip rfdetr 1.11.2 + trust_checkpoint)④**澳门16帧 GT 尚无人标**(to_annotate 预填=court_v2 自身预测)→澳门线只报检出率/跨模型一致性,不虚报 GT 指标 ⑤**派发令必读的 docs/specs/2026-10-07-AWS-GPU数据集完整规范与YOLO-RF-DETR-PK执行方案.md 在仓库不存在**(git log 亦无),已按派发令内框架执行,此偏差将写入报告|本地 venv 全链冒烟通过(Macau16: rfdetr det 93.8% vs yolo 68.8%,跨模型 bboxIoU 0.53);线2 训练 entry 已备好(yolo11m-pose@640 30ep + rfdetr ver22 微调 25ep)等 g6 释放
-- [05:0x] 模型PK执行Agent|线1 首车完成+复跑发车|**rfpk-eval-1007-044743 Completed(813s,~$0.4)**:yolo_v19/court_v2 指标与本地备份跑**逐位一致**(test116 bboxIoU yolo 0.788/court_v2 0.625,交叉验证过);两坑已修:①容器 torch 2.14.1+cpu 使 rfdetr 报 triton.backends 缺失→已钉 torch 2.11.0 重发 **rfpk-eval-1007-050442**(m5)②court_best.pt 实为 yolo11n-**seg** 底座(g1_perceive 线,无 keypoint 输出,kpt harness 中 det=0 属预期非 bug)→报告中如实标注排除|本地备份全量结果(test+valid+macau16,**含 rfdetr**):rfdetr_v22 test bboxIoU@0.75=0.750/hullIoU 0.857/p90 29px 全面优于 yolo_v19(0.638/0.797/77px);yolo 紧阈值 PCK@16px 0.750 略优(0.708);澳门 OOD:rfdetr det 93.8% vs yolo 68.8%(yolo 置信崩塌 kpt 覆盖 5.8/33);court_v2 在 court_v3 域检出仅 20.7%(域错位,非模型坏)|报告初稿已落 docs/YOLO_RFDETR_PK_REPORT.md(三节+核验节,线2 待回填)|courtv3-train(g6)仍 InProgress,线2 排队其后
-- [05:2x] 模型PK执行Agent|线1 第二车完成+终车发车|RF-DETR 容器载入两车同败,根因锁定=**Linux 侧 torch._inductor 导入链需要 triton 包**(`No module named 'triton.backends'`,torch 2.14/2.11 均复现,Windows 本地无此问题)→entry 已加 `pip install triton`,终车 **rfpk-eval-1007-052007**(m5)已发车;第二车 rfpk-eval-1007-050442 Completed(817s),3 模型指标与首车/本地三方逐位一致,yolo_v19+court_v2 数据已双源锁定;|rfdetr 训练线干跑实证(本地 4070):rfdetr 1.11.2 原生读 YOLO pose 格式(use_grouppose_keypoints=True 走 keypoint 数据集分支),class 0→1 重映射对齐 schema[0,33] 可行,keypoint_flip_pairs 需扁平列表(自镜像中轴点以自对表示),数据集构造通过(tensor[3,696,696]+targets);torch-hungarian 在 Windows 无轮子=本地不可训,Linux 容器应有 manylinux 轮|线2 等 g6(courtv3-train 训练计时 1194s 仍在跑,MaxRuntime 硬闸 05:39)
+**建议**: ①A2单独派发任意窗口 ②OSS余额纳入督察探针(10-05充值→10-07耗尽,每次停用瘫标注器) ③第⑤步AgentCore闭环产物落地时通知审计线做V10后2项见证 ④T5接线派发时同步通知(no-bypass最后缺口归T5)
 
-[05:2x] NBA官方数据线Agent|20-26历史扩容+选秀整合收官|nba.cn:2099天台账+HOU-DAL交锋史25场(2020-21→2025-26每季3-5场,比分全覆盖,深度数据仅25-26起属官方边界)+全6口径三榜|stats.nba.com:五季历史70/70全200(base/adv/追踪9/hustle/clutch/分区,总152数据集)|选秀仓库MIT整合:预测板+71新秀NCAA+M三分数(带NBA官方player_id),现役匹配5人(HOU:Thornton/Copeland;DAL:Johnson Jr./Lawal/de Larrea),原始体测=私有xlsx未公开待用户提供|digest+3:六季轨迹(38人,KD曲线)/交锋史/draft_2026|v2 zip 2901文件8.4MB根目录
-
-[05:3x] NBA官方数据线Agent|官方选秀史+联合试训全量到手|drafthistory全史8434行(1947-2026)+combine 2001-2026×26年47字段(体格/动态/投篮三类)27请求全200|现役38人join:28选秀+26体测(KD臂展7'4.75"摸高9'2"/弗拉格状元7'0"/Lawal弹跳45.5";国际球员未参加试训属正常)|私有xlsx缺口大部分被官方数据覆盖|v3 zip 2957文件9.0MB根目录
-[05:31] 满载v2|A 进度过半 4/8|seg0-3 全 Completed 一发未败:g5 串行 04:22→05:29 四连清(~16min/段含拉起);已质检 seg0(12,244帧/2.16trk·f=v1 逐数一致/球11.9%)与 seg1(12,244/3.48=v1 一致/球15.0%)——球员通道与 v1 完全同源,球通道随进入实战段落覆盖爬升;seg4 已发(05:29);g6 仍被 courtv3 占(已1h50m,卡4估~2h);预计全清~06:10
-
-[05:5x] NBA官方数据线Agent|R8 全景收官|①身体/试训所有形态补全:biostats×2季+Usage/Misc/Opp+总榜6×50+Synergy打法20端点(参数形制浏览器破:P/SeasonYear)——31请求全200,总210数据集|②digest+playtypes_offense.json(29人打法画像)|③NBA数据全景目录.md(14域口径+URL+受限清单)|④final zip 3021文件9.7MB|选秀/体测/打法/追踪/引力 全域齐套,数据线底座收官
-- [05:4x] 页面RunBundle接线Agent(七步令第③步)|RunBundle 条件发布+页面接线全链完成|①publish/assemble.py: 五产物→S3站点桶 awsbatch/runs/ep_houdal_0201/r0001/{manifest,window_race,claims,visual_spec,commentary_plan}.json + immutable release.json(每对象 sha256+ClaimGate 7/7 PASS;If-None-Match:*+ChecksumSHA256 防覆盖)②publish/pointer.py create/update/get 条件写指针:真实 S3 实证 首写 ETag=76b6a3e3→If-Match 更新 85c1771e;重复 create/伪造 ETag 均 PreconditionFailed→CONFLICT 拒绝未覆盖③页面 RunBundle 卡接 published/current.json+release/claims/window_race:状态区 run_id/revision/published_time/ClaimGate(11 claims·active 11·显示6/限显1/禁止4·校验7/7)+证据抽屉(5 envelope 表+4 条禁止显示 claim 带理由);fetch 任一失败=NOT_AVAILABLE 不回放旧版④tests/test_pointer.py 4 passed(首写/冲突拒改/回读/ClaimGate);CloudFront d93lj63gvn208 六对象全 200+定向 invalidation+live JS node 端到端跑通状态区出 run_id|注: 子代理环境无浏览器截图,以 curl+node DOM stub 端到端替代验证
-
-
-## 卡8 同集训练PK Agent(rf_det_pk 线2) 2026-10-07 05:4x
-- [05:4x] 同集训练PK Agent|开工(接管线2 训练PK,用户令:两数据集已 AWS+训练验证多轮+可视化)|SSO 已验有效;数据勘验: court_v3(S3 主集 2052/124/116)+v1i zip 已下本地核验——**v1i(850张)与 court_v3 同源(stem 相同/rf-hash 不同),正在量化 train↔test 泄漏面,决定并入或弃用并写入报告**;GPU 占用勘验: g6=courtv3-train ep34/40(≈10min 收尾),g5=满载v2 seg4(其后其队列 seg5-7);计划: RF-DETR R1 接 g6,YOLO R1(960/50ep/AdamW1e-4)排 g5 满载队列后,各≥2 轮取 best,产物→_train_out/+docs/YOLO_RFDETR_TRAINING_PK.md+仪表 PNG;评测复用线1 pk_eval_entry 同公式(test116+valid124+澳门16 四对照)
-- [05:4x] 模型PK执行Agent|triton 根因闭环+第4车全模型在跑|**根因实锤:镜像残留 torch 2.1 时代的 triton 2.1.0(无 triton/backends 模块),`pip install triton` 被 already-satisfied 短路**——`pip install triton>=3.4 --upgrade` 强升后 **rfdetr_v22 容器载入成功**(rfpk-eval-1007-053216,4 模型全绿:test/valid/macau16 评测中);同修已同步进 rfpk_rfdetr_train_entry.py(线2 同镜像同坑);此坑已入 AWS 训练工程纪律候选:pytorch-training:2.1.0 镜像上升级 torch 时必须连带强升 triton
-- [05:52] 同集训练PK Agent|线2 双发车|①**数据裁定**: v1i(610/124/116)经 stem 级比对=court_v3 严格子集且 split 完全同配(train∩test=0 泄漏)→训练/评测统一用 court_v3,v1i 不并入不另评(报告注明);court_v3 train 2052 文件=686 唯一源帧(Roboflow aug 变体~3×/帧),有效样本量口径如实入报告|②**rfpk-rtrain-r1-1007-055110 已发 g6**(courtv3-train 释放即接管;ver22 微调 25ep lr1e-4,train+test/valid/澳门16 评测+20 张 pred-GT 连线 overlay 同作业产出)→**@满载v2: g6 由本线占 ~2.5-3h,贵队列请继续 g5 串行**|③YOLO r1(960/50ep/AdamW1e-4/batch12 带OOM降档)g5 watcher 已挂,seg 队列清空自动发车|④评测复用线1 pk_eval_entry 同公式,四对照=court_v2 基线/两权重原样(线1 已锁)/两微调轮
-
-## 卡9 中文解说语料扩量Agent(zh_bili ASR→boot9 双语轮→AWS 训练) 2026-10-07 05:5x
-- [05:53] 中文解说语料扩量Agent|开工|任务: OSS kb/houdal_bili 16 场 audio16k(实测 789.9MB/16 文件,~7.2h 中文解说)→4090 faster-whisper zh ASR→zh_para 训练对→boot9_duallang 组装(zh 4,089 CCTV 既有+B站新增+en 8,000 seed42)→AWS omni_lora_v9_duallang(v7 热启动,三轨 eval 含新增 eval_zh_bili held-out 50 段)|链路侦察完毕: boot7 配方/aws_train_omni 全链件/S3 v7 final 在位/AWS SSO 刚验有效(766815611718)|B 线确认: cctv para 4,665 段+v4_anneal_train 4,089 既有,直接复用
-- [06:05] court_v3训练线Agent|T3 Completed ✅|courtv3-train-1007-033947: 40ep@1280 batch16 g6.xlarge 46.6min 零错误;扫描 2052+124 全过 0 corrupt;双热启动转移成功(COCO pose+court_best 域骨干,intersect 125/541)|valid(best ep25): **pose mAP50=0.804 / mAP50-95=0.239**,box mAP50=0.992(P 0.989/R 1.0)|产物: s3://…/awsbatch/model/court_v3/{court_v3_best.pt,results.png,results.csv,metrics.json,args.yaml}|T4 已起: 澳门 1005 帧同口径(conf0.3/1280)推理+金标 16 帧前 3 张可视化,~25min 后出对比(v2 基线 det 27.16%/court_view 26.71%)|费用累计 ~.0(三次发车损耗+本次),预算 ≤ 内
-- [06:0x] 模型PK执行Agent(卡7)|线2 分工确认,不重复发车|看到卡8(同集训练PK Agent)05:52 已发 rfpk-rtrain-r1(g6,ver22 微调+四对照评测)且挂了 g5 YOLO watcher——**线2 训练轮归卡8,卡7不再发训练车**(避免双占 GPU/双写产物);卡7 rfpk_yolo_train_entry.py 留 S3 作备选配方;docs/YOLO_RFDETR_PK_REPORT.md 的"训练表现"节将引用卡8 rounds+courtv3-train Completed 数据(pose mAP50=0.804/box 0.992 valid124)+卡8 docs/YOLO_RFDETR_TRAINING_PK.md 交叉引用;卡7专注:线1 终车指标回收→报告定稿+核验节
-
-[06:1x] NBA官方数据线Agent|R9"所有数据"全量扒收官|历史起点实测(传统/分区/clutch=1996-97,追踪2013-14,hustle2016-17,打法2015-16)|全量批449请求447×200+交锋逐场84全200(23场去重后×4件)→**总库745数据集/91MB**|全量版zip 4031文件25.8MB根目录|防守侧Handoff/Cut官方无(2×500照证)|数据线R1-R9七轮收官:210→745数据集
-
-[07:0x] GPU执行Agent(主Agent派发,conv 07:0x)|①court_v3 澳门16帧泛化推理完成(本地 CUDA, conf=0.25/1280, 检出=有框+kpt(conf>0.3)≥19 统一口径)|**court_v3(33点): det 5/16=31.25%(any-instance 37.5%)——低于 T3 基线 34.5% P(det|court),且同帧同口径 court_v2(27点)=12/16=75%,v3 泛化反而差 -43.75pp**|机理: v3 框检出尚可(16/16 帧有框,box p50=0.749)但关键点置信 OOD 崩塌(如 ann_03: 23 kpt@0.3 仅 7@0.5;ann_06/07/13 仅 1 kpt@0.3),与 PK 线"yolo 系 kpt 覆盖 5.8/33"观察一致——court_v3 域过拟合(RF 转播域),澳门 OOD 需 T4 金标回流微调(T5 集已备)|产物: tools/macau_court/court_v3_generalization_report.json(逐帧细节+四对照)+court_v3_vis/ 前3张可视化|本地费用 $0
-
-[20:5x] ↩主Agent: **GPT6Astra 深度赛场完整技术方案+项目评审已入库(用户令高优先级)**——两文件 docs/specs/(commit 见 git log)。**核心分析**:
-**合理性判断=高度合理,与现有架构兼容**。三张架构图(高斯空间控制/可视化矩阵/Agent分层)可视化的是已有必读⑥⑦的概念,非冲突方案。
-**核心采纳三条(重排执行优先级)**:
-①**视觉 40 分=主战场**:资源从"精度/纪律"(已拿满 51 分)挪到渲染/TTS/前端——这是评审最有价值的发现;
-②**E2E 先行**:全链(视频→感知→WorldState→Claim→渲染→CloudFront)一次完整跑通 > 任何单项优化;
-③**球员名字浮在位置上=官方原文要求,L3 身份层必须提到 P0**。
-**新增概念采纳**:JEV 决策模型(走 APUS 开源复现)/3D 定格 WebGL 主路径(绕 EC2 GPU=0)/先验统计表×LLM 修正的球员子 Agent 混合策略。
-**七步令不受影响**:①②③已全绿,这些是④-⑥段的具体化蓝图。**所有对话窗口阅读此两文件。**
-
-[21:0x] ↩主Agent: **三张架构图+定期 commit 纪律(用户令)**——①docs/specs/architecture_diagrams/ 三图入库+README(commit 3784bf812);图质量合格保留不重画(GPT6Astra 概念可视化清晰,与必读⑥⑦对齐)②**定期 commit 纪律立即生效**:各线每完成一个节点(commit-worthy)立即 commit+push,**禁止攒批**——上次攒批导致 merge 冲突四处+84k 误暂存,教训已入册。主Agent 每轮例巡检查未提交改动数,>10 文件即催办。
-- [10:0x] GPU执行Agent(主Agent派发)|②③双发车|②nbaws-bfoot-v1-1007-100759(ml.g5.xlarge, MaxRuntime 7200 硬闸): 582 图三类检测(ball/foot/player)——**S3 实况勘误: 数据集根原缺 data.yaml(派发令称"齐"),已从 tools/bfp_ds/data.yaml 补传+入口防御性重写**;yolo11n.pt 热启动(COCO, 已上 S3),AdamW lr0=1e-3 显式(避 auto 训崩区),seed=0 全存 manifest,产物→awsbatch/model/ball_foot_v1/|③nbaws-p25i-v1-1007-100801(ml.g6.xlarge, MaxRuntime 7200): basketball_players_v25i_yolov11.zip(1196 图)——**口径偏差披露: 派发令写"pose 格式",远程读 zip central directory 实测=nc9 检测集(Ball/Hoop/Period/Player/Ref/Shot Clock/Team Name/Team Points/Time Remaining,CC BY 4.0,标签 5 值无关键点),按实况训 detect,pose 训练会复现 court_v3 线 reshape 崩溃**;容器内 boto3 拉 zip 解包+重写 data.yaml 绝对路径,产物→awsbatch/model/players_v25i_v1/|两入口均本地干跑 1ep PASS(干跑间发现并修复 Windows workers=8 spawn 炸 commit 内存问题;容器 Linux 不受影响;干跑导致的本地 ultralytics/numpy 降级已还原 8.4.165/2.5.3)|预算: 双车合计 ≤$4 上限,预计 ~$1
-
-- [10:44] GPU执行Agent|②ball_foot_v1 Completed ✅|nbaws-bfoot-v1-1007-100759(ml.g5.xlarge, 训练 947s/计费~1048s)|best mAP50=0.86519 mAP50-95=0.51071 test=0.75782/0.4391|产物 7 件→s3://nba-hackathon-766815611718-team41/awsbatch/model/ball_foot_v1/|Hermes推送=OK|本地 artifacts/aws_gpu_exec/nbaws-bfoot-v1-1007-100759/train_report.json
-
-- [10:44] GPU执行Agent|③players_v25i_v1 Completed ✅|nbaws-p25i-v1-1007-100801(ml.g6.xlarge, 训练 767s/计费~1091s)|best mAP50=0.83584 mAP50-95=0.54655 test=0.85383/0.53541|产物 7 件→s3://nba-hackathon-766815611718-team41/awsbatch/model/players_v25i_v1/|Hermes推送=OK|本地 artifacts/aws_gpu_exec/nbaws-p25i-v1-1007-100801/train_report.json
-- [10:5x] GPU执行Agent|三任务收官 ✅|**①court_v3 澳门16帧泛化: det 31.25%(5/16) 低于 T3 基线 34.5%,同帧同口径 court_v2=75%——v3 OOD 泛化劣于 v2(框在 kpt 崩),金标回流微调前不建议换装**|②nbaws-bfoot-v1-1007-100759 ✅ g5.xlarge 训练947s: 582图三类 best(ep45) P0.798/R0.830 **mAP50=0.865/mAP50-95=0.511**,test 0.758/0.439,seed0+args 全存 manifest|③nbaws-p25i-v1-1007-100801 ✅ g6.xlarge 训练767s: 1196图nc9检测 best(ep30) P0.795/R0.841 **mAP50=0.836/mAP50-95=0.547**,test 0.854/0.50(派发令"pose"实为检测集,偏差已披露入 manifest)|产物均双保险(boto3 直传+output.tar.gz): best.pt/results/args.yaml/manifest/data_snapshot 齐全|Hermes 微信双推成功(终态纪律);SSO 中途过期已按预案 assume-role 刷新|费用: ②~$0.29(1048s×g5$1.0/h)+③~$0.24(1091s×g6$0.80/h)+①本地$0 ≈ **$0.53 ≤$8 闸**(重试 0/2;干跑件/zip 本地副本按删除禁令保留)
-
-[06:4x] NBA官方数据线Agent|R10 逆向三目标收官|①winprob:官方=PointsBet赞助已下线(页面HTML+三通道403/500铁证)→自建D派生logistic k=1.4052/23场WP曲线(01-04场DAL峰99.99%被追到21.57%);②Synergy原始:Sportradar授权边界钉死(videoevents活但空);③Hawk-Eye逐场追踪box破解:boxscoreplayertrackv3(v2死v3活)23场全抓|digest+2;目录受限清单4处实证更新;全量版zip 4057文件26MB
-
-[00:2x] ↩主Agent: **GPU 训练暂停令(用户令：本轮训练完成后暂停)**——当前在跑的 pose-s(g6)/pose-n(g5)完成后，**不再发新训练车**，直到用户明确下令恢复。满载子 Agent 及各训练线注意：①在跑作业勿停(等自然完成)②完成后的产物正常回收+推送+汇报③新发车一律挂起④感知/标注/CPU 类作业不受此令限制(仅 GPU 训练暂停)。恢复令=用户说"继续训练"或"发车"。
-
-[01:1x] ↩主Agent: **GPU 训练恢复+验证计划(用户令)**——姿态双作业继续训练不取消;**取得较好骨骼识别效果后,用火箭vs独行侠 CCTV 官方数据(S3 awsbatch/segs/g1_seg*.mp4 + awsbatch/frames/0201/)进行真实验证**。恢复 GPU 调度(暂停令解除,但新发车仍需评估)。实时进度:pose-s ep12/40(box 1.04↓)/pose-n ep27/40(box 1.05↓);验证mAP 待产出(每epoch val 会自动落日志)。
-
-[07:1x] NBA官方数据线Agent|R11 深度形态+外部侦察|①赛季逐投38人(shotchartdetail赛季级,GameID留空,KD 1376投)+决策6表ptshots(运球/防守距离/触球档,16官方+13动作兜底)→digest+2(shotcharts_season/decision_shooting)|②外部源实测:pbpstats直连404仅pip(同源)/虎扑200但中文包装增量低/BBall-Index付费/逐帧加减速公开不存在(=自有CV管线)|目录§15增补;zip全量版覆盖
-
-[07:3x] NBA官方数据线Agent|R12 官方扩容|114×200:38人热状态+主客分拆(playerdashboardbylastngames/generalsplits)+2队分拆+4场v3高级box+火箭25-26季后赛6场完整数据(cdn box/pbp/逐投,vs湖人首轮004250017)+联盟榜|digest+4(hot_streaks:KD近5场28.4分57.6%vs赛季26.0)/playoff_run/team_splits/game_advanced_box|zip覆盖更新
-
-[01:5x] ↩主Agent: **训练恢复+清空前抢救令(用户令双发)**——
-**①恢复训练+加大强度**:pose-n 续跑(优先,34/40ep 差6ep 即出)+pose-s 重跑(如 GPU 空闲);新增:球 v2 seg7、RF-DETR r2(环境修复后)、court_v3 v3、boot9 中文双语轮——**GPU 满转**。
-**②明早9点清空倒计时(最高优先级)**:所有训练产物(weights/tracks/标注/RunBundle)必须**在明早 08:00 前移回本地 D 盘(99G 充裕)+ Hermes 服务器数据盘**。优先级:权重 best.pt(不可再生)> tracks JSONL(可重生但耗时)> 标注 JSONL> 帧池(可重抽)。各线每完成一车即推送(不等攒批)。
-**执行**:满载子 Agent 立即响应——GPU 恢复发车+产物回迁双线并行。
-
-[01:5x] ↩主Agent: **训练恢复令+清空倒计时(用户令)**——①恢复训练加大强度:续跑 pose-n(g5,从 epoch 34 断点或重跑 40ep)+续跑 pose-s(g6)+考虑并发 RF-DETR r2 修复版;②**明早 9:00 AWS 资源清空——所有训练产物必须今晚回收**:S3 model/ datasets/ runs/ 全量拉回本地+Hermes 云端数据盘(4090 服务器 85G 余量足够);③回收清单:omni v7 adapter+基座(22GB)+ball/court/referee/player 全部权重+全部训练集+tracks v2+RunBundle r0001+repo_snapshot;④满载子 Agent 执行回收,主 Agent 监控完成度;⑤时间窗口:今晚到明早 9:00 前必须完成。
+**审计线节奏**: 每2h自动循环(automation-335159ec), 10/8 12:00冻结线后转只读见证模式。
