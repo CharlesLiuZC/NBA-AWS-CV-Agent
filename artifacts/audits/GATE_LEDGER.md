@@ -16,7 +16,7 @@
 | T5 Timeline/VisualSpec | P0/C+B | NOT_RUN | — |
 | T6 Narration/TTS | P0/C | NOT_RUN | 训练/解说语音Agent 推进中（三verdict模板路由/数字守门） |
 | T7 Official Adapter | P0/A 知识库线 | NOT_RUN | G5 合同态：packet 未到，official 显式关闭；api.nba.cn 仅 rehearsal 标签 |
-| T8α AWS 探针 | P0/A 主Agent+子Agent | **PASS（10-06 15:5x 审计复测）** | CDK 三栈 CREATE_COMPLETE 一次成功（IAM 卡点经 NBAWS_IMAGE_SOURCE=ecr 开关绕行）；**CloudFront https://d93lj63gvn208.cloudfront.net/ 审计亲测 HTTP 200/10862B/0.71s**（本机直测，非转述）；架构裁决=ecr=部署/codebuild=CI |
+| T8α AWS 探针 | P0/A 主Agent+子Agent | **PASS（历史性证据）**——⚠️试炼账号 09:00 全清（数据地图 v1），CloudFront/栈随之消失；**比赛账号到手须按 runbook 重部署+重取证**，届时审计复测 | CDK 三栈 CREATE_COMPLETE 一次成功（IAM 卡点经 NBAWS_IMAGE_SOURCE=ecr 开关绕行）；**CloudFront https://d93lj63gvn208.cloudfront.net/ 审计亲测 HTTP 200/10862B/0.71s**（本机直测，非转述）；架构裁决=ecr=部署/codebuild=CI |
 | T8β 内容接入/V10 | P0/A | **DEGRADED（2/4 绿）** | ✅us-east-1 部署+✅CloudFront 外网可访问（均独立复核）；⏳Agent 实际 invoke、⏳日志/输出——A 线待办（MAST 155轮后），补齐后审计复核 V10 全项 |
 | T9 E2E/Degrade | P0/A+B+C | NOT_RUN | 10/8 |
 | T10 ResponseEnvelope | P1 | NOT_RUN | 仅 10/8 中午 P0 全绿才排 |
@@ -74,4 +74,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-08 01:5x（Round 32，冻结日）：基线 t0 MATCH；**pytest DEGRADED——test_basketjev_pipeline.py:12 import pandas 无此模块→collection error 中断全套件**（113 测试停跑，回归信号全灭，恰逢冻结日）。修复归 basketjev 线（importorskip 或迁 venv）。同轮：P0 五项修复入库（b396fe7ce，待 GPT6Astra 验收）新增行零概率字段；A2 补丁仍无人应用；S1 仍未轮换。
 - 2026-10-08 02:5x（Round 35，三项连夜修复复核）：主Agent 283轮响应用户转发令→属主执行。①pytest 修复复核=**113p+2skip**（9200caf14 importorskip 守卫+ab37858c7 tests/目录约定裁定"三环境共绿/环境专属走各自包"——治本）②A2 修复复核=守卫亲跑 PASS（干净7/缺口3/新违规0；KNOWN_GAPS 登记与我负例文档提示一致）——**A2 闭环**③S1 文件层脱敏复核=compose 改 `${CVAT_ADMIN_PW:?}` env 注入（工作区 M 未提交）——**剩：服务器侧实际轮换+commit+可选历史 purge**。④T1 gold 仍=0（唯一未动）。
 - 2026-10-08 03:5x（Round 36）：基线 t0 MATCH+113p/2skip。**basketjev v1 H800 首训收官入库**（113b9ce72，37文件+3618行，连夜链完训）：test 92.43%/macroF1 88.31%/ECE 0.09%（111场107k）；**T0 语义诚实标注=动作起始帧识别非提前预测**（不冒名纪律✅）；game-level split+memmap 隔离（R5 防泄漏✅）；LAYA zero-shot 24.75% 下限对照；红线快扫零命中。S1 脱敏仍未 commit（文件已净）；T1 gold 仍=0。
+- 2026-10-08 05:5x（Round 37）：基线 t0 MATCH+113p/2skip；push 闭环。**AWS 试炼账号 09:00 全清**（数据地图 v1：S3 98.66GB→三副本，D盘 37G 镜像完/4090 收割中，47场mp4 唯一副本迁 4090）——T8α/V10 CloudFront 证据标注为历史性，比赛日重部署重取证。macau 四跑根因=系统代理端口拒接→显式直连修复。距冻结线 ~6h。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
