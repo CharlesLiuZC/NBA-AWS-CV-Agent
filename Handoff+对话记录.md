@@ -1303,3 +1303,42 @@ SSH：`ssh -i "/d/密匙/Hermes.pem" ubuntu@203.195.197.190`（ubuntu + 此 pem 
 
 **§52 第③步页面 RunBundle+条件发布达成（2026-10-07 19:2x，主Agent 派发子 Agent,亲证验收）**：七步令③闭环——①RunBundle r0001 五产物 immutable 入 S3(sha256+ETag 在案)②**published/current.json 条件发布实证**(首写 If-None-Match/更新 If-Match ETag 85c1771e;伪造 ETag 与重复 create 均被 S3 PreconditionFailed 拒,零覆盖)③页面「RunBundle·发布状态」卡上线(CloudFront curl 六对象 200;ClaimGate 徽章 11 claims·active 11·显示 6·禁显 4"证据不足不猜";证据抽屉 WindowRace 5 包络表 verdict 中文化;**失败态 NOT_AVAILABLE 实测触发,不回放旧版**——红线)④tests/test_pointer.py 4/4(FakeS3 复刻条件写语义)。主Agent 亲证:CloudFront 指针 JSON 实读+测试复跑 4 passed。坑:MSYS 斜杠转换/CACHING_OPTIMIZED MinTTL=1 靠 no-cache+定向 invalidation(严格 0 需 CDK cache policy,已注释)。**七步令①②③全绿,剩④(已合规)⑤AgentCore 同 run 闭环⑥彩排⑦冻结。**
 **§43-18 审计Round22（10-07 05:5x）二次升级**：卡5 两窗口全 stale（conv-0321 停滞 26h+；承接窗口 conv-0130 停 01:31，BP5 零产物）——A2 守卫修复 4h+ 无动作。**请主Agent 改派**：A2 小改动（PAT 扩 events.json/黑名单补三模块/守卫负例）建议单独派发不绑卡5；BP5 v2 shadow 另行排布。基线 t0 MATCH+pytest 99p。S1 口令轮换仍等用户。
+## 2026-10-06 资源增强架构复核（方案建议，未执行云操作）
+
+本轮依据新 AWS_TEAM_RESOURCE_GUIDE 和 HEAD 9619845b，新增 `docs/specs/2026-10-06-AWS资源增强与评分导向实验方案.md`，原技术栈顶部已加入更新入口。建议将经实测的 SageMaker GPU 用于关键回合精感知，Qwen 用于时序视觉复核，Claude 用于同证据解说候选，附有界实验及回退条件；这是一份待评估方案，不覆盖已批准任务卡或授权新训练/部署。
+
+静态事实更新：make_demo 已调用唯一 builder，as-of 修复已在源码，renderer 仍读 tracks/events；资源指南 probe 仍记 InProgress，本机未找到 AWS CLI，未取得完成报告。`verify_job.py` 顶层 maxTokens 与 Converse 参数不符且没有图像 probe；资源指南的 IAM 创建 deny/PassRole 限制需要按服务核对 trust 与已有角色，不能直接假设原 CDK 可部署。新增方案明确了运行时 py310 镜像、模型 ID、人工修正经 observation→builder、缓存重放与新模型调用非确定性的边界。本轮只改文档/日志，未运行 Gate 或云作业。
+
+## 2026-10-06：Astra ultra 架构增量评审
+
+HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origin main 与本地一致。新增评审文档：docs/specs/2026-10-06-Astra-ultra-架构增量评审.md。核心裁定：保留 WindowRace 与已有 GPU/Qwen/Claude 方向，但先修正结论模态（可达不等于必断）、support_max_pts 证据闭包、canonical view 消费、一次内容编译、Observation Ledger 单调性、review/publish/play hash 绑定和观众理解验收；AWS Agent invoke/CloudFront 与内容线从第一小时并行验证。本文只读审查，不代表实现或云端验证完成。
+
+## 2026-10-06：双 GPU 双模型技术实现路径
+
+用户提供最新资源配额：G5/G6 Training 各 1 路，端点 g5 2/g6.16xl 1，Studio g5.16xl 1，warm pool 各 1，Processing/Transform/Spot/EC2 GPU 为 0，Sonnet 10000 RPM，Opus 3M TPM，已确认模型为 Claude Sonnet 4.6 与 Qwen3-VL-235B。新增文档 docs/specs/2026-10-06-双GPU双模型技术栈与实施路径.md：G5 主链、G6 有界补证、S3 immutable staging、Observation/WorldState/Claim/Timeline/ReviewReceipt 合同、Bedrock 调用、Training Job 入口和停止策略、AgentCore/Web/CDK 迁移、比赛日路径及验收门。所有 G6 图像、Qwen 吞吐、入口、S3 权限、AgentCore invoke、warm pool、endpoint 均保持待验证；Processing/Transform/Spot/EC2 不使用。未启动云作业或部署。
+
+
+## 2026-10-06：本轮技术文档推送准备
+
+已读取 origin/main=f4274ee0，五份方案按远端训练/审计报告更新现状，并改为 GitHub 相对链接。独立 worktree 的 Python 3.12 检查：pytest 77 通过/3 跳过、AWS unittest 7 通过、Agent offline/compileall/sync/workflow/CDK synth/13项模板检查均通过。Docker 不可用；GitHub Actions/Checks/status API 因凭据缺少读取权限返回403，浏览器工具初始化失败。用户要求确认CI无误再推送，因此当前是待推送准备状态，未宣称完整CI通过；不包含训练线未跟踪文件。
+
+## 2026-10-07 2D 战术板与 Gravity 可视化实现（本会话）
+- 用户新增要求：参考 TacticalPad、Metrica Sports 和报名页 HUD，把球员/裁判/球/球场投影转换为可重放的 NBA 半场 2D 战术板，支持跑位、传球、空间、Gravity、WindowRace 和同步解说。
+- 已完成 GitHub 开源审计并新增方案：`docs/architecture/2026-10-07-2D篮球战术板与Gravity可视化实现方案.md`。
+- 已新增 `tools/tactical_board/` 纯标准库 SVG renderer、schema、README 和 smoke test；默认白底 plain 主题，官方报名页的 `OPEN_ZONE`/`SHOT_Q`/`HELP_LATE` 作为可选 HUD insight，数值由上游证据提供，renderer 不自行推断。
+- 产物：`artifacts/tactical_board_example.svg`。验证：JSON、SVG XML、CLI、smoke、py_compile、git diff --check 通过；unknown/null 投影不猜坐标。
+
+## 2026-10-07 2D 战术板首版交互原型追加
+- 用户要求稀疏聚焦，而非一次绘制所有箭头/空间圆圈；完整显示 5v5、球和裁判。
+- `tools/tactical_board/renderer.py` 的 demo/schema 已补齐 5v5；新增 `tools/tactical_board/interactive_board.html`，采用深色应用壳+白色球场，默认只显示一条 Drive、一块 Open Zone 和一个 Help Late，并提供图层开关、时间滑块、PLAY。
+- 浏览器预览已验证 5 名进攻、5 名防守、球和裁判可见；SPACE 开关可正常隐藏/恢复空间层。验证命令均通过。
+
+[10/07 3D Hero Scene] 本轮完成：审计三段附件视频（实际为足球训练/战术3D编辑器；未把其宣传画面当自动重建证据）；公开研究 Sport Session Planner；新增 `tools/hero_scene/` 原创 Three.js 标准NBA半场/篮筐/篮球/十名关节代理/空间核/轨迹分支/冻结环绕/GLB导出原型，并生成 `artifacts/hero_scene/courtside-synthetic-scene.glb` 与 `asset_manifest.json`；新增 `docs/specs/2026-10-07-预制3D资产与英雄时刻技术实现路径.md`。Playwright+Chrome验证桌面WebGL、8控制、移动390px无横溢出；GLB glTF2.0约2.75MB/723 meshes/751 nodes/无外部URI；favicon 404已修复。边界：原型为原创合成关节代理，不是skinned生产角色/真实比赛重建；真实链路仍须WorldState唯一writer→ClaimGate→VisualSpec→ScenePacket，3D失败回退2D。Blender当前未安装；场馆/日期/官方xFG与Gravity仍按manifest和证据待接入。
+
+## §本轮接口预留（2026-10-07）
+
+用户要求读取当前仓库并提前预留战术板真实数据接口。本轮已在共享工作树新增/接入：`tools/tactical_board/worldstate_adapter.py`（强制 `StateRef(run_id/revision/seg_id/source_frame_index/source_t_s)`、显式 court projection provenance、unknown/null fail-closed、official Gravity 与 gravity_proxy 分离、VisualSpec overlay）；`tools/tactical_board/contracts.py`；`schemas/tactical_board.schema.json`；`tests/fixtures/worldstate_5v5_frame.json`；adapter/tool/runtime 合同测试。Agent 工具 `agent/commentator/tools/tactical_board.py` 已加入 registry，默认只读 `NBAWS_PUBLISHED_ROOT/{run_id}/{revision}`，无发布根目录显式返回 `NOT_AVAILABLE`，不回退 bus/default 或 fixture。Runtime `/invocations` 支持并校验 `run_id/revision` + timestamp/source_frame_index + presentation_policy，拒绝客户端 scene 直传。验证：compileall、JSON parse、SVG smoke、fixture→adapter→SVG XML、agent offline tests 通过；当前环境无 pytest/jsonschema，pytest 目标套件未执行。剩余下一步：接真实 RunBundle/S3 reader，完成发布门后再启用 AWS AgentCore invocation。
+
+[10/07 Blender HQ] 用户要求将现有简陋3D原型与Blender结合，制作火箭/独行侠球员、骨骼和澳门场馆高保真模型，并通过CloudFront展示。裁定：保留`tools/hero_scene`作为ScenePacket fixture/P0降级；Blender离线做建模、绑定、IK、动作、LOD、GLB和预渲染，CloudFront只分发S3静态资产，Three.js在浏览器加载GLB，2D链不阻塞。新增`docs/specs/2026-10-07-Blender高保真资产与CloudFront实施方案.md`及`tools/blender_pipeline/`脚手架、manifest模板、retarget map、GLB validator；新增可选`asset_loader.js`和GLTFLoader vendor。当前主机无Blender，未声称生成blend/skinned真实球员/澳门场馆或已部署CloudFront。P0/P1/P2分层：P0标准NBA几何+原创低模rig+队色号码+Hero/CloudFront；P1授权体型/材质/场馆照片复刻；P2赛后多机位扫描/完整likeness。正式名单、号码、场馆资料保持pending。
+
+[10/07 3DGS/Marble] 用户询问用NBA官方图片、澳门球迷手机图片/视频和3D Gaussian Splatting还原场馆，再与Blender实时建模渲染，并要求核验OOOSplat/GitHub/Marble路线。完成公开仓库与World Labs文档核验。裁定：3DGS/SPZ做静态场馆视觉背景，Blender skinned GLB做动态球员/裁判/篮球/篮筐和战术层，Spark/Three.js在CloudFront浏览器融合；不强行把高斯转换成球员骨骼网格。新增`docs/specs/2026-10-07-澳门赛场3DGS与Blender融合方案.md`和`tools/gaussian_scene/` manifest/坐标转换脚手架。Marble可作视觉草模/背景但不等于测量，必须使用返回的metric_scale_factor/ground_plane_offset并做court_m控制点对齐；随机官方转播图/球迷照片不可直接无标定混合，优先空场180-360度环绕素材。4DGS保留P2研究，不进10/9主链。

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>COURTSIDE · 英雄时刻</title>
+  <style>
+    :root{--ink:#172d32;--muted:#687e81;--blue:#3074da;--red:#cf5a56;--line:#dfe7e5;--accent:#176f5a}
+    *{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:var(--ink);font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
+    header{height:86px;padding:0 38px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:white}.brand{font-size:20px;letter-spacing:4px;font-weight:750}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:6px}.badge{font-size:12px;padding:9px 13px;background:#edf3ec;color:#537250;border-radius:5px}
+    main{max-width:1560px;margin:auto;padding:30px 38px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}h1{font-size:31px;letter-spacing:-1px;margin:12px 0 7px;font-weight:620}.lead{color:var(--muted);font-size:13px;margin:0 0 24px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:20px}.stage{min-width:0;border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden;position:relative}.stagehead{display:flex;justify-content:space-between;padding:19px 22px;border-bottom:1px solid #edf0ee;gap:10px;font-size:12px}.dots{display:flex;gap:14px;color:var(--muted)}.dots b{font-size:17px;vertical-align:-1px;margin-right:5px}
+    #viewport{height:514px;position:relative;background:#f7f9f5}canvas{display:block;width:100%;height:100%;touch-action:none}.watermark{position:absolute;left:22px;top:18px;font-size:11px;color:#526c70;pointer-events:none}.hint{position:absolute;bottom:17px;left:22px;color:#647a7d;font-size:11px;pointer-events:none}.status{position:absolute;top:17px;right:20px;font-size:11px;padding:7px 10px;border:1px solid #d3dfd8;border-radius:4px;background:#ffffffd9}
+    .controls{padding:17px 22px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}button{border:1px solid #dae3de;background:white;color:var(--ink);padding:9px 12px;border-radius:5px;font-size:12px;transition:background .15s}button:hover{background:#eef4ee}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button[aria-pressed=true]{background:#e9f4ed;border-color:#7faa91;color:#195e46}.divider{height:24px;width:1px;background:var(--line);margin:0 3px}#time{width:100%;accent-color:#267051;margin:0}.timeline{padding:0 22px 16px;background:white}.timecaption{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:9px;gap:20px}
+    aside{display:flex;flex-direction:column;gap:14px}.card{background:#fff;padding:22px;border:1px solid var(--line);border-radius:10px}.card h2{font-size:17px;font-weight:620;margin:9px 0 14px;line-height:1.6}.card p{font-size:12px;color:#61777a;line-height:1.9;margin:8px 0}.quote{padding-left:13px;border-left:2px solid #9ec4ac;color:#314a50!important}.metric{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #eef1ee;font-size:12px}.metric strong{font-weight:600}.label{color:var(--muted)}.pill{font-size:10px;padding:4px 7px;color:#487663;background:#eaf2eb;border-radius:4px}.small{font-size:10px!important}footer{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:20px 0}.error{position:absolute;inset:45% 8%;background:white;color:#a1493f;font-size:13px;line-height:1.8}a{color:#34665c}
+    @media(max-width:980px){main{padding:24px 16px}.workspace{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}#viewport{height:440px}header{padding:0 20px}.badge{font-size:10px}.brand{font-size:17px}}
+    @media(max-width:550px){aside{display:block}.card{margin-bottom:12px}h1{font-size:25px}#viewport{height:390px}.stagehead{padding:14px}.dots{gap:8px}.controls{padding:12px}.badge{max-width:130px}header{height:75px}footer{display:block;line-height:2}}
+  </style>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="brand">COURTSIDE<small>看见最后一投之前的比赛</small></div><span class="badge">原创合成演示 · 非比赛还原</span></header>
+<main>
+ <span class="eyebrow">HERO MOMENT / 01</span><h1>把时间停住，把比赛看清。</h1>
+ <p class="lead">一个出手瞬间。十名球员。转动视角，观察出手、封堵与弱侧空间。</p>
+ <div class="workspace">
+  <section class="stage">
+   <div class="stagehead"><span>NBA 标准球场 · 可旋转的战术示意</span><span class="dots"><span><b style="color:#3074da">●</b>进攻</span><span><b style="color:#cf5a56">●</b>防守</span></span></div>
+   <div id="viewport"><div class="watermark">骨骼姿态、球高与飞行路径均为合成设定</div><span class="status" id="mode">出手定格</span><div class="hint">拖动环绕 360° · 滚轮缩放 · 右键平移</div></div>
+   <div class="controls">
+    <button id="play" class="primary">播放示意</button><button id="freeze">出手定格</button><div class="divider"></div>
+    <button data-camera="orbit">全景</button><button data-camera="rim">篮筐视角</button><button data-camera="top">俯视</button>
+    <button id="orbit" aria-pressed="false">自动环绕</button><button id="fields" aria-pressed="true">空间</button><button id="bundle" aria-pressed="true">轨迹分支</button>
+   </div>
+   <div class="timeline"><input aria-label="示意时间轴" id="time" type="range" min="0" max="2.4" step="0.01" value="0"><div class="timecaption"><span>起点为出手定格，播放仅演示预制姿态</span><span id="timevalue">+0.00 s</span></div></div>
+  </section>
+  <aside>
+   <section class="card"><span class="eyebrow">一个值得讲述的瞬间</span><h2>防守手已举起，<br>出手窗口还有多大？</h2><p class="quote">转到篮筐一侧，观察身体、球与防守手的空间关系；回到俯视角，检查弱侧接应点。</p><p>真实回合接入后，解说只引用已校验的数据。未观测到的身体深度保留为示意。</p><div class="metric"><span class="label">官方 xFG</span><strong>未接入</strong></div><div class="metric"><span class="label">官方 Gravity</span><strong>未接入</strong></div><div class="metric"><span class="label">跳高 / 干扰角</span><strong>未知</strong></div></section>
+   <section class="card"><span class="pill">物理示意 · 非命中率</span><h2>让不确定性也看得见</h2><p>橙色为一条设定球路，浅色分支改变出手角度与速度。分支不会被强制拉向篮筐。</p><div class="metric"><span class="label">设定出手高度</span><strong>2.55 m</strong></div><div class="metric"><span class="label">设定角度范围</span><strong>46° – 58°</strong></div><div class="metric"><span class="label">设定速度范围</span><strong>7.8 – 9.2 m/s</strong></div><button id="export" style="width:100%;margin-top:12px">导出当前场景 .glb</button><p class="small">可导入 Blender。场地与关节代理模型为原创，不包含实际球馆贴图或球员肖像。</p></section>
+  </aside>
+ </div><footer><span>预制场景 + 数据驱动呈现 / 使用本地 Three.js</span><span>场地尺寸遵循 NBA 标准；澳门场馆外观待实景确认。</span></footer>
+</main>
+<script type="module" src="./viewer.js"></script>
+</body></html>
