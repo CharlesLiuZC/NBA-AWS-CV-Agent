@@ -47,10 +47,12 @@ def extract_7z(path: Path, dest: Path) -> Path:
     return cands[0]
 
 
-def process_one(raw_file: Path, out_root: Path, max_hold: int, seed: int):
+def process_one(raw_file: Path, out_root: Path, max_hold: int, seed: int,
+                shift_s: float = 0.0):
     gid_raw = raw_file.stem
     staging = out_root / "staging" / gid_raw
-    dec_dir = out_root / "decision_v1" / "decision"
+    suffix = f"_shift{int(shift_s*1000)}" if shift_s else ""
+    dec_dir = out_root / ("decision_v1" + suffix) / "decision"
     pre_dir = out_root / "decision_v1" / "pretrain"
     try:
         if raw_file.suffix == ".7z":
@@ -72,10 +74,11 @@ def process_one(raw_file: Path, out_root: Path, max_hold: int, seed: int):
         dbatch = None
         if not (dec_dir / f"game_{gid}.npz").exists():
             dbatch = build_decision_samples(g, mode="decision",
-                                            hold_per_game=max_hold, rng=rng)
+                                            hold_per_game=max_hold,
+                                            rng=rng, shift_s=shift_s)
             if dbatch is not None:
                 dbatch.save(dec_dir / f"game_{gid}.npz")
-        if not (pre_dir / f"game_{gid}.npz").exists():
+        if shift_s == 0 and not (pre_dir / f"game_{gid}.npz").exists():
             pbatch = build_decision_samples(g, mode="pretrain", rng=rng)
             if pbatch is not None:
                 pbatch.save(pre_dir / f"game_{gid}.npz")
@@ -97,12 +100,15 @@ def main():
     ap.add_argument("--max-games", type=int, default=0)
     ap.add_argument("--hold-per-game", type=int, default=200)
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--shift-s", type=float, default=0.0,
+                    help="T0 shift-back seconds (predict-ahead ablation)")
     args = ap.parse_args()
 
     raw = Path(args.raw)
     out = Path(args.out)
-    for sub in ("canonical", "staging", "decision_v1/decision",
-                "decision_v1/pretrain"):
+    suffix = f"_shift{int(args.shift_s*1000)}" if args.shift_s else ""
+    for sub in ("canonical", "staging",
+                f"decision_v1{suffix}/decision", "decision_v1/pretrain"):
         (out / sub).mkdir(parents=True, exist_ok=True)
 
     files = sorted(raw.glob("*.7z")) + sorted(raw.glob("*.json*"))
@@ -114,7 +120,7 @@ def main():
     results = []
     with cf.ProcessPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(process_one, f, out, args.hold_per_game,
-                          args.seed): f for f in files}
+                          args.seed, args.shift_s): f for f in files}
         for i, fut in enumerate(cf.as_completed(futs)):
             r = fut.result()
             results.append(r)
@@ -125,8 +131,8 @@ def main():
                       f"elapsed={time.time()-t0:.0f}s")
 
     ok_games = [r["gid"] for r in results if r["status"] == "ok"]
-    split = game_level_split(ok_games)
-    save_split(split, out / "decision_v1" / "split.json")
+    split = game_level_split(ok_games, seed=args.seed)
+    save_split(split, out / f"decision_v1{suffix}" / "split.json")
     (out / "build_report.json").write_text(json.dumps({
         "n_ok": len(ok_games),
         "n_error": len(results) - len(ok_games),

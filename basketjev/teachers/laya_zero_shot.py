@@ -80,6 +80,8 @@ def main():
     ap.add_argument("--subset", default="test", choices=["val", "test"])
     ap.add_argument("--n", type=int, default=800)
     ap.add_argument("--out", default="/root/autodl-tmp/reports/laya_zero_shot.json")
+    ap.add_argument("--model-dir", default=None,
+                    help="local checkpoint dir (fine-tuned); default = upstream typed-decisions")
     ap.add_argument("--probe", action="store_true")
     args = ap.parse_args()
 
@@ -92,8 +94,11 @@ def main():
     print(f"states={len(states)} subset={args.subset}")
 
     t0 = time.time()
-    runner = laya.load("convaiinnovations/laya", subfolder="typed-decisions",
-                       device="cuda")
+    if args.model_dir:
+        runner = laya.load(args.model_dir, device="cuda")
+    else:
+        runner = laya.load("convaiinnovations/laya", subfolder="typed-decisions",
+                           device="cuda")
     print(f"model loaded in {time.time()-t0:.1f}s")
 
     t1 = time.time()
@@ -144,7 +149,8 @@ def main():
         cal = calibration(P, y)
 
     report = {
-        "model": "convaiinnovations/laya typed-decisions (zero-shot)",
+        "model": (args.model_dir or
+                  "convaiinnovations/laya typed-decisions (zero-shot)"),
         "subset": args.subset,
         "n": int(len(y)),
         "state_template": "bds-v1",

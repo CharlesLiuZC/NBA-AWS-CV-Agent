@@ -53,6 +53,9 @@ class BasketJEVConfig:
     fut_frames: int = 10
     n_actions: int = 4
     max_players_id: int = 600   # player-id embedding table (2015-16 league)
+    # ablation switches (v2 §66): structurally disable one module at a time
+    no_visibility: bool = False   # feed all-visible (bypass attention cone)
+    no_graph: bool = False        # skip graph/set attention layers
 
     def to_dict(self):
         return asdict(self)
@@ -196,6 +199,8 @@ class BasketJEV(nn.Module):
         B, S, T, F = X.shape
         x = self.normalize_x(X)
         r = self.normalize_r(R)
+        if self.cfg.no_visibility:
+            vis = torch.ones_like(vis)
 
         if player_ids is not None:
             pid = player_ids.clamp(0, self.cfg.max_players_id)
@@ -216,8 +221,9 @@ class BasketJEV(nn.Module):
         ent = (h * w).sum(dim=2)                             # [B,S,D]
 
         r_last = r[:, :, -1, :]                              # [B,9,7]
-        for layer in self.graph:
-            ent = layer(ent, r_last, vis)
+        if not self.cfg.no_graph:
+            for layer in self.graph:
+                ent = layer(ent, r_last, vis)
 
         actor = ent[:, 0]                                    # [B,D]
         # target head consumes actor + each other entity

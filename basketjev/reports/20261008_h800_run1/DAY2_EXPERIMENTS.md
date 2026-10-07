@@ -1,0 +1,67 @@
+# BasketJEv Day-2 实验套件结果（2026-10-08，用户七项指令）
+
+> 前置：run1 首轮（见 README.md）。本轮：T0 前移消融 / 传统基线 / LAYA FT /
+> Jev-Omni / ablation / runtime 延迟 / target-domain adapter。
+> 数据修复声明：首轮数据发现 **pass 样本 actor/target 同人 bug**（旧 build 用
+> T0 帧 possessor 当 actor，而 pass 事件记录在接球帧）+ target_slot off-by-one。
+> 两 bug 已修（decision_samples.py），主口径数据已用新代码重建并重训（v3）。
+
+## ① T0 前移消融（两张图见 figures/）
+
+| 口径 | acc | macro-F1 | 传球目标 top1 |
+|---|---|---|---|
+| T0=起始帧（识别） | **0.932** | **0.891** | 1.000* |
+| 提前 0.3s（重训） | 0.886 | 0.784 | 0.969 |
+| 提前 0.5s（重训） | 0.836 | 0.718 | 0.924 |
+| 起始帧模型零样本迁移 -0.3s | 0.405 | 0.306 | — |
+| 起始帧模型零样本迁移 -0.5s | 0.399 | 0.311 | — |
+
+**结论**：(a) 起始帧模型 92%→40% 的迁移崩塌证实其依赖"动作已开始"信号；
+(b) 在前移口径重训后，**提前 0.5 秒仍保持 83.6% acc / 0.718 F1**（随机 25%）——
+真实预测能力成立且衰减平缓。
+*target=1.000 语义：起始帧时球已飞向接球人（识别）；提前 0.5s 的 92.4%
+更接近预测，但数值高于文献（~60-70%），**待 50 例人工抽检排除特征泄漏
+后方可引用为预测指标**（已列 limitation）。
+
+## ⑤ Ablation（同 split 同预算，起始帧口径 v2 版）
+
+| 变体 | acc | macro-F1 | 相对 Full |
+|---|---|---|---|
+| Full | 0.924 | 0.883 | — |
+| no-pretrain（随机初始化） | 0.919 | 0.872 | -1.1pp |
+| **no-visibility（全可见）** | 0.832 | 0.813 | **-7.0pp acc** |
+| **no-graph（去图注意力）** | 0.567 | 0.376 | **-35.7pp acc** |
+
+模块贡献排序：**图注意力（多主体关系）>> 视锥遮断 > 预训练**。
+
+## ② 传统基线（同 test split）
+
+| 模型 | acc | macro-F1 |
+|---|---|---|
+| RulePolicy（阈值规则） | 0.351 | 0.166 |
+| MLP（归一化特征） | **0.897** | **0.808** |
+| LAYA zero-shot | 0.248 | 0.116 |
+| BasketJEV Full (v3) | **0.932** | **0.891** |
+
+MLP 0.897 说明 flatten 特征信息量大（差距主要来自时序/图结构建模 +4pp 与校准）。
+
+## ③ LAYA basketball FT（P4）——未完成（诚实记录）
+两次尝试均被上游 finetune 的 choice-question 内部 schema 拒绝（第一次 gold 需 {qid: label} 字典已修；第二次 62,298 条全部 invalid_target——上游 to_internal/target_from_gold 对 criteria 型 choice 的期望结构与 README 示例不一致）。**数据导出器（laya_export.py，62k 行）与 benchmark 通道就绪**；下一步：按 laya/train.py 源码逐字段对齐 question schema（预计 <1h）。zero-shot 对照（24.75%）有效。
+
+## ⑥ 10-Agent runtime 延迟
+**p50 7.85ms / p90 7.88ms / p99 9.99ms / VRAM 0.25GB**（旋转批一次 forward 出 10 份策略；规范目标 <50ms —— 达标且余量 6 倍）。
+
+## ④ Jev-Omni（P5）状态（诚实）
+权重下载受 HF 大文件通道限制（turbo 单流 ~60KB/s，72GB 不可当日完成；
+直连 HF 被路由封锁）。**管线与选择队列脚本就绪，权重续传中，teacher pass
+待权重完成后执行**——不阻塞、不虚报。
+
+## ⑦ target-domain adapter
+`basketjev/runtime/worldstate_adapter.py`：只读 worldstate.jsonl（不旁路、
+不写 FrameState），court_xy(ft) 优先/像素降级声明，因果窗口边界含端点；
+`tests/test_worldstate_adapter.py` 2/2 绿（5v5 fixture）。
+
+## 校准（v3）
+temperature=1.093（val 拟合）：test ECE 0.68%→**0.14%**，Brier 0.0977。
+按项目话语纪律：UI 显示 probability 的前提已满足（ECE<1%），
+pass target 高值除外（待抽检）。

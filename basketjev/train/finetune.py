@@ -54,6 +54,12 @@ def main():
     ap.add_argument("--w-traj", type=float, default=0.3)
     ap.add_argument("--w-value", type=float, default=0.5)
     ap.add_argument("--overfit", action="store_true")
+    ap.add_argument("--no-visibility", action="store_true",
+                    help="ablation: feed all-visible")
+    ap.add_argument("--no-graph", action="store_true",
+                    help="ablation: skip graph attention layers")
+    ap.add_argument("--no-pretrain", action="store_true",
+                    help="ablation: random init (ignore --init)")
     args = ap.parse_args()
 
     disk_guard()
@@ -80,10 +86,15 @@ def main():
                    args.seed, {"n_train_samples": len(ds)})
     logger = RunLogger(run_dir)
 
-    model = BasketJEV(BasketJEVConfig()).to(device)
-    if args.init:
+    from basketjev.model import BasketJEVConfig
+    cfg_obj = BasketJEVConfig(no_visibility=args.no_visibility,
+                              no_graph=args.no_graph)
+    model = BasketJEV(cfg_obj).to(device)
+    if args.init and not args.no_pretrain:
         load_checkpoint(args.init, model)
         print(f"loaded init {args.init}")
+    elif args.no_pretrain:
+        print("ablation: random init (no pretrain)")
     opt = build_optimizer(model, {"optimizer": {"lr": args.lr,
                                                 "weight_decay": 0.05}})
     sched = build_scheduler(opt, {"scheduler": {"warmup_ratio": 0.05}},

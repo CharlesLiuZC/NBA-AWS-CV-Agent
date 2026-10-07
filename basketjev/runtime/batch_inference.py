@@ -74,8 +74,8 @@ def _rotate_actors(X, R, mask, vis):
             rel_vx = X_rot[b * S + s, 1:, :, 2] - X_rot[b * S + s, 0:1, :, 2]
             rel_vy = X_rot[b * S + s, 1:, :, 3] - X_rot[b * S + s, 0:1, :, 3]
             dist = torch.hypot(rel_x, rel_y)
-            same = torch.tensor([[1.0 if teams[k] == teams[s] else 0.0]
-                                 for k in perm[1:]], device=dev)
+            same = torch.tensor([1.0 if teams[k] == teams[s] else 0.0
+                                 for k in perm[1:]], device=dev)   # [9]
             hs = X_rot[b * S + s, 0, -1, 5:7]  # actor heading sin/cos at T0
             rel0 = X_rot[b * S + s, 1:, -1, :2] - X_rot[b * S + s, 0, -1, :2]
             d0 = torch.clamp(torch.norm(rel0, dim=-1, keepdim=False), min=1e-6)
@@ -121,13 +121,13 @@ class BasketJEVRuntime:
             for s in range(S):
                 if mask[b, s] <= 0:
                     continue
-                scores = {ACTION_NAMES[k]: round(float(probs[b * S + s, 0, k]), 4)
+                scores = {ACTION_NAMES[k]: round(float(probs[b * S + s, k]), 4)
                           for k in range(len(ACTION_NAMES))}
                 tgt_scores = tgt[b * S + s].tolist()
                 decs.append(PlayerDecision(
                     player_id=int(player_ids[b][s]) if player_ids is not None else s,
                     action_scores=scores,
-                    top_action=ACTION_NAMES[int(probs[b * S + s, 0].argmax())],
+                    top_action=ACTION_NAMES[int(probs[b * S + s].argmax())],
                     pass_target_slot=int(np.argmax(tgt_scores)),
                     pass_target_scores=[round(float(v), 4) for v in tgt_scores],
                     value=float(val[b * S + s]),

@@ -177,27 +177,39 @@ def _build_one(G: _GameArrays, t0: int, actor_pid: int,
 
 def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
                            hold_per_game: Optional[int] = None,
-                           rng: Optional[np.random.Generator] = None
+                           rng: Optional[np.random.Generator] = None,
+                           shift_s: float = 0.0
                            ) -> Optional[SampleBatch]:
-    """Build samples for one canonical game (DataFrame = canonical parquet)."""
+    """Build samples for one canonical game (DataFrame = canonical parquet).
+
+    shift_s > 0 moves the decision moment EARLIER by that many seconds:
+    features end at T0 = event_onset - shift_s, label stays the event —
+    this is the honest 'predict-ahead' ablation (v1.1). Actor stays the
+    event actor; the possession check is relaxed because the actor may not
+    yet control the ball at a shifted T0.
+    """
     rng = rng or np.random.default_rng(0)
     G = _prepare(g)
     events = detect_events(g) if mode == "decision" else []
+    shift_rows = int(round(shift_s * HZ))
 
     picks: List[Tuple[int, int, Dict]] = []   # (t0_pos, y_action, meta)
     for e in events:
         pos = G.pos_of_moment(e.moment_idx)
         if pos is None:
             continue
+        pos = pos - shift_rows
+        if pos < HIST_F - 1:
+            continue
         picks.append((pos, ACTION_NAMES.index(e.action),
                       {"tier": 1 if e.tier == "silver" else 2,
                        "target_id": int(e.target_id) if e.target_id is not None else None,
-                       "game_id": str(g["game_id"].iloc[0])}))
+                       "game_id": str(g["game_id"].iloc[0]),
+                       "actor_id": int(e.actor_id)}))
 
     if mode == "decision":
         ev_pos = np.array(sorted(p for p, _, _ in picks), dtype=int) \
             if picks else np.empty(0, dtype=int)
-        ev_mids = G.mids[ev_pos] if len(ev_pos) else np.empty(0)
         live = G.f.index[G.f["possessor_id"].notna()].to_numpy()
         rng.shuffle(live)
         want = hold_per_game if hold_per_game is not None else max(1, len(picks) // 3)
@@ -205,33 +217,41 @@ def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
         for pos in live:
             if added >= want:
                 break
-            # distance in rows (10Hz rows == 0.1s) to nearest event
+            # distance in rows (10Hz rows == 0.1s) to nearest event T0
             if len(ev_pos) and np.min(np.abs(ev_pos - pos)) < HOLD_MIN_GAP_S * HZ:
                 continue
             picks.append((int(pos), ACTION_NAMES.index("hold"),
                           {"tier": 2, "target_id": None,
-                           "game_id": str(g["game_id"].iloc[0])}))
+                           "game_id": str(g["game_id"].iloc[0]),
+                           "actor_id": int(G.f["possessor_id"].iloc[pos])}))
             added += 1
     else:  # pretrain sliding windows
         for pos in range(HIST_F - 1, len(G.f) - FUT_F, HZ):
             picks.append((pos, -1,
                           {"tier": 3, "target_id": None,
-                           "game_id": str(g["game_id"].iloc[0])}))
+                           "game_id": str(g["game_id"].iloc[0]),
+                           "actor_id": -1}))
 
     out_X, out_R, out_mask, out_vis = [], [], [], []
     out_ya, out_tier, out_traj, out_meta = [], [], [], []
     for pos, ya, meta in picks:
-        holder = G.f["possessor_id"].iloc[pos]
-        if np.isnan(holder):
-            continue
-        s = _build_one(G, pos, int(holder), ya, meta.get("tier", 3), meta)
+        actor = meta.get("actor_id", -1)
+        if actor is None or actor < 0:
+            holder = G.f["possessor_id"].iloc[pos]
+            if np.isnan(holder):
+                continue
+            actor = int(holder)
+        s = _build_one(G, pos, actor, ya, meta.get("tier", 3), meta)
         if s is None:
             continue
         X, R, mask, vis, y_action, tier, y_traj, m = s
         if meta.get("target_id") is not None:
             slots = m["slots"]
-            m["target_slot"] = slots.index(meta["target_id"]) \
-                if meta["target_id"] in slots else -1
+            # target_slot indexes the 9 OTHER slots (R/logits axis 0..8):
+            # slots[k] for k>=1 maps to other-slot k-1; actor(0) is never
+            # a pass target; absent target -> -1
+            m["target_slot"] = (slots.index(meta["target_id"]) - 1
+                                if meta["target_id"] in slots[1:] else -1)
         out_X.append(X); out_R.append(R); out_mask.append(mask); out_vis.append(vis)
         out_ya.append(ya); out_tier.append(tier); out_traj.append(y_traj)
         out_meta.append(m)
