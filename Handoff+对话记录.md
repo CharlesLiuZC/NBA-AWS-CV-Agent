@@ -1365,3 +1365,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-24 审计Round28（10-07 19:5x，稳态）**：基线 t0 MATCH+113p；迁移架构升 golden contract；离线解说合同修复（+76行零红线字段）。GPU 暂停令生效双姿态回收。A2/S1 悬置 20h+。
 **§43-25 审计Round29（10-07 20:5x）全面汇报主Agent**：A2A 汇报板已追加审计线全量状态（基线113p双绿/CloudFront+标注器200/T0-T8α Gate矩阵/🔴A2三请+S1/人工依赖三件/四条建议）。触发=用户令"探测进度总结汇报"。
 **§43-26 审计Round30（10-07 21:5x，稳态）**：基线 t0 MATCH+113p；REPORT_BOARD 汇报待主Agent 回应；r1c 训练启动+回收 32GB 推进。A2/S1 维持。
+**§43-27 审计Round31（10-07 23:5x）A2 降门槛交付**：悬置 28h 超 24h 门槛——产出**可直接 git apply 的完整补丁**（artifacts/audits/proposed/a2_guard_patch.patch：PAT 扩 events.json+黑名单补四模块）+三步验收负例文档（含 teacher.py 既有行为需登记 KNOWN_GAPS 提示）。任何窗口一键可修，修后审计复核回 PASS。同轮：MAST SSO 根因链闭合（客户端注册有效，等用户 `aws sso login --profile nba-sso` 点击）。

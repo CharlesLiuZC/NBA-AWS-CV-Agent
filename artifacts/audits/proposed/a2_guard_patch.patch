@@ -1,0 +1,24 @@
+--- a/world_model/no_bypass_guard.py
++++ b/world_model/no_bypass_guard.py
+@@ -16,7 +16,7 @@
+-消费者黑名单(渲染/图/策略/解说=FrameState 消费侧):直读 tracks.jsonl 即违规。
++消费者黑名单(渲染/图/策略/解说=FrameState 消费侧):直读 tracks.jsonl / events.json 即违规。
+@@ -40,3 +40,5 @@
+-# 直读原始 tracks 的识别模式(open/读取 tracks.jsonl)
+-PAT = re.compile(r"tracks\.jsonl")
++# 直读原始产物的识别模式(A2 修复 2026-10-07:events.json 与 tracks.jsonl 同为原始观测,
++# 审计 Round14 实锤 teacher.py:145/make_demo.py:115 读 events.json 不被旧正则捕获=假 PASS)
++PAT = re.compile(r"tracks\.jsonl|events\.json")
+@@ -26,6 +28,8 @@
+ CONSUMERS = [
+     "cv/render/overlay.py",
+     "world_model/graph_builder.py",
+     "world_model/player_agent.py",
+     "world_model/attention_cone.py",
+     "world_model/value.py",
+     "world_model/event_detector.py",
++    "world_model/gate6_preview.py",
++    "world_model/space_control.py",
++    "world_model/fullgame_adapter.py",
++    "world_model/teacher.py",
+ ]

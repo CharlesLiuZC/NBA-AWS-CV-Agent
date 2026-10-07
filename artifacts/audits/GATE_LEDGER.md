@@ -70,4 +70,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-07 17:5x（Round 27，稳态）：基线 t0 MATCH+113p/1skip。AWS 合并（on-demand 适配器+run provenance+CI 修复，三冲突解决）；全链迁移评估 47 份入库；主Agent 压缩前存档（126-247 轮+恢复指令）。GPU 双姿态 ~2h 收官后暂停回收。A2/S1 悬置 18h+。
 - 2026-10-07 19:5x（Round 28，稳态）：基线 t0 MATCH+113p/1skip。迁移架构升 golden contract；离线解说合同修复（agent.py +76 行纯新增，红线字段零命中）。GPU 暂停令生效（双姿态 Stopped 回收）；NBA 数据线 R12 扩展 114×200。A2/S1 悬置 20h+。
 - 2026-10-07 21:5x（Round 30，稳态）：基线 t0 MATCH+113p/1skip。REPORT_BOARD 全量汇报已送达（5ab0809e2），主Agent 尚未回应；A2/S1 维持。训练线：r1c(torch2.5.1) Training 中、回收 32GB 推进、g5 备胎按裁决停。
+- 2026-10-07 23:5x（Round 31）：基线双探针照跑。**A2 悬置 28h 超 24h 门槛→产出即用补丁**：artifacts/audits/proposed/a2_guard_patch.patch（PAT 扩 events.json+CONSUMERS 补 gate6_preview/space_control/fullgame_adapter/teacher 四模块）+ a2_guard_negative_test.md（三步验收负例，含 teacher.py 既有行为需登记 KNOWN_GAPS 的注意事项）。任何窗口 `git apply` 一键可修；修后审计复核回 PASS。MAST：SSO 根因链闭合等用户点击 login。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
