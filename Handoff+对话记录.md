@@ -1351,3 +1351,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-20 审计Round24（10-07 11:5x）**：BP5 v2 shadow 落地亲验（969dc5065 合并收口：第③步+schema v2+StateRef四态+T6 narration_plan）——**姊妹审计 A4 设计性修复确认**（state_builder.py:175 frame_id 仅 v1 兼容、177 起 state_ref=StateRef 权威）。基线 t0 MATCH+113p。A2/S1 悬置 12h+ 维持升级。
 - §45 补7(R10 逆向三目标):①winprob官方=PointsBet赞助产物已退役(页面HTML铁证+三通道403/500)→自建D派生logistic(k=1.4052,23场曲线+峰谷/Q4/互换,digest/winprobability_derived.json);②Synergy原始=Sportradar商业授权(videoevents活但空,聚合已全量);③Hawk-Eye逐场box破解=boxscoreplayertrackv3(v2死v3活)23场(digest/game_tracking_box.json);全量版zip覆盖至4057文件/26MB
 **§43-21 审计Round25（10-07 13:5x，稳态）**：基线 t0 MATCH+113p。T5 接线未启动（预期）；**T1 gold 未产**（人工 A-2 未开始=P0 链最大人工依赖，9 时点标注器与冻结件均已就绪待人来标）。A2/S1 悬置 14h+ 维持升级。
+**§43-22 审计Round26（10-07 15:5x，稳态）**：基线 t0 MATCH+113p；训练仪表盘入库（内部工具）；GPU 双姿态健康、CCTV 验证数据 S3 就绪。A2/S1 悬置 16h+ 维持。
