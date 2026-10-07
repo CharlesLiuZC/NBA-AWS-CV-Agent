@@ -58,3 +58,5 @@ CloudFront/API -> Lambda(chat) -> Bedrock AgentCore Runtime/Gateway/Memory -> Be
 ## 尚未声称的事实
 
 当前工作树只做本地合同、CDK 和静态验证，尚未部署或调用比赛账号中的这些现场启动服务。因此 `现场启动 adapter` 和 `adapter wired` 是可执行的架构边界，不是 runtime proof。提交评分前必须补充 CloudFront URL、AgentCore invoke、CloudWatch/X-Ray trace、至少一个媒体/模型/报表 job 的真实 ARN 与输出 SHA。
+
+适配器实现位于 [`aws/optional_services/service_adapter.py`](../aws/optional_services/service_adapter.py)。它覆盖 Transcribe、Polly、MediaConvert、Rekognition、Athena、SageMaker Batch、EC2、Aurora 和 MediaLive 的按 run 调用；导入时不创建资源，只有 Step Functions/Lambda 明确调用函数时才会向 AWS 发请求。
