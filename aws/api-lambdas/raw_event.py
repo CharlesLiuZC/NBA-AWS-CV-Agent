@@ -1,4 +1,5 @@
 """Normalize an S3 EventBridge notification into the render pipeline contract."""
+import base64
 import json
 import os
 import time
@@ -12,12 +13,56 @@ from observability import log_event
 
 ddb = boto3.resource("dynamodb")
 sfn = boto3.client("stepfunctions")
+s3 = boto3.client("s3")
 
 TABLE = os.environ["JOBS_TABLE"]
 SFN_ARN = os.environ["STATE_MACHINE_ARN"]
 JOB_TTL_SECONDS = int(os.environ.get("JOB_TTL_SECONDS", str(7 * 24 * 3600)))
 CODE_SHA = os.environ.get("CODE_SHA")
 CONFIG_SHA256 = os.environ.get("CONFIG_SHA256")
+
+
+def _sha256_from_value(value):
+    """把事件/HEAD 返回的 checksum 统一转成 64 位小写 hex，无法解析则返回 None。
+
+    S3/EventBridge 的 checksum-sha256 与 head_object 的 ChecksumSHA256 均为 base64；
+    兼容已是 hex 的旧格式。ETag 是 MD5（multipart 还带 -N 后缀），不得冒充 SHA256。
+    """
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        decoded = base64.b64decode(value, validate=True)
+    except ValueError:
+        decoded = b""
+    if len(decoded) == 32:
+        return decoded.hex()
+    if len(value) == 64 and all(ch in "0123456789abcdefABCDEF" for ch in value):
+        return value.lower()
+    return None
+
+
+def _server_input_digest(detail, key, ctx):
+    """服务端权威输入摘要：事件自带 checksum → S3 HEAD 的 ChecksumSHA256。
+
+    输入摘要可信化（2026-10-07 P0-3）：客户端申报的 hash 不再采信；此处拿不到
+    可验证摘要时返回 None，由调用方写 digest_pending 标记，交由下游回填。
+    HEAD 失败（权限/竞态）只降级不阻断——落单与 SFN 启动不能因摘要缺席而失败。
+    """
+    obj = detail.get("object") or {}
+    for field in ("checksum", "checksum-sha256", "input_sha256"):
+        digest = _sha256_from_value(obj.get(field))
+        if digest:
+            return digest
+    bucket = ((detail.get("bucket") or {}).get("name")) or ""
+    if not bucket:
+        return None
+    try:
+        head = s3.head_object(Bucket=bucket, Key=key)
+    except ClientError as exc:
+        log_event("raw_event", ctx=ctx, event="digest_head_failed", level="WARN",
+                  job_id=key, error=exc.response.get("Error", {}).get("Code"))
+        return None
+    return _sha256_from_value(head.get("ChecksumSHA256"))
 
 
 def _handle_one(event, ctx):
@@ -28,8 +73,8 @@ def _handle_one(event, ctx):
         return {"ignored": True, "reason": "not a canonical raw/{job_id}.mp4 object"}
 
     payload = dict(detail)
-    obj = detail.get("object") or {}
-    payload.setdefault("input_sha256", obj.get("checksum") or obj.get("input_sha256"))
+    # 服务端值为权威：事件 checksum / S3 HEAD 解析出的摘要直接写入 run 上下文。
+    payload["input_sha256"] = _server_input_digest(detail, key, ctx)
     payload.setdefault("code_sha", CODE_SHA)
     payload.setdefault("config_sha256", CONFIG_SHA256)
     run = context_from_payload(
@@ -54,6 +99,9 @@ def _handle_one(event, ctx):
         if run[field] is not None:
             assignments.append(f"{field} = if_not_exists({field}, {token})")
             values[token] = run[field]
+    # 与本次服务端判定一致：无权威摘要 → digest_pending=True（由下游回填并清标记）。
+    assignments.append("digest_pending = :dpending")
+    values[":dpending"] = run["input_sha256"] is None
     try:
         ddb.Table(TABLE).update_item(
             Key={"job_id": job_id},
@@ -88,6 +136,7 @@ def _handle_one(event, ctx):
         "config_sha256": run["config_sha256"],
         "code_sha": run["code_sha"],
         "input_sha256": run["input_sha256"],
+        "digest_pending": run["input_sha256"] is None,
         "expires_at": run["expires_at"],
         "duplicate": duplicate,
         "execution_arn": execution_arn,

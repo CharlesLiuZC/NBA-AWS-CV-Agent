@@ -159,6 +159,7 @@ let jobId = localStorage.getItem('jobId') || '';
 // ---- RunBundle 发布状态: 唯一权威 = published/current.json;任何一步失败即 NOT_AVAILABLE,不回放旧版 ----
 const VERDICT_CN = {robust_open:'稳定开放',robust_closed:'稳定关闭',indeterminate:'不确定',
                     insufficient:'证据不足',unsupported_action:'不支持动作'};
+let rbPointer = null; // 当前页面实际加载的发布指针(run_id/revision/manifest_sha256);加载失败保持 null,聊天请求显式携带不猜
 async function fetchJson(url){
   const r = await fetch(url, {cache:'no-store'});
   const text = await r.text();
@@ -172,6 +173,7 @@ function rbFail(msg){
     '<br><span style="font-size:11.5px">按发布纪律不回放历史版本，请等待下一次发布或刷新重试。</span>';
 }
 async function loadRunBundle(){
+  rbPointer = null;
   try{
     const ptr = await fetchJson('published/current.json?t=' + Date.now());
     if(!ptr.run_id || !ptr.revision || !ptr.artifact_prefix) throw new Error('发布指针字段缺失');
@@ -182,6 +184,13 @@ async function loadRunBundle(){
     if(ptr.manifest_sha256 && rel.manifest_sha256 && ptr.manifest_sha256 !== rel.manifest_sha256)
       throw new Error('manifest_sha256 与指针不一致（发布完整性校验失败）');
     const g = rel.claim_gate || {};
+    // fail-close: ClaimGate 未 PASS 时证据链未收口,window_race 包络与 claim 一律不渲染(claims/window_race 缺失由上方 Promise.all 抛错走 NOT_AVAILABLE)
+    if(g.state !== 'PASS'){
+      const failedChk = (g.checks||[]).filter(c=>!c.pass).map(c=>c.check_id||c.id||c.name).filter(Boolean).join('、');
+      throw new Error('ClaimGate 未通过(state='+(g.state||'UNKNOWN')+(failedChk?('，未过项：'+failedChk):'')+
+        ')——证据链未收口，按数据纪律不展示 window_race 包络与 claim');
+    }
+    rbPointer = {run_id:ptr.run_id, revision:ptr.revision, manifest_sha256:ptr.manifest_sha256||null};
     const chk = (g.checks||[]);
     const chkPass = chk.filter(c=>c.pass).length;
     $('rbRunId').textContent = ptr.run_id;
@@ -269,6 +278,24 @@ $('btnRefresh').onclick = async ()=>{
 $('btnSend').onclick = sendChat;
 $('chatin').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
 
+// AgentCore runtimeSessionId 官方约束 33–256 字符:每浏览器会话一个 36 字符 UUID,localStorage 持久化(刷新不变)
+function uuid4(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6]=(b[6]&0x0f)|0x40; b[8]=(b[8]&0x3f)|0x80;
+  const h = Array.from(b, x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+function chatSessionId(){
+  let sid = null;
+  try{ sid = localStorage.getItem('nbaws_session_id'); }catch(e){}
+  if(!sid){
+    sid = uuid4();
+    try{ localStorage.setItem('nbaws_session_id', sid); }catch(e){}
+  }
+  return sid;
+}
+
 async function sendChat(){
   const q = $('chatin').value.trim(); if(!q) return;
   $('chatin').value='';
@@ -277,8 +304,12 @@ async function sendChat(){
   const a = document.createElement('div'); a.className='m a'; a.innerHTML='<span class="spin"></span>思考中…'; msgs.appendChild(a);
   msgs.scrollTop = msgs.scrollHeight;
   try{
+    // run_id/revision/manifest_sha256 取页面当前加载的 RunBundle 指针;未加载到则显式 null,服务端据此校验或不猜
     const r = await api('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({prompt:q, session_id:'web-demo'})});
+      body:JSON.stringify({prompt:q, session_id:chatSessionId(),
+        run_id:(rbPointer&&rbPointer.run_id)??null,
+        revision:(rbPointer&&rbPointer.revision)??null,
+        manifest_sha256:(rbPointer&&rbPointer.manifest_sha256)??null})});
     a.textContent = r.text || r.error || '(空响应)';
   }catch(err){ a.textContent = 'Agent 暂不可达：' + err; }
   const src = document.createElement('span'); src.className='src';

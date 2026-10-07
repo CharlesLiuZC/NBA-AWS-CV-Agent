@@ -24,6 +24,7 @@ from aws_cdk import (
 )
 from constructs import Construct
 import os
+import sys
 
 LAMBDA_SRC = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "lambda_src"))
 
@@ -46,11 +47,22 @@ def resolve_image_source() -> str:
 
 
 def image_tag() -> str:
-    """ecr 模式引用的镜像 tag（NBAWS_IMAGE_TAG，默认 manual-v1；与本地推送侧保持一致）。"""
-    tag = os.environ.get("NBAWS_IMAGE_TAG", DEFAULT_IMAGE_TAG).strip()
-    if not tag or any(ch not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" for ch in tag):
+    """ecr 模式引用的镜像 tag（NBAWS_IMAGE_TAG，缺省 manual-v1 并 warn；与本地推送侧保持一致）。
+
+    2026-10-07 P0-2：部署入口（aws-deploy.yml / 本地 deploy）都要求显式传入锁定提交
+    的镜像 tag，缺省回退只留给本地调试——回退时显式 warn，避免静默部署旧镜像。
+    """
+    tag = os.environ.get("NBAWS_IMAGE_TAG", "").strip()
+    if not tag:
+        print(
+            f"[warn] NBAWS_IMAGE_TAG not set; falling back to '{DEFAULT_IMAGE_TAG}'. "
+            "Pass the locked-commit tag (short SHA) to deploy the reviewed images.",
+            file=sys.stderr,
+        )
+        tag = DEFAULT_IMAGE_TAG
+    if any(ch not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" for ch in tag):
         raise ValueError("NBAWS_IMAGE_TAG contains unsupported characters")
-    return tag or DEFAULT_IMAGE_TAG
+    return tag
 
 
 def ecr_codebuild_image(
@@ -149,7 +161,10 @@ def ecr_codebuild_image(
             "AWS_DEFAULT_REGION": codebuild.BuildEnvironmentVariable(value=stack.region),
             "AWS_ACCOUNT_ID": codebuild.BuildEnvironmentVariable(value=stack.account),
             "IMAGE_REPO_NAME": codebuild.BuildEnvironmentVariable(value=repo.repository_name),
-            "IMAGE_TAG": codebuild.BuildEnvironmentVariable(value="latest"),
+            # 与 ecr 模式同一 tag 口径：构建推送的 tag 必须等于容器引用的 tag
+            # （from_ecr_repository(repo, image_tag())），修复原先推 latest/引用
+            # manual-v1 的错位（P0-2 对齐）。
+            "IMAGE_TAG": codebuild.BuildEnvironmentVariable(value=image_tag()),
         },
     )
 

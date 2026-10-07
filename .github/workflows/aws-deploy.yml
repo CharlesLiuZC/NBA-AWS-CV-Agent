@@ -4,9 +4,21 @@ on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: Type deploy-with-image-builds to run CDK and two paid CodeBuild jobs.
+        description: Type deploy-with-image-builds to run the CDK deploy (default path consumes prebuilt ECR images).
         required: true
         type: string
+      nbaws_image_tag:
+        description: ECR image tag built and pushed from the locked commit (its short SHA, per aws/README §四 step 4). Required by the default ecr path; the deploy fails fast if the tag is missing or not present in ECR.
+        required: true
+        type: string
+      image_source:
+        description: ecr (default) consumes prebuilt+pushed images; codebuild is a manual opt-in, enable it only after the organizers lift the permissions-boundary IAM limits (主办方解除 IAM 限制后启用).
+        required: false
+        type: choice
+        default: ecr
+        options:
+          - ecr
+          - codebuild
 
 permissions:
   contents: read
@@ -14,10 +26,14 @@ permissions:
 env:
   NBAWS_AWS_ACCOUNT: '766815611718'
   NBAWS_AWS_REGION: 'us-east-1'
+  # No-op under the default ecr source; required when image_source=codebuild is opted into.
   NBAWS_ENABLE_IMAGE_BUILDS: 'true'
-  # Official CI path after the organizers lift the permissions boundary limits.
-  # Until then real deploys run locally with NBAWS_IMAGE_SOURCE=ecr (prebuilt+pushed images).
-  NBAWS_IMAGE_SOURCE: 'codebuild'
+  # 2026-10-06 verified: the contest permissionsBoundary blocks CodeBuild, so the
+  # proven deploy path is local docker build -> ECR static references. The tag is
+  # pinned per run via the nbaws_image_tag input (locked commit SHA, never latest).
+  # codebuild stays available as a manual opt-in for after the organizers lift the
+  # permissions-boundary IAM limits (主办方解除 IAM 限制后启用).
+  NBAWS_IMAGE_SOURCE: 'ecr'
 
 jobs:
   validate:
@@ -25,6 +41,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # Validation-only pin: this job has no AWS credentials, while the default ecr
+    # source needs ECR lookups; the codebuild shape synthesizes the full template
+    # offline (README §四 "钉在 codebuild 模式保持模板覆盖"). The deploy job below
+    # still honors inputs.image_source (default ecr).
+    env:
+      NBAWS_IMAGE_SOURCE: codebuild
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -37,6 +59,15 @@ jobs:
         run: |
           test "${{ vars.AWS_ACCOUNT_ID }}" = "766815611718"
           test "${{ vars.AWS_REGION }}" = "us-east-1"
+      - name: Validate image tag input
+        shell: bash
+        env:
+          NBAWS_TAG_INPUT: ${{ inputs.nbaws_image_tag }}
+        run: |
+          if [[ ! "$NBAWS_TAG_INPUT" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "nbaws_image_tag must be the locked-commit tag pushed to ECR and match [A-Za-z0-9._-]+; got '$NBAWS_TAG_INPUT'" >&2
+            exit 1
+          fi
       - name: Install and validate without AWS credentials
         run: |
           python -m pip install -r aws/cdk/requirements.txt PyYAML pydantic
@@ -54,6 +85,12 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      # Default ecr pins the exact prebuilt images (locked-commit tag from
+      # nbaws_image_tag); codebuild requires an explicit manual opt-in and
+      # NBAWS_ENABLE_IMAGE_BUILDS=true (see workflow env above).
+      NBAWS_IMAGE_SOURCE: ${{ inputs.image_source }}
+      NBAWS_IMAGE_TAG: ${{ inputs.nbaws_image_tag }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -77,6 +114,20 @@ jobs:
         shell: bash
         run: |
           test "$(aws sts get-caller-identity --query Account --output text)" = "766815611718"
+      - name: Verify locked-commit images exist in ECR (ecr path)
+        if: inputs.image_source == 'ecr'
+        shell: bash
+        env:
+          NBAWS_TAG_INPUT: ${{ inputs.nbaws_image_tag }}
+        run: |
+          for repo in nbaws-commentator nbaws-pipeline-worker; do
+            if ! aws ecr describe-images --repository-name "$repo" \
+                 --image-ids imageTag="$NBAWS_TAG_INPUT" >/dev/null; then
+              echo "image $repo:$NBAWS_TAG_INPUT not found in ECR; build+push both images from the locked commit first (aws/README §四 step 4)" >&2
+              exit 1
+            fi
+          done
+          echo "both images resolved at tag $NBAWS_TAG_INPUT"
       - name: Fresh synth and deploy from main
         run: |
           python -m pip install -r aws/cdk/requirements.txt

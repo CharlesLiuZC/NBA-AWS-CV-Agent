@@ -274,6 +274,14 @@ class BackendStack(Stack):
         )
         self.jobs_table.grant_read_write_data(self.raw_upload_handler)
         self.state_machine.grant_start_execution(self.raw_upload_handler)
+        # 输入摘要可信化（P0-3）：事件无 checksum 时 raw_event 对 /raw/* 做 head_object
+        # 读 ChecksumSHA256（只读，不做 GetObject 下载）；失败即降级 digest_pending。
+        self.raw_upload_handler.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=["s3:HeadObject"],
+                resources=["arn:aws:s3:::*/raw/*"],
+            )
+        )
 
         # Optional retry boundary.  EventBridge selects this queue only when
         # ``NBAWS_ENABLE_SQS_BUFFER=true``; the consumer is still the existing

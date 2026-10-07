@@ -2,9 +2,15 @@
 
 职责（cloud-demo 模式）：
   1. SSM 解析站点桶 → 下载 /raw/{job}.mp4
-  2. 读取 bus/default/events.json（若我们本地产线已上传：真实事件字幕烧录；
-     若无 → 只烧"云端管线演示"横幅与时间码，绝不编造事件）
-  3. ffmpeg 渲染 → 上传 /staging/{job}/output.mp4 + events.json
+  2. 事件源（P0-4 修复）：
+     - 任务输入带 run_id（RUN_ID 环境变量显式注入）→ 读 run 作用域 RunBundle 事件产物，
+       布局遵循 publish/assemble.py：s3://{bucket}/{RUNS_ROOT}/{run_id}/{revision}/events.json
+       （revision 未指定时列出该 run 已发布 revision，取字典序最大者）。找不到即显式失败退出
+       （非零码 + send_task_failure），绝不静默回落全局——一次成功渲染必须证明"该输入被分析"。
+     - 任务输入无 run_id → 兼容旧全局路径 bus/default/events.json，日志标注 legacy-global。
+     真实事件才烧录字幕；无事件只烧"云端管线演示"横幅与时间码，绝不编造事件。
+  3. ffmpeg 渲染（CPU-only：drawtext/ffmpeg，无任何 CV/模型推理——五处强制修改令）→
+     上传 /staging/{job}/output.mp4 + events.json
   4. send_task_success(TASK_TOKEN)（无 token 时本地调试直通）
 
 full 模式（P2 集成）：本地 4070 全链（FTv4 → 事件 → overlay-DSL → narrate）产物
@@ -24,7 +30,9 @@ ssm = boto3.client("ssm")
 sfn = boto3.client("stepfunctions")
 
 JOB_ID = os.environ.get("JOB_ID", "local-debug")
-RUN_ID = os.environ.get("RUN_ID", JOB_ID)
+RUN_ID_EXPLICIT = bool(os.environ.get("RUN_ID"))  # 任务输入是否显式携带 run_id（区分 run 作用域 / legacy）
+RUN_ID = os.environ.get("RUN_ID") or JOB_ID
+REVISION = os.environ.get("REVISION") or None
 INPUT_KEY = os.environ.get("INPUT_KEY", "")
 TASK_TOKEN = os.environ.get("TASK_TOKEN", "")
 MODE = os.environ.get("PIPELINE_MODE", "cloud-demo")
@@ -33,11 +41,68 @@ CONFIG_SHA256 = os.environ.get("CONFIG_SHA256") or None
 CODE_SHA = os.environ.get("CODE_SHA") or None
 INPUT_SHA256 = os.environ.get("INPUT_SHA256") or None
 
+# RunBundle 布局根（publish/assemble.py DEFAULT_PREFIX=awsbatch/runs/<run_id>/<revision>）
+RUNS_ROOT = os.environ.get("RUNS_ROOT", "awsbatch/runs")
+LEGACY_EVENTS_KEY = "bus/default/events.json"
+
 
 def log(msg):
     print(json.dumps({"service": "nbaws-worker", "stage": "render", "event": "log",
                       "job_id": JOB_ID, "run_id": RUN_ID, "message": msg},
                      ensure_ascii=False), flush=True)
+
+
+def events_from_doc(raw):
+    """事件产物形状归一：list 或 {"events": [...]} 两种都接受。"""
+    doc = json.loads(raw)
+    if isinstance(doc, dict):
+        return list(doc.get("events") or [])
+    return list(doc or [])
+
+
+def _is_events_artifact(key):
+    """宽松识别该前缀下的事件产物（events.json / events_v2.json / 子目录 events-*.json 等）。"""
+    name = key.rsplit("/", 1)[-1]
+    return name.endswith(".json") and "events" in name
+
+
+def resolve_run_events_key(bucket, run_id, revision):
+    """解析 run 作用域事件产物 key（publish/assemble.py RunBundle 布局）。
+
+    候选前缀：显式 revision 用 {root}/{run_id}/{revision}；未指定则 ListBucket 该 run
+    已发布 revision 取字典序最大（r0001 风格单调递增）。每个前缀下先试 events.json，
+    再接受该前缀下文件名含 events 的其他 .json 产物（防命名差异）。全部落空抛
+    FileNotFoundError——由调用方显式失败退出，绝不静默回落全局 bus。
+    """
+    roots = list(dict.fromkeys((RUNS_ROOT.rstrip("/"), "runs")))
+    tried = []
+    for root in roots:
+        base = f"{root}/{run_id}"
+        if revision:
+            prefixes = [f"{base}/{revision}"]
+        else:
+            resp = s3.list_objects_v2(Bucket=bucket, Prefix=f"{base}/", Delimiter="/")
+            found = sorted(p["Prefix"].rstrip("/") for p in resp.get("CommonPrefixes", []))
+            if not found:
+                continue
+            prefixes = [found[-1]]
+        for prefix in prefixes:
+            candidates = [f"{prefix}/events.json"]
+            listing = s3.list_objects_v2(Bucket=bucket, Prefix=f"{prefix}/")
+            candidates += [o["Key"] for o in listing.get("Contents", [])
+                           if _is_events_artifact(o["Key"]) and o["Key"] not in candidates]
+            for key in candidates:
+                tried.append(key)
+                try:
+                    return key, s3.get_object(Bucket=bucket, Key=key)["Body"].read()
+                except s3.exceptions.NoSuchKey:
+                    continue
+    raise FileNotFoundError(
+        f"run-scoped events.json not found for run_id={run_id} revision={revision or 'auto'} "
+        f"(tried {len(tried)} candidate keys: {tried}). 任务输入携带 run_id，按纪律拒绝静默回落全局 "
+        f"{LEGACY_EVENTS_KEY}——一次成功渲染必须证明\"该输入被分析\"。"
+        f"请先用 publish/assemble.py 把该 run 产物发布到 {RUNS_ROOT}/{run_id}/<revision>/。"
+    )
 
 
 def main():
@@ -51,12 +116,25 @@ def main():
 
     # 事件字幕（真实事件才烧录；缺失绝不编造）
     events = []
-    try:
-        events = json.loads(
-            s3.get_object(Bucket=bucket, Key="bus/default/events.json")["Body"].read()
-        )
-    except s3.exceptions.NoSuchKey:
-        log("no events.json — demo banner only")
+    events_source = None
+    if RUN_ID_EXPLICIT:
+        try:
+            events_key, events_raw = resolve_run_events_key(bucket, RUN_ID, REVISION)
+        except FileNotFoundError as exc:
+            log(f"RUN_SCOPED_EVENTS_MISSING: {exc}")
+            raise
+        events = events_from_doc(events_raw)
+        events_source = events_key
+        log(f"run-scoped events loaded: s3://{bucket}/{events_key} ({len(events)} events)")
+    else:
+        log(f"no RUN_ID in task input — legacy-global event source ({LEGACY_EVENTS_KEY})")
+        try:
+            events = events_from_doc(
+                s3.get_object(Bucket=bucket, Key=LEGACY_EVENTS_KEY)["Body"].read()
+            )
+            events_source = LEGACY_EVENTS_KEY
+        except s3.exceptions.NoSuchKey:
+            log("no events.json — demo banner only")
 
     filters = [
         f"drawtext=text='Broadcast Code 12 · cloud pipeline ({MODE})':"
@@ -86,13 +164,15 @@ def main():
     s3.upload_file(out, bucket, f"staging/{JOB_ID}/output.mp4",
                    ExtraArgs={"ContentType": "video/mp4"})
     s3.put_object(Bucket=bucket, Key=f"staging/{JOB_ID}/events.json",
-                  Body=json.dumps({"events": events, "mode": MODE}, ensure_ascii=False),
+                  Body=json.dumps({"events": events, "mode": MODE, "events_source": events_source},
+                                  ensure_ascii=False),
                   ContentType="application/json")
     manifest = {
         "schema": "run_manifest/v1",
         "run_id": RUN_ID,
         "job_id": JOB_ID,
         "input_key": INPUT_KEY or f"raw/{JOB_ID}.mp4",
+        "events_source": events_source,
         "input_sha256": INPUT_SHA256,
         "config_sha256": CONFIG_SHA256,
         "code_sha": CODE_SHA,

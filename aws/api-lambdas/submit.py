@@ -9,7 +9,7 @@ import uuid
 import boto3
 from botocore.exceptions import ClientError
 
-from contracts import context_from_payload, validate_input_key
+from contracts import context_from_payload, validate_input_key, validate_sha256
 from observability import log_event
 
 ddb = boto3.resource("dynamodb")
@@ -49,10 +49,14 @@ def handler(event, ctx):
     job_id = body.get("job_id") or f"job-{int(time.time())}-{uuid.uuid4().hex[:6]}"
     try:
         input_key = validate_input_key(job_id, body.get("input_key"))
+        # 输入摘要可信化（2026-10-07 P0-3）：客户端 input_hash 只作“预期值”留痕比对，
+        # input_sha256 一律以服务端（S3 事件 checksum / head_object）写入为权威。
+        expected_input_sha256 = validate_sha256(body.get("input_hash"), "input_hash")
         payload = dict(body)
+        payload.pop("input_hash", None)
+        payload.pop("input_sha256", None)
         payload.setdefault("code_sha", CODE_SHA)
         payload.setdefault("config_sha256", CONFIG_SHA256)
-        payload.setdefault("input_sha256", body.get("input_hash"))
         run = context_from_payload(
             payload, job_id=job_id, expires_at=int(time.time()) + JOB_TTL_SECONDS
         )
@@ -71,6 +75,7 @@ def handler(event, ctx):
         return _resp(200, {"job_id": job_id, "input_key": input_key,
                            "run_id": run["run_id"], "config_sha256": run["config_sha256"],
                            "code_sha": run["code_sha"], "input_sha256": run["input_sha256"],
+                           "expected_input_sha256": expected_input_sha256,
                            "upload_url": url})
 
     values = {
@@ -92,6 +97,10 @@ def handler(event, ctx):
         if run[field] is not None:
             assignments.append(f"{field} = if_not_exists({field}, {token})")
             values[token] = run[field]
+    if expected_input_sha256 is not None:
+        # 预期值单独落列：供服务端摘要回填后比对，绝不充当权威 input_sha256。
+        assignments.append("expected_input_sha256 = if_not_exists(expected_input_sha256, :expected)")
+        values[":expected"] = expected_input_sha256
     try:
         ddb.Table(TABLE).update_item(
             Key={"job_id": job_id},
@@ -130,6 +139,7 @@ def handler(event, ctx):
         "config_sha256": run["config_sha256"],
         "code_sha": run["code_sha"],
         "input_sha256": run["input_sha256"],
+        "expected_input_sha256": expected_input_sha256,
         "expires_at": run["expires_at"],
         "status": "ALREADY_STARTED" if duplicate else "QUEUED",
         "execution_arn": execution_arn,
