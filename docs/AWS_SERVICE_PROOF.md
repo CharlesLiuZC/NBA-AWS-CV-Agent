@@ -1,4 +1,14 @@
-# AWS 服务迁移与评分证据矩阵
+# AWS 服务迁移与评分证据矩阵（黄金证据文件）
+
+> **状态：GOLDEN / CANONICAL（2026-10-08 用户裁定）**
+>
+> 本矩阵是 AWS 服务“声明、接入、真实运行证据”的唯一对照表。`core wired`、
+> `adapter wired`、`现场启动 adapter` 和 `runtime proof` 不可互相冒充；本地
+> synth、静态代码或文档存在只能证明设计/接线，不能证明账号内真实调用。每次
+> 现场运行都必须回写 `run_id`、资源/job ARN、输出 SHA 和日志链接，并遵守
+> `RunManifest → staging → ClaimGate → immutable RunBundle → S3 current pointer`
+> 的发布顺序。统一入口见 [`service_adapter.py`](../aws/optional_services/service_adapter.py)，
+> 目标和优先级见 [`AWS_FULL_MIGRATION_PLAN.md`](AWS_FULL_MIGRATION_PLAN.md)。
 
 本文把“代码声明了资源”“业务链路会调用资源”和“账号里已经跑过”分开记录。只有最后一项才是 Cloud Scoring Arena 的 runtime proof；本地 `cdk synth` 不能替代云端调用证据。
 
@@ -12,6 +22,8 @@ CloudFront/S3
   -> S3 immutable RunBundle/media -> CloudFront
 S3 ObjectCreated -> EventBridge -> Lambda(raw_event)
 CloudFront/API -> Lambda(chat) -> Bedrock AgentCore Runtime/Gateway/Memory -> Bedrock
+RunManifest sidecars -> Transcribe/Polly/Rekognition/Textract/MediaConvert/SNS
+Competition-day workers -> SageMaker Endpoint/EC2/EKS/Aurora/MediaLive (on demand)
 ```
 
 每次运行都携带 `run_id`、`config_sha256`、`code_sha`、`input_sha256` 和 `expires_at`。S3 的 `published/current.json` 是发布权威指针；DynamoDB 只镜像任务状态、TTL 和查询索引。YOLO、RF-DETR、OpenCV、FFmpeg 等模型或程序保留在容器中，由 ECR/S3 运输并由 Step Functions 编排。
@@ -43,8 +55,23 @@ CloudFront/API -> Lambda(chat) -> Bedrock AgentCore Runtime/Gateway/Memory -> Be
 | Transcribe | 现场视频/解说 ASR | **现场启动 adapter** | S3 输入 -> transcript JSON -> RunBundle | transcription job ARN | 缺字幕时启用 |
 | Polly | CommentaryPlan -> 中文音频 | **现场启动 adapter** | S3 输出 -> media/voice | synthesis task ARN、音频 SHA | 失败回退字幕 |
 | Rekognition | 视觉回退/质量抽检 | **现场启动 adapter** | 只作为 CV 旁路证据，不覆盖 WorldState | job ARN、结果 SHA | 无法识别篮球专用标签时保持 unknown |
+| Textract | 记分牌/号码 OCR 旁路 | **adapter wired** | S3 帧 -> `detect_textract_text` -> staging evidence | block 摘要、结果 SHA、run_id | ClaimGate 决定是否显示 |
+| SNS | 训练/分析完成通知 | **adapter wired** | `publish_sns_notification` 发送 run-scoped 消息 | MessageId、topic ARN、日志 | 通知失败不阻塞主链 |
 | MediaConvert | S3 视频转码 | **adapter wired** | 现场提交 job，输出回 staging | job ARN、媒体 SHA | 不需要常驻频道 |
+| SageMaker Runtime Endpoint | 比赛日自研模型实时推理 | **adapter wired** | ECR 模型端点 + `invoke_sagemaker_endpoint` | endpoint name、Invocation response SHA | 端点只承载自研模型 |
+| EKS | 多模型/长期服务编排 | **现场启动 adapter** | 现场扩缩 node group 后运行 Job | update id、pod/job logs | 完成后缩容；不承载主链状态 |
 | MediaLive + MediaPackage | 直播输入/实时打包 | **现场启动 adapter** | EventBridge/SFN start/stop channel | channel/input/endpoint | 只有直播赛场启用 |
+
+## GLM 建议的采纳裁定
+
+- **采纳并已进入适配边界：** Rekognition、Polly、MediaConvert、Transcribe；本轮
+  追加 Textract、SNS、SageMaker Runtime Endpoint 和 EKS node group 的统一入口。
+- **已有主链能力：** SQS/DLQ、Secrets Manager、CloudWatch/X-Ray、SageMaker
+  Training/Batch，继续按当前 RunManifest 和七步顺序使用。
+- **暂不新增 OpenSearch Serverless：** 现有知识检索路线是 Bedrock Knowledge
+  Bases + S3 Vectors，避免重复索引和常驻控制面；只有出现明确检索瓶颈才重新评估。
+- **不把服务数量当作完成度：** 只有现场拿到 ARN/MessageId/JobId、CloudWatch
+  日志、输出 SHA 和同一 `run_id` 的 RunBundle，才把矩阵状态推进到 runtime proof。
 
 ## 现场迁移顺序
 

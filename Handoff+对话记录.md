@@ -1355,3 +1355,10 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 
 **§53 主Agent对话压缩前存档（2026-10-08 02:0x,conv-20261007-0100-主Agent-L2-30min轮）**：本对话从第126轮(架构令强化)到第247轮(GitHub同步完成)。核心交付:七步令①②③全绿(StateRef/ClaimGate接链/页面RunBundle+pointer 条件发布)/**omni v7 AWS训练完成**(-43.5%守v5+en8000)/**YOLO vs RF-DETR PK**=RF-DETR全面胜出(0.842>0.788>0.625)/AWS训练手册70作业+12坑/AWS全链迁移方案18→28服务/GPU仪表盘9面板/GPT6Astra两份+架构图四张入库(第⑧⑨必读+architecture_diagrams/)/NBA官方数据R1-R11/RF六集真推(纠正虚报)/mp4 47个直传校验PASS/D盘三批删除(+55.6GB)/CI八连红诊断(根因=artifacts gitignore)/GitHub双次merge(远端745587bf+4e1cef29f)。终态:pose-n-r2(g5)+pose-s-r2(g6)双路训练中(40ep,5h上限);**明早9:00 AWS清空→今晚回收全部产物**(模型/训练集/tracks→本地+Hermes 85G数据盘)。对话日志60行在conversations/conv-20261007-0100-主Agent-L2-30min轮/。
 **§43-23 审计Round27（10-07 17:5x，稳态）**：基线 t0 MATCH+113p；AWS 合并（on-demand 适配器/run provenance/CI 修复）；主Agent 压缩前存档。GPU 双姿态 ~2h 收官。A2/S1 悬置 18h+。
+## 2026-10-08 AWS 架构升级黄金文件（主 Agent）
+
+用户裁定：AWS-first 三份文件升级为所有 Agent/对话/collaboration 的黄金入口：
+`docs/AWS_FULL_MIGRATION_PLAN.md`、`docs/AWS_SERVICE_PROOF.md`、`aws/optional_services/service_adapter.py`。
+已同步写入 `AGENTS.md` 顶部和 `CONTEXT.md`，要求先读、区分设计/adapter/runtime proof、保持 RunManifest → staging → ClaimGate → immutable RunBundle → S3 current pointer 顺序。
+
+本轮采纳 GLM 建议：Rekognition、Polly、MediaConvert、Transcribe；追加 Textract、SNS、SageMaker Runtime Endpoint、EKS node group 适配器及离线合同测试。SQS/DLQ、Secrets Manager、CloudWatch/X-Ray 已有主链。OpenSearch Serverless 暂缓，沿用 Bedrock Knowledge Bases + S3 Vectors。当前修改尚未提交/推送，下一步先跑完整验证再推送并读取 Actions。

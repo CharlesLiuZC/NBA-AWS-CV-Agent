@@ -1,4 +1,13 @@
-# AWS 全链迁移架构评估报告
+# AWS 全链迁移架构评估报告（黄金架构文件）
+
+> **状态：GOLDEN / CANONICAL（2026-10-08 用户裁定）**
+>
+> 本文件定义 AWS-first 的目标架构、迁移优先级和非 AWS 模型的容器化边界。
+> 它是设计合同，不等同于部署或真实调用证明；服务是否已接入、是否已在账号
+> 中运行，以 [`AWS_SERVICE_PROOF.md`](AWS_SERVICE_PROOF.md) 为准，统一调用边界
+> 以 [`service_adapter.py`](../aws/optional_services/service_adapter.py) 为准。
+> 任何目标态服务都必须先以 `RunManifest` 为输入、写入 staging/RunBundle，
+> 不能绕过 ClaimGate 或直接改写 `published/current.json`。
 
 > 日期:2026-10-07 23:3x | 主Agent | 基于 47 份 AWS 服务详情附件 + 仓库现状
 > 目标:**最大化 AWS 服务覆盖率**(用户令:不考虑成本,能走 AWS 的全走 AWS)
@@ -8,7 +17,7 @@
 
 ## 一、现状盘点
 
-### 1.1 已在用的 AWS 服务(18 个,全部有真实资源)
+### 1.1 基线 AWS 服务（已声明/已接入；真实 runtime proof 以证据矩阵为准）
 
 | # | 服务 | 用途 | 状态 |
 |---|---|---|---|
@@ -26,12 +35,12 @@
 | 12 | **AgentCore Runtime** | 解说员 Agent | ⚠️ 部署在,真实 invoke 待第⑤步 |
 | 13 | **AgentCore Gateway** | MCP 工具 | ⚠️ 部署在,工具待接真实 run |
 | 14 | **AgentCore Memory** | 偏好记忆 | ⚠️ 部署在,adapter 待接 |
-| 15 | **Polly** | TTS | ⚠️ 设计就绪,未真实调用 |
+| 15 | **Polly** | TTS | ⚠️ adapter wired,未真实调用 |
 | 16 | **CloudWatch** | 日志+trace | ✅ 全链日志 |
 | 17 | **ECR** | 镜像仓(2 个) | ✅ 已推镜像 |
 | 18 | **CodeBuild** | 镜像构建 | ⚠️ 绕行后保留(主线本地构建) |
 
-### 1.2 附件覆盖但未用的 AWS 服务(20 个)
+### 1.2 候选与按需 AWS 服务（部分已有 adapter，仍需 runtime proof）
 
 | # | 服务 | 对比赛的价值 | 迁移难度 | 推荐优先级 |
 |---|---|---|---|---|
@@ -40,9 +49,9 @@
 | 21 | **MediaConvert** | 视频转码/字幕烧录/成片 | 中(需 IAM+队列) | **P0** — 成片标准化 |
 | 22 | **Textract** | 记分牌 OCR/球员号码 | 低(Lambda 直调) | **P1** — 数据准确性加分 |
 | 23 | **SQS** | 失败隔离+重试队列 | 低(CDK 声明) | **P1** — 架构加分 |
-| 24 | **SNS** | 训练完成通知(邮件/短信) | 低 | **P1** — 替代 Hermes 微信 |
+| 24 | **SNS** | 训练完成通知(邮件/短信) | 低 | **P0** — 替代 Hermes 微信 |
 | 25 | **Kinesis** | 实时帧流(如果做准实时) | 高 | **P2** — 不建议赛前引入 |
-| 26 | **OpenSearch** | 知识库全文检索 | 中 | **P1** — RAG 后端 |
+| 26 | **Bedrock KB + S3 Vectors** | 知识库检索 | 中 | **P1** — 现有 RAG 后端；OpenSearch 暂缓 |
 | 27 | **EFS** | GPU 作业间共享存储 | 低 | **P2** — S3 已够用 |
 | 28 | **KMS** | 数据加密 | 低 | **P2** — 合规加分 |
 | 29 | **Secrets Manager** | 密钥管理 | 低 | **P1** — 安全加分 |
@@ -73,7 +82,7 @@
 │  AgentCore Gateway (MCP 工具→ Lambda 工具目标)                   │
 │  AgentCore Memory (偏好+会话摘要)                                │
 │  Bedrock: Claude Sonnet 4.6 (推理/解说) + Qwen3-VL (视觉标注)    │
-│  Bedrock Knowledge Base / OpenSearch (知识库检索)                │
+│  Bedrock Knowledge Base / S3 Vectors (知识库检索)                │
 └───────────────────────┬──────────────────────────────────────────┘
                         │
 ┌─────────────────── 编排层 (Step Functions) ──────────────────────┐
@@ -128,7 +137,7 @@
 | **TTS 配音** | 设计中(未调用) | **Polly SynthesizeSpeech** | Lambda→Polly→S3 音频 | 1h | 机器评分+有声解说 |
 | **训练通知** | Hermes 微信 | **SNS Publish** | SNS Topic→邮件订阅 | 0.5h | 机器评分+运维 |
 | **失败重试** | 无 | **SQS + DLQ** | EventBridge→SQS→Lambda | 1h | 架构加分 |
-| **知识库检索** | 本地向量+LightRAG | **OpenSearch Domain** 或 **Bedrock KB** | CDK 声明→数据导入→查询 | 4h | RAG 增强 |
+| **知识库检索** | 本地向量+LightRAG | **Bedrock KB + S3 Vectors** | S3 文档→KB ingestion→检索 | 4h | 与现有 RAG 兼容；OpenSearch 暂缓 |
 | **密钥管理** | env 文件 | **Secrets Manager** | CDK 声明→Lambda 引用 | 1h | 安全加分 |
 | **模型推理(比赛日)** | SageMaker Training Job | **SageMaker Endpoint** | CDK 声明→部署权重 | 2h | 实时推理 |
 
@@ -150,9 +159,9 @@
 
 | 服务数 | 机器评分预期 | 关键新增 |
 |---|---|---|
-| 当前 18 个 | 35 分中约 25-28 | — |
-| +5 个(P0: Rekognition/Transcribe/MediaConvert/Polly/SNS) | **约 30-32** | 每个都有真实 I/O |
-| +5 个(P1: Textract/SQS/OpenSearch/SecretsMgr/Endpoint) | **约 33-35** | 接近满分 |
+| 基线约 18 类（声明/接入） | 35 分中约 25-28（仅为估算） | — |
+| +5 个(P0: Rekognition/Transcribe/MediaConvert/Polly/SNS) | **约 30-32** | 适配器已接线，仍需现场真实 I/O |
+| +5 个(P1: Textract/SQS/Bedrock KB/SecretsMgr/Endpoint) | **约 33-35** | 接近满分；不保证评分 |
 | +5 个(P2: 可选) | **35(满分)** | 边际递减 |
 
 ---
@@ -171,9 +180,10 @@
 | **P1** | SQS 失败队列 | +1 | 1h |
 | **P1** | Secrets Manager | +1 | 1h |
 | **P1** | SageMaker Endpoint | +1 | 2h |
-| **P1** | OpenSearch/Bedrock KB | +1 | 4h |
+| **P1** | Bedrock KB + S3 Vectors | +1 | 4h |
 
-**总计**:新增 10 个服务(18→28),新增工时约 16h(可并行分配)。
+**总计**:新增 10 个高价值接入点（目标约 28 类），新增工时约 16h（可并行分配）。
+服务数量只作为评估线索，最终评分必须以 Cloud Scoring Arena 的 runtime proof 为准。
 
 ---
 
@@ -188,7 +198,7 @@
 
 ## 六、结论
 
-**当前 18 个 AWS 服务已覆盖主链核心**,通过新增 10 个高价值服务(Rekognition/Transcribe/MediaConvert/Polly/SNS/Textract/SQS/SecretsMgr/Endpoint/OpenSearch),可达 **28 个 AWS 服务**——机器评分 35 分接近满分。
+**基线约 18 类 AWS 能力已覆盖主链核心**。本轮采纳 Rekognition、Transcribe、MediaConvert、Polly、SNS、Textract、SQS、Secrets Manager、SageMaker Endpoint 以及 Bedrock KB/S3 Vectors 的增量接入目标，目标约 28 类；OpenSearch 暂缓，避免与现有 S3 Vectors 重复。机器评分仍须用真实 ARN、日志、输出 SHA 和 run_id 证据验证，不能从服务数量推导满分。
 
 所有新增服务都有明确的对比赛价值(镜头分类/记分牌 OCR/成片标准化/有声解说/训练通知),不是为加而加。自研模型(YOLO/RF-DETR/omni)已通过容器化在 AWS 基础设施上运行,符合"能走 AWS 的走 AWS,不能走的容器化封装"的原则。
 

@@ -1,5 +1,21 @@
 # NBA×AWS 黑客松 · 全局指令（所有 Agent 必读）
 
+> ## AWS 架构升级黄金文件（用户裁定，2026-10-08）
+>
+> AWS-first 迁移的唯一架构入口是以下三份黄金文件。所有 Agent、对话、
+> collaboration 子任务和自动化在开始任何 AWS 设计、代码修改、部署或评分
+> 分析前，必须先阅读并以它们为当前合同：
+>
+> 1. `docs/AWS_FULL_MIGRATION_PLAN.md`：目标架构、迁移顺序和 AWS/非 AWS 边界；
+> 2. `docs/AWS_SERVICE_PROOF.md`：服务状态、运行时证据和现场验收方式；
+> 3. `aws/optional_services/service_adapter.py`：统一 `RunManifest` 适配器接口。
+>
+> 三者的优先级高于旧的 AWS 服务清单或讨论草稿；与冠军架构令、七步实施顺序
+> 冲突时，保留 StateRef/ClaimGate/RunBundle/S3 current pointer/AgentCore 不阻塞
+> 基线等硬约束，并向主 Agent 报告冲突。文档中的目标态、adapter wired、真实
+> runtime proof 必须严格区分，不能把 CDK synth 当作云端调用证据。新增或修改
+> AWS 服务时，必须同步更新迁移方案、证据矩阵和适配器（或明确写出未接入原因）。
+
 > 🏆🏆 **冠军产品架构令(2026-10-06 02:4x 颁布/02:5x 强化,当前最高优先级,全体 Agent/会话/自动化开局第一必读)**:
 > 主文件 `docs/specs/2026-10-06-冠军产品架构与决赛方案.md` —— **「还来得及吗?」证据导演(Evidence Director)方案**:冠军产品架构 + 决赛执行总纲。
 > 配套必读(方案 §4/§17 的事实底座): ② `docs/specs/2026-10-06-仓库架构现状审计.md`(存在/接入/Gate 三层现状+主链旁路证据) ③ `docs/specs/2026-10-06-赛事事实与官方指标核验.md`(赛事约束/AWS 硬要求/官方指标边界/未验证清单) ④ `docs/specs/2026-10-06-可实现技术栈与架构方案.md` ⑥ `docs/specs/2026-10-07-篮球世界模型与Gravity战术Agent技术架构.md`(PROPOSED P1 蓝图——空间场数学/留一法归因/YOLO26 A/B;P0 部分与七步令重合照走)(工程实现版,05:3x 入库 SHA16=3569b46e——AWS 四平面/六栈目标态/InputManifest-WorldState-Claim-RunBundle 数据合同/StepFunctions 状态机/AgentCore 只读工具签名/比赛日 runbook/No-bypass+Replay-hash 回归;主Agent 已裁定五点,见 Handoff §43) ⑤ **`docs/specs/2026-10-06-P0复核与赛事服务架构升级方案.md`(GPT6Astra 输出,10-07 用户令锚定高优先级,SHA16=15349403——四环节 Baseline/Enhanced/WindowRace/Inspector 分层+四部署单元拓扑+FactBundle 最小合同+Run 生命周期/幂等+发布原子性+P0-Page~P1-Search 验收门)** ⑦ **`docs/specs/2026-10-07-A组AgentCore简洁Harness与RAG架构评审.md`(10-07 用户令入库,A 组 Agent 实施蓝图=七步令⑤ AgentCore 闭环的落地路径——证据优先最小内核/工具 schema 单一源/三记忆分离/Retrieval Broker 双通道/五段上下文包/固定降级策略;其 11 项现状风险诊断全部成立,生产模型唯一化=Bedrock Sonnet)**。

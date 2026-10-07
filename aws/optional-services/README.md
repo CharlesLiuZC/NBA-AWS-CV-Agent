@@ -1,5 +1,9 @@
 # 现场 AWS 服务适配层
 
+> **黄金实现入口：** `aws/optional_services/service_adapter.py`。
+> 本目录文档与 `docs/AWS_FULL_MIGRATION_PLAN.md`、`docs/AWS_SERVICE_PROOF.md`
+> 同步维护；任何服务只有在返回资源/job 标识并绑定 `run_id` 后才能计为接入。
+
 这里定义重服务和 AWS 托管能力的统一启动合同。它们都接收同一份 `RunManifest`，不会产生第二个事实源：
 
 ```json
@@ -23,3 +27,7 @@
 - Transcribe/Polly/MediaConvert/Rekognition/Glue/Athena 都是按 run 创建异步 job，失败只降级对应能力，不阻塞基线视频。
 
 当前三栈已经提供 S3、EventBridge、Lambda、Step Functions、Fargate、DynamoDB、CloudFront、AgentCore、Bedrock、Secrets Manager、SSM、ECR/CodeBuild 和 CloudWatch/X-Ray 的主链。这个目录是现场服务的统一接口边界；部署账号拿到后，把对应 CDK/CloudFormation stack 以 `RunManifest` 作为输入接入即可。
+
+当前适配器覆盖：Transcribe、Polly、MediaConvert、Rekognition、Textract、SNS、
+Athena、SageMaker Batch/Endpoint、EC2、EKS、Aurora 和 MediaLive。OpenSearch
+不作为默认 RAG 后端，知识检索沿用 Bedrock Knowledge Bases + S3 Vectors。

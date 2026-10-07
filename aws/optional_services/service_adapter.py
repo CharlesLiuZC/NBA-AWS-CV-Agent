@@ -1,5 +1,10 @@
 """Submit optional AWS jobs without changing the core RunBundle contract.
 
+This module is the canonical AWS-first adapter boundary.  It is intentionally
+side-effect free at import time: callers provide a RunManifest, choose an
+explicit service, and persist the returned ARN/ID and output hash in the same
+run's staging area or GateReport.  No helper publishes ``current.json``.
+
 The module is intentionally a thin adapter: it does not download video, write
 WorldState, or publish ``published/current.json``.  Each call accepts a
 RunManifest and returns the AWS job/resource identifier that a Step Functions
@@ -8,6 +13,7 @@ resources and makes no network calls.
 """
 from __future__ import annotations
 
+import json
 import os
 from typing import Any
 
@@ -72,6 +78,61 @@ def submit_rekognition_video(manifest: dict[str, Any], *, topic_arn: str | None 
     return _client("rekognition").start_label_detection(**kwargs)["JobId"]
 
 
+def detect_textract_text(manifest: dict[str, Any], *, document_key: str | None = None) -> list[dict[str, Any]]:
+    """Read scoreboard/OCR text from an S3 image without inventing facts.
+
+    Textract is a bounded evidence sidecar.  The caller must persist the
+    returned blocks under the current ``run_id`` and let ClaimGate decide
+    whether a score or jersey number is displayable.  By default the input
+    object from the RunManifest is used; ``document_key`` can point to a
+    staged frame in the same bucket.
+    """
+    m = _manifest(manifest)
+    bucket, input_key = m["input_s3_uri"].removeprefix("s3://").split("/", 1)
+    key = document_key or input_key
+    response = _client("textract").detect_document_text(
+        Document={"S3Object": {"Bucket": bucket, "Name": key}}
+    )
+    return list(response.get("Blocks") or [])
+
+
+def publish_sns_notification(manifest: dict[str, Any], *, topic_arn: str,
+                             message: str, subject: str = "NBA AWS run update") -> str:
+    """Publish a run-scoped completion/degradation notification."""
+    m = _manifest(manifest)
+    payload = {
+        "run_id": m["run_id"],
+        "message": message,
+        "output_prefix": m["output_prefix"],
+    }
+    response = _client("sns").publish(
+        TopicArn=topic_arn,
+        Subject=subject[:100],
+        Message=json.dumps(payload, ensure_ascii=False, sort_keys=True),
+    )
+    return response["MessageId"]
+
+
+def invoke_sagemaker_endpoint(manifest: dict[str, Any], *, endpoint_name: str,
+                              payload: bytes | str, content_type: str = "application/json") -> bytes:
+    """Invoke a pre-provisioned competition-day endpoint for a run.
+
+    The endpoint hosts a project model (YOLO/RF-DETR/etc.) inside AWS; it is
+    not presented as an AWS-provided model.  The caller owns persistence and
+    provenance of the response.
+    """
+    m = _manifest(manifest)
+    body = payload.encode("utf-8") if isinstance(payload, str) else payload
+    response = _client("sagemaker-runtime").invoke_endpoint(
+        EndpointName=endpoint_name,
+        ContentType=content_type,
+        Body=body,
+        CustomAttributes=f"run_id={m['run_id']}",
+    )
+    stream = response.get("Body")
+    return stream.read() if hasattr(stream, "read") else bytes(stream or b"")
+
+
 def start_athena_query(manifest: dict[str, Any], query: str, *, database: str,
                        workgroup: str = "primary") -> str:
     m = _manifest(manifest)
@@ -128,3 +189,21 @@ def start_media_live(channel_id: str) -> str:
 
 def stop_media_live(channel_id: str) -> str:
     return _client("medialive").stop_channel(ChannelId=channel_id)["Channel"]["Id"]
+
+
+def scale_eks_nodegroup(*, cluster_name: str, nodegroup_name: str, desired_size: int,
+                        min_size: int | None = None, max_size: int | None = None) -> str:
+    """Scale a pre-provisioned EKS node group for a bounded competition run."""
+    if desired_size < 0:
+        raise ValueError("desired_size must be non-negative")
+    scaling: dict[str, int] = {"desiredSize": desired_size}
+    if min_size is not None:
+        scaling["minSize"] = min_size
+    if max_size is not None:
+        scaling["maxSize"] = max_size
+    response = _client("eks").update_nodegroup_config(
+        clusterName=cluster_name,
+        nodegroupName=nodegroup_name,
+        scalingConfig=scaling,
+    )
+    return response["update"]["id"]

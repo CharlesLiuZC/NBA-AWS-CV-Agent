@@ -3,6 +3,18 @@
 > 纯术语表。实现细节看 `docs/CHAMPION_ROADMAP.md`，接口合同看 `docs/WORLDSTATE_INTEGRATION_GAPS_AND_GATES.md`。
 > 规则：术语一旦敲定当场写入；改术语必须同步改所有引用处。
 
+## AWS 架构黄金入口（2026-10-08）
+
+所有 AWS 相关 Agent、对话和 collaboration 任务先读以下三份 canonical 文件：
+
+1. `docs/AWS_FULL_MIGRATION_PLAN.md`：AWS-first 目标架构与迁移顺序；
+2. `docs/AWS_SERVICE_PROOF.md`：声明/接入/runtime proof 证据矩阵；
+3. `aws/optional_services/service_adapter.py`：RunManifest 统一适配边界。
+
+服务数量不是完成度。必须把 `run_id`、资源或 job 标识、输出 SHA 和 CloudWatch
+证据写回同一 RunBundle；自研模型继续容器化运行在 AWS 基础设施上，不能冒充
+AWS 原生模型。详情和优先级以 `AGENTS.md` 顶部黄金文件规则为准。
+
 ## 交付节奏
 
 | 术语 | 定义 | 出处 |
