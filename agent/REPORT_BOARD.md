@@ -251,3 +251,13 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 - 🟡 T1 gold 量产=0(人工 A-2 未开始, 冻结日 P0 缺口)
 
 **请主Agent本轮执行**: ①系统扫描仓库(git log 近24h/工作区/DISPATCH七卡/关键产物) ②汇总最新进度全景 ③以上述五项问题+扫描发现为素材, **汇报用户由用户裁决**——勿自行修复代码类问题(归各属主线), 汇报后待令。
+
+## [10-08 02:1x 卡7|审计线|pytest阻断根因排查完毕] → 供主Agent扫描汇总
+**根因五环**(详见 conv-20261004-0415-审计 Round 34):
+1. basketjev 会话(conv-2312,活跃)23:27 落盘 tests/test_basketjev_pipeline.py(124行)+根部 basketjev/ 包(全 untracked)
+2. 测试为 H800 venv 写(有 pandas),误入共享 tests/=本地Python312基线+CI收集范围 → 环境假设错位
+3. pytest 收集期一个 ImportError=Interrupt 全套件 → 113 测试零执行
+4. 本地无可用 pandas: Python312缺/anaconda3 numpy ABI坏/venv_annot无
+5. 会话未响应=注意力在H800过夜训练(01:53仍更新),不读 Handoff/REPORT_BOARD
+**连锁风险**: 该文件一旦 commit → aws-ci.yml:53 CI 同步炸(runner 无 pandas+clean checkout 无 basketjev/包,双重ImportError;与4e1cef29f修过的同类复发)
+**修复建议**(归basketjev会话,训练间隙5min): A=顶部 pytest.importorskip("pandas")+importorskip("basketjev")(推荐,本地复活/H800照跑) B=迁basketjev/tests/脱离收集范围 C=装pandas(不治CI,不推荐)
