@@ -129,6 +129,10 @@ def test_get_and_conditional_update_with_expected_etag():
 
 
 # --------------------------------------------------------------- 附加: assemble ClaimGate 对真实产物核验
+@pytest.mark.skipif(
+    not (ROOT / "artifacts" / "gold" / "episode_houdal_0201").is_dir(),
+    reason="generated episode RunBundle artifacts are not present in this checkout",
+)
 def test_assemble_claim_gate_pass_on_gold_episode():
     import assemble  # publish/assemble.py
 

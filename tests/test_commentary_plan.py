@@ -31,6 +31,17 @@ GOLD_CLAIMS = ROOT / "claims" / "claim_graph.json"
 GOLD_SPEC = ROOT / "artifacts" / "gold" / "episode_houdal_0201" / "visual_spec.json"
 GOLD_PLAN = ROOT / "artifacts" / "gold" / "episode_houdal_0201" / "commentary_plan.json"
 
+# The visual spec and replay plan are generated acceptance evidence.  They
+# intentionally stay out of git with the rest of ``artifacts/*`` (see
+# ``.gitignore``), so a clean checkout cannot satisfy the replay-only tests.
+# Keep the absence explicit: CI reports the tests as skipped instead of
+# failing during fixture collection, while local gold runs still execute every
+# assertion when both files are present.
+pytestmark = pytest.mark.skipif(
+    not (GOLD_SPEC.is_file() and GOLD_PLAN.is_file()),
+    reason="generated episode visual_spec/commentary_plan artifacts are not present in this checkout",
+)
+
 
 @pytest.fixture(scope="module")
 def graph():
