@@ -69,4 +69,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-07 15:5x（Round 26，稳态）：基线 t0 MATCH+113p/1skip。训练仪表盘（9面板）入库=内部监控工具非显示主张面，抽查从略。GPU 双姿态作业健康（ep12/27·40，loss 降）；CCTV 验证数据上 S3（g1_seg0-7.mp4+0201 帧 10420）。A2/S1 悬置 16h+。
 - 2026-10-07 17:5x（Round 27，稳态）：基线 t0 MATCH+113p/1skip。AWS 合并（on-demand 适配器+run provenance+CI 修复，三冲突解决）；全链迁移评估 47 份入库；主Agent 压缩前存档（126-247 轮+恢复指令）。GPU 双姿态 ~2h 收官后暂停回收。A2/S1 悬置 18h+。
 - 2026-10-07 19:5x（Round 28，稳态）：基线 t0 MATCH+113p/1skip。迁移架构升 golden contract；离线解说合同修复（agent.py +76 行纯新增，红线字段零命中）。GPU 暂停令生效（双姿态 Stopped 回收）；NBA 数据线 R12 扩展 114×200。A2/S1 悬置 20h+。
+- 2026-10-07 21:5x（Round 30，稳态）：基线 t0 MATCH+113p/1skip。REPORT_BOARD 全量汇报已送达（5ab0809e2），主Agent 尚未回应；A2/S1 维持。训练线：r1c(torch2.5.1) Training 中、回收 32GB 推进、g5 备胎按裁决停。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
