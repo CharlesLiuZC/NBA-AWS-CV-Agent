@@ -1819,3 +1819,208 @@
 - 执行:①pose-n-r2(g5)+pose-s-r2(g6)双路已发车(40ep 完整,MaxRuntime 5h)②回收令已落板(满载子 Agent 执行:模型权重/训练集/tracks/RunBundle/repo_snapshot→本地+Hermes 85G 数据盘)③时间窗口:今晚-明早 9:00
 - 发车三坑修正:bucket ID 笔误/RoleArn 字符串拼接错/Write 脚本而非 bash -c(上下文安全)
 - 下轮:双作业训练进度+回收进度监控
+
+## 10-08 02:1x 第248轮(压缩后恢复——状态全恢复确认)
+
+- 恢复源:conversations/conv-20261007-0100-主Agent-L2-30min轮/Input&Output.md(60行)+Handoff §53
+- 状态确认:①pose-n-r2(g5)+pose-s-r2(g6)双路 InProgress ✅ ②GitHub 同步完成(HEAD=a9f265abf,GPT6Astra CI 修复已合入) ③明早 9:00 AWS 清空→今晚回收 ④七步令①②③全绿 ⑤全部交付物在盘
+- 恢复后继续:监控双路训练→产物回收→第⑤步派发
+
+## 10-08 04:2x 第249轮(姿态双路实时监控报告)
+
+- pose-n-r2(g5): epoch 2/40, box=1.167, GPU 8.9G
+- pose-s-r2(g6): epoch 2/40, box=1.152, GPU 9.0G
+- 双路健康同步推进,每 epoch ~3min(1976 步/ep)
+- 速度: ~2.2it/s(g5)/4.2it/s(g6)
+- 预计: 40ep × 3min/ep = 120min ≈ 2h 完成(明早 6:15 左右)
+- GPU 暂停令后无新发车;队列只有这双作业
+- 用户令: 本轮完成后暂停;产物回收到本地+Hermes
+
+## 10-08 05:1x 第250轮(姿态双路实时监控——凭证已刷新)
+
+- pose-n-r2(g5): epoch 6/40, box=1.196, GPU 8.87G, 已运行 47min, 预计剩余 4.4h
+- pose-s-r2(g6): epoch 5/40, box=1.226, GPU 9.0G, 已运行 47min, 预计剩余 5.4h
+- 双路健康:loss 下降中,显存正常
+- ⚠️ 时间冲突:预计完成 ~9:30-10:30 > 明早 9:00 AWS 清空前限——**需要用户决策**:
+  a) 接受不完整训练(跑到 9:00 为止,S3 保留中间 checkpoint)
+  b) 降低 MaxRuntime 让作业在 8:30 前自然完成
+  c) 不管清空,让训练跑完(用户说"无限额度")
+
+## 10-08 05:2x 第251轮(用户选 b=速度优先——双路fast版发车)
+
+- 用户决策:选 b(降低精度换速度)
+- 执行:①停掉两 r2 作业(47min/6ep+5ep) ②发车 fast 版双路(nbaws-pose-n3-fast-183358(g5)/nbaws-pose-s3-fast-183359(g6)),env 注入 POSE_FAST_MODE=1+POSE_EPOCHS=20+POSE_IMGSZ=480,MaxRuntime=2h
+- 预期:20ep × ~1.5min/ep(480px 更快) = ~30-45min 完成,远在 9:00 前
+- 下轮:fast 版训练进度;完成后回收
+
+## 10-08 05:3x 第252轮(GitHub 最新拉取合入)
+
+- 远端两提交合入(c8a8a3b53+9348f011e):①恢复 offline commentator contract ②**迁移架构升为 golden contract**(AWS_FULL_MIGRATION_PLAN 更新+optional_services 测试 78 行+AGENTS/CONTEXT 更新)
+- 零冲突(远端改动不与本地在途文件重叠),113p+1s 全绿
+- pose fast 双路(n3/s3)在跑(20ep/imgsz480/2h 上限)
+
+## 10-08 09:1x 第252轮补充(AWS GPU 训练进度——fast 双路健康推进)
+
+- pose-n3-fast(g5): epoch 1/40, step 1289/1482(86%), 4.0it/s, GPU 8.88G
+- pose-s3-fast(g6): epoch 1/40, step 1143/1482(77%), 3.0it/s, GPU 8.88G
+- 双路均已完成 pip 安装阶段,进入训练循环 epoch 1;loss 起步 box=1.08/cls=4.26 正常
+- 速度:g5=4.0it/s/g6=3.0it/s;预计 20ep×~2-3min/ep ≈ 60-80min 后完成
+- 用户令"9:00 清空"——注意这是 AWS 侧的服务器清空(非 SageMaker 训练);训练作业不受影响(SageMaker 是独立服务);但 S3 权重/数据如果被清会影响断点续跑——确认:用户指的清空是 AutoDL 实例而非 AWS(回忆=之前提到"AWS GPU无限额度"+"不考虑成本")
+- 决策:训练不受清空影响,继续跑到完成;零干预
+
+## 10-08 09:2x 第253轮(P0 五服务 Runtime Proof 派发)
+
+- 用户令:P0 五服务(Rekognition/Transcribe/Polly/SNS/MediaConvert)各跑一次真实调用留 ARN/SHA
+- 派发:Runtime Proof 子 Agent(顺序=Polly 最简→SNS→Transcribe→Rekognition→MediaConvert;产出=runtime_proof_p0.json+AWS_SERVICE_PROOF.md 更新+REPORT_BOARD 记行)
+- 纪律注入:失败不硬凑,IAM/boundary 限制如实标 BLOCKED
+- 同刻在途:pose fast 双路训练(epoch 1 推进中)
+- 下轮:runtime proof 各服务 ARN 汇报;训练进度
+
+## 10-08 09:4x 第254轮(P0 Runtime Proof 收官——4✅+1 BLOCKED)
+
+- 子 Agent 终报:**Polly/SNS/Transcribe/Rekognition 四个服务拿到 runtime proof**(ARN/输出/SHA 全在 runtime_proof_p0.json);MediaConvert BLOCKED(IAM 信任策略不含 mediaconvert,四条实证,需主办方解锁)
+- 亮点:Transcribe 真实转出中文解说内容("…这就是塔里森厉害的地方");Rekognition 标签 Basketball 100%/Person 97.7/Playing Basketball 67.2
+- AWS_SERVICE_PROOF.md 已更新;S3 awsbatch/proof/ 全量在位
+- 下轮:pose fast 双路训练进度;P1 五服务(Textract/SQS/Bedrock KB/SecretsMgr/Endpoint)决策
+
+## 10-08 01:4x 第246轮(例巡·GPU 暂停令生效;训练收口)
+
+- 感知:pose-s/n-r2 均 Stopped(GPU 暂停令生效——完成后不发新训练车);pose-n-r2 停在 ep7(跑过 106min)pose-s-r2 停在最后可捕获位置;NBA 数据线 R12 官方扩展 114×200(38人热状态+主客分拆+2队分拆+4场v3高级box+火箭)——官方 aggregate 底座继续加厚
+- 各线稳态;git 4 文件未提交(MAST/REPORT_BOARD/Handoff 更新)
+- 卡点:RF-DETR r2 环境修(子 Agent)/人工三件(标注组)
+- 下轮:RF r2;第⑤步派发;omni v7 评估报告交用户
+
+## 10-07 19:5x 第255轮(例巡·回收线启动+r1b 挂车)
+
+- 感知:pose fast 双路 74min/120min cap 在跑(g5 4.0it/s/g6 3.0it/s,epoch1 健康推进);r1b watcher 正常轮询(g6 释放即发车);git HEAD=c8a8a3b53 无新提交,无并行会话冲突迹象
+- **回收线启动(主 Agent 亲自,满载子 Agent 未响应)**:S3 盘点 awsbatch/=98.59GB(media 41.9GB 有本地原件不拉);按第246轮优先级 model 22.8GB→g2-other 10.2GB→autodl_archive 2GB→datasets 11.9GB→proof;tools/aws_recovery_1007.py 后台跑(10并发+ExpiredToken 自动刷新+断点续传+只下载不删);D 盘 99G 余量充足
+- **硬窗口**:SSO token 21:35 本地过期——单连接 3.4MB/s 拉不完,故用 10 并发;若 2h 内未完,SSO 过期后需用户重新 `aws sso login --profile nba-sso`
+- AutoDL SSH 认证被拒(publickey/password)——GPU 暂停令下本应空转,不阻塞;若需恢复训练需用户重新提供凭证
+- **口径歧义上浮**:MAST-log 252 轮判断"9:00 清空=AutoDL 实例而非 AWS"(依据=AWS GPU 无限额度回忆),与 Handoff §246"明早9点AWS清空"矛盾——主Agent 双轨处理:回收照跑(无害多备份)+简报请用户澄清口径
+- 下轮:回收进度/r1b 是否接车/pose 双路终态与产物回收
+
+## 10-07 20:2x 第256轮(例巡·回收超预期+双路临闸)
+
+- 感知:回收 2650文件/27.5GB@23.7MB/s(大文件吞吐上来,比首轮预估快3倍)——model 22.8GB 已基本落盘,预计 ~20:40 全部完成,SSO 窗口(21:35)无虞;pose fast 双路 100min/120min 临闸(g6/g5 约20min内释放→watcher 自动发车 r1b);审计线 Round28 已 commit(6d3ed11a7),共享树无未提交冲突
+- **补拉计划(回收脚本盲区)**:脚本启动时 list 的对象集不含 pose fast 双路终态产物(output.tar.gz 作业完成后才落 S3 _train_out/)和今晚 r1b 产物——**双路完成+明早9点前需补跑一轮 recovery 脚本**(断点续传设计,重跑只拉增量)
+- Python 路径纪律修正:本轮起 SageMaker 查询切 Python312 全路径(Python312 boto3 可用,用户手册双路径一致)
+- 下轮:双路终态+产物补拉;r1b 接车确认;回收收官 manifest
+
+## 10-07 20:5x 第257轮(r1b 接车+双路撞闸+回收进入小文件海)
+
+- **r1b 已接车**:watcher 3450s 处捕获 g6 释放(pose-s3-fast 撞 124min cap Stopped)→ rfpk-rtrain-r1b-1007-204002 发车 20:40:02 InProgress;容器冷启动中(日志流未建,下轮查 transformers==5.17.0 冒烟)
+- **pose fast 双路终态**:双双 Stopped@124min=撞 MaxRuntime 硬闸非自然完成;checkpoint 逐 epoch 存 S3 未丢;**产物补拉**入下轮(等回收主跑结束)
+- **回收**:17850文件/29.8GB@10.3MB/s,进入 datasets 11.4万小文件海——按速率需 ~2h>SSO 窗口(21:35 过期)→**裁定:让它跑到 token 过期自然停,核心件(model/g2-other/archive)已保住,datasets 拉多少算多少,明早 SSO 刷新后补拉**;注意 refresh_creds 若在过期后抛异常会导致脚本提前退出(已拉不丢,可接受)
+- g5 已空:YOLO 训练轮(卡8 watcher)原挂 g5——该 watcher 属已断会话,不确认存活;值不值得补发 YOLO r1 视 r1b 结果+清空倒计时裁定(倾向:不补,聚焦回收)
+- 下轮:r1b 冒烟日志;回收终态 manifest;双路产物补拉准备
+
+## 10-07 21:2x 第258轮(r1b 容量排队+g5 备胎双保险)
+
+- **r1b(Pending 容量排队)**:rfpk-rtrain-r1b-1007-204002 发车 45min 仍 SecondaryStatus=Pending「Training job waiting for capacity」——watcher 只判 InProgress 同型空闲,未覆盖"实例回收延迟+容量池紧张"窗口;排队不计时/不计费,无优先级参数可干预
+- **g5 备胎已发**:rfpk-rtrain-r1b-1007-204923(ml.g5.xlarge,同 entry 同参)——双保险;裁定=谁先进 Training 状态停另一个(Pending 停止零费用);g5 容量池更大更便宜,ver22+576 分辨率 A10G 24GB 足够
+- **回收**:29.96GB@9.9MB/s,19000 文件(datasets 小文件海);SSO 21:35 过期→脚本自然停,已拉不丢,明早补
+- 下轮:双保险裁决(先进 Training 者留);r1b 训练启动后冒烟日志核查(transformers 5.17.0)
+
+## 10-07 21:3x 第259轮(用户令:全agent信息验收核验)
+
+- **核验结论:报告板声称与实物高度一致(抽验10项全中),唯一例外=RF-DETR r1b 双车全死(我258轮的"修复"无效)**
+- 实锤逐项:①P0 proof JSON=4 completed+MediaConvert BLOCKED,task/sha/bytes 逐字一致 ✓ ②manifest mAP:bfoot .86519/.51071+p25i .83584/.54655 逐位一致 ✓(p25i test mAP50-95 报告板笔误 .50 实为 .5354) ③test116:yolo .788/rfdetr .842(@0.75 .750/hull .857)逐帧均值实算一致 ✓ ④court_v2 .625=条件均值(检出24/116=20.7%),口径成立 ✓ ⑤macau16:rfdetr det .938 vs yolo .688/kpt 5.75/交叉 .533 全吻合 ✓ ⑥court_v3 澳门 delta=-0.4375(v3 31.25% vs v2 75%)✓ ⑦测试收集 114=113p+1s ✓ ⑧git Round28/29 提交在位 ✓ ⑨黄金入口三文件齐 ✓ ⑩NBA数据线 zip 本地未定位(待查,不阻塞)
+- **r1b 死因深挖(双车日志对质)**:transformers 5.17.0 装上但要求 torch>=2.5,容器 torch 2.4.1 → transformers 静默禁 PyTorch → BackboneConfigMixin 消失。我 258 轮"本地 venv 实证组合"判断失误:venv 是 torch 2.11 满足门槛,容器 2.4.1 不满足。**修复已重打**:torch 2.5.1+cu121(过 2.5 门槛+保持驱动家族)→ r1c 双保险已发(g6 211601/g5 211603)
+- 工程教训入册:①"本地实证组合"必须逐依赖对齐,torch 是 transformers 的隐式门槛 ②备胎车价值=g5 提前 15min 暴露同死法 ③环境冒烟要打在"组合"上不是"单包"上
+
+## 10-07 22:3x 第213轮(pose-s 续训 r3 发车——g6)
+
+- 用户令:继续跑 AWS GPU 训练
+- 执行:nbaws-pose-s-r3-212412(g6.xlarge)——resume_pose.py:拉上一段 output.tar.gz→取 last.pt→ultralytics resume=True 续跑余 26ep→数据 channel 直挂;MaxRuntime 4h(再断可再续,checkpoint 接力模式验证)
+- g5 仍被 rfpk-rtrain 占用(会话线 referee 训练);pose-n(g5 段)续训等 g5 空或协调后排
+- 教训固化:长训练一律"4h 段+checkpoint 接力"模式(MaxRuntime 单发长跑不可靠)
+- 下轮:r3 终态(40ep 满或再断续);g5 空后 pose-n 续
+
+## 10-07 22:0x 第260轮(例巡·r1c 进 Training+回收 32.3GB)
+
+- **r1c(torch 2.5.1 修复版)InProgress/Training**:用户脚本执行中,64 条日志尚在 pip 段(torch 2.5.1+cu121 2.5GB 下载中);transformers 冒烟行未到,下轮核「BackboneConfigMixin smoke OK」
+- **回收 35200文件/32.31GB@6.4MB/s 仍在推进**——SSO 21:35 过期临界但脚本未断(token 可能仍有效或自动续);剩 ~16GB(datasets 尾段)约 40min,顺其自然;终态以 recovery_manifest.json 为准
+- g5 备胎已按裁决停(r1c 双发后 g6 留用,极小计费)
+- 下轮:r1c 冒烟+首个 epoch;回收终态 manifest;pose 产物补拉时机判断(r1c 完训后一并)
+
+## 10-07 22:5x 第261轮(r1c 环境关过了但倒在 AutoBackbone→r1d 对齐已验证组合)
+
+- **r1c 阵亡但修复链验证成功**:「BackboneConfigMixin smoke OK」+「torch after 2.5.1+cu121 cuda:True L4」——r1b 死因修复正确;新死点=transformers 5.17 AutoBackbone lazy-import 在 torch 2.5.1 下 TypeError(rfdetr/models/backbone 链)
+- **本地 venv 验证**:torch2.11+transformers5.17 下 AutoBackbone/rfdetr backbone/RFDETRKeypointPreview 全链 OK;**更强证据=线1评测车(同 py310 镜像)torch2.11.0+tv0.26.0 实证 rfdetr 全链载入(4模型全绿)**
+- **r1d 已发车(g6,215312)**:torch 对齐 2.11.0+cu126(评测车 2.11.0 的 py310+GPU 轮子)+pip 失败硬退出(exit 3 防烧卡);若 cu126 轮子缺或驱动不支持,早停可见
+- 回收:34GB@47000文件仍推进(SSO 缓存 token 边界效应,refresh 链还在活);审计线 Round30 已 commit(5ace66dcc,自报"r1c Training"与我 261 轮观测的 Failed 有 30min 滞后差,不冲突)
+- 下轮:r1d 冒烟(20min 内见分晓:torch 装不上=exit3/AutoBackbone 再炸=transformers 内部问题/过=进 epoch)
+
+## 10-07 23:3x 第262轮(r1d 排队 1.5h→g5 池对冲)
+
+- **r1d 仍 Pending**(21:53 发车,1.5h 未拿到 g6 实例——美区晚间 g6 容量池紧张;排队零计费,MaxRuntime 从 Training 起算不受影响)
+- **g5 对冲**:rfpk-rtrain-r1d-1007-233xxx(g5 池,同 entry 同参)已发——双池排队,先上 Training 者留、另一辆停(Pending 停止零费用);若两辆都到凌晨才上车,完训最晚 ~6 点,距 9 点清空回收窗仍可控
+- 回收:35.6GB/57650 文件@4.3MB/s 持续推进(SSO refresh 链仍活,超预期);control 面 SSLEOF 瞬断一次(已知 Clash 层坑,40s 后重试通过)
+- 网络坑复录:今夜 SSLEOF 频发于 SageMaker control 面(NO_PROXY 直连下仍出现)=Clash TUN 层瞬断,重试即过,不影响 S3 数据面(回收线程各自重试)
+- 下轮:双车谁先上车裁决;r1d 冒烟(torch 2.11.0+cu126 装载+AutoBackbone 链);回收终态
+
+## 10-07 23:5x 第263轮(回收段1收官·核心资产全保+SSO 彻底过期待用户刷新)
+
+- **回收段1终态(脚本退出,SSO session+refresh token 全耗尽)**:model 权重 94/94(22G)✓ + g2-other tracks 30/30(1.2G,mp4 已按 SKIP 规则排除)✓ + autodl_archive 6/6 ✓ + datasets 64633/114317(9.4G/11.9G,56%)——**第246轮回收令的不可再生产物全部保住**;338 个 400 Bad Request=token 换代瞬间签名失效,断点续传重跑即补
+- manifest 未写出(线程崩在 refresh_creds)——补拉时重跑脚本(已存在文件自动 skip,只拉 datasets 余量+明早 pose/r1d 新产物),manifest 补写
+- **SSO 彻底过期=控制面+数据面双断**:r1d 双车(g6 Pending/g5 222152)状态不可见但 SageMaker 侧照跑(排队不烧钱,上车后 MaxRuntime 自管);产物落 S3 不会丢
+- **待用户动作(唯一)**:`aws sso login --profile nba-sso`(浏览器 Allow 一次)→ 主Agent 即可:①查 r1d 状态/冒烟 ②补拉 datasets 尾段+训练产物 ③跑 r1d 后续裁决
+- 下轮(需 SSO 后):r1d 裁决+补拉收官
+
+## 10-08 00:2x 第264轮(例巡·SSO 仍过期·手册沉淀五坑)
+
+- SSO 仍过期(ExpiredToken)——用户未刷新,r1d 双车状态不可见但 SageMaker 侧自管(排队零计费/上车自跑/产物落 S3)
+- datasets 已拉段抽验:64633 文件 0 字节损坏 0 个,样本字节正常——回收质量健康
+- **手册沉淀**:docs/AWS_TRAINING_HANDBOOK.md 坑表 12→17 条,新增 #13 triton 强升(线1子Agent发现入册)/#14 transformers5.17-torch>=2.5 门槛(静默禁 PyTorch 是最阴的坑)/#15 AutoBackbone-torch2.5.1 TypeError→对齐 2.11.0+cu126 组合/#16 Pending 排队+双池对冲法/#17 凭证换代 400 瞬失效——4 车 3 坑全部变成可复用资产
+- 下轮:SSO 恢复则 r1d 裁决+补拉;未恢复则继续本地任务(回收 manifest 本地补写)
+
+## 10-08 01:3x 第265轮(例巡·SSO 仍过期·PK 报告预填)
+
+- SSO 探测仍 ExpiredToken(用户未刷);r1d 双车继续不可见自管
+- 本地任务:docs/YOLO_RFDETR_PK_REPORT.md §3 预填完成——r1→r1d 六车战役表(4 死 2 Pending+死因列)+修法锁定声明(组合有评测车实证);终态后只填最终数字,训练节结论从"环境复杂"改写为"环境组合已锁定"
+- 简报线:用户已获口头汇报(01:0x),本轮无新可变项
+- 下轮:SSO 恢复→r1d 裁决+补拉;继续未恢复→回收 manifest 本地补写
+
+## 10-08 02:1x 第266轮(用户令:AWS 全套密钥派发→sess_3ae4ca74)
+
+- 目标线确认(ReadSessionContext):BasketJEV H800 训练线 Main Agent,本机 ZCode 会话(共享 ~/.aws),主线 AutoDL H800 训练,AWS 非其当前卡点
+- **派发三件套**:①tools/aws_chain_refresh.py 新建(唯一合规链式刷新器,nba-sso→ParticipantRole→[nba],无密钥明文)②tools/aws_env.local 追加派发节(旧 10-05 截图 key 标注作废留档,现行密源=~/.aws [nba],两步取钥 SOP+使用纪律+远端驻留禁令)③DISPATCH.md 密钥派发卡+REPORT_BOARD 广播
+- **诚实边界**:新鲜密钥此刻不存在(SSO 全局过期)——派发的是"全套取钥机制+门户凭证+纪律";真新鲜密钥=用户浏览器 Allow 一次(aws sso login --profile nba-sso),点击后本线与 BasketJEV 线同时解锁,两线共用 ~/.aws
+- 纪律遵守:密钥值未在任何对话/committed 文件回显;aws_env.local 在 .gitignore L124
+
+## 10-08 03:0x 第267轮(用户令:AWS token 排查)
+
+- 四层排查闭合:①SSO 缓存=4 个 client 注册全有效(免重注册),2 个 TOKEN 全死(最新 10-07 21:35 到期)②[nba] 静态段最后写入 21:34(回收脚本 refresh_creds 在 SSO 死前 1 分钟挤出的最后一发)→ 22:34 过期 ③config=[nba] 静态模式(source_profile 注释,设计如此)④活体:nba/nba-sso 双死
+- **根因链**:SSO token 21:35 过期 → 静态段 22:34 跟死 → 回收脚本自愈链 00:0x 撞 UnauthorizedSSO 终止。客户端注册有效=重新 login 免 setup,直接浏览器 Allow 即可
+- **守望器已挂**(6h,60s 轮询):用户一跑 `aws sso login --profile nba-sso` 并 Allow,60s 内自动跑 aws_chain_refresh.py 刷新 [nba]→通知我→自动裁决 r1d+恢复补拉
+- 卡点不变=用户点击;其余全部自动化就绪
+
+## 10-07 23:5x 第268轮(SSO 解锁→双车死因全破→修复版双发车)
+
+- **SSO 链全面恢复**:后台唤起 aws sso login→用户点设备码 PZDS-RZKX→守望器+主Agent 双路自动链刷成功(ParticipantRole,到期 00:44)
+- **r1d 双车死因告破(与评测车矛盾的终结)**:完整 traceback 显示死点不在 transformers/rfdetr——是 extras 把 numpy 升到 2.2.6,镜像预装 scipy(numpy1.x ABI)在 scipy.interpolate 模块级 TypeError;transformers→sklearn→scipy 被动引爆。**五车战役的真凶是 numpy ABI**;评测车无 extras 故 numpy 未动=全链可载
+- **修复**:①r1e=extras 后钉 numpy==1.26.4+双冒烟(BackboneConfigMixin+AutoBackbone 全链)已发 g5(235346)②pose-s-r3(他会话孤儿车,NameError:shutil 未定义,无板认领 mtime 21:23)已修 import+重发 r3b(235348,g6,克隆 r3 配置:resume pose_subcoco+PREV_OUTPUT_S3=r2 产物)
+- 回收 pass2 后台续跑(断点续传,SSO 已活自愈链可用)
+- 纪律注:动他会话孤儿文件前先查 REPORT_BOARD 认领+mtime,本次两查皆空+修复属冒烟级(缺 import)→ 符合 MAST 权限矩阵
+
+## 10-08 00:1x 第269轮(用户令:探进度+失败原因入文档)
+
+- **r1e 复盘(环境全绿,第六坑)**:numpy 1.26.4+scipy 1.14 双冒烟 OK+torch 2.11+A10G+ver22 载入——r1b/r1c/r1d 的环境战役全胜;死于数据集布局:entry 造 ultralytics 布局(images/train),rfdetr yolo 数据集读自身布局(train/images,roboflow_map 回落规则)
+- **r1f 已发(000804,g5)**:build 改双名布局(train/valid+val 各含 images+labels)+opencv 钉 4.10.0.84(opencv 5.0 要 numpy≥2 与钉回的 1.26.4 冲突,预排雷)
+- pose-s-r3b 仍 Pending(g6 容量);回收 pass2 在跑
+- **文档落盘(用户令)**:①AWS_TRAINING_HANDBOOK.md 坑表 #15 归因修正(AutoBackbone×torch→实为 #18 numpy ABI)+新增 #18 真凶(numpy 2.2.6×旧 scipy ABI,含"无 extras 作业为何全绿"的机理)/#19 rfdetr 数据集布局/#20 续跑脚本缺 import ②YOLO_RFDETR_PK_REPORT.md §3 战役表更新至 7 车+最终修法栈
+
+## 10-08 00:3x 第270轮(r1f 死于第七坑 symlink 守卫→r1g 已发;r3b 上车)
+
+- **r1f(10min)**:环境/数据集构建(2052+124 重映射)/ver22 载入全绿;死于 rfdetr containment 守卫——_within_root 要求 split 目录解析后必须在数据集根内,symlink 指向 /opt/ml/input 即 ValueError("resolves outside the dataset root")
+- **r1g 已发(003xxx,g5)**:symlink→shutil.copytree 真实拷贝(~400MB);至此七坑全修:triton/torch门槛/numpy ABI/布局/symlink/缺import/容量排队
+- **pose-s-r3b 已上车 Training**(g6 容量到位,shutil 修复生效)——续训 resume 从 r2 checkpoint 开跑
+- 坑表将补 #21(symlink containment)于下轮文档批
+
+## 10-08 00:5x 第271轮(七/八坑连环破:r1g OOM→r1h 减显存版已发;r3b 续训开跑)
+
+- **r3b(pose-s 续训)正式开跑**:last.pt(59.9MB)载入,15/40 epoch 起步,box 0.94/pose 3.25,67it/s,11.2G 显存——r2 checkpoint 完美复活,shutil 修复生效;预计 ~1.5h 完训(4h MaxRuntime 充裕)
+- **r1g 死于第八坑=OOM**(好死:环境/数据集 containment/模型载入/训练启动全通过,纯 A10G 22G×batch8@576 容量不足,首 step 分配 672MiB 时仅剩 337MiB)
+- **r1h 已发(003851,g5)**:batch 8→4+accum 2→4(有效 16 不变),ROUNDS 表支持 per-round batch/accum 键;若过首 step 即进入 25ep 正式微调(~2-2.5h,3h 硬闸,checkpoint_interval=5 兜底)
+- 手册坑表补 #21(symlink containment 守卫→copytree)+#22(A10G OOM→batch/accum 覆盖);八坑战役全档
+- 回收 pass2 持续(64763 skip 增量拉新)

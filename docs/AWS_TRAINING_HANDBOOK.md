@@ -146,6 +146,16 @@ sm.create_training_job(
 | 10 | **容器内无 aws CLI** | aws: command not found | 一律用 boto3(Python SDK) | (所有容器内) |
 | 11 | **B1 万帧标注尾部崩溃** | NameError: n_violation | 收尾 print 变量未定义(产物已完整) | b1b |
 | 12 | **court_best 域外零检出** | 检出率 0% | 澳门拟合≠泛化,只用于澳门场景 | (评测) |
+| 13 | **镜像残留 triton 2.1.0 无 backends** | `No module named 'triton.backends'` | `pip install triton>=3.4 --upgrade` 强升(already-satisfied 会短路) | rfpk-eval 前三车 |
+| 14 | **transformers 5.17 要求 torch>=2.5** | 低于门槛时**静默禁用 PyTorch**→`BackboneConfigMixin` ImportError | torch 2.4.1→≥2.5 过门槛;pip 装完打"组合冒烟" | rfpk-rtrain-r1/r1b×2 |
+| 15 | ~~AutoBackbone×torch2.5.1 TypeError~~ **归因修正:实为 #18 numpy ABI** | r1c/r1d 的 TypeError 表面在 transformers,真凶见 #18(完整 traceback 实证) | 见 #18 | rfpk-rtrain-r1c/r1d |
+| 16 | **Pending 容量排队不在 InProgress 判定内** | watcher 误判"空闲"发车后仍排 1.5h+ | Pending 零计费;双池(g6+g5)各发一辆,先入 Training 者留停另一辆 | r1d |
+| 17 | **凭证换代瞬间批量 HeadObject 400** | 连续编号文件段 400 Bad Request | 非对象问题;断点续传重跑自动补,无损失 | 回收 1007 |
+| 18 | **🥇numpy 2.2.6 × 镜像旧 scipy ABI(五车真凶)** | extras(rfdetr[train,loggers])把 numpy 顶到 2.2.6,镜像预装 scipy 按 numpy1.x ABI 编译→`scipy.interpolate` 模块级 TypeError,经 transformers→sklearn→scipy 引爆,traceback 表面死在 AutoBackbone | extras 装完后 **`pip install numpy==1.26.4` 钉回**+连坐检查 opencv(opencv 5.0 要 numpy≥2,一并钉 4.10.0.84);无 extras 的作业(纯 rfdetr==1.11.2)numpy 不动=评测车全绿的根因 | rfpk-rtrain-r1c/r1d/r1e |
+| 19 | **rfdetr yolo 数据集布局 ≠ ultralytics 布局** | `model.train(dataset_file="yolo")` 找 `<root>/train/images`(legacy 规则,roboflow_map 回落),不是 `<root>/images/train` | 构建双名目录 train/valid+val,`train/images+labels`;data.yaml 写 `train: train/images` | rfpk-rtrain-r1e |
+| 20 | **续跑脚本缺 import(NameError)** | `resume_pose.py` 用 shutil 未 import,排队 2h 上车 10s 即死 | 发车前本地 `py_compile`+干跑冒烟;失败浪费的是容量排队时间不是 GPU 时间 | nbaws-pose-s-r3 |
+| 21 | **rfdetr yolo 数据集 containment 守卫拒 symlink** | split 目录解析后必须在数据集根内,`os.symlink` 指向 /opt/ml/input 即 ValueError("resolves outside the dataset root") | `shutil.copytree(..., dirs_exist_ok=True)` 真实拷贝(~400MB 可接受) | rfpk-rtrain-r1f |
+| 22 | **A10G 22G OOM:batch8@576 微调** | `torch.OutOfMemoryError`(首 step 分配 672MiB 时仅剩 337MiB) | batch 8→4+grad_accum 2→4(有效 16 不变);ROUNDS 表加 batch/accum 键按轮覆盖 | rfpk-rtrain-r1g |
 
 ---
 
