@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nba-aws/tactical_board.schema.json",
+  "title": "TacticalBoardState",
+  "description": "Versioned, evidence-carrying presentation state compiled from one WorldState frame. Coordinates are withheld unless court projection provenance is explicit.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "revision",
+    "state_ref",
+    "timestamp",
+    "status",
+    "court",
+    "players",
+    "officials",
+    "ball",
+    "routes",
+    "space_fields",
+    "insights",
+    "gravity",
+    "evidence",
+    "focus_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "tactical_board.v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "world_state_schema_version": {"type": "string", "minLength": 1},
+    "state_ref": {"$ref": "#/$defs/stateRef"},
+    "status": {"enum": ["OK", "DEGRADED", "UNKNOWN"]},
+    "degraded_reasons": {"type": "array", "items": {"type": "string"}},
+    "timestamp": {"type": "number", "minimum": 0},
+    "quarter": {"type": ["integer", "null"], "minimum": 1},
+    "game_clock": {"type": ["number", "null"], "minimum": 0},
+    "shot_clock": {"type": ["number", "null"], "minimum": 0},
+    "offense_team": {"type": ["string", "null"]},
+    "defense_team": {"type": ["string", "null"]},
+    "title": {"type": "string"},
+    "subtitle": {"type": "string"},
+    "theme": {"type": "string"},
+    "presentation": {"$ref": "#/$defs/presentation"},
+    "focus_policy": {"type": "string"},
+    "court": {"$ref": "#/$defs/court"},
+    "players": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "officials": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "ball": {"$ref": "#/$defs/ball"},
+    "routes": {"type": "array", "items": {"$ref": "#/$defs/route"}},
+    "arrows": {"type": "array", "items": {"$ref": "#/$defs/route"}},
+    "space_fields": {"type": "array", "items": {"$ref": "#/$defs/space"}},
+    "spaces": {"type": "array", "items": {"$ref": "#/$defs/space"}},
+    "insights": {"type": "array", "items": {"$ref": "#/$defs/insight"}},
+    "gravity": {"$ref": "#/$defs/gravity"},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "source": {"type": "object"},
+    "visual_spec_ref": {"type": "object"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "stateRef": {
+      "type": "object",
+      "required": ["run_id", "revision", "seg_id", "source_frame_index", "source_t_s"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1},
+        "world_state_schema_version": {"type": "string"},
+        "seg_id": {"type": "string", "minLength": 1},
+        "source_frame_index": {"type": "integer", "minimum": 0},
+        "source_t_s": {"type": "number", "minimum": 0},
+        "source_pts": {"type": ["number", "integer", "null"]},
+        "timebase": {"type": ["string", "null"]},
+        "cut_id": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "presentation": {
+      "type": "object",
+      "properties": {
+        "mode": {"enum": ["focused", "focus", "minimal", "full"]},
+        "max_arrows": {"type": "integer", "minimum": 0},
+        "max_spaces": {"type": "integer", "minimum": 0},
+        "max_trajectories": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "court": {
+      "type": "object",
+      "required": ["projection", "units", "width_ft", "length_ft", "origin", "orientation", "source", "status"],
+      "properties": {
+        "projection": {"const": "court_xy_ft"},
+        "units": {"const": "ft"},
+        "width_ft": {"const": 50},
+        "length_ft": {"const": 47},
+        "origin": {"type": "string"},
+        "orientation": {"type": "string"},
+        "source": {"type": "string"},
+        "status": {"enum": ["declared", "verified", "unknown"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    },
+    "point": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["status", "source", "evidence_refs"],
+      "properties": {
+        "status": {"enum": ["valid", "ok", "observed", "derived", "projected", "unknown", "invalid"]},
+        "space": {"type": ["string", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "source": {"type": "string"},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "reason": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "trackRef": {
+      "type": "object",
+      "required": ["run_id", "seg_id"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "seg_id": {"type": "string"},
+        "track_id": {"type": ["integer", "string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "metric": {
+      "type": "object",
+      "required": ["value", "source"],
+      "properties": {
+        "value": {"type": ["number", "string", "null"]},
+        "source": {"type": "string"},
+        "unit": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "entity_ref", "team", "entity_type", "kind", "label", "position", "position_provenance", "status", "evidence_refs"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "entity_ref": {"type": "string", "minLength": 1},
+        "track_ref": {"$ref": "#/$defs/trackRef"},
+        "team": {"type": "string"},
+        "entity_type": {"enum": ["player", "referee", "official"]},
+        "kind": {"enum": ["player", "referee"]},
+        "label": {"type": "string"},
+        "position": {"$ref": "#/$defs/point"},
+        "xy": {"$ref": "#/$defs/point"},
+        "court_xy_ft": {"$ref": "#/$defs/point"},
+        "position_provenance": {"$ref": "#/$defs/provenance"},
+        "history": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+        "trajectory": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+        "status": {"enum": ["observed", "derived", "projected", "valid", "unknown", "invalid", "stale"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "possession": {"type": ["boolean", "null"]},
+        "gravity_proxy": {"$ref": "#/$defs/metric"},
+        "pressure_proxy": {"$ref": "#/$defs/metric"},
+        "pressure": {"type": "object"},
+        "pose": {"type": "object"},
+        "orientation": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "ball": {
+      "type": "object",
+      "required": ["id", "kind", "entity_type", "position", "position_provenance", "status", "evidence_refs"],
+      "properties": {
+        "id": {"const": "ball"},
+        "kind": {"const": "ball"},
+        "entity_type": {"const": "ball"},
+        "position": {"$ref": "#/$defs/point"},
+        "xy": {"$ref": "#/$defs/point"},
+        "court_xy_ft": {"$ref": "#/$defs/point"},
+        "position_provenance": {"$ref": "#/$defs/provenance"},
+        "image_xy_px": {"$ref": "#/$defs/point"},
+        "status": {"enum": ["observed", "derived", "projected", "valid", "unknown", "invalid", "stale"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "possessor": {"type": ["string", "null"]},
+        "source": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "type": {"type": "string"},
+        "from": {},
+        "to": {},
+        "start": {},
+        "end": {},
+        "source": {},
+        "target": {},
+        "label": {"type": "string"},
+        "curve": {"type": "number"},
+        "priority": {"type": "number"},
+        "active": {"type": "boolean"},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "space": {
+      "type": "object",
+      "required": ["id", "center", "center_provenance", "status", "evidence_refs"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "center": {"$ref": "#/$defs/point"},
+        "position": {"$ref": "#/$defs/point"},
+        "center_provenance": {"$ref": "#/$defs/provenance"},
+        "status": {"enum": ["observed", "derived", "projected", "valid", "unknown", "invalid"]},
+        "label": {"type": "string"},
+        "rx": {"type": "number", "exclusiveMinimum": 0},
+        "ry": {"type": "number", "exclusiveMinimum": 0},
+        "sigma": {},
+        "radius": {},
+        "angle_deg": {"type": "number"},
+        "theta_deg": {"type": "number"},
+        "opacity": {"type": "number"},
+        "priority": {"type": "number"},
+        "active": {"type": "boolean"},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "insight": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "type": {"type": "string"},
+        "label": {"type": "string"},
+        "value": {},
+        "unit": {"type": "string"},
+        "source": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "anchor": {"$ref": "#/$defs/point"},
+        "anchor_provenance": {"$ref": "#/$defs/provenance"},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "gravity": {
+      "type": "object",
+      "properties": {
+        "expected": {"$ref": "#/$defs/metric"},
+        "actual": {"$ref": "#/$defs/metric"},
+        "proxy": {"$ref": "#/$defs/metric"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "source": {"type": "string"},
+        "uri": {"type": "string"},
+        "kind": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    }
+  }
+}

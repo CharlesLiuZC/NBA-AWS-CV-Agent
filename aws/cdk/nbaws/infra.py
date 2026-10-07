@@ -20,6 +20,20 @@ import os
 
 LAMBDA_SRC = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "lambda_src"))
 
+# Shared image-source contract.  AgentStack imports these names so the three
+# CDK stacks cannot silently disagree on the image tag or build mode.
+IMAGE_SOURCE_ECR = "ecr"
+IMAGE_SOURCE_CODEBUILD = "codebuild"
+
+
+def image_tag() -> str:
+    """Return the immutable-at-call-site image tag used by AgentCore."""
+
+    tag = os.environ.get("NBAWS_IMAGE_TAG", "latest").strip()
+    if not tag or any(ch not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" for ch in tag):
+        raise ValueError("NBAWS_IMAGE_TAG contains unsupported characters")
+    return tag
+
 
 def ecr_codebuild_image(
     scope: Construct,
@@ -28,8 +42,11 @@ def ecr_codebuild_image(
     repo_name: str,
     arm: bool = True,
     enable_build: bool = False,
+    image_source: str = IMAGE_SOURCE_CODEBUILD,
 ) -> tuple[ecr.Repository, CustomResource]:
     """把 docker_dir 的 Dockerfile 交给 CodeBuild 构建并推入 ECR。"""
+    if image_source not in {IMAGE_SOURCE_ECR, IMAGE_SOURCE_CODEBUILD}:
+        raise ValueError(f"unsupported image source: {image_source!r}")
     if not enable_build:
         raise ValueError(
             "Container CodeBuild custom resources require explicit enable_build=True."

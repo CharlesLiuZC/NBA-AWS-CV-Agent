@@ -14,6 +14,7 @@ runtime-long-run / observability-get-started 等页）：
 """
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
 
 from .. import settings
 from ..memory import session
@@ -24,6 +25,20 @@ def handle_invocations(payload: dict) -> dict:
     prompt = payload.get("prompt") or payload.get("input") or ""
     if not isinstance(prompt, str) or not prompt.strip():
         return {"error": "'prompt' must be a non-empty string"}
+
+    # 这些字段是战术板/证据查询的定位上下文。Runtime 只负责校验并把它
+    # 传给 Agent；事实仍由只读 tactical_board tools 从已发布 RunBundle 提供。
+    # 普通聊天可以不带它们，但一旦出现部分定位字段就拒绝请求，避免 Agent
+    # 在不完整的时间/版本上下文中猜测。
+    context, context_error = _invocation_context(payload)
+    if context_error:
+        return {"error": context_error}
+    if context is not None:
+        prompt = (
+            prompt.rstrip()
+            + "\n\n[READ_ONLY_EVIDENCE_CONTEXT]\n"
+            + json.dumps(context, ensure_ascii=False, sort_keys=True)
+        )
     sid = payload.get("sessionId") or session.new_session()
     from ..agent import build_agent
     agent = build_agent(payload.get("style"))
@@ -32,6 +47,52 @@ def handle_invocations(payload: dict) -> dict:
     text = str(result)
     session.append(sid, "agent", text)
     return {"response": text, "sessionId": sid}
+
+
+def _invocation_context(payload: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    """Validate optional versioned tactical-board context.
+
+    The context is intentionally a small transport contract.  It does not accept
+    coordinates, metrics, or arbitrary scene JSON from the caller, so a client
+    cannot bypass WorldState/Claim/VisualSpec by posting fabricated facts.
+    """
+
+    keys = ("run_id", "revision", "timestamp", "source_frame_index", "presentation_policy")
+    present = {key: payload.get(key) for key in keys if key in payload}
+    if not present:
+        return None, None
+    if not isinstance(payload.get("run_id"), str) or not payload["run_id"].strip():
+        return None, "run_id is required when evidence context is supplied"
+    if not isinstance(payload.get("revision"), str) or not payload["revision"].strip():
+        return None, "revision is required when evidence context is supplied"
+    if "timestamp" not in payload and "source_frame_index" not in payload:
+        return None, "timestamp or source_frame_index is required when evidence context is supplied"
+    if "timestamp" in payload:
+        try:
+            timestamp = float(payload["timestamp"])
+        except (TypeError, ValueError):
+            return None, "timestamp must be a finite number"
+        if timestamp != timestamp or timestamp in (float("inf"), float("-inf")):
+            return None, "timestamp must be a finite number"
+    else:
+        timestamp = None
+    frame = payload.get("source_frame_index")
+    if frame is not None and (isinstance(frame, bool) or not isinstance(frame, int) or frame < 0):
+        return None, "source_frame_index must be a non-negative integer or null"
+    policy = payload.get("presentation_policy")
+    if policy is not None and not isinstance(policy, dict):
+        return None, "presentation_policy must be an object"
+    allowed_policy = {"mode", "max_arrows", "max_spaces", "max_trajectories", "max_insights"}
+    if isinstance(policy, dict) and set(policy) - allowed_policy:
+        return None, "presentation_policy contains unsupported fields"
+    context = {
+        "run_id": payload["run_id"].strip(),
+        "revision": payload["revision"].strip(),
+        "timestamp": timestamp,
+        "source_frame_index": frame,
+        "presentation_policy": policy or {"mode": "focused", "max_arrows": 1, "max_spaces": 1, "max_trajectories": 1},
+    }
+    return context, None
 
 
 def create_sdk_app():

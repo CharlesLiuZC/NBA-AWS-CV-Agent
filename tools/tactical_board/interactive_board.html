@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBA Broadcast Code · Tactical Read</title>
+  <style>
+    :root {
+      --ink: #eef4f8;
+      --muted: #8a9bab;
+      --shell: #0c121a;
+      --shell2: #111b26;
+      --line: #2a3948;
+      --court: #fbfcfd;
+      --court-line: #1d2b38;
+      --blue: #2b8cff;
+      --blue-soft: #6caeff;
+      --red: #ef5367;
+      --green: #2ee69a;
+      --pink: #ff4e9b;
+      --orange: #ffb54a;
+      --cyan: #55d6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-width: 1060px; min-height: 720px;
+      color: var(--ink); background: radial-gradient(circle at 30% 8%, #172436 0, var(--shell) 44%, #080d13 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      letter-spacing: .01em;
+    }
+    .app { width: min(1480px, calc(100vw - 48px)); margin: 24px auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .eyebrow { color: var(--muted); font: 700 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 7px 0 0; font-size: 27px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+    .status { display: flex; gap: 9px; align-items: center; color: #bfd0dc; font: 700 11px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 18px var(--green); }
+    .workspace { display: grid; grid-template-columns: minmax(760px, 1fr) 315px; gap: 16px; align-items: stretch; }
+    .board-card, .rail { border: 1px solid rgba(151, 180, 207, .18); background: rgba(14, 23, 33, .88); box-shadow: 0 22px 70px rgba(0,0,0,.30); border-radius: 18px; overflow: hidden; }
+    .board-head { height: 58px; display:flex; justify-content:space-between; align-items:center; padding: 0 20px; border-bottom:1px solid rgba(151,180,207,.14); }
+    .game-meta { display:flex; gap:14px; align-items:center; color:#c9d6df; font:700 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .game-meta b { color: #fff; }
+    .phase { color:var(--cyan); }
+    .board-tools { display:flex; gap:6px; }
+    button { border: 1px solid #344657; color:#b9c9d4; background:#142231; border-radius:8px; padding:7px 10px; font:700 11px ui-monospace, SFMono-Regular, Consolas, monospace; cursor:pointer; transition:.18s ease; }
+    button:hover, button.active { color:#081119; background:var(--cyan); border-color:var(--cyan); }
+    .board-wrap { padding: 20px; background: linear-gradient(135deg, rgba(255,255,255,.03), transparent 65%); }
+    #board { width:100%; height:auto; display:block; border-radius:12px; background:var(--court); }
+    .timeline { display:flex; gap:12px; align-items:center; padding: 15px 20px 17px; border-top:1px solid rgba(151,180,207,.14); }
+    .timeline label { color:var(--muted); font:700 10px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    input[type=range] { flex:1; accent-color:var(--cyan); }
+    .time { width:58px; color:#fff; font:700 12px ui-monospace, SFMono-Regular, Consolas, monospace; text-align:right; }
+    .rail { padding: 18px; }
+    .rail-kicker { color:var(--muted); font:700 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing:.14em; text-transform:uppercase; }
+    .rail h2 { margin: 8px 0 18px; font-size:20px; letter-spacing:-.03em; }
+    .read-card { padding:14px; margin-bottom:10px; border-radius:12px; background:rgba(255,255,255,.045); border:1px solid rgba(170,196,215,.13); }
+    .read-card .label { color:var(--muted); font:700 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing:.12em; }
+    .read-card .value { display:flex; align-items:baseline; gap:8px; margin-top:4px; font:700 27px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .read-card .value small { font-size:11px; color:var(--muted); font-weight:500; }
+    .green { color:var(--green); } .orange { color:var(--orange); } .pink { color:var(--pink); } .cyan { color:var(--cyan); }
+    .explain { color:#aebdca; font-size:12px; line-height:1.6; margin-top:7px; }
+    .source { color:#66798b; font:10px ui-monospace, SFMono-Regular, Consolas, monospace; margin-top:8px; }
+    .legend { display:grid; gap:8px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(151,180,207,.14); }
+    .legend-row { display:flex; align-items:center; gap:8px; color:#aebdca; font-size:11px; }
+    .swatch { width:10px; height:10px; border-radius:50%; }
+    .swatch.blue { background:var(--blue); } .swatch.red { background:var(--red); } .swatch.gray { background:#657484; } .swatch.green { background:var(--green); border-radius:2px; }
+    .footnote { margin-top:15px; color:#607485; font-size:10px; line-height:1.5; }
+    svg text { user-select:none; }
+    .court-label { fill:#627181; font:700 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing:.1em; }
+    .player { cursor:pointer; }
+    .player circle { transition: r .18s ease, opacity .18s ease; }
+    .player:hover circle { r:20; }
+    .player text { fill:#fff; font:800 12px ui-monospace, SFMono-Regular, Consolas, monospace; pointer-events:none; }
+    .trail { fill:none; stroke:var(--blue); stroke-width:3; stroke-linecap:round; stroke-dasharray:8 8; opacity:.65; }
+    .route { fill:none; stroke:var(--cyan); stroke-width:5; stroke-linecap:round; filter:drop-shadow(0 0 5px rgba(85,214,255,.4)); }
+    .help-line { fill:none; stroke:var(--pink); stroke-width:3; stroke-dasharray:6 6; opacity:.85; }
+    .open-zone { fill:rgba(46,230,154,.16); stroke:var(--green); stroke-width:2; stroke-dasharray:7 7; }
+    .space-label, .route-label { fill:#183127; font:800 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing:.08em; }
+    .route-label { fill:#0a3448; }
+    .tooltip { position:fixed; pointer-events:none; z-index:10; display:none; padding:7px 9px; border-radius:7px; color:#dce8ef; background:#0d1822; border:1px solid #415567; font:11px ui-monospace, SFMono-Regular, Consolas, monospace; box-shadow:0 8px 28px rgba(0,0,0,.35); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><div class="eyebrow">BROADCAST CODE 12 · SPATIAL READ</div><h1>这一秒，传球窗口还来得及吗？</h1></div>
+      <div class="status"><span class="dot"></span> WORLD STATE / FRAME 184 · 5v5 COMPLETE</div>
+    </header>
+    <section class="workspace">
+      <article class="board-card">
+        <div class="board-head">
+          <div class="game-meta"><span class="phase">Q3</span><b>07:41</b><span>POSSESSION #24</span><span id="modeText">FOCUS READ</span></div>
+          <div class="board-tools"><button id="spaceBtn" class="active">SPACE</button><button id="routeBtn" class="active">ROUTE</button><button id="helpBtn" class="active">HELP</button></div>
+        </div>
+        <div class="board-wrap">
+          <svg id="board" viewBox="0 0 930 610" role="img" aria-label="NBA 2D tactical board">
+            <defs>
+              <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#13202c" flood-opacity=".28"/></filter>
+              <marker id="routeArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#55d6ff"/></marker>
+              <marker id="helpArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff4e9b"/></marker>
+            </defs>
+            <rect width="930" height="610" fill="#fbfcfd"/>
+            <g id="court"></g><g id="spaceLayer"></g><g id="routeLayer"></g><g id="helpLayer"></g><g id="players"></g><g id="hud"></g>
+          </svg>
+        </div>
+        <div class="timeline"><label>DECISION PREFIX</label><input id="clock" type="range" min="0" max="100" value="52"><span class="time" id="timeText">T+1.34s</span><button id="playBtn">PLAY</button></div>
+      </article>
+      <aside class="rail">
+        <div class="rail-kicker">evidence director · sparse mode</div>
+        <h2>关键回合读法</h2>
+        <div class="read-card"><div class="label">OPEN ZONE</div><div class="value green">1.34<small>sec</small></div><div class="explain">弱侧防守收缩前，底角到篮筐之间出现短暂可用窗口。</div><div class="source">WINDOW_RACE · DERIVED · CONF 0.86</div></div>
+        <div class="read-card"><div class="label">SHOT QUALITY</div><div class="value orange">0.62<small>score</small></div><div class="explain">出手点位于右侧肘区外沿；这里展示的是示例字段。</div><div class="source">ILLUSTRATIVE EXAMPLE · NOT OFFICIAL PACKET</div></div>
+        <div class="read-card"><div class="label">HELP LATE</div><div class="value pink">−0.4<small>sec</small></div><div class="explain">帮助防守者的到达时间晚于进攻路线的形成时间。</div><div class="source">DERIVED_WINDOW_RACE · CONF 0.71</div></div>
+        <div class="legend"><div class="legend-row"><span class="swatch blue"></span>进攻球员 · 5 人</div><div class="legend-row"><span class="swatch red"></span>防守球员 · 5 人</div><div class="legend-row"><span class="swatch gray"></span>裁判 · 观测位置</div><div class="legend-row"><span class="swatch green"></span>只显示一个关键开放空间</div></div>
+        <div class="footnote">当前视图只突出一个回合、一个主路线和一个空间变化。完整轨迹、Gravity 曲线与反事实在点击球员或切换详细模式后再展开。</div>
+      </aside>
+    </section>
+  </main>
+  <div id="tooltip" class="tooltip"></div>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    const court = {x: 78, y: 55, w: 560, h: 526};
+    const data = {
+      players: [
+        {id:'o1', team:'offense', label:'1', from:[25,9], to:[31,16], note:'ball handler · drive'},
+        {id:'o2', team:'offense', label:'2', from:[7,7], to:[9,8], note:'corner spacer'},
+        {id:'o3', team:'offense', label:'3', from:[43,23], to:[40,24], note:'weak-side wing'},
+        {id:'o4', team:'offense', label:'4', from:[29,17], to:[27,18], note:'screen action'},
+        {id:'o5', team:'offense', label:'5', from:[8,33], to:[10,30], note:'lift / replace'},
+        {id:'d1', team:'defense', label:'A', from:[28,13], to:[30,16], note:'on-ball defender'},
+        {id:'d2', team:'defense', label:'B', from:[20,20], to:[24,21], note:'help defender · late'},
+        {id:'d3', team:'defense', label:'C', from:[39,24], to:[38,24], note:'nail defender'},
+        {id:'d4', team:'defense', label:'D', from:[11,23], to:[13,22], note:'weak-side defender'},
+        {id:'d5', team:'defense', label:'E', from:[25,34], to:[26,32], note:'low man'},
+      ],
+      ball: {from:[25,9], to:[31,16]},
+      referee: [47,34],
+      openZone: {center:[36,23], rx:5.3, ry:3.1},
+    };
+    let state = {t:.52, space:true, route:true, help:true, playing:false};
+    const $ = id => document.getElementById(id);
+    const el = (tag, attrs={}) => { const n=document.createElementNS(NS,tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); return n; };
+    const pt = ([x,y]) => [court.x + x*court.w/50, court.y + court.h - y*court.h/47];
+    const lerp = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+    const line = (g,a,b,attrs={}) => { const [x1,y1]=pt(a),[x2,y2]=pt(b); g.appendChild(el('line',{x1,y1,x2,y2,...attrs})); };
+    function drawCourt(){
+      const g=$('court'); g.innerHTML='';
+      const x=court.x,y=court.y,w=court.w,h=court.h,s=w/50;
+      g.appendChild(el('rect',{x,y,width:w,height:h,rx:3,fill:'#fbfcfd',stroke:'#1d2b38','stroke-width':2}));
+      const paintX=x+17*s, paintW=16*s, paintY=y+h-19*s, paintH=19*s;
+      g.appendChild(el('rect',{x:paintX,y:paintY,width:paintW,height:paintH,fill:'#f2f6fa',stroke:'#80909e','stroke-width':1.4}));
+      const ft=pt([25,19]); g.appendChild(el('circle',{cx:ft[0],cy:ft[1],r:6*s,fill:'none',stroke:'#80909e','stroke-width':1.4}));
+      const rim=pt([25,5.25]); g.appendChild(el('circle',{cx:rim[0],cy:rim[1],r:.75*s,fill:'none',stroke:'#df6f2d','stroke-width':2}));
+      line(g,[22,4],[28,4],{stroke:'#1d2b38','stroke-width':3});
+      const arcPts=[]; for(let i=0;i<=80;i++){ const deg=158.72+(21.28-158.72)*i/80; arcPts.push(pt([25+23.75*Math.cos(deg*Math.PI/180),5.25+23.75*Math.sin(deg*Math.PI/180)])); }
+      g.appendChild(el('path',{d:'M'+arcPts.map(p=>p.join(',')).join(' L'),fill:'none',stroke:'#1d2b38','stroke-width':2}));
+      line(g,[3,0],[3,14],{stroke:'#80909e','stroke-width':1.4}); line(g,[47,0],[47,14],{stroke:'#80909e','stroke-width':1.4});
+      line(g,[0,47],[50,47],{stroke:'#1d2b38','stroke-width':2});
+      const labels=[['BASELINE · 0 FT',x+10,y-11],['HALF COURT · 47 FT',x+10,y+h+22],['NBA HALF COURT',x+w-116,y+h+22]];
+      labels.forEach(([t,tx,ty])=>{const n=el('text',{x:tx,y:ty,class:'court-label'});n.textContent=t;g.appendChild(n);});
+    }
+    function drawSpace(){
+      const g=$('spaceLayer');g.innerHTML=''; if(!state.space)return;
+      const [cx,cy]=pt(data.openZone.center),rx=data.openZone.rx*court.w/50,ry=data.openZone.ry*court.h/47;
+      g.appendChild(el('ellipse',{cx,cy,rx,ry,transform:`rotate(-12 ${cx} ${cy})`,class:'open-zone'}));
+      const n=el('text',{x:cx-42,y:cy-ry-10,class:'space-label'});n.textContent='OPEN ZONE';g.appendChild(n);
+    }
+    function drawRoute(){
+      const g=$('routeLayer');g.innerHTML=''; if(!state.route)return;
+      const p1=pt(data.players[0].from), p2=pt(lerp(data.players[0].from,data.players[0].to,state.t));
+      const p3=pt(data.players[0].to); const d=`M${p1[0]},${p1[1]} Q${p2[0]+35},${p2[1]-35} ${p3[0]},${p3[1]}`;
+      g.appendChild(el('path',{d,class:'route','marker-end':'url(#routeArrow)'}));
+      const n=el('text',{x:p2[0]+19,y:p2[1]-28,class:'route-label'}); n.textContent='DRIVE'; g.appendChild(n);
+      const t=el('path',{d:`M${p1[0]},${p1[1]} L${p2[0]},${p2[1]}`,class:'trail'});g.appendChild(t);
+    }
+    function drawHelp(){
+      const g=$('helpLayer');g.innerHTML='';if(!state.help)return;
+      const d=data.players[6],p1=pt(lerp(d.from,d.to,state.t)),p2=pt([31,16]);
+      g.appendChild(el('path',{d:`M${p1[0]},${p1[1]} L${p2[0]},${p2[1]}`,class:'help-line','marker-end':'url(#helpArrow)'}));
+      const n=el('text',{x:p1[0]-24,y:p1[1]-13,fill:'#b1246a','font-size':'10','font-family':'ui-monospace','font-weight':'800'});n.textContent='HELP LATE';g.appendChild(n);
+    }
+    function drawPlayers(){
+      const g=$('players');g.innerHTML='';
+      data.players.forEach((p,i)=>{
+        const pos=lerp(p.from,p.to,state.t), [x,y]=pt(pos), color=p.team==='offense'?'#2b8cff':'#ef5367';
+        const group=el('g',{class:'player','data-id':p.id});
+        group.appendChild(el('circle',{cx:x,cy:y,r:16,fill:color,stroke:'#fff','stroke-width':2,filter:'url(#shadow)',opacity:p.team==='offense'?'.98':'.9'}));
+        const text=el('text',{x,y:y+4,'text-anchor':'middle'});text.textContent=p.label;group.appendChild(text);
+        group.addEventListener('pointerenter',e=>{const tip=$('tooltip');tip.textContent=`${p.team==='offense'?'OFFENSE':'DEFENSE'} · ${p.label} · ${p.note}`;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';});
+        group.addEventListener('pointermove',e=>{$('tooltip').style.left=(e.clientX+12)+'px';$('tooltip').style.top=(e.clientY+12)+'px';});
+        group.addEventListener('pointerleave',()=>{$('tooltip').style.display='none';});
+        g.appendChild(group);
+      });
+      const [bx,by]=pt(lerp(data.ball.from,data.ball.to,state.t));
+      g.appendChild(el('circle',{cx:bx,cy:by,r:8,fill:'#f28b29',stroke:'#fff','stroke-width':2,filter:'url(#shadow)'}));
+      const [rx,ry]=pt(data.referee);g.appendChild(el('circle',{cx:rx,cy:ry,r:14,fill:'#647383',stroke:'#fff','stroke-width':2}));const rt=el('text',{x:rx,y:ry+4,'text-anchor':'middle',fill:'#fff','font-size':'10','font-family':'ui-monospace','font-weight':'800'});rt.textContent='R';g.appendChild(rt);
+    }
+    function drawHud(){
+      const g=$('hud');g.innerHTML='';
+      const [x,y]=pt([31,16]); const card=el('g',{}); card.appendChild(el('rect',{x:x+24,y:y-68,width:130,height:38,rx:7,fill:'#ffffff',stroke:'#ffb54a','stroke-width':2})); const t=el('text',{x:x+36,y:y-45,fill:'#9b620b','font-size':'11','font-family':'ui-monospace','font-weight':'800'});t.textContent='SHOT_Q  0.62';card.appendChild(t);g.appendChild(card);
+    }
+    function render(){ drawCourt();drawSpace();drawRoute();drawHelp();drawPlayers();drawHud(); $('timeText').textContent=`T+${(state.t*2.58).toFixed(2)}s`; }
+    function toggle(id,key){$(id).addEventListener('click',()=>{state[key]=!state[key];$(id).classList.toggle('active',state[key]);render();});}
+    toggle('spaceBtn','space');toggle('routeBtn','route');toggle('helpBtn','help');
+    $('clock').addEventListener('input',e=>{state.t=Number(e.target.value)/100;render();});
+    $('playBtn').addEventListener('click',()=>{state.playing=!state.playing;$('playBtn').textContent=state.playing?'PAUSE':'PLAY';if(state.playing) tick();});
+    function tick(){if(!state.playing)return;state.t+=.006;if(state.t>1)state.t=0;$('clock').value=state.t*100;render();requestAnimationFrame(tick);}
+    render();
+  </script>
+</body>
+</html>

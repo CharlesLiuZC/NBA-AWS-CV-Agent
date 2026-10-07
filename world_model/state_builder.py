@@ -58,12 +58,19 @@ def build(run_dir: Path = None, t0=None, t1=None, *,
         raise ValueError("build(): 需要 run_dir,或显式给出 tracks_jsonl/events_json/out_path")
     tracks_jsonl = Path(tracks_jsonl) if tracks_jsonl is not None else run_dir / "tracks.jsonl"
     events_json = Path(events_json) if events_json is not None else run_dir / "events.json"
-    team_map_json = Path(team_map_json) if team_map_json is not None else run_dir / "team_map.json"
+    # Explicit-path callers are allowed to omit team mapping.  The previous
+    # expression dereferenced ``run_dir`` even when it was intentionally None,
+    # which made the public pipeline entry fail before producing unknown teams.
+    team_map_json = (
+        Path(team_map_json)
+        if team_map_json is not None
+        else (run_dir / "team_map.json" if run_dir is not None else None)
+    )
     out_path = Path(out_path) if out_path is not None else run_dir / "worldstate.jsonl"
 
     events = json.loads(events_json.read_text(encoding="utf-8"))["events"]
     team = {}
-    if team_map_json.exists():
+    if team_map_json is not None and team_map_json.exists():
         team = {int(k): v["team"] for k, v in
                 json.loads(team_map_json.read_text(encoding="utf-8"))["tracks"].items()}
     frames = {}

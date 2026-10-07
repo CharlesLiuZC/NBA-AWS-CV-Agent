@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbaws.example/schema/space_control.v1.json",
+  "title": "NBA AWS derived space control sidecar",
+  "type": "object",
+  "required": ["schema_version", "status", "metric_name", "unit", "is_probability", "official_metric", "field", "provenance"],
+  "properties": {
+    "schema_version": {"const": "space_control.v1"},
+    "status": {"enum": ["derived", "insufficient", "degraded"]},
+    "metric_name": {"const": "space_control_score"},
+    "unit": {"const": "normalized"},
+    "is_probability": {"const": false},
+    "official_metric": {"type": ["null", "object"]},
+    "field": {"type": "array", "items": {"type": "array", "items": {"type": ["number", "null"], "minimum": -1, "maximum": 1}}},
+    "players": {"type": "array"},
+    "unknown_entities": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"type": "object", "required": ["source", "method", "notes"]}
+  },
+  "additionalProperties": true
+}
