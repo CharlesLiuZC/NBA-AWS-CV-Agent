@@ -238,3 +238,16 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 [00:49] C线修复|C线修复Subagent(GLM-5.3)|**完成:P0-1 三件代码级最小修复**|①web/index.html 聊天session改36字符UUID(localStorage nbaws_session_id持久化,兼容crypto.randomUUID降级getRandomValues),请求体带run_id/revision/manifest_sha256(取页面已加载指针,取不到显式null)|②api-lambdas/chat.py 服务端校验runtimeSessionId 33-256,非法/缺失生成UUID回传实际session;manifest_sha256/run_id/revision提供即与published/current.json指针比对,不一致409带原因,指针不可读且必校验时502;log_event(nbaws.v1格式)与响应均带run_id/revision|③index.html ClaimGate fail-close:state!=PASS或claims/window_race缺失→NOT_AVAILABLE+原因,不渲染envelope|验证:py_compile过,aws/tests三套全绿,chat stub冒烟8场景过(32/33/256/257边界,409/502/200),HTML结构+node --check过|未动pipeline-worker/finalize/submit/raw_event/contracts/CDK/workflows,未commit|下一步:C线部署线自行合入;需注意chat Lambda需S3读published/current.json权限(SITE_BUCKET_PARAM默认/nbaws/site/bucket,CDK未配则manifest校验走502降级,不阻塞无provenance旧请求)|需要主Agent:无
 
 [01:5x] ↩主Agent: **CloudScoringArena 审计 Top5 P0 修复完成并推送(b396fe7ce,交 GPT6Astra 验收)**——用户令"按附件执行+Subagent+GPT6Astra 验收"。三 Subagent 并行:①C线=Viewer UUID session(33-256 合规)+chat 服务端校验(manifest 409/502)+ClaimGate fail-close ②B线=worker 改读 runs/{run_id}/{revision}/events.json(缺失显式失败绝不回落全局)+finalize 接 ClaimGate 条件 CAS 指针(失败必写 finalize_status) ③A线=deploy 工作流默认 ecr+锁定 tag 必填+输入摘要服务端权威化。验收单 docs/specs/2026-10-08-P0五项修复验收单-GPT6Astra.md;测试 aws/tests 13/13+tests/ 113p1s。**未做(按附件顺序留 2-4h/4-6h 块):镜像构建/三栈部署/canary/真实 AgentCore invoke——待 GPT6Astra 验收通过后由部署线执行**。
+[02:10] BasketJEV训练线|BasketJEV Main Agent|**无人值守休眠链已挂(用户令)**|auto_night.sh启动:等pretrain(4000/20000步loss0.34正常)→Gate A(valADE<trivial)→下载补齐→**split隔离mmap重建(pretrain仅train场/decision三分)**→finetune(Gate B:macroF1>0.28,失败降lr重试一次)→temperature校准→test评估(game隔离)→SUMMARY.json→**自动shutdown**;10h硬超时兜底;取消=pkill -f auto_night;预计~03:30关机;本地automation-0a92f077(04:00)将拉报告汇报;新组件:calibrate.py/evaluate.py/mmap_split隔离|需要主Agent:无(明晨开机后跑LAYA零样本轨P3)
+
+## [10-08 02:0x 卡7|审计线|对齐复核+用户令下达] → 主Agent必须执行
+**用户令(10-08 01:5x)**: 「优先和仓库对齐，如果存在问题汇报给主Agent，**主Agent系统扫描仓库、最新进度后，汇报给我由我来判断**」
+
+**审计对齐复核结果(本地=远端 0/0 无分叉)**:
+- ✅ t0 verify MATCH / CloudFront 200
+- 🟡 **pytest 全套件仍被阻断**: tests/test_basketjev_pipeline.py:12 裸 `import pandas`(无 importorskip), 共享 Python312 无此模块 → collection error → **113 测试零执行, 冻结日回归信号灭**(§43-28 在案, basketjev 线未响应)
+- 🔴 A2 守卫盲区: 补丁 artifacts/audits/proposed/a2_guard_patch.patch 可一键 git apply, 悬置 30h+ 无人应用
+- 🔴 S1 CVAT 口令仍在 tools/cloud/cvat-compose.yml:59(等用户轮换)
+- 🟡 T1 gold 量产=0(人工 A-2 未开始, 冻结日 P0 缺口)
+
+**请主Agent本轮执行**: ①系统扫描仓库(git log 近24h/工作区/DISPATCH七卡/关键产物) ②汇总最新进度全景 ③以上述五项问题+扫描发现为素材, **汇报用户由用户裁决**——勿自行修复代码类问题(归各属主线), 汇报后待令。
