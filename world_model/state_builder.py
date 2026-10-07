@@ -22,7 +22,13 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schema import (FrameState, PlayerState, PosePoint, PoseLite, EventRecord,
-                    CameraState, BallState)
+                    CameraState, BallState, StateRef)
+
+BUILDER_VERSION = "state-builder-v0.2"
+# v2 shadow 序列化排除集:v1 模式输出不含任何 v2-only 字段 → v1 行为零变化
+_V1_EXCLUDE = {"schema_version": True, "state_ref": True,
+               "players": {"__all__": {"velocity_unit": True, "speed_unit": True,
+                                       "possession_state": True}}}
 
 
 def hip_mid(p):
@@ -39,9 +45,28 @@ def pt(k, i):
         return PosePoint(visible=False)
 
 
+def _resolve_run_id(run_dir: Path | None, run_id: str | None) -> str:
+    """run_id 解析(只读,不编造): 显式参数 > run_dir/meta.json.run_id >
+    run_dir 目录名 > "unknown"。state_ref.run_id 由此而来。"""
+    if run_id:
+        return run_id
+    if run_dir is not None:
+        meta = Path(run_dir) / "meta.json"
+        if meta.exists():
+            try:
+                v = json.loads(meta.read_text(encoding="utf-8")).get("run_id")
+                if v:
+                    return str(v)
+            except (json.JSONDecodeError, OSError):
+                pass
+        return Path(run_dir).name
+    return "unknown"
+
+
 def build(run_dir: Path = None, t0=None, t1=None, *,
           tracks_jsonl=None, events_json=None, team_map_json=None,
-          out_path=None, asof_window_s: float = 2.0):
+          out_path=None, asof_window_s: float = 2.0,
+          schema: str = "v1", run_id: str | None = None):
     """唯一 FrameState writer。
 
     输入两种等价给法:
@@ -50,17 +75,25 @@ def build(run_dir: Path = None, t0=None, t1=None, *,
         或指向不存在的文件 → 无分队信息,按 unknown 处理,不编造)
     as-of 纪律(审计§4.2 修复): 只挂 0 <= t_frame - t_event <= asof_window_s 的
     过去事件(默认 2s 回看窗,可配);未来事件绝不进入当前帧(future isolation,方案§2.2)。
+    schema="v2"(shadow,2026-10-06 卡5 BP5): 每帧增写 state_ref(run_id/seg_id/
+    source_frame_index/source_t_s/builder_version;pts 未接入=null)与
+    schema_version="framestate/v2";players 增写 possession_state 四态(无四态
+    证据来源一律 "unknown",不猜、不压 false)与 velocity_unit/speed_unit="px/s"
+    (仅当速度非 null);frame_id 保留(v1 兼容)但 state_ref 为权威。v1 模式
+    (默认)输出与既往逐字节一致(v2-only 字段被排除,行为不变)。
     返回输出文件 Path。
     """
+    if schema not in ("v1", "v2"):
+        raise ValueError(f"schema 只接受 v1|v2,收到 {schema!r}")
+    v2 = schema == "v2"
     if run_dir is not None:
         run_dir = Path(run_dir)
     elif tracks_jsonl is None or events_json is None or out_path is None:
         raise ValueError("build(): 需要 run_dir,或显式给出 tracks_jsonl/events_json/out_path")
     tracks_jsonl = Path(tracks_jsonl) if tracks_jsonl is not None else run_dir / "tracks.jsonl"
     events_json = Path(events_json) if events_json is not None else run_dir / "events.json"
-    # Explicit-path callers are allowed to omit team mapping.  The previous
-    # expression dereferenced ``run_dir`` even when it was intentionally None,
-    # which made the public pipeline entry fail before producing unknown teams.
+    # team_map 可缺省:显式路径模式不传且无 run_dir → None=无分队信息(unknown,不编造)
+    # (远端同义重构:run_dir 为 None 时不再解引用,pipeline_entry 显式路径模式可安全省略)
     team_map_json = (
         Path(team_map_json)
         if team_map_json is not None
@@ -74,10 +107,15 @@ def build(run_dir: Path = None, t0=None, t1=None, *,
         team = {int(k): v["team"] for k, v in
                 json.loads(team_map_json.read_text(encoding="utf-8"))["tracks"].items()}
     frames = {}
+    frames_meta = {}  # t → {"frame","seg_id"}(同 t 多行取首行;缺=null,不猜)
     with open(tracks_jsonl, encoding="utf-8") as f:
         for line in f:
             d = json.loads(line)
-            frames.setdefault(d["t"], []).extend(d.get("players", []))
+            t = d["t"]
+            frames.setdefault(t, []).extend(d.get("players", []))
+            if t not in frames_meta:
+                frames_meta[t] = {"frame": d.get("frame"), "seg_id": d.get("seg_id")}
+    rid = _resolve_run_id(run_dir, run_id) if v2 else None
     out = out_path
     n = 0
     with out.open("w", encoding="utf-8") as f:
@@ -111,7 +149,12 @@ def build(run_dir: Path = None, t0=None, t1=None, *,
                     track_id=p["id"],
                     pose=pl,
                     velocity=vel_px,
-                    speed=math.hypot(*vel_px) if vel_px else None))
+                    speed=math.hypot(*vel_px) if vel_px else None,
+                    # v2:速度带单位(§7.5;px/s,0.12s 差分窗);四态球权无证据来源
+                    # 一律 unknown(不压 false,不猜)
+                    velocity_unit="px/s" if (v2 and vel_px) else None,
+                    speed_unit="px/s" if (v2 and vel_px) else None,
+                    possession_state="unknown" if v2 else None))
             # as-of 事件挂载:只挂已发生(0 <= t - e_t <= asof_window_s,默认 2s)的事件。
             # 未来事件进窗口 = future isolation 泄漏(架构令:决策特征只读 [T0-2s,T0],
             # 真实结果严禁倒灌排序;审计§4.2 硬伤)
@@ -127,15 +170,26 @@ def build(run_dir: Path = None, t0=None, t1=None, *,
                 phase = "game_transition"
             else:
                 phase = "no_event_window"
+            meta = frames_meta.get(t) or {}
             fs = FrameState(
                 frame_id=int(t * 100), timestamp=t,
+                schema_version="framestate/v2" if v2 else None,
+                state_ref=StateRef(
+                    run_id=rid,
+                    seg_id=meta.get("seg_id"),
+                    source_frame_index=meta.get("frame"),
+                    source_t_s=round(float(t), 3),   # 原 t 保留 3 位小数(不截成 2)
+                    pts=None,                        # PTS 未接入 demux,不猜
+                    builder_version=BUILDER_VERSION,
+                ) if v2 else None,
                 camera=CameraState(shot_type="broadcast_halfcourt", homography_confidence=None),
                 ball=BallState(possessor=None, source="cv_track"),
                 players=players, events=win,
                 phase_hint=phase)
-            f.write(fs.model_dump_json() + "\n")
+            line = fs.model_dump_json() if v2 else fs.model_dump_json(exclude=_V1_EXCLUDE)
+            f.write(line + "\n")
             n += 1
-    print(f"WorldState v0: {n} 帧 → {out}")
+    print(f"WorldState v0 ({schema}, builder={BUILDER_VERSION}{', run_id=' + rid if rid else ''}): {n} 帧 → {out}")
     print(f"players均值: {sum(len(f2) for f2 in frames.values()) / max(len(frames), 1):.1f}")
     return out
 
@@ -146,6 +200,13 @@ if __name__ == "__main__":
     ap.add_argument("--window", nargs=2, type=float, default=None)
     ap.add_argument("--asof-window", type=float, default=2.0,
                     help="as-of 回看窗秒数:只挂 [t-窗, t] 的过去事件,默认 2")
+    ap.add_argument("--schema", choices=["v1", "v2"], default="v1",
+                    help="v1=兼容模式(默认,输出零变化);v2=shadow:每帧写 state_ref"
+                         "+possession_state 四态+速度单位(工程版 §7.2/§7.5)")
+    ap.add_argument("--run-id", default=None,
+                    help="v2 state_ref.run_id;缺省时读 <run-dir>/meta.json 的 run_id,"
+                         "再退目录名")
     a = ap.parse_args()
     rd = Path(a.run_dir)
-    build(rd, *(a.window if a.window else (None, None)), asof_window_s=a.asof_window)
+    build(rd, *(a.window if a.window else (None, None)), asof_window_s=a.asof_window,
+          schema=a.schema, run_id=a.run_id)

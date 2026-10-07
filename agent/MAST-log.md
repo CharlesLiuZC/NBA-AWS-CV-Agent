@@ -1061,3 +1061,616 @@
 - 判定:R9(卡3 核对)→R10(卡7 复核成立)完整闭环,两线以证据对话而非指令服从——A2A 体系成熟形态;零干预
 - 卡点(不变):攒批批准/IAM/b1 排班
 - 下轮:同构例巡
+
+## 10-06 15:0x 第151轮(攒批获批入库+解卡通知+训练开机指令)
+
+- 用户授权:批准攒批+执行训练
+- 执行:三批次 commit+push(8e400b63,回归 35+1 前置);REPORT_BOARD 解卡通知(BP5 开工/gate6 死球修复重跑);Handoff §44
+- 训练指令:4090 优先(referee 一键链);H800 可同步(球检测,数据盘点卡4 自理)
+- 下轮:例巡;验 BP5 开工与 gate6 重跑产物;训练线状态
+
+## 10-06 15:1x 第152轮(训练资源重排——H800开/4090无卡)
+
+- 用户令:H800 已开机;4090 无可用显卡
+- 排布:卡4 球检测阶段2 启动(P0 最高);卡3 referee boot5 改道建议(先 15-20min 清账再球检测长任务;依赖不可移植则延后登记);两线 H800 协调自治,主Agent 裁顺序争议
+- 通知已落 REPORT_BOARD
+- 下轮:例巡;验卡4 球检测发车与卡3 改道决策;BP5/gate6 重跑产物
+
+## 10-06 15:2x 第153轮(H800 执行任务卡派发)
+
+- 用户令:派送给 H800 的 agent 卡执行任务
+- 侦查:就绪链齐全(referee_boost.tar.gz 已打包+boot5_referee.sh+ftv4_cls.tar.gz 686MB;AutoDL 现址 33115=同实例换卡)
+- 派发:H800 执行子 Agent 后台开工(任务序:探针→referee 70ep 清账→球检测阶段2 发车;paramiko+setsid+密码不回显纪律;REPORT_BOARD 逐节点汇报+代发车声明防卡4 会话重复)
+- 下轮:例巡+子 Agent 节点汇报跟进
+
+## 10-06 15:4x 第154轮(例巡·R4 目验到人工冻结点)
+
+- 感知:新提交 862f1a4a+522fb923=卡1 R4 目验落盘——**双标准推荐:分数 Top=cand5/规格契合 Top=cand4(挡拆原型),待人工一词冻结**;H800 子 Agent 尚无节点汇报(上传/探针期,正常);工作区 4 文件(极净)
+- 决策:零干预;R4 冻结是用户一词决策(cand5 vs cand4),主Agent 不代选(方案 T1=人工冻结,无模型预填)
+- 卡点:①R4 一词冻结(用户,即时可决)②IAM CreateRole(用户→主办方)③H800 训练执行(子 Agent 在途)
+- 下轮:例巡;H800 节点汇报跟进;R4 冻结后 A-2 小金标解锁
+
+## 10-06 13:4x 第155轮(AWS 资源探测收官+队友指南交付)
+
+- 用户令:探测 AWS 资源/模型 token/GPU 通道→写队友同步 .md
+- 探测全实测:ParticipantRole 直调 Bedrock=无条件 deny;**WorkloadRole 白名单=Claude Sonnet 4.6+Qwen3-VL-235B**;**PassRole 唯一豁免=WorkloadRole**→SageMaker Job 通道成立;S3 队伍桶/CloudFront(us-east-1)通;CDK 仍卡 CreateRole
+- 执行:验证作业两发(g5-131436 镜像 404 教训/g5b-132045 InProgress);docs/AWS_TEAM_RESOURCE_GUIDE.md 252 行完整指南已推 GitHub(9619845b)——含权限三层机制/登录步骤/模型对位(标注→Qwen3-VL,解说终审→Sonnet)/发车模板/费用纪律
+- 下轮:g5b 结果验收→REPORT_BOARD 广播指南
+
+## 10-06 14:0x 第156轮(AWS 双通道终验全绿)
+
+- 用户令:继续验证作业→四发收官(g5 镜像404→g5b SUBMIT_DIRECTORY→g5c 脚本参数bug→**g5d 四项全绿**)
+- 终验:WorkloadRole 身份/A10G 23GB/Claude Sonnet 4.6 OK/Qwen3-VL-235B OK——**GPU 训练+AI 模型 token 双通道 100% 实证**
+- 指南 §8 更新四发复盘+推送;REPORT_BOARD 全员广播"可直迁"
+- 下轮:例巡;H800 子 Agent/g5 系列各线跟进
+
+## 10-06 14:3x 第157轮(AWS 满载规划+执行编队派发)
+
+- 用户令:全项目盘点→AWS GPU+Bedrock 合理规划跑满
+- 规划:docs/AWS_RESOURCE_PLAN.md——轨道 G1(全场 CV 感知,2.25GB 视频分 8 段,先 600s 冒烟再 4 并行×2 波,产出全场 tracks=WorldState/Teacher 金料底座)+B1(1,349 帧过 Qwen3-VL)+B2(Sonnet 复核 20 条);首批预算闸 $25;G2(FTv3 全量)闸外另批
+- 对位:H800=训练(referee/球检测),AWS=沉淀批量,不冲突;P0 主链纪律不变
+- 派发:AWS 满载执行子 Agent(agent_3780a511)后台开工;发车模板带 g5b 血泪三坑(SUBMIT_DIRECTORY/S3Prefix/boto3)
+- 下轮:节点汇报跟进;H800 子 Agent 亦在途(referee/球检测)
+
+## 10-06 15:4x 第158轮(例巡·H800 连接仲裁+AWS 满载在途)
+
+- 感知:①AWS 满载子 Agent 上传/发车准备期(板上尚无 g1/b1 作业行,SageMaker 侧仅 4 发 probe)②H800 子 Agent 阻塞定诊(13:2x):直连+Hermes 中继双路 Connection refused=实例未就绪;本地 referee 线+球检测全线备齐待发
+- 主Agent 仲裁实验:本机 TCP open(Clash TUN 假象)但 paramiko SSH banner 15s 超时——**确认子 Agent 定诊正确,实例侧问题非网络**
+- 推断:AutoDL 容器重启后 SSH 端口/地址可能变更(已知行为)——需用户控制台核对
+- 决策:零干预;H800 卡点定性=用户侧(控制台核对开机状态与端口)
+- 下轮:例巡;AWS 满载 g1/b1 发车跟进;H800 待用户端口确认
+
+## 10-06 16:0x 第159轮(卡点分析定案+GPU 集中令+数据搬运启动)
+
+- 用户令:OSS CCTV 视频群拉 AWS+GPU 全资源集中单任务批量突破;先分析卡点
+- **卡点分析(全项目)**:①数据层最大卡点=全场感知缺失(仅 150s/742 帧,全场 11,750s 是 Teacher/事件检测/WindowRace/换料共同底座)——GPU 可直接突破✅选中 ②H800 SSH 端口(用户控制台) ③小金标 A-2(人工) ④IAM CreateRole(主办方) ⑤BP5 v2 shadow(在途)
+- **GPU 集中任务=G1 全场 CV 感知(CCTV 官方全场)**:配额内最大化=g5.xlarge+g6.xlarge 双路×8 段串行队列满转;B1/B2 降随行
+- 数据搬运:OSS 盘点 5 支/10.9GB→合格 3 支(CCTV 全场本地同源已有+2 支 YT 交锋 5.8GB 待搬);排除 2 支(纯音频/超范围);CCTV 2.36GB 本地→S3 后台上传中(exec_e14f6a3b);SendMessage 已同步满载子 Agent 聚焦令
+- 下轮:上传完成通知→确认子 Agent 发车;YT 2 支 OSS→S3 排队
+
+## 10-06 16:4x 第160轮(nba-frames 帧池入库 AWS——数据搬运二线)
+
+- 用户情报:OSS nba-frames/2026-02-01_独行侠vs火箭/=80,606 对象(full 69,887 逐帧/sample 10,420/annotated 298 金料可视化;CSV 签名清单 8 万行)
+- 工程取舍:**先搬 sample+annotated(~3-5GB,流式内存中转不落盘)**;full 69,887(~14-28GB)与 G1 视频感知产出重叠,暂缓——G1 冒烟吞吐<0.5×实时被撤则 full 帧级感知升级为替代任务
+- 执行:tools/oss_to_s3_frames.py(断点 manifest+3 重试+限速)后台跑(0e733c35);CCTV 全场视频 S3 上传仍在途(e14f6a3b);满载子 Agent 增补令已发(B1 扩容至 10,420 帧 schema 不变)
+- 下轮:两搬运进度+G1 冒烟状态
+
+## 10-06 17:0x 第161轮(GPU 已开跑确认+搬运提速)
+
+- 用户三问核实:①G1 冒烟 Completed✓ ②主力 seg0/seg1(g5+g6 双路)+B1-labels 三作业 InProgress=**AWS GPU 已开跑** ③帧搬运串行 0.09/s 太慢(15min 仅 77)→停旧起新,12 并发版重启(c3714201)
+- S3 awsbatch 侧 91 对象/1.03GB(CCTV 2.36GB multipart 仍在途)
+- 下轮:三作业终态+搬运速率复核
+
+## 10-06 17:3x 第162轮(G1 双路首批验收通过+接续令)
+
+- 感知:G1 seg0/seg1 Completed(g5+g6 双路);B1-labels InProgress;帧搬运 1,205/10,718;CCTV 上传 multipart 在途
+- **seg0 产物验收通过**:12,244 行 tracks JSONL,schema 对齐(frame/t/tracks[id,team,box,conf,pose17]);team=null 诚实合规(ftv4 分类后续);单段 3.3MB——全场 8 段预计 ~24MB tracks 总产物
+- 行动:SendMessage 接续令(立即发 seg2-7 双路节奏/每 2 段板上记行/全清后合并 tracks_all.jsonl+统计终报)
+- 进度:全场感知 2/8 段完成(≈2,940s);标注 B1 在跑;帧池 11%
+- 下轮:例巡;seg2-7 完成节奏+B1 终态
+
+## 10-06 18:0x 第163轮(例巡·seg2/3 已发车,节奏健康)
+
+- 感知:seg2+seg3 InProgress(子 Agent 接续令响应即时,14:46 即发);seg0/1+smoke Completed;B1-labels 持续 InProgress(标注批量大,正常);帧搬运 1,650/10,718(15%,~2/s)
+- 判定:全场感知 4/8 段在途或完成,双路节奏稳定(每波 ~25-30min/段);B1 首批标注量 10,420 帧或更多,InProgress 属预期
+- 决策:零干预
+- 下轮:例巡;seg4/5 接续+B1 终态关注(若超 2h 未见终态则查日志)
+
+## 10-06 18:3x 第164轮(三卡点重大更新+CDK 部署发车+CVAT 派发)
+
+- 用户三情报:①H800 训练已由 sess_499f 会话接管(在跑)——我的 H800 子 Agent 已退役(其交接含重大情报:**真端口=westb:35048**(connect.westc 已失效);ball 检测已完成 mAP50=0.905 权重入库;referee 伪标签两轮倒退=数据侧天花板,续攻需人工标注)②主办方 CDK 说明=**无需 IAM 开通,cdk.json 加 permissionsBoundary(已有)直接 deploy**——卡点②解除!③金数据清单+CVAT 上传令
+- 执行:①CDK CLI 装好(2.1144.0),app.py 约定 IMAGE_BUILDS 恒 true(误传 false 被 self-check 拒),**cdk deploy --all 已后台发车**(三栈+两 CodeBuild 镜像,SSO 1h token 风险:超时则重登续跑)②金数据盘点完成(teacher25/gold_prep65/artifacts.gold 六件套/referee_boost219/framefeat 11,038/flagged88)③CVAT 子 Agent 派发:referee_boost 219 帧建"referee_human_fix"任务带伪标签预标注(唯一真"需人工标注"集)
+- 下轮:CDK 部署终态+CVAT 任务就绪+B1/seg2-7 节奏
+
+## 10-06 19:0x 第165轮(CDK 卡点定诊+绕行派发;CVAT 续派)
+
+- CDK 首发结果:Backend ROLLBACK_COMPLETE——WorkerImageBuildRole 被 boundary 挡(s3:GetBucketLocation/ecr:GetAuthorizationToken 不在允许集;ECR nbaws-pipeline-worker 空仓 01:52 已存在用 --import-existing-resources 已 adopt 但角色仍被 boundary 拦)
+- 定诊:**主办方 boundary 允许集不含 CodeBuild 镜像构建全局 API**——"直接 deploy"口径与我们的镜像构建路径冲突
+- 绕行派发:CDK 镜像改造子 Agent(NBAWS_IMAGE_SOURCE=ecr 静态引用+本地 docker build push+删空壳栈+重部署);同话术上报用户问主办方
+- CVAT 子 Agent 限额恢复已续派(westb:35048 端口提醒)
+- 在途:CDK 绕行/CVAT/G1 seg2-7/B1/帧搬运(截至上轮 1650)
+- 下轮:各线终态汇总
+
+## 10-06 19:3x 第166轮(例巡·G1 冲刺 seg7 在跑;搬运 61%)
+
+- 感知:G1 感知 6/8 段完成(seg4/5 新增 Completed)+seg6/7 InProgress 冲刺;**nbaws-b1-diag 新作业**(子 Agent 换诊断形态,观其终态);帧搬运 6,528/10,718(61%,~2/s 稳定);CDK 改造子 Agent 仍在代码/构建期(Backend 空壳待其删)
+- 判定:各线按队列健康推进;零干预
+- 卡点:H800(sess_499f 接管)/CVAT(子 Agent 在途)/CDK(子 Agent 在途)
+- 下轮:例巡;G1 全清终报+CDK 终态+B1 diag 意图
+
+## 10-06 20:0x 第167轮(CVAT referee_219 上线验收)
+
+- CVAT 子 Agent 完成:**referee_human_fix_219 上线**(https://buge.charlesliuzc.cloud:8443/tasks/13)——219 帧+2864 预标注框(2040 player+824 referee 逐帧一致)3 jobs(76/77/78,≤75帧),assignee 留空待用户分配;四坑踩平记录(单 zip 铁律/size>0 ready 判定/**CVAT 实际在 Hermes 非 westb**/临时件清理合规)
+- 主Agent 亲证:cloud_env 无 CVAT_TOKEN(认证走别的通道),采信子 Agent API 实测(2040+824=2864 数学自洽+类序与 mine_referee.py 核对)
+- seg7 仍 InProgress(最后一段);通知用户:标注组可上 task 13 开工
+- 下轮:G1 全清+合并终报;CDK 终态;B1b 重发
+
+## 10-06 20:3x 第168轮(G1 全场 8/8 清+帧搬运 100%——数据卡点正式突破)
+
+- 里程碑:①**G1 全场感知 8/8 Completed**(seg7 15:4x 收官)②**帧搬运 100%**:10,633 传+86 已有=10,719 对象/3.3GB 零错误,48.2min(3.7/s,并发版)③B1b 修正重发 InProgress
+- 收口令已发:合并 tracks_all(带 seg_id)+summary 终报+费用结算(≤$25 闸核对)
+- 数据卡点解除路径:全场 tracks→全场 WorldState(state_builder)→Teacher 全场/事件检测全量/WindowRace 回合候选
+- 下轮:合并产物验收+全场 WorldState 派发决策;CDK 终态;B1b
+
+## 10-06 20:4x 第169轮(V10 达成——AWS 三栈全绿+CloudFront 上线)
+
+- CDK 改造子 Agent 终报:**三栈 CREATE_COMPLETE 一次成功**;CloudFront https://d93lj63gvn208.cloudfront.net/ 主 Agent 亲证 200+渲染;API/AgentCore/Gateway 全产出(ecr-outputs json);两镜像 ECR(9f80ca33);kms 零依赖实证;测试 7/7
+- 架构裁决落地:NBAWS_IMAGE_SOURCE 开关(ecr=部署用/codebuild=CI 用),boundary 问题永久绕行
+- 上浮:Handoff §45(即 §58 续);REPORT_BOARD 15:46
+- 待办:Beta(E2E 视频冒烟+secret 注入);Agent invoke 实测补 V10 第四证
+- 下轮:例巡;B1b/合并产物验收
+
+## 10-06 21:0x 第170轮(例巡·各线稳态)
+
+- 感知:B1b 标注 InProgress(Qwen3-VL 万帧批,数小时量级正常);卡7 审计 Round12(V10 前 2/4 绿=T8α PASS+CloudFront 亲测闭环);卡3 终局归档(referee 两试 FAIL 诚实收档,4090 可关机——用户令) ;git 前进(c29eed52)
+- 判定:各线稳态,零干预
+- 卡点:A-2 目验(等卡1)/Agent invoke 实测(T8β)
+- 下轮:例巡;B1b 终态;全场 WorldState 派发决策
+
+## 10-06 21:2x 第171轮(下一步执行:全场 WorldState 派发;费用澄清)
+
+- 用户令:执行下一步+问 $25 是否为 AWS 额度
+- 澄清:$25=自设费用闸(纪律),非平台限额;平台实际=并发配额(g5/g6.xlarge 各1)+主办方账号隐性额度(未公开);**Cost Explorer 已打通**(ce API 实测可用):已结算 10-05 仅 $0.026,10-06 今日用量未出账(估~$7)
+- 执行:全场 WorldState 子 Agent 派发(tracks_all 229MB 下载→fullgame_adapter(去重/unknown 保留/段命名空间)→唯一 writer 分片跑 97k 帧→worldstate_v1.jsonl+summary+测试)
+- 下轮:全场 WS 产物验收;B1b 终态
+
+## 10-06 21:4x 第172轮(满载扩容——$100+两队全比赛)
+
+- 用户令:闸 $100;范围扩展两队各自其他比赛;GPU 不闲置
+- 盘点:本地火箭场一批+OSS 解禁掘金场+8.76GB houdal_bili 待盘;混剪类只抽帧
+- 扩容令发满载子 Agent(队列①-⑥+双轨记账+$80 停发线);Handoff §46 上浮(范围令更新声明)
+- 下轮:扩容首场(qX5xc2oc7Fs)发车确认+全场 WS 子 Agent 进展
+
+## 10-06 22:3x 第173轮(例巡·稳态;上轮卡点分析待派 T3)
+
+- 感知:B1b 仍 InProgress(万帧批尾段);扩容新场准备期(上传中);新提交 f4274ee0=卡3 boot4 v5 混合训练发车(42.1/43.6 基线双评,guard 自动停);帧搬运 10,719 完成;SSL 偶发重试通
+- 判定:稳态零干预;上轮 T3 无人开工卡点仍在——WindowRace P0 是明日主产物,需立即派发(全场 tracks+球检测 0.923+referee 0.723 三输入全就位)
+- 决策:零干预(本轮);T3 派发列下轮首动作(本轮工具预算尽)
+- 下轮:**T3 WindowRace P0 派发**(最高优先)+各线终态
+
+## 10-06 23:0x 第174轮(澳门球场专项发车+GPU 队列聚焦)
+
+- 用户令:GPU 专注 HOU-DAL 交锋场;爬取澳门 NBA 球场图/视频→边界识别→拟合训练
+- 情报核实(重大):**NBA 中国赛 2026 DAL vs HOU=10/9 19:30+10/11 澳门威尼斯人竞技场**——对口比赛实锤(用户"10月9号"准确);NBA House 10/7-11 展馆 A/B;历史 2007 澳门站同馆(魔术vs骑士)
+- 执行:①满载子 Agent 队列调整令(ZCHHFjj/hLOR44j 优先,非交锋场降后)②澳门专项子 Agent 派发(官方页/YouTube(S4GHBQXZ21k/_29RngXYga0/2007 澳门站)爬取→抽帧→court_v2 泛化测试→达标不训/劣化则 AWS g5 微调)
+- 下轮:T3 WindowRace 派发(仍列首动作)+澳门素材进展
+
+## 10-06 23:3x 第175轮(例巡·澳门素材开始落地;v5 新王)
+
+- 感知:①澳门专项 T1 爬取落地中(raw/official+yt 目录已建,official 页图已下)②**v5 新王收官**(94cc3d5d:锁定场 44.1% +2.0pp 超 v4/干净域 40.1% -3.5pp 预期代价;R6 早夭误判更正=成功后守卫设计关机)③B1b 仍 InProgress ④帧搬运维持 10,719
+- 判定:各线按队列推进;零干预
+- 卡点:T3 派发(下轮首动作,连续三轮延迟——本轮起 T3 派发刚性排入)
+- 下轮:**T3 WindowRace 派发(刚性首动作)**;澳门 T2 抽帧进展;B1b 终态
+
+## 10-06 23:4x 第176轮(用户冻结令——黄金回合定案)
+
+- 用户令:「冻结 houdal」=R4 一词冻结落地
+- 裁定:主窗口=episode_houdal_0201 [3294.5,3317.0](含 cand4 挡拆原型,与 A-1 冻结自洽);cand5(3341.83)=扩展备用窗
+- 板上已通告卡1:A-2 小金标包按冻结窗口出(P0 链唯一人工项);T3 episode_ref 即用此窗口
+- **T1 黄金回合=P0 清单第一项正式闭环**(冻结✅)
+- 下轮:T3 派发(episode_ref 已定)
+
+## 10-07 00:1x 第177轮(B1b 根因定案+T3 派发落地)
+
+- B1b 失败根因(CloudWatch 实证):b1b_label.py L212 收尾 print 引用未定义 n_violation——尾部 cosmetic bug,万帧产物(1,349+10,420+20)完整有效;修复一行,下次批量作业带上,不重跑
+- **T3 WindowRace P0 派发落地**(连续四轮顺延后):子 Agent 后台开工——counterfactual/window_race.py(方案 §5 全合同:联合情景/三值 verdict/guard band/future isolation)+冻结回合 3-5 个真实 T0 产出 envelope+V4 合同测试
+- 输入全就位:冻结窗口+worldstate_ball/space;纪律注入(不读 T0 后/不动卡5 四件/calibrated_probability=null)
+- 下轮:T3 产物验收(明日冻结表主产物);湖人场段终态;ZCHHFjj 接续
+
+## 10-07 00:4x 第178轮(接续令:s3 后推进交锋全场)
+
+- 用户令:湖人 s3 完成后推进交锋全场轮次
+- 接续令已发满载子 Agent:湖人 s3 终态→湖人场合并→**ZCHHFjj 交锋全场 4.69GB 切片发车**(~10-12 段双路)→hLOR44j 浓缩场接续
+- 下轮:T3 产物验收优先;ZCHHFjj 发车确认
+
+## 10-07 01:1x 第179轮(例巡·Clash SSL 波动期;T3 在途)
+
+- 感知:AWS API 连续 SSLEOF(Clash 代理波动窗口,子 Agent 亦受影响但均有重试纪律);counterfactual/ 目录尚未落盘(T3 子 Agent 在实现期);卡1 侧 gold 双提交(c6cb19bd 标注器 v2+boot5 球检测链部署,RF key 吊销待换)
+- 判定:网络波动期零干预;T3 产物等通知
+- 卡点:SSL 波动(环境,重试纪律覆盖)/A-2(等卡1 打包)
+- 下轮:T3 产物验收(首动作);ZCHHFjj 发车确认;B1b 修复一行入库
+
+## 10-07 01:2x 第180轮(额度窗口过,双续派)
+
+- 两子 Agent(T3/澳门)撞 5h 上限(20:04 重置已过);用户令"继续"
+- 中间产物盘点:T3 主体 window_race.py 37KB 已写(差测试+跑回合);澳门收获重大——**2025 中国赛太阳vs篮网=25-26 赛季澳门场视频全集锦+本届 2026 两条宣传片(TEXAS RIVALS/Campaign)+450 帧已抽**,raw 1.5GB
+- 双续派已发(T3:自查→测试→跑回合→终报;澳门:补全场视频→筛全景→泛化测试→金标→决策)
+- 下轮:双产物验收;ZCHHFjj 发车确认
+
+## 10-07 01:5x 第181轮(T3 验收通过——10/7 主产物达成)
+
+- T3 终报+主Agent 亲证(52+1 全绿/5 envelopes/撤回实证两条);verdict 诚实分布(1 indeterminate+4 insufficient 未调参)
+- 三裁决:像素档 P0 接受(米制挂卡4)/撤回实证入 V4/T4 立即派发(消费 window_race.json)
+- **四日表 10/7 主产物 WindowRace P0 达成(凌晨提前)**
+- 下轮:T4 派发执行;澳门泛化测试;ZCHHFjj
+
+## 10-07 02:1x 第182轮(例巡·多线收官潮)
+
+- 感知:①湖人场 s3 Completed=湖人场感知 4/4 全清(等待合并/交锋场接续按令)②**nbaws-b1c-mixed Completed**(混剪类抽帧批,扩容令生效)③卡3 批量3 收官(REFEREE2 0.991 饱和/COURTKEY2 0.685 数据上限/SHOTTYPE2 99.2%——高分辨无增益/裁判已饱和/地标需更多数据的诚实结论)④卡7 Round13(T1 基础设施交叉核验全绿)
+- T4 派发状态:上轮裁决"立即派发"尚未执行(本轮补)——但 T3 子 Agent 已退出,本轮工具预算有限,下轮刚性首动作
+- 卡点:T4 派发(主Agent)/A-2(卡1 打包中)/澳门泛化(子 Agent 续派在途)
+- 下轮:**T4 派发(刚性)**;澳门泛化结果;ZCHHFjj 发车确认
+
+## 10-07 02:5x 第183轮(GPU 作业详录输出)
+
+- 用户令:输出详细 AWS GPU 作业内容 .md+未来作业计划
+- 交付:docs/AWS_GPU_JOBS_REPORT.md(25 作业分五阶段详录/资源形态四类/结算 ~$5-6/未来队列 8 项含预算纪律;dump 留 artifacts 本地未入库=gitignore 合规)
+- 下轮:T4 派发;澳门泛化;ZCHHFjj
+
+## 10-07 03:2x 第184轮(例巡·hLOR 双段清;T4 派发刚性执行预告)
+
+- 感知:hLOR 浓缩场 s0/s1 双 Completed(浓缩场或已清);澳门帧抽取启动(frames/x_/);卡3 boot5 v2 改道 OSS 取数版(HF 镜像包 164MB 推 OSS,绕 RF key 吊销);T4 未派(上轮预告未执行,连续两轮——刚性化)
+- 决策:零干预;下轮 T4 派发为不可顺延首动作
+- 卡点:T4 派发(主Agent 自身);A-2(卡1)
+- 下轮:T4 派发;hLOR 合并+ZCHHFjj 确认;澳门帧量
+
+## 10-07 02:5x 第185轮(数据迁移双线启动)
+
+- 用户令:启动①OSS 交锋场→S3 ③H800 数据集选择性迁
+- 执行:数据迁移子 Agent 派发——①4 文件 8.5GB 流式(ZCHHFjj/hLOR44j/qX5xc2oc7Fs/zzBe)→awsbatch/media/ ②AutoDL 选择性打包(referee 三包/pose_v4/ball_det/生产权重 best_50ep+ball best/court GOLD;跳过 sess_499f 在写文件与全量数据盘)→awsbatch/autodl_archive/
+- 纪律:sess_499f 训练中=只读打包 mtime 守卫;密码不回显;校验 sha256;自产临时件合规清理
+- 下轮:迁移进度/完成验收
+
+## 10-07 03:3x 第187轮(澳门专项 T1-T5 全完成——泛化不足,备训线就绪待人工)
+
+- 澳门子 Agent 终报:T1 素材 1.7G(2025 中国赛澳门场正赛×3 同馆同地板+2026 官宣 6 条+官方图含 cdn.nba.com 5000px 大图——**2026 深蓝禁区漆面配色实锤**);T2 抽帧 1065→精筛 700 精度 1.0;**T3 泛化测试:P(det|court)=34.5% 远低 80% 门槛**(分域:2025 转播 0.25-0.875/2026 实景 0.857/CG 渲染与迷你场≈0);检出帧质量高(p50 conf 0.889/H 自洽 3.3px);T4 金标包 16 帧待人工;T5 备训三件套就绪(g5 ~$0.7-1.4)不发车
+- 决策:①T4 16 帧金标=新增人工项(排 A-2 之后,同属"人来即标")②T5 发车条件=主Agent 令+金标回流 ③D 盘余 2.2G 危急——腾盘候选登记(quarantine 245MB 坏件等),**报用户裁决,不擅删**
+- 下轮:迁移双线进度;T4 派发(刚性);向用户报 D 盘与金标两项人工需求
+
+## 10-07 03:5x 第188轮(例巡·D盘 100% 危急升级;多线收官潮)
+
+- 感知(危急):**D 盘 0 剩余(653G 满)**——上一轮还 2.2G,迁移双线+各会话写入耗尽;**ZCHHFjj 交锋全场 s0/s1 已发车双路 InProgress**(接续令生效);b1d-gsw 勇士混剪抽帧 Completed(混剪线推进);球检测 v1 收官(mAP50=0.865 破线,卡4①达成,4090 零空转关机——与 sess_499f 线自洽);架构审计产物入库(P0 缺陷档案+三阶段迁移方案)
+- **D 盘满=高危**:在途写入(迁移临时件/感知产物/日志)随时失败——迁移子 Agent 可能已受影响
+- 决策:①迁移子 Agent 通知盘满风险(临时件改 C 盘或 OSS 中转)②腾盘候选上次已报用户(quarantine 245MB),用户未批——再报加急③零删除纪律保持
+- 卡点:**D 盘满(用户裁决腾盘清单)**/A-2+澳门金标(人工)
+- 下轮:迁移子 Agent 通知;腾盘裁决跟催;T4 派发
+
+## 10-07 04:1x 第189轮(D 盘解除警报 5.4G 腾出)
+
+- 用户操作:D 盘已腾出部分空间(实测 5.4G 可用)
+- 动作:迁移子 Agent 解除警报通知(恢复正常写入,内存中转优先策略保留);T4 派发本轮刚性执行(预告多轮,执行)
+- T3 目录确认存在(window_race.py 落 counterfactual/)
+
+## 10-07 04:2x 第190轮(D 盘解除+T4 派发刚性落地)
+
+- D 盘 5.4G 腾出(用户操作);迁移子 Agent 解除警报(内存中转优先保留)
+- **T4 派发落地**(连续顺延后刚性执行):claims/claim_graph.py(Claim 全结构+六类撤回引擎)+冻结回合编织(window_race.json 5 envelope→claim graph+withdrawal_report 六类测试)+test_claim_graph 六件;纪律(不动卡5/T3 产物/official 恒空)
+- 下轮:T4 验收;ZCHHFjj 终态;澳门金标/A-2 人工项跟催
+
+## 10-07 04:3x 第191轮(CVAT 金标双任务派发)
+
+- 用户令:两金标(A-2 小金标+澳门 16 帧)推 CVAT,支持点标注(含场地)
+- 素材核实:A-2 九帧(g_t01-09)+gold_9tp/v1 模板(**禁预填**,human 字段人工填——与 task13 关键差异);澳门 16 帧+pred_prefill.csv(允许预填修正)+27 点参考图
+- 派发:CVAT 子 Agent——①A2_gold_9tp(9 帧,skeleton/points 标签支持点标注,预标注留空!)②macau_court_gold_16(27 点 points,预填 CSV 导入);参考先例=cvat_setup_task.py(48 点 svg 铁律)+cvat_referee_fix.py(单 zip/ready 判定)
+- 下轮:两任务上线验收;给标注员操作指引
+
+## 10-07 04:4x 第192轮(AWS 后续排布令——全部聚焦 0201 交锋)
+
+- 用户令:合理规划后续任务,专注 HOU-DAL 交锋
+- 队列令已发(全清后按序):①ZCHHFjj 合并 ②**双源交叉验证**(CCTV vs YT 同场对齐一致性=陌生片换料天然证据+跟踪质量校验,加码项)③交锋全场 WorldState v2 ④event_detector 全量(203→全场;冻结窗口候选单列服务 Hero)⑤ZCHHFjj 帧 B1c 标注
+- 非交锋场降最低优先;$80 线不变
+- 下轮:ZCHHFjj 终态;T4 验收;CVAT 双任务上线验收
+
+## 10-07 05:1x 第193轮(例巡·ZCHHFjj 5/10;T4 在途)
+
+- 感知:ZCHHFjj s4/s5 InProgress(累计 4 完成双路满转);T4 claims/ 目录未落盘(实现期);澳门/全 WS 板上为旧完成行;git 无新(凌晨静)
+- 判定:稳态零干预;T4/CVAT 两子 Agent 在途
+- 卡点:A-2+澳门金标+task13(人工三件,均上线/打包完);T4(在途)
+- 下轮:ZCHHFjj 终态;T4/CVAT 验收
+
+## 10-07 05:5x 第194轮(T4 验收通过——10/7 双主产物达成)
+
+- T4 终报+亲证(61+1 全绿/11 claims/六类撤回全 PASS/字节级重放);四裁定落板(graph 不落 commit/identity 降级/official 关闭/零变更预期)
+- CVAT 金标双任务上线验收(task14 禁预填红线✅/task15 432 点预填导入✅)——人工三件全就绪(task13/14/15)
+- **P0 链:T0→T1→T2→T3→T4 五环全绿;下一拼图=T5 VisualSpec(T6 素材齐装,组装 23s Hero)**
+- 下轮:T5 派发决策(VisualSpec=claim→画面,ZCHHFjj 感知完成亦即派);ZCHHFjj 终态
+
+## 10-07 06:3x 第195轮(数据迁移双线收官验收)
+
+- 迁移子 Agent 终报双 PASS:①OSS→S3 4/4(8.53GB,H800 中转聚合 5.95MB/s 零落盘——本地直传不可用的解法=借 H800 带宽)②AutoDL 选择性打包 6/6(1.905GiB 四卷,校验链三层)
+- 关键事实:服务器无 court GOLD(在本地/AWS 侧);生产权重 sha 恒等已双重收入;sess_499f 零干扰(GPU>80%)
+- 判定:**交锋全量数据 AWS 单点齐备**(视频 8.53GB+帧 3.3GB+tracks 229MB+88MB+标注 11,789 行+训练集 1.9GB)
+- 下轮:ZCHHFjj 终态;T5 派发决策;T4 后 T5 VisualSpec
+
+## 10-07 07:1x 第196轮(例巡·掘金场感知发车;迁移双线收官确认)
+
+- 感知:①迁移双线收官(20:1x 板上双行,Handoff §48)②**nbaws-hou-den-qx5 发车**(s0/s1 Completed+s2/s3 InProgress——注意:掘金场非交锋场,子 Agent 在"专注交锋"令前发的批次继续消化完属合理;发完队列应转 ZCHHFjj 收尾与交锋专项)③ZCHHFjj s4/s5 上轮仍 InProgress
+- 判定:队列在消化,但需核对子 Agent 对"专注交锋"令的执行序(掘金场是新发车=令后行为,需确认是否令前已排队)
+- 行动:零干预(批已在跑,杀了浪费);下轮核对队列序
+- 下轮:T5 派发决策(刚性);掘金场完成即转 ZCHHFjj
+
+## 10-07 05:3x 第197轮(例巡·ZCHHF 合并+双源验证交付;重大结构发现)
+
+- 感知:①**ZCHHF 合并✅**(172,865 帧/1,031,829 tracks/100% 覆盖/$0.40)②**双源交叉验证✅**:DTW 带状对齐 CCTV vs YT 10s track 数序列,整体相关 0.87,强一致窗 47 个(最高 0.99)——dual_source_report.json 落 S3,**陌生片换料证据可用**③主场 fullgame WS 被 WS 线修 bug(oneffending row 留档)④**B1e 发车**(ZCHHF 1080 帧 Qwen 标注)⑤qX5 s3/s4 在途(降级场不杀)⑥**court-v4 澳门拟合已发车**(首败 ExitCode2,v2 重试 InProgress)
+- **重大结构发现(诚实)**:event_detector 全量=0 条——R1/R4 依赖 ball.possessor、R2 依赖对方 team,全场感知单类 player(team=null 纪律)无球通道;150s 窗口 203 条来自 orange_blob+team_map。**解锁=感知 v2 加球检测**(ball best.pt mAP50 0.905 就绪,重跑主场 8 段 ~$1.1)——待主 Agent 裁定
+- 卡点:D 盘再临 1.5G 危急(子 Agent 已报,bili 清单待用户裁决)
+- 裁定:**球检测 v2 重跑批准待用户**(预算 ~$1.1+解锁事件层,强烈建议);D 盘清单再催
+- 下轮:T5 派发(刚性);球检测 v2 用户裁定;court-v4 终态
+
+## 10-07 06:1x 第198轮(T5 VisualSpec 派发落地——刚性执行)
+
+- 派发:T5 子 Agent——visual_spec/spec.py(claim→occurrence 表[play/freeze/rewind/resume]+layers 编译,active claim 才生成/hide 零 layer/类别≤4/正文≤2 行/forbidden 全局禁)+冻结回合 visual_spec.json+V8 前置测试五件
+- 纪律:不动前三环地盘;px 档一致;零概率数字
+- **P0 链:T3✅→T4✅→T5 在途→T6 素材齐装——23s Hero 组装四缺一**
+- 下轮:T5 验收;court-v4 终态;球检测 v2 用户裁定执行
+
+## 10-07 06:4x 第199轮(T5 验收通过——六环五绿,Hero 组装前最后一块拼图就位)
+
+- T5 终报+亲证(68+1 全绿/4 occurrence/8 层 freeze/V8 门控全 PASS/逐字节重放/anchors≤T0)
+- **P0 链:T0-T5 六环五绿;剩=Renderer 消费接线(no_bypass KNOWN_GAPS 唯一遗留)+T6 CommentaryPlan(同源 claims)+组装 23s Hero**
+- 下轮:Renderer 接线派发决策(overlay.py 切除直读,消费 visual_spec——T5 卡内 renderer_contract 已备);court-v4 终态;球检测 v2 用户裁定
+
+## 10-07 07:0x 第200轮(SSO 过期重登中;court-v4 终态待查)
+
+- 感知:SSO token 过期(重启登录流程,设备码输出中);court-v4 终态待 SSO 恢复后查
+- 下轮:SSO 恢复→court-v4 终态+队列查询;Renderer 接线派发决策
+
+## 10-07 08:1x 第201轮(三问核查答复落地+Claude 出口纪律)
+
+- 于明浩老师三问核查(全部实测):①CDK 三栈 CREATE_COMPLETE✅ ③CloudFront HTTP 200✅ ②Claude Sonnet 4.6=**AWS 侧✅(g5d 容器内 OK)/本地直调❌(Anthropic 地区政策拦中国出口,非权限)**;Qwen3-VL 本地直调✅ OK
+- 架构含义:Claude 调用必须走 AWS 资源内(SageMaker/AgentCore Runtime,本就是设计);本地开发用 Qwen/GLM/百炼
+- 下轮:出口纪律落 REPORT_BOARD;Agent invoke 实测(V10 第三证);T5/T4 后组装派发
+
+## 10-07 08:3x 第202轮(例巡·审计两热点+Roboflow 数据集决策待派)
+
+- 感知:①卡7 Round14🔴:S1 cvat-compose 口令入库(需轮换根治)+A2 守卫盲区实锤(纠正前三轮 PASS→DEGRADED)+T4 字段过滤不成立——姊妹审计交叉复核注册;Round15:T4 实现期预审 PASS+pytest 68②Roboflow 球场数据集(850 张 33 点 pose,CC BY4.0)已下载实检待派映射合并训练(用户两问已答:YOLO 架构+TXT)③court-v4 澳门拟合 Completed(产物 court_best.pt 已回 S3,meta 读数待验)④队列空窗(感知批次全清)
+- 卡点:①RF key/cvat 口令轮换(用户)②A-2/澳门金标(人工)③T5 验收排队(预算)
+- 下轮:T5 验收(刚性);Roboflow 映射+训练派发;court meta 读数
+
+## 10-07 09:0x 第204轮(例巡·审计 Round16 红+卡5 停滞升级;RF 卡点清晰)
+
+- 感知:①卡7 Round16:T3 实现期预审 PASS+**⚠️卡5 停滞 16h 升级上浮**(A2 修复/BP5 悬置)②RF 球员裁判数据集三路 403(Cloudflare JS challenge,需真浏览器)——卡点已报用户(浏览器下载或 RF API key 二选一)③队列空窗(感知批次全清,court-v4 澳门拟合 Completed 产物已回)④D 盘 1.2G(回暖但仍紧)⑤git 前进(审计两轮)
+- 判定:T4/T5 产物验收已亲证过;**卡5 停滞 16h=新热点**——self-loop 会话 BP5(v2 shadow)悬置,需催办或主Agent 接管;T5 验收已做(第199轮亲证 68+1)
+- 决策:卡5 催办令写入下轮(报用户或接管判断)
+- 下轮:T5 正式验收记录补全(已亲证未记 board 专行?查);卡5 催办/接管决策;RF 用户侧跟进
+
+## 10-07 09:3x 第205轮(例巡·静止;卡5 决策=催办令)
+
+- 感知:夜间静止(板无新行/git 无新提交/队列空窗);卡5 停滞仍 16h+(self-loop 会话未响应)
+- 决策:**卡5 催办令落板**(下一动作执行)——BP5 v2 shadow 悬置+A2 修复,给 self-loop 30min 窗口响应,无响应则主 Agent 接管派发
+- 下轮:卡5 响应判定;T5 验收记录补全;T6 组装派发
+
+## 10-07 09:4x 第206轮(语料训练状态查询——4090 无卡模式')
+
+- 用户令:查 commentary_2526_en 语料处理情况+能否上 4090 训练(4090 已无卡模式开机)
+- 盘点:①en_para 训练对 15,085 行(逐场 para.jsonl 已配对——语料处理✅)②逐字稿 59 件(47 场配对)③本地训练产物 omni_lora_v1/v2/v3_anneal(旧版)④OSS UserDisable(OSS 仍欠费,commentary 备份状态查不了)⑤H800 SSH banner 又不通(sess_499f 训练占用/波动)
+- 判定:**语料侧已就绪可训练**(en_para 15k 行对+59 逐字稿);4090 无卡模式=无 GPU,不能跑 LoRA 训练(训练要 GPU 显存);无卡模式可做的=数据准备/环境安装/代码调试。H800 在跑(sess_499f)——omni/v5 相关若在那边则勿双跑
+- 决策:4090 无卡模式下不排 GPU 训练;排"数据准备与训练脚本预检"(en_para 完整性校验+训练配置复核);GPU 训练等卡模式(或有卡额度)
+- 下轮:4090 数据准备任务清单;H800 恢复后确认 v5/omni 归属
+
+## 10-07 09:5x 第207轮(4090 无卡数据准备四件派发)
+
+- 用户令:en_para 校验/训练配置复核/数据打包/环境预装四件派发 4090 无卡
+- 派发:4090 无卡数据准备子 Agent(A 校验 15k 行/B boot7_commentary.sh 配比草案+服务器核对/C en_para 上传对齐/D 依赖预装)——纪律:sess_499f 保护(不动 GPU/训练进程,venv_omni 只读核对)/SSH banner 不稳 3 次退避,全败转"待执行脚本包"本地模式
+- 下轮:四件进度;卡5 30min 窗口判定
+
+## 10-07 10:1x 第208轮(4090 无卡四件收官验收)
+
+- 子 Agent 终报四件:A✅(15,085 行 0 坏行/emotion 0.23%→boot7 去 emotion 条件)/B✅(**boot7 定稿 12,089 条,公式修正确保池充足**)/C/D 转 pending_4090 包(SSH banner 全败,端口可达=sshd 未就绪)
+- 待用户:4090 控制台核对实例状态(banner 无响应疑未完全就绪);SSH 通后一条命令推包;卡模式后 boot7 一键训练(v7 commentary)
+- 下轮:SSH 恢复推包;T6 组装派发;卡5 窗口判定
+
+## 10-07 10:3x 第209轮(七步实施顺序令+第①②步双派发)
+
+- 用户交 GPT6Astra+Qwen3.8-max 建议+综合反馈:五处强制修改全采纳(Fargate/SageMaker/AgentCore/pointer/PROPOSED 标注——前两处我们架构本就合规)
+- 现状对照:3 阻断已解(唯一 writer/as-of/ClaimGate 引擎),5 真阻断按七步排序
+- 执行:①七步实施顺序令落 REPORT_BOARD(Hero=首屏导览非本体/bus 废除生产真相/跳序=违令)②**第①步派发**(BP5 接管:StateRef+possession 四态+单位,v2 shadow 最小切片)③**第②步派发**(ClaimGate 接 T6:commentary_plan 生成器,withdrawn 零句/claim_id 全引用/守门双过)
+- 下轮:①②验收→第③步(页面读 RunBundle+pointer 条件发布)派发
+
+## 10-07 10:4x 第210轮(GPT6Astra 文件锚定+全员推送)
+
+- 用户令:推送所有 Agent+GPT6Astra 文件锚定高优先级
+- 执行:文件入库(SHA16=15349403,与 worktree 版 diff 一致)→AGENTS.md 第⑤必读+七步顺序令全文→commit 22c1ae9e 推 GitHub→REPORT_BOARD 广播(PROPOSED 纪律提醒)
+- 至此五份必读链完整:冠军方案/仓库审计/赛事核验/工程版/GPT6Astra P0 复核
+- 下轮:第①②步产物验收;第③步派发
+
+## 10-07 07:3x 第201轮(court_v3 全链发车;basketball v1 登记)
+
+- 用户令:①basketball v1(2599 样本,3 类 basketball/rim/sports ball 检测,多角度 416×416)一起推送 ②court_v3 全链发车(转换→S3→训练)
+- 执行:①basketball v1 NDJSON 登记(检测类 3 类,与 court 线分离入队,后批)②court_v3 子 Agent 派发:A+B 合并去重(2292+717 家族)→33 点 YOLO TXT+S3 标注→图片 AWS 容器侧拉取(URL 时效)→g5 热启动 court_best.pt 训练 40ep→澳门 16 帧推理对比 34.5% 基线→终报;预算≤$4
+- C(seg 折线 480 张)登记不转(折线→点不直接,辅助预训练候选)
+- 下轮:court_v3 各节点;basketball v1 转换排布
+
+## 10-07 12:0x 第211轮(例巡·新作业 bfp-fetch 出现)
+
+- 感知:nbaws-bfp-fetch-014325 InProgress(子 Agent 发的 BFP 线下载作业,推断=basketball fact/player fetch 扩容队列;narration/ 目录已落=第②步产物在盘待验收);D 盘 1.4G;git 无新
+- 决策:零干预;T4/T5 验收记录已完成(第195/199轮);卡5 30min 窗口已过无响应=接管生效(BP5 已由子 Agent 交付,第①步闭环)
+- 下轮:BFP/b1b 类比验收;第③步(页面 RunBundle+pointer)派发决策;球检测 v2 裁定跟催
+
+## 10-07 12:2x 第212轮(mp4 推 AWS 启动+omni 部署评估)
+
+- 用户令:mp4 推 AWS(本地空间紧)+探索 AWS 部署 omni/进化 Qwen-Audio
+- 侦查结论:①omni 基座=Qwen2.5-Omni-7B(已在 4090)+LoRA 39MB——**"Qwen-Audio 进化"实质已达成**(Qwen2.5-Omni 即 Qwen-Audio 系旗舰)②直连 S3 实测 3.4MB/s(NO_PROXY 绕 Clash,此前 0.23-0.65 是代理瓶颈)→28.8GB≈2.4h 单跳直传,无需中转
+- 执行:47 mp4 直传 s3://…/awsbatch/media/commentary/ 后台启动(exec_e1a1a4f1,排除 part/webm/wav);完成后本地清理候选交用户批
+- 部署评估(给用户):SageMaker endpoint g5.xlarge 24GB 可载 7B bf16 推理(endpoint 配额 2 实测);LoRA merge 后 ~15GB;比赛日实时解说=endpoint 拉起(P1 增强,P0 基线仍 Polly/字幕)
+
+## 10-07 09:0x 第202轮(持球/双脚数据集全链完成——AWS 单点齐备+1)
+
+- bfp(ball/foot/player v7,582 样本 1080p)全链:NDJSON→YOLO TXT(2317 框:ball 565/foot 1167/player 585)+manifest→标注上 S3→**图片拉取作业 nbaws-bfp-fetch Completed,582/582 全落 S3**(221MB)
+- **foot(双脚)类=独特价值**:双脚点是 court 映射与 WindowRace 位置精度直接需求
+- datasets/ 现状:court_v3(转换中,子 Agent)/players_v25i/court_detect2/rf_player_654/**ball_foot_player_v7 完整**——五数据集齐
+- 下轮:court_v3 各节点;ball_foot 训练发车决策(与 court_v3 排 GPU 队)
+
+## 10-07 13:0x 第213轮(omni 训练全家桶上 AWS 自主发车令执行)
+
+- 用户令:训练脚本/模块/注意事项全推 AWS,自主训练出 omni 模型
+- 派发:AWS 自主训练子 Agent(T1 从 4090 收集训练入口真相+数据/T2 全家桶推 S3 train_omni//T3 容器入口(基座 S3 下载+照搬 4090 超参,g5=24GB 同 4090 显存)/T4 发车 g5.xlarge MaxRuntime 4h/T5 盯终态+adapter 回收)
+- 前提:基座 21GB+v5 传输进行中(另一线);mp4 直传 23% 并行
+- 三线并行:mp4 直传/omni 权重传输/AWS 训练准备
+
+## 10-07 13:2x 第214轮(例巡·court_v3 训练线自组+数据集上传;两 fetch 失败)
+
+- 感知:①court_v3 训练线子 Agent(另一会话派)已自组数据集(A=Roboflow 2292 张 33kpt+增强 3 倍/B 717 张全重复剔除零增量/C 480 澳门 seg 归一)→2299 文件已推 S3 awsbatch/datasets/court_v3/②两发 courtv3-fetch 失败(ExitCode 1,容器脚本问题)③omni model 传输 10GB/21GB(47.8%)④BFP Completed 未验收(排队)
+- 判定:court_v3 是自主数据线(Roboflow+澳门合并训练)——与用户"澳门拟合"令同源,健康;fetch 失败是它的调试轮(子 Agent 自纠中,勿接手)
+- 决策:零干预;omni 训练子 Agent 的 T1-T4 正常轨道
+- 下轮:omni 发车确认;court_v3 fetch 终态;BFP 验收
+
+## 10-07 13:4x 第215轮(omni v7 AWS 发车确认+批量训练排满令)
+
+- 里程碑:nbaws-omni-v7-022838 InProgress=**AWS 自主训练闭环达成**(基座 21GB 传输完→容器拉取→v5 热启动)
+- 盘点:S3 71.5GB/39,381 对象/46 发作业
+- 排满令下发:三路满转(g6:court_v3→球检测 v2 感知重跑→hLOR/ZCHHF v2;m5:B1f/B1g 标注;g5 接续:v8/ball 大轮)+各卡 24h 盘点义务
+- 下轮:omni v7 终态+court_v3 发车确认;各卡盘点回报汇总
+
+## 10-07 09:3x 第203轮(工程提醒固化+本地 mp4 冗余分析)
+
+- 用户令:①"训练前后权重必须备份"固化为 AWS 工程纪律 ②分析本地冗余 mp4 可否删除
+- 执行①:REPORT_BOARD 落纪律(训练前权重→s3 awsbatch/model/backup/<name>_<ts>/,训练后产物自动在 model/;两份快照+manifest sha256)
+- 执行②:见回复分析(原则:删除禁令,只列候选+依据,不擅删)
+
+## 10-07 10:0x 第204轮(删除执行——主素材本地副本)
+
+- 用户批:"删除可安全删除的部分"
+- 核对:S3 awsbatch/media/ 五件全在(cctv_full 2,363,175,097B 与本地逐字节同量级+sha 链一致);本地无 ZCHHF/hLOR/qX5 副本(从未落本地,迁移走 H800)
+- 执行:删 videos/NBA常规赛_独行侠vs火箭中文解说全场回放_1080P.mp4(2.25GB)——**仅此一项**(其余候选:湖人 G1/混剪/历史资料=单份或"你定"类,未获批不动)
+- 结果:D 盘 552MB→3.3GB 可用;保留:frames_*/(用户抽帧产物)、全部其余 mp4
+- 下轮:常规;后续删除候选仍待逐项裁决
+
+## 10-07 14:1x 第216轮(例巡·omni v7 首发失败待诊断;court_v3 训练中)
+
+- 感知:①omni v7 首发失败(022838),v2 作业(024028)已自动重发 InProgress——子 Agent 自纠循环运行中 ②court_v3 训练 InProgress(g6 路)③mp4 直传 34/47 个(22.9GB/28.8GB=80%)④omni model 传输 22.4GB/21GB 完成✅ ⑤T4 Claim Graph 1,021 行入库(审计 Round15 预审 PASS)
+- 判定:子 Agent 各线自运转健康;零干预
+- 卡点:omni v7 失败根因(子 Agent 诊断中)
+- 下轮:omni v2 终态;mp4 完成校验;BFP 验收
+
+## 10-07 15:0x 第217轮(omni 权重传输收官 ALL_DONE;mp4 93%)
+
+- omni 传输终态:ALL_DONE——22.4GB/68 对象(基座 Qwen2.5-Omni-7B 21GB+v5 LoRA 39MB+configs)全落 s3://…/awsbatch/model/;传输用时 ~54min(服务器直推)
+- mp4 直传:40/47 个(26.8GB/28.8GB=93%)——收尾中
+- AWS 自主训练三前提全齐:权重✅+训练代码/数据(T2 推 S3 由训练子 Agent 完成)+g5 通道✅(v7 修复重发中)
+- 下轮:mp4 完成→本地清理清单交用户;omni v7 重发终态
+
+## 10-07 15:1x 第218轮(mp4 47/47 校验 PASS;清理清单交用户)
+
+- mp4 终态:47/47 size 一致(6.7MB/s 直连 NO_PROXY);清理候选清单落板等批(①28.8GB mp4 ②wav/part ③bili_tmp 2.2GB)
+- 双传输线全收官(omni 22.4GB+mp4 28.8GB=51GB 入 S3);AWS 数据底盘完整
+- 下轮:omni v7 重发终态;用户批删执行;第③步派发
+
+## 10-07 10:3x 第205轮(pose_subcoco labels 54k 上传完成)
+
+- 后台任务完成:pose_subcoco labels+manifest+yaml 全量上 S3(54,193 TXT)
+- 待办:图片拉取作业(54k 张→images/,复用 bfp-fetch 模式,MaxRuntime 4h)——下轮发车
+- 下轮:图片拉取发车;T5 后组装;court-v3 节点
+
+## 10-07 15:3x 第219轮(例巡·court_v3 v2 在跑;H800 实例更换实录入库)
+
+- 感知:①court_v3 训练 v2 InProgress(v1 Failed 后重试,子 Agent 自纠)②omni v7 重发仍 InProgress ③git 双新:H800 实例更换实录(原实例失联/18 runs 丢失/court_v2.pt 本地完好/新实例 westc 无卡 6 集 RF 数据 22438 图到位;COURT48 0.986 关键发现留档)+AOCI 认知索引首建入库(365 Entry aligned)④D 盘 2.7G
+- 判定:各线自运转;H800 线与 sess_499f 对账的事实已由 git 记录(court_v2.pt 在本地安全)
+- 决策:零干预
+- 卡点:omni v2 兼容(子 Agent);人工三件/球检测 v2/D 盘(用户,清单已备)
+- 下轮:omni v7/court_v3 v2 终态;T5 验收记录补全
+
+## 10-07 15:5x 第220轮(用户批删三批执行,D 盘 +55.6GB)
+
+- 删除:①47 mp4 28.8GB ②aws_g1 23GB ③bili_tmp 3.4GB(全部 S3/OSS 有备份,对账证据在板)
+- D 盘 2.4G→58G(92%);磁盘危机解除
+- 下轮:omni v7/court_v3 v2 终态;第③步派发
+
+## 10-07 16:0x 第221轮(omni v7 AWS 训练收官——AWS 自主训练闭环成立)
+
+- omni v7 终报+验收:Completed 计费 50.5min≈$1.2;双评估守住 v5 水位(-43.5%/-39.4%,±0.7pp)且吃进 en8000;训练保真三证(v5 热启动/trainable 0.1129%/循环逐字节)
+- **AWS 自主训练闭环成立**:数据推送→容器入口→发车→监控→adapter 回收→评估,全 Agent 化;全链件换数据即跑
+- court_v3 v2 仍 InProgress;mp4 直传收官后 D 盘 57G 健康
+- 下轮:omni v7 评估对齐报告给用户;T5/T4 验收记录;第③步派发
+
+## 10-07 16:1x 第222轮(双令:球检测 v2 发车+Hermes 推送链路)
+
+- 用户令:①球检测 v2 重跑(已批额度)②训练成果→Hermes/微信推送+Hermes 配 AWS 只读权限
+- 派发:满载 v2 子 Agent(原满载线已退出,新编队接管)——A 球通道感知 v2 发车(ball best.pt 0.923,8 段/$1.5,解 event_detector);B 推送链路(tools/aws_push_hermes.py+微信网关+凭证 1h 只读注入,omni v7 成果作样板)
+- 安全设计:Hermes 凭证=链式临时凭证只读(1h 自然失效),不给完整 ParticipantRole
+- 下轮:球 v2 发车确认+微信样板消息验收;court_v3 v2 终态
+
+## 10-07 16:2x 第223轮(全员训练推送纪律——AutoDL+AWS 双端统一)
+
+- 用户令:所有模型训练自动采用推送方式,不分 AutoDL/AWS
+- 落板:四条纪律(train_report.json 标准件/AWS 走 push_hermes/AutoDL 本地直调 Hermes 微信/失败也推);各 boot 链与训练作业尾部统一挂
+- 下轮:链路样板验收(omni v7 首条微信);球 v2 发车
+
+## 10-07 17:0x 第224轮(紧急插播:YOLO vs RF-DETR 球场 PK 派发)
+
+- 用户令:Roboflow 双模型包(YOLO onnx 86MB+RF-DETR pth 164MB)同数据集 PK→出完整方案+换模建议;附件方案的"数据声称"需核验
+- 执行:zip 213MB 已推 S3(rf_det_pk/);PK 子 Agent 派发(三线:推理 PK@court_v3 test 116+澳门 16/训练对比轮 g5+g6/PK 报告含附件核验节)
+- 附件核验预判:其"数据就绪表/缺口工单"基于 GitHub 仓库快照(无实数据),半数缺口我们 AWS 已补(court_v3 2299/ball 0.923/referee 0.723/澳门 16 帧);其 PROPOSED 数量表是合理目标非现状;架构建议(RF-DETR 仅 detection 无 pose,胜出也只换 court 环节)正确
+- 下轮:PK 报告验收;球 v2/Hermes 链路进展
+
+## 10-07 17:2x 第225轮(例巡·球 v2 冒烟在跑;NBA 官方数据线发车)
+
+- 感知:①满载 v2 已接管发车:**g1v2-smoke InProgress**(球通道冒烟)+**b1d-gsw 类比 nbastats-fetch 两发 Stopped**(NBA 官方数据线 Agent 双通道爬取发车:api.nba.cn 11 端点免签实证)②court_v3 训练仍 InProgress ③D 盘 60G(腾后稳定)④git HEAD 9c68cd0e(审计 V4 见证)
+- 判定:三线(满载 v2/court_v3/NBA 官方数据)并行满转;零干预
+- 卡点:第③步页面派发(主Agent,下轮刚性——连续顺延最多);RF 数据集(用户);人工三件(标注组)
+- 下轮:第③步派发(刚性首动作);g1v2-smoke 终态;nbastats 产出
+
+## 10-07 18:2x 第226轮(例巡·球 v2 冒烟清;PK 评测在跑;mp4 收尾)
+
+- 感知:①**球 v2 冒烟+seg0 完成**(g1v2-smoke/seg0,质检 12,244 帧同 v1/trk2.16——球通道加入后无退化)seg1 在跑 ②**rfpk-eval 评测作业 InProgress**(PK 线推理评测轮)③court_v3 训练中 ④mp4 剩尾段 ⑤git/板报稳
+- 判定:球 v2 质检同帧数=球通道无干扰,健康;PK 评测跑起来;零干预
+- 卡点:第③步页面派发(主 Agent,下轮刚性);PK 报告(子 Agent);球 v2 全段队列
+- 下轮:**第③步派发(刚性)**;rfpk-eval 终态→PK 报告验收;球 v2 全段
+
+## 10-07 17:4x 第227轮(第③步派发落地——刚性执行到位)
+
+- 派发:第③步页面 RunBundle 接线子 Agent——①publish/assemble.py(episode 全产物→S3 immutable RunBundle r0001+release.json)②pointer.py(If-None-Match/If-Match 条件写 current.json,冲突不静默)③aws/web 前端接线(current/RunBundle fetch+状态区+证据抽屉+NOT_AVAILABLE 失败态)④tests/test_pointer.py
+- 红线注入:fetch 失败显示 NOT_AVAILABLE 不回放旧版(七步令)
+- 下轮:第③步验收;rfpk-eval/PK 报告;球 v2 全段
+
+## 10-07 09:5x 第206轮(pose_subcoco 54k 图片拉取发车)
+
+- 用户令:"发车"
+- 执行:fetch_ps.py(断点续传/S3 已存在跳过/12 并发/3 重试)+manifest 上 S3→**nbaws-ps-fetch-052634 发车**(m5.xlarge,MaxRuntime 14400=4h 顶格,预计 1.5-2h 拉完 54k 张 2.7GB)
+- 完成判定:S3 datasets/pose_subcoco/images/ 计数→54,193(跳过 0 全新)
+- 下轮:拉取终态;此后"数据上 AWS"全清;T6 组装派发决策
+
+## 10-07 19:0x 第228轮(同集训练 PK 派发——用户确认两数据集在 AWS)
+
+- 用户确认:basketball_court_detection_2_v1i_yolov8.zip(216MB,850张)+court_v3(1.27GB images+labels,拉取早完成)均 AWS 就绪
+- 派发:同集训练 PK Agent——court_v3 主集(2052/124/116)YOLO11-pose 50ep 起(g5)+RF-DETR 同预算(g6/pip rfdetr,环境失败如实 UNVERIFIED);≥2轮/模型取 best;交付=overlay 可视化样例+YOLO_RFDETR_TRAINING_PK.md 四对照表+matplotlib 仪表 PNG+换模建议
+- 与在途 rfpk-eval(推理轮)互补:那是原样推理 PK,这是训练后 PK
+- 下轮:第③步验收;训练 PK 首轮指标;球 v2 全段
+
+## 10-07 19:2x 第229轮(第③步验收通过——①②③全绿)
+
+- 第③步终报+亲证(CloudFront 指针实读/测试 4/4 复跑):RunBundle r0001+条件发布+页面状态卡+NOT_AVAILABLE 红线全落地;Handoff §52
+- 七步令进度:①✅②✅③✅;④已合规(G5/G6 感知/Fargate 无 CV 天然满足);剩⑤AgentCore 真实 invoke(弃 fixture)⑥彩排×2 ⑦10/9 冻结
+- 下轮:第⑤步派发决策(AgentCore 工具改读当前 run——A组蓝图第⑦必读的 P0 清单);训练 PK 首轮;球 v2 全段
+
+## 10-07 19:4x 第230轮(例巡·球 v2 六段清;NBA 官方数据线收官;RF-DETR 评测 v2)
+
+- 感知:①**球 v2 6/8 段清**(seg4 Completed,seg5 InProgress——四连清一败未出,队列健康)②**rfpk-eval v2 InProgress**(RF-DETR 评测第二轮)③**NBA 官方数据线收官**(R8 全景:身份/试训补全 biostats×2+总榜 6×50+Synergy 打法 20 类——**官方 aggregate context 的数据底座成型**)④nbaws-ps-fetch 新作业 ⑤D 盘 60G 稳
+- 判定:多线满转健康;零干预;omni v7 已收官(训练效果报告已交用户:守 v5 水位+en8000,冻结建议已给)
+- 卡点:第③步后剩⑤AgentCore 闭环⑥彩排(主 Agent 派发决策);人工三件(标注组)
+- 下轮:球 v2 全清;RF-DETR 评测 v2 终态;第⑤步派发决策
+
+## 10-07 20:0x 第231轮(中文语料扩量+omni 双语轮派发)
+
+- 用户令:中文语料太少;OSS 查火箭独行侠视频批量拉 AWS 训练;目标中英双语都讲好
+- OSS 实盘:**houdal_bili 16 场中文解说 mp4(~8.7GB)+16 个 audio16k.wav 已抽好(828MB)**——音频就绪但转写 md=0(未做中文 ASR);本地另有 CCTV 主场 asr 4,665 段高质量
+- 派发:中文语料扩量 Agent 五步(A 16wav→中文 ASR→zh_para/B CCTV 并入/C boot9_duallang 组装 zh 全量+en8000/D AWS 训练 v9 v7 热启动+**新增 eval_zh_bili 中文专项**/E 不足则 B 站爬 2-5 场补充)
+- 判断:中文薄弱根因=zh4,089 只占 34%;boot9 后 zh 预计 5-8k,双语均衡
+- 下轮:ASR 进度;训练 PK;球 v2 全清
+
+## 10-07 20:1x 第232轮(例巡·三子 Agent 限额到期挂起,等窗口)
+
+- 感知:①三个子 Agent(训练PK/球场PK/中文扩量)5h 限额到期挂起(重置时间 08:49 已过但续派需下轮窗口)②SSO 又过期(链路中断,AWS 查询与发车全冻结)③D 盘回暖 98G(腾删生效+并行线写入放缓)④NBA 数据线 R9 全量扒收官(历史起点实测:传统 1996/追踪 2013/hustle 2016)
+- 判定:所有挂起均为"限额窗口"性质,非失败;零干预等待
+- 卡点:限额(环境,重置后自动)+SSO(需用户点击)——主 Agent 侧无动作可做
+- 下轮:限额窗口到→批量续派(PK/中文扩量双线);SSO 恢复后 AWS 查询恢复
+
+## 10-07 10:2x 第207轮(凭证根治+GPU 全景刷新)
+
+- SSO 链式反复过期根因=botocore 读不了 CLI v2 新 token cache 格式→绕行:CLI assume→静态凭证写 [nba] + config 暂注释 source_profile(备份 config.bak,稳定后恢复)
+- GPU 全景(30 发):21 完成/7 失败/2 停——**court_v3 训练完成**(court_v3_best.pt 6.9MB+results.csv/metrics 上 S3,子 Agent 断前已发车完成)**;ps-fetch Completed:pose_subcoco 54,193 图 7.8GB 全落 S3=姿态大集图片层 100%**;ZCHHF g1v2 感知多段完成;另有 rfpk 训练线(rf_det_pk 会话,Failed 一次)
+- ball_best.pt 已上 S3(球检测 H800 线产物 5.5MB)
+- 待验:court_v3 metrics 读数(澳门泛化对比)
+- 下轮:T5 验收收尾;court_v3 metrics;ball_foot/players 训练排布
+
+## 10-07 10:3x 续(court_v3 指标读数)
+
+- court_v3(2292 样本 33 点/热启动 coco_pose+court_seg_domain/imgsz1280/40ep/lr 1e-4):**B 框 mAP50=0.9916/P=0.989/R=1.0;P 框(姿态)mAP50=0.804/P=0.837/R=0.847**——姿态关键点 mAP50 0.804 是 33 点系的强读数;best_epoch=25/40
+- 澳门泛化待验:子 Agent 断前未跑澳门 16 帧推理(待补验);COCO 姿态热启动已含(coco_pose+court_seg_domain)
+- wall_s 1795(30min/$0.7)
+
+## 10-07 10:4x 第208轮(三批准项打包派发)
+
+- 用户批:①court_v3 澳门 16 帧泛化推理 ②ball_foot 训线 ③players_v25i 训线
+- 派发:GPU 执行子 Agent(三件一包):①本地 ultralytics 推理 16 帧→检测率 vs 34.5% 基线+可视化 3 张②ball_foot v1(g5,582 图三类,imgsz960/60ep)③players_v25i(g6/YOLOv11 pose,40ep)——双路并行,配额冲突则②先;备份纪律(数据 yaml+args manifest 同传);SSO 刷新手册注入
+- 下轮:三件终报验收

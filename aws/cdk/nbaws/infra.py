@@ -1,8 +1,15 @@
-"""共享基础设施助手：ECR + CodeBuild 云端构建 + Custom Resource 触发。
+"""共享基础设施助手：ECR 镜像源（本地推送静态引用 / CodeBuild 云端构建）。
 
-为什么用 CodeBuild 而不是本地 docker build：比赛日机器不确定有 Docker；
-官方 agentcore-samples 的 basic-runtime 即此模式（S3 资产 → CodeBuild 构建 ARM64 → 推 ECR）。
-cdk synth 阶段零 Docker 依赖（构建发生在 deploy 时云端）。
+镜像来源由 NBAWS_IMAGE_SOURCE 决定（app.py 统一解析后传入，默认 ecr）：
+  ecr       → 本地 docker build + push 后，CDK 用 ecr.Repository.from_lookup 静态引用。
+              2026-10-06 定诊：主办方 permissionsBoundary（NBAHackathonParticipantBoundary）
+              允许集不含 s3:GetBucketLocation / ecr:GetAuthorizationToken 等 CodeBuild 必需的
+              全局 API，云端构建路径被挡死；此模式为 deploy 主路径，模板中零 CodeBuild /
+              Custom Resource / 源码资产（彻底短路）。要求 synth 时仓库已预建且镜像已推送
+              （aws/README §四 步骤 2）。
+  codebuild → S3 资产 → CodeBuild 构建 → 推 ECR（官方 agentcore-samples basic-runtime 模式；
+              留给主办方解开 boundary 后的正式 CI，需 NBAWS_ENABLE_IMAGE_BUILDS=true 显式 opt-in，
+              cdk synth 阶段零 Docker 依赖）。
 """
 from aws_cdk import (
     CustomResource,
@@ -24,15 +31,26 @@ LAMBDA_SRC = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "lam
 # CDK stacks cannot silently disagree on the image tag or build mode.
 IMAGE_SOURCE_ECR = "ecr"
 IMAGE_SOURCE_CODEBUILD = "codebuild"
+DEFAULT_IMAGE_TAG = "manual-v1"
+
+
+def resolve_image_source() -> str:
+    """解析 NBAWS_IMAGE_SOURCE=ecr|codebuild（默认 ecr，保持主办方账号可 deploy）。"""
+    source = os.environ.get("NBAWS_IMAGE_SOURCE", IMAGE_SOURCE_ECR).strip().lower()
+    if source not in (IMAGE_SOURCE_ECR, IMAGE_SOURCE_CODEBUILD):
+        raise ValueError(
+            f"NBAWS_IMAGE_SOURCE must be '{IMAGE_SOURCE_ECR}' or "
+            f"'{IMAGE_SOURCE_CODEBUILD}', got {source!r}"
+        )
+    return source
 
 
 def image_tag() -> str:
-    """Return the immutable-at-call-site image tag used by AgentCore."""
-
-    tag = os.environ.get("NBAWS_IMAGE_TAG", "latest").strip()
+    """ecr 模式引用的镜像 tag（NBAWS_IMAGE_TAG，默认 manual-v1；与本地推送侧保持一致）。"""
+    tag = os.environ.get("NBAWS_IMAGE_TAG", DEFAULT_IMAGE_TAG).strip()
     if not tag or any(ch not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" for ch in tag):
         raise ValueError("NBAWS_IMAGE_TAG contains unsupported characters")
-    return tag
+    return tag or DEFAULT_IMAGE_TAG
 
 
 def ecr_codebuild_image(
@@ -42,16 +60,30 @@ def ecr_codebuild_image(
     repo_name: str,
     arm: bool = True,
     enable_build: bool = False,
-    image_source: str = IMAGE_SOURCE_CODEBUILD,
-) -> tuple[ecr.Repository, CustomResource]:
-    """把 docker_dir 的 Dockerfile 交给 CodeBuild 构建并推入 ECR。"""
+    image_source: str = IMAGE_SOURCE_ECR,
+) -> tuple[ecr.IRepository, CustomResource | None]:
+    """按镜像来源返回 (repo, build_run)。
+
+    ecr 模式：仓库由部署方预建（aws ecr create-repository，模板不管理其生命周期），
+             镜像本地构建推送；返回 (repo, None)，模板不合成任何 CodeBuild 资源。
+    codebuild 模式：仓库在栈内创建（RETAIN），S3 资产 → CodeBuild 构建 → 推 ECR，
+             返回 (repo, build_run)；build_run 供运行时资源 add_dependency。
+    """
+    stack = Stack.of(scope)
+
     if image_source not in {IMAGE_SOURCE_ECR, IMAGE_SOURCE_CODEBUILD}:
         raise ValueError(f"unsupported image source: {image_source!r}")
+
+    if image_source == IMAGE_SOURCE_ECR:
+        repo = ecr.Repository.from_lookup(
+            scope, f"{construct_id}Repo", repository_name=repo_name
+        )
+        return repo, None
+
     if not enable_build:
         raise ValueError(
             "Container CodeBuild custom resources require explicit enable_build=True."
         )
-    stack = Stack.of(scope)
 
     repo = ecr.Repository(
         scope,

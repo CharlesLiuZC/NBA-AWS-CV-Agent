@@ -1342,3 +1342,6 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 [10/07 Blender HQ] 用户要求将现有简陋3D原型与Blender结合，制作火箭/独行侠球员、骨骼和澳门场馆高保真模型，并通过CloudFront展示。裁定：保留`tools/hero_scene`作为ScenePacket fixture/P0降级；Blender离线做建模、绑定、IK、动作、LOD、GLB和预渲染，CloudFront只分发S3静态资产，Three.js在浏览器加载GLB，2D链不阻塞。新增`docs/specs/2026-10-07-Blender高保真资产与CloudFront实施方案.md`及`tools/blender_pipeline/`脚手架、manifest模板、retarget map、GLB validator；新增可选`asset_loader.js`和GLTFLoader vendor。当前主机无Blender，未声称生成blend/skinned真实球员/澳门场馆或已部署CloudFront。P0/P1/P2分层：P0标准NBA几何+原创低模rig+队色号码+Hero/CloudFront；P1授权体型/材质/场馆照片复刻；P2赛后多机位扫描/完整likeness。正式名单、号码、场馆资料保持pending。
 
 [10/07 3DGS/Marble] 用户询问用NBA官方图片、澳门球迷手机图片/视频和3D Gaussian Splatting还原场馆，再与Blender实时建模渲染，并要求核验OOOSplat/GitHub/Marble路线。完成公开仓库与World Labs文档核验。裁定：3DGS/SPZ做静态场馆视觉背景，Blender skinned GLB做动态球员/裁判/篮球/篮筐和战术层，Spark/Three.js在CloudFront浏览器融合；不强行把高斯转换成球员骨骼网格。新增`docs/specs/2026-10-07-澳门赛场3DGS与Blender融合方案.md`和`tools/gaussian_scene/` manifest/坐标转换脚手架。Marble可作视觉草模/背景但不等于测量，必须使用返回的metric_scale_factor/ground_plane_offset并做court_m控制点对齐；随机官方转播图/球迷照片不可直接无标定混合，优先空场180-360度环绕素材。4DGS保留P2研究，不进10/9主链。
+
+---(merge-sep)---
+- §45 补6(R9 "所有数据"全量扒):历史起点实测(传统/clutch/分区1996-97·追踪2013-14·hustle2016-17·打法2015-16)→全量批449请求447绿(29季传统/13季追踪/10季打法/Playoffs口径/防守打法/38生涯卡)+交锋史23场逐场84请求全绿(cdn 2021都有)——**总库745数据集91MB**;全量版zip 4031文件25.8MB;全景目录状态同步
