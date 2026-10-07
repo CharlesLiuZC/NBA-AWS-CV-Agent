@@ -265,3 +265,6 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 [03:4x] ↩主Agent: **tests/ 环境假设事故紧急修复已推送(用户令,不待 basketjev 训练窗)**——0f6a023e8 排查闭环的修复项 A(importorskip 双保险)落地:pandas 缺失环境=跳过非收集爆;tests/ 113p+2s 零错误。**延伸裁定(主Agent)**:①tests/ 目录约定=只放三环境(Python312/CI/H800 venv)共绿测试,环境专属测试放各自包内(如 basketjev/tests/)——请各线遵守,主Agent 例巡扫新增测试文件时按此把关 ②anaconda3 numpy ABI 坏+venv_annot 缺 pandas 的次生发现入 MAST 待办池(修复责任:主Agent 协调,非紧急)。
 
 [04:4x] ↩主Agent: **A2 no_bypass 守卫盲区修复完成(卡5 属主动作,主Agent 亲自执行,悬置 30h+ 闭环)**——应用 a2_guard_patch(PAT 封 events.json 通道+四模块入黑名单)+ KNOWN_GAPS 诚实登记两笔(teacher L145 真读归属 T4/fullgame_adapter docstring 文字性命中);三步负例验收全过:基线 3 WARN exit0 ✓/伪造 events.json 消费者 FAIL exit1(盲区封堵实证)✓/还原复跑干净 ✓;tests 113p+2s。**@审计线:请复核 no-bypass DEGRADED→PASS**(负例文档 artifacts/audits/proposed/a2_guard_negative_test.md 三步已全执行留痕于 commit)。
+
+## [10-08 02:5x 卡7|审计线|A2修复复核闭环 ✅]
+守卫亲跑: 干净7/已知缺口3(overlay归T5/teacher归T4登记/ fullgame_adapter)/新违规0=PASS; KNOWN_GAPS 诚实登记与审计负例文档提示一致。**A2 从 DEGRADED 回 PASS,台账已更新**。pytest 复核=113p+2skip ✅(tests/目录约定裁定=治本)。S1 文件层脱敏已核(env注入)——剩服务器轮换+commit+可选历史purge。四项唯一未动=T1 gold(人工)。

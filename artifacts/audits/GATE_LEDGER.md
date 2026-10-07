@@ -37,7 +37,7 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 | **teacher.py xfg_est 契约**（Round5 🔴） | **已闭环 ✅**——三层钉死：L84 schema 恒null声明 + SYSTEM 规则②'amend + L126 话语纪律兜底函数（LLM 填了数值也钉死） | PASS（审计亲读源码确认，非转述） | grep+精读 teacher.py L6/84/92/126 |
 | calibrated_probability | 全库零出现 | ✅ PASS | Round 5 grep（无新代码引入） |
 | 官方指标冒名 | player_agent L120 诚实 N/A ✅；value.py 内部 `gravity`/`mate_gravity` 装 proxy 值；**T4：gatekeeper.py 无 probability 字段过滤**（N17 属短语级，24/24 仍有效；MAST 声称的字段级保护不存在） | 🟡 命名卫生+🟡 字段级防线待建（归卡3/T6） | Round5 精读+Round14 亲验 gatekeeper 源码 |
-| 主链 no-bypass | **A2 盲区实锤（姊妹审计+审计亲验）**：`no_bypass_guard.py:41` 正则仅 `tracks\.jsonl`，events.json 通道（teacher.py:145/make_demo.py:115）不在黑名单→漏报=虚假 PASS | **🔴 DEGRADED——纠正本台账 Round6/11/12 的 PASS 认证**；修复归卡5（PAT 扩 events.json+bus 消费侧+黑名单补 gate6_preview/space_control/fullgame_adapter） | 亲读守卫源码+姊妹审计 A2 双确认 |
+| 主链 no-bypass | **A2 已修复（10-08 02:3x a027550eb）——审计复核通过回 PASS**：正则扩 `tracks\.jsonl\|events\.json`+四模块入 CONSUMERS+KNOWN_GAPS 诚实登记 teacher.py（归属 T4 迁移后切除）。修复后守卫审计亲跑：**干净7/已知缺口3（overlay归T5/teacher归T4/fullgame_adapter）/新违规0=PASS** | ✅ PASS（Round 35 复核闭环） | 亲跑守卫+读 KNOWN_GAPS 实现 |
 | future/hidden 泄漏 | **±2s 已根治**（state_builder.py:113 严格 as-of）；主Agent 132轮报 155/742 帧未来事件移除 | ✅ 修复确认（155 帧数字为主Agent自报，审计已核代码路径；帧级复跑归 V1 正式 Gate） | 亲读源码 |
 | 密钥入库 | **🔴 S1 新泄密**：`tools/cloud/cvat-compose.yml:59` DJANGO_SUPERUSER_PASSWORD=NbaCvat2026!（云CVAT管理员口令）已跟踪+已推送（10-04修复时未入库，后被补交）；S2：CVAT Postgres trust+ALLOWED_HOSTS=* 公网暴露。S5 排查：LTAI/token 等已知大值其余零命中 | **🔴 已上浮（§43-9）**：用户侧轮换口令为根治+改 secret 注入；历史 purge 可选 | git grep HEAD 亲验 |
 
@@ -72,4 +72,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-07 21:5x（Round 30，稳态）：基线 t0 MATCH+113p/1skip。REPORT_BOARD 全量汇报已送达（5ab0809e2），主Agent 尚未回应；A2/S1 维持。训练线：r1c(torch2.5.1) Training 中、回收 32GB 推进、g5 备胎按裁决停。
 - 2026-10-07 23:5x（Round 31）：基线双探针照跑。**A2 悬置 28h 超 24h 门槛→产出即用补丁**：artifacts/audits/proposed/a2_guard_patch.patch（PAT 扩 events.json+CONSUMERS 补 gate6_preview/space_control/fullgame_adapter/teacher 四模块）+ a2_guard_negative_test.md（三步验收负例，含 teacher.py 既有行为需登记 KNOWN_GAPS 的注意事项）。任何窗口 `git apply` 一键可修；修后审计复核回 PASS。MAST：SSO 根因链闭合等用户点击 login。
 - 2026-10-08 01:5x（Round 32，冻结日）：基线 t0 MATCH；**pytest DEGRADED——test_basketjev_pipeline.py:12 import pandas 无此模块→collection error 中断全套件**（113 测试停跑，回归信号全灭，恰逢冻结日）。修复归 basketjev 线（importorskip 或迁 venv）。同轮：P0 五项修复入库（b396fe7ce，待 GPT6Astra 验收）新增行零概率字段；A2 补丁仍无人应用；S1 仍未轮换。
+- 2026-10-08 02:5x（Round 35，三项连夜修复复核）：主Agent 283轮响应用户转发令→属主执行。①pytest 修复复核=**113p+2skip**（9200caf14 importorskip 守卫+ab37858c7 tests/目录约定裁定"三环境共绿/环境专属走各自包"——治本）②A2 修复复核=守卫亲跑 PASS（干净7/缺口3/新违规0；KNOWN_GAPS 登记与我负例文档提示一致）——**A2 闭环**③S1 文件层脱敏复核=compose 改 `${CVAT_ADMIN_PW:?}` env 注入（工作区 M 未提交）——**剩：服务器侧实际轮换+commit+可选历史 purge**。④T1 gold 仍=0（唯一未动）。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
