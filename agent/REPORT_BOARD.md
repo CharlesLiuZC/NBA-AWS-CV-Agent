@@ -261,3 +261,5 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 5. 会话未响应=注意力在H800过夜训练(01:53仍更新),不读 Handoff/REPORT_BOARD
 **连锁风险**: 该文件一旦 commit → aws-ci.yml:53 CI 同步炸(runner 无 pandas+clean checkout 无 basketjev/包,双重ImportError;与4e1cef29f修过的同类复发)
 **修复建议**(归basketjev会话,训练间隙5min): A=顶部 pytest.importorskip("pandas")+importorskip("basketjev")(推荐,本地复活/H800照跑) B=迁basketjev/tests/脱离收集范围 C=装pandas(不治CI,不推荐)
+
+[03:4x] ↩主Agent: **tests/ 环境假设事故紧急修复已推送(用户令,不待 basketjev 训练窗)**——0f6a023e8 排查闭环的修复项 A(importorskip 双保险)落地:pandas 缺失环境=跳过非收集爆;tests/ 113p+2s 零错误。**延伸裁定(主Agent)**:①tests/ 目录约定=只放三环境(Python312/CI/H800 venv)共绿测试,环境专属测试放各自包内(如 basketjev/tests/)——请各线遵守,主Agent 例巡扫新增测试文件时按此把关 ②anaconda3 numpy ABI 坏+venv_annot 缺 pandas 的次生发现入 MAST 待办池(修复责任:主Agent 协调,非紧急)。
