@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import hashlib
 
 import boto3
 
@@ -23,14 +24,20 @@ ssm = boto3.client("ssm")
 sfn = boto3.client("stepfunctions")
 
 JOB_ID = os.environ.get("JOB_ID", "local-debug")
+RUN_ID = os.environ.get("RUN_ID", JOB_ID)
 INPUT_KEY = os.environ.get("INPUT_KEY", "")
 TASK_TOKEN = os.environ.get("TASK_TOKEN", "")
 MODE = os.environ.get("PIPELINE_MODE", "cloud-demo")
 BUCKET_PARAM = os.environ.get("SITE_BUCKET_PARAM", "/nbaws/site/bucket")
+CONFIG_SHA256 = os.environ.get("CONFIG_SHA256") or None
+CODE_SHA = os.environ.get("CODE_SHA") or None
+INPUT_SHA256 = os.environ.get("INPUT_SHA256") or None
 
 
 def log(msg):
-    print(f"[worker:{JOB_ID}] {msg}", flush=True)
+    print(json.dumps({"service": "nbaws-worker", "stage": "render", "event": "log",
+                      "job_id": JOB_ID, "run_id": RUN_ID, "message": msg},
+                     ensure_ascii=False), flush=True)
 
 
 def main():
@@ -81,10 +88,26 @@ def main():
     s3.put_object(Bucket=bucket, Key=f"staging/{JOB_ID}/events.json",
                   Body=json.dumps({"events": events, "mode": MODE}, ensure_ascii=False),
                   ContentType="application/json")
+    manifest = {
+        "schema": "run_manifest/v1",
+        "run_id": RUN_ID,
+        "job_id": JOB_ID,
+        "input_key": INPUT_KEY or f"raw/{JOB_ID}.mp4",
+        "input_sha256": INPUT_SHA256,
+        "config_sha256": CONFIG_SHA256,
+        "code_sha": CODE_SHA,
+        "producer": "fargate-worker",
+        "producer_version": CODE_SHA,
+        "mode": MODE,
+    }
+    manifest_raw = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    s3.put_object(Bucket=bucket, Key=f"staging/{JOB_ID}/manifest.json", Body=manifest_raw,
+                  ContentType="application/json", CacheControl="no-cache",
+                  Metadata={"run-id": RUN_ID, "manifest-sha256": hashlib.sha256(manifest_raw).hexdigest()})
     log("uploaded staging; local workdir preserved")
 
     if TASK_TOKEN:
-        sfn.send_task_success(taskToken=TASK_TOKEN, output=json.dumps({"job_id": JOB_ID, "mode": MODE}))
+        sfn.send_task_success(taskToken=TASK_TOKEN, output=json.dumps({"job_id": JOB_ID, "run_id": RUN_ID, "mode": MODE}))
         log("task success sent")
     else:
         log("no TASK_TOKEN (local debug)")

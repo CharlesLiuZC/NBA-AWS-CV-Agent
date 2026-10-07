@@ -41,6 +41,21 @@ class FrontendStack(Stack):
             "SiteBucket",
             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
             encryption=s3.BucketEncryption.S3_MANAGED,
+            versioned=True,
+            enforce_ssl=True,
+            object_ownership=s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
+            lifecycle_rules=[
+                s3.LifecycleRule(
+                    id="AbortIncompleteUploads",
+                    abort_incomplete_multipart_upload_after=Duration.days(7),
+                    enabled=True,
+                ),
+                s3.LifecycleRule(
+                    id="RetainCurrentTrimNoncurrent",
+                    noncurrent_version_expiration=Duration.days(90),
+                    enabled=True,
+                ),
+            ],
             removal_policy=RemovalPolicy.RETAIN,
             cors=[
                 s3.CorsRule(

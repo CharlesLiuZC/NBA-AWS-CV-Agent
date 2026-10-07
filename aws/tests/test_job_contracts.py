@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import unittest
 from pathlib import Path
 
@@ -31,6 +32,19 @@ class JobContracts(unittest.TestCase):
         for job_id in ("", "nested/job", "../job", "has space", "x" * 81):
             with self.assertRaises(ValueError, msg=job_id):
                 contracts.canonical_input_key(job_id)
+
+    def test_run_context_is_deterministic_and_legacy_compatible(self):
+        config = {"model": "rf-detr", "threshold": 0.4}
+        ctx = contracts.run_context(job_id="job-1", config=config, code_sha="abc1234")
+        expected = hashlib.sha256(b'{"model":"rf-detr","threshold":0.4}').hexdigest()
+        self.assertEqual(ctx["run_id"], "job-1")
+        self.assertEqual(ctx["config_sha256"], expected)
+        self.assertEqual(ctx["code_sha"], "abc1234")
+        self.assertIsNone(ctx["input_sha256"])
+
+    def test_context_rejects_hash_mismatch(self):
+        with self.assertRaises(ValueError):
+            contracts.run_context(job_id="job-1", config={"a": 1}, config_sha256="0" * 64)
 
 
 if __name__ == "__main__":

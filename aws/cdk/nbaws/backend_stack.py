@@ -19,6 +19,9 @@ from aws_cdk import (
     aws_ecs as ecs,
     aws_iam as iam,
     aws_lambda as lambda_,
+    aws_lambda_destinations as lambda_destinations,
+    aws_logs as logs,
+    aws_sqs as sqs,
     aws_stepfunctions as sfn,
     aws_stepfunctions_tasks as sfn_tasks,
     CfnOutput,
@@ -26,7 +29,7 @@ from aws_cdk import (
 )
 from constructs import Construct
 
-from .infra import ecr_codebuild_image
+from .infra import IMAGE_SOURCE_ECR, ecr_codebuild_image
 
 API_LAMBDAS_DIR = os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "api-lambdas")
@@ -42,6 +45,8 @@ class BackendStack(Stack):
         scope: Construct,
         construct_id: str,
         enable_image_builds: bool = False,
+        enable_sqs_buffer: bool = False,
+        image_source: str = IMAGE_SOURCE_ECR,
         **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -61,6 +66,9 @@ class BackendStack(Stack):
             "Jobs",
             partition_key=ddb.Attribute(name="job_id", type=ddb.AttributeType.STRING),
             billing_mode=ddb.BillingMode.PAY_PER_REQUEST,
+            encryption=ddb.TableEncryption.AWS_MANAGED,
+            point_in_time_recovery=True,
+            time_to_live_attribute="expires_at",
             removal_policy=RemovalPolicy.RETAIN,
         )
 
@@ -84,6 +92,7 @@ class BackendStack(Stack):
             repo_name="nbaws-pipeline-worker",
             arm=False,  # torch/opENCV cpu 轮子在 x86_64 最稳
             enable_build=enable_image_builds,
+            image_source=image_source,
         )
         worker_task = ecs.FargateTaskDefinition(
             self,
@@ -92,7 +101,8 @@ class BackendStack(Stack):
             memory_limit_mib=16384,
             family="nbaws-render-worker",
         )
-        worker_task.node.add_dependency(_worker_image_build)
+        if _worker_image_build is not None:
+            worker_task.node.add_dependency(_worker_image_build)
         worker_container = worker_task.add_container(
             "worker",
             image=ecs.ContainerImage.from_ecr_repository(worker_repo, "latest"),
@@ -103,6 +113,8 @@ class BackendStack(Stack):
                 "AWS_DEFAULT_REGION": self.region,
                 "SITE_BUCKET_PARAM": "/nbaws/site/bucket",
                 "PIPELINE_MODE": "cloud-demo",  # cloud-demo=ffmpeg 渲染；full=FTv4 全链（容器内集成后切换）
+                "LOG_SCHEMA": "nbaws.v1",
+                "TRACE_ENABLED": "true",
             },
         )
         worker_task.task_role.add_to_policy(
@@ -122,6 +134,14 @@ class BackendStack(Stack):
                 resources=["*"],
             )
         )
+        # Optional X-Ray daemon profiles use these actions; the baseline keeps
+        # tracing cost bounded while still exposing a documented hook.
+        worker_task.task_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["xray:PutTraceSegments", "xray:PutTelemetryRecords"],
+                resources=["*"],
+            )
+        )
 
         # ---------- finalize Lambda（staging→media + DDB 收口） ----------
         finalize_fn = lambda_.Function(
@@ -131,9 +151,13 @@ class BackendStack(Stack):
             handler="finalize.handler",
             timeout=Duration.seconds(60),
             code=lambda_.Code.from_asset(API_LAMBDAS_DIR),
+            tracing=lambda_.Tracing.ACTIVE,
             environment={
                 "JOBS_TABLE": self.jobs_table.table_name,
                 "SITE_BUCKET_PARAM": "/nbaws/site/bucket",
+                "JOB_TTL_SECONDS": os.environ.get("NBAWS_JOB_TTL_SECONDS", str(7 * 24 * 3600)),
+                "CODE_SHA": os.environ.get("NBAWS_CODE_SHA", ""),
+                "CONFIG_SHA256": os.environ.get("NBAWS_CONFIG_SHA256", ""),
             },
         )
         self.jobs_table.grant_read_write_data(finalize_fn)
@@ -178,6 +202,21 @@ class BackendStack(Stack):
                         sfn_tasks.TaskEnvironmentVariable(
                             name="TASK_TOKEN", value=sfn.JsonPath.task_token
                         ),
+                        sfn_tasks.TaskEnvironmentVariable(
+                            name="RUN_ID", value=sfn.JsonPath.string_at("$.run_id")
+                        ),
+                        sfn_tasks.TaskEnvironmentVariable(
+                            name="CONFIG_SHA256", value=sfn.JsonPath.string_at("$.config_sha256")
+                        ),
+                        sfn_tasks.TaskEnvironmentVariable(
+                            name="CODE_SHA", value=sfn.JsonPath.string_at("$.code_sha")
+                        ),
+                        sfn_tasks.TaskEnvironmentVariable(
+                            name="INPUT_SHA256", value=sfn.JsonPath.string_at("$.input_sha256")
+                        ),
+                        sfn_tasks.TaskEnvironmentVariable(
+                            name="EXPIRES_AT", value=sfn.JsonPath.string_at("$.expires_at")
+                        ),
                     ],
                 )
             ],
@@ -185,14 +224,34 @@ class BackendStack(Stack):
         )
         finalize_step = sfn_tasks.LambdaInvoke(
             self, "FinalizeJob", lambda_function=finalize_fn,
-            payload=sfn.TaskInput.from_object({"job_id.$": "$$.Execution.Input.job_id"}),
+            payload=sfn.TaskInput.from_object({
+                "job_id.$": "$$.Execution.Input.job_id",
+                "run_id.$": "$$.Execution.Input.run_id",
+                "input_key.$": "$$.Execution.Input.input_key",
+                "config_sha256.$": "$$.Execution.Input.config_sha256",
+                "code_sha.$": "$$.Execution.Input.code_sha",
+                "input_sha256.$": "$$.Execution.Input.input_sha256",
+                "expires_at.$": "$$.Execution.Input.expires_at",
+            }),
             result_path=sfn.JsonPath.DISCARD,
+        )
+        state_machine_logs = logs.LogGroup(
+            self,
+            "RenderStateMachineLogs",
+            retention=logs.RetentionDays.ONE_WEEK,
+            removal_policy=RemovalPolicy.RETAIN,
         )
         self.state_machine = sfn.StateMachine(
             self,
             "RenderPipeline",
             definition=run_task.next(finalize_step),
             timeout=Duration.minutes(30),
+            tracing_enabled=True,
+            logs=sfn.LogOptions(
+                destination=state_machine_logs,
+                level=sfn.LogLevel.ALL,
+                include_execution_data=False,
+            ),
         )
 
         # EventBridge sends an S3 envelope. Normalize it into the state-machine
@@ -204,13 +263,53 @@ class BackendStack(Stack):
             handler="raw_event.handler",
             timeout=Duration.seconds(30),
             code=lambda_.Code.from_asset(API_LAMBDAS_DIR),
+            tracing=lambda_.Tracing.ACTIVE,
             environment={
                 "JOBS_TABLE": self.jobs_table.table_name,
                 "STATE_MACHINE_ARN": self.state_machine.state_machine_arn,
+                "JOB_TTL_SECONDS": os.environ.get("NBAWS_JOB_TTL_SECONDS", str(7 * 24 * 3600)),
+                "CODE_SHA": os.environ.get("NBAWS_CODE_SHA", ""),
+                "CONFIG_SHA256": os.environ.get("NBAWS_CONFIG_SHA256", ""),
             },
         )
         self.jobs_table.grant_read_write_data(self.raw_upload_handler)
         self.state_machine.grant_start_execution(self.raw_upload_handler)
+
+        # Optional retry boundary.  EventBridge selects this queue only when
+        # ``NBAWS_ENABLE_SQS_BUFFER=true``; the consumer is still the existing
+        # raw_event Lambda and therefore still starts the same state machine.
+        self.raw_upload_queue = None
+        if enable_sqs_buffer:
+            dead_letter = sqs.Queue(
+                self,
+                "RawUploadDeadLetter",
+                queue_name="nbaws-raw-upload-dlq",
+                retention_period=Duration.days(14),
+                encryption=sqs.QueueEncryption.SQS_MANAGED,
+            )
+            self.raw_upload_queue = sqs.Queue(
+                self,
+                "RawUploadQueue",
+                queue_name="nbaws-raw-upload",
+                visibility_timeout=Duration.seconds(180),
+                retention_period=Duration.days(4),
+                receive_message_wait_time=Duration.seconds(20),
+                dead_letter_queue=sqs.DeadLetterQueue(
+                    max_receive_count=5,
+                    queue=dead_letter,
+                ),
+                encryption=sqs.QueueEncryption.SQS_MANAGED,
+            )
+            # EventBridge remains the producer. SQS is a true Lambda async
+            # failure boundary, avoiding a cross-stack EventBridge->SQS cycle.
+            lambda_.EventInvokeConfig(
+                self,
+                "RawUploadFailureDestination",
+                function=self.raw_upload_handler,
+                max_event_age=Duration.hours(6),
+                retry_attempts=2,
+                on_failure=lambda_destinations.SqsDestination(self.raw_upload_queue),
+            )
 
         # ---------- API ----------
         submit_fn = lambda_.Function(
@@ -220,10 +319,14 @@ class BackendStack(Stack):
             handler="submit.handler",
             timeout=Duration.seconds(30),
             code=lambda_.Code.from_asset(API_LAMBDAS_DIR),
+            tracing=lambda_.Tracing.ACTIVE,
             environment={
                 "JOBS_TABLE": self.jobs_table.table_name,
                 "STATE_MACHINE_ARN": self.state_machine.state_machine_arn,
                 "SITE_BUCKET_PARAM": "/nbaws/site/bucket",
+                "JOB_TTL_SECONDS": os.environ.get("NBAWS_JOB_TTL_SECONDS", str(7 * 24 * 3600)),
+                "CODE_SHA": os.environ.get("NBAWS_CODE_SHA", ""),
+                "CONFIG_SHA256": os.environ.get("NBAWS_CONFIG_SHA256", ""),
             },
         )
         self.jobs_table.grant_read_write_data(submit_fn)
@@ -247,7 +350,11 @@ class BackendStack(Stack):
             handler="status.handler",
             timeout=Duration.seconds(15),
             code=lambda_.Code.from_asset(API_LAMBDAS_DIR),
-            environment={"JOBS_TABLE": self.jobs_table.table_name},
+            tracing=lambda_.Tracing.ACTIVE,
+            environment={
+                "JOBS_TABLE": self.jobs_table.table_name,
+                "JOB_TTL_SECONDS": os.environ.get("NBAWS_JOB_TTL_SECONDS", str(7 * 24 * 3600)),
+            },
         )
         self.jobs_table.grant_read_data(status_fn)
 
@@ -258,7 +365,11 @@ class BackendStack(Stack):
             handler="chat.handler",
             timeout=Duration.seconds(55),
             code=lambda_.Code.from_asset(API_LAMBDAS_DIR),
-            environment={"AGENT_RUNTIME_ARN_PARAM": "/nbaws/agent/runtime_arn"},
+            tracing=lambda_.Tracing.ACTIVE,
+            environment={
+                "AGENT_RUNTIME_ARN_PARAM": "/nbaws/agent/runtime_arn",
+                "LOG_SCHEMA": "nbaws.v1",
+            },
         )
         chat_fn.add_to_role_policy(
             iam.PolicyStatement(

@@ -204,6 +204,9 @@ class AgentStack(Stack):
                 "EVENT_BUS_PREFIX": "bus/default",
                 "GLM_SECRET_ARN": glm_secret.secret_arn,
                 "MEMORY_COMMENTATOR_ID": memory.memory_id,
+                "BEDROCK_GUARDRAIL_ID": os.environ.get("NBAWS_BEDROCK_GUARDRAIL_ID", ""),
+                "BEDROCK_GUARDRAIL_VERSION": os.environ.get("NBAWS_BEDROCK_GUARDRAIL_VERSION", ""),
+                "LOG_SCHEMA": "nbaws.v1",
             },
         )
         if image_build is not None:
@@ -223,6 +226,7 @@ class AgentStack(Stack):
                 runtime=lambda_.Runtime.PYTHON_3_12,
                 handler=f"{tool_name}.handler",
                 timeout=Duration.seconds(30),
+                tracing=lambda_.Tracing.ACTIVE,
                 code=lambda_.Code.from_asset(TOOL_LAMBDAS_DIR),
                 environment={
                     "EVENT_BUS_BUCKET": site_bucket.bucket_name,

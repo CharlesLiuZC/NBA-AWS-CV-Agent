@@ -13,6 +13,7 @@ import aws_cdk as cdk
 from nbaws.backend_stack import BackendStack
 from nbaws.frontend_stack import FrontendStack
 from nbaws.agent_stack import AgentStack
+from nbaws.infra import resolve_image_source
 
 DEFAULT_REGION = "us-east-1"
 
@@ -45,6 +46,11 @@ def _image_builds_enabled() -> bool:
     return True
 
 
+def _sqs_buffer_enabled() -> bool:
+    """Opt-in retry queue; default keeps the direct EventBridge path."""
+    return os.environ.get("NBAWS_ENABLE_SQS_BUFFER", "").strip().lower() == "true"
+
+
 def build_app() -> cdk.App:
     app_kwargs = {}
     if os.environ.get("NBAWS_CDK_OUTDIR"):
@@ -52,9 +58,15 @@ def build_app() -> cdk.App:
     app = cdk.App(**app_kwargs)
     env = _target_environment()
     enable_image_builds = _image_builds_enabled()
+    image_source = resolve_image_source()
 
     backend = BackendStack(
-        app, "NbawsBackend", enable_image_builds=enable_image_builds, env=env
+        app,
+        "NbawsBackend",
+        enable_image_builds=enable_image_builds,
+        image_source=image_source,
+        enable_sqs_buffer=_sqs_buffer_enabled(),
+        env=env,
     )
     frontend = FrontendStack(
         app,
@@ -68,6 +80,7 @@ def build_app() -> cdk.App:
         "NbawsAgent",
         site_bucket=frontend.site_bucket,
         enable_image_builds=enable_image_builds,
+        image_source=image_source,
         env=env,
     )
 

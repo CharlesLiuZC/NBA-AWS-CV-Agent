@@ -1,0 +1,60 @@
+# AWS 服务迁移与评分证据矩阵
+
+本文把“代码声明了资源”“业务链路会调用资源”和“账号里已经跑过”分开记录。只有最后一项才是 Cloud Scoring Arena 的 runtime proof；本地 `cdk synth` 不能替代云端调用证据。
+
+## 当前主链
+
+```text
+CloudFront/S3
+  -> API Gateway -> Lambda(submit)
+  -> DynamoDB(job mirror) + Step Functions(Standard)
+  -> ECS Fargate(cpu render) -> Lambda(finalize)
+  -> S3 immutable RunBundle/media -> CloudFront
+S3 ObjectCreated -> EventBridge -> Lambda(raw_event)
+CloudFront/API -> Lambda(chat) -> Bedrock AgentCore Runtime/Gateway/Memory -> Bedrock
+```
+
+每次运行都携带 `run_id`、`config_sha256`、`code_sha`、`input_sha256` 和 `expires_at`。S3 的 `published/current.json` 是发布权威指针；DynamoDB 只镜像任务状态、TTL 和查询索引。YOLO、RF-DETR、OpenCV、FFmpeg 等模型或程序保留在容器中，由 ECR/S3 运输并由 Step Functions 编排。
+
+## 服务矩阵
+
+| AWS 服务 | 当前接入位置 | 状态 | 现场调用方式 | 评分证据 | 成本/生命周期 |
+|---|---|---|---|---|---|
+| S3 | raw、staging、media、RunBundle、published pointer、模型资产 | **core wired** | 上传视频或发布 RunBundle | CloudFront 页面、对象 SHA、current pointer | 版本化；非当前版本可按生命周期过期 |
+| CloudFront | S3 origin + `/api/*` API Gateway | **core wired** | 提交唯一 CloudFront URL | URL 200、页面/媒体可访问 | 缓存和定向 invalidation |
+| API Gateway + Lambda | submit/status/chat/upload | **core wired** | 页面 API | API 日志与 run_id | 按请求计费 |
+| DynamoDB | Jobs 表、幂等条件写、TTL | **core wired** | 查询任务状态 | ConditionalCheck、TTL 字段 | PAY_PER_REQUEST；只存镜像 |
+| Step Functions | ECS task token + finalize | **core wired** | 每个 run 启动 execution | execution ARN、CloudWatch Logs/X-Ray | Standard，失败可重试 |
+| ECS Fargate | CPU 编译/FFmpeg/QA worker | **core wired** | 现场运行渲染任务 | task log、RunBundle | 不承担 CV；任务结束即停 |
+| EventBridge | S3 raw ObjectCreated 路由 | **core wired** | 上传后自动触发 | event、run_id、execution ARN | 无常驻进程 |
+| SQS | raw upload retry + DLQ（`NBAWS_ENABLE_SQS_BUFFER=true`） | **adapter wired** | 现场打开缓冲边界 | Lambda partial batch/DLQ | 可切换；不改变 SFN 主编排 |
+| ECR + CodeBuild | agent/worker 镜像 | **core/adapter wired** | 本地 push 或显式 CodeBuild 构建 | image digest、build log | 镜像 tag 应固定到 code_sha |
+| AgentCore Runtime/Gateway/Memory | 解说 Agent 与 MCP 工具 | **core wired** | `/api/chat` 或 AgentCore invoke | runtime log、tool trace、output | AgentCore 不阻塞基线 |
+| Bedrock | AgentCore 模型调用 | **core wired** | 解说与结构化计划 | model invocation log | 模型以账号实际开通为准 |
+| Bedrock Guardrails | `NBAWS_BEDROCK_GUARDRAIL_ID/VERSION` 运行时配置钩子 | **adapter wired** | 现场注入已审核 Guardrail | guardrail id/version + response log | 未配置时不伪称启用 |
+| CloudWatch + X-Ray | Lambda、SFN、Agent 工具 tracing；结构化 `nbaws.v1` 日志 | **core wired** | 按 run_id 查询全链路 | log group、trace id、metrics | 保留期一周（可调） |
+| Secrets Manager + SSM | GLM 兜底密钥、bucket/runtime ARN、配置 | **core wired** | 运行时读取 | IAM policy、无明文 key | 密钥不入库 |
+| Cognito | API/Agent 认证边界 | **optional adapter** | 现场开启 authorizer | JWT 及 authorizer log | 比赛免登模式可关闭 |
+| SageMaker Training/Batch | YOLO/RF-DETR 训练或批推理 | **external model adapter** | 将训练/推理 job 的 S3 输入输出回写 RunBundle | job ARN、model artifact SHA | 不假设 AWS 提供 YOLO/RF-DETR 模型 |
+| EC2/Spot | GPU 或特殊依赖的按需 worker | **现场启动 adapter** | EventBridge/SFN/SSM 启动实例，完成后停止 | instance id、AMI、RunManifest | 不替代 Fargate CPU worker |
+| EKS | 多模型/长期服务编排 | **现场启动 adapter** | 现场启动 node group，Job 完成后缩容 | cluster/job/pod logs | 控制面是独立入口，不阻塞主链 |
+| Aurora Serverless v2 | 关系型赛后报表/复杂 join | **现场启动 adapter** | 从 S3/Glue 导入报表；主链仍读 DDB | cluster ARN、query id | 不承载热路径状态 |
+| Glue + Athena | S3 RunBundle/事件的目录化 SQL 报表 | **现场启动 adapter** | `run_id` 分区后按需 crawler/query | query execution id、结果 SHA | 查询完成后保留结果 |
+| Transcribe | 现场视频/解说 ASR | **现场启动 adapter** | S3 输入 -> transcript JSON -> RunBundle | transcription job ARN | 缺字幕时启用 |
+| Polly | CommentaryPlan -> 中文音频 | **现场启动 adapter** | S3 输出 -> media/voice | synthesis task ARN、音频 SHA | 失败回退字幕 |
+| Rekognition | 视觉回退/质量抽检 | **现场启动 adapter** | 只作为 CV 旁路证据，不覆盖 WorldState | job ARN、结果 SHA | 无法识别篮球专用标签时保持 unknown |
+| MediaConvert | S3 视频转码 | **adapter wired** | 现场提交 job，输出回 staging | job ARN、媒体 SHA | 不需要常驻频道 |
+| MediaLive + MediaPackage | 直播输入/实时打包 | **现场启动 adapter** | EventBridge/SFN start/stop channel | channel/input/endpoint | 只有直播赛场启用 |
+
+## 现场迁移顺序
+
+1. 由 S3 上传视频、packet、模型配置和 `RunManifest`，计算输入 SHA；不再让本地路径成为事实源。
+2. 选择运行后端：Fargate CPU（默认）、SageMaker Batch、EKS Job 或 EC2 GPU。YOLO/RF-DETR 容器从 ECR 拉取，模型权重从 S3 读取。
+3. Step Functions 以相同的 `run_id` 调用后端；后端只写 `staging/{run_id}` 和日志，不能直接改 `published/current.json`。
+4. finalize Lambda 生成 immutable RunBundle；`publish/pointer.py` 用 S3 `If-None-Match`/`If-Match` 条件更新唯一 current pointer。
+5. AgentCore 读取已过 ClaimGate 的 RunBundle，Bedrock/Guardrail 只生成受证据约束的叙事计划；失败则保留基线画面。
+6. 需要统计时报 Glue/Athena；需要中文音频时报 Transcribe/Polly；需要直播时报 MediaLive/MediaPackage；每个服务的 ARN、输入输出 SHA 和 CloudWatch trace 回写 GateReport。
+
+## 尚未声称的事实
+
+当前工作树只做本地合同、CDK 和静态验证，尚未部署或调用比赛账号中的这些现场启动服务。因此 `现场启动 adapter` 和 `adapter wired` 是可执行的架构边界，不是 runtime proof。提交评分前必须补充 CloudFront URL、AgentCore invoke、CloudWatch/X-Ray trace、至少一个媒体/模型/报表 job 的真实 ARN 与输出 SHA。
