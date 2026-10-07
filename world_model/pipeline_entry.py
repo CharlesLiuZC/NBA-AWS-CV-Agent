@@ -29,11 +29,16 @@ except ImportError:  # 兜底:被当顶层模块 import(world_model 目录直接
 
 
 def build_worldstate(tracks_jsonl, events_json, team_map_json, out_path,
-                     t0=None, t1=None, asof_window_s: float = 2.0) -> Path:
+                     t0=None, t1=None, asof_window_s: float = 2.0,
+                     schema: str = "v1", run_id: str | None = None) -> Path:
     """唯一入口: run 产物(tracks/events/team_map) → worldstate.jsonl。
 
     参数均可为 str | Path;team_map_json 允许指向不存在的文件(等价无分队信息,
     内部按 unknown 处理,不编造)。t0/t1 可选时间窗过滤。返回输出文件 Path。
+    schema="v2"(shadow,卡5 BP5): 透传给 state_builder——每帧写 state_ref
+    (run_id/seg_id/source_frame_index/source_t_s/builder_version)+四态
+    possession_state(无证据=unknown 不压 false)+速度单位;v1(默认)输出零变化。
+    v2 显式路径模式 run_id 必给(无 run_dir 可推断,缺省会落 "unknown")。
     """
     return _state_builder.build(
         run_dir=None, t0=t0, t1=t1,
@@ -42,4 +47,6 @@ def build_worldstate(tracks_jsonl, events_json, team_map_json, out_path,
         team_map_json=team_map_json,
         out_path=out_path,
         asof_window_s=asof_window_s,
+        schema=schema,
+        run_id=run_id,
     )
