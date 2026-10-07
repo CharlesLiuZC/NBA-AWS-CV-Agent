@@ -13,7 +13,7 @@ import aws_cdk as cdk
 from nbaws.backend_stack import BackendStack
 from nbaws.frontend_stack import FrontendStack
 from nbaws.agent_stack import AgentStack
-from nbaws.infra import resolve_image_source
+from nbaws.infra import IMAGE_SOURCE_CODEBUILD, resolve_image_source
 
 DEFAULT_REGION = "us-east-1"
 
@@ -57,8 +57,16 @@ def build_app() -> cdk.App:
         app_kwargs["outdir"] = os.environ["NBAWS_CDK_OUTDIR"]
     app = cdk.App(**app_kwargs)
     env = _target_environment()
-    enable_image_builds = _image_builds_enabled()
+
+    # 镜像来源（2026-10-06 裁定）：默认 ecr = 本地 docker build+push 后静态引用，
+    # 模板零 CodeBuild（主办方 permissionsBoundary 挡死云端构建路径）；
+    # codebuild = 原云端构建路径，留给主办方解开 boundary 后的正式 CI，
+    # 仅该模式要求 NBAWS_ENABLE_IMAGE_BUILDS=true 显式 opt-in。
     image_source = resolve_image_source()
+    if image_source == IMAGE_SOURCE_CODEBUILD:
+        enable_image_builds = _image_builds_enabled()
+    else:
+        enable_image_builds = False  # ecr 模式下该 flag 为无操作
 
     backend = BackendStack(
         app,

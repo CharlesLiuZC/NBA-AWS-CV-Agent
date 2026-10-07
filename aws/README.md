@@ -8,7 +8,7 @@
 | 硬性要求（培训原话） | 本工程 | 位置 |
 |---|---|---|
 | ① 最终发布为 **CloudFront URL** | S3 站点 + CloudFront(OAC)，`NbawsFrontend` 栈输出 `CloudFrontUrl`；/api/* 反代 API GW 同源免 CORS | `nbaws/frontend_stack.py` |
-| ② 使用 **AWS CDK** 发布应用 | 单 app 三栈一次 `cdk deploy`；容器构建也在云上（CodeBuild），比赛机零 Docker 依赖 | `aws/cdk/` |
+| ② 使用 **AWS CDK** 发布应用 | 单 app 三栈一次 `cdk deploy`；容器镜像默认本地构建推 ECR 后 CDK 静态引用（ecr 模式），云端 CodeBuild 路径保留给正式 CI（codebuild 模式） | `aws/cdk/` |
 | ③ AI Agent 部署到 **AWS 的 Agent 服务** | Amazon Bedrock **AgentCore Runtime**（bedrock-agentcore SDK :8080 契约，agent/ 平移）+ **Gateway**（托管 MCP 端点）+ **Memory** | `nbaws/agent_stack.py` + `agent-runtime/` |
 
 ## 二、托管服务清单（机器评分"多样性"）
@@ -32,9 +32,17 @@ AgentCore Runtime / AgentCore Gateway / AgentCore Memory / Amazon Bedrock（LLM�
 
 ## 四、部署步骤（账号到手日 / 全真模拟日）
 
+**镜像来源口径（2026-10-06 裁定）**：`NBAWS_IMAGE_SOURCE=ecr`（默认）= 本地 `docker build` + 推 ECR，
+CDK 通过 `from_lookup` 静态引用镜像 tag（`NBAWS_IMAGE_TAG`，默认 `manual-v1`）——主办方
+permissionsBoundary（NBAHackathonParticipantBoundary）允许集不含 `s3:GetBucketLocation`/
+`ecr:GetAuthorizationToken` 等 CodeBuild 全局 API，云端构建路径被挡死，ecr 是 deploy 主路径。
+`NBAWS_IMAGE_SOURCE=codebuild` = 原 S3 资产→CodeBuild 云端构建路径（需
+`NBAWS_ENABLE_IMAGE_BUILDS=true`；ecr 模式下该 flag 为无操作），留给主办方解开 boundary 后的
+正式 CI（`.github/workflows/aws-ci.yml` 与 `aws-deploy.yml` 均钉在 codebuild 模式保持模板覆盖）。
+
 ```powershell
-# 0) 前置：Node 18+、Python 3.10+、AWS CLI v2；Portal 给的账号配好凭证
-aws configure   # 或 setx AWS_PROFILE nbaws；区域务必 us-east-1（培训口径）
+# 0) 前置：Node 18+、Python 3.10+、AWS CLI v2、Docker Desktop（ecr 模式本地构建用）
+#    Portal 给的账号配好凭证：aws configure 或 setx AWS_PROFILE nbaws；区域务必 us-east-1（培训口径）
 
 # 1) 同步最新 agent 代码进容器构建目录
 powershell -File aws/sync-code.ps1
@@ -46,19 +54,35 @@ python -m venv .venv ; .venv\Scripts\pip install -r requirements.txt
 # 3) bootstrap（一次性；agentcore deploy 也认这个）
 npx aws-cdk@2 bootstrap aws://<ACCOUNT_ID>/us-east-1
 
-# 4) 部署（三栈一次成型，~10-15 分钟，含两次云端容器构建）
-npx aws-cdk@2 deploy --all --concurrency 3
+# 4) ecr 模式：预建仓库（一次）+ 本地构建推镜像（ARM64 agent / x86_64 worker）
+aws ecr create-repository --repository-name nbaws-commentator \
+  --image-scanning-config scanOnPush=true --image-tag-mutability MUTABLE || true
+aws ecr create-repository --repository-name nbaws-pipeline-worker \
+  --image-scanning-config scanOnPush=true --image-tag-mutability MUTABLE || true
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com
+docker build --platform linux/arm64 -t nbaws-commentator:manual-v1 aws/agent-runtime
+docker build --platform linux/amd64 -t nbaws-pipeline-worker:manual-v1 aws/pipeline-worker
+docker tag nbaws-commentator:manual-v1 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/nbaws-commentator:manual-v1
+docker tag nbaws-pipeline-worker:manual-v1 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/nbaws-pipeline-worker:manual-v1
+docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/nbaws-commentator:manual-v1
+docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/nbaws-pipeline-worker:manual-v1
+# 换镜像时改 tag（如 commit 短 sha）并带 NBAWS_IMAGE_TAG=<tag> 重新 deploy，勿盲推 latest
 
-# 5) 记录输出
+# 5) 部署（三栈一次成型；ecr 模式无云端构建，~8-12 分钟）
+#    PowerShell: $env:NBAWS_AWS_ACCOUNT="<ACCOUNT_ID>"; $env:NBAWS_AWS_REGION="us-east-1"; $env:AWS_PROFILE="nbaws"
+npx aws-cdk@2 deploy --all --concurrency 3 --require-approval never
+#    （codebuild 模式：另设 NBAWS_IMAGE_SOURCE=codebuild + NBAWS_ENABLE_IMAGE_BUILDS=true）
+
+# 6) 记录输出
 #    NbawsFrontend.CloudFrontUrl ← 提交到 Portal 的作品 URL
 #    NbawsAgent.AgentRuntimeArn / GatewayEndpoint / MemoryId
 #    NbawsBackend.ApiBaseUrl / StateMachineArn
 
-# 6) 注入 GLM 兜底密钥（可选；Bedrock 为主通道时不必）
+# 7) 注入 GLM 兜底密钥（可选；Bedrock 为主通道时不必）
 aws secretsmanager put-secret-value --secret-id nbaws/glm \
   --secret-string '{"ZHIPU_API_KEY":"<真实key>"}'   # 严禁写进仓库
 
-# 7) 冒烟（见 §五 验收清单）
+# 8) 冒烟（见 §五 验收清单）
 ```
 
 ## 五、验收清单（比赛日前必须全绿）
@@ -97,7 +121,7 @@ aws secretsmanager put-secret-value --secret-id nbaws/glm \
 
 - **区域**：只 us-east-1（培训明确；其他区域红叉）
 - **CloudFront URL**：只认 `<hash>.cloudfront.net` 域名（不接受裸 IP/ALB）
-- **CodeBuild 冷构建**：agent 镜像 ~3min、worker 镜像 ~2min（cloud-demo 轻依赖）；full 模式首次 ~15min（torch）——**赛前全真模拟时预烘焙**
+- **镜像构建路径**：ecr 模式本地构建——agent 镜像（ARM64，QEMU 仿真下 ~5-15min）、worker 镜像（x86_64，~3min）；codebuild 模式冷构建 agent ~3min、worker ~2min（full 模式首次 ~15min，torch）——**赛前全真模拟时预烘焙**
 - **费用**：Fargate 按任务秒计费（4vCPU/16G ≈ $0.0065/min）；AgentCore 按消耗 vCPU·s/GB·s；无常驻服务（SFN/EventBridge 触发式）——比赛预算内无压力
 - **API 鉴权**：当前公开（比赛演示态）；生产化加 Cognito/IAM authorizer（P3）
 - **官方 sample 对齐**：Portal 下发的 sample 代码到手后，核对 Bedrock 模型 ID 写法（千问 235B 等）并回填 `commentator/models.py` 的 bedrock adapter 模型名

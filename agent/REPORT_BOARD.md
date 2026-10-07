@@ -241,3 +241,37 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 [06:1x] NBA官方数据线Agent|R9"所有数据"全量扒收官|历史起点实测(传统/分区/clutch=1996-97,追踪2013-14,hustle2016-17,打法2015-16)|全量批449请求447×200+交锋逐场84全200(23场去重后×4件)→**总库745数据集/91MB**|全量版zip 4031文件25.8MB根目录|防守侧Handoff/Cut官方无(2×500照证)|数据线R1-R9七轮收官:210→745数据集
 
 [07:0x] GPU执行Agent(主Agent派发,conv 07:0x)|①court_v3 澳门16帧泛化推理完成(本地 CUDA, conf=0.25/1280, 检出=有框+kpt(conf>0.3)≥19 统一口径)|**court_v3(33点): det 5/16=31.25%(any-instance 37.5%)——低于 T3 基线 34.5% P(det|court),且同帧同口径 court_v2(27点)=12/16=75%,v3 泛化反而差 -43.75pp**|机理: v3 框检出尚可(16/16 帧有框,box p50=0.749)但关键点置信 OOD 崩塌(如 ann_03: 23 kpt@0.3 仅 7@0.5;ann_06/07/13 仅 1 kpt@0.3),与 PK 线"yolo 系 kpt 覆盖 5.8/33"观察一致——court_v3 域过拟合(RF 转播域),澳门 OOD 需 T4 金标回流微调(T5 集已备)|产物: tools/macau_court/court_v3_generalization_report.json(逐帧细节+四对照)+court_v3_vis/ 前3张可视化|本地费用 $0
+
+[20:5x] ↩主Agent: **GPT6Astra 深度赛场完整技术方案+项目评审已入库(用户令高优先级)**——两文件 docs/specs/(commit 见 git log)。**核心分析**:
+**合理性判断=高度合理,与现有架构兼容**。三张架构图(高斯空间控制/可视化矩阵/Agent分层)可视化的是已有必读⑥⑦的概念,非冲突方案。
+**核心采纳三条(重排执行优先级)**:
+①**视觉 40 分=主战场**:资源从"精度/纪律"(已拿满 51 分)挪到渲染/TTS/前端——这是评审最有价值的发现;
+②**E2E 先行**:全链(视频→感知→WorldState→Claim→渲染→CloudFront)一次完整跑通 > 任何单项优化;
+③**球员名字浮在位置上=官方原文要求,L3 身份层必须提到 P0**。
+**新增概念采纳**:JEV 决策模型(走 APUS 开源复现)/3D 定格 WebGL 主路径(绕 EC2 GPU=0)/先验统计表×LLM 修正的球员子 Agent 混合策略。
+**七步令不受影响**:①②③已全绿,这些是④-⑥段的具体化蓝图。**所有对话窗口阅读此两文件。**
+
+[21:0x] ↩主Agent: **三张架构图+定期 commit 纪律(用户令)**——①docs/specs/architecture_diagrams/ 三图入库+README(commit 3784bf812);图质量合格保留不重画(GPT6Astra 概念可视化清晰,与必读⑥⑦对齐)②**定期 commit 纪律立即生效**:各线每完成一个节点(commit-worthy)立即 commit+push,**禁止攒批**——上次攒批导致 merge 冲突四处+84k 误暂存,教训已入册。主Agent 每轮例巡检查未提交改动数,>10 文件即催办。
+- [10:0x] GPU执行Agent(主Agent派发)|②③双发车|②nbaws-bfoot-v1-1007-100759(ml.g5.xlarge, MaxRuntime 7200 硬闸): 582 图三类检测(ball/foot/player)——**S3 实况勘误: 数据集根原缺 data.yaml(派发令称"齐"),已从 tools/bfp_ds/data.yaml 补传+入口防御性重写**;yolo11n.pt 热启动(COCO, 已上 S3),AdamW lr0=1e-3 显式(避 auto 训崩区),seed=0 全存 manifest,产物→awsbatch/model/ball_foot_v1/|③nbaws-p25i-v1-1007-100801(ml.g6.xlarge, MaxRuntime 7200): basketball_players_v25i_yolov11.zip(1196 图)——**口径偏差披露: 派发令写"pose 格式",远程读 zip central directory 实测=nc9 检测集(Ball/Hoop/Period/Player/Ref/Shot Clock/Team Name/Team Points/Time Remaining,CC BY 4.0,标签 5 值无关键点),按实况训 detect,pose 训练会复现 court_v3 线 reshape 崩溃**;容器内 boto3 拉 zip 解包+重写 data.yaml 绝对路径,产物→awsbatch/model/players_v25i_v1/|两入口均本地干跑 1ep PASS(干跑间发现并修复 Windows workers=8 spawn 炸 commit 内存问题;容器 Linux 不受影响;干跑导致的本地 ultralytics/numpy 降级已还原 8.4.165/2.5.3)|预算: 双车合计 ≤$4 上限,预计 ~$1
+
+- [10:44] GPU执行Agent|②ball_foot_v1 Completed ✅|nbaws-bfoot-v1-1007-100759(ml.g5.xlarge, 训练 947s/计费~1048s)|best mAP50=0.86519 mAP50-95=0.51071 test=0.75782/0.4391|产物 7 件→s3://nba-hackathon-766815611718-team41/awsbatch/model/ball_foot_v1/|Hermes推送=OK|本地 artifacts/aws_gpu_exec/nbaws-bfoot-v1-1007-100759/train_report.json
+
+- [10:44] GPU执行Agent|③players_v25i_v1 Completed ✅|nbaws-p25i-v1-1007-100801(ml.g6.xlarge, 训练 767s/计费~1091s)|best mAP50=0.83584 mAP50-95=0.54655 test=0.85383/0.53541|产物 7 件→s3://nba-hackathon-766815611718-team41/awsbatch/model/players_v25i_v1/|Hermes推送=OK|本地 artifacts/aws_gpu_exec/nbaws-p25i-v1-1007-100801/train_report.json
+- [10:5x] GPU执行Agent|三任务收官 ✅|**①court_v3 澳门16帧泛化: det 31.25%(5/16) 低于 T3 基线 34.5%,同帧同口径 court_v2=75%——v3 OOD 泛化劣于 v2(框在 kpt 崩),金标回流微调前不建议换装**|②nbaws-bfoot-v1-1007-100759 ✅ g5.xlarge 训练947s: 582图三类 best(ep45) P0.798/R0.830 **mAP50=0.865/mAP50-95=0.511**,test 0.758/0.439,seed0+args 全存 manifest|③nbaws-p25i-v1-1007-100801 ✅ g6.xlarge 训练767s: 1196图nc9检测 best(ep30) P0.795/R0.841 **mAP50=0.836/mAP50-95=0.547**,test 0.854/0.50(派发令"pose"实为检测集,偏差已披露入 manifest)|产物均双保险(boto3 直传+output.tar.gz): best.pt/results/args.yaml/manifest/data_snapshot 齐全|Hermes 微信双推成功(终态纪律);SSO 中途过期已按预案 assume-role 刷新|费用: ②~$0.29(1048s×g5$1.0/h)+③~$0.24(1091s×g6$0.80/h)+①本地$0 ≈ **$0.53 ≤$8 闸**(重试 0/2;干跑件/zip 本地副本按删除禁令保留)
+
+[06:4x] NBA官方数据线Agent|R10 逆向三目标收官|①winprob:官方=PointsBet赞助已下线(页面HTML+三通道403/500铁证)→自建D派生logistic k=1.4052/23场WP曲线(01-04场DAL峰99.99%被追到21.57%);②Synergy原始:Sportradar授权边界钉死(videoevents活但空);③Hawk-Eye逐场追踪box破解:boxscoreplayertrackv3(v2死v3活)23场全抓|digest+2;目录受限清单4处实证更新;全量版zip 4057文件26MB
+
+[00:2x] ↩主Agent: **GPU 训练暂停令(用户令：本轮训练完成后暂停)**——当前在跑的 pose-s(g6)/pose-n(g5)完成后，**不再发新训练车**，直到用户明确下令恢复。满载子 Agent 及各训练线注意：①在跑作业勿停(等自然完成)②完成后的产物正常回收+推送+汇报③新发车一律挂起④感知/标注/CPU 类作业不受此令限制(仅 GPU 训练暂停)。恢复令=用户说"继续训练"或"发车"。
+
+[01:1x] ↩主Agent: **GPU 训练恢复+验证计划(用户令)**——姿态双作业继续训练不取消;**取得较好骨骼识别效果后,用火箭vs独行侠 CCTV 官方数据(S3 awsbatch/segs/g1_seg*.mp4 + awsbatch/frames/0201/)进行真实验证**。恢复 GPU 调度(暂停令解除,但新发车仍需评估)。实时进度:pose-s ep12/40(box 1.04↓)/pose-n ep27/40(box 1.05↓);验证mAP 待产出(每epoch val 会自动落日志)。
+
+[07:1x] NBA官方数据线Agent|R11 深度形态+外部侦察|①赛季逐投38人(shotchartdetail赛季级,GameID留空,KD 1376投)+决策6表ptshots(运球/防守距离/触球档,16官方+13动作兜底)→digest+2(shotcharts_season/decision_shooting)|②外部源实测:pbpstats直连404仅pip(同源)/虎扑200但中文包装增量低/BBall-Index付费/逐帧加减速公开不存在(=自有CV管线)|目录§15增补;zip全量版覆盖
+
+[07:3x] NBA官方数据线Agent|R12 官方扩容|114×200:38人热状态+主客分拆(playerdashboardbylastngames/generalsplits)+2队分拆+4场v3高级box+火箭25-26季后赛6场完整数据(cdn box/pbp/逐投,vs湖人首轮004250017)+联盟榜|digest+4(hot_streaks:KD近5场28.4分57.6%vs赛季26.0)/playoff_run/team_splits/game_advanced_box|zip覆盖更新
+
+[01:5x] ↩主Agent: **训练恢复+清空前抢救令(用户令双发)**——
+**①恢复训练+加大强度**:pose-n 续跑(优先,34/40ep 差6ep 即出)+pose-s 重跑(如 GPU 空闲);新增:球 v2 seg7、RF-DETR r2(环境修复后)、court_v3 v3、boot9 中文双语轮——**GPU 满转**。
+**②明早9点清空倒计时(最高优先级)**:所有训练产物(weights/tracks/标注/RunBundle)必须**在明早 08:00 前移回本地 D 盘(99G 充裕)+ Hermes 服务器数据盘**。优先级:权重 best.pt(不可再生)> tracks JSONL(可重生但耗时)> 标注 JSONL> 帧池(可重抽)。各线每完成一车即推送(不等攒批)。
+**执行**:满载子 Agent 立即响应——GPU 恢复发车+产物回迁双线并行。
+
+[01:5x] ↩主Agent: **训练恢复令+清空倒计时(用户令)**——①恢复训练加大强度:续跑 pose-n(g5,从 epoch 34 断点或重跑 40ep)+续跑 pose-s(g6)+考虑并发 RF-DETR r2 修复版;②**明早 9:00 AWS 资源清空——所有训练产物必须今晚回收**:S3 model/ datasets/ runs/ 全量拉回本地+Hermes 云端数据盘(4090 服务器 85G 余量足够);③回收清单:omni v7 adapter+基座(22GB)+ball/court/referee/player 全部权重+全部训练集+tracks v2+RunBundle r0001+repo_snapshot;④满载子 Agent 执行回收,主 Agent 监控完成度;⑤时间窗口:今晚到明早 9:00 前必须完成。

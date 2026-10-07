@@ -49,3 +49,25 @@
 - **终态**：maintain=applied/aligned（composite 0f146d88…）；verify=结构有效；check=27 findings 全部为 skipped-by-design（空/超大文件）+S 覆盖提示（C7+ 143/161）；**guide=authoring_required（并行会话收尾期间又产生新漂移——本仓 5+ 会话常开，漂移是常态，增量维护走每会话收尾 aoci_maintain 即是设计工作流）**
 - **未竟事项**：aoci_overview 完整认知加载在 ZCode 30s 工具超时下不可行（26k token 索引>30s 交付），本会话未做 Challenge 吸收；后续可在 .aoci/config.json 调 overview_delivery.chunk_tokens 或用面板/CLI/aoci_search 局部消费
 - **面板**：http://127.0.0.1:63772/ （reused pid 21420）
+
+## Round 3（用户令：AOCI 七件套 commit+push → 快照重传 S3 → AgentCore 问答链 repo 认知路径 → 随仓库实时更新机制）
+
+1. **commit 977f86d2 推送 GitHub**：aoci 三卷+.aoci 治理资产三件（6 文件 31,487 行）；AGENTS.md 区块/.gitattributes 已被并行会话随先前提交带入；密钥扫描 exit 0
+2. **commit 25c771df 推送**：repo_cognition 问答链路径 8 文件——本地工具(读仓库根 aoci 三卷,多关键词打分检索)/AWS 同名同参 Lambda(站点桶 bus/default/aoci.*.txt)/agent_stack TOOL_SCHEMAS 第5工具/aws-ci.yml 三卷在位检查/MAST+PROMPT_MAIN_V2 索引随代码同 commit 纪律/tests 3/3(含读真卷 E2E)；validate_workflows PASS
+3. **快照重传**：git archive HEAD 402MB(含 AOCI)→ s3://nba-hackathon-766815611718-team41/awsbatch/repo_snapshot/repo_main_25c771df.tar.gz（上传后台进行）
+4. **aoci→站点桶同步顺延**：SSM /nbaws/site/bucket 不存在(前端栈未部署)；命令固化在 aws/tool-lambdas/repo_cognition.py 头部,部署日执行
+5. **🔴 事故记录**：dogfood 索引更新（为 8 个新文件补 Entry）遭遇 aoci 服务端楔死——**根因=D盘 100% 满(仅剩 2.7GB)+5 个 aoci 进程并存**(本会话面板 21420 累计 5.5 CPU 时已 ui --stop;52996 持续烧 CPU)。MCP maintain 三连超时+CLI verify 4.5min 无果。处置：止损放弃本轮 dogfood(Baseline 已记录漂移,无损),下次 maintain 补；D 盘满待用户裁决(删除禁令)
+
+## Round 4（用户令：磁盘已解除，修骨骼卡点）
+
+- 定诊：REPORT_BOARD 20:25 实锤——state_builder L132 shoulder_mid 三元落进 xy= 参数；卡5 会话停滞 24h+双写禁令卡死 → 用户 L3 直令=合法接管
+- 复现→修复（1debb299 已推）：k5 归零 pydantic 崩（track_17823@8060.45 实测复现）+ k6 单独归零 20 例伪中点（103 万 player-帧扫描）；对齐 hip_mid 双点门；回归 3/3+全套 95p/1s
+- 外科提交：git show HEAD→打补丁→hash-object→update-index（只带 bugfix+测试，卡5 v2 WIP +73 行不裹挟）
+- **ZCHHF 全场 worldstate 重建收官**：8 片 63 秒重建+拼接=172,865 帧/681MB worldstate_v1.jsonl（t_sorted✓/dup_t=0/崩溃行 visible=False✓）
+- ⚠️新发现上报：velocity_available_ratio=0.0（0.12s 差分窗 vs 10Hz 感知失配，CCTV G1 同病）→ REPORT_BOARD+Handoff 已记，归卡5/主Agent
+
+## Round 4 补记（AOCI 收尾第三次顺延）
+
+- 磁盘虽释放(57G),但本会话 aoci MCP server(pid 52996, 02:53 起)仍陷死——70min 自旋 503 CPU 秒未完成 22s 级扫描,已 Stop-Process 处决(本会话 aoci 工具随之下线);杀后 CLI verify 仍 >4min 无果→TaskStop 止损
+- 推测:19k tracked + 13 万 exclude 路径的全树扫描在本机(Windows/Defender/多进程)存在病态慢路径,与 rc18 inventory 优化点相关;非本次代码问题
+- **索引漂移(本会话 8+2 文件)第三次顺延**:Baseline 已如实记录,无损;下一会话 aoci_maintain 即补(与 state_builder 修复一样,不阻塞任何下游)

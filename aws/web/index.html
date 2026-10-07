@@ -58,6 +58,14 @@
   .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--sub);border-top-color:var(--acc);
         border-radius:50%;animation:r 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
   @keyframes r{to{transform:rotate(360deg)}}
+  .wrtable{border-collapse:collapse;font-size:11.5px;width:100%}
+  .wrtable th,.wrtable td{border:1px solid var(--line);padding:4px 7px;text-align:left;color:var(--txt)}
+  .wrtable th{color:var(--sub);font-weight:600;background:var(--panel2)}
+  .wrtable td.mono{font-family:Consolas,monospace}
+  .vd-indeterminate{color:var(--warn)} .vd-insufficient{color:var(--sub)}
+  .vd-robust_open{color:var(--ok)} .vd-robust_closed{color:var(--acc2)}
+  .na{display:inline-block;background:#3b0d12;color:#f87171;border:1px solid #7f1d1d;
+      border-radius:6px;padding:3px 10px;font-weight:700;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -69,6 +77,26 @@
 
 <main>
   <section>
+    <div class="card" id="rbCard" style="margin-bottom:20px">
+      <h2>RunBundle · 发布状态</h2>
+      <div id="rbState" style="font-size:13.5px;color:var(--sub)"><span class="spin"></span>读取发布指针 published/current.json …</div>
+      <div id="rbBody" style="display:none">
+        <div class="kv">
+          <span>run_id</span><span id="rbRunId" style="font-family:Consolas,monospace">—</span>
+          <span>revision</span><span id="rbRevision" style="font-family:Consolas,monospace">—</span>
+          <span>published_time</span><span id="rbPublished" style="font-family:Consolas,monospace">—</span>
+          <span>manifest</span><span id="rbManifest" style="font-family:Consolas,monospace;font-size:11px">—</span>
+        </div>
+        <div style="margin-top:10px" id="rbGate"></div>
+        <details style="margin-top:12px">
+          <summary style="cursor:pointer;font-size:12.5px;color:var(--acc2)">证据抽屉 · WindowRace 包络与被禁止显示的 claim（点击展开）</summary>
+          <div style="overflow:auto;margin-top:10px">
+            <table id="wrTable" class="wrtable"></table>
+          </div>
+          <div id="rbForbidden" style="margin-top:10px"></div>
+        </details>
+      </div>
+    </div>
     <div class="card">
       <h2>叠加成片 · Telestrator</h2>
       <video id="player" controls playsinline poster="">
@@ -127,6 +155,65 @@
 const $ = id => document.getElementById(id);
 const api = (p, opt) => fetch('/api' + p, opt).then(r => r.json());
 let jobId = localStorage.getItem('jobId') || '';
+
+// ---- RunBundle 发布状态: 唯一权威 = published/current.json;任何一步失败即 NOT_AVAILABLE,不回放旧版 ----
+const VERDICT_CN = {robust_open:'稳定开放',robust_closed:'稳定关闭',indeterminate:'不确定',
+                    insufficient:'证据不足',unsupported_action:'不支持动作'};
+async function fetchJson(url){
+  const r = await fetch(url, {cache:'no-store'});
+  const text = await r.text();
+  let doc; try{ doc = JSON.parse(text); }catch(e){ throw new Error(url+' 返回非 JSON(HTTP '+r.status+')'); }
+  if(!r.ok) throw new Error(url+' HTTP '+r.status);
+  return doc;
+}
+function rbFail(msg){
+  $('rbBody').style.display = 'none';
+  $('rbState').innerHTML = '<span class="na">NOT_AVAILABLE</span> RunBundle 不可用：'+msg+
+    '<br><span style="font-size:11.5px">按发布纪律不回放历史版本，请等待下一次发布或刷新重试。</span>';
+}
+async function loadRunBundle(){
+  try{
+    const ptr = await fetchJson('published/current.json?t=' + Date.now());
+    if(!ptr.run_id || !ptr.revision || !ptr.artifact_prefix) throw new Error('发布指针字段缺失');
+    const pre = String(ptr.artifact_prefix).replace(/\/+$/,'') + '/';
+    const [rel, claimsDoc, wrDoc] = await Promise.all([
+      fetchJson(pre+'release.json'), fetchJson(pre+'claims.json'), fetchJson(pre+'window_race.json')
+    ]);
+    if(ptr.manifest_sha256 && rel.manifest_sha256 && ptr.manifest_sha256 !== rel.manifest_sha256)
+      throw new Error('manifest_sha256 与指针不一致（发布完整性校验失败）');
+    const g = rel.claim_gate || {};
+    const chk = (g.checks||[]);
+    const chkPass = chk.filter(c=>c.pass).length;
+    $('rbRunId').textContent = ptr.run_id;
+    $('rbRevision').textContent = ptr.revision;
+    $('rbPublished').textContent = ptr.published_time || rel.created_at || '—';
+    $('rbManifest').textContent = (ptr.manifest_sha256||'').slice(0,16) + '…';
+    const bd = (t,c)=>'<span class="badge" style="'+(c?'color:'+c:'')+'">'+t+'</span>';
+    $('rbGate').innerHTML =
+      bd('ClaimGate '+(g.state||'UNKNOWN'), g.state==='PASS'?'var(--ok)':'#f87171') +
+      bd('claims '+g.claim_count+' · active '+g.active_claims) +
+      Object.entries(g.by_display_policy||{}).map(([k,v])=>
+        bd(({show:'显示',show_with_limit:'限显',hide:'禁止显示'}[k]||k)+' '+v)).join('') +
+      bd('校验 '+chkPass+'/'+chk.length) +
+      bd('发布 '+ptr.revision);
+    const rows = (wrDoc.envelopes||[]).map(e=>{
+      const o = e.outputs||{};
+      const fmt = v => Array.isArray(v) ? '['+(v[0]??'—')+' , '+(v[1]??'—')+']' : '—';
+      return '<tr><td class="mono">'+e.envelope_id+'</td><td>'+e.action+'</td>'+
+        '<td class="vd-'+e.verdict+'">'+(VERDICT_CN[e.verdict]||e.verdict)+'</td>'+
+        '<td class="mono">'+fmt(o.corridor_margin_s)+'</td><td class="mono">'+fmt(o.finish_s)+'</td></tr>';
+    }).join('');
+    $('wrTable').innerHTML = '<tr><th>envelope_id</th><th>action</th><th>verdict</th>'+
+      '<th>corridor_margin_s</th><th>finish_s</th></tr>' + rows;
+    const forbidden = (claimsDoc.claims||[]).filter(c=>c.display_policy==='hide');
+    $('rbForbidden').innerHTML = '<b style="font-size:12px;color:var(--sub)">禁止显示的 claim（'+forbidden.length+
+      ' 条，证据不足主动不展示）：</b><div style="font-size:11.5px;color:var(--sub);margin-top:4px">' +
+      forbidden.map(c=>'· '+c.claim_id+' — '+((c.allowed_phrases&&c.allowed_phrases[0])||'证据不足')).join('<br>') + '</div>';
+    $('rbState').innerHTML = '<b style="color:var(--ok)">已发布</b> · 本页面全部数据来自该 RunBundle（hash 路径只读）。';
+    $('rbBody').style.display = '';
+  }catch(err){ rbFail(String(err.message||err)); }
+}
+loadRunBundle();
 
 function setLine(html){ $('statusline').innerHTML = html; }
 

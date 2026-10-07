@@ -63,3 +63,22 @@
 
 ## 轮 8（06:52）— 停机
 停机检查: FINAL_ACCEPTANCE 全绿(6 done+1 deferred)；人工三包未回填(探测 False)。**标注线 FINAL_ACCEPTANCE 全绿，可删除本自动化。**
+
+## 轮 24（14:27-14:3x, 用户「继续」授权）— R4×R1 交叉核验
+1. 定位 R4 产物(git 862f1a4a: gold_prep/ 五文件)——cand5=3341.83/cand4=3301.01 与我 R1 同批时间戳。
+2. 三帧亲验 cand5 窗口: t0 帧 DAL 8-HOU 15 (5:22, shot7 死球) → +4s 特写机位+时钟冻结+比分变 DAL 10(回放插播) → +10s 篮顶高架 = **回放包坐实, R4 clarity9 为假阳性**。
+3. 产出 `artifacts/gold/R4_crosscheck_card.md`(决策辅助, 未动 R4 产物): 建议一词冻结 houdal_0201 而非 R4 二选一。
+4. 回写: 栈+本日志; Handoff 不另开节(待用户冻结后一并记)。
+
+## 轮 25（15:0x, 「继续」）— A2A 补报 + 一键收尾
+1. 补 A2A: R4 交叉核验行上 REPORT_BOARD(上轮遗漏, 汇报令要求)。
+2. 顺带读板: **AWS 线三栈全绿**(CloudFront 200+AgentRuntime 部署, 绕 boundary 落地)——T8 卡点已解, P0 链 AWS 侧转 β 内容接入阶段。
+3. 产出 tools/gold/finalize_gold.py: 三包回填后一键(校验--filled→SHA→GATE_LEDGER 草稿); A-5 加人工签名门(校验器断言留白, 收尾需已签)。试跑 EXIT=0 语义正确。
+4. 回写: 栈+本日志。
+
+## 轮 26（10-07 02:5x, 用户令「提交」）— T3/T4 保命入库
+- 用户在进度分析+解法讨论后授权代提交。执行: 边界核实(counterfactual/+claims/+各自 tests; __pycache__不入; 卡5 在途 world_model M 不碰)→密钥快扫零命中→亲跑 pytest 23 passed→两笔提交:
+  - 37ec779e feat(T3): window_race.py 842行+test_window_race.py(引审计Round16预审)
+  - fef67a97 feat(T4): claim_graph.py 1021行+样例+test_claim_graph.py(引Round15预审)
+- 推送成功 3b8d94b3..fef67a97, 远端HEAD=fef67a97。
+- A2A 已上 REPORT_BOARD。遗留给 Owner: A2 守卫修好后对 T3/T4 跑 no-bypass 收口; M1 future-isolation 接真(tests/metamorphic/ 骨架)。

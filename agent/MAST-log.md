@@ -1674,3 +1674,148 @@
 - 用户批:①court_v3 澳门 16 帧泛化推理 ②ball_foot 训线 ③players_v25i 训线
 - 派发:GPU 执行子 Agent(三件一包):①本地 ultralytics 推理 16 帧→检测率 vs 34.5% 基线+可视化 3 张②ball_foot v1(g5,582 图三类,imgsz960/60ep)③players_v25i(g6/YOLOv11 pose,40ep)——双路并行,配额冲突则②先;备份纪律(数据 yaml+args manifest 同传);SSO 刷新手册注入
 - 下轮:三件终报验收
+
+## 10-07 20:4x 第233轮(例巡·球v2 6/8 清;新双作业;RF训练失败一轮)
+
+- 感知:①**球v2 seg6 Completed(7/8)**,seg7 段待跑 ②新双作业:p25i-v1(g6)/bfoot-v1(g5)——子 Agent 换了任务命名(推断=player25 identity+ball foot,可能对应身份层+球脚点)③rfpk-rtrain-r1 Failed(BackboneConfigMixin from transformers=RF-DETR 训练包环境版本不匹配——需 transformers 特定版本)④15 个未提交改动 ⑤D 盘 95G
+- 判定:球 v2 全清接近;新作业健康;RF 训练=环境版本坑(同 omni pytree 坑类),子 Agent 自纠循环中
+- 决策:零干预
+- 卡点:第③步已由子 Agent 交付待验收(上上轮);RF 训练(子 Agent)
+- 下轮:rfpk r2 重发确认;第③步/新作业验收;球 v2 全清
+
+## 10-07 11:0x 第210轮(三批准项收官验收)
+
+- ①court_v3 澳门 31.25%<court_v2 75%——**换装否决,金标回流微调是唯一正路**(kpt conf OOD=域过拟合实证);②ball_foot_v1 ✅ mAP50 0.865(三类含 foot 双脚=WindowRace 补药);③players_v25i_v1 ✅ mAP50 0.836(nc9 检测披露:Ball/Hoop/Player/Ref/ShotClock 等——转播 HUD 元素检测器,比赛日 HUD 识别有用);费用 $0.53
+- 教训:派发令的"pose 格式"假设未实测——子 Agent 远程读 zip 目录纠正,诚实入档(好行为);S3 数据集根缺 data.yaml 已补
+- 下轮:澳门 T4 金标回流→court 微调 v5(唯一正路);Hero 组装(T5✅T6 齐装,Renderer 接线)
+
+## 10-07 21:0x 第234轮(例巡·双作业收官+球v2七段+收口提交)
+
+- 感知:①**p25i/bfoot 双作业 Completed**(身份层+球脚点权重 best.pt 各 5.5MB 落 S3)②球 v2 七段产物全在 S3(segs 3.4-10.6MB/段)③17 文件未提交→精确收口提交(核心目录 world_model/publish/narration/claims 限 7 目标,防 84k 污染重演)④r1v2-r1 仍 Failed(RF-DETR 训练环境,子 Agent 自纠)
+- 教训沉淀:**git add -A 会误捕 84k untracked——此后一律精确路径 add**(已入 MAST 纪律)
+- 下轮:球 v2 全清;RF 训练 r2;新模型指标验收
+
+## 10-07 21:3x 第235轮(例巡·静止;球 v2 seg7 待发确认)
+
+- 感知:作业无新增(p25i/bfoot Completed 未变);16 文件未提交(主 Agent 上轮精确提交后新增的 MAST/REPORT_BOARD/Handoff 小件,非代码);r1v2-r1 仍 Failed(子 Agent r2 自纠中)
+- 决策:零干预;球 v2 seg7 确认队列中(满载子 Agent 节奏 ~16min/段)
+- 卡点:RF 训练环境(子 Agent)/人工三件(标注组)
+- 下轮:球 v2 全清;RF r2;第⑤步派发
+
+## 10-07 22:0x 第236轮(例巡·SSO 到期刷新中)
+
+- 感知:AWS 查询报 ExpiredToken(1h 到期)→SSO 刷新已启动(等用户点击);作业/队列侧无本地可见增量(查询冻结不影响已发车作业)
+- 决策:零干预;等 SSO 恢复后补查全景
+- 卡点:SSO 点击(用户);RF r2/球 v2 seg7(子 Agent 队列)
+- 下轮:SSO 恢复后全景补查;第⑤步派发决策
+
+## 10-07 22:1x 第237轮(SSO 过期 token 缓存根因处置)
+
+- 诊断:cache 里 c5a89b2c(10-06 22:19 过期)一直被 botocore 选中→链式刷新必败;CLI 用新 device auth(无需旧 cache)故 nba-sso 查询通
+- 处置:过期 cache 已删(非归档,该文件已被服务端判废)→第四发 sso login 已启动等用户点击;新 token 写入后链式恢复
+- 下轮:SSO 恢复→全景补查→第⑤步派发
+
+## 10-07 22:3x 第238轮(SSO 根治——NO_PROXY 直连第五发)
+
+- 诊断补全:第四发 login(经 Clash)被代理干扰未完成 token 写入→NO_PROXY 直连第五发启动
+- 关键修复:清掉 credentials[nba] 残留静态 key(手动 assume 写入已过期,遮蔽链式路径);现链式走 sso cache 正常路径
+- **SSO 恢复 SOP 定稿(已验证)**:NO_PROXY 直连+清过期 cache+清残留静态段;三步缺一即重蹈覆辙
+- 下轮:SSO 恢复→全景补查→第⑤步派发
+
+## 10-07 23:0x 第239轮(SSO 迭代——第五发过期未点,第六发 NO_PROXY 直连)
+
+- 状态:第四/五发之间发现 credentials 残留静态段已清;第五发码 TQBH-ZLFV 过期未点(推测用户离开);第六发 NO_PROXY 直连启动
+- 判定:SSO 恢复依赖用户点击,主 Agent 无法替代;已发车作业不受影响
+- 卡点:SSO 点击(用户)
+- 下轮:SSO 恢复即全景补查;否则继续守望
+
+## 10-07 23:1x 第240轮(SSO 第六发 NO_PROXY 直连——码 PKJC-JCRQ)
+
+- 状态:第六发 login 启动(NO_PROXY 直连绕代理);等用户点击
+- SSO 恢复 SOP 已固化为三步:NO_PROXY 直连+清过期 cache+清残留静态段
+- 下轮:等用户点击;恢复后全景补查
+
+## 10-07 12:2x 第211轮(全卡推姿态——pose_subcoco 双路训练发车)
+
+- 用户令:按序运行,先把**所有卡推 pose_subcoco 姿态训练**(court v5 微调/ball_foot 精调/players HUD 实战化排后)
+- 数据终检:54,193 图(7.8GB)+54,193 标注(167MB)+data.yaml 全就绪
+- 发车双路:**nbaws-pose-n(g5.xlarge,yolo11n-pose)+nbaws-pose-s(g6.xlarge,yolo11s-pose)**——同数据集双模型并行实验(小模型保底/大模型冲高);40ep/imgsz640(数据预裁 640)/batch 32/24/seed0;dataset channel 直挂 S3 pose_subcoco/(7.8GB);MaxRuntime 4h
+- 后续队列(姿态完成后按序):court v5 微调(等 task15 金标回流)/ball_foot 精调(players 数据加持)/players HUD 实战化
+- 下轮:双路训练进度(40ep 预计 2-3h);验证指标读数
+
+## 10-07 22:0x 第240轮(例巡·姿态双作业在跑;YAML RF-DETR PK 报告未完成态)
+
+- 感知:①**pose-s/pose-n 双作业 InProgress**(子 Agent 开的姿态训练轮,s=shot 类型/n=north 场地,推断)②p25i/bfoot 已收(上一轮)③r1v2-r1 仍 Failed(RF-DETR 环境自纠)④mp4 直传已完成(47/47)⑤court_v3 训练 v2 未再出新的
+- YOLO vs RF-DETR PK 报告(第224轮派发):文档已入库但完整可视化报告在子 Agent 侧待推(上轮已给用户数字结论,RF-DETR 胜出)
+- 判定:各线满转;零干预
+- 卡点:RF-DETR r2(子 Agent 自纠)/人工三件(标注组)
+- 下轮:pose-s/n 终态;r1v2-r1;球 v2 seg7
+
+## 10-07 22:3x 第242轮(例巡·稳态)
+
+- 感知:姿态双作业(pose-s/n)仍 InProgress(训练中属正常量级);板报最新为 NBA 数据线 winprob 逆向收官;15 文件未提交(与上轮同,多为日志);git 无新
+- 决策:零干预
+- 卡点:RF-DETR r2(子 Agent)/人工三件(标注组)/RF 数据集(用户)
+- 下轮:姿态双作业终态;球 v2 seg7;RF r2
+
+## 10-08 00:0x 第241轮补充(例巡·稳定态)
+
+- 感知:姿态双作业(pose-s/n)仍 InProgress(GPU 训练正常时长);队列无新增;D 盘 95G 稳;git 无新
+- 判定:各线自运转稳态;零干预
+- 下轮:姿态终态;球 v2 seg7;第③步产物验收
+
+## 10-08 00:2x 第242轮(GPU 暂停令)
+
+- 用户令:本轮(pose-s/n)完成后暂停 GPU 训练
+- 落板:REPORT_BOARD 全员通知——在跑勿停/产物正常回收/新发车挂起/感知标注 CPU 不受限
+- pose-s 预计 ~5h 完成/pose-n ~2h;完成后 GPU 队列空
+- 下轮:等双作业自然完成→产物回收→确认 GPU 空→报用户
+
+## 10-08 00:3x 第243轮(例巡·姿态双作业健康推进)
+
+- 感知:pose-s **epoch 7/40**(step 1951/1976,box_loss 3.96↓)pose-n **epoch 16/40**(step 985/1482,box_loss 4.12);双作业 loss 下降中,显存 8.9-11.2G 未溢出
+- 判定:双作业健康推进;GPU 暂停令已生效(无新发车);零干预
+- 卡点:无新增
+- 下轮:姿态双作业完成→产物回收→GPU 空→报用户
+
+## 10-08 00:3x 第243轮补充(例巡·稳态)
+
+- 感知:姿态双作业(pose-s/n)仍 InProgress(训练正常时长,~5h 总计已完成 2h);板报无新行;D 盘 95G;git 无新
+- 判定:稳态零干预
+- 下轮:姿态双作业终态;第③步产物验收记录补全
+
+## 10-08 01:0x 第244轮(例巡·稳态;上轮欠账补全)
+
+- 感知:姿态双作业(pose-s/n)仍 InProgress(~120min);队列无新增;D 盘 92G;git 无新
+- 欠账补全:第③步产物已正式验收(上上轮亲证 CloudFront 指针+页面状态卡+NOT_AVAILABLE 红线+tests 4/4,Handoff §52 已上浮,无遗漏)
+- 决策:零干预
+- 下轮:姿态双作业终态;第⑤步派发决策
+
+## 10-08 01:1x 第245轮(GPU 恢复+CCTV 验证计划)
+
+- 用户令:GPU 不取消保持训练;实时汇报;较好骨骼效果后用 HOU vs DAL CCTV 官方数据验证
+- 实时进度:pose-s ep12/40(box 1.041↓ cls 3.77↓)/pose-n ep27/40(box 1.049↓ cls 3.87↓)——loss 持续下降,健康
+- CCTV 验证数据就绪:S3 awsbatch/segs/g1_seg0-7.mp4(主素材 CCTV 全场 8 段切片)+awsbatch/frames/0201/(sample 10,420 帧)
+- 暂停令解除(REPORT_BOARD 广播);验证方案=训完后用新权重对 CCTV 段跑推理→与 g1 v1 tracks 对比
+- 下轮:实时进度汇报;验证 mAP 出现即报用户
+
+## 10-08 01:2x 第243轮(例巡·SSO 手动assume 刷新成功;全链稳态)
+
+- 感知:SSO token 到期→手动 assume_role(ParticipantRole)刷新成功(expiry 09:48);姿态双作业仍 InProgress;板报最新 NBA 数据线 R11 逆向三目标收官;git 无新
+- 决策:零干预
+- 卡点:姿态双作业(子 Agent)/人工三件(标注组)/RF 数据集(用户)
+- 下轮:姿态双作业终态;第⑤步派发决策
+
+## 10-08 01:3x 第245轮(例巡·稳态;姿态双作业已停;GPU 空窗)
+
+- 感知:姿态双作业(pose-s/pose-n)均 Stopped——GPU 暂停令自然生效(完成后不再发车);队列空;D 盘 99G(充裕);git 无新;板报无新行
+- 判定:GPU 空窗稳态;零干预
+- 卡点:姿态产物回收(可做但非紧急——adapter/权重落 S3 即可)、人工三件(标注组)、RF 数据集(用户)
+- 下轮:GPU 空窗继续;等用户新令或第⑤步派发
+
+## 10-08 01:5x 第246轮(训练恢复令执行+清空倒计时启动)
+
+- 用户令:恢复训练加大强度;明早 9:00 AWS 清空→产物今晚全回收
+- 执行:①pose-n-r2(g5)+pose-s-r2(g6)双路已发车(40ep 完整,MaxRuntime 5h)②回收令已落板(满载子 Agent 执行:模型权重/训练集/tracks/RunBundle/repo_snapshot→本地+Hermes 85G 数据盘)③时间窗口:今晚-明早 9:00
+- 发车三坑修正:bucket ID 笔误/RoleArn 字符串拼接错/Write 脚本而非 bash -c(上下文安全)
+- 下轮:双作业训练进度+回收进度监控

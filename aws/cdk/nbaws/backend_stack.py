@@ -29,7 +29,7 @@ from aws_cdk import (
 )
 from constructs import Construct
 
-from .infra import IMAGE_SOURCE_ECR, ecr_codebuild_image
+from .infra import IMAGE_SOURCE_ECR, ecr_codebuild_image, image_tag
 
 API_LAMBDAS_DIR = os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..", "api-lambdas")
@@ -105,7 +105,7 @@ class BackendStack(Stack):
             worker_task.node.add_dependency(_worker_image_build)
         worker_container = worker_task.add_container(
             "worker",
-            image=ecs.ContainerImage.from_ecr_repository(worker_repo, "latest"),
+            image=ecs.ContainerImage.from_ecr_repository(worker_repo, image_tag()),
             memory_limit_mib=15360,
             memory_reservation_mib=8192,
             logging=ecs.LogDrivers.aws_logs(stream_prefix="worker"),
