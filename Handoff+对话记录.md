@@ -1394,3 +1394,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **下一步**（按 v2 执行顺序）：T0 前移消融 → Rule/MLP 传统基线 → LAYA basketball FT（P4）→ Jev-Omni selective teacher（P5）→ ablation → 10-Agent runtime 延迟实测 → target-domain（赛事视频→WorldState adapter，须遵守唯一 writer/旁路禁令，S1 报告在 conv 日志）
 **§43-30 审计Round36（10-08 03:5x）**：basketjev v1 H800 首训收官入库（92.43%/ECE 0.09%/game-split防泄漏/**T0语义诚实标注=起始帧识别非提前预测**）——红线快扫零命中，诚实纪律范本。基线 t0 MATCH+113p/2skip。S1 脱敏未 commit、T1 gold=0 维持。
 **§43-31 审计Round37（10-08 05:5x）**：AWS 试炼账号 09:00 全清——T8α/V10 CloudFront 证据标注为**历史性**（台账已注），比赛账号到手后按 runbook 重部署+重取证（审计复测）。三副本收割健康（D盘 37G 镜像完/4090 直连中；47场mp4 唯一副本迁 4090 属单点风险，请主Agent 收完后立即报绿灯）。基线 t0 MATCH+113p/2skip；push 闭环。距冻结线 ~6h。
+**§43-32 审计Round38（10-08 07:5x，冻结线前末轮全功能）**：基线 t0 MATCH+113p/3skip；S3 收割零遗留独立抽查通过（D盘镜像+manifest 在盘；绿色信号已交用户执行清空→404探针→部署块→Portal重提）。**审计线下轮起转只读见证模式**（冻结产物核验/彩排计时/提交清单）。S1 脱敏 commit 与 T1 gold 人工两项仍悬。
