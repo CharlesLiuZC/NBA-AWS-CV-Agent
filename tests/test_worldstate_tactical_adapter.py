@@ -97,4 +97,4 @@ def test_state_ref_namespace_is_mandatory_and_visual_spec_is_overlay_only():
         state_ref=frame["state_ref"],
     )
     assert scene["visual_spec_ref"]["spec_id"] == "vs-1"
-    assert scene["insights"][0]["kind"] == "help_late"\n
+    assert scene["insights"][0]["kind"] == "help_late"
