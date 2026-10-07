@@ -1366,3 +1366,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-25 审计Round29（10-07 20:5x）全面汇报主Agent**：A2A 汇报板已追加审计线全量状态（基线113p双绿/CloudFront+标注器200/T0-T8α Gate矩阵/🔴A2三请+S1/人工依赖三件/四条建议）。触发=用户令"探测进度总结汇报"。
 **§43-26 审计Round30（10-07 21:5x，稳态）**：基线 t0 MATCH+113p；REPORT_BOARD 汇报待主Agent 回应；r1c 训练启动+回收 32GB 推进。A2/S1 维持。
 **§43-27 审计Round31（10-07 23:5x）A2 降门槛交付**：悬置 28h 超 24h 门槛——产出**可直接 git apply 的完整补丁**（artifacts/audits/proposed/a2_guard_patch.patch：PAT 扩 events.json+黑名单补四模块）+三步验收负例文档（含 teacher.py 既有行为需登记 KNOWN_GAPS 提示）。任何窗口一键可修，修后审计复核回 PASS。同轮：MAST SSO 根因链闭合（客户端注册有效，等用户 `aws sso login --profile nba-sso` 点击）。
+**§43-28 🟡审计Round32（10-08 01:5x 冻结日）测试套件被阻断**：`pytest tests/` 首现 collection error——basketjev 线新测试 `tests/test_basketjev_pipeline.py:12` 顶部 `import pandas`，共享 Python312 无 pandas → **整个套件中断，113 个测试全部停跑**（冻结日回归信号全灭）。修复建议（二选一，归 basketjev 线）：①文件顶部加 `pytest.importorskip("pandas")`（最小改）②或该测试迁至其自带 venv 的测试位。修复前审计基线降级：t0 MATCH 仍有效，pytest 项记 DEGRADED(收集错误阻断)。
