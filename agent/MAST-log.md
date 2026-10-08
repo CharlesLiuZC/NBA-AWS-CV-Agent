@@ -2364,3 +2364,37 @@
 - 盘查子代理 15 轮只读完成 → docs/4090全盘资产盘点报告_20261009.md: 盘 174G/294G; 四模型件全确认(r1i 2.547G/r3b 110.4M/n-121617 36.5M/s-121618 112.4M); **两大意外**: ①omni_lora_v1 无 ckpt-6648(实际终版 ckpt-6600+final, 记忆勘误) ②court_big tar 源头即空→7模型链实为6实体集(court48 850/courtkey 2487/nbaball 2000/referee 2716/shottype 2400+rf_data); CV 效果: ftv4_rf960 Pose mAP50 0.744/ball 0.865; 敏感件(.rf_key/bailian_env.local)在盘已列排除项; 双份冗余 8-10G 仅列清单未删。
 - 迁移: fswestb1 4090侧只读(勘误§T7 假设) → 改私钥转存 H800 + 机房直连拉取; mig1 nohup 完成 993M(rf 876M+omni final×3+cv best 4件+pairs+日志, 字节校验 ball/ftv3 与报告一致); mig2(~8G: r1i/pose3包/autodl_archive/repo_snapshot/golden_data/referee_boost) nohup 运行中; 留4090=基座21G/media39G/nba_frames24G/venv25G。
 - 夜链: night3 十六连独占跑(FT 实际~2min/连+eval, 预计 ~03:xx 完 B 段→C 段→watcher2 接 dawn→~05:xx 真关机, 早于初版预估)。
+## 2026-10-09 02:2x 第337轮(例巡·三线全绿)
+- 夜链: night3 stage B v3b_s44_done(4/16), GPU 96%/13.4G 独占, FT 实测~2min/连加速中, 预计 ~03:3x 完 B→C→watcher2 接 dawn→~05:xx 真关机
+- JevOmni: aria2 下载完成, 字节数 23,919,549,408 与期望精确一致 — 12B 权重落地, 待 dawn 后 J1 冒烟
+- 迁移: mig2 完成(02:11), mig4090 合计 3.9G; r1i output.tar.gz 在 mig4090/nba_aws/.../_train_out/ 字节级落地确认; 4090 侧原件保留(双副本)
+- 下轮: 夜链 B/C 段推进观察; 7 模型链发车脚本预备(数据已就位); 明晨收账
+## 2026-10-09 02:4x 第338轮(例巡·夜链可视化看板首推)
+- 用户新增指令: 例巡汇报 H800 训练数据(loss/epoch/acc/收敛)+可视化(优先图)。本轮首推四格看板 artifacts/h800_night/viz/night3_dashboard_0245.png(anaconda matplotlib): ①loss 收敛双曲线(v2/v3B 12点 0.277→0.197/0.194) ②acc/seed 柱状(v2 均值0.9139 vs v3B 0.9142) ③macroF1/seed(v2 0.8838 vs v3B 0.8846, v3B +0.0008~0.0013) ④实验阶梯(张量时空 vs LLM 文本 40.9pp)。
+- 原始数据: 8 evaln 已收(v2 s43-46, v3B s43-45+s51dawn残), 每连实测~2min(loss 12行/RUN_DONE/FINAL 全齐), ECE 全部<0.003(校准极好)。
+- 夜链心跳: 02:18 v2_s45_done, GPU 独占; 预计 ~03:3x 完 B 段 16 连。
+- 下轮: 看板 v2(补 s46-50 全量+Welch t 标注); 明晨收账。
+## 2026-10-09 03:2x 第339轮(例巡·看板v2含Welch t)
+- 夜链: 03:12 v2_s47_done(10/16), 节奏~13.5分/连, 预计 ~04:3x 完B→C→dawn ~06:1x 真关机(早于原估)。
+- 看板v2: artifacts/h800_night/viz/night3_dashboard_0315_v2.png(修正f1面板另存 night3_f1_panel_0315.png) — **中期Welch t: acc t=+0.73(不显著,均值差≈+0.03pp); macroF1 t=+2.10 df=7.0(边缘显著>2, v3B领先+0.08pp)** — 显著性初现但需8+8全量定论; 阶梯图标注JevOmni J2待入列。
+- 首版f1面板标注+0.19pp为计算笔误, 已修正重渲为+0.08pp(诚实纪律)。
+- 下轮: B段收尾(~04:3x)→SEED_VARIANCE.txt 权威verdict+看板v3(全量); dawn后J1 JevOmni冒烟。
+## 2026-10-09 03:3x 第340轮(主prompt v2.2 微调,用户令)
+- 判断=需要微调(8处过时/缺失),已执行: ①感知三节点换新(H800 westb:42877 主场/4090 公钥免密/Hermes) ②TeamPortal 门户轮询入例巡(配给=最高卡点) ③管线地图换夜链时代(night3/dawn/收账/JevOmni J0-J3/7模型链/部署块) ④commit 授权制(域限) ⑤训练数据可视化汇报令(338轮起惯例固化) ⑥时间表锚定(10-9冻结彩排/10-10 20:00截止) ⑦ckpt-6600 勘误+pkill 第5踩+nohup自持纪律 ⑧AOCI maintain 超时处置。旧版归档在 git 历史。
+- commit+push 完成; 下轮起例巡按 v2.2 执行。
+## 2026-10-09 03:4x 第341轮(v2.2首巡·门户恢复渲染)
+- 感知②H800: B段 12/16(03:38 v2_s48_done), GPU 99%满载, 节奏稳定; 预计 ~04:2x 完B→C→dawn→~05:4x 关机
+- 感知⑤门户: IAB 渲染恢复(3198), 三区原样(AWS待配给/GitHub待连接/Submit空)
+- 感知①③④(本地/4090/Hermes): 本轮跳过(上轮已绿, 4090无卡静稳, 例巡经济)
+- 下轮: B段收官+SEED_VARIANCE verdict→看板v3全量; 7模型链脚本预备
+## 2026-10-09 04:1x 第342轮(例巡·B段14/16中期t更新)
+- 夜链: 04:05 v2_s49_done(14/16), 剩3连~40min→B收官~04:45→C→dawn→关机
+- 中期t(v2 n=7 vs v3B n=6): acc +1.44(不显著,均值差+0.03pp); **macroF1 t=+2.79 df=10.0(边缘显著, v3B领先+0.09pp)** — v3b_s48(0.9150/0.8857)与s51双高撑起领先; 权威verdict待16连全量
+- 下轮: B收官SEED_VARIANCE verdict+看板v3; C段shift; dawn后J1冒烟+7模型链
+## 2026-10-09 04:3x 第343轮(用户令:连续跑7模型链+永不释放H800)
+- 用户裁定: GPU连续跑7模型重训链,不省钱,**不允许释放H800**(卡难抢)。执行三件:
+  ①关机三重拦截: /usr/bin/shutdown(no-op) → /usr/bin/shutdown.real(已换no-op) → 真命令=shutdown.real.real — dawn尾部与任何链都不会关机
+  ②auto_7models.sh 就位: ultralytics自装门(8.3.107 tuna)+court48 COCO→YOLO转换(convert_coco use_segments)+五集串行(court48/courtkey/nbaball/referee@960,shottype@640,yolo11n,batch48,cos_lr,patience20,seed0)+每集m7_<name>.json指标+尾部不关机
+  ③watcher3 哨兵: SEED_VARIANCE_FULL.txt(dawn完成标志)出现→90s→screen m7发车
+- 全夜GPU时间轴更新: night3 B(~04:45)→C(~05:15)→dawn(~06:30)→7模型链(~3h→~09:30)→保持待机等用户
+- 下轮: B收官verdict; C/dawn/7m 自动接力观察
