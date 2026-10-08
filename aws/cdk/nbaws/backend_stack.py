@@ -206,6 +206,9 @@ class BackendStack(Stack):
                             name="RUN_ID", value=sfn.JsonPath.string_at("$.run_id")
                         ),
                         sfn_tasks.TaskEnvironmentVariable(
+                            name="REVISION", value=sfn.JsonPath.string_at("$.revision")
+                        ),
+                        sfn_tasks.TaskEnvironmentVariable(
                             name="CONFIG_SHA256", value=sfn.JsonPath.string_at("$.config_sha256")
                         ),
                         sfn_tasks.TaskEnvironmentVariable(
@@ -227,6 +230,7 @@ class BackendStack(Stack):
             payload=sfn.TaskInput.from_object({
                 "job_id.$": "$$.Execution.Input.job_id",
                 "run_id.$": "$$.Execution.Input.run_id",
+                "revision.$": "$$.Execution.Input.revision",
                 "input_key.$": "$$.Execution.Input.input_key",
                 "config_sha256.$": "$$.Execution.Input.config_sha256",
                 "code_sha.$": "$$.Execution.Input.code_sha",
@@ -376,6 +380,7 @@ class BackendStack(Stack):
             tracing=lambda_.Tracing.ACTIVE,
             environment={
                 "AGENT_RUNTIME_ARN_PARAM": "/nbaws/agent/runtime_arn",
+                "SITE_BUCKET_PARAM": "/nbaws/site/bucket",
                 "LOG_SCHEMA": "nbaws.v1",
             },
         )
@@ -391,6 +396,23 @@ class BackendStack(Stack):
         chat_fn.add_to_role_policy(
             iam.PolicyStatement(
                 actions=["ssm:GetParameter"], resources=[agent_runtime_param_arn]
+            )
+        )
+        # chat validates a caller's RunBundle against the published pointer
+        # before invoking AgentCore.  Keep the read permission limited to that
+        # pointer; the bucket name itself is resolved through the SSM parameter.
+        chat_fn.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=["ssm:GetParameter"], resources=[site_bucket_param_arn]
+            )
+        )
+        chat_fn.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=["s3:GetObject"],
+                resources=[
+                    "arn:aws:s3:::*nbaws*/published/current.json",
+                    "arn:aws:s3:::*/published/current.json",
+                ],
             )
         )
 

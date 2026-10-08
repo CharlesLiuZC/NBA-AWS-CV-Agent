@@ -190,7 +190,7 @@ def prefix_frames(frames, t0, window_s=PREFIX_WINDOW_S):
 
 def frame_at_or_before(frames, t0, tol=T0_FRAME_TOL_S):
     """ts<=t0 的最近帧(在 tol 内);没有则 None。绝不取 T0 之后的帧。"""
-    cands = [f for f in frames if f["timestamp"] <= t0 + 1e-9]
+    cands = [f for f in frames if f["timestamp"] <= t0]
     if not cands:
         return None
     best = min(cands, key=lambda f: (t0 - f["timestamp"], f.get("frame_id", 0)))
@@ -212,9 +212,13 @@ def position_of(player, unit):
     """按几何档取位置:unit='m' 只认 court_xy(禁止像素/米混算);'px' 用踝中点脚点。"""
     if unit == "m":
         c = player.get("court_xy")
-        return [float(c[0]), float(c[1])] if c else None
+        if not c or len(c) < 2 or not all(math.isfinite(float(v)) for v in c[:2]):
+            return None
+        return [float(c[0]), float(c[1])]
     fp = foot_point(player)
-    return [float(fp[0]), float(fp[1])] if fp else None
+    if not fp or not all(math.isfinite(float(v)) for v in fp[:2]):
+        return None
+    return [float(fp[0]), float(fp[1])]
 
 
 def geometry_unit_of(frame):
@@ -293,18 +297,18 @@ def select_episode_t0s(switches, max_n=5):
 # 候选解析(持球者→最近同队队友;防守=对方可分类队员)
 # ---------------------------------------------------------------------------
 
-def nearest_teammate(frame, holder_id, holder_team):
+def nearest_teammate(frame, holder_id, holder_team, unit="px"):
     """冻结规则:P0 直接传球,目标=T0 帧上脚点可用的最近同队队友(非持球者)。
     平手按 track_id 字典序,保证确定性。"""
     holder = next((q for q in frame["players"] if q.get("player_id") == holder_id), None)
-    holder_fp = foot_point(holder) if holder else None
+    holder_fp = position_of(holder, unit) if holder else None
     if holder_fp is None:
         return None
     best = None
     for p in frame.get("players", []):
         if p.get("player_id") == holder_id or p.get("team") != holder_team:
             continue
-        fp = foot_point(p)
+        fp = position_of(p, unit)
         if not fp:
             continue
         cand = (dist(holder_fp, fp), p["player_id"], fp)
@@ -315,12 +319,12 @@ def nearest_teammate(frame, holder_id, holder_team):
     return (best[1], best[2], best[0])  # (track_id, foot, distance)
 
 
-def split_defenders(frame, holder_team):
+def split_defenders(frame, holder_team, unit="px"):
     """可见防守人=对方队伍且脚点可用;REF/unknown 计入 unclassified(身份不明不做截线证据)。"""
     defenders, unclassified = [], []
     for p in frame.get("players", []):
         team = p.get("team")
-        fp = foot_point(p)
+        fp = position_of(p, unit)
         if not fp:
             continue
         if team == holder_team:
@@ -336,14 +340,9 @@ def split_defenders(frame, holder_team):
 # request 构建(把 WorldState 前缀解析成 WindowRaceRequest, §5.1)
 # ---------------------------------------------------------------------------
 
-def build_request(frames, t0, config, run_id=None, episode_ref=None,
-                  action="pass", target_ref=None, worldstate_path=None,
-                  worldstate_sha=None):
-    """解析 T0 前缀 → request dict。所有读取只发生在 [T0-2s, T0]。"""
-    spec = ASSUMPTION_SPECS[config["spec_id"]]
-    pre = prefix_frames(frames, t0, config["prefix_window_s"])
-    t0_frame = frame_at_or_before(frames, t0)
-    req = {
+def _request_skeleton(frames, t0, action, run_id, episode_ref, prefix_window_s):
+    pre = prefix_frames(frames, t0, prefix_window_s)
+    return {
         "schema": "window_race_request/v1",
         "action": action,
         "t0": _r(t0, 3),
@@ -360,112 +359,224 @@ def build_request(frames, t0, config, run_id=None, episode_ref=None,
         "prefix_frame_ids": [f.get("frame_id") for f in pre],
         "missing_reasons": [],
         "notes": [],
-    }
-    if t0_frame is None:
-        req["missing_reasons"].append("t0_frame_missing(no frame within %.2fs before t0)" % T0_FRAME_TOL_S)
-        return req
+    }, pre
 
+
+def _apply_segment_selection(candidates, pre, t0_frame, seg_id, req):
+    same_time = [f for f in candidates if f.get("timestamp") == t0_frame["timestamp"]]
+    if seg_id is not None:
+        same_time = [
+            f for f in same_time
+            if isinstance(f.get("state_ref"), dict)
+            and f["state_ref"].get("seg_id") == seg_id
+        ]
+        pre = [
+            f for f in pre
+            if isinstance(f.get("state_ref"), dict)
+            and f["state_ref"].get("seg_id") == seg_id
+        ]
+        req["prefix_frame_ids"] = [f.get("frame_id") for f in pre]
+        t0_frame = same_time[0] if same_time else None
+    elif len(same_time) > 1 and all(isinstance(f.get("state_ref"), dict) for f in same_time):
+        segs = {f["state_ref"].get("seg_id") for f in same_time}
+        if len(segs) > 1:
+            req["missing_reasons"].append(
+                "state_ref_ambiguous_at_t0(multiple frames share nearest source_t; provide seg_id)"
+            )
+            return None, pre, True
+    return t0_frame, pre, False
+
+
+def _select_t0_frame(frames, t0, pre, seg_id, req):
+    """Select the as-of frame and apply segment disambiguation rules."""
+    candidates = [f for f in frames if f.get("timestamp") <= t0]
+    t0_frame = frame_at_or_before(frames, t0)
+    if t0_frame is None:
+        req["missing_reasons"].append(
+            "t0_frame_missing(no frame within %.2fs before t0)" % T0_FRAME_TOL_S
+        )
+        return None, pre
+    selected, pre, ambiguous = _apply_segment_selection(candidates, pre, t0_frame, seg_id, req)
+    if selected is None and not ambiguous:
+        req["missing_reasons"].append("state_ref_seg_id_missing")
+    return selected, pre
+
+
+def _attach_state_ref(req, t0_frame, run_id):
+    state_ref = t0_frame.get("state_ref")
+    if state_ref is not None and not isinstance(state_ref, dict):
+        req["missing_reasons"].append("state_ref_invalid(expected object)")
+        state_ref = None
+    if isinstance(state_ref, dict):
+        req["as_of"] = dict(state_ref)
+        if run_id is not None and state_ref.get("run_id") not in (None, run_id):
+            req["missing_reasons"].append(
+                "run_id_mismatch(request=%s, state_ref=%s)" % (run_id, state_ref.get("run_id"))
+            )
+        source_t = state_ref.get("source_t_s")
+        if not isinstance(source_t, (int, float)) or not math.isfinite(float(source_t)):
+            req["missing_reasons"].append("state_ref_source_t_invalid")
+        elif abs(float(source_t) - float(t0_frame["timestamp"])) > 1e-3:
+            req["missing_reasons"].append("state_ref_source_t_mismatch")
+        return
     req["as_of"] = {
         "run_id": run_id,
         "seg_id": None,
-        "source_frame_index": t0_frame.get("frame_id"),
+        "source_frame_index": None,
         "source_t_s": _r(t0_frame["timestamp"], 3),
         "pts": None,
         "builder_version": None,
-        "note": "seg_id/pts/builder_version 不在 worldstate_ball.jsonl 行内,如实置 null",
+        "note": "legacy frame_id=%s; state_ref 未提供,不将其当 source_frame_index"
+                 % t0_frame.get("frame_id"),
     }
 
+
+def _attach_possession(req, t0_frame, config):
     ball = t0_frame.get("ball") or {}
     poss = ball.get("possessor")
     conf = ball.get("confidence")
     if poss is None:
         req["missing_reasons"].append("possessor_missing")
-    elif conf is None or conf < config["possession_conf_min"]:
+    elif conf is None or (isinstance(conf, float) and not math.isfinite(conf)):
+        req["missing_reasons"].append("possessor_conf_invalid")
+    elif conf < config["possession_conf_min"]:
         req["missing_reasons"].append(
             "possessor_conf_below_min(conf=%s < %s)" % (_r(conf, 2), config["possession_conf_min"])
         )
     holder = next((p for p in t0_frame.get("players", []) if p.get("player_id") == poss), None)
     if poss is not None and holder is None:
         req["missing_reasons"].append("holder_not_in_frame")
-        return req
+        return None, True
     if holder is not None:
         team = holder.get("team")
         if team not in VALID_HOLDER_TEAMS:
             req["missing_reasons"].append("holder_team_unclassified(team=%s)" % team)
         req["holder"] = {"track_id": poss, "team": team}
+    return holder, False
 
-    # 单位与几何
+
+def _attach_geometry(req, t0_frame, spec, holder):
     unit = geometry_unit_of(t0_frame)
     if unit != spec["unit"]:
         req["missing_reasons"].append(
             "assumption_unit_mismatch(geometry=%s, spec=%s)" % (unit, spec["unit"])
         )
-        return req
+        return unit, False
     if holder is not None:
         hpos = position_of(holder, unit)
         if hpos is None:
             req["missing_reasons"].append(
-                "holder_foot_unavailable" if unit == "px" else "holder_court_xy_unavailable")
+                "holder_foot_unavailable" if unit == "px" else "holder_court_xy_unavailable"
+            )
         else:
             req["geometry"] = {"unit": unit, "holder_xy": hpos}
+    return unit, True
 
-    # 接球目标:显式 target_ref 或最近同队队友
-    if req["holder"] and not req["missing_reasons"]:
-        team = req["holder"]["team"]
-        if target_ref is not None:
-            tp = next((p for p in t0_frame.get("players", []) if p.get("player_id") == target_ref), None)
-            if tp is None:
-                req["missing_reasons"].append("target_not_in_frame(%s)" % target_ref)
-            elif tp.get("team") != team:
-                req["missing_reasons"].append("target_team_mismatch(%s)" % tp.get("team"))
-            else:
-                tpos = position_of(tp, unit)
-                if tpos is None:
-                    req["missing_reasons"].append(
-                        "target_foot_unavailable" if unit == "px" else "target_court_xy_unavailable")
-                else:
-                    req["target"] = {"track_id": target_ref, "team": tp.get("team"), "xy": tpos}
+
+def _attach_target(req, t0_frame, target_ref, unit):
+    if not req["holder"] or req["missing_reasons"]:
+        return
+    team = req["holder"]["team"]
+    if target_ref is not None:
+        target = next((p for p in t0_frame.get("players", []) if p.get("player_id") == target_ref), None)
+        if target is None:
+            req["missing_reasons"].append("target_not_in_frame(%s)" % target_ref)
+        elif target.get("team") != team:
+            req["missing_reasons"].append("target_team_mismatch(%s)" % target.get("team"))
         else:
-            near = nearest_teammate(t0_frame, req["holder"]["track_id"], team)
-            if near is None:
-                req["missing_reasons"].append("no_receiver_candidate(no same-team foot point at t0)")
+            target_pos = position_of(target, unit)
+            if target_pos is None:
+                req["missing_reasons"].append(
+                    "target_foot_unavailable" if unit == "px" else "target_court_xy_unavailable"
+                )
             else:
-                tid, tpos, d = near
-                req["target"] = {"track_id": tid, "team": team, "xy": tpos}
-                req["notes"].append("target_selection_rule=nearest_teammate(distance=%spx)" % _r(d, 1))
+                req["target"] = {"track_id": target_ref, "team": target.get("team"), "xy": target_pos}
+        return
+    near = nearest_teammate(t0_frame, req["holder"]["track_id"], team, unit)
+    if near is None:
+        req["missing_reasons"].append("no_receiver_candidate(no same-team foot point at t0)")
+        return
+    track_id, target_pos, distance = near
+    req["target"] = {"track_id": track_id, "team": team, "xy": target_pos}
+    req["notes"].append(
+        "target_selection_rule=nearest_teammate(distance=%s%s)" % (_r(distance, 1), unit)
+    )
 
-    # 防守集合
-    if req["holder"] and req["holder"].get("team"):
-        defenders, unclassified = split_defenders(t0_frame, req["holder"]["team"])
-        req["defenders"] = defenders
-        req["unclassified"] = unclassified
-        if not defenders and not req["missing_reasons"]:
-            req["missing_reasons"].append("defender_set_empty(intercept evidence unavailable)")
 
-    # 走廊长度退化检查
-    if req["geometry"] and req["target"]:
-        L = dist(req["geometry"]["holder_xy"], req["target"]["xy"])
-        if L <= 2 * float(_spec_value(spec, "catch_zone_radius_")):
-            req["missing_reasons"].append("corridor_degenerate(length<=catch_zone_diameter)")
-        req["geometry"]["corridor_length"] = _r(L, 2)
-        if req["geometry"]["corridor_length"] == 0:
-            req["missing_reasons"].append("corridor_length_zero")
+def _attach_defenders(req, t0_frame, unit):
+    if not req["holder"] or not req["holder"].get("team"):
+        return
+    defenders, unclassified = split_defenders(t0_frame, req["holder"]["team"], unit)
+    req["defenders"] = defenders
+    req["unclassified"] = unclassified
+    if not defenders and not req["missing_reasons"]:
+        req["missing_reasons"].append("defender_set_empty(intercept evidence unavailable)")
 
-    # shot clock:T0 帧可靠值则带入,缺失只关 budget claim(非致命)
+
+def _attach_corridor(req, spec):
+    if not req["geometry"] or not req["target"]:
+        return
+    length = dist(req["geometry"]["holder_xy"], req["target"]["xy"])
+    if length <= 2 * float(_spec_value(spec, "catch_zone_radius_")):
+        req["missing_reasons"].append("corridor_degenerate(length<=catch_zone_diameter)")
+    req["geometry"]["corridor_length"] = _r(length, 2)
+    if req["geometry"]["corridor_length"] == 0:
+        req["missing_reasons"].append("corridor_length_zero")
+
+
+def _attach_shot_clock(req, t0_frame):
     clock = (t0_frame.get("game") or {}).get("shot_clock")
-    if clock is not None:
-        req["shot_clock_remaining_s"] = _r(float(clock), 2)
-    else:
+    if clock is None:
         req["notes"].append("shot_clock_unavailable(budget claim disabled)")
+        return
+    try:
+        clock_value = float(clock)
+    except (TypeError, ValueError):
+        clock_value = math.nan
+    if not math.isfinite(clock_value) or clock_value < 0:
+        req["missing_reasons"].append("shot_clock_invalid")
+    else:
+        req["shot_clock_remaining_s"] = _r(clock_value, 2)
 
-    if worldstate_path is not None:
-        ev = {"type": "worldstate", "path": str(Path(worldstate_path).relative_to(ROOT))
-              if Path(worldstate_path).is_relative_to(ROOT) else str(worldstate_path),
-              "t0_frame_id": t0_frame.get("frame_id"),
-              "prefix_frame_ids": req["prefix_frame_ids"]}
-        if worldstate_sha:
-            ev["sha256"] = worldstate_sha
-        req["evidence_refs"].append(ev)
+
+def _attach_evidence(req, t0_frame, worldstate_path, worldstate_sha):
+    if worldstate_path is None:
+        return
+    path = Path(worldstate_path)
+    event = {
+        "type": "worldstate",
+        "path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+        "t0_frame_id": t0_frame.get("frame_id"),
+        "prefix_frame_ids": req["prefix_frame_ids"],
+    }
+    if worldstate_sha:
+        event["sha256"] = worldstate_sha
+    req["evidence_refs"].append(event)
+
+
+def build_request(frames, t0, config, run_id=None, episode_ref=None,
+                  action="pass", target_ref=None, worldstate_path=None,
+                  worldstate_sha=None, seg_id=None):
+    """解析 T0 前缀 → request dict。所有读取只发生在 [T0-2s, T0]。"""
+    spec = ASSUMPTION_SPECS[config["spec_id"]]
+    req, pre = _request_skeleton(
+        frames, t0, action, run_id, episode_ref, config["prefix_window_s"]
+    )
+    t0_frame, _ = _select_t0_frame(frames, t0, pre, seg_id, req)
+    if t0_frame is None:
+        return req
+    _attach_state_ref(req, t0_frame, run_id)
+    holder, aborted = _attach_possession(req, t0_frame, config)
+    if aborted:
+        return req
+    unit, compatible = _attach_geometry(req, t0_frame, spec, holder)
+    if not compatible:
+        return req
+    _attach_target(req, t0_frame, target_ref, unit)
+    _attach_defenders(req, t0_frame, unit)
+    _attach_corridor(req, spec)
+    _attach_shot_clock(req, t0_frame)
+    _attach_evidence(req, t0_frame, worldstate_path, worldstate_sha)
     return req
 
 
@@ -476,7 +587,15 @@ def build_request(frames, t0, config, run_id=None, episode_ref=None,
 def sample_joint_scenarios(spec, grid_n):
     """全因子网格;返回 (keys, [param_tuple,...])。同一情景内参数绑定,
     严禁独立极值拼接(每个 tuple 就是一个联合情景)。键序冻结→确定性。"""
+    if not isinstance(grid_n, int) or grid_n < 1:
+        raise ValueError("grid_n 必须是正整数")
     ranges = spec["scenario_ranges"]
+    for key, bounds in ranges.items():
+        if not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
+            raise ValueError("assumption range %s 必须是 [low, high]" % key)
+        low, high = (float(bounds[0]), float(bounds[1]))
+        if not math.isfinite(low) or not math.isfinite(high) or low > high:
+            raise ValueError("assumption range %s 必须满足 low<=high" % key)
     keys = list(RANGE_KEYS) if all(k in ranges for k in RANGE_KEYS) else sorted(ranges)
     axes = [_linspace(float(ranges[k][0]), float(ranges[k][1]), grid_n) for k in keys]
     return keys, list(itertools.product(*axes))
@@ -495,6 +614,63 @@ def _corridor_points(a, b, n=CORRIDOR_POINTS):
     for s in _linspace(0.0, 1.0, n):
         pts.append((a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s))
     return pts
+
+
+def _scenario_dimensions(spec, config):
+    keys, scenarios = sample_joint_scenarios(spec, config["grid_n"])
+    pass_key = next(key for key in keys if key.startswith("pass_speed_"))
+    vmax_key = next(key for key in keys if key.startswith("defender_vmax_"))
+    required = ("release_delay_s", pass_key, "receiver_move_time_s",
+                "catch_control_delay_s", "defender_reaction_s", vmax_key)
+    if any(key not in keys for key in required):
+        raise ValueError("assumption spec %s 缺联合情景必需维度" % spec["spec_id"])
+    return keys, scenarios, pass_key, vmax_key
+
+
+def _evaluate_scenarios(request, keys, scenarios, pass_key, vmax_key, distance,
+                        s_pts, d_line_band, d_end_band, catch_r):
+    sync_all, feasible, corridor_m, receive_m, budget_m, finish_t = [], [], [], [], [], []
+    for params in scenarios:
+        values = dict(zip(keys, params))
+        release, pass_speed = values["release_delay_s"], values[pass_key]
+        ready, catch = values["receiver_move_time_s"], values["catch_control_delay_s"]
+        reaction, vmax = values["defender_reaction_s"], values[vmax_key]
+        ball_end = release + distance / pass_speed
+        tolerance = 2.0 * catch_r / pass_speed
+        sync_margin = tolerance - max(0.0, ready - ball_end)
+        sync_all.append(sync_margin)
+        if sync_margin < 0.0:
+            continue
+        feasible.append(params)
+        corridor_margin = min(
+            reaction + d_line_band[i][k] / vmax
+            - (release + distance * s_pts[k] / pass_speed)
+            for i in range(len(d_line_band)) for k in range(len(s_pts)))
+        receive_time = ball_end + catch
+        receive_margin = min(
+            reaction + d_end_band[i] / vmax - receive_time
+            for i in range(len(d_end_band)))
+        corridor_m.append(corridor_margin)
+        receive_m.append(receive_margin)
+        finish_t.append(receive_time)
+        if request["shot_clock_remaining_s"] is not None:
+            budget_m.append(request["shot_clock_remaining_s"] - receive_time)
+    return sync_all, feasible, corridor_m, receive_m, budget_m, finish_t
+
+
+def _populate_outputs(out, ranges, pass_key, distance, sync_all, corridor_m,
+                      receive_m, budget_m, finish_t, shot_clock_remaining_s):
+    out["release_s"] = [_r(ranges["release_delay_s"][0]), _r(ranges["release_delay_s"][1])]
+    out["flight_s"] = [_r(distance / ranges[pass_key][1]), _r(distance / ranges[pass_key][0])]
+    out["receiver_arrival_s"] = [_r(ranges["receiver_move_time_s"][0]), _r(ranges["receiver_move_time_s"][1])]
+    out["receiver_sync_margin_s"] = _interval(sync_all)
+    out["catch_control_delay_s"] = [_r(ranges["catch_control_delay_s"][0]), _r(ranges["catch_control_delay_s"][1])]
+    out["finish_s"] = _interval(finish_t)
+    out["corridor_margin_s"] = _interval(corridor_m)
+    out["receive_margin_s"] = _interval(receive_m)
+    out["finish_margin_s"] = None
+    out["budget_margin_s"] = (
+        _interval(budget_m) if shot_clock_remaining_s is not None else None)
 
 
 def compute_envelope(request, config):
@@ -529,62 +705,15 @@ def compute_envelope(request, config):
     d_line_band = [[max(0.0, v - corridor_w) for v in row] for row in d_line]
     d_end_band = [max(0.0, dist(d["xy"], target_xy) - catch_r) for d in defenders]
 
-    keys, scenarios = sample_joint_scenarios(spec, config["grid_n"])
-    pass_key = next(k for k in keys if k.startswith("pass_speed_"))
-    vmax_key = next(k for k in keys if k.startswith("defender_vmax_"))
-    required = ("release_delay_s", pass_key, "receiver_move_time_s",
-                "catch_control_delay_s", "defender_reaction_s", vmax_key)
-    if any(k not in keys for k in required):
-        raise ValueError("assumption spec %s 缺联合情景必需维度" % spec["spec_id"])
-
-    sync_all, feas, corridor_m, receive_m, budget_m, finish_t = [], [], [], [], [], []
-    for params in scenarios:
-        p = dict(zip(keys, params))          # ← 联合情景:同一 tuple 内六参数绑定
-        rel, v_pass = p["release_delay_s"], p[pass_key]
-        ready, catch = p["receiver_move_time_s"], p["catch_control_delay_s"]
-        react, vmax = p["defender_reaction_s"], p[vmax_key]
-        # 球时刻:t_ball(s)=τ_release + L·s/v(不声称三维球路,§5.2-2)
-        t_ball_end = rel + L / v_pass
-        # 接球同步:τ_tol 来自接球区定义(直径/球速),margin<0 → 该情景 receiver_late
-        tol = 2.0 * catch_r / v_pass
-        late = max(0.0, ready - t_ball_end)
-        sync_margin = tol - late
-        sync_all.append(sync_margin)
-        if sync_margin < 0.0:
-            continue  # 情景标 receiver_late/infeasible,不贡献完成时刻
-        feas.append(params)
-        # 走廊截线 margin:每防守人 × 全走廊点取 min(t_intercept_i(s) − t_ball(s))
-        cm = min(
-            react + d_line_band[i][k] / vmax - (rel + L * s_pts[k] / v_pass)
-            for i in range(len(defenders))
-            for k in range(len(s_pts))
-        )
-        corridor_m.append(cm)
-        # 完成时刻(P0 只要求完成传球):t_receive=t_ball(1)+τ_catch
-        t_receive = t_ball_end + catch
-        finish_t.append(t_receive)
-        # 防守到接球区(与"完成出手"分开,不混 endpoint claim)
-        rm = min(react + d_end_band[i] / vmax - t_receive for i in range(len(defenders)))
-        receive_m.append(rm)
-        if request["shot_clock_remaining_s"] is not None:
-            budget_m.append(request["shot_clock_remaining_s"] - t_receive)
-
+    keys, scenarios, pass_key, vmax_key = _scenario_dimensions(spec, config)
+    sync_all, feas, corridor_m, receive_m, budget_m, finish_t = _evaluate_scenarios(
+        request, keys, scenarios, pass_key, vmax_key, L, s_pts, d_line_band,
+        d_end_band, catch_r)
+    _populate_outputs(
+        env["outputs"], ranges, pass_key, L, sync_all, corridor_m, receive_m,
+        budget_m, finish_t, request["shot_clock_remaining_s"])
     guard = config["guard_band_s"]
     out = env["outputs"]
-    out["release_s"] = [_r(ranges["release_delay_s"][0]), _r(ranges["release_delay_s"][1])]
-    out["flight_s"] = [_r(L / ranges[pass_key][1]), _r(L / ranges[pass_key][0])]
-    out["receiver_arrival_s"] = [
-        _r(ranges["receiver_move_time_s"][0]), _r(ranges["receiver_move_time_s"][1])
-    ]
-    out["receiver_sync_margin_s"] = _interval(sync_all)
-    out["catch_control_delay_s"] = [
-        _r(ranges["catch_control_delay_s"][0]), _r(ranges["catch_control_delay_s"][1])
-    ]
-    out["finish_s"] = _interval(finish_t)
-    out["corridor_margin_s"] = _interval(corridor_m)
-    out["receive_margin_s"] = _interval(receive_m)
-    out["finish_margin_s"] = None   # P0 pass-only:出手 claim 不启用(两类 claim 不混用)
-    out["budget_margin_s"] = _interval(budget_m) if request["shot_clock_remaining_s"] is not None else None
 
     env["scenario_counts"] = {
         "total": len(scenarios), "feasible": len(feas),
@@ -597,23 +726,12 @@ def compute_envelope(request, config):
     if request["shot_clock_remaining_s"] is not None:
         necessary["budget_margin_s"] = out["budget_margin_s"]
 
-    if not feas:
-        # 全部情景因有证据的晚到不可行 → candidate closed
-        env["verdict"] = "robust_closed"
-        env["notes"].append("all_scenarios_receiver_late(接球同步全不可行)")
-        env["missing_reasons"].append("margins_null:全部情景接球同步不可行,无完成时刻可比较")
-    elif len(feas) < len(scenarios):
-        env["verdict"] = "indeterminate"
-        env["notes"].append("mixed_feasibility(可行/接球晚到情景并存)")
-    else:
-        all_open = all(iv is not None and iv[0] > guard for iv in necessary.values())
-        any_closed = any(iv is not None and iv[1] < -guard for iv in necessary.values())
-        if any_closed:
-            env["verdict"] = "robust_closed"
-        elif all_open:
-            env["verdict"] = "robust_open"
-        else:
-            env["verdict"] = "indeterminate"
+    verdict, verdict_notes, verdict_missing = _classify_verdict(
+        len(feas), len(scenarios), necessary, guard
+    )
+    env["verdict"] = verdict
+    env["notes"].extend(verdict_notes)
+    env["missing_reasons"].extend(verdict_missing)
     if env["verdict"] in ("robust_open", "robust_closed"):
         env["stable_under"] = spec["spec_id"]
 
@@ -690,8 +808,38 @@ def envelope_from_frames(frames, t0, config, **kwargs):
     return compute_envelope(req, config)
 
 
+def _classify_verdict(feasible, total, necessary, guard):
+    """Classify precomputed margin intervals using the frozen guard band.
+
+    Kept as a small pure compatibility seam so boundary contracts can test the
+    policy independently of geometry and scenario generation.
+    """
+    if total <= 0:
+        return "indeterminate", [], ["no_scenarios"]
+    if feasible <= 0:
+        return "robust_closed", ["all_scenarios_receiver_late(接球同步全不可行)"], [
+            "margins_null:全部情景接球同步不可行,无完成时刻可比较"
+        ]
+    if feasible < total:
+        return "indeterminate", ["mixed_feasibility(可行/接球晚到情景并存)"], []
+    if any(iv is None for iv in necessary.values()):
+        return "indeterminate", [], []
+    intervals = list(necessary.values())
+    if any(iv[1] < -guard for iv in intervals):
+        return "robust_closed", [], []
+    if intervals and all(iv[0] > guard for iv in intervals):
+        return "robust_open", [], []
+    return "indeterminate", [], []
+
+
 def default_config(spec_id=DEFAULT_SPEC_ID, guard_band_s=GUARD_BAND_S_DEFAULT,
                    grid_n=GRID_N_DEFAULT):
+    if spec_id not in ASSUMPTION_SPECS:
+        raise ValueError("unknown assumption spec: %s" % spec_id)
+    if not isinstance(grid_n, int) or grid_n < 1:
+        raise ValueError("grid_n 必须是正整数")
+    if not math.isfinite(float(guard_band_s)) or guard_band_s < 0:
+        raise ValueError("guard_band_s 必须是非负有限数")
     return {
         "spec_id": spec_id,
         "guard_band_s": guard_band_s,

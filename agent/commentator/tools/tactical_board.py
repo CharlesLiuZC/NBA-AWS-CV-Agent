@@ -194,7 +194,10 @@ def render_tactical_board(run_id: str, revision: str, source_frame_index: int | 
     if unavailable:
         return unavailable
     try:
-        from tools.tactical_board.renderer import render_svg
+        # Rendering is owned by this agent package.  The top-level tools
+        # package exposes a compatibility import, but application agents must
+        # not depend on that orchestration layer.
+        from .tactical_board_renderer import render_svg
         scene = dict(state or {})
         scene["presentation"] = dict(scene.get("presentation") or {})
         scene["presentation"]["mode"] = "focused" if layers.strip() in {"", "focus", "sparse"} else "full"

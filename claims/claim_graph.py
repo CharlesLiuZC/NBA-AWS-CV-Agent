@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import datetime
 import hashlib
 import json
@@ -216,11 +217,13 @@ def _defense_claim(env, env_id, bundle_ref, defense_ref):
     return c
 
 
-def _unknown_claim(env, env_id, bundle_ref, reason):
+def _unknown_claim(env, env_id, bundle_ref, reason, ordinal=0):
     as_of = env.get("as_of") or {}
     category = _missing_category(reason)
     holder, _ = parse_candidate(env.get("candidate_id", ""))
-    c = _base_claim("claim-obs-unknown-%s-%s" % (as_of.get("source_frame_index"), category),
+    token = hashlib.sha256(str(reason).encode("utf-8")).hexdigest()[:8]
+    c = _base_claim("claim-obs-unknown-%s-%s-%s" %
+                    (as_of.get("source_frame_index"), category, token or ordinal),
                     "observed", as_of, env_id)
     c["actors"] = {"holder": holder, "receiver": None, "defenders": []}
     c["evidence_refs"] = [copy.deepcopy(bundle_ref)]
@@ -303,8 +306,19 @@ def claims_from_envelope(env, bundle_ref):
     verdict = env.get("verdict")
     claims = []
 
-    poss = _possessor_claim(env, env_id, bundle_ref)
-    claims.append(poss)
+    world_refs = [r for r in (env.get("evidence_refs") or [])
+                  if r.get("type") == "worldstate"]
+    reasons = [str(r) for r in (env.get("missing_reasons") or [])]
+    possessor_unavailable = any(
+        r.startswith(("possessor_missing", "possessor_conf_", "holder_not_in_frame"))
+        for r in reasons
+    )
+    candidate_holder, _ = parse_candidate(env.get("candidate_id", ""))
+    possessor_unavailable = possessor_unavailable or not candidate_holder
+    poss = None if possessor_unavailable or not world_refs else _possessor_claim(
+        env, env_id, bundle_ref)
+    if poss is not None:
+        claims.append(poss)
 
     defense_ref = next((r for r in (env.get("evidence_refs") or [])
                         if r.get("type") == "defender_set"), None)
@@ -313,12 +327,19 @@ def claims_from_envelope(env, bundle_ref):
         claims.append(defense)
 
     if verdict == "insufficient":
-        for reason in env.get("missing_reasons") or []:
-            claims.append(_unknown_claim(env, env_id, bundle_ref, reason))
+        unknown_reasons = reasons or ([] if world_refs else ["evidence_missing"])
+        for ordinal, reason in enumerate(unknown_reasons):
+            claims.append(_unknown_claim(env, env_id, bundle_ref, reason, ordinal))
     elif verdict in _SCENARIO_PHRASES:
-        claims.append(_scenario_claim(
-            env, env_id, bundle_ref, poss["claim_id"],
-            defense["claim_id"] if defense else None))
+        if poss is not None and defense is not None:
+            claims.append(_scenario_claim(
+                env, env_id, bundle_ref, poss["claim_id"], defense["claim_id"]))
+        elif poss is not None:
+            claims.append(_unknown_claim(env, env_id, bundle_ref,
+                                         "defender_evidence_missing"))
+        else:
+            claims.append(_unknown_claim(env, env_id, bundle_ref,
+                                         "possessor_missing" if world_refs else "evidence_missing"))
     # 其余 verdict(unsupported_action 等):只保留观察层,不生成情景 claim
     return claims
 
@@ -344,6 +365,11 @@ def build_graph(bundle, source_ref=None):
     claims = []
     for env in bundle.get("envelopes", []) or []:
         claims.extend(claims_from_envelope(env, bundle_ref))
+
+    claim_ids = [c["claim_id"] for c in claims]
+    if len(claim_ids) != len(set(claim_ids)):
+        duplicates = sorted({cid for cid in claim_ids if claim_ids.count(cid) > 1})
+        raise ValueError("duplicate claim_id: %s" % ", ".join(duplicates))
 
     by_kind, by_status, by_display = {}, {}, {}
     for c in claims:
@@ -700,134 +726,190 @@ def _check(ok, kind, text, note=""):
     return {"check": text, "kind": kind, "pass": bool(ok), "note": note}
 
 
+def _checks_future_isolation(baseline, g2, ab, bmap, amap, withdrawn, degraded):
+    checks = []
+    stable = [(cid, c["status"], c["display_policy"]) for cid, c in bmap.items()
+              if not any(r.get("type") == "outcome" or r.get("post_t0") is True
+                         for r in (c.get("evidence_refs") or []))]
+    stable2 = [(cid, amap[cid]["status"], amap[cid]["display_policy"]) for cid, _, _ in stable]
+    checks.append(_check(stable == stable2, "must",
+                         "必须发生:T0 候选与排序等价(非 outcome claim 的序列与状态不变)",
+                         "%d/%d 条 claim 不变" % (len(stable), len(bmap))))
+    bad = [cid for cid, c in amap.items()
+           if c["status"] == "active" and any(r.get("type") == "outcome" or r.get("post_t0") is True
+                                              for r in (c.get("evidence_refs") or []))]
+    checks.append(_check(not bad, "must_not",
+                         "不应发生:任何 active claim 携带 T0 后结果证据(因结果改写'当时最佳')",
+                         "违规=%s" % (bad or "无")))
+
+    return checks
+
+def _checks_corridor_evidence_removal(baseline, g2, ab, bmap, amap, withdrawn, degraded):
+    checks = []
+    removed = set(ab.get("defender_track_ids") or [])
+    if not removed:
+        for c in baseline["claims"]:
+            removed |= _defender_ids(c)
+    targets = [c["claim_id"] for c in baseline["claims"]
+               if (_defender_ids(c) & removed)
+               or (c.get("kind") == "scenario"
+                   and set(c.get("dependency_claim_ids") or [])
+                   & {d["claim_id"] for d in baseline["claims"] if _defender_ids(d) & removed})]
+    ok = all(amap[cid]["status"] == "withdrawn" for cid in targets) if targets else True
+    checks.append(_check(ok, "must", "必须发生:截线/防守依赖 claim 降为 withdrawn",
+                         "撤回=%s" % (withdrawn or "无")))
+    leak = [c["claim_id"] for c in g2["claims"] if c["status"] == "active"
+            and any("来不及" in p for p in (c.get("allowed_phrases") or []))]
+    checks.append(_check(not leak, "must_not", "不应发生:仍可播'防守来不及'类断言",
+                         "残留=%s" % (leak or "无")))
+
+    return checks
+
+def _is_geometry_claim(claim):
+    return bool(claim.get("assumptions")) or any(
+        ref.get("type") in ("corridor", "geometry")
+        for ref in (claim.get("evidence_refs") or []))
+
+
+def _geometry_claims_after(claims, cut):
+    return [claim for claim in claims
+            if _is_geometry_claim(claim)
+            and (claim.get("as_of") or {}).get("source_t_s", 0) >= cut - _EPS]
+
+
+def _geometry_claims_before(claims, cut):
+    return [claim for claim in claims
+            if _is_geometry_claim(claim)
+            and (claim.get("as_of") or {}).get("source_t_s", 0) < cut - _EPS]
+
+
+def _geometry_leaks(claims, cut):
+    return [claim["claim_id"] for claim in claims
+            if claim["status"] == "active"
+            and (claim.get("as_of") or {}).get("source_t_s", 0) >= cut - _EPS
+            and any(ref.get("type") in ("corridor", "geometry")
+                    for ref in (claim.get("evidence_refs") or []))]
+
+
+def _checks_geometry_invalidation(baseline, g2, ab, bmap, amap, withdrawn, degraded):
+    checks = []
+    cut = float(ab["cut_at_s"])
+    post = [claim["claim_id"] for claim in _geometry_claims_after(baseline["claims"], cut)]
+    ok = all(amap[cid]["status"] == "withdrawn" for cid in post) if post else True
+    checks.append(_check(ok, "must", "必须发生:cut 后米制走廊与时间比较关闭(几何依赖 claim withdrawn)",
+                         "撤回=%s" % (withdrawn or "无")))
+    pre = _geometry_claims_before(baseline["claims"], cut)
+    if pre:
+        ok2 = all(amap[c["claim_id"]]["status"] == c["status"] for c in pre)
+        checks.append(_check(ok2, "must", "必须发生:cut 之前的 claim 不受影响",
+                             "cut 前 geometry claim=%d 条" % len(pre)))
+    leak = _geometry_leaks(g2["claims"], cut)
+    checks.append(_check(not leak, "must_not", "不应发生:跨 cut 沿用旧坐标(cut 后 active claim 携带走廊证据)",
+                         "违规=%s" % (leak or "无")))
+
+    return checks
+
+def _checks_identity_masking(baseline, g2, ab, bmap, amap, withdrawn, degraded):
+    checks = []
+    masked = set(ab.get("mask_track_ids") or [])
+    targets = [c for c in baseline["claims"] if _actor_ids(c) & masked
+               and c["status"] != "withdrawn"]
+    ok = all(amap[c["claim_id"]]["status"] == "degraded" for c in targets) if targets else True
+    checks.append(_check(ok, "must", "必须发生:点名 claim 改为角色/轨迹标识(degraded,不猜不撤)",
+                         "降级=%s" % (degraded or "无")))
+    leak = [c["claim_id"] for c in g2["claims"] if c["status"] in ("active", "degraded")
+            and any(tid in p for tid in masked for p in (c.get("allowed_phrases") or []))]
+    checks.append(_check(not leak, "must_not", "不应发生:措辞/图层继续点名 masked 球员",
+                         "残留=%s" % (leak or "无")))
+    forb_ok = all(set(masked) <= set(amap[c["claim_id"]].get("forbidden_phrases") or [])
+                  for c in targets)
+    checks.append(_check(forb_ok, "must_not", "不应发生:猜球员名(masked id 已入 forbidden_phrases)",
+                         "已钉死 %d 个 id" % len(masked)))
+
+    return checks
+
+def _matches_assumption(claim, target):
+    return (claim.get("kind") == "scenario"
+            and (target is None or target in (claim.get("assumptions") or [])))
+
+
+def _robust_assumption_ids(claims, target):
+    return [claim["claim_id"] for claim in claims
+            if _matches_assumption(claim, target)
+            and claim.get("verdict") in ("robust_open", "robust_closed")]
+
+
+def _assumption_leaks(claims):
+    return [claim["claim_id"] for claim in claims
+            if claim["status"] in ("active", "degraded")
+            and any(bad in phrase for phrase in (claim.get("allowed_phrases") or [])
+                    for bad in ("稳定开放", "最佳路线", "最佳传球"))]
+
+
+def _assumption_display_upgrades(claims, amap, target):
+    return [claim["claim_id"] for claim in claims
+            if _matches_assumption(claim, target)
+            and claim["display_policy"] != "show"
+            and amap[claim["claim_id"]]["display_policy"] == "show"]
+
+
+def _checks_assumption_perturbation(baseline, g2, ab, bmap, amap, withdrawn, degraded):
+    checks = []
+    target = ("assumption:%s" % ab.get("spec_id")) if ab.get("spec_id") else None
+    robust = _robust_assumption_ids(baseline["claims"], target)
+    ok = all(amap[cid]["status"] == "degraded"
+             and any("无法可靠判断" in p for p in (amap[cid].get("allowed_phrases") or []))
+             for cid in robust) if robust else True
+    checks.append(_check(ok, "must", "必须发生:'稳定开放/稳定关闭'改为'无法可靠判断'(robust→degraded)",
+                         "robust 命中=%s" % (robust or "无(基线本就无 robust 结论)")))
+    leak = _assumption_leaks(g2["claims"])
+    checks.append(_check(not leak, "must_not", "不应发生:保留'最佳路线/稳定开放'标签",
+                         "残留=%s" % (leak or "无")))
+    up = _assumption_display_upgrades(baseline["claims"], amap, target)
+    checks.append(_check(not up, "must_not", "不应发生:扰动后 display 升级为 show",
+                         "违规=%s" % (up or "无")))
+
+    return checks
+
+def _checks_official_join_ambiguity(baseline, g2, ab, bmap, amap, withdrawn, degraded):
+    checks = []
+    off = [c["claim_id"] for c in baseline["claims"] if c.get("kind") == "official"]
+    ok = all(amap[cid]["status"] == "withdrawn" for cid in off) if off else True
+    checks.append(_check(ok, "must", "必须发生:全部 official claim 撤回(官方层关闭)",
+                         "official=%s" % (off or "无(本期官方层恒空)")))
+    q = g2.get("quarantine") or []
+    pkts = set(ab.get("packet_ids") or [])
+    qhit = [e for e in q if pkts <= set(e.get("packet_ids") or [])] if pkts else q
+    checks.append(_check(bool(qhit) or not pkts, "must",
+                         "必须发生:歧义候选入 quarantine", "quarantine=%d 条" % len(q)))
+    checks.append(_check(not g2["official_layer"]["enabled"], "must",
+                         "必须发生:official_layer.enabled=False"))
+    any_official_active = any(c["status"] == "active" and c.get("kind") == "official"
+                              for c in g2["claims"])
+    promoted = any(e.get("promoted") is not None for e in q)
+    checks.append(_check(not any_official_active and not promoted, "must_not",
+                         "不应发生:任选第一条歧义记录显示(promoted 恒 None)"))
+    return checks
+
 def _checks_for(baseline, g2, ab):
     t = ab["type"]
-    checks = []
     bmap, amap = _claim_map(baseline), _claim_map(g2)
     changed = [cid for cid in bmap
                if (bmap[cid]["status"], bmap[cid]["display_policy"])
                != (amap[cid]["status"], amap[cid]["display_policy"])]
     withdrawn = sorted(cid for cid in changed if amap[cid]["status"] == "withdrawn")
     degraded = sorted(cid for cid in changed if amap[cid]["status"] == "degraded")
-
-    if t == "future_isolation":
-        stable = [(cid, c["status"], c["display_policy"]) for cid, c in bmap.items()
-                  if not any(r.get("type") == "outcome" or r.get("post_t0") is True
-                             for r in (c.get("evidence_refs") or []))]
-        stable2 = [(cid, amap[cid]["status"], amap[cid]["display_policy"]) for cid, _, _ in stable]
-        checks.append(_check(stable == stable2, "must",
-                             "必须发生:T0 候选与排序等价(非 outcome claim 的序列与状态不变)",
-                             "%d/%d 条 claim 不变" % (len(stable), len(bmap))))
-        bad = [cid for cid, c in amap.items()
-               if c["status"] == "active" and any(r.get("type") == "outcome" or r.get("post_t0") is True
-                                                  for r in (c.get("evidence_refs") or []))]
-        checks.append(_check(not bad, "must_not",
-                             "不应发生:任何 active claim 携带 T0 后结果证据(因结果改写'当时最佳')",
-                             "违规=%s" % (bad or "无")))
-
-    elif t == "corridor_evidence_removal":
-        removed = set(ab.get("defender_track_ids") or [])
-        if not removed:
-            for c in baseline["claims"]:
-                removed |= _defender_ids(c)
-        targets = [c["claim_id"] for c in baseline["claims"]
-                   if (_defender_ids(c) & removed)
-                   or (c.get("kind") == "scenario"
-                       and set(c.get("dependency_claim_ids") or [])
-                       & {d["claim_id"] for d in baseline["claims"] if _defender_ids(d) & removed})]
-        ok = all(amap[cid]["status"] == "withdrawn" for cid in targets) if targets else True
-        checks.append(_check(ok, "must", "必须发生:截线/防守依赖 claim 降为 withdrawn",
-                             "撤回=%s" % (withdrawn or "无")))
-        leak = [c["claim_id"] for c in g2["claims"] if c["status"] == "active"
-                and any("来不及" in p for p in (c.get("allowed_phrases") or []))]
-        checks.append(_check(not leak, "must_not", "不应发生:仍可播'防守来不及'类断言",
-                             "残留=%s" % (leak or "无")))
-
-    elif t == "geometry_invalidation":
-        cut = float(ab["cut_at_s"])
-
-        def geo(c):
-            return bool(c.get("assumptions")) or any(
-                r.get("type") in ("corridor", "geometry") for r in (c.get("evidence_refs") or []))
-
-        post = [c["claim_id"] for c in baseline["claims"]
-                if geo(c) and (c.get("as_of") or {}).get("source_t_s", 0) >= cut - _EPS]
-        ok = all(amap[cid]["status"] == "withdrawn" for cid in post) if post else True
-        checks.append(_check(ok, "must", "必须发生:cut 后米制走廊与时间比较关闭(几何依赖 claim withdrawn)",
-                             "撤回=%s" % (withdrawn or "无")))
-        pre = [c for c in baseline["claims"]
-               if geo(c) and (c.get("as_of") or {}).get("source_t_s", 0) < cut - _EPS]
-        if pre:
-            ok2 = all(amap[c["claim_id"]]["status"] == c["status"] for c in pre)
-            checks.append(_check(ok2, "must", "必须发生:cut 之前的 claim 不受影响",
-                                 "cut 前 geometry claim=%d 条" % len(pre)))
-        leak = [c["claim_id"] for c in g2["claims"] if c["status"] == "active"
-                and (c.get("as_of") or {}).get("source_t_s", 0) >= cut - _EPS
-                and any(r.get("type") in ("corridor", "geometry")
-                        for r in (c.get("evidence_refs") or []))]
-        checks.append(_check(not leak, "must_not", "不应发生:跨 cut 沿用旧坐标(cut 后 active claim 携带走廊证据)",
-                             "违规=%s" % (leak or "无")))
-
-    elif t == "identity_masking":
-        masked = set(ab.get("mask_track_ids") or [])
-        targets = [c for c in baseline["claims"] if _actor_ids(c) & masked
-                   and c["status"] != "withdrawn"]
-        ok = all(amap[c["claim_id"]]["status"] == "degraded" for c in targets) if targets else True
-        checks.append(_check(ok, "must", "必须发生:点名 claim 改为角色/轨迹标识(degraded,不猜不撤)",
-                             "降级=%s" % (degraded or "无")))
-        leak = [c["claim_id"] for c in g2["claims"] if c["status"] in ("active", "degraded")
-                and any(tid in p for tid in masked for p in (c.get("allowed_phrases") or []))]
-        checks.append(_check(not leak, "must_not", "不应发生:措辞/图层继续点名 masked 球员",
-                             "残留=%s" % (leak or "无")))
-        forb_ok = all(set(masked) <= set(amap[c["claim_id"]].get("forbidden_phrases") or [])
-                      for c in targets)
-        checks.append(_check(forb_ok, "must_not", "不应发生:猜球员名(masked id 已入 forbidden_phrases)",
-                             "已钉死 %d 个 id" % len(masked)))
-
-    elif t == "assumption_perturbation":
-        target = ("assumption:%s" % ab.get("spec_id")) if ab.get("spec_id") else None
-
-        def match(c):
-            return (c.get("kind") == "scenario"
-                    and (target is None or target in (c.get("assumptions") or [])))
-
-        robust = [c["claim_id"] for c in baseline["claims"]
-                  if match(c) and c.get("verdict") in ("robust_open", "robust_closed")]
-        ok = all(amap[cid]["status"] == "degraded"
-                 and any("无法可靠判断" in p for p in (amap[cid].get("allowed_phrases") or []))
-                 for cid in robust) if robust else True
-        checks.append(_check(ok, "must", "必须发生:'稳定开放/稳定关闭'改为'无法可靠判断'(robust→degraded)",
-                             "robust 命中=%s" % (robust or "无(基线本就无 robust 结论)")))
-        leak = [c["claim_id"] for c in g2["claims"] if c["status"] in ("active", "degraded")
-                and any(bad in p for p in (c.get("allowed_phrases") or [])
-                        for bad in ("稳定开放", "最佳路线", "最佳传球"))]
-        checks.append(_check(not leak, "must_not", "不应发生:保留'最佳路线/稳定开放'标签",
-                             "残留=%s" % (leak or "无")))
-        up = [c["claim_id"] for c in baseline["claims"] if match(c)
-              and c["display_policy"] != "show"
-              and amap[c["claim_id"]]["display_policy"] == "show"]
-        checks.append(_check(not up, "must_not", "不应发生:扰动后 display 升级为 show",
-                             "违规=%s" % (up or "无")))
-
-    elif t == "official_join_ambiguity":
-        off = [c["claim_id"] for c in baseline["claims"] if c.get("kind") == "official"]
-        ok = all(amap[cid]["status"] == "withdrawn" for cid in off) if off else True
-        checks.append(_check(ok, "must", "必须发生:全部 official claim 撤回(官方层关闭)",
-                             "official=%s" % (off or "无(本期官方层恒空)")))
-        q = g2.get("quarantine") or []
-        pkts = set(ab.get("packet_ids") or [])
-        qhit = [e for e in q if pkts <= set(e.get("packet_ids") or [])] if pkts else q
-        checks.append(_check(bool(qhit) or not pkts, "must",
-                             "必须发生:歧义候选入 quarantine", "quarantine=%d 条" % len(q)))
-        checks.append(_check(not g2["official_layer"]["enabled"], "must",
-                             "必须发生:official_layer.enabled=False"))
-        any_official_active = any(c["status"] == "active" and c.get("kind") == "official"
-                                  for c in g2["claims"])
-        promoted = any(e.get("promoted") is not None for e in q)
-        checks.append(_check(not any_official_active and not promoted, "must_not",
-                             "不应发生:任选第一条歧义记录显示(promoted 恒 None)"))
+    handlers = {
+        "future_isolation": _checks_future_isolation,
+        "corridor_evidence_removal": _checks_corridor_evidence_removal,
+        "geometry_invalidation": _checks_geometry_invalidation,
+        "identity_masking": _checks_identity_masking,
+        "assumption_perturbation": _checks_assumption_perturbation,
+        "official_join_ambiguity": _checks_official_join_ambiguity,
+    }
+    handler = handlers.get(t)
+    checks = handler(baseline, g2, ab, bmap, amap, withdrawn, degraded) if handler else []
     return checks, withdrawn, degraded
-
 
 def run_ablation(baseline, ablation):
     """应用一次 ablation 并产出 §8 核验条目。返回 (new_graph, entry)。"""

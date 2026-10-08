@@ -20,6 +20,7 @@ def handler(event, ctx):
     out = {
         "job_id": job_id,
         "run_id": item.get("run_id") or job_id,
+        "revision": item.get("revision") or "r0001",
         "status": item.get("status", "UNKNOWN"),
         "created_at": item.get("created_at"),
         "expires_at": item.get("expires_at"),

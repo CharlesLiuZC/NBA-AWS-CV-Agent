@@ -46,6 +46,18 @@ class JobContracts(unittest.TestCase):
         with self.assertRaises(ValueError):
             contracts.run_context(job_id="job-1", config={"a": 1}, config_sha256="0" * 64)
 
+    def test_revision_is_present_and_validated(self):
+        self.assertEqual(contracts.run_context(job_id="job-1")["revision"], "r0001")
+        self.assertEqual(
+            contracts.run_context(job_id="job-1", revision="r0007")["revision"],
+            "r0007",
+        )
+        for revision in (True, "", "../latest", "x" * 65):
+            if revision == "":
+                continue  # empty is the documented compatibility default
+            with self.assertRaises(ValueError):
+                contracts.run_context(job_id="job-1", revision=revision)
+
 
 if __name__ == "__main__":
     unittest.main()

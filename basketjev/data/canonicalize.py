@@ -15,14 +15,19 @@ Output wide-ish per-frame table (one row per player-frame) + possession table.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional
 
 import numpy as np
 import pandas as pd
 
-from .sportvu import CANONICAL_COLUMNS, GameQuality, parse_game_json
+from .sportvu import (
+    CANONICAL_COLUMNS,
+    GameQuality,
+    iter_game_files,
+    parse_game_json,
+    quality_report,
+)
 
 TARGET_HZ = 10.0
 SOURCE_HZ = 25.0
@@ -156,7 +161,6 @@ def normalize_attack_direction(g: pd.DataFrame) -> pd.DataFrame:
     """
     g = g.copy()
     g["_seg"] = _segment_key(g)
-    ball_seg = g.drop_duplicates("_seg").set_index("_seg")
     seg_x = g.groupby("_seg")["ball_x"].mean()
     flip_map = {seg: (0 if (np.isnan(bx) or bx >= COURT_LEN / 2) else 1)
                 for seg, bx in seg_x.items()}

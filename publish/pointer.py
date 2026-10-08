@@ -63,6 +63,12 @@ def pointer_body(run_id: str, revision: str, artifact_prefix: str,
 def put_pointer(s3, bucket: str, key: str, body: bytes, if_none_match: str | None = None,
                 if_match: str | None = None) -> str:
     """条件写指针,返回新 ETag;条件不满足抛 PointerConflict。"""
+    if (if_none_match is None) == (if_match is None):
+        raise ValueError("exactly one conditional CAS mode is required")
+    if if_none_match is not None and if_none_match != "*":
+        raise ValueError("if_none_match must be '*'")
+    if if_match is not None and not if_match.strip('"'):
+        raise ValueError("if_match must be non-empty")
     params = {
         "Bucket": bucket,
         "Key": key,
@@ -79,14 +85,16 @@ def put_pointer(s3, bucket: str, key: str, body: bytes, if_none_match: str | Non
         resp = s3.put_object(**params)
     except s3.exceptions.ClientError as exc:  # noqa: UP038
         code = (exc.response.get("Error") or {}).get("Code", "")
-        if code in ("PreconditionFailed", "ConditionalRequestConflict", "NoSuchKey"):
+        if code in ("PreconditionFailed", "ConditionalRequestConflict", "NoSuchKey", "404", "NotFound"):
             live_etag, live_body = None, None
             try:
                 got = s3.get_object(Bucket=bucket, Key=key)
                 live_etag = (got.get("ETag") or "").strip('"')
                 live_body = got["Body"].read()
-            except s3.exceptions.ClientError:
-                pass
+            except s3.exceptions.ClientError as read_exc:
+                read_code = (read_exc.response.get("Error") or {}).get("Code", "")
+                if read_code not in ("404", "NoSuchKey", "NotFound"):
+                    raise
             raise PointerConflict(
                 f"CONFLICT: {key} 条件写被拒(code={code}),未写入。当前指针 ETag={live_etag}",
                 live_etag=live_etag, live_body=live_body,
@@ -109,8 +117,36 @@ def get_pointer(s3, bucket: str, key: str = POINTER_KEY) -> tuple[bytes, str]:
 def get_object_if_exists(s3, bucket: str, key: str) -> bytes | None:
     try:
         return s3.get_object(Bucket=bucket, Key=key)["Body"].read()
-    except s3.exceptions.ClientError:
-        return None
+    except s3.exceptions.ClientError as exc:  # noqa: UP038
+        code = (exc.response.get("Error") or {}).get("Code", "")
+        if code in ("404", "NoSuchKey", "NotFound"):
+            return None
+        raise
+
+
+def _load_validated_release(s3, bucket: str, prefix: str) -> dict:
+    """Load release.json and all immutable objects, validating bytes before use."""
+    from publish import assemble
+
+    release_key = f"{prefix.rstrip('/')}/release.json"
+    raw = get_object_if_exists(s3, bucket, release_key)
+    if raw is None:
+        raise RuntimeError(f"release.json 不存在: s3://{bucket}/{release_key}")
+    try:
+        release = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("release.json 不可解析") from exc
+    objects = {}
+    for name in assemble.REQUIRED_BUNDLE_OBJECTS:
+        data = get_object_if_exists(s3, bucket, f"{prefix.rstrip('/')}/{name}")
+        if data is None:
+            raise RuntimeError(f"RunBundle 对象不存在: {name}")
+        objects[name] = data
+    try:
+        fields = assemble.validate_release_bundle(release, prefix.rstrip('/'), objects)
+    except assemble.ReleaseValidationError as exc:
+        raise RuntimeError(str(exc)) from exc
+    return {**release, **fields}
 
 
 def invalidate_path(session, distribution_id: str, paths: list[str]) -> str | None:
@@ -135,7 +171,7 @@ def _session(profile: str | None):
                                  region_name=os.environ.get("AWS_REGION") or "us-east-1")
 
 
-def _resolve_fields(args) -> dict:
+def _resolve_fields(args, s3=None) -> dict:
     """组装指针字段;--release-prefix 时从已发布 release.json 回填 manifest_sha256。"""
     fields = {
         "run_id": args.run_id,
@@ -144,15 +180,24 @@ def _resolve_fields(args) -> dict:
         "manifest_sha256": args.manifest_sha256,
     }
     if args.release_prefix:
-        s3 = _session(args.profile).client("s3")
-        raw = get_object_if_exists(s3, args.bucket, f"{args.release_prefix.rstrip('/')}/release.json")
-        if raw is None:
-            raise RuntimeError(f"release.json 不存在: s3://{args.bucket}/{args.release_prefix}/release.json")
-        rel = json.loads(raw)
-        fields["manifest_sha256"] = rel.get("manifest_sha256") or fields["manifest_sha256"]
-        fields["run_id"] = rel.get("run_id") or fields["run_id"]
-        fields["revision"] = rel.get("revision") or fields["revision"]
-        fields["artifact_prefix"] = rel.get("artifact_prefix") or fields["artifact_prefix"]
+        if args.artifact_prefix and args.artifact_prefix.rstrip('/') != args.release_prefix.rstrip('/'):
+            raise RuntimeError("CLI fields must point to same validated release (必须指向同一)")
+        client = s3 or _session(args.profile).client("s3")
+        rel = _load_validated_release(client, args.bucket, args.release_prefix)
+        for field in ("run_id", "revision", "artifact_prefix", "manifest_sha256"):
+            manual = fields[field]
+            if manual is not None and manual != rel.get(field):
+                raise RuntimeError("CLI fields must point to same validated release (必须指向同一)")
+            fields[field] = rel.get(field) or manual
+    elif s3 is not None:
+        if not args.artifact_prefix:
+            raise RuntimeError("缺少 --release-prefix")
+        rel = _load_validated_release(s3, args.bucket, args.artifact_prefix)
+        for field in ("run_id", "revision", "artifact_prefix", "manifest_sha256"):
+            manual = fields[field]
+            if manual is not None and manual != rel.get(field):
+                raise RuntimeError("CLI fields must point to same validated release (必须指向同一)")
+            fields[field] = rel.get(field) or manual
     if not all([fields["run_id"], fields["revision"], fields["artifact_prefix"], fields["manifest_sha256"]]):
         raise RuntimeError("缺少必填字段: --run-id/--revision/--artifact-prefix/--manifest-sha256 或 --release-prefix")
     return fields
@@ -210,7 +255,7 @@ def cmd_update(args) -> int:
         except PointerMissing:
             print("[NO_POINTER] 指针尚不存在,应使用 create(If-None-Match:*)而非 update。")
             return EXIT_NO_POINTER
-    fields = _resolve_fields(args)
+    fields = _resolve_fields(args, s3)
     body = pointer_body(published_time=args.published_time, **fields)
     try:
         etag = put_pointer(s3, args.bucket, POINTER_KEY, body, if_match=expected)

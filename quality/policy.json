@@ -1,0 +1,24 @@
+{
+  "schema_version": "quality.policy.v1",
+  "coverage_target_percent": 100,
+  "max_cyclomatic_complexity": 20,
+  "excluded_paths": {
+    "tools/ext/": "Vendored external applications; validate in their upstream environments.",
+    "tools/NBA-Data-Scraping-Visualization-main/": "Vendored external project.",
+    "tools/rag-frameworks/": "Downloaded third-party frameworks.",
+    "tools/aws-nba-hackathon/": "Downloaded third-party materials.",
+    "vendor/": "External reference code.",
+    "artifacts/": "Generated evidence/data, never application source.",
+    "conversations/": "Conversation records.",
+    "session-log/": "Conversation records.",
+    "aws/agent-runtime/commentator/": "Staged deployment copy of agent/commentator; sync-code -Check validates parity.",
+    "aws/agent-runtime/personality/": "Staged deployment copy of agent/personality."
+  },
+  "excluded_directory_names": [".git", ".aoci", "node_modules", "__pycache__", ".pytest_cache", ".venv", ".local-validation", "vendor"],
+  "test_roots": ["tests", "agent/tests", "aws/tests", "cv/tests"],
+  "notes": [
+    "Coverage includes every first-party Python source in git or the working tree inventory, including unimported files; tests are excluded from the denominator.",
+    "100% is the acceptance target, never a claimed result. Unavailable GPU/cloud/Blender/real-video checks remain NOT_RUN.",
+    "Complexity violations and surviving mutations must be repaired or remain visible as FAIL; do not lower targets to obtain green."
+  ]
+}

@@ -73,7 +73,8 @@ def handler(event, ctx):
         log_event("submit", ctx=ctx, event="upload_url", job_id=job_id,
                   run_id=run["run_id"], input_key=input_key)
         return _resp(200, {"job_id": job_id, "input_key": input_key,
-                           "run_id": run["run_id"], "config_sha256": run["config_sha256"],
+                           "run_id": run["run_id"], "revision": run["revision"],
+                           "config_sha256": run["config_sha256"],
                            "code_sha": run["code_sha"], "input_sha256": run["input_sha256"],
                            "expected_input_sha256": expected_input_sha256,
                            "upload_url": url})
@@ -91,7 +92,9 @@ def handler(event, ctx):
         "created_at = if_not_exists(created_at, :created)",
         "expires_at = if_not_exists(expires_at, :expires)",
         "run_id = if_not_exists(run_id, :run)",
+        "revision = if_not_exists(revision, :revision)",
     ]
+    values[":revision"] = run["revision"]
     for field, token in (("config_sha256", ":config"), ("code_sha", ":code"),
                          ("input_sha256", ":input_sha")):
         if run[field] is not None:
@@ -136,6 +139,7 @@ def handler(event, ctx):
     return _resp(200, {
         "job_id": job_id,
         "run_id": run["run_id"],
+        "revision": run["revision"],
         "config_sha256": run["config_sha256"],
         "code_sha": run["code_sha"],
         "input_sha256": run["input_sha256"],

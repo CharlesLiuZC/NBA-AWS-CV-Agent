@@ -1,0 +1,46 @@
+{
+  "schema_version": "quality-spec/v1",
+  "id": "pointer_cas",
+  "title": "Published pointer uses compare-and-swap",
+  "description": "The current pointer accepts the expected ETag and rejects stale or duplicate conditional writes without changing live bytes.",
+  "feature": "pointer_cas.feature",
+  "language": "en",
+  "cases": [
+    {
+      "id": "pointer_first_create",
+      "name": "first conditional create succeeds",
+      "contract": "pointer_cas",
+      "pytest_node": "tests/test_pointer.py::test_create_first_write_succeeds_and_reads_back",
+      "tags": ["@pointer_cas", "@publish"],
+      "steps": [
+        {"keyword": "Given", "binding": "node_declared", "text": "the pytest node \"{pytest_node}\" is declared"},
+        {"keyword": "When", "binding": "node_executed", "text": "the pytest node is executed"},
+        {"keyword": "Then", "binding": "node_passes", "text": "the pytest node passes without skips"}
+      ]
+    },
+    {
+      "id": "pointer_stale_conflict",
+      "name": "stale writes are rejected without overwrite",
+      "contract": "pointer_cas",
+      "pytest_node": "tests/test_pointer.py::test_conflict_rejects_silent_overwrite",
+      "tags": ["@pointer_cas", "@publish"],
+      "steps": [
+        {"keyword": "Given", "binding": "node_declared", "text": "the pytest node \"{pytest_node}\" is declared"},
+        {"keyword": "When", "binding": "node_executed", "text": "the pytest node is executed"},
+        {"keyword": "Then", "binding": "node_passes", "text": "the pytest node passes without skips"}
+      ]
+    },
+    {
+      "id": "pointer_expected_update",
+      "name": "the expected ETag permits an update",
+      "contract": "pointer_cas",
+      "pytest_node": "tests/test_pointer.py::test_get_and_conditional_update_with_expected_etag",
+      "tags": ["@pointer_cas", "@publish"],
+      "steps": [
+        {"keyword": "Given", "binding": "node_declared", "text": "the pytest node \"{pytest_node}\" is declared"},
+        {"keyword": "When", "binding": "node_executed", "text": "the pytest node is executed"},
+        {"keyword": "Then", "binding": "node_passes", "text": "the pytest node passes without skips"}
+      ]
+    }
+  ]
+}

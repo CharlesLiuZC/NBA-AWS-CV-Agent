@@ -3,9 +3,9 @@
 职责（cloud-demo 模式）：
   1. SSM 解析站点桶 → 下载 /raw/{job}.mp4
   2. 事件源（P0-4 修复）：
-     - 任务输入带 run_id（RUN_ID 环境变量显式注入）→ 读 run 作用域 RunBundle 事件产物，
+     - 任务输入带 run_id + revision（RUN_ID/REVISION 环境变量显式注入）→ 读 run 作用域 RunBundle 事件产物，
        布局遵循 publish/assemble.py：s3://{bucket}/{RUNS_ROOT}/{run_id}/{revision}/events.json
-       （revision 未指定时列出该 run 已发布 revision，取字典序最大者）。找不到即显式失败退出
+       （revision 缺失即显式失败退出，不猜 latest）。找不到即显式失败退出
        （非零码 + send_task_failure），绝不静默回落全局——一次成功渲染必须证明"该输入被分析"。
      - 任务输入无 run_id → 兼容旧全局路径 bus/default/events.json，日志标注 legacy-global。
      真实事件才烧录字幕；无事件只烧"云端管线演示"横幅与时间码，绝不编造事件。
@@ -69,8 +69,7 @@ def _is_events_artifact(key):
 def resolve_run_events_key(bucket, run_id, revision):
     """解析 run 作用域事件产物 key（publish/assemble.py RunBundle 布局）。
 
-    候选前缀：显式 revision 用 {root}/{run_id}/{revision}；未指定则 ListBucket 该 run
-    已发布 revision 取字典序最大（r0001 风格单调递增）。每个前缀下先试 events.json，
+    候选前缀：显式 revision 用 {root}/{run_id}/{revision}。每个前缀下先试 events.json，
     再接受该前缀下文件名含 events 的其他 .json 产物（防命名差异）。全部落空抛
     FileNotFoundError——由调用方显式失败退出，绝不静默回落全局 bus。
     """
@@ -78,14 +77,9 @@ def resolve_run_events_key(bucket, run_id, revision):
     tried = []
     for root in roots:
         base = f"{root}/{run_id}"
-        if revision:
-            prefixes = [f"{base}/{revision}"]
-        else:
-            resp = s3.list_objects_v2(Bucket=bucket, Prefix=f"{base}/", Delimiter="/")
-            found = sorted(p["Prefix"].rstrip("/") for p in resp.get("CommonPrefixes", []))
-            if not found:
-                continue
-            prefixes = [found[-1]]
+        if not revision:
+            raise ValueError("REVISION is required for a run-scoped worker task")
+        prefixes = [f"{base}/{revision}"]
         for prefix in prefixes:
             candidates = [f"{prefix}/events.json"]
             listing = s3.list_objects_v2(Bucket=bucket, Prefix=f"{prefix}/")
@@ -98,7 +92,7 @@ def resolve_run_events_key(bucket, run_id, revision):
                 except s3.exceptions.NoSuchKey:
                     continue
     raise FileNotFoundError(
-        f"run-scoped events.json not found for run_id={run_id} revision={revision or 'auto'} "
+        f"run-scoped events.json not found for run_id={run_id} revision={revision} "
         f"(tried {len(tried)} candidate keys: {tried}). 任务输入携带 run_id，按纪律拒绝静默回落全局 "
         f"{LEGACY_EVENTS_KEY}——一次成功渲染必须证明\"该输入被分析\"。"
         f"请先用 publish/assemble.py 把该 run 产物发布到 {RUNS_ROOT}/{run_id}/<revision>/。"
@@ -106,6 +100,8 @@ def resolve_run_events_key(bucket, run_id, revision):
 
 
 def main():
+    if RUN_ID_EXPLICIT and not REVISION:
+        raise ValueError("REVISION is required whenever RUN_ID is supplied")
     bucket = ssm.get_parameter(Name=BUCKET_PARAM)["Parameter"]["Value"]
     tmp = tempfile.mkdtemp(prefix=f"nbaws-worker-{JOB_ID}-")
     log(f"workdir={tmp} (preserved for container-lifetime diagnostics)")

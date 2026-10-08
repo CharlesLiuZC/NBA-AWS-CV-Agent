@@ -16,6 +16,7 @@ JOB_ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,80}")
 RAW_KEY_PATTERN = re.compile(r"raw/([A-Za-z0-9_-]{1,80})\.mp4", re.IGNORECASE)
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}", re.IGNORECASE)
 CODE_SHA_PATTERN = re.compile(r"[0-9a-f]{7,64}", re.IGNORECASE)
+REVISION_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
 
 def canonical_input_key(job_id: str) -> str:
@@ -56,6 +57,20 @@ def validate_code_sha(value: Any) -> str | None:
     return _optional_string(value, "code_sha", CODE_SHA_PATTERN)
 
 
+def validate_revision(value: Any, field: str = "revision") -> str:
+    """Validate the immutable RunBundle revision carried by async jobs.
+
+    ``r0001`` is the compatibility default for legacy submit/upload callers;
+    callers creating a later bundle must pass its explicit revision.
+    """
+
+    if value is None or value == "":
+        return "r0001"
+    if isinstance(value, bool) or not isinstance(value, str) or not REVISION_PATTERN.fullmatch(value):
+        raise ValueError(f"{field} must match [A-Za-z0-9_-]{{1,64}}")
+    return value
+
+
 def canonical_config_sha256(config: Any) -> str | None:
     """Hash JSON configuration deterministically, or return ``None``.
 
@@ -82,6 +97,7 @@ def run_context(
     config: Any = None,
     code_sha: Any = None,
     input_sha256: Any = None,
+    revision: Any = None,
     expires_at: Any = None,
 ) -> dict[str, Any]:
     """Build the compatibility-preserving provenance envelope.
@@ -104,6 +120,7 @@ def run_context(
     return {
         "job_id": job_id,
         "run_id": resolved_run_id,
+        "revision": validate_revision(revision),
         "config_sha256": digest or derived_digest,
         "code_sha": validate_code_sha(code_sha),
         "input_sha256": validate_sha256(input_sha256, "input_sha256"),
@@ -125,5 +142,6 @@ def context_from_payload(payload: dict[str, Any], *, job_id: str | None = None,
         config=payload.get("config"),
         code_sha=payload.get("code_sha"),
         input_sha256=payload.get("input_sha256"),
+        revision=payload.get("revision"),
         expires_at=payload.get("expires_at", expires_at),
     )

@@ -86,22 +86,27 @@ Competition-day workers -> SageMaker Endpoint/EC2/EKS/Aurora/MediaLive (on deman
 
 当前工作树只做本地合同、CDK 和静态验证，尚未部署或调用比赛账号中的这些现场启动服务。因此 `现场启动 adapter` 和 `adapter wired` 是可执行的架构边界，不是 runtime proof。提交评分前必须补充 CloudFront URL、AgentCore invoke、CloudWatch/X-Ray trace、至少一个媒体/模型/报表 job 的真实 ARN 与输出 SHA。
 
-## P0 五服务 runtime proof（2026-10-07 实测）
+## 历史五服务记录（不可作为当前 runtime proof）
 
-完整记录（每服务 ARN/job ID/输出 URI/SHA256/耗时）见
-[`artifacts/awsbatch/runtime_proof_p0.json`](../artifacts/awsbatch/runtime_proof_p0.json)；
-输入素材（10s 中文解说 wav、5s 720p clip）与本地输出存于
-`artifacts/awsbatch/proof_tmp/` 并已上传 `s3://nba-hackathon-766815611718-team41/awsbatch/proof/`。
-执行身份 `assumed-role/NBAHackathonParticipantRole/mon-refresh`，全部走
-`aws/optional_services/service_adapter.py` 真实函数（Rekognition 帧路径为
-dispatch 授权的 boto3 `detect_labels` 直接调用，因 adapter 仅有 video 版）。
+旧交接材料曾记录 2026-10-07 的 Polly、SNS、Transcribe、Rekognition 调用和
+MediaConvert IAM 阻塞，但本 checkout 当前不存在
+[`artifacts/awsbatch/runtime_proof_p0.json`](../artifacts/awsbatch/runtime_proof_p0.json)。
+因此这些记录只能作为 **historical / unavailable** 背景，不能计入本次同一
+`run_id/revision` 的 Cloud Scoring Arena runtime proof，也不能替代当前证据包。
 
-| 服务 | 结果 | 关键证据 |
+本次复核（2026-10-09）确认：
+
+| 服务 | 当前状态 | 可计分证据 |
 |---|---|---|
-| Polly | ✅ | task `ba53f244-a396-4fc7-ba4e-36d8a64ae092`，mp3 63835B，SHA256 `9a29d5d3e720e1b981f24c2f99af2b8e81350eff362b3a8769c55a52eb2bae4e` |
-| SNS | ✅ | topic `arn:aws:sns:us-east-1:766815611718:nbaws-training-notify`，MessageId `5a710f68-2779-5c11-9332-6c280095a7f4` |
-| Transcribe | ✅ | job `nbaws-proof-transcribe-001`（zh-CN），transcript JSON 5438B，SHA256 `d012e1b75ed09e7a6a40f043f72d451f2a5a799ea03ed01387a5a7ea75983eea`，真实转出中文解说内容 |
-| Rekognition | ✅ | 帧 detect_labels（Basketball 100.0/Person 97.7）+ adapter video job `7fcfef0b692e7b595b689eae5da20120a43cbb1305be00f60e54368fc347fc53` SUCCEEDED |
-| MediaConvert | BLOCKED（IAM） | `create_job` ForbiddenException：全账号无角色可被 mediaconvert assume；解锁需主办方改 WorkloadRole 信任或发专用角色（详见 JSON 内 4 条证据） |
+| Polly / SNS / Transcribe / Rekognition | `HISTORICAL_UNAVAILABLE` | 没有当前 run 的 ARN/job、CloudWatch receipt、输出 SHA 组合 |
+| MediaConvert | `BLOCKED_IAM` | 旧记录显示无可被 MediaConvert assume 的角色；需重新现场验证 |
+| AgentCore Runtime/Gateway/Memory | `NOT_RUN` | 没有当前 run 的 invoke、`tools/list`/`tools/call`、record/retrieve receipt |
 
-适配器实现位于 [`aws/optional_services/service_adapter.py`](../aws/optional_services/service_adapter.py)。它覆盖 Transcribe、Polly、MediaConvert、Rekognition、Athena、SageMaker Batch、EC2、Aurora 和 MediaLive 的按 run 调用；导入时不创建资源，只有 Step Functions/Lambda 明确调用函数时才会向 AWS 发请求。
+要将任一行提升为 `runtime proof`，必须在同一证据目录写入真实
+`run_id/revision/manifest_sha256`、资源 ARN 或 job ID、CloudWatch request/trace、
+输出对象 SHA，以及负例结果；本地 synth、历史 URL、静态 adapter 或 fixture 均不够。
+
+适配器实现位于 [`aws/optional_services/service_adapter.py`](../aws/optional_services/service_adapter.py)。
+它覆盖 Transcribe、Polly、MediaConvert、Rekognition、Athena、SageMaker Batch、
+EC2、Aurora 和 MediaLive 的按 run 调用；导入时不创建资源，只有 Step
+Functions/Lambda 明确调用函数时才会向 AWS 发请求。

@@ -95,7 +95,7 @@ def test_scoreboard_band_diff():
     sb = ScoreboardSource(min_white_px=800)
     r1 = sb.read(_sb_frame(), 0.0)
     assert r1.ok and r1.changed is None
-    r2 = sb.read(_sb_frame(home_extra=25), 1.0)      # 突变帧 1（候选）
+    sb.read(_sb_frame(home_extra=25), 1.0)           # 突变帧 1（候选）
     r3 = sb.read(_sb_frame(home_extra=25), 2.0)      # 突变帧 2（确认）
     assert r3.changed == "home"
     mk = sb.feed(r3)
@@ -181,7 +181,7 @@ if __name__ == "__main__":
     test_pose_shot_basic()
     test_pose_shot_hold_reject()
     test_pose_reset_segment()
-    test_scoreboard_feed_diff()
+    test_scoreboard_band_diff()
     test_fusion_two_of_three()
     test_fusion_make_hard_evidence()
     test_fusion_miss_when_no_make()

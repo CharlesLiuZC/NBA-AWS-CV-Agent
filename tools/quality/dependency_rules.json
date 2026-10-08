@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 1,
+  "source_roots": [
+    "agent",
+    "aws",
+    "basketjev",
+    "claims",
+    "counterfactual",
+    "cv",
+    "knowledge_base",
+    "narration",
+    "publish",
+    "schemas",
+    "skills",
+    "tools",
+    "world_model"
+  ],
+  "ignore_globs": [
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.local-validation/**",
+    "aws/agent-runtime/**",
+    "**/tests/**",
+    "**/test_*.py",
+    "**/*_test.py",
+    "tools/ext/**",
+    "tools/NBA-Data-*/**",
+    "tools/NBA-Data-Scraping-Visualization-main/**",
+    "tools/config/**",
+    "tools/configs/**",
+    "**/generated/**",
+    "**/vendor/**",
+    "**/third_party/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**"
+  ],
+  "module_aliases": {
+    "rtchain": "cv.rtchain",
+    "events": "cv.events",
+    "spatial": "cv.spatial",
+    "metrics": "cv.metrics",
+    "schema": "world_model.schema",
+    "value": "world_model.value",
+    "common": "knowledge_base.scripts.common",
+    "oss_upload": "knowledge_base.scripts.oss_upload",
+    "glm_client": "knowledge_base.scripts.glm_client",
+    "pro_common": "skills.pro-annotate.scripts.pro_common",
+    "pro_run": "skills.pro-annotate.scripts.pro_run",
+    "court48": "skills.cvat-rescue.scripts.court48"
+  },
+  "path_groups": [],
+  "group_metadata": {
+    "agent": {
+      "label": "Commentary Agent",
+      "role": "application",
+      "description": "Evidence-reading Agent runtime. It consumes published contracts and owns its rendering implementation.",
+      "public_interfaces": ["agent/commentator/tools/__init__.py", "agent/commentator/runtime/http_server.py"]
+    },
+    "aws": {
+      "label": "AWS Delivery",
+      "role": "infrastructure",
+      "description": "Deployment adapters and CDK stacks. Runtime copies are generated from reviewed application sources.",
+      "public_interfaces": ["aws/cdk/app.py", "aws/pipeline-worker/worker.py"]
+    },
+    "basketjev": {
+      "label": "BasketJEV",
+      "role": "deep-module",
+      "description": "Decision-model subsystem with a compact runtime adapter over training, evaluation, and relation internals.",
+      "public_interfaces": ["basketjev/model/__init__.py", "basketjev/runtime/worldstate_adapter.py"]
+    },
+    "claims": {
+      "label": "Claim Gate",
+      "role": "domain",
+      "description": "Evidence-bound claim lifecycle, withdrawal, and no-fabrication decisions.",
+      "public_interfaces": ["claims/claim_graph.py"]
+    },
+    "counterfactual": {
+      "label": "Counterfactual",
+      "role": "domain",
+      "description": "Window-race and counterfactual decision logic over explicit inputs.",
+      "public_interfaces": ["counterfactual/window_race.py"]
+    },
+    "cv": {
+      "label": "CV Perception",
+      "role": "input",
+      "description": "Video perception and observation producers. It must not consume higher-level WorldState decisions.",
+      "public_interfaces": ["cv/rtchain/contracts.py", "cv/rtchain/pipeline.py"]
+    },
+    "knowledge_base": {
+      "label": "Knowledge Base",
+      "role": "input",
+      "description": "Offline corpus acquisition, indexing, and retrieval support.",
+      "public_interfaces": ["knowledge_base/scripts/query_demo.py", "knowledge_base/scripts/common.py"]
+    },
+    "narration": {
+      "label": "Narration Compiler",
+      "role": "application",
+      "description": "Deterministic claim-to-commentary plan compiler and narration policy.",
+      "public_interfaces": ["narration/commentary_plan.py"]
+    },
+    "publish": {
+      "label": "RunBundle Publisher",
+      "role": "output",
+      "description": "Claim-gated immutable bundle assembly and conditional current-pointer publication.",
+      "public_interfaces": ["publish/assemble.py", "publish/pointer.py"]
+    },
+    "schemas": {
+      "label": "Contracts",
+      "role": "contract",
+      "description": "Leaf-level schemas and deterministic contract validation.",
+      "public_interfaces": ["schemas/validate.py"]
+    },
+    "skills": {
+      "label": "Agent Skills",
+      "role": "orchestration",
+      "description": "Offline annotation and operational adapters; allowed to consume knowledge-base helpers.",
+      "public_interfaces": ["skills/pre-annotate/pre_annotate.py"]
+    },
+    "tools": {
+      "label": "Repository Tools",
+      "role": "orchestration",
+      "description": "Top-level composition and operator entrypoints. Tools may call modules; modules must not call tools.",
+      "public_interfaces": ["tools/make_demo.py", "tools/quality/qa_runner.py"]
+    },
+    "world_model": {
+      "label": "WorldState Core",
+      "role": "deep-module",
+      "description": "Unique state-building boundary. Consumers read its public entrypoint instead of raw tracks or events.",
+      "public_interfaces": ["world_model/pipeline_entry.py", "world_model/schema.py"]
+    }
+  },
+  "rules": {
+    "agent": {
+      "allow": ["agent", "external"],
+      "forbid": ["aws", "cv", "world_model", "publish"]
+    },
+    "basketjev": {
+      "allow": ["basketjev", "schemas", "external"],
+      "forbid": ["agent", "aws", "claims", "counterfactual", "cv", "knowledge_base", "narration", "publish", "skills", "tools", "world_model"]
+    },
+    "aws": {
+      "allow": ["aws", "schemas", "external"],
+      "forbid": ["agent", "cv", "world_model", "claims", "narration", "publish"]
+    },
+    "claims": {
+      "allow": ["claims", "schemas", "external"],
+      "forbid": ["agent", "aws", "cv", "world_model", "narration", "publish"]
+    },
+    "counterfactual": {
+      "allow": ["counterfactual", "schemas", "external"],
+      "forbid": ["agent", "aws", "basketjev", "claims", "cv", "knowledge_base", "narration", "publish", "skills", "tools", "world_model"]
+    },
+    "cv": {
+      "allow": ["cv", "schemas", "external"],
+      "forbid": ["agent", "aws", "world_model", "claims", "narration", "publish"]
+    },
+    "knowledge_base": {
+      "allow": ["knowledge_base", "schemas", "external"],
+      "forbid": ["agent", "aws", "basketjev", "claims", "counterfactual", "cv", "narration", "publish", "skills", "tools", "world_model"]
+    },
+    "narration": {
+      "allow": ["narration", "agent", "claims", "schemas", "external"],
+      "forbid": ["aws", "cv", "world_model", "publish"]
+    },
+    "publish": {
+      "allow": ["publish", "claims", "schemas", "external"],
+      "forbid": ["agent", "aws", "cv", "world_model", "narration"]
+    },
+    "schemas": {
+      "allow": ["schemas", "external"],
+      "forbid": ["agent", "aws", "claims", "cv", "narration", "publish", "tools", "world_model"]
+    },
+    "skills": {
+      "allow": ["knowledge_base", "schemas", "skills", "external"],
+      "forbid": ["agent", "aws", "basketjev", "claims", "counterfactual", "cv", "narration", "publish", "tools", "world_model"]
+    },
+    "tools": {
+      "allow": ["agent", "aws", "basketjev", "claims", "counterfactual", "cv", "knowledge_base", "narration", "publish", "schemas", "skills", "tools", "world_model", "external"],
+      "forbid": []
+    },
+    "world_model": {
+      "allow": ["world_model", "schemas", "external"],
+      "forbid": ["agent", "aws", "cv", "claims", "narration", "publish", "tools"]
+    }
+  },
+  "cycle_scope": "source_roots"
+}

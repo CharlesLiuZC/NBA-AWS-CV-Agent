@@ -7,6 +7,9 @@ import json
 import sys
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from commentator.hero import (render_hero_lines, gate_numbers, measure_and_fit,
                               apply_withdrawals)
@@ -128,7 +131,11 @@ def main():
     from commentator.hero.duration import pick_by_budget
     import json as _json
     from pathlib import Path as _Path
-    dt = _Path("eval/results/hero_variant_durations.json")
+    # Resolve the evidence relative to the agent package.  The quality runner
+    # invokes this standalone check from the repository root, while the
+    # historical manual command runs it from ``agent/``; a cwd-relative path
+    # therefore makes a present, valid table appear to be missing.
+    dt = _Path(__file__).resolve().parent.parent / "eval" / "results" / "hero_variant_durations.json"
     check("22 变体时长表落盘", dt.exists())
     if dt.exists():
         tbl = _json.loads(dt.read_text(encoding="utf-8"))

@@ -33,7 +33,7 @@ EVENT_GOLD = (30, 215, 255)   # BGR 金
 TAIL_SEC = 2.5                # 轨迹尾迹时长
 TAIL_MAXPTS = 32
 
-_FONT_CACHE: dict[int, "ImageFont.FreeTypeFont"] = {}
+_FONT_CACHE: dict[int, object] = {}
 
 
 def pil_font(size: int):

@@ -1,0 +1,42 @@
+{
+  "schema_version": "mutation-targets/v1",
+  "scope": "Critical evidence contracts only: as-of event mounting and WindowRace verdict classification.",
+  "limitations": [
+    "The generated set is intentionally limited to two pure contract seams and their existing no-network pytest contracts.",
+    "Generated golden episode tests are not included because those artifacts are absent from a clean checkout.",
+    "The runner retains every overlay and log; it does not clean temporary files automatically.",
+    "This is a scoped mutation campaign, not a whole-repository mutation score."
+  ],
+  "targets": [
+    {
+      "id": "state_builder_asof",
+      "path": "world_model/state_builder.py",
+      "description": "Strict past-only, configurable event attachment predicate used by the unique FrameState writer.",
+      "tests": [
+        "tests/test_state_builder_asof.py::test_future_event_not_mounted",
+        "tests/test_state_builder_asof.py::test_event_at_exact_now_mounted",
+        "tests/test_state_builder_asof.py::test_event_beyond_2s_window_not_mounted",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_asof_window_includes_event_at_exact_two_second_boundary"
+      ],
+      "functions": ["_event_is_asof"],
+      "operators": ["comparison_boundary"]
+    },
+    {
+      "id": "window_race_verdict",
+      "path": "counterfactual/window_race.py",
+      "description": "WindowRace necessary-margin classification and all/any stability guards.",
+      "tests": [
+        "tests/test_window_race.py::test_verdict_enum_and_contract_fields",
+        "tests/test_window_race.py::test_robust_open_requires_all_margins_beyond_guard",
+        "tests/test_window_race.py::test_robust_closed_when_necessary_margin_reversed_everywhere",
+        "tests/test_window_race.py::test_withdrawal_on_assumption_perturbation",
+        "tests/test_window_race.py::test_overlap_yields_indeterminate_no_best_route",
+        "tests/test_window_race.py::test_verdict_reducer_handles_empty_and_missing_evidence_boundaries",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_guard_band_equality_is_indeterminate_on_both_sides",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_verdict_requires_all_open_but_only_one_closed_margin"
+      ],
+      "functions": ["_classify_verdict"],
+      "operators": ["comparison_boundary", "comparison_negation", "boolean_connector", "quantifier"]
+    }
+  ]
+}

@@ -12,7 +12,9 @@ published/runs/{run_id}/finalize_status.json 记录原因。指针环节任何�
 不翻转 job 成功态，但状态记录必须落 S3。
 """
 import json
+import math
 import os
+from decimal import Decimal
 from datetime import datetime, timezone
 
 import boto3
@@ -31,6 +33,24 @@ POINTER_KEY = "published/current.json"
 POINTER_SCHEMA = "published_pointer/v1"
 POINTER_CACHE_CONTROL = "no-cache"
 FINALIZE_STATUS_SCHEMA = "finalize_status/v1"
+
+
+def _ddb_safe(value):
+    """Convert JSON values to DynamoDB-safe values without losing provenance.
+
+    boto3 rejects binary floating-point values.  Keeping the event payload in
+    DynamoDB is useful for status inspection, so convert finite floats through
+    their decimal string representation and reject NaN/Infinity explicitly.
+    """
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError("events contain a non-finite number")
+        return Decimal(str(value))
+    if isinstance(value, list):
+        return [_ddb_safe(item) for item in value]
+    if isinstance(value, dict):
+        return {str(key): _ddb_safe(item) for key, item in value.items()}
+    return value
 
 
 def _bucket() -> str:
@@ -109,8 +129,17 @@ def _resolve_release(bucket, run_id, revision, release_prefix=None):
     revision 未指定时列出该 run 已发布 revision 取字典序最大者；
     release_prefix 显式指定时直接使用（对齐 pointer.py 的 --release-prefix 读法）。
     """
+    expected_root = f"{RUNS_ROOT.rstrip('/')}/{run_id}"
     if release_prefix:
-        prefixes = [release_prefix.rstrip("/")]
+        candidate = str(release_prefix).strip("/")
+        expected = f"{expected_root}/{revision}" if revision else None
+        # A caller may select a revision only within the requested run.  This
+        # prevents a stale/cross-run release prefix from becoming current.
+        if expected and candidate != expected:
+            return None, (f"release_prefix must equal {expected!r}; got {candidate!r}")
+        if not candidate.startswith(expected_root + "/"):
+            return None, (f"release_prefix escapes requested run {run_id!r}: {candidate!r}")
+        prefixes = [candidate]
     elif revision:
         prefixes = [f"{RUNS_ROOT.rstrip('/')}/{run_id}/{revision}"]
     else:
@@ -148,10 +177,26 @@ def _maybe_switch_pointer(bucket, run_id, revision, release_prefix=None):
         return {"pointer_switched": False, "claim_gate_state": gate_state,
                 "release_key": release_key,
                 "reason": f"claim_gate.state={gate_state!r} != PASS：按发布纪律不切指针"}
+    release_run_id = release.get("run_id")
+    release_revision = release.get("revision")
+    release_prefix_value = release.get("artifact_prefix")
+    if release_run_id is not None and str(release_run_id) != str(run_id):
+        return {"pointer_switched": False, "claim_gate_state": gate_state,
+                "release_key": release_key,
+                "reason": "release.json run_id does not match requested run_id"}
+    if revision is not None and release_revision is not None \
+            and str(release_revision) != str(revision):
+        return {"pointer_switched": False, "claim_gate_state": gate_state,
+                "release_key": release_key,
+                "reason": "release.json revision does not match requested revision"}
+    if release_prefix_value is not None and str(release_prefix_value).rstrip("/") != prefix:
+        return {"pointer_switched": False, "claim_gate_state": gate_state,
+                "release_key": release_key,
+                "reason": "release.json artifact_prefix does not match release key"}
     fields = {
-        "run_id": release.get("run_id") or run_id,
-        "revision": release.get("revision") or revision,
-        "artifact_prefix": release.get("artifact_prefix") or prefix,
+        "run_id": run_id,
+        "revision": revision or release_revision,
+        "artifact_prefix": prefix,
         "manifest_sha256": release.get("manifest_sha256"),
     }
     if not all(fields.values()):
@@ -199,6 +244,7 @@ def _switch_pointer_guarded(bucket, ctx, job_id, run_id, revision, release_prefi
 def handler(event, ctx):
     job_id = event["job_id"]
     run_id = event.get("run_id") or job_id
+    revision = event.get("revision") or "r0001"
     bucket = _bucket()
     try:
         s3.copy_object(
@@ -209,6 +255,7 @@ def handler(event, ctx):
         manifest = {
             "schema": "run_manifest/v1",
             "run_id": run_id,
+            "revision": revision,
             "job_id": job_id,
             "input_key": event.get("input_key"),
             "input_sha256": event.get("input_sha256"),
@@ -239,7 +286,7 @@ def handler(event, ctx):
                 ":m": f"/published/runs/{run_id}/manifest.json",
                 ":ms": __import__("hashlib").sha256(manifest_raw).hexdigest(),
                 ":run": run_id,
-                ":ev": events if isinstance(events, list) else events.get("events", []),
+                ":ev": _ddb_safe(events if isinstance(events, list) else events.get("events", [])),
             },
         )
         log_event("finalize", ctx=ctx, event="done", job_id=job_id, run_id=run_id,
@@ -248,7 +295,7 @@ def handler(event, ctx):
         # 但 published/runs/{run_id}/finalize_status.json 状态记录必须落 S3。
         pointer_status = _switch_pointer_guarded(
             bucket, ctx, job_id, run_id,
-            revision=event.get("revision"), release_prefix=event.get("release_prefix"),
+            revision=revision, release_prefix=event.get("release_prefix"),
         )
         return {"job_id": job_id, "run_id": run_id, "status": "DONE",
                 "pointer_switched": bool(pointer_status.get("pointer_switched"))}

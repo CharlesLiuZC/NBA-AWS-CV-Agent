@@ -153,7 +153,15 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const api = (p, opt) => fetch('/api' + p, opt).then(r => r.json());
+const api = async (p, opt) => {
+  const r = await fetch('/api' + p, opt);
+  const text = await r.text();
+  let value;
+  try { value = text ? JSON.parse(text) : {}; }
+  catch (_) { throw new Error('API 返回非 JSON(HTTP '+r.status+')'); }
+  if(!r.ok) throw new Error('API HTTP '+r.status);
+  return value;
+};
 let jobId = localStorage.getItem('jobId') || '';
 
 // ---- RunBundle 发布状态: 唯一权威 = published/current.json;任何一步失败即 NOT_AVAILABLE,不回放旧版 ----
@@ -181,8 +189,33 @@ async function loadRunBundle(){
     const [rel, claimsDoc, wrDoc] = await Promise.all([
       fetchJson(pre+'release.json'), fetchJson(pre+'claims.json'), fetchJson(pre+'window_race.json')
     ]);
-    if(ptr.manifest_sha256 && rel.manifest_sha256 && ptr.manifest_sha256 !== rel.manifest_sha256)
-      throw new Error('manifest_sha256 与指针不一致（发布完整性校验失败）');
+    const objects = rel.objects;
+    const expectedNames = ['manifest.json','claims.json','window_race.json','visual_spec.json','commentary_plan.json'];
+    if(rel.schema !== 'runbundle_release/v1' || rel.immutable !== true) throw new Error('release schema/immutable 校验失败');
+    if(rel.run_id !== ptr.run_id || rel.revision !== ptr.revision || rel.artifact_prefix !== ptr.artifact_prefix)
+      throw new Error('release identity 与发布指针不一致');
+    if(!Array.isArray(objects) || objects.length !== expectedNames.length)
+      throw new Error('release objects 数量或结构无效');
+    const seen = new Set();
+    for(const obj of objects){
+      if(!obj || seen.has(obj.name) || !expectedNames.includes(obj.name) ||
+         obj.key !== pre.slice(0,-1)+'/'+obj.name || !/^[0-9a-f]{64}$/.test(obj.sha256) ||
+         !Number.isInteger(obj.bytes) || obj.bytes < 0) throw new Error('release object 元数据无效');
+      seen.add(obj.name);
+      const raw = await fetch(pre+obj.name, {cache:'no-store'}).then(async rr=>{
+        if(!rr.ok) throw new Error('artifact HTTP '+rr.status);
+        return new Uint8Array(await rr.arrayBuffer());
+      });
+      if(raw.byteLength !== obj.bytes) throw new Error(obj.name+' bytes 校验失败');
+      const digest = await crypto.subtle.digest('SHA-256', raw);
+      const hex = Array.from(new Uint8Array(digest), b=>b.toString(16).padStart(2,'0')).join('');
+      if(hex !== obj.sha256) throw new Error(obj.name+' sha256 校验失败');
+    }
+    if(!expectedNames.every(name=>seen.has(name))) throw new Error('release object 缺失');
+    const manifestRaw = await fetch(pre+'manifest.json', {cache:'no-store'}).then(r=>r.arrayBuffer());
+    const manifestDigest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', manifestRaw)), b=>b.toString(16).padStart(2,'0')).join('');
+    if(ptr.manifest_sha256 !== manifestDigest || rel.manifest_sha256 !== manifestDigest)
+      throw new Error('manifest_sha256 与指针/manifest 不一致（发布完整性校验失败）');
     const g = rel.claim_gate || {};
     // fail-close: ClaimGate 未 PASS 时证据链未收口,window_race 包络与 claim 一律不渲染(claims/window_race 缺失由上方 Promise.all 抛错走 NOT_AVAILABLE)
     if(g.state !== 'PASS'){
@@ -190,7 +223,16 @@ async function loadRunBundle(){
       throw new Error('ClaimGate 未通过(state='+(g.state||'UNKNOWN')+(failedChk?('，未过项：'+failedChk):'')+
         ')——证据链未收口，按数据纪律不展示 window_race 包络与 claim');
     }
-    rbPointer = {run_id:ptr.run_id, revision:ptr.revision, manifest_sha256:ptr.manifest_sha256||null};
+    if((g.checks||[]).some(c=>c.pass !== true)) throw new Error('ClaimGate checks 未全部通过');
+    const visibleIds = new Set((claimsDoc.claims||[])
+      .filter(c=>c.status==='active' && c.display_policy !== 'hide' && c.source_envelope_id)
+      .map(c=>c.source_envelope_id));
+    const visibleEnvelopes = (wrDoc.envelopes||[]).filter(e=>visibleIds.has(e.envelope_id));
+    const firstContext = visibleEnvelopes.find(e=>e.as_of) || {};
+    rbPointer = {run_id:ptr.run_id, revision:ptr.revision, manifest_sha256:ptr.manifest_sha256||null,
+      timestamp:firstContext.as_of?.source_t_s ?? null,
+      source_frame_index:firstContext.as_of?.source_frame_index ?? null,
+      seg_id:firstContext.as_of?.seg_id ?? null};
     const chk = (g.checks||[]);
     const chkPass = chk.filter(c=>c.pass).length;
     $('rbRunId').textContent = ptr.run_id;
@@ -205,7 +247,7 @@ async function loadRunBundle(){
         bd(({show:'显示',show_with_limit:'限显',hide:'禁止显示'}[k]||k)+' '+v)).join('') +
       bd('校验 '+chkPass+'/'+chk.length) +
       bd('发布 '+ptr.revision);
-    const rows = (wrDoc.envelopes||[]).map(e=>{
+    const rows = visibleEnvelopes.map(e=>{
       const o = e.outputs||{};
       const fmt = v => Array.isArray(v) ? '['+(v[0]??'—')+' , '+(v[1]??'—')+']' : '—';
       return '<tr><td class="mono">'+e.envelope_id+'</td><td>'+e.action+'</td>'+
@@ -217,7 +259,7 @@ async function loadRunBundle(){
     const forbidden = (claimsDoc.claims||[]).filter(c=>c.display_policy==='hide');
     $('rbForbidden').innerHTML = '<b style="font-size:12px;color:var(--sub)">禁止显示的 claim（'+forbidden.length+
       ' 条，证据不足主动不展示）：</b><div style="font-size:11.5px;color:var(--sub);margin-top:4px">' +
-      forbidden.map(c=>'· '+c.claim_id+' — '+((c.allowed_phrases&&c.allowed_phrases[0])||'证据不足')).join('<br>') + '</div>';
+      forbidden.map(c=>'· '+c.claim_id+' — 证据不足，已主动隐藏').join('<br>') + '</div>';
     $('rbState').innerHTML = '<b style="color:var(--ok)">已发布</b> · 本页面全部数据来自该 RunBundle（hash 路径只读）。';
     $('rbBody').style.display = '';
   }catch(err){ rbFail(String(err.message||err)); }
@@ -236,13 +278,18 @@ function renderJob(j){
   }
   const tl = $('timeline');
   const evs = (j.events||[]);
+  tl.textContent = '';
   if(evs.length){
-    tl.innerHTML = '';
     evs.forEach(ev=>{
       const d = document.createElement('div'); d.className='ev';
-      const t = (ev.t??0).toFixed(1);
-      d.innerHTML = `<span class="t">${t}s</span><span class="k">${ev.kind||'event'}</span><span>${ev.label||ev.desc||''}</span>`;
-      d.onclick = ()=> $('player').currentTime = parseFloat(t);
+      const rawT = Array.isArray(ev.t) ? ev.t[0] : ev.t;
+      const numericT = Number(rawT ?? 0);
+      const t = Number.isFinite(numericT) ? numericT.toFixed(1) : '—';
+      const ts = document.createElement('span'); ts.className='t'; ts.textContent=t+'s';
+      const kind = document.createElement('span'); kind.className='k'; kind.textContent=ev.kind||'event';
+      const label = document.createElement('span'); label.textContent=ev.label||ev.desc||'';
+      d.append(ts, kind, label);
+      d.onclick = ()=> { if(Number.isFinite(numericT)) $('player').currentTime = numericT; };
       tl.appendChild(d);
     });
   }
@@ -254,11 +301,14 @@ $('btnUpload').onclick = ()=>$('file').click();
 $('file').onchange = async e=>{
   const f = e.target.files[0]; if(!f) return;
   setLine('<span class="spin"></span>申请预签名上传…');
-  const up = await api('/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
-  await fetch(up.upload_url,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:f});
-  jobId = up.job_id; localStorage.setItem('jobId', jobId);
-  setLine(`已上传 <b>${up.input_key}</b>（${(f.size/1048576).toFixed(1)}MB）。上传事件会自动入队；如需可点「确认/重试分析」。`);
-  window._inputKey = up.input_key;
+  try{
+    const up = await api('/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+    const uploaded = await fetch(up.upload_url,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:f});
+    if(!uploaded.ok) throw new Error('上传 HTTP '+uploaded.status);
+    jobId = up.job_id; localStorage.setItem('jobId', jobId);
+    setLine(`已上传 <b>${up.input_key}</b>（${(f.size/1048576).toFixed(1)}MB）。上传事件会自动入队；如需可点「确认/重试分析」。`);
+    window._inputKey = up.input_key;
+  }catch(err){ jobId=''; localStorage.removeItem('jobId'); setLine('上传失败：'+String(err.message||err)); }
 };
 
 $('btnJob').onclick = async ()=>{
@@ -303,13 +353,16 @@ async function sendChat(){
   const u = document.createElement('div'); u.className='m u'; u.textContent=q; msgs.appendChild(u);
   const a = document.createElement('div'); a.className='m a'; a.innerHTML='<span class="spin"></span>思考中…'; msgs.appendChild(a);
   msgs.scrollTop = msgs.scrollHeight;
+  if(!rbPointer){ a.textContent='请先加载已发布证据'; return; }
   try{
     // run_id/revision/manifest_sha256 取页面当前加载的 RunBundle 指针;未加载到则显式 null,服务端据此校验或不猜
     const r = await api('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({prompt:q, session_id:chatSessionId(),
         run_id:(rbPointer&&rbPointer.run_id)??null,
         revision:(rbPointer&&rbPointer.revision)??null,
-        manifest_sha256:(rbPointer&&rbPointer.manifest_sha256)??null})});
+        manifest_sha256:(rbPointer&&rbPointer.manifest_sha256)??null,
+        timestamp:rbPointer.timestamp, source_frame_index:rbPointer.source_frame_index,
+        seg_id:rbPointer.seg_id})});
     a.textContent = r.text || r.error || '(空响应)';
   }catch(err){ a.textContent = 'Agent 暂不可达：' + err; }
   const src = document.createElement('span'); src.className='src';

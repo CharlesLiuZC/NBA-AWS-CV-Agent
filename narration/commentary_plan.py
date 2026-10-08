@@ -244,94 +244,108 @@ def _discourse(claim: dict) -> str:
 
 # ── 主构建(纯函数) ─────────────────────────────────────────────────────────
 
-def build_plan(claims_path=DEFAULT_CLAIMS, visual_spec_path=DEFAULT_SPEC) -> dict:
-    claims_path, visual_spec_path = Path(claims_path), Path(visual_spec_path)
-    graph = _load_json(claims_path)
-    spec = _load_json(visual_spec_path)
-
-    claims_by_id = {c["claim_id"]: c for c in graph.get("claims") or []}
-    occs = spec.get("occurrences") or []
-    occ_by_pres = {o.get("presentation"): o for o in occs}
+def _plan_context(graph, spec):
+    claims_by_id = {claim["claim_id"]: claim for claim in graph.get("claims") or []}
+    occurrences = spec.get("occurrences") or []
+    occ_by_pres = {occ.get("presentation"): occ for occ in occurrences}
     primary_id = (spec.get("primary_claim") or {}).get("claim_id")
     scope_ids = set(((spec.get("end_card") or {}).get("claim_trace") or {}).get("scope_claim_ids") or [])
-
     possessor_id = _find_by_tpl(graph, _TPL_POSSENSOR, scope_ids)
     defense_id = _find_by_tpl(graph, _TPL_DEFENSE, scope_ids)
     scenario_id = primary_id if primary_id in claims_by_id else None
     t6 = _t6_static_texts((claims_by_id.get(scenario_id) or {}).get("verdict"))
+    return claims_by_id, occ_by_pres, scope_ids, possessor_id, defense_id, scenario_id, t6
 
-    # 每句位的 claim 候选链(先主后备,全部须过 ① 门控+⑤ occurrence 对齐)
-    def _duty_claim_candidates(pres, duty):
-        occ = occ_by_pres.get(pres) or {}
-        in_occ = _occ_claim_ids(occ)
-        if duty == "verdict":
-            chain = [scenario_id]
-        elif duty == "stability_evidence":
-            # 与 freeze 段 caption 同源(visual_spec occ2 字幕即 scenario allowed_phrases)
-            chain = _caption_claim_ids(occ) or [scenario_id]
-        elif duty == "restated_evidence":
-            # §9.2 行5: 复述该段画面字幕对应的 claim(rewind 段字幕=防守集合观察);
-            # 字幕 claim 被撤回/隐藏时串接回落(先角色后通用),不硬讲
-            caps = _caption_claim_ids(occ)
-            chain = caps + [c for c in (defense_id, possessor_id) if c and c not in caps]
-        else:  # opener/resume: 事实锚=持球观察 claim
-            chain = [possessor_id] + [c for c in in_occ
-                                      if c and c != scenario_id and claims_by_id.get(c, {}).get("kind") == "observed"]
-        return [c for c in chain if c and c in in_occ], occ
 
-    lines = []
-    gated_drop = []
-    seq = 0
+def _duty_claim_candidates(context, pres, duty):
+    claims_by_id, occ_by_pres, scope_ids, possessor_id, defense_id, scenario_id, _ = context
+    occurrence = occ_by_pres.get(pres) or {}
+    in_occ = _occ_claim_ids(occurrence)
+    if duty == "verdict":
+        chain = [scenario_id]
+    elif duty == "stability_evidence":
+        chain = _caption_claim_ids(occurrence) or [scenario_id]
+    elif duty == "restated_evidence":
+        captions = _caption_claim_ids(occurrence)
+        chain = captions + [claim_id for claim_id in (defense_id, possessor_id)
+                            if claim_id and claim_id not in captions]
+    else:
+        chain = [possessor_id] + [claim_id for claim_id in in_occ
+                                  if claim_id and claim_id != scenario_id
+                                  and claims_by_id.get(claim_id, {}).get("kind") == "observed"]
+    return [claim_id for claim_id in chain if claim_id and claim_id in in_occ], occurrence
+
+
+def _build_plan_lines(graph, spec):
+    context = _plan_context(graph, spec)
+    claims_by_id, occ_by_pres, _, _, _, _, t6 = context
+    lines, gated_drop = [], []
+    sequence = 0
     for pres, duty, role, (t0, t1), fixed_disc in DUTIES:
-        occ = occ_by_pres.get(pres)
-        if occ is None:
+        occurrence = occ_by_pres.get(pres)
+        if occurrence is None:
             continue
-        candidates, _ = _duty_claim_candidates(pres, duty)
-        picked = None
-        for cid in candidates:
-            if _speakable(claims_by_id.get(cid)):
-                picked = cid
-                break
+        candidates, _ = _duty_claim_candidates(context, pres, duty)
+        picked = next((claim_id for claim_id in candidates
+                       if _speakable(claims_by_id.get(claim_id))), None)
         if picked is None:
-            gated_drop.append({"occurrence_id": occ.get("occurrence_id"), "duty": duty,
+            gated_drop.append({"occurrence_id": occurrence.get("occurrence_id"), "duty": duty,
                                "reason": "无可解说 claim(门控①或occurrence对齐⑤筛空)"})
             continue
         claim = claims_by_id[picked]
         text, source = _select_text(duty, claim, t6)
-        rng = occ.get("presentation_t_range") or [0.0, 0.0]
-        seq += 1
+        rng = occurrence.get("presentation_t_range") or [0.0, 0.0]
+        sequence += 1
         lines.append({
-            "plan_id": "cpl-%03d" % seq,
-            "occurrence_id": occ.get("occurrence_id"),
+            "plan_id": "cpl-%03d" % sequence,
+            "occurrence_id": occurrence.get("occurrence_id"),
             "presentation": pres,
             "claim_id": picked,
             "text": text,
             "qualification": _qualification(claim),
             "start_s": round(max(t0, float(rng[0])), 2),
             "end_s": round(min(t1, float(rng[1])), 2),
-            "numbers": text_numbers(text),   # 每个都须 ∈ claim 白名单(守门器③验证)
+            "numbers": text_numbers(text),
             "status": claim.get("status"),
             "discourse": fixed_disc or _discourse(claim),
             "verdict": claim.get("verdict") if duty == "verdict" else None,
             "source": source,
-            "layer_refs": _layer_refs(occ, picked),
+            "layer_refs": _layer_refs(occurrence, picked),
             "budget_role": role,
         })
+    lines.sort(key=lambda line: (line["start_s"], line["plan_id"]))
+    return lines, gated_drop, context
 
-    lines.sort(key=lambda l: (l["start_s"], l["plan_id"]))
 
-    hide_ids = [c["claim_id"] for c in graph["claims"] if c.get("display_policy") == "hide"]
-    inactive_ids = [c["claim_id"] for c in graph["claims"] if c.get("status") not in ("active", "degraded")]
-    out_of_scope = sorted(
-        c["claim_id"] for c in graph["claims"]
-        if c["claim_id"] not in scope_ids and _speakable(c))
-
+def _line_summary(lines):
     by_occ, by_disc, by_status, coverage = {}, {}, {}, {}
-    for l in lines:
-        by_occ[l["occurrence_id"]] = by_occ.get(l["occurrence_id"], 0) + 1
-        by_disc[l["discourse"]] = by_disc.get(l["discourse"], 0) + 1
-        by_status[l["status"]] = by_status.get(l["status"], 0) + 1
-        coverage[l["claim_id"]] = coverage.get(l["claim_id"], 0) + 1
+    for line in lines:
+        by_occ[line["occurrence_id"]] = by_occ.get(line["occurrence_id"], 0) + 1
+        by_disc[line["discourse"]] = by_disc.get(line["discourse"], 0) + 1
+        by_status[line["status"]] = by_status.get(line["status"], 0) + 1
+        coverage[line["claim_id"]] = coverage.get(line["claim_id"], 0) + 1
+    return by_occ, by_disc, by_status, coverage
+
+
+def _gated_claim_ids(graph, scope_ids):
+    hide_ids = [claim["claim_id"] for claim in graph["claims"]
+                if claim.get("display_policy") == "hide"]
+    inactive_ids = [claim["claim_id"] for claim in graph["claims"]
+                    if claim.get("status") not in ("active", "degraded")]
+    out_of_scope = sorted(
+        claim["claim_id"] for claim in graph["claims"]
+        if claim["claim_id"] not in scope_ids and _speakable(claim))
+    return hide_ids, inactive_ids, out_of_scope
+
+
+def build_plan(claims_path=DEFAULT_CLAIMS, visual_spec_path=DEFAULT_SPEC) -> dict:
+    claims_path, visual_spec_path = Path(claims_path), Path(visual_spec_path)
+    graph = _load_json(claims_path)
+    spec = _load_json(visual_spec_path)
+    lines, gated_drop, context = _build_plan_lines(graph, spec)
+    _, _, scope_ids, _, _, _, _ = context
+    hide_ids, inactive_ids, out_of_scope = _gated_claim_ids(graph, scope_ids)
+    by_occ, by_disc, by_status, coverage = _line_summary(lines)
 
     claims_sha, spec_sha = _sha256_file(claims_path), _sha256_file(visual_spec_path)
     plan = {
@@ -410,83 +424,118 @@ def _rel(path: Path) -> str:
 
 # ── 校验(ClaimGate 终检,构建时与 validate CLI 共用) ─────────────────────────
 
+def _validate_text_fields(line, forbidden):
+    problems = []
+    pid = line.get("plan_id", "?")
+    for blob_name, blob in (("text", line.get("text") or ""),
+                            ("qualification", line.get("qualification") or "")):
+        for phrase in forbidden:
+            if phrase and phrase in blob:
+                problems.append(f"{pid}: forbidden 命中 {phrase!r} in {blob_name}")
+        if _RE_PROBABILITY.search(blob):
+            problems.append(f"{pid}: {blob_name} 含概率数字: {blob}")
+        if _RE_PSEUDO_PRECISION.search(blob):
+            problems.append(f"{pid}: {blob_name} 伪精确时间: {blob}")
+    return problems
+
+
+def _validate_claim_fields(line, claim):
+    pid, cid = line.get("plan_id", "?"), line.get("claim_id")
+    if claim is None:
+        return [f"{pid}: 引用未知 claim {cid}"], False
+    problems = []
+    if claim.get("display_policy") == "hide":
+        problems.append(f"{pid}: hide claim {cid} 产生了解说句(门控①)")
+    if claim.get("status") == "withdrawn":
+        problems.append(f"{pid}: withdrawn claim {cid} 产生了解说句(门控①)")
+    if claim.get("status") not in ("active", "degraded"):
+        problems.append(f"{pid}: claim {cid} status={claim.get('status')} 不可解说")
+    if line.get("status") != claim.get("status"):
+        problems.append(f"{pid}: status {line.get('status')} != claim status {claim.get('status')}")
+    return problems, True
+
+
+def _validate_numbers(line, claim):
+    problems = []
+    pid, text = line.get("plan_id", "?"), line.get("text") or ""
+    allowed = claim_phrase_numbers(claim)
+    gate = gate_line_v2(text, allowed)
+    if not gate.ok:
+        problems.append(f"{pid}: 数字守门 v2 拦截: {gate.reason}")
+    if text_numbers(text) != list(line.get("numbers") or []):
+        problems.append(f"{pid}: numbers 字段与 text 实际数字不一致")
+    for number in line.get("numbers") or []:
+        if round(float(number), 2) not in allowed:
+            problems.append(f"{pid}: 数字 {number} 不在 claim.allowed_phrases 白名单")
+    return problems
+
+
+def _validate_occurrence(line, claim, occurrences):
+    pid, cid = line.get("plan_id", "?"), line.get("claim_id")
+    occurrence_id = line.get("occurrence_id")
+    occurrence = occurrences.get(occurrence_id)
+    if occurrence is None:
+        return [f"{pid}: occurrence_id {occurrence_id} 不在 visual_spec"], None
+    problems = []
+    rng = occurrence.get("presentation_t_range") or [0.0, 0.0]
+    if not (float(rng[0]) - 1e-9 <= float(line["start_s"])
+            and float(line["end_s"]) <= float(rng[1]) + 1e-9
+            and line["start_s"] < line["end_s"]):
+        problems.append(f"{pid}: 时间窗 [{line['start_s']},{line['end_s']}] 越出 {rng}")
+    occurrence_claims = {item.get("claim_id") for item in occurrence.get("layers") or []}
+    if cid not in occurrence_claims:
+        problems.append(f"{pid}: claim {cid} 不在该 occurrence layers(对齐⑤)")
+    return problems, occurrence_id
+
+
+def _validate_semantics(line, claim):
+    pid, text, qualification = line.get("plan_id", "?"), line.get("text") or "", line.get("qualification")
+    problems = []
+    if claim.get("kind") == "scenario" and claim.get("verdict") == "indeterminate":
+        if QUAL_INDETERMINATE not in text and QUAL_INDETERMINATE not in (qualification or ""):
+            problems.append(f"{pid}: indeterminate 句缺'无法可靠判断'限定(门控⑦)")
+    if claim.get("kind") == "scenario" and not qualification:
+        problems.append(f"{pid}: scenario 句缺必要限定(qualification)")
+    return problems
+
+
+def _validate_line(line, claims_by_id, occurrences, forbidden):
+    problems = _validate_text_fields(line, forbidden)
+    claim = claims_by_id.get(line.get("claim_id"))
+    claim_problems, present = _validate_claim_fields(line, claim)
+    problems.extend(claim_problems)
+    if not present:
+        return problems, None
+    problems.extend(_validate_numbers(line, claim))
+    occurrence_problems, occurrence_id = _validate_occurrence(line, claim, occurrences)
+    problems.extend(occurrence_problems)
+    if occurrence_id is not None:
+        problems.extend(_validate_semantics(line, claim))
+    return problems, occurrence_id
+
+
 def validate_plan(plan: dict, graph: dict, spec: dict) -> list:
     """返回问题清单(空=全过)。①-⑦ 全量复核,不信任构建过程。"""
     problems = []
     claims_by_id = {c["claim_id"]: c for c in graph.get("claims") or []}
-    occs = {o.get("occurrence_id"): o for o in spec.get("occurrences") or []}
-    forb = set(forbidden_union(graph))
+    occurrences = {o.get("occurrence_id"): o for o in spec.get("occurrences") or []}
+    forbidden = set(forbidden_union(graph))
     per_occ = {}
-
-    for l in plan.get("lines") or []:
-        pid = l.get("plan_id", "?")
-        cid = l.get("claim_id")
-        text = l.get("text") or ""
-        qual = l.get("qualification")
-        # ② forbidden 全字段扫描 + ⑥ 概率/伪精确
-        for blob_name, blob in (("text", text), ("qualification", qual or "")):
-            for f in forb:
-                if f and f in blob:
-                    problems.append(f"{pid}: forbidden 命中 {f!r} in {blob_name}")
-            if _RE_PROBABILITY.search(blob):
-                problems.append(f"{pid}: {blob_name} 含概率数字: {blob}")
-            if _RE_PSEUDO_PRECISION.search(blob):
-                problems.append(f"{pid}: {blob_name} 伪精确时间: {blob}")
-        # ①② claim 存在/active|degraded/非 hide
-        claim = claims_by_id.get(cid)
-        if claim is None:
-            problems.append(f"{pid}: 引用未知 claim {cid}")
-            continue
-        if claim.get("display_policy") == "hide":
-            problems.append(f"{pid}: hide claim {cid} 产生了解说句(门控①)")
-        if claim.get("status") == "withdrawn":
-            problems.append(f"{pid}: withdrawn claim {cid} 产生了解说句(门控①)")
-        if claim.get("status") not in ("active", "degraded"):
-            problems.append(f"{pid}: claim {cid} status={claim.get('status')} 不可解说")
-        if l.get("status") != claim.get("status"):
-            problems.append(f"{pid}: status {l.get('status')} != claim status {claim.get('status')}")
-        # ③ 数字守门 v2 终检 + numbers[] 字段一致性
-        allowed = claim_phrase_numbers(claim)
-        g = gate_line_v2(text, allowed)
-        if not g.ok:
-            problems.append(f"{pid}: 数字守门 v2 拦截: {g.reason}")
-        if text_numbers(text) != list(l.get("numbers") or []):
-            problems.append(f"{pid}: numbers 字段与 text 实际数字不一致")
-        for n in l.get("numbers") or []:
-            if round(float(n), 2) not in allowed:
-                problems.append(f"{pid}: 数字 {n} 不在 claim.allowed_phrases 白名单")
-        # ⑤ occurrence 对齐
-        occ = occs.get(l.get("occurrence_id"))
-        if occ is None:
-            problems.append(f"{pid}: occurrence_id {l.get('occurrence_id')} 不在 visual_spec")
-            continue
-        rng = occ.get("presentation_t_range") or [0.0, 0.0]
-        if not (float(rng[0]) - 1e-9 <= float(l["start_s"]) and
-                float(l["end_s"]) <= float(rng[1]) + 1e-9 and l["start_s"] < l["end_s"]):
-            problems.append(f"{pid}: 时间窗 [{l['start_s']},{l['end_s']}] 越出 {rng}")
-        occ_claims = {x.get("claim_id") for x in occ.get("layers") or []}
-        if cid not in occ_claims:
-            problems.append(f"{pid}: claim {cid} 不在该 occurrence layers(对齐⑤)")
-        per_occ[l["occurrence_id"]] = per_occ.get(l["occurrence_id"], 0) + 1
-        # ⑦ indeterminate 措辞
-        if claim.get("kind") == "scenario" and claim.get("verdict") == "indeterminate":
-            if QUAL_INDETERMINATE not in text and (qual or "").find(QUAL_INDETERMINATE) < 0:
-                problems.append(f"{pid}: indeterminate 句缺'无法可靠判断'限定(门控⑦)")
-        if claim.get("kind") == "scenario" and not qual:
-            problems.append(f"{pid}: scenario 句缺必要限定(qualification)")
-    # ④ 同段正文 ≤2
-    for oid, n in sorted(per_occ.items()):
-        if n > MAX_BODY_LINES_PER_OCC:
-            problems.append(f"{oid}: 正文 {n} 行 > {MAX_BODY_LINES_PER_OCC}(门控④)")
-    # end card 静默 + 呈现轴
+    for line in plan.get("lines") or []:
+        line_problems, occurrence_id = _validate_line(line, claims_by_id, occurrences, forbidden)
+        problems.extend(line_problems)
+        if occurrence_id is not None:
+            per_occ[occurrence_id] = per_occ.get(occurrence_id, 0) + 1
+    for occurrence_id, count in sorted(per_occ.items()):
+        if count > MAX_BODY_LINES_PER_OCC:
+            problems.append(f"{occurrence_id}: 正文 {count} 行 > {MAX_BODY_LINES_PER_OCC}(门控④)")
     end_rng = ((plan.get("timeline") or {}).get("end_card") or {}).get("presentation_t_range") or [22.0, 23.0]
-    for l in plan.get("lines") or []:
-        if float(l["end_s"]) > float(end_rng[0]) + 1e-9:
-            problems.append(f"{l.get('plan_id')}: 越入 end card 静默区")
+    for line in plan.get("lines") or []:
+        if float(line["end_s"]) > float(end_rng[0]) + 1e-9:
+            problems.append(f"{line.get('plan_id')}: 越入 end card 静默区")
     if plan.get("summary", {}).get("calibrated_probability") is not None:
         problems.append("calibrated_probability 必须恒 null")
-    # plan_id 全局唯一
-    ids = [l.get("plan_id") for l in plan.get("lines") or []]
+    ids = [line.get("plan_id") for line in plan.get("lines") or []]
     if len(ids) != len(set(ids)):
         problems.append("plan_id 存在冲突")
     return problems

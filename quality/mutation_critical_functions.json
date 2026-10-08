@@ -1,0 +1,69 @@
+{
+  "schema_version": "mutation-targets/v1",
+  "scope": "Expanded partial slice: all supported AST operators in the two critical contract functions.",
+  "limitations": [
+    "This remains a partial mutation campaign: only state_builder.build and window_race.compute_envelope are selected.",
+    "Generated golden episode artifacts and external AWS paths are intentionally excluded.",
+    "The line ranges are function bodies, recorded explicitly so the report cannot be mistaken for a whole-repository score."
+  ],
+  "targets": [
+    {
+      "id": "state_builder_build_full",
+      "path": "world_model/state_builder.py",
+      "description": "All supported comparisons and boolean operators in the unique FrameState writer build function.",
+      "tests": [
+        "tests/test_state_builder_asof.py::test_future_event_not_mounted",
+        "tests/test_state_builder_asof.py::test_event_at_exact_now_mounted",
+        "tests/test_state_builder_asof.py::test_event_beyond_2s_window_not_mounted",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_asof_window_includes_event_at_exact_two_second_boundary",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_explicit_paths_require_all_inputs",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_frame_window_includes_both_endpoints",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_track_zero_and_six_keypoints_are_supported",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_absent_velocity_has_no_units_and_event_zone_is_preserved",
+        "tests/test_schema_v2.py::test_v2_state_ref_present_and_precision",
+        "tests/test_schema_v2.py::test_v2_state_ref_missing_source_honest_null",
+        "tests/test_schema_v2.py::test_v2_possession_state_enum_and_unknown_not_flattened",
+        "tests/test_schema_v2.py::test_possession_state_schema_rejects_invalid",
+        "tests/test_schema_v2.py::test_v2_velocity_unit_px_s",
+        "tests/test_schema_v2.py::test_v1_output_has_no_v2_keys_and_reads_back",
+        "tests/test_schema_v2.py::test_legacy_v1_jsonl_parses_with_new_schema",
+        "tests/test_schema_v2.py::test_state_ref_model_contract",
+        "tests/test_state_builder_shoulder.py::test_k5_zeroed_no_crash",
+        "tests/test_state_builder_shoulder.py::test_k6_zeroed_no_fabricated_mid",
+        "tests/test_state_builder_shoulder.py::test_both_valid_mid",
+        "tests/test_t2_nobypass.py::test_make_demo_imports_worldmodel_entry",
+        "tests/test_t2_nobypass.py::test_future_events_never_enter_frame",
+        "tests/test_t2_nobypass.py::test_pipeline_entry_equivalent_to_direct_build",
+        "tests/test_t2_nobypass.py::test_build_run_dir_mode_still_works"
+      ],
+      "functions": ["build"],
+      "operators": ["comparison_boundary", "comparison_negation", "boolean_connector", "unary_not", "quantifier"]
+    },
+    {
+      "id": "window_race_compute_full",
+      "path": "counterfactual/window_race.py",
+      "description": "All supported comparisons, connectors, negations and quantifiers in WindowRace compute_envelope.",
+      "tests": [
+        "tests/test_window_race.py::test_deterministic_replay_hash",
+        "tests/test_window_race.py::test_verdict_enum_and_contract_fields",
+        "tests/test_window_race.py::test_insufficient_when_possessor_missing",
+        "tests/test_window_race.py::test_insufficient_when_conf_below_threshold",
+        "tests/test_window_race.py::test_future_isolation_post_t0_irrelevant",
+        "tests/test_window_race.py::test_robust_open_requires_all_margins_beyond_guard",
+        "tests/test_window_race.py::test_robust_closed_when_necessary_margin_reversed_everywhere",
+        "tests/test_window_race.py::test_unsupported_action_abstains",
+        "tests/test_window_race.py::test_withdrawal_on_corridor_evidence_removal",
+        "tests/test_window_race.py::test_withdrawal_on_assumption_perturbation",
+        "tests/test_window_race.py::test_overlap_yields_indeterminate_no_best_route",
+        "tests/test_window_race.py::test_joint_scenarios_bind_parameters",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_guard_band_equality_is_indeterminate_on_both_sides",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_verdict_requires_all_open_but_only_one_closed_margin",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_assumption_spec_rejects_one_missing_dimension",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_zero_sync_margin_remains_feasible",
+        "tests/quality/test_behavior_mutation_boundaries.py::test_missing_shot_clock_reason_is_explicit"
+      ],
+      "functions": ["compute_envelope"],
+      "operators": ["comparison_boundary", "comparison_negation", "boolean_connector", "unary_not", "quantifier"]
+    }
+  ]
+}

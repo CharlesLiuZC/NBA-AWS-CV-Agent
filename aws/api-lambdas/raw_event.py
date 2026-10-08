@@ -86,6 +86,7 @@ def _handle_one(event, ctx):
         ":created": int(time.time()),
         ":expires": run["expires_at"],
         ":run": run["run_id"],
+        ":revision": run["revision"],
     }
     assignments = [
         "input_key = if_not_exists(input_key, :input)",
@@ -93,6 +94,7 @@ def _handle_one(event, ctx):
         "created_at = if_not_exists(created_at, :created)",
         "expires_at = if_not_exists(expires_at, :expires)",
         "run_id = if_not_exists(run_id, :run)",
+        "revision = if_not_exists(revision, :revision)",
     ]
     for field, token in (("config_sha256", ":config"), ("code_sha", ":code"),
                          ("input_sha256", ":input_sha")):
@@ -133,6 +135,7 @@ def _handle_one(event, ctx):
         "job_id": job_id,
         "input_key": key,
         "run_id": run["run_id"],
+        "revision": run["revision"],
         "config_sha256": run["config_sha256"],
         "code_sha": run["code_sha"],
         "input_sha256": run["input_sha256"],

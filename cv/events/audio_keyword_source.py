@@ -14,6 +14,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Optional
 
+import numpy as np
+
 # 中文解说关键词 → 事件类型（受限词表，DATA_CONTRACT §6.2 对齐）
 # 实测校准（2026-10-02，150s 腾讯中文解说）：ASR 将"打进"识别为"打劲"——
 # 常见变体直接入表；中文解说无 "for three"，保留英文词为通用性。
@@ -56,7 +58,6 @@ class AudioKeywordSource:
         """ffmpeg 管道解码 → float32 mono 16k（绕开 av 版本兼容问题：
         av 19 移除了 faster-whisper 1.2.1 依赖的 metadata_errors 参数）。"""
         import subprocess
-        import numpy as np
         proc = subprocess.run(
             ["ffmpeg", "-v", "quiet", "-i", audio_path,
              "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],

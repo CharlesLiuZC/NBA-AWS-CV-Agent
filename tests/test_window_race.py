@@ -95,6 +95,20 @@ def _ser(env):
     return json.dumps(env, ensure_ascii=False, sort_keys=True, indent=2)
 
 
+def test_verdict_reducer_handles_empty_and_missing_evidence_boundaries():
+    """The reducer must abstain when no scenarios or required margins exist."""
+    guard = wr.GUARD_BAND_S_DEFAULT
+    assert wr._classify_verdict(0, 0, {}, guard)[0] == "indeterminate"
+    assert wr._classify_verdict(
+        0, 1, {"corridor_margin_s": None}, guard
+    )[0] == "robust_closed"
+    assert wr._classify_verdict(
+        1, 1,
+        {"corridor_margin_s": None, "receive_margin_s": [1.0, 1.0]},
+        guard,
+    )[0] == "indeterminate"
+
+
 # ── ① 确定性:同输入+config 两次运行逐字节一致 ────────────────────────────
 
 def test_deterministic_replay_hash(tmp_path):

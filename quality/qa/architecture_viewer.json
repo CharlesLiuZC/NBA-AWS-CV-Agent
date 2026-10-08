@@ -1,0 +1,19 @@
+{
+  "schema_version": "quality.browser-spec.v1",
+  "requirement_id": "QUALITY-ARCHITECTURE-001",
+  "name": "Architecture viewer module and source navigation",
+  "steps": [
+    {"id": "modules-present", "action": "assert_count", "selector": ".node", "minimum": 13},
+    {"id": "filter-module", "action": "fill", "selector": "#search", "value": "world_model"},
+    {"id": "filtered-module-visible", "action": "assert_count", "selector": ".node:visible", "minimum": 1},
+    {"id": "open-module", "action": "click", "selector": ".node:visible"},
+    {"id": "module-contract-visible", "action": "assert_text", "selector": "#detail", "contains": "Allowed:"},
+    {"id": "open-source", "action": "select", "selector": "#fileSelect", "value": "world_model/state_builder.py"},
+    {"id": "numbered-source", "action": "assert_source", "path": "world_model/state_builder.py", "contains": "def "},
+    {"id": "jump-to-line", "action": "assert_focused_line", "line": 12},
+    {"id": "desktop-evidence", "action": "screenshot", "name": "architecture-desktop.png"},
+    {"id": "mobile-viewport", "action": "viewport", "width": 390, "height": 844},
+    {"id": "mobile-layout", "action": "assert_no_horizontal_overflow"},
+    {"id": "mobile-evidence", "action": "screenshot", "name": "architecture-mobile-390.png"}
+  ]
+}

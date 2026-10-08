@@ -65,7 +65,8 @@ def call_glm(payload_msgs, image_path=None, model=MODEL, retries=4):
             return json.loads(txt)
         except urllib.error.HTTPError as e:
             if e.code == 429 and i < retries - 1:
-                time.sleep(20 * (i + 1)); continue
+                time.sleep(20 * (i + 1))
+                continue
             if i == retries - 1:
                 return {"error": f"HTTP{e.code}"}
         except Exception as e:
@@ -97,7 +98,8 @@ def _call_anthropic(model, prompt, images, retries=4):
             return json.loads(txt) if txt else {"error": "empty_text_block"}
         except urllib.error.HTTPError as e:
             if e.code in (429, 529) and i < retries - 1:
-                time.sleep(15 * (i + 1)); continue
+                time.sleep(15 * (i + 1))
+                continue
             return {"error": f"HTTP{e.code}"}
         except Exception as e:
             if i == retries - 1:
@@ -138,7 +140,7 @@ def load_frames_index(d):
 
 
 def load_transcript(d):
-    rows = [json.loads(l) for l in open(d / "transcript.jsonl", encoding="utf-8") if l.strip()]
+    rows = [json.loads(line) for line in open(d / "transcript.jsonl", encoding="utf-8") if line.strip()]
     sk = next((k for k in ("start", "t0", "sec", "from", "begin") if k in rows[0]), "start")
     ek = next((k for k in ("end", "t1", "to", "until") if k in rows[0]), "end")
     tk = next((k for k in ("text", "txt", "content") if k in rows[0]), "text")
@@ -158,6 +160,7 @@ def main():
                     help=">0 时高密度抽帧(如 60)到 --dense-dir,供 boundary-behavior skill 消费")
     ap.add_argument("--dense-dir", default=None)
     a = ap.parse_args()
+    d = Path(a.bvid_dir)
     global MODEL
     if a.fps > 0 and a.dense_dir:
         import subprocess
@@ -172,7 +175,6 @@ def main():
                 n = int(fp.name.split("_")[0][1:])
                 fp.rename(fp.with_name(f"f{n:06d}_{n/a.fps:.3f}s.jpg"))
             print(f"高密度抽帧 {a.fps}fps → {a.dense_dir}")
-    d = Path(a.bvid_dir)
     bvid = d.name
     outdir = Path(a.out_dir) if a.out_dir else d
     tags_fp = outdir / "mm_tags.jsonl"
@@ -181,9 +183,9 @@ def main():
     transcript = load_transcript(d)
     done = set()
     if tags_fp.exists():
-        for l in open(tags_fp, encoding="utf-8"):
+        for line in open(tags_fp, encoding="utf-8"):
             try:
-                done.add(round(json.loads(l)["t"], 1))
+                done.add(round(json.loads(line)["t"], 1))
             except (json.JSONDecodeError, KeyError):
                 pass
     todo = [(t, f) for t, f in frames if round(t, 1) not in done]
@@ -197,16 +199,16 @@ def main():
         if isinstance(tag, dict) and "error" not in tag:
             rec.update({k: tag.get(k, "unknown") for k in
                         ("board_type", "formation", "tactics_elem", "arrows", "key_insight", "info_density")})
-        out.write(json.dumps(rec, ensure_ascii=False) + "\n"); out.flush()
+        out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        out.flush()
         beat("running", i + 1, len(todo), bvid)
         time.sleep(0.5)
     beat("tagged", len(frames), len(frames), bvid)
 
     # 对齐: 解说段 × 最近战术帧(±win)
-    fts = [t for t, _ in frames if round(t, 1) in done or True]
     tagmap = {}
-    for l in open(tags_fp, encoding="utf-8"):
-        r = json.loads(l)
+    for line in open(tags_fp, encoding="utf-8"):
+        r = json.loads(line)
         if "error" not in r.get("raw", {}):
             tagmap[round(r["t"], 1)] = r
     ts_all = sorted(tagmap)
@@ -239,7 +241,8 @@ def main():
             if isinstance(u, dict) and not u.get("skip") and "error" not in u:
                 u.update({"bvid": bvid, "t": [chunk[0]["start"], chunk[-1]["end"]]})
                 units.append(u)
-                uf.write(json.dumps(u, ensure_ascii=False) + "\n"); uf.flush()
+                uf.write(json.dumps(u, ensure_ascii=False) + "\n")
+                uf.flush()
             time.sleep(0.5)
         uf.close()
         print(f"战术知识单元 {len(units)} 条 → tactics_units.jsonl")

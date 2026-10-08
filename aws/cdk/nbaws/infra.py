@@ -87,7 +87,11 @@ def ecr_codebuild_image(
         raise ValueError(f"unsupported image source: {image_source!r}")
 
     if image_source == IMAGE_SOURCE_ECR:
-        repo = ecr.Repository.from_lookup(
+        # Use an ARN-free import so credential-free synth still emits the
+        # reviewed repository name.  ``from_lookup`` performs a context lookup
+        # and falls back to a DUMMY_ARN when no AWS account is configured,
+        # which hides the image contract from template validators.
+        repo = ecr.Repository.from_repository_name(
             scope, f"{construct_id}Repo", repository_name=repo_name
         )
         return repo, None
