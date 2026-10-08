@@ -2354,3 +2354,13 @@
 - 截图判明: akhilaaa3/Jev-Omni 为 **apache-2.0 公开模型**(非 gated!) — 此前 403=xet 通道问题; "Use this model" 裁定选 Transformers(Colab/Kaggle 为在线 notebook 不适用)。
 - 实测: hf-mirror HEAD 302 通; 单流仅 1.3MB/s → conda 装 aria2(conda-forge) → 16 连接并行实测 **11MB/s, 7.3G/22G(32%) ETA 22min**(nohup PID 12765, log=logs/night2/jevomni_aria2.log)。12B BF16 完整权重落地后 JevOmni 离线 Teacher 就绪(明晨 dawn 后 GPU 冒烟)。
 - 夜链不受影响(night3 GPU 满载中); 明晨收账清单+JevOmni 完成校验。
+## 2026-10-09 01:5x 第335轮(watcher事故修复+JevOmni入规划+迁移评估)
+- 事故与修复: dawn watcher 在非交互 shell 缺 SCREENDIR 误判→00:53 dawn 提前发车与 night3 并行抢卡; 处置=杀 dawn 保 night3(单主进程13295独占95%)+watcher2 改 SUMMARY_NIGHT3.json 文件标志检测(16137哨兵在位); 处置中第5次踩 pkill -f 自坑(ssh自杀)——kill纪律再固化。
+- JevOmni 入规划: 编排合同新增 §T6(J0校验/J1 dawn后GPU冒烟/J2 test抽样≥2000 zero-shot四分类对标阶梯/J3条件蒸馏) + §T7 4090迁移评估(H800本地盘剩121G, 全量~170G走fswestb1共享存储18T, 7模型链数据<2G优先, 排dawn后08:3x-11:30)。
+- 4090: 用户已开无卡模式(cgroup 2G, 盘查cp可跑但大数据分批)但 SSH 仍密码锁——盘查 subagent 待密码即发。
+- 下轮: 4090密码到手→盘查报告+迁移发车; 夜链 watcher2 自动接力; 明晨收账+JevOmni J0校验。
+## 2026-10-09 02:1x 第336轮(4090解锁: 盘查报告+两批迁移)
+- 用户供 4090 密码(脱敏 xRAA***, paramiko 注入 id_h800_basketjev 公钥转免密, 密码未入任何 git 文件)。
+- 盘查子代理 15 轮只读完成 → docs/4090全盘资产盘点报告_20261009.md: 盘 174G/294G; 四模型件全确认(r1i 2.547G/r3b 110.4M/n-121617 36.5M/s-121618 112.4M); **两大意外**: ①omni_lora_v1 无 ckpt-6648(实际终版 ckpt-6600+final, 记忆勘误) ②court_big tar 源头即空→7模型链实为6实体集(court48 850/courtkey 2487/nbaball 2000/referee 2716/shottype 2400+rf_data); CV 效果: ftv4_rf960 Pose mAP50 0.744/ball 0.865; 敏感件(.rf_key/bailian_env.local)在盘已列排除项; 双份冗余 8-10G 仅列清单未删。
+- 迁移: fswestb1 4090侧只读(勘误§T7 假设) → 改私钥转存 H800 + 机房直连拉取; mig1 nohup 完成 993M(rf 876M+omni final×3+cv best 4件+pairs+日志, 字节校验 ball/ftv3 与报告一致); mig2(~8G: r1i/pose3包/autodl_archive/repo_snapshot/golden_data/referee_boost) nohup 运行中; 留4090=基座21G/media39G/nba_frames24G/venv25G。
+- 夜链: night3 十六连独占跑(FT 实际~2min/连+eval, 预计 ~03:xx 完 B 段→C 段→watcher2 接 dawn→~05:xx 真关机, 早于初版预估)。
