@@ -1444,3 +1444,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 - 执行：归档+批注 → `docs/specs/2026-10-09-BasketEvent与NBA-AWS融合评估-sync副本审计归档.md`；experiments/basketevent/README.md G0 补全（HF revision 85aaa3ce/提交时间/gitlink/sha256/TimeSformer 覆盖关系）。不执行：P1-P3、§10 清单（零违反）、sync 相关 git 操作。
 **§43-42 审计Round48（10-09 03:5x，见证⑧·夜间）**：2 提交不违规（训练/文档域）；四探针 MATCH/238p/守卫 PASS。门户配给持续未到=彩排唯一等待。
 **§43-43 审计Round49（10-09 05:5x，见证⑨）⚠️彩排日产品链测试红**：pytest 6 FAILED 全在 tests/broadcast_graphics/（untracked 在途线 04:16 落盘：NaN守门/mask绑定/遮挡ledger/渲染器撤回）——T5/T6 图形层在途 P0 补缺，属主活跃开发中，非冻结违规；**但今日彩排/提交若含此模块须先转绿**（V8/V4 撤回依赖面）。已 DEGRADED 记录，处置归图形线。
+**§43-44 审计Round50（10-09 07:5x，见证⑩）⚠️测试阻断第3次复发**：tests/quality/test_domain_bdd.py（在途 07:48）裸 import botocore+pytest_bdd → collection error 中断全套件（第3次同类；修复模式先例=9200caf14 importorskip）。**上轮 broadcast_graphics 6 红被遮蔽，待收集错误清除后重测**。push 闭环 aba53a4f7。
