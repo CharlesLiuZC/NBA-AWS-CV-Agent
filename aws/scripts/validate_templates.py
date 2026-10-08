@@ -27,7 +27,7 @@ def _actions(document: object) -> set[str]:
     return found
 
 
-def validate(outdir: Path) -> dict:
+def _load_templates(outdir: Path) -> dict[str, dict]:
     errors: list[str] = []
     templates: dict[str, dict] = {}
     for name in EXPECTED:
@@ -39,126 +39,125 @@ def validate(outdir: Path) -> dict:
 
     if errors:
         raise AssertionError("\n".join(errors))
+    return templates
 
-    backend = templates["NbawsBackend"]
-    frontend = templates["NbawsFrontend"]
-    agent = templates["NbawsAgent"]
 
+def _validate_backend(backend: dict) -> list[str]:
+    errors: list[str] = []
     task_definitions = [
-        resource
-        for resource in backend["Resources"].values()
+        resource for resource in backend["Resources"].values()
         if resource.get("Type") == "AWS::ECS::TaskDefinition"
     ]
     if len(task_definitions) != 1:
         errors.append(f"expected one ECS task definition, found {len(task_definitions)}")
     elif str(task_definitions[0]["Properties"].get("Cpu")) != "4096":
         errors.append("render task must use Fargate Cpu=4096 (4 vCPU)")
+    actions = _actions(backend)
+    required = ("states:SendTaskSuccess", "states:SendTaskFailure", "ssm:GetParameter",
+                "s3:GetObject", "s3:PutObject")
+    errors.extend(f"backend IAM is missing {action}" for action in required if action not in actions)
+    return errors
 
-    backend_actions = _actions(backend)
-    for action in (
-        "states:SendTaskSuccess",
-        "states:SendTaskFailure",
-        "ssm:GetParameter",
-        "s3:GetObject",
-        "s3:PutObject",
-    ):
-        if action not in backend_actions:
-            errors.append(f"backend IAM is missing {action}")
 
+def _validate_frontend(frontend: dict) -> list[str]:
+    errors: list[str] = []
     buckets = [
-        resource
-        for resource in frontend["Resources"].values()
+        resource for resource in frontend["Resources"].values()
         if resource.get("Type") == "AWS::S3::Bucket"
     ]
     if len(buckets) != 1:
         errors.append(f"expected one site bucket, found {len(buckets)}")
     else:
         methods = {
-            method
-            for rule in buckets[0]["Properties"].get("CorsConfiguration", {}).get(
-                "CorsRules", []
-            )
+            method for rule in buckets[0]["Properties"].get("CorsConfiguration", {}).get("CorsRules", [])
             for method in rule.get("AllowedMethods", [])
         }
         if "PUT" not in methods:
             errors.append("site bucket CORS must allow browser presigned PUT")
-
     rules = [
-        resource
-        for resource in frontend["Resources"].values()
+        resource for resource in frontend["Resources"].values()
         if resource.get("Type") == "AWS::Events::Rule"
     ]
     if not rules or '"raw/"' not in json.dumps(rules, ensure_ascii=False):
         errors.append("frontend must route exact-bucket raw/ S3 events through EventBridge")
+    return errors
 
+
+def _agent_runtime_entries(agent: dict) -> tuple[str, list[dict], list[str]]:
+    errors: list[str] = []
     agent_json = json.dumps(agent, ensure_ascii=False)
     if "BEDROCK_REGION" not in agent_json:
         errors.append("AgentCore runtime must receive explicit BEDROCK_REGION")
     if "placeholder-replace-me" in agent_json:
         errors.append("placeholder secret value must not be synthesized")
-    if not any(
-        resource.get("Type") == "AWS::BedrockAgentCore::Runtime"
-        for resource in agent["Resources"].values()
-    ):
+    runtime_entries = [
+        resource for resource in agent["Resources"].values()
+        if resource.get("Type") == "AWS::BedrockAgentCore::Runtime"
+    ]
+    if not runtime_entries:
         errors.append("AgentCore runtime resource is missing")
+    return agent_json, runtime_entries, errors
 
-    all_templates_json = json.dumps(templates, ensure_ascii=False)
-    if "AWS::IAM::OIDCProvider" in all_templates_json:
-        errors.append("OIDC provider must remain outside the default application CDK app")
+
+def _image_source_errors(templates: dict[str, dict], agent_json: str,
+                         runtime_entries: list[dict]) -> list[str]:
+    errors: list[str] = []
+    all_json = json.dumps(templates, ensure_ascii=False)
     build_runs = [
         (logical_id, resource)
         for template in templates.values()
         for logical_id, resource in template["Resources"].items()
         if resource.get("Type") == "Custom::EcrImageBuild"
     ]
-    runtime_entries = [
-        resource
-        for resource in agent["Resources"].values()
-        if resource.get("Type") == "AWS::BedrockAgentCore::Runtime"
-    ]
-
     if IMAGE_SOURCE == "codebuild":
-        if "SourceHash" not in all_templates_json:
+        if "SourceHash" not in all_json:
             errors.append("container image custom resources must include their source hash")
         if len(build_runs) != 2:
-            errors.append(
-                f"expected two explicitly enabled image builds, found {len(build_runs)}"
-            )
+            errors.append(f"expected two explicitly enabled image builds, found {len(build_runs)}")
         if runtime_entries and not any(
-            "AgentImageBuildRun" in dependency
-            for dependency in runtime_entries[0].get("DependsOn", [])
+            "AgentImageBuildRun" in dependency for dependency in runtime_entries[0].get("DependsOn", [])
         ):
             errors.append("AgentCore runtime must wait for the successful ARM64 image build")
-    else:
-        # ecr 模式：镜像本地构建推送，模板必须彻底短路 CodeBuild 路径
-        # （主办方 permissionsBoundary 不允许 ecr/s3 全局 API，半挂资源=部署必炸）。
-        if build_runs:
-            errors.append(
-                f"ecr image source must synthesize zero CodeBuild builds, found {len(build_runs)}"
-            )
-        if "SourceHash" in all_templates_json:
-            errors.append("ecr image source must not stage container source assets")
-        if "AWS::CodeBuild::Project" in all_templates_json:
-            errors.append("ecr image source must not synthesize CodeBuild projects")
-        if runtime_entries and any(
-            "AgentImageBuildRun" in dependency
-            for dependency in runtime_entries[0].get("DependsOn", [])
-        ):
-            errors.append("ecr image source must not couple runtime to the CodeBuild trigger")
-        if runtime_entries and "nbaws-commentator" not in agent_json:
-            errors.append(
-                "ecr image source runtime must reference the prebuilt nbaws-commentator repository"
-            )
+        return errors
+    if build_runs:
+        errors.append(f"ecr image source must synthesize zero CodeBuild builds, found {len(build_runs)}")
+    if "SourceHash" in all_json:
+        errors.append("ecr image source must not stage container source assets")
+    if "AWS::CodeBuild::Project" in all_json:
+        errors.append("ecr image source must not synthesize CodeBuild projects")
+    if runtime_entries and any(
+        "AgentImageBuildRun" in dependency for dependency in runtime_entries[0].get("DependsOn", [])
+    ):
+        errors.append("ecr image source must not couple runtime to the CodeBuild trigger")
+    if runtime_entries and "nbaws-commentator" not in agent_json:
+        errors.append("ecr image source runtime must reference the prebuilt nbaws-commentator repository")
+    return errors
 
-    ecr_resources = [
-        resource
+
+def _ecr_retention_errors(templates: dict[str, dict]) -> list[str]:
+    return [
+        "ECR repositories must be retained on stack removal"
         for template in templates.values()
         for resource in template["Resources"].values()
         if resource.get("Type") == "AWS::ECR::Repository"
+        and resource.get("DeletionPolicy") != "Retain"
     ]
-    for resource in ecr_resources:
-        if resource.get("DeletionPolicy") != "Retain":
-            errors.append("ECR repositories must be retained on stack removal")
+
+
+def validate(outdir: Path) -> dict:
+    templates = _load_templates(outdir)
+
+    backend = templates["NbawsBackend"]
+    frontend = templates["NbawsFrontend"]
+    agent = templates["NbawsAgent"]
+    errors = _validate_backend(backend) + _validate_frontend(frontend)
+    agent_json, runtime_entries, agent_errors = _agent_runtime_entries(agent)
+    errors.extend(agent_errors)
+    all_templates_json = json.dumps(templates, ensure_ascii=False)
+    if "AWS::IAM::OIDCProvider" in all_templates_json:
+        errors.append("OIDC provider must remain outside the default application CDK app")
+    errors.extend(_image_source_errors(templates, agent_json, runtime_entries))
+    errors.extend(_ecr_retention_errors(templates))
 
     report = {
         "templates": {
