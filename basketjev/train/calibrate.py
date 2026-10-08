@@ -27,7 +27,7 @@ from basketjev.train.common import load_checkpoint
 
 @torch.no_grad()
 def collect_logits(model, ds, device, batch_size=512):
-    dl = DataLoader(ds, batch_size=batch_size, num_workers=6)
+    dl = DataLoader(ds, batch_size=batch_size, num_workers=0)
     ys, ls = [], []
     model.eval()
     for b in dl:

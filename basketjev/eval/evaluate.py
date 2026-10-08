@@ -39,7 +39,7 @@ def game_sample_indices(mm_dir: Path, games_filter) -> np.ndarray:
 
 @torch.no_grad()
 def collect(model, ds, device, batch_size=512):
-    dl = DataLoader(ds, batch_size=batch_size, num_workers=6)
+    dl = DataLoader(ds, batch_size=batch_size, num_workers=0)
     ys, ps, ts, tps, tiers = [], [], [], [], []
     model.eval()
     for b in dl:

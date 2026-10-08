@@ -129,15 +129,18 @@ function courtBase(g,sx,sy,ox,oy){
 }
 function playerDot(g,sx,sy,ox,oy,sl,i,t){
   const X=x=>ox+x*sx, Y=y=>oy+y*sy;
-  const px=sl.traj_xy[t][0], py=sl.traj_xy[t][1];
+  const qp=sl.traj_xy[t]||[sl.t0_xy[0],sl.t0_xy[1]]; if(qp[0]==null){return;} const px=qp[0], py=qp[1];
   const col = sl.is_actor?'#ef4444':(sl.same_team?'#2563eb':'#64748b');
   // attention cone (facing = toward next frame direction)
   if(t<sl.traj_xy.length-1){
-    const dx=sl.traj_xy[t+1][0]-px, dy=sl.traj_xy[t+1][1]-py, n=Math.hypot(dx,dy);
-    if(n>0.15){ const a=Math.atan2(dy,dx);
-      g.fillStyle=sl.same_team?'rgba(59,130,246,.16)':'rgba(148,163,184,.14)';
-      g.beginPath(); g.moveTo(X(px),Y(py));
-      g.arc(X(px),Y(py),26,a-1.1,a+1.1); g.closePath(); g.fill(); }
+    const nn=sl.traj_xy[t+1];
+    if(nn&&nn[0]!=null){
+      const dx=nn[0]-px, dy=nn[1]-py, n=Math.hypot(dx,dy);
+      if(n>0.15){ const a=Math.atan2(dy,dx);
+        g.fillStyle=sl.same_team?'rgba(59,130,246,.16)':'rgba(148,163,184,.14)';
+        g.beginPath(); g.moveTo(X(px),Y(py));
+        g.arc(X(px),Y(py),26,a-1.1,a+1.1); g.closePath(); g.fill(); }
+    }
   }
   g.fillStyle=col; g.beginPath(); g.arc(X(px),Y(py),8,0,7); g.fill();
   g.strokeStyle='#fff'; g.lineWidth=1.5; g.stroke();
@@ -145,7 +148,7 @@ function playerDot(g,sx,sy,ox,oy,sl,i,t){
   g.fillText(sl.is_actor?'A':String(i),X(px)-(sl.is_actor?3:3),Y(py)+3.5);
   // trail
   g.strokeStyle=col; g.globalAlpha=.35; g.lineWidth=2; g.beginPath();
-  for(let k=Math.max(0,t-6);k<=t;k++){const q=sl.traj_xy[k];
+  for(let k=Math.max(0,t-6);k<=t;k++){const q=sl.traj_xy[k]; if(!q||q[0]==null)continue;
     k===Math.max(0,t-6)?g.moveTo(X(q[0]),Y(q[1])):g.lineTo(X(q[0]),Y(q[1]));}
   g.stroke(); g.globalAlpha=1;
 }
@@ -163,7 +166,7 @@ function drawCourt(s, frame){
   courtBase(g,sx,sy,ox,oy);
   // ball trail up to frame
   g.strokeStyle='#eab308'; g.lineWidth=2.4; g.setLineDash([5,4]); g.beginPath();
-  for(let k=0;k<=t;k++){const p=s.ball_traj_xy[k];
+  for(let k=0;k<=t;k++){const p=s.ball_traj_xy[k]; if(!p||p[0]==null)continue;
     k?g.lineTo(ox+p[0]*sx,oy+p[1]*sy):g.moveTo(ox+p[0]*sx,oy+p[1]*sy);}
   g.stroke(); g.setLineDash([]);
   const bt=s.ball_traj_xy[t];
@@ -192,6 +195,31 @@ function togglePlay(){
     if(f>=s.ball_traj_xy.length){clearInterval(playTimer);playTimer=null;
       document.getElementById('playBtn').textContent='▶ 回放 2 秒窗口';drawCourt(s,null);return;}
     drawCourt(s,f);},100);
+}
+
+function render(){
+  const s=DATA.samples[cur];
+  document.getElementById('title').textContent=`${s.sample_id}  ${s.correct?'✔ 模型预测正确':'✘ 模型预测错误'}`;
+  document.getElementById('subtitle').textContent=
+    `gold 槽 ${s.gold_slot+1}（绿） · pred 槽 ${s.model_pred_slot+1}（橙） · shot_clock=${s.shot_clock_t0} · 球高 z=${s.ball_z_t0}ft`;
+  drawCourt(s,null);
+  if(playTimer){clearInterval(playTimer);playTimer=null;
+    document.getElementById('playBtn').textContent='▶ 回放 2 秒窗口';}
+  const bars=document.getElementById('bars'); bars.innerHTML='';
+  const mx=Math.max(...s.model_probs);
+  s.model_probs.forEach((p,i)=>{
+    const row=document.createElement('div');
+    const isGold=i===s.gold_slot, isPred=i===s.model_pred_slot;
+    row.innerHTML=`<div class="bar"><div class="fill" style="width:${(p*100/mx)|0}%"></div>
+      <div class="lab">槽${i+1} ${isGold?'【真实】':''}${isPred?'【预测】':''} ${p.toFixed(3)}
+       ${s.slots[i+1]&&s.slots[i+1].same_team?'友':'敌'} ${s.slots[i+1]&&s.slots[i+1].visible?'见':'盲'}</div></div>`;
+    bars.appendChild(row);
+  });
+  const kv=document.getElementById('kv');
+  const bds=s.slots.slice(1).map(x=>x.ball_dist_t0);
+  kv.innerHTML=`<tr><td>球距各槽(T0, ft)：</td><td><b>${bds.map(x=>x==null?'?':x).join(' / ')}</b></td></tr>
+  <tr><td>说明：</td><td>仅 ≤T0 特征（结构性保证）</td></tr>`;
+  document.querySelectorAll('#list .item').forEach((el,i)=>el.classList.toggle('sel',i===cur));
 }
 
 function verdict(v){
