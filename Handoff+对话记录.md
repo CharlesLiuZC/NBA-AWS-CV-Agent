@@ -1402,3 +1402,9 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-37 审计Round43（10-08 17:5x，见证③）**：四探针零漂移；4 提交全 fix(audit) 域（含用户 audit_001 公式 bug 修复=允许的"修错误事实"），产品链零触碰，裁定不违规。门户无变化，等配给/SSO。
 **§43-38 审计Round44（10-08 19:5x，见证④）**：四探针零漂移；**泄漏抽检终报亲读——疑似特征泄漏=0**（用户 24 例权威裁定，R5 正式关闭）；副产品：ID 交换毛刺 10 例+轨迹断续入档。冻结后 11 提交全 audit/basketjev 域不违规。**门户配给仍未到=明日彩排最大依赖**。
 **§43-39 审计Round45（10-08 21:5x，见证⑤）**：02659f191 冻结完整性批裁定不违规（引用关系亲验=提交阻断类）；**court_v8s_seg 划分泄漏登记**（0.945 不可作泛化证据，主马=court_v2；与 basketjev R5 关闭案分列）。四探针零漂移。门户配给未到。
+
+## [2026-10-08 22:15] task_key=golden_overlay_validation_20261008 — Root 条件验收收口
+- Root 独立 ffprobe 最终 explain MP4：H.264/AAC、2560×1440、30fps、261 帧、8.7s；并从最终成片实际解码/查看 frame195、frame225（`artifacts/golden_overlay_validation_20261008/root_review_decoded_01.png`、`root_review_decoded_02.png`），确认正式“人工关注区域示意 / 传接关系示意”字幕与 `source_t=15.5s` #21 地面图元撤回。验收为 **PASS（conditional）**，总体仍为 `CONDITIONAL_PASS`。
+- 证明边界已写入 `report.md` / `acceptance_report.json`：future-isolation 机械项仅证明 14.5s 前未显示传接关系，不证明全部决策特征隔离；离线稀疏脚点插值可使用后一个 knot，实时/严格因果在线状态估计仍 `UNVERIFIED`；13 项 fixture 不代表真实 CV 准确率。
+- Remaining gap：自动 court、自动身份连续性、严格因果在线状态估计和生产 ClaimGate/RunBundle/AgentCore 接入。下一步若进入生产化，应先补这些证据，不扩大本次手工 source-bound PASS。
+**§43-40 审计Round46（10-08 23:5x，见证⑥）**：rebase 吸收远端 3 提交（48a0fc7ed CI 可选依赖修复=Round32 风险闭环）；pytest 238p（basketjev 测试本地复活）；push 网络窗口挂起待重试。
