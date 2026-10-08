@@ -1409,3 +1409,37 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 - Remaining gap：自动 court、自动身份连续性、严格因果在线状态估计和生产 ClaimGate/RunBundle/AgentCore 接入。下一步若进入生产化，应先补这些证据，不扩大本次手工 source-bound PASS。
 **§43-40 审计Round46（10-08 23:5x，见证⑥）**：rebase 吸收远端 3 提交（48a0fc7ed CI 可选依赖修复=Round32 风险闭环）；pytest 238p（basketjev 测试本地复活）；push 网络窗口挂起待重试。
 **§43-41 审计Round47（10-09 01:5x，见证⑦·彩排日）**：夜链 6 提交不违规（训练/文档域）；LAYA 对照 41pp 实证入账；JevOmni Teacher 解锁中；watcher 事故自愈。**彩排未开局——门户配给/SSO 仍为唯一等待**（见证持续点名）。
+
+## [2026-10-09 02:0x] conv-20261009-0151 — BasketEvent 外部仓库技术分析（BMVC 2026 官方实现）
+- 任务：爬取分析 github.com/zhangyu2003/BasketEvent（SAM3 跟踪→Qwen2.5-VL 清洗→TimeSformer PlayNet 事件识别三段管线，NBA 转播球员级事件数据集）。clone 于 `external_repos/BasketEvent`（只读，未运行）。
+- 产物：**`docs/specs/2026-10-09-BasketEvent仓库技术分析.md`**（逐模块详解+数据合同+训练策略+与本项目的映射）。全部 3460 行源码已通读。
+- 最可借用四件（详细对照表见 spec §7.1）：①Stage2 的 VLM+roster 约束轨迹清洗 prompt（与"unknown 不猜"同构，可移植百炼 qwen3-vl-plus 零训练）；②球候选启发式预排序+VLM 仲裁（~100 行可改造为 ClaimGate 前置证据分级器）；③blank-ignore+bootstrap 软标签 loss（解小金标部分标注问题，若走自训）；④轨迹/roster/时序标注三个 schema（roster 即 NBA 官方 stats ID 体系）。
+- 红线提示：其数据集标注未完全释出、`test.py` 缺失、`read_video` 只适合短片段（全场回放必须先切窗）；外部参考≠本项目 runtime proof，其事件类名不得冒名官方口径。
+
+## [2026-10-09 02:3x] conv-20261009-0213 — 附件2「BasketEvent 融合评估与实施方案」合理性审计
+- 任务：用户令——以附件1（conv-0151 技术分析 spec）为地基，核验附件2（`D:\下载\BasketEvent x NBAAWS 融合评估与实施方案.md`，外部会话产出）判断是否合理。日志：`conversations/conv-20261009-0213-basketevent-fusion-review/`。
+- **总判断：附件2 合理可信，建议采信其 ADOPT-AS-EXPERT 路线**。三层独立核验全过：①外部数字（HF 7.28G/playnet.pt 1.81G/无license/35K视频/90.6h/51K样本/189+37场/F1 0.669 vs 0.555/Hit@0.5 0.138/时序子集 998 vs 1000 不一致——项目页+HF 实抓证实）；②九条代码障碍逐条属实（cuda:4=`inference.py:318`、GPFS=`src/model.py:799`、相对ID=`recognize.py:670`、fps_in=25 默认、test.py 缺失、无 LICENSE、无 ckpt.pt、torch2.7+cu126 重环境）；③对我方项目转述零失真（0.9243/0.8831/v3B 91.44/88.50/83.6% 均与源报告一致，含"单seed待补"忠告）。
+- 与附件1唯一分歧：附件2 P0 想赛前跑 playnet.pt 推理（只用 Stage3、跳过 SAM3/Qwen，不算复刻管线），附件1更保守。裁定建议：可并行，但**加两条硬前置**——(a)七步令⑤⑥主链全绿后才开跑（今天=冻结日）；(b)`load_checkpoint` 是 `strict=False`，加载成功≠权重兼容，须核对 missing/unexpected keys 并落盘后才算 G1 smoke 过门。
+- 两条新证据（两份附件都未提）：①README Step3 原文披露 **train 标注=SAM3+Qwen 自动生成（含噪声），仅 test 人工校验**——P2 teacher 蒸馏须按噪声标签预期；②7.28GB 容量算术上装不下 90.6h 视频（≥百GB级），"原始 MP4 未公开"可从谨慎假设升级为确定结论。
+- 附件1一处自我勘误：§6 称"论文页未给全量数字"不准——项目页已给 35K/90.6h/51K/189/37，附件2 在数据面反而更准。
+
+## [2026-10-09 02:5x] conv-20261009-0213 — PlayNet P0 执行：全链就绪，发车卡硬前置(a)
+- 用户裁定采信附件2 ADOPT-AS-EXPERT + 两条硬前置，已执行 P0 至"待发车"：
+  - **环境**：`experiments/basketevent/venv_playnet`（transformers 4.51.3+完整 torchvision 0.26 venv 内覆盖；**三坑勘误**：anaconda 主site无torch全靠用户级Roaming 2.11.0+cu128/torchvision 0.26 官方移除video API 非残缺/cv2 shim 注入解决 read_video，upstream 零修改）。
+  - **权重**：playnet.pt 1.81G（sha256=179adc63…）+ TimeSformer 121M 落地；**硬前置(b) PASS=keys clean_match 330/330**（ckpt 含 optimizer+微调过的 TimeSformer backbone；证据 logs/keys_check.json）。
+  - **轨迹**：60 raw→min-frames 30→11 条（近似真实人数）；**20 个 class 翻转 id 入档**（player↔referee 跨帧互换，referee_219"类别反转"同源现象）；ball 无轨迹=全 null（已知限制）。
+  - **干跑全绿**：cv2 解码 261 帧/12 clips/mask 覆盖 0.25-0.38 符合预期；发车一行命令在 conv 日志 R2（bag_clips OOM 时降 4，CPU 兜底）。
+  - **GPU 推理未发车**：卡硬前置(a)七步令⑤⑥主链全绿（彩排等门户配给中）。本地 4070 推理不占主链资源，若用户裁定可放行即跑 10 分钟出 EventCandidate。
+- 产物：experiments/basketevent/（README=commit锁+license警示+硬前置声明、adapter 五脚本、outputs 轨迹+sidecar、logs keys 证据）。
+
+## [2026-10-09 03:1x] conv-20261009-0213 — PlayNet P0 发车完成：工程 PASS / 事件质量 PARTIAL
+- 用户放行（"确认没问题就开始"，7GB 疑问已答：7.28G=仓库总量，playnet.pt 1.81G 才是推理所需权重，Qwen2.5-VL-7B 是 Stage2 的 VLM 无需下载）→ 4070 本地推理 1.67s 出账。
+- **6 EventCandidate**（4 Foul + 2 Turnover，置信 0.36-0.70，gate 聚集 t 11.7-14.2s；5 人 blank 0.53-0.80 干净）→ outputs/event_candidates/golden_clip3.json。目检交叉：t=13.5s 确有突破贴身接触（与 Foul 方向相容不确认）、Turnover 无支持。
+- **按附件2 P0 第5条裁定：候选未获独立确认，不入选黄金回合**；旁路维持候选态=EventCandidate 状态机正确工作，主链零污染（git 实测）。P0 最低门槛 4过+1半过（独立证据确认）。
+- P1 钩子：track3 Foul@11.7-13.6s（0.7023）优先复核；识别场次→官方 PBP→corroborated/rejected；4/11 Foul 模式疑似贴身防守偏置。
+- .gitignore 已补三目录（venv_playnet/checkpoints/hf_cache）+ external_repos/ 防 add -A 拒推（hf_cache pytorch_model.bin 490M 超单文件硬限的实弹已排除，add -A 干测全仓 >50MB=空）。
+
+## [2026-10-09 03:3x] conv-20261009-0213 — 第三份外部评估（sync副本版）审计归档
+- 用户转发微信文件《2026-10-09-BasketEvent与NBA-AWS融合评估.md》（出自 `_sync-main-20261009` 副本/HEAD 6b14a15 的另一会话，路径根 D:/User/）。审计：**事实层 100% 准确**（四项新主张独立核实：上游提交时间 2026-08-22/sam3 gitlink 5dd401d/示例视频 6.3MB/6b14a15 在本地对象库存在）；判断层与附件1/2 口径统一无新分歧；两处过时（EventCandidate 已实现产出 6 候选；sync 副本基准不适用本副本）、一处略激进（PBP 核验应归 P1 非赛前 P0）。
+- 执行：归档+批注 → `docs/specs/2026-10-09-BasketEvent与NBA-AWS融合评估-sync副本审计归档.md`；experiments/basketevent/README.md G0 补全（HF revision 85aaa3ce/提交时间/gitlink/sha256/TimeSformer 覆盖关系）。不执行：P1-P3、§10 清单（零违反）、sync 相关 git 操作。
+**§43-42 审计Round48（10-09 03:5x，见证⑧·夜间）**：2 提交不违规（训练/文档域）；四探针 MATCH/238p/守卫 PASS。门户配给持续未到=彩排唯一等待。
