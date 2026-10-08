@@ -164,11 +164,21 @@ function drawCourt(s, frame){
   const t = frame==null ? s.ball_traj_xy.length-1 : frame;
   g.clearRect(0,0,W,H);
   courtBase(g,sx,sy,ox,oy);
-  // ball trail up to frame
-  g.strokeStyle='#eab308'; g.lineWidth=2.4; g.setLineDash([5,4]); g.beginPath();
-  for(let k=0;k<=t;k++){const p=s.ball_traj_xy[k]; if(!p||p[0]==null)continue;
-    k?g.lineTo(ox+p[0]*sx,oy+p[1]*sy):g.moveTo(ox+p[0]*sx,oy+p[1]*sy);}
-  g.stroke(); g.setLineDash([]);
+  // ball trail up to frame — newest 1s bright solid, older 1s faded
+  // (a pass inside the window may follow an earlier inbound: only the
+  //  final segment leaving the actor is THIS pass — user-audit insight)
+  g.setLineDash([5,4]);
+  for(let k=1;k<=t;k++){
+    const p0=s.ball_traj_xy[k-1], p1=s.ball_traj_xy[k];
+    if(!p0||!p0[0]||!p1||p1[0]==null)continue;
+    const age=(t-k)/s.ball_traj_xy.length;      // 0=newest
+    g.strokeStyle= age<0.5 ? '#facc15' : 'rgba(234,179,8,0.28)';
+    g.lineWidth = age<0.5 ? 3.2 : 1.8;
+    g.setLineDash(age<0.5?[]:[5,4]);
+    g.beginPath(); g.moveTo(ox+p0[0]*sx,oy+p0[1]*sy);
+    g.lineTo(ox+p1[0]*sx,oy+p1[1]*sy); g.stroke();
+  }
+  g.setLineDash([]);
   const bt=s.ball_traj_xy[t];
   g.fillStyle='#facc15'; g.beginPath(); g.arc(ox+bt[0]*sx,oy+bt[1]*sy,5.5,0,7); g.fill();
   g.strokeStyle='#000'; g.lineWidth=1; g.stroke();

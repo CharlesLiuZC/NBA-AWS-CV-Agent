@@ -108,7 +108,11 @@ def main():
                 "ball_dist_t0": round(float(abs(X[s, -1, 7])), 2),
             } for s in range(10)],
             "ball_traj_xy": np.round(np.array([
-                [last[0, 0] + X[0, t, 7], last[0, 1] + X[0, t, 8]]
+                # absolute ball pos per frame = actor pos AT THAT FRAME +
+                # ball_rel at that frame (using the actor's T0 pos as a
+                # constant base shifts the whole path by the actor's own
+                # window movement — user-caught bug, fixed 2026-10-08)
+                [X[0, t, 0] + X[0, t, 7], X[0, t, 1] + X[0, t, 8]]
                 for t in range(X.shape[1])]), 2).tolist(),
             "ball_z_t0": round(float(X[0, -1, 9]), 2),
             "shot_clock_t0": (None if np.isnan(X[0, -1, 12])
