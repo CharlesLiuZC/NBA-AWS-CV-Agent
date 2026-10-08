@@ -71,6 +71,9 @@ def main():
                     "y_target": int(b.y_target[i]),
                     "X": b.X[i], "R": b.R[i],
                     "mask": b.mask[i], "vis": b.vis[i],
+                    "game_id": p.stem.replace("game_", ""),
+                    "moment_idx": int(b.meta[i]["moment_idx"]),
+                    "actor_id": int(b.meta[i]["actor_id"]),
                 })
         del b
         if len(cands) >= args.pool:
@@ -92,6 +95,8 @@ def main():
         last = X[:, -1, :]
         rows.append({
             "sample_id": f"audit_{i:03d}",
+            "game_id": r.get("game_id"), "moment_idx": r.get("moment_idx"),
+            "actor_id": r.get("actor_id"),
             "model_pred_slot": r["pred"],
             "model_probs": [round(float(p), 4) for p in r["probs"]],
             "gold_slot": r["y_target"],
