@@ -44,7 +44,11 @@ def export(data_root: Path, subset: str, out: Path, per_game_cap: int = 700,
                 f.write(json.dumps({
                     "state": json.dumps(st, ensure_ascii=False),
                     "questions": QUESTIONS,
-                    "gold": {"next_action": ACTIONS[ya]},
+                    # laya/train.py target_from_gold expects
+                    # {qid: {"probabilities": {label: prob}}} (docs/finetune.md)
+                    "gold": {"next_action": {"probabilities": {
+                        a: (1.0 if a == ACTIONS[ya] else 0.0)
+                        for a in ACTIONS}}},
                 }, ensure_ascii=False) + "\n")
                 n += 1
     print(f"exported {n} rows -> {out}")
