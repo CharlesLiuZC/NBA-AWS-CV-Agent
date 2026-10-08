@@ -298,3 +298,4 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 
 [03:4x] task_key=graphics-contracts-20261009|广播图形合同/编译/Agent工具|**INTEGRATION_BASELINE 与公共接口已核对**|已完整读附件1093行并核验现行唯一writer、ClaimGraph六撤回、VisualSpec四语义；AOCI规则已载入但Overview三次30s无正文后有界终止，未伪造receipt；公共签名与native renderer producer schema已发两worker，最新用户裁定=无SDK、直接原生写入；现有agent registry相关路径干净，拟新增五API适配并最小注册|状态=实施中；禁止旧R0 fixture冒充published/active，严格same-run/rev/seg/frame/PTS、unknown/withdrawn零错误可见层
 [04:3x] 7模型链接力就位|主Agent|**用户令连续跑+不释放H800已执行**|关机三重拦截(shutdown.real也no-op化,真命令=shutdown.real.real);auto_7models.sh(ultralytics自装+court48 COCO转换+五集串行yolo11n@960/640+指标json+尾部不关机);watcher3挂SEED_VARIANCE_FULL.txt标志|GPU全夜轴: night3→dawn(~06:30)→7m链(~09:30)→待机
+[05:0x] roster+trackersAB方案v2|主Agent|**完整执行方案v2入库+H800数据拉取三绿一补**|RID-Lead+S1-S5编排(T0-T8每步prompt+验收硬指标);trackers HEAD=e38b17a双源一致;supervision✅;主素材cctv_dal_hou.mp4补拉中;SportsMOT弃(Tier2独立支撑);BasketEvent=不训练(prompt血缘+赛后Teacher)|状态=T0数据确认中;待视频落地→T1/T3排GPU空窗

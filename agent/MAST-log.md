@@ -2398,3 +2398,8 @@
   ③watcher3 哨兵: SEED_VARIANCE_FULL.txt(dawn完成标志)出现→90s→screen m7发车
 - 全夜GPU时间轴更新: night3 B(~04:45)→C(~05:15)→dawn(~06:30)→7模型链(~3h→~09:30)→保持待机等用户
 - 下轮: B收官verdict; C/dawn/7m 自动接力观察
+## 2026-10-09 05:0x 第344轮(roster+trackersAB 完整执行方案v2+H800数据拉取)
+- 用户令: 基于roster身份映射与trackersAB方案写完整执行方案(Agent编排)+立即H800拉数据。
+- 交付: docs/specs/2026-10-09-roster身份映射与trackersAB完整执行方案v2.md — RID-Lead(glm-5.3)+S1-S5(flash: DataEngineer/PromptRunner/ReplayEngineer/Evaluator/QA), T0-T8 每步prompt+验收硬指标(模A 50轨≥90%/幻觉0/换场≤10min; 模B 5tracker×6段+IDF1复算对账); BasketEvent明确定位=不训练(裁定链: 功能冗余/无素材/冻结纪律), prompt血缘+赛后P2-Teacher。
+- H800数据拉取(data_pull nohup): trackers clone✅(**HEAD e38b17a 与Astra核验一致**)+supervision✅+SportsMOT=gdown参数问题弃(Tier1 ABANDONED, Tier2独立支撑); 主素材初拉find未命中→重定位 /root/autodl-tmp/data/cctv_dal_hou.mp4→补拉nohup进行中(~2.2G)。
+- 下轮: 视频落地校验(ffprobe)→T0完成→按GPU空窗排T1/T3(crop+det转储); 夜链/7模型链优先不变。
