@@ -85,4 +85,5 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 
 - 2026-10-08 13:5x（Round 41，见证模式①）：**冻结纪律 PASS**——12:00 后 git 零提交；四探针与 11:48 基线零漂移（t0 MATCH/113p+3skip/守卫 PASS/S1 零）。关键路径：等用户 SSO 点击→五步发车（build→push ECR→cdk deploy→canary→Portal 重提）；10-9 彩排依赖环境就位（旧域名 000 空窗持续）。
 - 2026-10-08 15:5x（Round 42，见证②）：四探针零漂移（MATCH/113p/守卫PASS/S1零）。冻结后唯一提交 949012c1e（传球目标泄漏抽检台）——**裁定不违规**：改动全在 basketjev/eval 工具+tools/target_audit 独立 UI，产品链（cv/world_model/agent/aws）零触碰，纯 QA 工具新文件。门户三区无变化（配给未到），部署块继续等。
+- 2026-10-08 17:5x（Round 43，见证③）：四探针零漂移（MATCH/113p/守卫PASS）。冻结后新增 4 提交全部 `fix(audit)` 域（basketjev/eval+train+tools/target_audit，产品链零触碰）——含用户 audit_001 亲手抓出的球轨迹重建公式 bug 修复，属冻结期允许的"修错误事实"类；**裁定不违规**。门户无变化。
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
