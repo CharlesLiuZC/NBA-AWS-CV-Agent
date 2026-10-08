@@ -1408,3 +1408,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 - 证明边界已写入 `report.md` / `acceptance_report.json`：future-isolation 机械项仅证明 14.5s 前未显示传接关系，不证明全部决策特征隔离；离线稀疏脚点插值可使用后一个 knot，实时/严格因果在线状态估计仍 `UNVERIFIED`；13 项 fixture 不代表真实 CV 准确率。
 - Remaining gap：自动 court、自动身份连续性、严格因果在线状态估计和生产 ClaimGate/RunBundle/AgentCore 接入。下一步若进入生产化，应先补这些证据，不扩大本次手工 source-bound PASS。
 **§43-40 审计Round46（10-08 23:5x，见证⑥）**：rebase 吸收远端 3 提交（48a0fc7ed CI 可选依赖修复=Round32 风险闭环）；pytest 238p（basketjev 测试本地复活）；push 网络窗口挂起待重试。
+**§43-41 审计Round47（10-09 01:5x，见证⑦·彩排日）**：夜链 6 提交不违规（训练/文档域）；LAYA 对照 41pp 实证入账；JevOmni Teacher 解锁中；watcher 事故自愈。**彩排未开局——门户配给/SSO 仍为唯一等待**（见证持续点名）。
