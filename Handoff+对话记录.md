@@ -1443,3 +1443,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 - 用户转发微信文件《2026-10-09-BasketEvent与NBA-AWS融合评估.md》（出自 `_sync-main-20261009` 副本/HEAD 6b14a15 的另一会话，路径根 D:/User/）。审计：**事实层 100% 准确**（四项新主张独立核实：上游提交时间 2026-08-22/sam3 gitlink 5dd401d/示例视频 6.3MB/6b14a15 在本地对象库存在）；判断层与附件1/2 口径统一无新分歧；两处过时（EventCandidate 已实现产出 6 候选；sync 副本基准不适用本副本）、一处略激进（PBP 核验应归 P1 非赛前 P0）。
 - 执行：归档+批注 → `docs/specs/2026-10-09-BasketEvent与NBA-AWS融合评估-sync副本审计归档.md`；experiments/basketevent/README.md G0 补全（HF revision 85aaa3ce/提交时间/gitlink/sha256/TimeSformer 覆盖关系）。不执行：P1-P3、§10 清单（零违反）、sync 相关 git 操作。
 **§43-42 审计Round48（10-09 03:5x，见证⑧·夜间）**：2 提交不违规（训练/文档域）；四探针 MATCH/238p/守卫 PASS。门户配给持续未到=彩排唯一等待。
+**§43-43 审计Round49（10-09 05:5x，见证⑨）⚠️彩排日产品链测试红**：pytest 6 FAILED 全在 tests/broadcast_graphics/（untracked 在途线 04:16 落盘：NaN守门/mask绑定/遮挡ledger/渲染器撤回）——T5/T6 图形层在途 P0 补缺，属主活跃开发中，非冻结违规；**但今日彩排/提交若含此模块须先转绿**（V8/V4 撤回依赖面）。已 DEGRADED 记录，处置归图形线。
