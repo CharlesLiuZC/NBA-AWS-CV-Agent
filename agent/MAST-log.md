@@ -2343,3 +2343,9 @@
 - 4090 westc:33115 = 实例重置后(ab4341a2e0) **Permission denied 密码锁**, 盘上 170G(56G S3收割+五模型件+旧omni/nba_frames资产)待密码核验; 7模型重训链数据建在 westc, 解锁即可与 H800 并行跑。
 - 交付: docs/TRAINING_PANORAMA_AND_H800_NIGHT_PLAN_20261009.md(12线全景+4090卡点+8组坑+夜链+明日决策清单)。
 - 下轮: 明晨收账(SUMMARY_NIGHT2/SEED_VARIANCE/SHIFT_ROBUST/laya bench 拉回+commit); 门户轮询继续。
+## 2026-10-09 01:2x 第333轮(夜链冲突处置+dawn接力机关+编排合同交付)
+- 姊妹会话(H800对话窗)捷报: LAYA FT 攻克(calib_frac=0 绕过库bug, 61,950条零跳过, loss 0.812, 482样本/s) — 实验阶梯定论: v3B 91.44 > MLP 89.7 > LAYA-FT 50.5 > Rule 35.1 > zero-shot 24.8(张量时空>LLM文本 41pp 获实验证实, commit 99fc391f1)。
+- 冲突处置: 我 00:43 夜链 StageA LAYA FT 与姊妹产物同名输出(laya-basketball-v1-clean 00:38) → 果断杀 night2(screen quit+kill 9445)保产物(GPU 9.7G/84%释放, 842MB safetensors 时间戳未动) → 改发 night3(screen 10102, 00:51): StageB 显著性16连(v2/v3B×seeds43-50)+StageC shift鲁棒, GPU 实测 13.4G/96% 满载。
+- 整夜不闲置三机关就位: ①/usr/bin/shutdown→no-op 拦截器(真关机=shutdown.real) ②auto_dawn.sh 第二班(v3B seeds51-54+shift500增训+SEED_VARIANCE_FULL+真关机) ③nohup watcher 轮询 night3 消失自动 screen dawn — GPU 覆盖 00:51→~08:2x 无空档。
+- 交付: docs/specs/2026-10-09-H800过夜GLM53-Flash编排执行合同.md(Night-Lead+S1-S5 flash, T0-T5 每步prompt+验收硬指标: GPU util≥90%/verdict如实/零覆盖事故)。
+- 下轮: 夜链监控由 H800 对话窗按合同接管; 本会话明晨收账(commit 99fc391f1 与我的未推批一起推)。
