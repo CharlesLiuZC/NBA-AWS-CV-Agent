@@ -2349,3 +2349,8 @@
 - 整夜不闲置三机关就位: ①/usr/bin/shutdown→no-op 拦截器(真关机=shutdown.real) ②auto_dawn.sh 第二班(v3B seeds51-54+shift500增训+SEED_VARIANCE_FULL+真关机) ③nohup watcher 轮询 night3 消失自动 screen dawn — GPU 覆盖 00:51→~08:2x 无空档。
 - 交付: docs/specs/2026-10-09-H800过夜GLM53-Flash编排执行合同.md(Night-Lead+S1-S5 flash, T0-T5 每步prompt+验收硬指标: GPU util≥90%/verdict如实/零覆盖事故)。
 - 下轮: 夜链监控由 H800 对话窗按合同接管; 本会话明晨收账(commit 99fc391f1 与我的未推批一起推)。
+## 2026-10-09 01:3x 第334轮(JevOmni 解锁: token+aria2 多段)
+- 用户供 HF Access Token(已脱敏: hf_zgX***, 注入 H800 ~/.bashrc HF_TOKEN, 未入任何 git 文件)。
+- 截图判明: akhilaaa3/Jev-Omni 为 **apache-2.0 公开模型**(非 gated!) — 此前 403=xet 通道问题; "Use this model" 裁定选 Transformers(Colab/Kaggle 为在线 notebook 不适用)。
+- 实测: hf-mirror HEAD 302 通; 单流仅 1.3MB/s → conda 装 aria2(conda-forge) → 16 连接并行实测 **11MB/s, 7.3G/22G(32%) ETA 22min**(nohup PID 12765, log=logs/night2/jevomni_aria2.log)。12B BF16 完整权重落地后 JevOmni 离线 Teacher 就绪(明晨 dawn 后 GPU 冒烟)。
+- 夜链不受影响(night3 GPU 满载中); 明晨收账清单+JevOmni 完成校验。
