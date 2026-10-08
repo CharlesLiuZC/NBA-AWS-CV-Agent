@@ -86,3 +86,10 @@
 ## 9. 4090 解锁待办（用户给密码后立即可做）
 
 核验 56G+旧线资产完整性 → 7 模型重训链 3h（screen 链）→ b1/b2 全量推理 → omni boot7 包 → 大数据集三件拉取（turbo/镜像）。4090（24G）与 H800 并行不抢卡。
+
+
+## 10. 状态勘误与解锁（2026-10-09 01:5x 追加）
+
+- **JevOmni 解锁**：`akhilaaa3/Jev-Omni` 为 apache-2.0 公开模型（非 gated，§2 表中"gated 权限阻塞"作废）；token+aria2 16 连接已开下载（11MB/s，ETA ~30min）。训练/评测计划见编排合同 §T6（J0-J3）。
+- **夜链事故与修复**：dawn watcher 因非交互 shell 无 SCREENDIR 误判 night3 结束 → 00:53 dawn 提前发车与 night3 并行抢卡 → 01:3x 处置（杀 dawn 保 night3 独占，watcher2 改 SUMMARY_NIGHT3.json 文件标志检测）；处置中第 5 次踩 pkill -f 自匹配坑（ssh 会话自杀，已固化"kill 用独立调用+按 PID"纪律）。
+- **4090**：用户已开机但为**无卡模式**（cgroup 2G）且 SSH 仍密码锁——盘查与迁移待密码；迁移评估见合同 §T7（经 fswestb1 共享存储，7 模型链数据 <2G 优先）。
