@@ -50,7 +50,7 @@ jobs:
       - name: Compile and test
         run: |
           python -m compileall -q aws agent/commentator agent/personality
-          python -m pytest tests cv/tests --disable-warnings -p no:cacheprovider
+          python -m pytest tests cv/tests --disable-warnings -p no:cacheprovider -rs
           (cd agent && python -m tests.test_offline)
           python -m unittest discover -s aws/tests -p 'test_*.py'
       - name: Build deployable containers locally

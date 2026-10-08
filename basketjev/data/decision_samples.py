@@ -251,7 +251,10 @@ def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
     if mode == "decision":
         ev_pos = np.array(sorted(p for p, _, _ in picks), dtype=int) \
             if picks else np.empty(0, dtype=int)
-        live = G.f.index[G.f["possessor_id"].notna()].to_numpy()
+        # Pandas may return a read-only view here; sampling mutates in place.
+        # Request an owned array so deterministic shuffling works across pandas
+        # versions and copy-on-write settings.
+        live = G.f.index[G.f["possessor_id"].notna()].to_numpy(copy=True)
         rng.shuffle(live)
         want = hold_per_game if hold_per_game is not None else max(1, len(picks) // 3)
         added = 0

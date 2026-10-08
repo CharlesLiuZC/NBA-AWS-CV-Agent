@@ -23,6 +23,29 @@ from visual_spec import spec as vspec  # noqa: E402
 
 GOLD_CLAIMS = ROOT / "claims" / "claim_graph.json"
 GOLD_SPEC = ROOT / "artifacts" / "gold" / "episode_houdal_0201" / "visual_spec.json"
+GOLD_MANIFEST = ROOT / "artifacts" / "gold" / "episode_houdal_0201" / "manifest.json"
+GOLD_WINDOW_RACE = ROOT / "artifacts" / "gold" / "episode_houdal_0201" / "window_race.json"
+GOLD_WORLDSTATE = (
+    ROOT / "artifacts" / "runs" / "20261002-164143-0362da728ad6" / "worldstate_ball.jsonl"
+)
+
+# The production golden bundle is intentionally excluded by .gitignore because it
+# contains local evidence/media.  Do not turn an absent evidence bundle into a
+# collection error (or fabricate a passing fixture in CI); make the limitation
+# explicit and run every contract below when the bundle is provisioned locally.
+_GOLD_EVIDENCE_AVAILABLE = all(
+    path.is_file()
+    for path in (GOLD_SPEC, GOLD_MANIFEST, GOLD_WINDOW_RACE, GOLD_WORLDSTATE)
+)
+pytestmark = pytest.mark.skipif(
+    not _GOLD_EVIDENCE_AVAILABLE,
+    reason=(
+        "visual-spec golden evidence bundle is not provisioned; "
+        "provide artifacts/gold/episode_houdal_0201/{manifest.json,window_race.json,visual_spec.json} "
+        "and artifacts/runs/20261002-164143-0362da728ad6/worldstate_ball.jsonl "
+        "to run the frozen contract tests"
+    ),
+)
 
 
 @pytest.fixture(scope="module")

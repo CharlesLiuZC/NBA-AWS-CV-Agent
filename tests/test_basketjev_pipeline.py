@@ -98,7 +98,9 @@ def test_future_isolation(canonical):
 
 
 def test_model_forward_and_visibility():
-    import torch
+    torch = pytest.importorskip(
+        "torch", reason="basketjev model test requires the training-line PyTorch runtime"
+    )
     from basketjev.model import BasketJEV, BasketJEVConfig
     torch.manual_seed(0)
     B, S, T = 2, 10, 21
