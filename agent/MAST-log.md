@@ -2336,3 +2336,10 @@
 - 真实接线smoke(零触碰冻结脚本): batch_runner编排 run_manifest.py check×2(真manifest=PASS/篡改=FAIL exit1) — 整批RC=1不伪装成功/check_ok重跑SKIPPED_CACHED/篡改任务attempts1→2 state原子 — T1×T2闭环实证(wiring_smoke_summary.json)
 - 合同剩余: golden_retrain/rfpk换接adapter(待工单,动在用训练脚本建议赛后);场景补标transition/replay(需队友E盘帧或本地视频重抽帧+视觉标注,待用户排期)
 - 下一动作: 门户口径轮询恢复; 组织方配给仍未到(部署块等待中)
+## 2026-10-09 00:5x 第332轮(训练全景盘点+H800过夜链发车)
+- 用户令: 全训练对话考古+4090卡点+H800过夜规划。两路子代理(32会话精读+仓库/记忆盘点)+H800四轮实机探测完成。
+- 实况: H800 westb:42877 开机闲置(80G/0%)→**auto_night2 已发车**(screen 9420, 00:43): StageA LAYA device补丁+clean FT+bench → StageB BasketJEV 显著性16连(v2/v3B×seeds43-50)+Welch t → StageC shift鲁棒增训+双eval → SUMMARY+自动关机; watchdog 10h; 心跳 logs/night2/night2_status.json; ~6.5h 预计 07:1x 完。
+- 关键诊断: LAYA FT 崩=laya0.4.0 库 calibration 路径 device='cpu'(栈实锤 train.py:718→617), 补丁=_forward 首行强制 next(model.parameters()).device(幂等); JevOmni 底座=Gemma4Unified HF **gated 403=权限非网络**, 需用户 HF token, 夜链仅20min试探留证。
+- 4090 westc:33115 = 实例重置后(ab4341a2e0) **Permission denied 密码锁**, 盘上 170G(56G S3收割+五模型件+旧omni/nba_frames资产)待密码核验; 7模型重训链数据建在 westc, 解锁即可与 H800 并行跑。
+- 交付: docs/TRAINING_PANORAMA_AND_H800_NIGHT_PLAN_20261009.md(12线全景+4090卡点+8组坑+夜链+明日决策清单)。
+- 下轮: 明晨收账(SUMMARY_NIGHT2/SEED_VARIANCE/SHIFT_ROBUST/laya bench 拉回+commit); 门户轮询继续。
