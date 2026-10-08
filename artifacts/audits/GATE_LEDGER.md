@@ -77,4 +77,10 @@ G0/G1/G2/G3/G4/G6/G7 = **NOT_RUN 或 DEGRADED**（配套②§6.2：当前 checko
 - 2026-10-08 05:5x（Round 37）：基线 t0 MATCH+113p/2skip；push 闭环。**AWS 试炼账号 09:00 全清**（数据地图 v1：S3 98.66GB→三副本，D盘 37G 镜像完/4090 收割中，47场mp4 唯一副本迁 4090）——T8α/V10 CloudFront 证据标注为历史性，比赛日重部署重取证。macau 四跑根因=系统代理端口拒接→显式直连修复。距冻结线 ~6h。
 - 2026-10-08 07:5x（Round 38，冻结线前末轮全功能）：基线 t0 MATCH+113p/3skip。**S3 收割零遗留独立抽查**：D盘镜像 artifacts/aws_recovery_1007/（awsbatch/+recovery_manifest.json）在盘；主Agent 297轮报 125,377 对象 100% 落地+绿色信号（AWS 清空可执行→404 探针→部署块→Portal 重提）。basketjev Day2 套件+V3-B CourtRelationEdge 入库。S1 脱敏未 commit/T1 gold=0 维持。**下轮起进入冻结后只读见证模式**。
 - 2026-10-08 09:5x（Round 39，冻结线前末轮）：基线 t0 MATCH；**CloudFront 000=试炼栈清空执行中**（历史性标注兑现）。T1 9tp draft 预检纪律全绿+🟡schema 集成缺口（见 T1 行）。A2 守卫已修（维持 PASS）；S1 脱敏仍未 commit。**下轮起只读见证模式**。
+## ★ 冻结时点基线（2026-10-08 11:48，审计亲测四探针）
+- t0 verify **MATCH** / pytest **113p+3skip** / no-bypass 守卫 **PASS**（干净7/缺口3/新违规0，A2 修复态）/ S1 工作区 **0 命中**（990340d33 已 commit 脱敏；⚠️git 历史旧 commit 仍含口令，轮换=根治，purge 可选）
+- 悬置移交冻结后清单：T1 draft 人工复核 5 项裁决（gold_9tp/v1 校验已过）/ S1 服务器轮换 / T5 接线 / V10 后两项（比赛账号重部署后）
+- AWS 试炼栈清空执行中（CloudFront 000）；数据三副本闭环（D盘37G+4090 56G+OSS 76.3G）
+- 本线自此转**只读见证模式**
+
 - 2026-10-06 03:5x（Round 6）：T2 切片1 独立复核全绿——t0 verify MATCH、pytest tests/ 33/33、no_bypass_guard.py exit=0、make_demo:126 import 实证、teacher.py 三层钉死亲读、state_builder as-of 亲读。三方一致（卡5自报=主Agent 132轮验收=审计亲跑）。
