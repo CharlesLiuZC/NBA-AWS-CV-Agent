@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>传球目标泄漏抽检台 · BasketJEV</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --mut:#94a3b8;
+          --actor:#ef4444; --mate:#3b82f6; --opp:#64748b; --gold:#22c55e;
+          --pred:#f59e0b; --ball:#eab308; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.5 "Segoe UI",system-ui,sans-serif; display:flex; }
+  #list { width:250px; background:var(--card); height:100vh; overflow:auto;
+          border-right:1px solid #334155; flex:none; }
+  #list .item { padding:8px 12px; cursor:pointer; border-bottom:1px solid #334155; }
+  #list .item:hover { background:#273449; }
+  #list .item.sel { background:#334155; border-left:3px solid var(--pred); }
+  #list .tag { font-size:11px; padding:1px 6px; border-radius:8px; margin-right:4px; }
+  .ok { background:#14532d; color:#86efac; } .bad { background:#7f1d1d; color:#fca5a5; }
+  .verdict-ok { background:#14532d; } .verdict-leak { background:#7f1d1d; }
+  .verdict-unsure { background:#78350f; } .verdict-skip { background:#374151; }
+  #main { flex:1; padding:18px; overflow:auto; height:100vh; }
+  h2 { margin:0 0 4px; font-size:16px; }
+  .sub { color:var(--mut); font-size:12px; margin-bottom:10px; }
+  .wrap { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+  canvas { background:#0b1220; border:1px solid #334155; border-radius:8px; }
+  .panel { background:var(--card); border-radius:8px; padding:14px; min-width:300px; }
+  .bar { height:16px; background:#334155; border-radius:4px; overflow:hidden;
+         margin:3px 0; position:relative; }
+  .bar .fill { height:100%; }
+  .bar .lab { position:absolute; inset:0; font-size:11px; padding:1px 6px;
+              color:#fff; text-shadow:0 1px 2px #000; }
+  button { background:#2563eb; color:#fff; border:0; border-radius:6px;
+           padding:8px 14px; cursor:pointer; font-size:13px; margin:4px 4px 0 0; }
+  button.warn { background:#b45309; } button.good { background:#15803d; }
+  button.gray { background:#475569; }
+  .help { background:#0b1220; border:1px dashed #475569; border-radius:8px;
+          padding:12px; margin-bottom:12px; font-size:12.5px; color:var(--mut); }
+  .help b { color:var(--ink); }
+  table.kv { font-size:12px; color:var(--mut); border-spacing:6px 2px; }
+  table.kv b { color:var(--ink); }
+  #export { position:fixed; right:18px; bottom:14px; }
+</style>
+</head>
+<body>
+<div id="list"></div>
+<div id="main">
+  <div class="help">
+    <b>判什么：</b>下图只含 ≤T0 的信息（结构保证）。请回答——仅凭画面里这些（各人 2 秒轨迹、
+    T0 位置/速度、球的轨迹与高度、视锥），模型/人能否<b>合理推断</b>出绿圈（真实接球人）？
+    若"球在 T0 已明显朝某人飞/已在他手上"→ 属<b>起始帧识别语义</b>（预期内，标 inferable）；
+    若"画面信息根本指向另一人"→ 疑<b>标签或特征泄漏</b>（标 leak-suspect）；
+    若"信息不足难判"→ 标 unsure。<b>橙圈</b>=模型预测；槽位分数条见右栏（1..9 对应 slots 1..9）。
+  </div>
+  <h2 id="title"></h2>
+  <div class="sub" id="subtitle"></div>
+  <div class="wrap">
+    <canvas id="court" width="760" height="420"></canvas>
+    <div class="panel">
+      <div style="font-weight:600;margin-bottom:6px">模型目标分数（槽 1..9）</div>
+      <div id="bars"></div>
+      <table class="kv" id="kv"></table>
+      <div style="margin-top:10px;border-top:1px solid #334155;padding-top:8px">
+        <b style="font-size:12px">你的裁定：</b><br>
+        <button class="good"  onclick="verdict('inferable')">可推断（正常）</button>
+        <button class="warn"  onclick="verdict('unsure')">难判</button>
+        <button class="gray"  onclick="verdict('label_wrong')">标签可疑</button>
+        <button style="background:#b91c1c" onclick="verdict('leak_suspect')">疑似泄漏</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button id="export" onclick="exportVerdicts()">导出裁定 JSON</button>
+<script>
+let DATA=null, cur=0;
+const verdicts = JSON.parse(localStorage.getItem('tg_verdicts')||'{}');
+
+function load(cb){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.json';
+  inp.onchange=e=>{const f=e.target.files[0];const r=new FileReader();
+    r.onload=()=>{DATA=JSON.parse(r.result);cb();};r.readAsText(f);};
+  inp.click();
+}
+
+function drawCourt(s){
+  const c=document.getElementById('court'), g=c.getContext('2d');
+  const W=c.width,H=c.height, sx=W/104, sy=H/60, ox=5*sx, oy=5*sy;
+  const X=x=>ox+x*sx, Y=y=>oy+y*sy;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle='#334155'; g.lineWidth=2;
+  g.strokeRect(X(0),Y(0),94*sx,50*sy);
+  for(const x of [19,47,75]) { g.beginPath(); g.moveTo(X(x),Y(0)); g.lineTo(X(x),Y(50)); g.stroke(); }
+  g.beginPath(); g.arc(X(94),Y(25),6*sx,Math.PI*0.5,Math.PI*1.5,true); g.stroke();
+  g.fillStyle='#94a3b8'; g.font='11px sans-serif';
+  g.fillText('篮筐 →',X(88),Y(27)); g.fillText('T0 视角：进攻朝右',X(4),Y(53));
+
+  // ball trajectory (yellow)
+  g.strokeStyle='#eab308'; g.lineWidth=2; g.setLineDash([4,3]); g.beginPath();
+  s.ball_traj_xy.forEach((p,i)=> i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));
+  g.stroke(); g.setLineDash([]);
+  const bt=s.ball_traj_xy[s.ball_traj_xy.length-1];
+  g.fillStyle='#eab308'; g.beginPath(); g.arc(X(bt[0]),Y(bt[1]),5,0,7); g.fill();
+  g.fillStyle='#0f172a'; g.font='9px sans-serif'; g.fillText('球',X(bt[0])-4,Y(bt[1])+3);
+
+  // player trails + T0 dots
+  s.slots.forEach((sl,i)=>{
+    if(!sl.present) return;
+    const col = sl.is_actor?'#ef4444':(sl.same_team?'#3b82f6':'#64748b');
+    g.strokeStyle=col; g.lineWidth=1.6; g.globalAlpha=.55; g.beginPath();
+    sl.traj_xy.forEach((p,k)=> k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));
+    g.stroke(); g.globalAlpha=1;
+    g.fillStyle=col; g.beginPath(); g.arc(X(sl.t0_xy[0]),Y(sl.t0_xy[1]),7,0,7); g.fill();
+    g.fillStyle='#fff'; g.font='bold 10px sans-serif';
+    g.fillText(sl.is_actor?'A':(i), X(sl.t0_xy[0])-3, Y(sl.t0_xy[1])+3.5);
+    // speed arrow
+    const L=sl.t0_speed*0.25;
+    if(L>0.5){ const p2=sl.traj_xy[sl.traj_xy.length-2]||sl.t0_xy;
+      const dx=sl.t0_xy[0]-p2[0], dy=sl.t0_xy[1]-p2[1], n=Math.hypot(dx,dy)||1;
+      g.strokeStyle=col; g.beginPath(); g.moveTo(X(sl.t0_xy[0]),Y(sl.t0_xy[1]));
+      g.lineTo(X(sl.t0_xy[0]+dx/n*L),Y(sl.t0_xy[1]+dy/n*L)); g.stroke(); }
+  });
+  // gold receiver ring (green, slots[gold] i.e. index gold+1)
+  const gi=s.gold_slot+1, gs=s.slots[gi];
+  if(gs&&gs.present){ g.strokeStyle='#22c55e'; g.lineWidth=3;
+    g.beginPath(); g.arc(X(gs.t0_xy[0]),Y(gs.t0_xy[1]),13,0,7); g.stroke();
+    g.fillStyle='#22c55e'; g.font='bold 11px sans-serif'; g.fillText('真实',X(gs.t0_xy[0])+14,Y(gs.t0_xy[1]-10)); }
+  // model pred ring (orange)
+  const pi=s.model_pred_slot+1, ps=s.slots[pi];
+  if(ps&&ps.present){ g.strokeStyle='#f59e0b'; g.lineWidth=3; g.setLineDash([5,3]);
+    g.beginPath(); g.arc(X(ps.t0_xy[0]),Y(ps.t0_xy[1]),18,0,7); g.stroke(); g.setLineDash([]);
+    g.fillStyle='#f59e0b'; g.font='bold 11px sans-serif'; g.fillText('预测',X(ps.t0_xy[0])+20,Y(ps.t0_xy[1]+2)); }
+}
+
+function render(){
+  const s=DATA.samples[cur];
+  document.getElementById('title').textContent=`${s.sample_id}  ${s.correct?'✔ 模型预测正确':'✘ 模型预测错误'}`;
+  document.getElementById('subtitle').textContent=
+    `gold 槽 ${s.gold_slot+1}（绿） · pred 槽 ${s.model_pred_slot+1}（橙） · shot_clock=${s.shot_clock_t0} · 球高 z=${s.ball_z_t0}ft`;
+  drawCourt(s);
+  const bars=document.getElementById('bars'); bars.innerHTML='';
+  const mx=Math.max(...s.model_probs);
+  s.model_probs.forEach((p,i)=>{
+    const row=document.createElement('div');
+    const isGold=i===s.gold_slot, isPred=i===s.model_pred_slot;
+    row.innerHTML=`<div class="bar"><div class="fill" style="width:${(p*100/mx)|0}%"></div>
+      <div class="lab">槽${i+1} ${isGold?'【真实】':''}${isPred?'【预测】':''} ${p.toFixed(3)}
+       ${DATA.samples[cur].slots[i+1].same_team?'友':'敌'} ${DATA.samples[cur].slots[i+1].visible?'见':'盲'}</div></div>`;
+    bars.appendChild(row);
+  });
+  const kv=document.getElementById('kv');
+  kv.innerHTML=`<tr><td>槽内 ball 距离(T0)：</td><td><b>${DATA.samples[cur].slots.map(x=>x.ball_dist_t0).slice(0,4).join(' / ')}…ft</b></td></tr>
+  <tr><td>说明：</td><td>仅 ≤T0 特征（结构性保证）</td></tr>`;
+  document.querySelectorAll('#list .item').forEach((el,i)=>el.classList.toggle('sel',i===cur));
+}
+
+function verdict(v){
+  verdicts[DATA.samples[cur].sample_id]=v;
+  localStorage.setItem('tg_verdicts',JSON.stringify(verdicts));
+  buildList(); if(cur<DATA.samples.length-1){cur++;render();}
+}
+function buildList(){
+  const L=document.getElementById('list'); L.innerHTML='';
+  DATA.samples.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='item'+(i===cur?' sel':'');
+    const v=verdicts[s.sample_id];
+    d.innerHTML=`<span class="tag ${s.correct?'ok':'bad'}">${s.correct?'对':'错'}</span>`+
+      (v?`<span class="tag verdict-${v==='inferable'?'ok':v==='leak_suspect'?'leak':v==='unsure'?'unsure':'skip'}">${({inferable:'可推断',unsure:'难判',leak_suspect:'疑泄漏',label_wrong:'标签疑'})[v]}</span>`:'')+
+      ` ${s.sample_id}`;
+    d.onclick=()=>{cur=i;render();buildList();};
+    L.appendChild(d);
+  });
+}
+function exportVerdicts(){
+  const out={exported_at:new Date().toISOString(),n:Object.keys(verdicts).length,verdicts};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));
+  a.download='target_audit_verdicts.json'; a.click();
+}
+// boot: auto-load via fetch fallback, else file picker
+fetch('audit_samples.json').then(r=>r.json()).then(d=>{DATA=d;cur=0;buildList();render();})
+ .catch(()=>{load(()=>{cur=0;buildList();render();});});
+</script>
+</body>
+</html>
