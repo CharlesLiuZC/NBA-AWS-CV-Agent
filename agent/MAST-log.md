@@ -2403,3 +2403,9 @@
 - 交付: docs/specs/2026-10-09-roster身份映射与trackersAB完整执行方案v2.md — RID-Lead(glm-5.3)+S1-S5(flash: DataEngineer/PromptRunner/ReplayEngineer/Evaluator/QA), T0-T8 每步prompt+验收硬指标(模A 50轨≥90%/幻觉0/换场≤10min; 模B 5tracker×6段+IDF1复算对账); BasketEvent明确定位=不训练(裁定链: 功能冗余/无素材/冻结纪律), prompt血缘+赛后P2-Teacher。
 - H800数据拉取(data_pull nohup): trackers clone✅(**HEAD e38b17a 与Astra核验一致**)+supervision✅+SportsMOT=gdown参数问题弃(Tier1 ABANDONED, Tier2独立支撑); 主素材初拉find未命中→重定位 /root/autodl-tmp/data/cctv_dal_hou.mp4→补拉nohup进行中(~2.2G)。
 - 下轮: 视频落地校验(ffprobe)→T0完成→按GPU空窗排T1/T3(crop+det转储); 夜链/7模型链优先不变。
+## 2026-10-09 05:5x 第345轮(v9 完整方案+GPU轴排满至13:00)
+- 用户两令: ①确保H800高效训练到8点验收 ②v9中文扩量输出完整md。
+- 交付: docs/specs/2026-10-09-omni解说LoRA-v9中文扩量完整执行方案.md — V9-Lead+S1-S4(flash), boot9五步落地(wav迁移/ASR/组装/训练/双评估), 判定矩阵(守v5 -44.1%为底线, 不达标弃用零损失), 时间线全图。
+- GPU 轴已排满全自动: 夜链→dawn(watcher2)→7模型链(watcher3)→**ASR 16场转写(watcher4本轮实挂: faster-whisper 1.2.1装入basketjev env+asr_batch.py int8_float16 GPU+auto_asr.sh断点续跑+检测all_done_keep_alive发车)**→v9训练(S3检测asr完成发车)→双评估 — 覆盖至~12:00。
+- 迁移: mig3 nohup运行中(zh_bili wav+cctv16k+faster-whisper模型+Qwen基座21G, 4090直连)。
+- 8点验收清单已写入方案§7: GPU满载可见+夜链七件套+mig3落地+dawn报告。
