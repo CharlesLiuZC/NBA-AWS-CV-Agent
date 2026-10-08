@@ -2330,3 +2330,9 @@
 - 偏差如实记录: 合同路径D:/NBA-AWS不存在(真实=D:/Desktop/NBA AWS); batch_runner原不存在(新建); 执行计划doc不存在(以合同为计划)。
 - 交付: artifacts/quality/riskfix1008-2230/{baseline,evidence_inventory,final_report}.{json,md}; 6模块+6测试全untracked待用户裁定commit(冻结规则允许tools/tests/basketjev域)。
 - 下轮: 用户commit裁定后接线试跑; 场景补标; 门户轮询继续。
+## 2026-10-09 00:2x 第331轮(冻结完整性批推送+真实接线smoke)
+- 用户授权 commit+push: 1d3975281(20文件7562行: 6模块+6测试+证据三件套artifacts/audits/riskfix1008-2230/+队友CV线分析v1+双日志)已推 GitHub(04a8309d7..1d3975281); push两次TLS握手失败后第三次成功(Clash抖动)
+- AOCI如实记录: maintain三次30s超时+report对riskfix路径volume_read_only,三卷保持原状未随commit变更,新模块Entry待恢复后补登记
+- 真实接线smoke(零触碰冻结脚本): batch_runner编排 run_manifest.py check×2(真manifest=PASS/篡改=FAIL exit1) — 整批RC=1不伪装成功/check_ok重跑SKIPPED_CACHED/篡改任务attempts1→2 state原子 — T1×T2闭环实证(wiring_smoke_summary.json)
+- 合同剩余: golden_retrain/rfpk换接adapter(待工单,动在用训练脚本建议赛后);场景补标transition/replay(需队友E盘帧或本地视频重抽帧+视觉标注,待用户排期)
+- 下一动作: 门户口径轮询恢复; 组织方配给仍未到(部署块等待中)
