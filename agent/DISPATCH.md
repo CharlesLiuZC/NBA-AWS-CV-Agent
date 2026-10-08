@@ -71,3 +71,11 @@
 - **P0 缺一不可**(方案 §11.1):冻结黄金回合+小金标+无旁路事实链+WindowRace 最小版+claim 撤回+23s Hero+一次陌生片换料+AWS 实证+四模式 runbook。
 - 任何与 P0 无关的横向扩张(泛语料/新服务/新模型)暂停;数据准确性>展示效果;**会撤回比会画图更优先**。
 - 主Agent(本会话)认领:T0(✅ 第一套产物已交付)+T8α 监督+全栈 Gate 状态追踪。
+
+## 密钥派发卡 · AWS 全套(2026-10-08 02:0x 主Agent,用户令 → sess_3ae4ca74 BasketJEV 线)
+
+- **派发内容**:AWS 访问全套=门户凭证+账号/区域+链式取钥机制+使用纪律,全部落在 **`tools/aws_env.local`**(gitignored,`.gitignore` L124);内含 10-05 建档的 portal URL/用户/密码+account ID+SSO start URL。
+- **取钥 SOP(两步)**:①`aws sso login --profile nba-sso`(需用户浏览器 Allow 一次;当前 SSO 已过期,这是全局唯一卡点,主Agent 同样在等)②`python tools/aws_chain_refresh.py`——自动 assume ParticipantRole 写回 `~/.aws/credentials [nba]`,打印到期时间。
+- **本机事实**:所有 ZCode 会话共享 `~/.aws`——刷新一次,全场可用;`tools/aws_chain_refresh.py` 是唯一合规刷新入口(不含任何密钥明文)。
+- **使用纪律**:region=us-east-1 唯一/不 bootstrap/不动 permissionsBoundary/临时密钥严禁落 git·文档·对话日志;远端 H800 若需 AWS,scp `~/.aws/{config,credentials}` 临时用,用完删(共享基础设施不留驻)。
+- **验收**:跑 `python -c "import boto3;print(boto3.Session(profile_name='nba').client('sts').get_caller_identity().Arn)"` 出 ARN 即通。

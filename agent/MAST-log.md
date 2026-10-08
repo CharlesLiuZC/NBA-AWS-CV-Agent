@@ -2024,3 +2024,278 @@
 - **r1h 已发(003851,g5)**:batch 8→4+accum 2→4(有效 16 不变),ROUNDS 表支持 per-round batch/accum 键;若过首 step 即进入 25ep 正式微调(~2-2.5h,3h 硬闸,checkpoint_interval=5 兜底)
 - 手册坑表补 #21(symlink containment 守卫→copytree)+#22(A10G OOM→batch/accum 覆盖);八坑战役全档
 - 回收 pass2 持续(64763 skip 增量拉新)
+
+## 10-08 02:0x 第272轮(用户令:CloudScoringArena 审计附件执行+GPT6Astra 移交)
+
+- **合理性判定**:附件与主Agent 亲测事实吻合(三栈 10-06 落后/手动 ECR 绕 CodeBuild/MediaConvert IAM 阻断/Viewer 已接 pointer);Top5 排序符合七步令③⑤——裁定合理可执行
+- **执行(附件 §8 0-2h 块,三 Subagent 并行+主Agent 居中)**:P0-1 UUID session+chat 校验(409/502)/P0-3 工作流默认 ecr+锁定 tag/P0-4 worker run 作用域(绝不回落全局)/P0-5 finalize ClaimGate 条件 CAS 指针/P0-2 附属输入摘要服务端权威化;9 文件 +584/-38
+- **验证**:aws/tests 13/13+tests/ 113p1s(basketjev 收集错=别线 WIP 缺 pandas,与本改动无关)
+- **移交**:验收单 docs/specs/2026-10-08-P0五项修复验收单-GPT6Astra.md;已推送 GitHub(deff54e04→b396fe7ce→a4251ae34)
+- **推送坑复录**:GitHub push 500=LFS locksverify(远端不支持)+Clash 端口已变 7890→7897;解法=git config lfs.locksverify false+HTTPS_PROXY=http://127.0.0.1:7897(手册候选 #23)
+- **未做(按附件顺序)**:镜像构建/三栈部署/canary/真实 AgentCore invoke(2-4h/4-6h 块,待 GPT6Astra 验收后由部署线执行)
+
+## 10-08 02:3x 第273轮(例巡·三线全绿零干预)
+
+- r1i(batch2 末班车)Pending 排队(g5 释放延迟窗,正常);pose-s-r3b Training 48min 健康(16/40→40,预计 ~1h 后完训,4h 闸充裕);回收 pass2 续传推进(skip 64763 旧+0.22GB 增量=pass1 的 338 个 400 瞬失效件在补)
+- P0 修复已推送交验收(b396fe7ce+a4251ae34);GPT6Astra 验收单在 repo
+- 下轮:r1i 上车+batch2 冒烟裁决(过=25ep 正式开跑/败=标 UNVERIFIED 收官);r3b 完训终态+产物回收
+
+## 10-08 03:1x 第274轮(回收全线收官✅)
+
+- **回收收官(回收令闭环)**:pass2 DONE(49701 新拉+64763 skip=114,464 全覆盖)+14 个 SSL 瞬断失败件手动补齐 14/14→manifest failed 清零;两 pass 总计 ~37G 落本地 artifacts/aws_recovery_1007/(model 权重 94 件+tracks+归档+datasets 全量+proof+train_omni);明早 9 点无论清空口径如何,不可再生产物已全部安全
+- 残余增量(今晚 r3b/r1i 产物)完训后随 pass3 小跑
+- r1i 仍 Pending(g5 池);pose-s-r3b Training 推进中
+
+## 10-08 03:3x 第275轮(例巡·r1i 已进 Training 9min+r3b 61min)
+
+- **r1i( batch2×accum8)Training 9min**:日志尾 "Total FLOPs"=模型摘要段——已越过全部八坑死点(pip/数据集构建/containment/模型载入/训练启动/显存),无 OOM 报错;下轮确认 epoch loss 行=正式微调开跑(~2.5h 完训)
+- pose-s-r3b 61min 健康推进(剩余 ~25ep,预计 30-40min 完训)
+- 回收线已收官(manifest failed 清零)
+- 下轮:r1i epoch 行终审;r3b 完训终态+产物 pass3
+
+## 10-08 03:5x 第276轮(用户令:训练进度/Loss/收敛汇报)
+
+- **r1i 微调正式开跑(八坑战役终胜)**:epoch 2/25 已出 Val(ema)——mAP50:95=0.9512/mAP50=1.0000/mAP75=0.9647/F1=1.0000(检出面 epoch2 即近天花板,符合 court_v3 同域+2052 增强变体特性;真正区分度在关键点精度,完训后 test116 harness 复评);节奏 ~9min/ep→25ep≈3.7h 超 3h MaxRuntime,预计 cap 于 ~ep18-20,checkpoint_interval=5+逐 ep val 兜底
+- **pose-s-r3b**:ep19/40@2.3it/s(14min/ep);loss 四代对比(ep16→19):box .9803→.9674/pose 3.418→3.331/kobj .3297→.3245/cls .7349→.7245——缓慢稳定下降,边际收益递减;4h 闸剩 ~2.6h≈11ep,预计 cap 于 ~ep30(可接受,续训增益已平)
+- 两车均健康;下轮:r1i val 轨迹续查+r3b cap 终态回收
+
+## 10-08 04:0x 第277轮(用户令:汇报 pose-n 训练史→补执行恢复令缺口)
+
+- **pose-n 三车史**:①n-121617(原始版,g5,244min 撞 240cap)——**ep34/40,末段 loss box .9373/pose 3.134,val Pose-mAP50 0.785/50-95 0.438(最优 n 资产)** ②n-r2-172937(r2 完整版)——GPU 暂停令停于 ep7/61min ③n3-fast-183358(加速版,124min 撞 120cap)——ep17/40 重训质量低(box 1.094/pose 4.096,Pose-mAP50 0.761)
+- **恢复令缺口发现**:「续跑 pose-n(优先,34/40 差6ep即出)」至今未执行(r3b 只救了 s 线)——本轮补上:n-121617 checkpoint(36.5MB)在位验证✓;直接发车撞 g6 配额满(r3b 占)→**watch_n_resume.py 守望器已挂**(60s 轮询,g6 释放即发 pose-n-r3 续 34→40,~1h 完训,9 点前收口)
+- 下轮:r3b/r1i cap 终态;n-r3 接车;三车产物 pass3 回收
+
+## 10-08 04:3x 第278轮(例巡·三线稳态+凭证刷新常态化)
+
+- 凭证链刷 OK([nba] 1h TTL 滚动续期成常态,约每轮一次);watcher 自愈验证(首发 ExpiredToken→链刷后正常轮询)
+- r3b 91min/240min(闸 ~07:00,还有 ~25ep 空间,预计自然完或 cap 于 ep38±);r1i 39min/180min(3h 闸,预计 cap 于 ~ep11-12,checkpoint_interval=5 保底可用权重)
+- n-r3 守望器等 g6 释放(预计 ~07:00 r3b 出闸→n-r3 上车 ep34→40,~1h 完训≈08:00,赶在 9 点清空前)
+- 卡点:无;待 GPT6Astra 验收 P0 修复(2-4h 部署块随后)
+- 下轮:r1i val 轨迹;r3b 完训/cap 终态;n-r3 接车
+
+## 10-08 04:5x 第279轮(用户令:AWS 体量盘点)
+
+- S3 整桶 98.66GB/125,377 对象(awsbatch/ 为主+根级 ~37 小件:published/current.json+RunBundle r0001 六件+旧 Demo raw/media);较 19:5x 盘点 +70MB(今晚失败车 output+proof+datasets+11)
+- ECR 2 仓库(commentator 87MB/worker 334MB,tag manual-v1+9f80ca33);SageMaker 无常驻服务器(即起即焚,累计 ~80 作业);三 CDK 栈+CloudFront+AgentCore READY=计算面无数据体量
+- 本地 D 盘已镜像 37G(全权重/tracks/数据集)
+
+## 10-08 05:2x 第280轮(用户令:AWS 数据迁 4090 文件存储)
+
+- **身份判明**:用户贴的 4090 实例(ab4341a2e0,系统盘 30G 无数据盘)与 westb 实例挂载**同一文件存储 fswestb1**(两侧用量 1.6T/18T/9% 完全一致)→ 经 westb 免密钥写入 /autodl-pub/data/,4090 实例同路径即见,重置不受影响
+- **迁移方案落地(tools/migrate_4090/)**:run.sh 编排器(分片 tar≤2.9G+scp 三重试+远端解压校验+marker 断点)+s3_fetch_passB.py(本地无镜像的 ~9G 补拉)+MANIFEST.md(目录/层级/所属内容/未迁项全档)
+- 范围:本地镜像除 model/训练中三数据集(pose_subcoco/rf_det_pk/court_v3)外 ~15G 直发(A 段)+S3 补拉 frames/segs/g1*/repo_snapshot 等 ~9G(B 段);media 41.9G 明确留第二批(家宽上行 ~10h+);总量 ~24G,已后台发车
+- 坑预防:2.9G 分片规避 85 分钟长流压垮 sshd 老坑;BasketJEV 训练在 westb 跑(H800 13.5G 占用),staging 走 /root/autodl-tmp(282G 空闲)不干扰
+- 下轮:迁移进度;三训练车终态
+
+## 10-08 03:5x 第281轮(用户令:tests 环境假设事故紧急修复)
+
+- **事故**:basketjev 线为 H800 venv 写的 tests/test_basketjev_pipeline.py 裸 import pandas,误入共享 tests/——Python312/CI 无 pandas 收集期 ImportError(本地全量跑须 --ignore;untracked 状态下攒批 commit 即 CI 炸)
+- **修复(未等 basketjev 训练窗)**:importorskip 双保险+文件头环境约定注记;验证 113p+2s 零错误+单文件 collect=clean skip;9200caf14 已推送,报告板闭环 ab37858c7
+- **裁定入板**:tests/ 只放三环境共绿测试,环境专属测试放各自包内;例巡对新进 tests/ 文件按此把关
+- 次生发现入池:anaconda3 numpy ABI 坏(老坑复发面)/venv_annot 缺 pandas——待协调非紧急
+- 备注:remote 0f6a023e8 审计排查提交先于本轮被拉取合入(审计线闭环工作正常)
+
+## 10-08 04:2x 第282轮(例巡·四线稳态)
+
+- 迁移 A 段 tar 中(3.9G/15G,小文件 gzip 慢属正常);r3b 124min/240min;r1i 72min/180min(val 已出 mAP50:95=0.9512@ep2);n-r3 watcher 正常轮询;凭证链刷 OK
+- tests 环境假设事故已闭环(9200caf14 推送,CI 炸弹拆除);P0 修复待 GPT6Astra 验收
+- 下轮:A 段 scp 上行启动?三车终态推进
+
+## 10-08 04:4x 第283轮(用户转发审计 A2 反馈→属主动作执行)
+
+- A2 修复(卡5 悬置 30h+,无人认领→主Agent 亲自):patch 应用+KNOWN_GAPS 登记(teacher 真读 T4 归属/fullgame_adapter docstring 误报如实)+三步负例全过(FAIL exit1 实证盲区封堵)+113p+2s;已推送,通知审计线复核 DEGRADED→PASS
+- 裁定:审计线的"即用补丁+负例文档"交付模式质量高,属主动作 10 分钟完成——卡5 类 stale 卡主Agent 以后直接代执行,不再三发改派
+
+## 10-08 05:5x 第284轮(例巡·迁移破障后稳态推进)
+
+- **迁移破障**:六发坑连环(MSYS 路径改写/大文件流超时/目录尾斜杠真凶)后 run6 连续 4 片全绿(70s/片),A 段 51 片 ~60min,随后 B 段 S3 补拉;六坑全部沉淀(tools/migrate_4090/ 修复档)
+- macau16 GLM 批重跑中(并发 3+降级重试);r3b/r1i 仍在 Training(闸未到);n-r3 watcher 正常
+- 用户令执行中:视觉标注=glm-5.3-flash 通道(tools/glm_annot_1008/glm_annot.py,Anthropic 兼容端点+ZHIPU_API_KEY)
+- 下轮:迁移 A 段收官+B 段;macau 批终态+referee 219 排队;r1i/r3b 撞闸终态
+
+## 10-08 06:2x 第285轮(例巡·A段传输收官解压中+双车临闸)
+
+- **迁移 A 段传输收官**:51 片全落(bv 8.1MB/s 尾段加速),远端 tar 解压进行中(135文件/3.6G 增长中,SSH 断开未杀进程);EXTRACT 的 exec 同步等待被切致 run6 误报 ABORT——实际远端自完成,教训=大解压应 nohup 化
+- r3b ~200min/240(闸 ~07:00);r1i 160min/180(闸 ~06:50);n-r3 watcher SSL 瞬断循环中(60s 重试自愈,可能晚 1-2 轮接车)
+- macau 批重跑推进(ann_10 仍 empty_text 一次,重试链工作)
+- run6 exit1=误报,实际 A 段成功;B 段待 A 解压完手动触发(改 nohup)
+
+## 10-08 07:1x 第286轮(用户令:09:00 全清+数据地图)
+
+- **口径终裁:今天 10-08 09:00 AWS 全部清空**,pass3 方案获批;倒计时 ~105min
+- **4090 直连收割器已发车**(screen s3pull):media 41.9G/frames/segs/g1*/repo_snapshot 等前缀,实测 12MB/s(735MB/60s)→ 预计 09:00 前完成;凭证 json 推送(1h TTL,主Agent 滚动重推,用完即删);远端 boto3 装好(镜像:清华源)
+- **数据地图 v1 落盘**:docs/DATA_MAP_20261008.md——三副本体系(S3→D 盘核心件 37G→4090 全量+大件)/逐前缀去向表/三车收割计划/不可再生物清单/可重建项清单/工具通道
+- n-r3 保底:08:40 硬停(Stopped 也上传已完成 epoch 产物——resume_pose.py 写 /opt/ml/output)
+- 下轮(07:4x):双车产物追加前缀收割;n-r3 接车确认;凭证滚动;08:40 n-r3 停车执行
+
+## 10-08 07:5x 第287轮(死线轮·收割主战)
+
+- 凭证滚动推送(收割器续命);r3b 超闸 18min 仍 Training(SageMaker 停止延迟,产物待落)
+- **4090 收割对账:r1i 2.5G 模型件已在盘!** 总 14.4G(datasets 4.3+media 6.5+archive 1.9+g2 1.2+train_omni 0.5+frames 等);剩 media ~35G @8-12MB/s → 08:50 前完成
+- macau empty_text 诊断:输出全被 thinking 块吃掉(blocks=['thinking'])→ max_tokens 16384+budget 4096 修复,四跑只补 12 失败帧(缓存续跑)
+- n-r3 watcher 正常等 g6(r3b 停止延迟顺延);08:40 硬停保底不变
+- 下轮:09:00 终局对账+数据地图 v2
+
+## 10-08 08:2x 第288轮(三车收官·收割终局)
+
+- **三车全终态**:r1i Stopped@186min(2.55GB 产物)✅/r3b Stopped@240min(110.4MB 产物)✅/n-r3 硬停提前执行(0ep 增量弃,起点双备份)✅
+- **4090 双权重落盘字节级对账**:r1i 2547285797B+r3b 110390194B 与 S3 一致;总 15G 落盘(media 6.5G 拉取中,priopull2 重排后模型优先链生效)
+- 数据地图 v2 追加(三车终态表+4090 终账+凭证清理计划);n-r3 watcher 使命完成([FIRED] 041949)
+- 剩余:media ~35G 拉取(~50min,09:00 前完成)+09:05 凭证删除+清空后 AWS 侧零残留确认
+
+## 10-08 09:1x 第289轮(用户令:TeamPortal 登录→AWS 账号链确认)
+
+- **门户登录成功**(浏览器通道,IAB,凭证不落库):du5imhgxabl0d.cloudfront.net/portal → Team41 → AWS SSO 同源(d-92674d9b56)→ 回跳已登录
+- **重大裁定:「AWS 账号未到手」实为已到手**——门户官方两步链 = 405496568869(NBAHackathon-Team41 SSO)→ switchrole 766815611718/NBAHackathonParticipantRole,**与我们 nba/nba-sso profile+aws_chain_refresh.py 完全一致且已实战数周**(70+ 作业/三栈/回收);CLI 12h 自动续期口径亦同——**bedrock 切换+AgentCore 部署两阻塞立即解锁**(账号前提成立,余下为纯工程)
+- **新情报入册**:①官方训练视频 https://comfile.csdnimg.cn/file/train_video.zip(2 files,采集清单+1) ②参赛指南两份 feishu(participant guide outline/quickstart) ③AWS services guide 在门户 /services ④**Submit entry 表单确认仍空(0/300),截止 10-10 20:00,最后一次为准**——我们 CloudFront d93lj63gvn208 已 200 可提交,待用户拍板时机
+- 浏览器 tab 保留(handoff);凭证零落库(不入 MAST/REPORT/conv 之外的任何文件)
+
+## 10-08 09:4x 第290轮(用户令:占位提交→成功)
+
+- **Submit entry 占位提交成功**:https://d93lj63gvn208.cloudfront.net(CloudFront 主域,审计确认 200/字节级对齐 latest Viewer);门户回执"Last submitted 2026/10/8 04:40:35"+60s 重提节流;审计旧风险项"Portal 提交状态未确认"关闭
+- 提交策略:10-10 20:00 截止前最后一次为准——P0 部署块(镜像/三栈/canary)完成后重提终版;节流仅 60s 无窗口风险
+- 浏览器 tab 保留 handoff
+
+## 10-08 10:2x 第291轮(例巡·三线复活+官方视频采集)
+
+- **4090 收割复活**:根因=凭证 04:42 版早过 1h TTL(09:5x 推的也是旧件),SKIP 陷阱二次踩——修=creds json 加 pushed_at 字段+远端 rm 后重推;frames 2970/10724(+300/90s=5.5f/s 复活),队列 segs→g1→media 41.9G 垫后
+- **官方 train_video.zip 4090 直下**(164M+,学术加速通道,vidpull screen);完成后转 D 盘盘点
+- **macau 四跑突破**:ann_02(真比赛帧)fixes=1/outside=26——首个结构化结果,证明 16384+4096 修复有效;ann_01 timeout 属通道偶发续跑可补
+- 卡点不变:GPT6Astra 验收未回(部署块前置);GLM 通道偶发 429/timeout
+- 下轮:收割过半对账;macau 四跑终态+referee 219 排队;部署块预备(等验收)
+
+## 10-08 10:5x 第292轮(官方 train_video.zip 接管)
+
+- 用户手下载 D:\下载\train_video.zip(171.2MB)——CRC 全档 OK;内容=训练_弗拉格2月1日(83.9M)/训练_阿门1月4日(87.3M),官方指定训练视频,时间窗与 0201 黄金回合/0104 素材吻合
+- 4090 半截直下件(164M 卡死)已清,完整版推 4090 official/ 作第二副本;数据地图 §七 增补
+- GPT6Astra 验收 prompt 已交用户转达;部署块时序裁定=清空后全量重建(连带:新 CloudFront 域名必须重提 Portal)
+
+## 10-08 11:2x 第293轮(例巡·收割大推进+macau 代理根因)
+
+- **4090 收割 23G**:segs 9/9✓ g1 21/21✓ repo_snapshot 2/2✓ code-b1 4/4✓ 全齐;frames 4000/10724;media 11 件;剩 frames ~2.4G+media ~35G≈2h
+- **macau 四跑根因=WinError 10061**(系统代理端口拒接,Clash 状态变化)——GLM 国内端点本可直连,修=build_opener(ProxyHandler({})) 显式直连,五跑已发(缓存续跑只补失败帧)
+- 官方 train_video.zip 接管完成(上轮);GPT6Astra 验收 prompt 已交用户
+- 下轮:macau 五跑终态(真帧结构化率)+referee 219 排程;收割 media 完成报绿色信号
+
+## 10-08 12:4x 第294轮(例巡·proof收官+TTL循环再刷)
+
+- **proof 5/5 收官**✅(早前"卡4/5"系读取误判);media 49/52(剩3大件,体积决定时长);frames 4939/10724(+145/75s 六路有效)
+- 凭证 TTL 循环再刷(第4次)——每 1h 一轮已成收割期固定动作;根治方案=远端 cron 自拉(需长期凭证,与安全纪律冲突,不做);替代=主Agent 每轮例巡滚动+屏死即重启(已流程化)
+- 绿色信号预计 ~13:45(media 大件+frames 尾段);届时自动执行:凭证删除→清空确认探针→数据地图 v3
+- 下轮:13:1x 中期核查;绿色信号判定与终局流程
+
+## 10-08 15:0x 第297轮(🟢绿色信号发布·零遗留达成)
+
+- **frames 10,724/10,724 收官**(第5轮凭证滚动+r1/r2 双路重跑后完成;400 批=凭证换代瞬失效已全部补齐)
+- **S3 98.66GB/125,377 对象 100% 落地 4090**(56G)+D 盘核心 37G——三副本体系闭环;4090 临时凭证/清单文件已删(用完即删✅)
+- 数据地图 v3 终版已推送(843a6c2c5)
+- **交棒用户:现在可以执行 AWS 清空**(S3 全桶/ECR/栈/实例——数据已无遗留);清空后主Agent 做 404 探针确认→部署块发车(bedrock 切换+AgentCore+新 CloudFront 域名重提 Portal)
+
+## 10-08 16:2x 第299轮(例巡·macau 任务本质洞察)
+
+- 清空探针:S3 仍在(未执行);SSO 主 session 过期(用户下次动控制面前需 login 一次)
+- **macau16 任务本质洞察(Read 实图 ann_02)**:帧=篮网vs太阳中国赛2025 快速转换镜头,画面仅中圈局部+NBA logo 可见,篮筐/罚球区全不可见——**集锦镜头上"27点全标"目标本身不成立**;GLM 的 outside 判定(26/27)实为合理输出而非失败
+- **裁定**:macau16 金标应改为"**每帧可见点子集标注**"(可见/Outside 二态,标注成本低价值高——域外泛化评测的真诉求);GLM 五跑的 outside 判定可作预填资产;27 点全标只在固定机位全景帧有意义
+- 下轮:等清空执行+SSO 刷新→404 探针→部署块;macau 改道方案与审计线对齐
+
+## 10-08 17:2x 第300轮(例巡·探针失效+macau 改道规格落板)
+
+- [nba] 静态段死透(ExpiredToken)——清空执行状态无法探测,等用户 SSO login;4090 56G+凭证已删双确认
+- macau 五跑收官(16 产物齐,成功2/16零FIX);**改道规格已落 REPORT_BOARD**(可见点子集标注+GLM outside 作预填+referee/27点转 Subagent;A2 9tp 不适用改道)
+- 三外部等待不变:清空执行/SSO 刷新/GPT6Astra 验收
+- 下轮:响应任一解锁;部署块预备件清单终核(ECR build 环境/docker)
+
+## 10-08 17:5x 第301轮(例巡·标注线 ZCode 视觉方案发车)
+
+- 纠偏:标注三件全用本地素材+ZCode Subagent(Read 读图),**不依赖外部阻塞**——上轮"无可推进"误判纠正
+- 双 Subagent 后台发车(控并发=2 避 1302):①A2 9tp 金标 draft(固定视角 27 点可全标,产出留人工复核)②referee_219 段A试点(73 帧四态复核,通过后 B/C 段再派)
+- macau16 维持 GLM outside 预填资产+改道规格(已落板),不重做
+- 外部等待不变:清空/SSO 刷新/GPT6Astra 验收
+- 下轮:双 Subagent 收割;段A 复核裁决;部署块预备
+
+## 10-08 18:4x 第303轮(A2 9tp 收官+referee 段A 在跑)
+
+- **A2 9tp 高质量收官**(Subagent 31min):draft+review 双件落盘;99 对象/possession 四态/纪律三层(jersey unknown 84.8%/rim 冲突留人工/跨帧硬证据三重)——ZCode Subagent 视觉线可靠性实证(对比 GLM-flash 2/16 零 FIX)
+- referee_219 段A 试点在跑(73 帧四态复核)
+- 下轮:段A 终态裁决;A2 draft 人工复核窗口排期(交用户);段B/C 接力
+
+## 10-08 19:3x 第305轮(S1 补commit+清空见证+schema 缺口入池)
+
+- **审计线两轮新情报消化**:①Round38 独立抽查=绿色信号确认 ✓ ②Round39=**CloudFront 000 清空兑现**(curl 实测 000,旧站下线)+A2 draft 预检**纪律全绿**(正例 PASS/反例三处精确拒/unknown 不猜=校验器强制)+**🟡集成缺口**:gold_9tp/v1 vs validate_gold(nba.gold_episode.v0) 不兼容(干跑 TypeError)→人工复核回写需转换脚本或校验器扩展(10-9 冻结前) ③**S1 脱敏未 commit 被盯**——本轮立即补(commit+push)
+- 审计线下轮起只读见证模式(冻结线流程)
+- n-r3 更正:38 秒生命零遗产(上轮已记);referee 段A 试点仍在跑
+- 下轮:S1 轮换提醒重发;schema 转换脚本;referee 段A 收口
+
+## 10-08 20:2x 第308轮(更正:draft 不入库,走本地分发)
+
+- 更正上轮"draft 已 commit"误报:artifacts/* 全目录 gitignore(.gitignore L17,金标从未入 git 的既有先例)——**尊重规则不 -f 强入**;draft 分发路径=本地工作树(审计线/人工复核同机直读),另已存 4090 可选
+- 校验结论不变:gold_9tp/v1 --filled 61 ok/0 FAIL EXIT=0(本地验)
+- S1 compose 脱敏已入库(990340d33,compose 是代码文件本就应跟踪)
+
+## 10-08 21:1x 第309轮(段A 试点通过+B/C 接力)
+
+- **referee 段A 试点高质量通过**(73帧/1009框全覆盖):KEEP 389/FIX 159/ADD 123/**DEL 338(33%=预标噪声实锤)**;三大系统性错误模式=同人双色框(40+组)/整帧类别反转(白衣球员→referee)/环境人员误标(观众/教练/贴图);交付含 73 张画框复核图+决策底稿,坐标全部界内校验
+- **段B/C 双 Subagent 接力发车**(同法+段A口径参考);备注:段A 含 LAL@WSH 等非火箭素材帧(按任务仅框复核)
+- A2 9tp draft 已过 gold_9tp/v1 校验待人工复核(5 项裁决)
+- 下轮:B/C 收割→219 全量汇总(四态+系统性模式);汇总后裁判线价值评估(修后数据回灌 FT 训练?)
+
+## 10-08 23:5x 第314轮(段C 收官·段B 书写中)
+
+- **段C 完成**:73帧/预标975框→决策1068条(KEEP453/FIX162/DEL354/ADD99+uncertain52);系统性模式=双色框爆发166组/类别反转双向化(白衣→referee+深色球员→referee+黑衣裁判→player 30+处)/环境误标延续/**新暴露:篮顶俯拍机位系统性漏检(每帧补4-6框)+2ND快攻重模糊整帧漏检**
+- 段B(74-146位)仍在书写期;到货后即做 219 全量汇总
+- 下轮:段B 收口→referee 219 全量四态+三段模式合并清单→回灌价值评估
+
+## 10-09 00:4x 第315轮(referee_219 全量收官·三段闭环)
+
+- **段B 完成**(73帧/991框→决策1066:KEEP496/FIX140/ADD75/DEL355;新发现=双色框密度翻倍90+组/教练误标主流/特写主体漏检;991=496+140+355 精确闭环)
+- **219 全量汇总**:219帧/3143决策——KEEP1338/FIX461/ADD297/DEL1047(**DEL 35.2%**)/uncertain 131;六项系统性模式清单落板;交付三JSON+三MD+219可视化+底稿+脚本7个
+- **价值裁定**:预标 1/3 是噪声+类别反转结构错误→回灌建议=清洗后重训(非增量微调);裁判线今日从"无人标注卡点"到"全量复核完成"
+- 金标库今日总账:A2 9tp draft✅(过校验)+macau 预填资产✅+referee 219✅——测评集标注线达成
+- 下轮:①A2 draft 人工复核窗口(5裁决)②S1 轮换③部署块三外部解锁④段数据回写 CVAT 排期(待用户)
+
+## 10-08 13:4x 第318轮(例巡·部署预备件终核)
+
+- SSO 未刷(ExpiredToken),控制面不可见;但**本地部署预备件已全部就位**:Docker 29.4.2✓ / aws/cdk(app.py+cdk.json+历史 cdk-outputs)/aws-deploy.yml(ecr 默认+锁定 tag 必填,P0-3 修复版)/README 镜像口径在案(NBAWS_IMAGE_SOURCE=ecr 本地 build 推 ECR)
+- SSO 一到即发车序列:①docker build 双镜像(锁定 SHA tag)→推 ECR ②cdk deploy 三栈 ③canary(小片段+有效 AgentCore invoke)④新 CloudFront 域名重提 Portal ⑤bedrock 切换+AgentCore 同 run 闭环
+- 时间警示:旧入口 000 空窗持续;10-9 彩排需环境就位
+- 下轮:SSO 响应即发车;预备件无缺口
+
+## 10-08 15:2x 第321轮(例巡·门户无变化)
+
+- 门户刷新:AWS 仍未配给/GitHub 待连接/Submit 空——三态与 320 轮一致;组织方配给仍未到位
+- 各线全静稳(段B/C 已收官、4090 56G、无新卡点)
+- 下轮:继续门户轮询;配给到位即部署块发车
+
+## 10-08 15:5x 第322轮(例巡·门户无变化)
+
+- 门户三区仍原样(AWS 待配给/GitHub 待连接/Submit 空);各线静稳
+- 下轮:继续轮询;配给到位即发部署块
+
+## 10-08 16:2x 第323轮(例巡·门户无变化)
+
+- 门户三区仍原样(AWS 待配给/GitHub 待连接/Submit 空);组织方配给持续未到位
+- 各线静稳;4090/Hermes/H800(BasketJEV 关机态)均无事件
+- 下轮:继续轮询;配给到位即发部署块
+
+## 10-08 16:5x 第324轮(例巡·门户无变化)
+
+- 门户三区仍原样(AWS 待配给/GitHub 待连接/Submit 空);组织方配给持续未到位
+- 各线静稳;无新事件
+- 下轮:继续轮询
+
+## 10-08 17:2x 第325轮(例巡·门户无变化+页签重建)
+
+- 门户三区仍原样(AWS 待配给/GitHub 待连接/Submit 空);原页签被关闭已重开新页签继续监控
+- 各线静稳;下轮继续轮询
+
+## 10-08 18:0x 第326轮(恢复例巡·门户仍待配给)
+
+- 会话中断后恢复:门户页签卡白(IAB 渲染故障,非门户问题——curl 200 实证),重导航复活
+- 门户三区无变化:AWS 仍待配给/GitHub 待连接/Submit 空;Team41 会话存活
+- 各线静稳;下轮继续轮询
+
+## 10-08 18:5x 第327轮(例巡·门户仍无变化)
+
+- 门户三区原样(AWS 待配给/GitHub 待连接/Submit 空);组织方配给持续未到位
+- 各线静稳;4090 56G/数据资产三副本/金标三件全部落盘待命
+- 下轮:继续轮询

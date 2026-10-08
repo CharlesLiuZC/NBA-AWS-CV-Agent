@@ -58,3 +58,18 @@
 
 用户最后指令:「先将本对话所有输入和输出存入.md,然后压缩」
 本段日志即完整存档,压缩后从本文件恢复状态继续执行。
+
+## 第248轮(19:3x-19:4x) RF-DETR r1b 修复发车(压缩后恢复首轮)
+
+**用户输入**:「AWS GPU现在什么情况？①RF-DETR r2 环境修(子 Agent 自纠)」
+
+**执行**:
+1. SSO token 过期 → 链式刷新 SOP:WorkloadRole assume 被拒 → 改 NBAHackathonParticipantRole(配置注释里的正解)→ [nba] 静态段刷新 ✓
+2. GPU 全景:pose-s3-fast(g6)+pose-n3-fast(g5)双路在跑 66min/120min cap;rfpk-rtrain-r1 确认 Failed(BackboneConfigMixin)
+3. r2 修复状态核实:子 Agent 05:48 后未再动 entry 文件(自纠未完成,会话已断)→ 主Agent 亲手修:
+   - transformers==5.17.0 强升钉版(本地 venv 实证组合)
+   - BackboneConfigMixin 冒烟早停 + ROUNDS 增 r1b 同参轮
+   - upload_code 重传 + 直接发车撞配额(g6=1 实例/账号)
+   - launch_when_free.py watcher 后台挂起(6h),pose 释放即自动发车 r1b
+
+**关键事实**:账号 SageMaker 配额 g6.xlarge=1/g5.xlarge=1,并发即 ResourceLimitExceeded;排队靠 watcher 不靠 SageMaker 队列。

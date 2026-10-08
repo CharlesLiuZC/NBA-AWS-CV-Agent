@@ -52,12 +52,12 @@ Competition-day workers -> SageMaker Endpoint/EC2/EKS/Aurora/MediaLive (on deman
 | EKS | 多模型/长期服务编排 | **现场启动 adapter** | 现场启动 node group，Job 完成后缩容 | cluster/job/pod logs | 控制面是独立入口，不阻塞主链 |
 | Aurora Serverless v2 | 关系型赛后报表/复杂 join | **现场启动 adapter** | 从 S3/Glue 导入报表；主链仍读 DDB | cluster ARN、query id | 不承载热路径状态 |
 | Glue + Athena | S3 RunBundle/事件的目录化 SQL 报表 | **现场启动 adapter** | `run_id` 分区后按需 crawler/query | query execution id、结果 SHA | 查询完成后保留结果 |
-| Transcribe | 现场视频/解说 ASR | **现场启动 adapter** | S3 输入 -> transcript JSON -> RunBundle | transcription job ARN | 缺字幕时启用 |
-| Polly | CommentaryPlan -> 中文音频 | **现场启动 adapter** | S3 输出 -> media/voice | synthesis task ARN、音频 SHA | 失败回退字幕 |
-| Rekognition | 视觉回退/质量抽检 | **现场启动 adapter** | 只作为 CV 旁路证据，不覆盖 WorldState | job ARN、结果 SHA | 无法识别篮球专用标签时保持 unknown |
+| Transcribe | 现场视频/解说 ASR | **runtime proof ✅ 2026-10-07** | S3 输入 -> transcript JSON -> RunBundle | ✅ runtime proof: `nbaws-proof-transcribe-001`（zh-CN，10s 中文解说实测转写成功，输出 `s3://nba-hackathon-766815611718-team41/awsbatch/proof/transcribe/transcribe.json` SHA256 `d012e1b7…3eea`） | 缺字幕时启用 |
+| Polly | CommentaryPlan -> 中文音频 | **runtime proof ✅ 2026-10-07** | S3 输出 -> media/voice | ✅ runtime proof: task `ba53f244-a396-4fc7-ba4e-36d8a64ae092`（Zhiyu/cmn-CN，输出 `s3://…/awsbatch/proof/polly/voice.ba53f244….mp3` 63835B SHA256 `9a29d5d3…bae4e`） | 失败回退字幕 |
+| Rekognition | 视觉回退/质量抽检 | **runtime proof ✅ 2026-10-07** | 只作为 CV 旁路证据，不覆盖 WorldState | ✅ runtime proof: 帧 `detect_labels`（Basketball 100.0/Person 97.7，labels SHA `770aa125…9b52`）+ adapter `start_label_detection` video job `7fcfef0b692e7b59…47fc53` SUCCEEDED（含 Playing Basketball 67.2） | 无法识别篮球专用标签时保持 unknown |
 | Textract | 记分牌/号码 OCR 旁路 | **adapter wired** | S3 帧 -> `detect_textract_text` -> staging evidence | block 摘要、结果 SHA、run_id | ClaimGate 决定是否显示 |
-| SNS | 训练/分析完成通知 | **adapter wired** | `publish_sns_notification` 发送 run-scoped 消息 | MessageId、topic ARN、日志 | 通知失败不阻塞主链 |
-| MediaConvert | S3 视频转码 | **adapter wired** | 现场提交 job，输出回 staging | job ARN、媒体 SHA | 不需要常驻频道 |
+| SNS | 训练/分析完成通知 | **runtime proof ✅ 2026-10-07** | `publish_sns_notification` 发送 run-scoped 消息 | ✅ runtime proof: topic `arn:aws:sns:us-east-1:766815611718:nbaws-training-notify`，MessageId `5a710f68-2779-5c11-9332-6c280095a7f4` | 通知失败不阻塞主链 |
+| MediaConvert | S3 视频转码 | **BLOCKED（IAM，非 FAIL）** | 现场提交 job，输出回 staging | BLOCKED: 全账号无 mediaconvert 可_ASSUME 角色——WorkloadRole 信任策略不含 mediaconvert（`create_job` 实测 ForbiddenException）；PassRole 仅允许 WorkloadRole；MediaConvert 无 SLR 模板；iam:CreateRole 被拒。解锁=主办方在 WorkloadRole 信任加 mediaconvert.amazonaws.com 或配专用角色。输入 clip 已 staged（`s3://…/awsbatch/proof/inputs/proof_clip_5s.mp4`），解锁后 `submit_mediaconvert` 可直接重跑 | 不需要常驻频道 |
 | SageMaker Runtime Endpoint | 比赛日自研模型实时推理 | **adapter wired** | ECR 模型端点 + `invoke_sagemaker_endpoint` | endpoint name、Invocation response SHA | 端点只承载自研模型 |
 | EKS | 多模型/长期服务编排 | **现场启动 adapter** | 现场扩缩 node group 后运行 Job | update id、pod/job logs | 完成后缩容；不承载主链状态 |
 | MediaLive + MediaPackage | 直播输入/实时打包 | **现场启动 adapter** | EventBridge/SFN start/stop channel | channel/input/endpoint | 只有直播赛场启用 |
@@ -85,5 +85,23 @@ Competition-day workers -> SageMaker Endpoint/EC2/EKS/Aurora/MediaLive (on deman
 ## 尚未声称的事实
 
 当前工作树只做本地合同、CDK 和静态验证，尚未部署或调用比赛账号中的这些现场启动服务。因此 `现场启动 adapter` 和 `adapter wired` 是可执行的架构边界，不是 runtime proof。提交评分前必须补充 CloudFront URL、AgentCore invoke、CloudWatch/X-Ray trace、至少一个媒体/模型/报表 job 的真实 ARN 与输出 SHA。
+
+## P0 五服务 runtime proof（2026-10-07 实测）
+
+完整记录（每服务 ARN/job ID/输出 URI/SHA256/耗时）见
+[`artifacts/awsbatch/runtime_proof_p0.json`](../artifacts/awsbatch/runtime_proof_p0.json)；
+输入素材（10s 中文解说 wav、5s 720p clip）与本地输出存于
+`artifacts/awsbatch/proof_tmp/` 并已上传 `s3://nba-hackathon-766815611718-team41/awsbatch/proof/`。
+执行身份 `assumed-role/NBAHackathonParticipantRole/mon-refresh`，全部走
+`aws/optional_services/service_adapter.py` 真实函数（Rekognition 帧路径为
+dispatch 授权的 boto3 `detect_labels` 直接调用，因 adapter 仅有 video 版）。
+
+| 服务 | 结果 | 关键证据 |
+|---|---|---|
+| Polly | ✅ | task `ba53f244-a396-4fc7-ba4e-36d8a64ae092`，mp3 63835B，SHA256 `9a29d5d3e720e1b981f24c2f99af2b8e81350eff362b3a8769c55a52eb2bae4e` |
+| SNS | ✅ | topic `arn:aws:sns:us-east-1:766815611718:nbaws-training-notify`，MessageId `5a710f68-2779-5c11-9332-6c280095a7f4` |
+| Transcribe | ✅ | job `nbaws-proof-transcribe-001`（zh-CN），transcript JSON 5438B，SHA256 `d012e1b75ed09e7a6a40f043f72d451f2a5a799ea03ed01387a5a7ea75983eea`，真实转出中文解说内容 |
+| Rekognition | ✅ | 帧 detect_labels（Basketball 100.0/Person 97.7）+ adapter video job `7fcfef0b692e7b595b689eae5da20120a43cbb1305be00f60e54368fc347fc53` SUCCEEDED |
+| MediaConvert | BLOCKED（IAM） | `create_job` ForbiddenException：全账号无角色可被 mediaconvert assume；解锁需主办方改 WorkloadRole 信任或发专用角色（详见 JSON 内 4 条证据） |
 
 适配器实现位于 [`aws/optional_services/service_adapter.py`](../aws/optional_services/service_adapter.py)。它覆盖 Transcribe、Polly、MediaConvert、Rekognition、Athena、SageMaker Batch、EC2、Aurora 和 MediaLive 的按 run 调用；导入时不创建资源，只有 Step Functions/Lambda 明确调用函数时才会向 AWS 发请求。
