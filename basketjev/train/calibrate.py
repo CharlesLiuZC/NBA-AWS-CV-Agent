@@ -66,8 +66,8 @@ def main():
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = BasketJEV(BasketJEVConfig()).to(device)
-    load_checkpoint(args.ckpt, model, map_location=device)
+    from basketjev.train.common import model_from_ckpt
+    model, _ = model_from_ckpt(args.ckpt, device)
     ds = MmapDataset(Path(args.mmap_val_dir))
 
     logits, labels = collect_logits(model, ds, device)

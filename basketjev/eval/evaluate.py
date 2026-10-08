@@ -70,8 +70,8 @@ def main():
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = BasketJEV(BasketJEVConfig()).to(device)
-    run_step = load_checkpoint(args.ckpt, model, map_location=device)
+    from basketjev.train.common import model_from_ckpt
+    model, run_step = model_from_ckpt(args.ckpt, device)
 
     split = json.loads(Path(args.split).read_text())
     test_games = split["test"]

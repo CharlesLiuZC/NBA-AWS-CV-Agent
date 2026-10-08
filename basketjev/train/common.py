@@ -128,6 +128,21 @@ def load_checkpoint(path: Path, model, opt=None, map_location="cpu"):
     return ck.get("step", 0)
 
 
+def model_from_ckpt(path: Path, device: str = "cpu"):
+    """Build a BasketJEV with the ablation/V3 flags saved in its checkpoint,
+    then load weights strictly (courtesy of the flags round-tripping)."""
+    from basketjev.model import BasketJEV, BasketJEVConfig
+    ck = torch.load(path, map_location=device, weights_only=False)
+    d = ck.get("cfg") or {}
+    cfg = BasketJEVConfig(
+        court_edges=bool(d.get("court_edges")),
+        no_visibility=bool(d.get("no_visibility")),
+        no_graph=bool(d.get("no_graph")))
+    m = BasketJEV(cfg).to(device)
+    m.load_state_dict(ck["model"])
+    return m, ck.get("step", 0)
+
+
 class RunLogger:
     def __init__(self, run_dir: Path):
         self.path = Path(run_dir) / "train_log.jsonl"

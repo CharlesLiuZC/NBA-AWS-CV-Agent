@@ -55,7 +55,7 @@
   <h2 id="title"></h2>
   <div class="sub" id="subtitle"></div>
   <div class="wrap">
-    <canvas id="court" width="760" height="420"></canvas>
+    <div><canvas id="court" width="820" height="480"></canvas><br><button id="playBtn" onclick="togglePlay()" style="margin-top:8px">▶ 回放 2 秒窗口</button><span style="color:#94a3b8;font-size:12px;margin-left:10px">点回放看动作如何形成（仅 ≤T0 信息）</span></div>
     <div class="panel">
       <div style="font-weight:600;margin-bottom:6px">模型目标分数（槽 1..9）</div>
       <div id="bars"></div>
@@ -82,75 +82,116 @@ function load(cb){
   inp.click();
 }
 
-function drawCourt(s){
-  const c=document.getElementById('court'), g=c.getContext('2d');
-  const W=c.width,H=c.height, sx=W/104, sy=H/60, ox=5*sx, oy=5*sy;
+
+let playTimer=null, playFrame=null;
+function courtBase(g,sx,sy,ox,oy){
   const X=x=>ox+x*sx, Y=y=>oy+y*sy;
-  g.clearRect(0,0,W,H);
-  g.strokeStyle='#334155'; g.lineWidth=2;
+  // wood floor
+  const grad=g.createLinearGradient(0,0,0,420);
+  grad.addColorStop(0,'#c8965a'); grad.addColorStop(1,'#a9713c');
+  g.fillStyle=grad; g.fillRect(X(0),Y(0),94*sx,50*sy);
+  // wood grain stripes
+  g.strokeStyle='rgba(255,255,255,0.05)'; g.lineWidth=1;
+  for(let x=2;x<94;x+=3.5){g.beginPath();g.moveTo(X(x),Y(0));g.lineTo(X(x),Y(50));g.stroke();}
+  // boundary + lines
+  g.strokeStyle='#f8fafc'; g.lineWidth=2.5;
   g.strokeRect(X(0),Y(0),94*sx,50*sy);
-  for(const x of [19,47,75]) { g.beginPath(); g.moveTo(X(x),Y(0)); g.lineTo(X(x),Y(50)); g.stroke(); }
-  g.beginPath(); g.arc(X(94),Y(25),6*sx,Math.PI*0.5,Math.PI*1.5,true); g.stroke();
-  g.fillStyle='#94a3b8'; g.font='11px sans-serif';
-  g.fillText('篮筐 →',X(88),Y(27)); g.fillText('T0 视角：进攻朝右',X(4),Y(53));
-
-  // ball trajectory (yellow)
-  g.strokeStyle='#eab308'; g.lineWidth=2; g.setLineDash([4,3]); g.beginPath();
-  s.ball_traj_xy.forEach((p,i)=> i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));
-  g.stroke(); g.setLineDash([]);
-  const bt=s.ball_traj_xy[s.ball_traj_xy.length-1];
-  g.fillStyle='#eab308'; g.beginPath(); g.arc(X(bt[0]),Y(bt[1]),5,0,7); g.fill();
-  g.fillStyle='#0f172a'; g.font='9px sans-serif'; g.fillText('球',X(bt[0])-4,Y(bt[1])+3);
-
-  // player trails + T0 dots
-  s.slots.forEach((sl,i)=>{
-    if(!sl.present) return;
-    const col = sl.is_actor?'#ef4444':(sl.same_team?'#3b82f6':'#64748b');
-    g.strokeStyle=col; g.lineWidth=1.6; g.globalAlpha=.55; g.beginPath();
-    sl.traj_xy.forEach((p,k)=> k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));
-    g.stroke(); g.globalAlpha=1;
-    g.fillStyle=col; g.beginPath(); g.arc(X(sl.t0_xy[0]),Y(sl.t0_xy[1]),7,0,7); g.fill();
-    g.fillStyle='#fff'; g.font='bold 10px sans-serif';
-    g.fillText(sl.is_actor?'A':(i), X(sl.t0_xy[0])-3, Y(sl.t0_xy[1])+3.5);
-    // speed arrow
-    const L=sl.t0_speed*0.25;
-    if(L>0.5){ const p2=sl.traj_xy[sl.traj_xy.length-2]||sl.t0_xy;
-      const dx=sl.t0_xy[0]-p2[0], dy=sl.t0_xy[1]-p2[1], n=Math.hypot(dx,dy)||1;
-      g.strokeStyle=col; g.beginPath(); g.moveTo(X(sl.t0_xy[0]),Y(sl.t0_xy[1]));
-      g.lineTo(X(sl.t0_xy[0]+dx/n*L),Y(sl.t0_xy[1]+dy/n*L)); g.stroke(); }
+  g.beginPath();g.moveTo(X(47),Y(0));g.lineTo(X(47),Y(50));g.stroke();
+  // paint areas + free-throw circles + arcs
+  const paint=(bx,dir)=>{
+    g.strokeRect(X(bx+19*dir>0&&dir<0?0:0),0,0,0); // noop guard
+    const x0 = dir>0? bx: bx-19, x1 = dir>0? bx+19: bx;
+    g.strokeRect(X(Math.min(x0,x1)),Y(19), 19*sx, 12*sy);
+    g.beginPath();
+    g.arc(X(dir>0?bx+19:bx-19),Y(25),6*sx,0,Math.PI*2); g.stroke();
+  };
+  paint(0,1); paint(94,-1);
+  // three-point arcs (approx via ellipse)
+  g.beginPath(); g.ellipse(X(5.25),Y(25),23.75*sx*0.92,23.75*sy,0,-Math.PI/2*0.92,Math.PI/2*0.92,true);
+  g.stroke();
+  g.beginPath(); g.ellipse(X(88.75),Y(25),23.75*sx*0.92,23.75*sy,0,Math.PI/2*0.92,Math.PI*1.5*0.92+Math.PI,false);
+  g.stroke();
+  // rims + backboards
+  [[0,1],[94,-1]].forEach(([bx,d])=>{
+    g.strokeStyle='#f8fafc'; g.lineWidth=3;
+    g.beginPath(); g.arc(X(bx+d*5.25>0?bx+d*5.25:Math.min(bx+d*5.25,94)),Y(25),0.75*sx,0,7); g.stroke();
+    g.lineWidth=4; g.beginPath();
+    g.moveTo(X(bx+d*4),Y(22)); g.lineTo(X(bx+d*4),Y(28)); g.stroke();
   });
-  // gold receiver ring (green, slots[gold] i.e. index gold+1)
-  const gi=s.gold_slot+1, gs=s.slots[gi];
-  if(gs&&gs.present){ g.strokeStyle='#22c55e'; g.lineWidth=3;
-    g.beginPath(); g.arc(X(gs.t0_xy[0]),Y(gs.t0_xy[1]),13,0,7); g.stroke();
-    g.fillStyle='#22c55e'; g.font='bold 11px sans-serif'; g.fillText('真实',X(gs.t0_xy[0])+14,Y(gs.t0_xy[1]-10)); }
-  // model pred ring (orange)
-  const pi=s.model_pred_slot+1, ps=s.slots[pi];
-  if(ps&&ps.present){ g.strokeStyle='#f59e0b'; g.lineWidth=3; g.setLineDash([5,3]);
-    g.beginPath(); g.arc(X(ps.t0_xy[0]),Y(ps.t0_xy[1]),18,0,7); g.stroke(); g.setLineDash([]);
-    g.fillStyle='#f59e0b'; g.font='bold 11px sans-serif'; g.fillText('预测',X(ps.t0_xy[0])+20,Y(ps.t0_xy[1]+2)); }
+  // center circle
+  g.lineWidth=2.5; g.beginPath(); g.arc(X(47),Y(25),6*sx,0,7); g.stroke();
+  // legend
+  g.fillStyle='#1e293b'; g.fillRect(X(1),Y(51.5),52*sx,4.6*sy);
+  const leg=[['#ef4444','传球人A'],['#3b82f6','队友'],['#94a3b8','对手'],['#eab308','球'],['#22c55e','真实目标'],['#f59e0b','预测目标']];
+  g.font='11px sans-serif';
+  leg.forEach((l,i)=>{const lx=X(2)+i*8.7*sx; g.fillStyle=l[0]; g.beginPath(); g.arc(lx,Y(53.8),3.4,0,7); g.fill();
+    g.fillStyle='#e2e8f0'; g.fillText(l[1],lx+5,Y(54.3));});
 }
-
-function render(){
+function playerDot(g,sx,sy,ox,oy,sl,i,t){
+  const X=x=>ox+x*sx, Y=y=>oy+y*sy;
+  const px=sl.traj_xy[t][0], py=sl.traj_xy[t][1];
+  const col = sl.is_actor?'#ef4444':(sl.same_team?'#2563eb':'#64748b');
+  // attention cone (facing = toward next frame direction)
+  if(t<sl.traj_xy.length-1){
+    const dx=sl.traj_xy[t+1][0]-px, dy=sl.traj_xy[t+1][1]-py, n=Math.hypot(dx,dy);
+    if(n>0.15){ const a=Math.atan2(dy,dx);
+      g.fillStyle=sl.same_team?'rgba(59,130,246,.16)':'rgba(148,163,184,.14)';
+      g.beginPath(); g.moveTo(X(px),Y(py));
+      g.arc(X(px),Y(py),26,a-1.1,a+1.1); g.closePath(); g.fill(); }
+  }
+  g.fillStyle=col; g.beginPath(); g.arc(X(px),Y(py),8,0,7); g.fill();
+  g.strokeStyle='#fff'; g.lineWidth=1.5; g.stroke();
+  g.fillStyle='#fff'; g.font='bold 9.5px sans-serif';
+  g.fillText(sl.is_actor?'A':String(i),X(px)-(sl.is_actor?3:3),Y(py)+3.5);
+  // trail
+  g.strokeStyle=col; g.globalAlpha=.35; g.lineWidth=2; g.beginPath();
+  for(let k=Math.max(0,t-6);k<=t;k++){const q=sl.traj_xy[k];
+    k===Math.max(0,t-6)?g.moveTo(X(q[0]),Y(q[1])):g.lineTo(X(q[0]),Y(q[1]));}
+  g.stroke(); g.globalAlpha=1;
+}
+function ring(g,sx,sy,ox,oy,xy,color,label,dash,r){
+  const X=x=>ox+x*sx, Y=y=>oy+y*sy;
+  g.strokeStyle=color; g.lineWidth=3.5; if(dash)g.setLineDash([6,4]);
+  g.beginPath(); g.arc(X(xy[0]),Y(xy[1]),r,0,7); g.stroke(); g.setLineDash([]);
+  g.fillStyle=color; g.font='bold 12px sans-serif'; g.fillText(label,X(xy[0])+r+4,Y(xy[1])-r+2);
+}
+function drawCourt(s, frame){
+  const c=document.getElementById('court'), g=c.getContext('2d');
+  const W=c.width,H=c.height, sx=W/106, sy=H/62, ox=6*sx, oy=6*sy;
+  const t = frame==null ? s.ball_traj_xy.length-1 : frame;
+  g.clearRect(0,0,W,H);
+  courtBase(g,sx,sy,ox,oy);
+  // ball trail up to frame
+  g.strokeStyle='#eab308'; g.lineWidth=2.4; g.setLineDash([5,4]); g.beginPath();
+  for(let k=0;k<=t;k++){const p=s.ball_traj_xy[k];
+    k?g.lineTo(ox+p[0]*sx,oy+p[1]*sy):g.moveTo(ox+p[0]*sx,oy+p[1]*sy);}
+  g.stroke(); g.setLineDash([]);
+  const bt=s.ball_traj_xy[t];
+  g.fillStyle='#facc15'; g.beginPath(); g.arc(ox+bt[0]*sx,oy+bt[1]*sy,5.5,0,7); g.fill();
+  g.strokeStyle='#000'; g.lineWidth=1; g.stroke();
+  s.slots.forEach((sl,i)=>{ if(sl.present) playerDot(g,sx,sy,ox,oy,sl,i,t); });
+  // gold + pred rings only at T0 (final frame)
+  if(frame==null||frame===s.ball_traj_xy.length-1){
+    const gi=s.gold_slot+1, gs=s.slots[gi];
+    if(gs&&gs.present) ring(g,sx,sy,ox,oy,gs.traj_xy[t],'#16a34a','真实','#',15);
+    const pi=s.model_pred_slot+1, ps=s.slots[pi];
+    if(ps&&ps.present&&pi!==gi) ring(g,sx,sy,ox,oy,ps.traj_xy[t],'#f59e0b','预测',true,20);
+  }
+  // frame counter
+  g.fillStyle='#0f172a'; g.fillRect(W-150,8,142,24);
+  g.fillStyle='#e2e8f0'; g.font='12px sans-serif';
+  g.fillText(frame==null?'T0（决策时刻）':'回放 '+(t+1)+'/21  '+(t*0.1).toFixed(1)+'s前',W-142,25);
+}
+function togglePlay(){
   const s=DATA.samples[cur];
-  document.getElementById('title').textContent=`${s.sample_id}  ${s.correct?'✔ 模型预测正确':'✘ 模型预测错误'}`;
-  document.getElementById('subtitle').textContent=
-    `gold 槽 ${s.gold_slot+1}（绿） · pred 槽 ${s.model_pred_slot+1}（橙） · shot_clock=${s.shot_clock_t0} · 球高 z=${s.ball_z_t0}ft`;
-  drawCourt(s);
-  const bars=document.getElementById('bars'); bars.innerHTML='';
-  const mx=Math.max(...s.model_probs);
-  s.model_probs.forEach((p,i)=>{
-    const row=document.createElement('div');
-    const isGold=i===s.gold_slot, isPred=i===s.model_pred_slot;
-    row.innerHTML=`<div class="bar"><div class="fill" style="width:${(p*100/mx)|0}%"></div>
-      <div class="lab">槽${i+1} ${isGold?'【真实】':''}${isPred?'【预测】':''} ${p.toFixed(3)}
-       ${DATA.samples[cur].slots[i+1].same_team?'友':'敌'} ${DATA.samples[cur].slots[i+1].visible?'见':'盲'}</div></div>`;
-    bars.appendChild(row);
-  });
-  const kv=document.getElementById('kv');
-  kv.innerHTML=`<tr><td>槽内 ball 距离(T0)：</td><td><b>${DATA.samples[cur].slots.map(x=>x.ball_dist_t0).slice(0,4).join(' / ')}…ft</b></td></tr>
-  <tr><td>说明：</td><td>仅 ≤T0 特征（结构性保证）</td></tr>`;
-  document.querySelectorAll('#list .item').forEach((el,i)=>el.classList.toggle('sel',i===cur));
+  if(playTimer){clearInterval(playTimer);playTimer=null;
+    document.getElementById('playBtn').textContent='▶ 回放 2 秒窗口'; drawCourt(s,null); return;}
+  let f=0; document.getElementById('playBtn').textContent='⏸ 停止';
+  drawCourt(s,0);
+  playTimer=setInterval(()=>{f++;
+    if(f>=s.ball_traj_xy.length){clearInterval(playTimer);playTimer=null;
+      document.getElementById('playBtn').textContent='▶ 回放 2 秒窗口';drawCourt(s,null);return;}
+    drawCourt(s,f);},100);
 }
 
 function verdict(v){
