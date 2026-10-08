@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--subset", default="test")
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--pool", type=int, default=200)
-    ap.add_argument("--max-shards", type=int, default=40)
+    ap.add_argument("--max-shards", type=int, default=200)
     ap.add_argument("--out",
                     default="/root/autodl-tmp/reports/audit_samples.json")
     args = ap.parse_args()
@@ -48,13 +48,20 @@ def main():
     rng = np.random.default_rng(7)
 
     cands = []
+    per_game = {}
     shards = [p for p in sorted(Path(args.shard_dir).glob("game_*.npz"))
               if p.stem.replace("game_", "") in want]
     rng.shuffle(shards)
+    PER_GAME_CAP = 2   # audit pack must span many games, not one bad night
     for p in shards[:args.max_shards]:
+        if per_game.get(p.stem, 0) >= PER_GAME_CAP:
+            continue
         b = SampleBatch.load(p)
         idx = [i for i in range(len(b.meta))
                if int(b.y_action[i]) == 1 and int(b.y_target[i]) >= 0]
+        # cap candidates per game too, or one busy shard fills the whole
+        # pool and the pack collapses to a single (possibly glitchy) game
+        idx = idx[:PER_GAME_CAP * 3]
         for start in range(0, len(idx), 32):
             chunk = idx[start:start + 32]
             X = torch.from_numpy(np.stack([b.X[i] for i in chunk])).to(device)
@@ -76,6 +83,7 @@ def main():
                     "actor_id": int(b.meta[i]["actor_id"]),
                 })
         del b
+        per_game[p.stem] = per_game.get(p.stem, 0) + len(idx)
         if len(cands) >= args.pool:
             break
     print(f"pool={len(cands)}")
@@ -85,8 +93,11 @@ def main():
         r["correct"] = r["pred"] == r["y_target"]
     rng.shuffle(cands)
     n_c = args.n // 2
-    picked = ([r for r in cands if r["correct"]][:n_c]
-              + [r for r in cands if not r["correct"]][:args.n - n_c])
+    corr = [r for r in cands if r["correct"]]
+    wrong = [r for r in cands if not r["correct"]]
+    picked = corr[:n_c] + wrong[:args.n - n_c]
+    if len(picked) < args.n:            # all-correct pool: take more correct
+        picked = corr[:args.n]
     rng.shuffle(picked)
 
     rows = []
