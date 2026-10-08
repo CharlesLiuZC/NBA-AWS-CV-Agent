@@ -135,8 +135,14 @@ def _build_one(G: _GameArrays, t0: int, actor_pid: int,
     a_col = col[actor_pid]
     actor_last = G.arr[t0, a_col]
 
-    # others sorted: teammates first, then by distance to actor at t0
-    others = [p for p in G.pids if p != actor_pid]
+    # others sorted: teammates first, then by distance to actor at t0.
+    # Only players with a valid position AT t0 are slot candidates — the
+    # roster includes bench players whose columns are all-NaN, and NaN
+    # distances make the sort unstable (bench slots leaked into ~half the
+    # window slots before this fix — root cause of the 2026-10-08
+    # "all-filtered-out" mystery and of ghost slots in audit packs)
+    on_court = [p for p in G.pids if not np.isnan(G.arr[t0, col[p], 0])]
+    others = [p for p in on_court if p != actor_pid]
     others.sort(key=lambda p: (
         0 if G.pteam.get(p) == G.pteam.get(actor_pid) else 1,
         float(np.hypot(G.arr[t0, col[p], 0] - actor_last[0],
@@ -173,6 +179,41 @@ def _build_one(G: _GameArrays, t0: int, actor_pid: int,
             "moment_idx": int(G.mids[t0]), "slots": [int(p) for p in slots],
             "target_slot": -1, **meta}
     return X, R, mask, vis, y_action, tier, y_traj, meta
+
+
+def window_quality_ok(X: np.ndarray, mask: np.ndarray,
+                      max_jump_ft: float = 15.0,
+                      min_valid_frac: float = 0.8,
+                      min_t0_players: int = 8) -> bool:
+    """SportVU 2015-16 anti-glitch gate (2026-10-08 human-audit outcome:
+    ~46% of raw windows carry ID-swap teleports, dropout gaps, or T0
+    blackouts — the model routes around them, but the actor channel stays
+    unusable until they are filtered at build time).
+
+    1. any per-frame teleport > max_jump_ft between adjacent valid frames
+    2. per-slot valid-frame fraction < min_valid_frac (tracking dropout)
+    3. fewer than min_t0_players with a valid position at the T0 frame
+    """
+    T = X.shape[1]
+    for s in range(X.shape[0]):
+        if mask[s] <= 0:
+            continue
+        px, py = X[s, :, 0], X[s, :, 1]
+        valid = ~np.isnan(px)
+        if valid.sum() < min_valid_frac * T:
+            return False
+        # jumps only between index-adjacent frames that are BOTH valid —
+        # bridging a dropout gap with diff() would flag the accumulated
+        # multi-frame displacement as a single-frame teleport
+        adj = valid[:-1] & valid[1:]
+        if adj.any():
+            d = np.hypot(px[1:] - px[:-1], py[1:] - py[:-1])[adj]
+            if d.size and float(d.max()) > max_jump_ft:
+                return False
+    t0_ok = int(((mask > 0) & ~np.isnan(X[:, -1, 0])).sum())
+    if t0_ok < min_t0_players:
+        return False
+    return True
 
 
 def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
@@ -234,6 +275,7 @@ def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
 
     out_X, out_R, out_mask, out_vis = [], [], [], []
     out_ya, out_tier, out_traj, out_meta = [], [], [], []
+    n_dropped = 0
     for pos, ya, meta in picks:
         actor = meta.get("actor_id", -1)
         if actor is None or actor < 0:
@@ -245,6 +287,9 @@ def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
         if s is None:
             continue
         X, R, mask, vis, y_action, tier, y_traj, m = s
+        if not window_quality_ok(X, mask):
+            n_dropped += 1
+            continue
         if meta.get("target_id") is not None:
             slots = m["slots"]
             # target_slot indexes the 9 OTHER slots (R/logits axis 0..8):
@@ -258,6 +303,9 @@ def build_decision_samples(g: pd.DataFrame, mode: str = "decision",
 
     if not out_X:
         return None
+    if n_dropped:
+        print(f"  [quality] game {g['game_id'].iloc[0]} mode={mode}: "
+              f"kept {len(out_X)}, dropped {n_dropped} glitch windows")
     yt = np.array([m.get("target_slot", -1) for m in out_meta], dtype=np.int64)
     return SampleBatch(
         X=np.stack(out_X), R=np.stack(out_R), mask=np.stack(out_mask),
