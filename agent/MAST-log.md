@@ -2299,3 +2299,34 @@
 - 门户三区原样(AWS 待配给/GitHub 待连接/Submit 空);组织方配给持续未到位
 - 各线静稳;4090 56G/数据资产三副本/金标三件全部落盘待命
 - 下轮:继续轮询
+## 2026-10-08 16:0x TeamPortal GitHub 锁定进展(主Agent)
+- GitHub 侧闭环: nba-aws-hackathon-agent 安装配置已保存(Only select→CharlesLiuZC/NBA-AWS-CV-Agent, Save 置灰=持久化)。IAB 实测: 门户 Connect 按钮点击→同标签跳 GitHub 安装配置页(登录态存活)。
+- 门户仍显示 Connect 按钮 + 'No AWS account assigned yet' + Submit 空(0/300): 全部为主办方服务器重置后清空所致,用户裁定不着急、属预期。
+- 待办链条: 主办方重新配给 → ①门户按钮补走一次回呼(锁定 repo) ②部署块发车(docker 锁 SHA→ECR→三栈→canary→新 CloudFront 域名→重提 entry)。提交截止 10-10 20:00。
+- 冻结完整性三批已推(02659f191/eb5e36b70/ad55633bd),repo 评审视角完整,113p+3s 绿。
+## 2026-10-08 23:5x 队友CV线两仓库扫描与分析(主Agent)
+- 扫描 unknowfish-azy/NBA-CV-dataChanges(93M)+NBAcv-py-tools(42M, v1→v032五版), 已克隆至 tools/ext/。
+- 核心交付: docs/specs/2026-10-08-队友CV线扫描与比赛训练不足分析及调整方案v1.md — 20条逐条判定+三盲区(泄漏/v032过时/双线整合)+P0-P2排期+GPT6Astra对比位§7。
+- 最高危发现: court数据划分泄漏(审计实锤), court_v8s_seg 0.945不可作泛化证据; 初赛court主马=court_v2(R2FULL GOLD-200)。
+- 队友资产清点: E盘250GB/515k文件, 6球员标注线+court+查询理解层(report_final gold 100%)+v032门禁工具(ai_assisted+spot_check已实现)。
+- 待: GPT6Astra调整方案到达后填§7对比, 融合终版报用户裁定。
+## 10-08 21:5x 第328轮(例巡·门户无变化+链路抖动)
+
+- 门户三区仍原样(AWS 待配给/GitHub 待连接/Submit 空);组织方配给持续未到位
+- 链路抖动: AutoDL SSH 两次被 Clash fake-ip 掐断(达单台 2 次上限,本轮跳过,4090 静稳低风险);门户 IAB 白屏+ERR_CONNECTION_CLOSED(known,curl 200 实证门户本体健康,重导航复活)
+- Hermes 正常: supervisor idle_streak=1、无 pending、历史 done 通知无新事件
+- 本会话新交付(用户指令): 队友两仓库扫描+《工具不足清单》20条系统分析+调整方案v1 已入库 docs/specs/2026-10-08-队友CV线扫描与比赛训练不足分析及调整方案v1.md(三盲区: court泄漏/v032过时/双线零对接;GPT6Astra对比位§7)
+- 下轮: 继续门户轮询;GPT6Astra 方案到达即做§7对比;配给到位即发部署块
+## 10-08 22:2x 第329轮(例巡·金标叠加验证CONDITIONAL_PASS转呈)
+
+- 门户: IAB 页签系统复位(列表空+新开白屏),本轮不可检;curl 200/0.57s 实证门户本体健康;上轮 21:5x 确认态=三区原样(AWS待配给/GitHub待连接/Submit空)
+- 金标叠加验证线 22:05/22:15 完成 **CONDITIONAL_PASS**(report.md+acceptance): 唯一5输入manifest/四层同帧有效/court holdout median1.21px/UNKNOWN撤回+未来隔离+同步≤1帧全过;remaining gap=自动court与ID连续性FAIL/严格因果在线未证/生产集成UNVERIFIED——已按其点名转呈用户
+- 审计线 Round45 见证⑤: 02659f191 裁定不违规(引用关系亲验=提交阻断类)+court_v8s_seg 泄漏登记入 GATE_LEDGER(与我方案v1 §5.1 分列归档);冻结后15提交全部裁定不违规
+- 本地无其他新动态;AutoDL/Hermes 本轮未巡(上轮 AutoDL 假IP两次失败已达上限,Hermes 上轮正常)
+- 下轮: 重建门户页签继续轮询;金标叠加验证条件项跟进(自动court/ID连续性属已登记欠账);配给到位即发部署块
+## 2026-10-08 23:4x 第330轮(GPT6Astra整改合同执行·T0-T7全链DONE)
+- 用户指令: 同步GitHub+按GPT6Astra合同执行。同步: 主仓fetch出分叉(本地2d2bbfc5c vs 远端48a0fc7ed CI修复)→交集检查后本地merge=2d001fc75未推送; NBAcv-py-tools→cd935fa(README工具链文档); 数据仓无新。
+- 合同执行(我=GLM53-Lead, 子代理=ZCode Agent依§四·五⑤): T0基线+52事实证据表→T1 RunManifest(10)→T2 batch_runner(11)∥T3 v032身份适配(35)→T4场景合同(20)→T5训练资源适配(27,侦察实锤4入口写死参数)→T6质检(22)→T7终审亲跑125全绿+py_compile+diff-check。
+- 偏差如实记录: 合同路径D:/NBA-AWS不存在(真实=D:/Desktop/NBA AWS); batch_runner原不存在(新建); 执行计划doc不存在(以合同为计划)。
+- 交付: artifacts/quality/riskfix1008-2230/{baseline,evidence_inventory,final_report}.{json,md}; 6模块+6测试全untracked待用户裁定commit(冻结规则允许tools/tests/basketjev域)。
+- 下轮: 用户commit裁定后接线试跑; 场景补标; 门户轮询继续。

@@ -1,0 +1,144 @@
+{
+  "run_id": "riskfix1008-2230",
+  "generated_at": "2026-10-08T15:49:41Z",
+  "contract": "GPT6Astra《比赛级训练风险整改:GLM5.3+GLM5.3-flash Agent编排执行合同》v1.0",
+  "lead": "GLM53-Lead=ZCode主Agent(子代理载体=ZCode Agent,依AGENTS.md §四·五⑤)",
+  "repo_head": "517ac510a5c5f9f2df979f410033bcf2d8fd8120",
+  "sync": {
+    "main": "merge 2d001fc75(远端48a0fc7ed CI修复,本地未推送)",
+    "NBAcv-py-tools": "cd935fa",
+    "NBA-CV-dataChanges": "42f12d1"
+  },
+  "tasks": [
+    {
+      "id": "T0",
+      "agent": "Lead+Flash-Evidence",
+      "status": "DONE",
+      "evidence": "baseline.json+evidence_inventory.json/md(52事实/20风险/5矛盾/6 NOT_FOUND)",
+      "changed_files": [
+        "artifacts/quality/riskfix1008-2230/baseline.json",
+        "artifacts/quality/riskfix1008-2230/evidence_inventory.json",
+        "artifacts/quality/riskfix1008-2230/evidence_inventory.md"
+      ]
+    },
+    {
+      "id": "T1",
+      "agent": "Flash-Manifest",
+      "status": "DONE",
+      "changed_files": [
+        "tools/riskfix/run_manifest.py",
+        "tests/test_riskfix_run_manifest.py"
+      ],
+      "tests": "10 passed"
+    },
+    {
+      "id": "T2",
+      "agent": "Flash-Batch",
+      "status": "DONE",
+      "changed_files": [
+        "basketjev/train/batch_runner.py",
+        "tests/test_batch_runner.py"
+      ],
+      "tests": "11 passed"
+    },
+    {
+      "id": "T3",
+      "agent": "Flash-Identity",
+      "status": "DONE",
+      "changed_files": [
+        "tools/riskfix/identity_v032_adapter.py",
+        "tests/test_identity_v032_adapter.py"
+      ],
+      "tests": "35 passed"
+    },
+    {
+      "id": "T4",
+      "agent": "Flash-Scene",
+      "status": "DONE",
+      "changed_files": [
+        "tools/riskfix/scene_contract.py",
+        "tests/test_scene_contract.py"
+      ],
+      "tests": "20 passed"
+    },
+    {
+      "id": "T5",
+      "agent": "Flash-TrainQA",
+      "status": "DONE",
+      "changed_files": [
+        "tools/riskfix/train_resource_adapter.py",
+        "tests/test_train_resource_adapter.py"
+      ],
+      "tests": "27 passed"
+    },
+    {
+      "id": "T6",
+      "agent": "Flash-Quality",
+      "status": "DONE",
+      "changed_files": [
+        "tools/riskfix/quality_report.py",
+        "tests/test_quality_report.py"
+      ],
+      "tests": "22 passed"
+    },
+    {
+      "id": "T7",
+      "agent": "Lead",
+      "status": "DONE",
+      "tests": "全量125 passed+py_compile 6模块+git diff --check OK"
+    }
+  ],
+  "risk_status_20": {
+    "1批量任务层": "PARTIAL|batch_runner.v1建成(11测试):manifest/原子state/断点SKIPPED_CACHED三重匹配/退避/needs_review/中文路径;未接真实训练任务",
+    "2 S3云路径": "NOT_RUN|合同禁AWS;主仓既有submit_train_pk(94作业实战)在案待接",
+    "3 GPU自适应与截断": "PARTIAL|train_resource_adapter建成(27测试):probe/plan_batch OOM回退8→4→2/grad_accum/CheckpointTracker原子resume/WallTimeGuard=TIME_BUDGET_EXHAUSTED/mock端到端;侦察确认4真实入口均写死batch/imgsz/device且无max_runtime;未接线",
+    "4数据版本化": "PARTIAL|run_manifest.v1建成(10测试):稳定哈希(POSIX排序/8MB分块/中文同内容同哈希)/dataset_version变更敏感/UNVERIFIED阻断/split_guard/CLI build+check防篡改;未在真实训练run使用",
+    "5身份真人瓶颈": "PARTIAL|v032合同适配层建成(35测试):七状态机/spot_check铁律/300s过期reconfirm/撤销重放无效/nba.review.v1三件一致/覆盖拒绝;真实抽检记录未落盘(human_pending)",
+    "6颜色OCR脆弱": "NOT_RUN|范围外;方案v1 P1=视觉LLM读号",
+    "7场景分类器": "PARTIAL|scene_contract建成(20测试):六类+unknown单列/组隔离切分零泄漏/pseudo禁入test/INSUFFICIENT_EVIDENCE/门控六映射+unknown降级/主动学习去重队列;真实CLIP训练未跑,transition=2/replay=13必然BLOCKED(设计使然)",
+    "8 track跨镜头": "PARTIAL|shot_group/scope语义基础设施就位(scene+identity);聚合统计工具未做,重ID决赛",
+    "9质量抽检协议": "PASS(离线)|quality_report建成(22测试):六检查+七指标NOT_RUN语义+报警带run_id/dataset_version/SHA+阈值provisional;真实run校准UNVERIFIED",
+    "10 ffmpeg单点": "PARTIAL|非零退出检测入quality_report;重试与色彩空间校验未做",
+    "11指标单一": "PARTIAL|指标框架+mAP/MOTA/IDF1/OKS/混淆/延迟p50p95p99槽位;真实测量NOT_RUN(无GT)",
+    "12可复现性": "PARTIAL|manifest提供config/code/dataset_version/seed字段;requirements锁未做",
+    "13延迟数字": "NOT_RUN|分位数计算器建成,无实测",
+    "14中文耦合": "NOT_RUN|范围外,答辩口径准备",
+    "15参数拍脑袋": "PARTIAL|阈值全部provisional+可追溯;敏感性扫描未做",
+    "16版本不一致": "PARTIAL|新模块全带schema_version/__version__;队友仓pyproject 0.2.0未改(范围外)",
+    "17 CLI错误处理": "PASS|新模块统一快速失败+退出码约定(0/1/2/3)+输出防覆盖",
+    "18路径防护": "PARTIAL|新模块全resolve+中文/空格路径测试过;工具库本体未改",
+    "19日志框架": "PARTIAL|quality_report消费结构化JSONL;训练侧print→logging未做",
+    "20报告字段错位": "PARTIAL|适配层rows/report/queue三一致(35测试);v032本体identity_status=None尾巴在队友仓"
+  },
+  "not_run": [
+    "AWS全链(合同禁止,含SageMaker/上传/部署)",
+    "真实GPU训练接入(适配器未接线到golden_retrain/rfpk/basketjev)",
+    "CLIP场景分类真实训练",
+    "延迟实测",
+    "requirements锁定",
+    "MOTA/IDF1/OKS真实测量(无GT)"
+  ],
+  "blocked": [
+    "场景transition(2/30)/replay(13/50)补标=外部数据依赖,INSUFFICIENT_EVIDENCE按设计"
+  ],
+  "unverified": [
+    "身份准确率(无独立GT,适配层报告头恒UNVERIFIED)",
+    "质量阈值校准(全provisional)",
+    "batch_runner并发>1(实现未测)"
+  ],
+  "side_effects": {
+    "upload": "无",
+    "deploy": "无",
+    "push": "无(仅本地merge origin/main)",
+    "delete": "无",
+    "其他会话改动": "发现并保护(Handoff/MAST/REPORT_BOARD/conversations/golden_overlay artifacts 未触碰)"
+  },
+  "dataset_version": "N/A(本轮未跑真实训练,工具自身交付)",
+  "next_actions": [
+    "用户裁定commit方式(tools/+tests/+basketjev域按冻结规则允许提交)",
+    "batch_runner接一次真实训练argv试跑",
+    "场景补标transition>=30/replay>=50后重跑scene build",
+    "golden_retrain/rfpk换接train_resource_adapter(另派工单)",
+    "requirements锁+seed固定收尾"
+  ]
+}
