@@ -300,3 +300,4 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 [04:3x] 7模型链接力就位|主Agent|**用户令连续跑+不释放H800已执行**|关机三重拦截(shutdown.real也no-op化,真命令=shutdown.real.real);auto_7models.sh(ultralytics自装+court48 COCO转换+五集串行yolo11n@960/640+指标json+尾部不关机);watcher3挂SEED_VARIANCE_FULL.txt标志|GPU全夜轴: night3→dawn(~06:30)→7m链(~09:30)→待机
 [05:0x] roster+trackersAB方案v2|主Agent|**完整执行方案v2入库+H800数据拉取三绿一补**|RID-Lead+S1-S5编排(T0-T8每步prompt+验收硬指标);trackers HEAD=e38b17a双源一致;supervision✅;主素材cctv_dal_hou.mp4补拉中;SportsMOT弃(Tier2独立支撑);BasketEvent=不训练(prompt血缘+赛后Teacher)|状态=T0数据确认中;待视频落地→T1/T3排GPU空窗
 [05:5x] v9方案+GPU轴排满|主Agent|**v9完整方案入库+watcher4实挂, GPU全自动至~12:00**|faster-whisper 1.2.1装env✓+asr脚本GPU int8_float16断点续跑✓+7模型链完成自动接ASR✓;mig3迁基座21G运行中;8点验收清单在方案§7|状态=三watcher接力就绪;v9判定矩阵=守-44.1%底线
+[08:3x] P0作战计划裁定|主Agent|**合理+两推进完成: 本树彩排复验零漂移(14文件哈希等/四负例REJECT/P0-012 PASS)+部署前置7项缺口清单化**|本树=最新main 72924576c含全部P0产物; 计划与三黄金文件/七步令同构; 云门P0-4~8仍ENV_BLOCKED等配给; sync-code 7项不一致=部署前必修(冻结期登记不动)|状态=部署块runbook升级为P0 gate序列

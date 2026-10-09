@@ -2409,3 +2409,23 @@
 - GPU 轴已排满全自动: 夜链→dawn(watcher2)→7模型链(watcher3)→**ASR 16场转写(watcher4本轮实挂: faster-whisper 1.2.1装入basketjev env+asr_batch.py int8_float16 GPU+auto_asr.sh断点续跑+检测all_done_keep_alive发车)**→v9训练(S3检测asr完成发车)→双评估 — 覆盖至~12:00。
 - 迁移: mig3 nohup运行中(zh_bili wav+cctv16k+faster-whisper模型+Qwen基座21G, 4090直连)。
 - 8点验收清单已写入方案§7: GPU满载可见+夜链七件套+mig3落地+dawn报告。
+## 2026-10-09 07:5x 第352轮(例巡·GPU空转修正+J1轻量通过)
+- 修正: GPU 空转 50min(bilibili 14/16 慢速拉取卡住哨兵) → ASR 立即用现有 14 文件发车(SKIP 逻辑保证与哨兵二次发车互斥安全), 最后 2 个由哨兵补跑。
+- JevOmni J1 轻量校验通过: 23.92GB safetensors 完整可读, 首张量 embed_audio.embedding_projection [3840,640] bf16 与 config 吻合 — 权重数据面有效实锤; jevomni env 缺 transformers(env 建了但 403 时代装包步没跑)→后台补装 transformers 4.57.6+torch, 完整 J1 推理冒烟顺延。
+- m7 指标补提工单+numpy 回归+ASR 交接确认 → 8点验收清单(下轮全面执行: 七件套拉回+看板v3+commit+门户)。
+## 2026-10-09 08:1x 第353轮(训练计划输出+shottype根因修复)
+- 用户两问: 整体判断+后续训练计划 — 已答(技术资产90分/交付链卡主办方配给; 计划=AM: ASR收尾/shottype修/v9组装训练评估/JevOmni J2; PM: referee清洗重训/T0前移加深/T1T3; 比赛日推理适配+ensemble)。
+- shottype 根因实锤: **该数据集是分类不是检测**(train/下直接是类别目录 Other Shot/Standard Wide Shot), m7 按检测训必全0; 修复=yolo11n-cls 分类模式重跑(screen stcls 已发, 与 ASR 并行)。
+- court48/courtkey 指标补查待做(results.csv 定位); v9 组装等 ASR 完。
+## 2026-10-09 08:2x 第354轮(v9 组装+训练发车上卡)
+- 用户令: Qwen-Omni 线排队 H800 训练+数据体量汇报。数据实测: 基座 21G/5片✓H800; pairs 全量在位(cctv 4665/train4431/kb 13776/commentary 12089); ASR 14/14 完(~4万字)。
+- 组装 v9_build.py 完成: **zh 4431 底座+B站 3659 新增=8090 句级对(中文翻倍)**, en 源路径未命中取0(纯zh版v9, en补充版列可选), md5 8d2389e1, 副语言条件标签同构(v1式)。
+- v9 训练: 首发挂在 peft==0.22.1 不存在(tuna 无此版本)→改 4090 同款 0.21.2 重发→**上卡成功**(transformers 4.57.6+peft 0.21.2; step51 loss1.17 mem17.2G bs8xaccum2 v5热启动); 与 stcls(shottype分类重训,实为在跑 GPU45%)双作业并行 37G/66%。
+- 下轮: v9 训练完(506step 预计~30-40min)→双评估判定矩阵; stcls 结果; 8点验收主线(七件套+看板v3+commit)。
+## 2026-10-09 08:3x 第355轮(P0同一Run闭环作战计划: 裁定合理+两推进)
+- 用户令: 拉最新进度+读 2026-10-09-AWS-P0-同一Run闭环作战计划.md+分析合理性+推进。
+- 核验: 本树 HEAD=origin/main=**72924576c**(比计划快照 6ca109bc 还新); P0 全部产物(彩排器/模板校验器/sync脚本/baseline)已在共同 main——P0 工作线(另一工作树)实为同一 main 的推进, 无分叉。
+- 裁定=**合理**: 与三黄金文件/七步令/话语纪律(目标态-接线-真实证据三分)完全同构; P0-0..P0-9 gate+ENV_BLOCKED 语义+评分口径诚实(严格15-22→目标30-34); 不干扰训练线(部署块专用 runbook)。
+- 推进①本地彩排复验(零漂移实证): 本树重跑 p0_local_rehearsal 两次→14文件哈希全等/0 mismatch/四负例全 REJECT/P0-0/1/2 PASS+P0-3~8 ENV_BLOCKED+P0-9 DEGRADED——与计划 §9.2 完全一致(gate_report 存 artifacts/audits/p0_synccheck/)。
+- 推进②部署前置缺口确认: sync-code.ps1 -Check 在本树同样 7 项不一致(tactical_board*.py missing×2+hash mismatch×3+broadcast_graphics/repo_cognition missing)——配给到位后部署前必须修复(登记待办, 冻结期不动产品链)。
+- 影响: 不影响进程——训练/标注/数据线照跑; 部署块 runbook 正式升级为 P0 gate 序列; 云端门仍 ENV_BLOCKED 等主办方配给(同一外部卡点)。
