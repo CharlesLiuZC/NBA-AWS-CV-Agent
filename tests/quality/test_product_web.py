@@ -130,7 +130,7 @@ def open_page(browser):
 def test_product_displays_only_visible_claim_bound_envelopes(open_page):
     page = open_page()
     assert page.locator("#rbBody").is_visible()
-    page.locator("details summary").click()
+    page.locator("#rbBody details summary").click()
     table = page.locator("#wrTable").inner_text()
     assert "visible-envelope" in table
     assert "hidden-envelope" not in table
