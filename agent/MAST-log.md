@@ -2444,3 +2444,21 @@
 - 验收补完: 九件报告拉回本地 artifacts/audits/h800_harvest_1009/(SEED_VARIANCE×2/SUMMARY_NIGHT3/v9三件/DAY5/m7×2); 看板v3渲染: artifacts/h800_night/viz/final_dashboard_1009_v3.png(显著性四口径/v9判定矩阵/7模型链/实验阶梯四格)。
 - H800 现状: mig3b BASE_OK(基座5/5); bilibili 14/16(哨兵); GPU 空闲(全部作业收官)。
 - 下轮: 门户催办+配给到位即部署块; referee清洗组装; v9样例文本生成。
+## 2026-10-09 10:3x 第361轮(例巡·样例生成发车+门户无变化)
+- v9 样例生成发车(screen v9s): v5/v9 双 adapter×3 句并排(gen_samples.py, 生产切换三条件之人工判读材料)。
+- court48/key: results.csv 确实不存在(只有 tfevents+weights)——待办=GPU 空时 val 重跑提指标(每集~1min)。
+- 门户: 三区原样(AWS 仍待配给/GitHub 待连接/Submit 空)——配给催办持续。
+- 下轮: v9 样例收账+人工判读材料整理; court48/key val 补跑; referee 清洗组装启动。
+## 2026-10-09 11:0x 第362轮(例巡·m7 两集失败实锤+v9样例路径修正)
+- m7 勘误: court48/courtkey **训练启动即崩**(Traceback, weights 空/缺, 此前'5集完成'误报)——成功实为 nbaball/referee/shottype 三集; 失败两集涉 COCO 转换路径/配置, 待查 Traceback 修复重跑(排 GPU 空窗, 各~5min)。
+- v9 样例: 6 条产出但文本劣化(chat template 与训练解码路径不一致→基座漂移)——重做须用训练一致解码(纯 prompt 拼接, 对齐 train_omni_lora.py), 登记待办。
+- court_val 补跑也因 courtkey 缺 weights 中断——随失败修复一并重跑。
+- 诚实更正: 此前'7模型链 3绿1近1坏'修正为'3绿(referee/nbaball/shottype_cls)2败(court48/courtkey)'。
+- 下轮: Traceback 定位+两集重跑; v9 样例重做(训练一致解码); referee 清洗组装; 门户轮询。
+## 2026-10-09 11:5x 第363轮(court48转换四连修终通+重跑发车)
+- court48 崩溃根因三连: ①convert_coco 产物无效(labels 壳) ②court48 实为 COCO **keypoints** 格式(seg 全空, keypoints+num_keypoints 字段)→seg 过滤全灭 ③我的解构 bug(for fn,_ in items() 把 image_id 当文件名)+heredoc 转义连环坑(
+ 变真换行, 三次)。
+- 终解: 手写转换器(tools/ab/conv_court48.py, Write 工具直写绕 bash 转义)——**bbox 检测式转换**(keypoints 留 pose 用), train 610/610+valid 124/124 labels=images 完全对齐。
+- court48_rerun 已发车(screen): court48(修正 yaml)+courtkey(修 train/images 子层 yaml)串行重训, 各~5-15min。
+- 教训: ①roboflow 各集布局不一(images 子层有无)必须逐集探测再写 yaml ②COCO json 先探字段(seg/keypoints/bbox)再选转换路 ③跨机脚本用 Write+scp 禁 heredoc 长内嵌。
+- 下轮: 两集重训收账+指标; v9 样例重做(训练一致解码); referee 清洗组装。
