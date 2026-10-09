@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品说明 · Team 41 · 让 AI 像球员一样看比赛</title>
+<style>
+  :root{--bg:#0b0f1a;--panel:#121a2b;--line:#1f2b45;--txt:#e8edf7;--sub:#8ea0bf;
+        --acc:#ff8a3d;--acc2:#38bdf8;--ok:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 70% -10%,#16233d 0%,var(--bg) 55%);
+       color:var(--txt);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       line-height:1.75;padding:40px 20px 80px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:26px;letter-spacing:.5px}
+  h1 small{display:block;font-size:14px;color:var(--sub);font-weight:400;margin-top:6px}
+  .team{display:inline-block;margin-top:14px;font-size:13px;color:var(--acc2);
+        border:1px solid var(--line);border-radius:999px;padding:5px 16px}
+  h2{font-size:17px;margin:38px 0 14px;color:var(--acc);border-left:4px solid var(--acc);padding-left:12px}
+  h3{font-size:14.5px;margin:20px 0 8px;color:var(--acc2)}
+  p,li{font-size:14px;color:var(--txt)}
+  .sub{color:var(--sub)}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+  th{color:var(--sub);background:var(--panel)}
+  .num{color:var(--ok);font-weight:700}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+      padding:16px;font-size:12px;overflow:auto;line-height:1.5;font-family:Consolas,monospace}
+  img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card b{color:var(--acc2)}
+  footer{margin-top:48px;color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>让 AI 像球员一样看比赛<small>决策前缀重建：每位球员是一个有限感知的 Agent，自研 BasketJEV 模型还原"他为什么在这一秒做出这个决策"，用真实比赛画面验证</small></h1>
+<span class="team">Team 41 · Broadcast Code 12 · NBA×AWS 黑客松 2026</span>
+
+<h2>这是什么作品</h2>
+<p>输入一场 NBA 官方<b>单机位转播</b>，我们做三件事：</p>
+<ol>
+  <li><b>确定性感知</b>——球场边界（court48 关键点+单应变换进球场平面）、球员骨骼（YOLO-pose+ByteTrack）、球衣归属、裁判、球位置全部视觉模型检测，产出逐帧 WorldState（唯一 writer、双时间轴防未来泄漏）；</li>
+  <li><b>球员 Agent 化决策重建</b>——10 名球员=10 个 Agent：只读注意力锥裁剪后的<b>局部可见观测</b>（严禁读全局真值），叠加身体/技术画像与<b>高斯空间控制场</b>，自研 <b>BasketJEV</b> 模型在 [T0-2s, T0] 感知窗口内预测决策分布，再用真实比赛画面对照验证；</li>
+  <li><b>专业战术级交付</b>——逐人实名标签+受信箭头+区域高亮叠加回原视频成片，配多层 RAG 支撑的同步解说；证据不足的结论<b>主动撤回</b>且绝不重新显示。</li>
+</ol>
+<p class="sub">边界澄清：BasketJEV 不是数字仿真/数字孪生——是"历史数据 + 当下感知 + 概率输出 + 画面验证"的数据驱动决策还原。</p>
+
+<h2>核心指标（全部可溯源）</h2>
+<table>
+  <tr><th>域</th><th>指标</th><th>数值</th></tr>
+  <tr><td>决策模型 BasketJEV</td><td>决策预测 acc（vs v2 显著性 Welch t=+2.34σ，16 连全量）</td><td class="num">91.4%</td></tr>
+  <tr><td>架构对照</td><td>张量版 vs LLM 文本同任务</td><td class="num">+41 个百分点</td></tr>
+  <tr><td>解说生成</td><td>omni LoRA v9 解说损失（基线 4.156）</td><td class="num">2.256（-45.7%）</td></tr>
+  <tr><td>感知模型×4</td><td>court48 / shottype / referee / ball</td><td class="num">0.995 / 0.996 / 0.988 / 0.909</td></tr>
+  <tr><td>画面引擎</td><td>成片音画对位滞后（2560×1440@30 H264）</td><td class="num">≤5.02ms</td></tr>
+  <tr><td>知识库</td><td>双层 RAG 语料（GraphRAG+NaiveRAG）</td><td class="num">7536 篇 / 4700 万字符 / 47 场英文转写</td></tr>
+</table>
+
+<h2>训练证据（真数据图）</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
+  <figure style="flex:1;min-width:280px;margin:0">
+    <img src="assets/seed_significance.png" alt="BasketJEV seed 显著性：v2 vs V3-B 每点=独立 seed 全量评测，Welch t=+2.34σ(acc)/+3.95σ(macroF1)">
+    <figcaption class="sub" style="font-size:12px;margin-top:6px">BasketJEV 16 连 seed 显著性：每点=一次独立全量评测，acc t=+2.34σ / macroF1 t=+3.95σ</figcaption>
+  </figure>
+  <figure style="flex:1;min-width:280px;margin:0">
+    <img src="assets/v9_commentary_ladder.png" alt="解说 LoRA 训练阶梯：baseline 4.156 → v9 2.256（-45.7%），锁定评测集跨版本可比">
+    <figcaption class="sub" style="font-size:12px;margin-top:6px">解说 LoRA 阶梯（锁定评测集）：4.156 → 2.256，全场最优 -45.7%</figcaption>
+  </figure>
+</div>
+
+<h2>赛题四环节 × 模块</h2>
+<table>
+  <tr><th>环节</th><th>模块</th><th>一句话</th></tr>
+  <tr><td>input</td><td>cv/rtchain/sources + 官方 API 适配 + 自建标注平台</td><td>视频/音频/记分牌三源接入，三级标注飞轮（CV 预标注→千问3.8-VL/GLM-5.3-flash 辅助→人工复核）</td></tr>
+  <tr><td>analyze</td><td>cv/events（三选二融合）→ world_model（唯一 writer+球员 Agent）→ basketjev</td><td>事件融合出结构化事实；球员 Agent 有限感知；BasketJEV 决策还原</td></tr>
+  <tr><td>visualize</td><td>viz_pack + native 渲染引擎</td><td>计划即合同：同一份渲染计划产出成片与网页 viewer，201 PASS 合同测试</td></tr>
+  <tr><td>narrate</td><td>agent/commentator + knowledge_base</td><td>人格化解说，四类话语纪律（O观测/D派生/S情景/F官方），每句话可溯源</td></tr>
+</table>
+
+<h2>为什么全押 AWS</h2>
+<p>项目早期在 AutoDL/恒源云等平台间租卡，数据靠 tar/scp/aria2 在本地与云端往返，存储散落各处——数据选型、存储、训练、公共数据调用彼此割裂。迁移到 AWS 后一体化：</p>
+<div class="cards">
+  <div class="card"><b>一处定义</b><br><span class="sub">CDK 三栈 IaC（Backend/Frontend/AgentCore）描述全部基础设施，CI 里 synth+模板校验即验证</span></div>
+  <div class="card"><b>单一权威源</b><br><span class="sub">S3 versioned RunBundle + current pointer（If-Match 条件写），训练数据/模型/发布件同源可溯</span></div>
+  <div class="card"><b>训练实测上云</b><br><span class="sub">omni v7 解说模型在 AWS 完成自主训练收官</span></div>
+  <div class="card"><b>自动化流水线</b><br><span class="sub">StepFunctions 编排感知→分析→渲染→发布，Run 生命周期幂等可重放</span></div>
+</div>
+
+<h2>系统架构</h2>
+<pre>NBA 转播视频 ──→ cv/ 确定性感知链(YOLO-pose+ByteTrack · court48 单应标定 · 球衣归属 · 三源融合)
+                   ▼
+         world_model/state_builder（唯一 writer · WorldState JSONL · 双时间轴）
+                   │
+     ┌─────────────┼──────────────────┐
+     ▼             ▼                  ▼
+ 球员 Agent ×10   WindowRace 包络   BasketJEV（自研）
+ （注意力锥裁剪   （球先到 vs       （T0-2s 感知 → 概率决策
+  高斯空间控制）   防守先到）        → 真实画面验证 91.4%）
+     └─────────────┼──────────────────┘
+                   ▼
+   viz_pack（计划即合同）──→ 叠加成片 + 网页 viewer + SRT/VTT
+   agent/commentary（双层 RAG）──→ 人格化解说（四级降级链）
+                   ▼
+   AWS CDK 三栈 ──→ S3 versioned RunBundle → CloudFront 交付（ClaimGate 证据链）</pre>
+
+<h2>工程与诚实边界</h2>
+<ul>
+  <li>每句解说词标注四类话语来源（O观测/D派生/S情景/F官方）；自研指标永不冒名官方 Gravity/xFG；无校准证据不报概率。</li>
+  <li>六类 metamorphic 撤回测试：抽掉证据，结论自动退场——"会撤回比会画图更重要"。</li>
+  <li>CI 11 步全绿（编译→四环境测试→docker 双镜像→CDK synth→模板校验）；mutation testing 质量门。</li>
+  <li>措辞区分"实测"与"目标态"：CDK synth 通过 ≠ 云端调用证据；云端部署按主办方配给时序推进。</li>
+</ul>
+
+<h2>成片示例</h2>
+<img src="assets/demo_poster.png" alt="真实比赛叠加成片帧：逐人实名标签+引线对位">
+<p class="sub">真实 CCTV 转播帧上的叠加示例（成片见首页播放器：13.7s/411 帧，逐人实名标签，音画对位 ≤5.02ms，成片 SHA 溯源）。</p>
+
+<footer>
+  <b>Team 41</b> · NBA×AWS 黑客松（Broadcast Code 12）· 珠海初赛 2026-10-10 / 澳门决赛 2026-10-11<br>
+  完整技术文档与证据件见仓库 README.md 与 docs/specs/ · 所有指标附可复现审计件
+</footer>
+
+</div>
+</body>
+</html>

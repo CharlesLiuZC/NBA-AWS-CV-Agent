@@ -71,8 +71,8 @@
 <body>
 <header>
   <div class="logo">12</div>
-  <h1>深度赛场 · AI 解说 Agent<small>Broadcast Code 12 · 火箭 VS 独行侠 · AWS 全托管部署</small></h1>
-  <div class="tag" id="svcTag">CloudFront · AgentCore · Bedrock</div>
+  <h1>深度赛场 · AI 解说 Agent<small>Broadcast Code 12 · Team 41 · 火箭 VS 独行侠 · AWS 全托管部署</small></h1>
+  <div class="tag" id="svcTag">Team 41 · CloudFront · AgentCore · Bedrock</div>
 </header>
 
 <main>
@@ -99,17 +99,21 @@
     </div>
     <div class="card">
       <h2>叠加成片 · Telestrator</h2>
-      <video id="player" controls playsinline poster="">
-        <source id="vsrc" src="">
+      <video id="player" controls playsinline poster="assets/demo_poster.png">
+        <source id="vsrc" src="assets/demo_dense_labels.mp4">
       </video>
       <div style="display:none">您的浏览器不支持 video。</div>
-      <div class="steps">
-        <button class="btn btn-p" id="btnUpload">⬆ 上传比赛片段</button>
-        <button class="btn btn-s" id="btnJob">▶ 确认/重试分析</button>
-        <button class="btn btn-s" id="btnRefresh">↻ 刷新状态</button>
-        <input type="file" id="file" accept="video/mp4" hidden>
-      </div>
-      <div id="statusline">就绪。上传片段或直接查询任务 ID。</div>
+      <div id="statusline" style="color:var(--ok)">▶ 演示成片已加载：真实比赛叠加（逐人实名标签+引线对位，2560×1440@30，音画对位 ≤5.02ms）。下方「交互演示」可选上传你自己的片段。</div>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-size:13px;color:var(--sub)">可选交互演示：上传你自己的比赛片段（约数分钟出结果）</summary>
+        <div class="steps">
+          <button class="btn btn-p" id="btnUpload">⬆ 上传比赛片段</button>
+          <button class="btn btn-s" id="btnJob">▶ 确认/重试分析</button>
+          <button class="btn btn-s" id="btnRefresh">↻ 刷新状态</button>
+          <input type="file" id="file" accept="video/mp4" hidden>
+        </div>
+        <div style="font-size:11.5px;color:var(--sub);margin-top:6px">上传后由 Step Functions → Fargate 管线自动分析渲染；默认演示成片不受影响。</div>
+      </details>
     </div>
     <div class="card" style="margin-top:20px">
       <h2>事件时间轴 · Analyze</h2>
@@ -147,8 +151,10 @@
 </main>
 
 <footer>
+  <b>Team 41</b> · NBA×AWS 黑客松 Broadcast Code 12 · 作品说明：<a href="readme.html" style="color:var(--acc2)">/readme</a><br>
   数据纪律：官方指标（xFG%/Gravity/Leverage）为赛季档案层；逐回合空档与引力为本管线 CV 实测层；
-  无证据不画、无数据不说。作品 URL 为 CloudFront 分发，整栈由 AWS CDK 一键部署（aws/cdk）。
+  无证据不画、无数据不说。本页演示成片为预生成实测产物；云端 RunBundle 待发布后此卡片自动变为实时数据。
+  作品 URL 为 CloudFront 分发，整栈由 AWS CDK 一键部署（aws/cdk）。
 </footer>
 
 <script>
@@ -178,7 +184,7 @@ async function fetchJson(url){
 function rbFail(msg){
   $('rbBody').style.display = 'none';
   $('rbState').innerHTML = '<span class="na">NOT_AVAILABLE</span> RunBundle 不可用：'+msg+
-    '<br><span style="font-size:11.5px">按发布纪律不回放历史版本，请等待下一次发布或刷新重试。</span>';
+    '<br><span style="font-size:11.5px">按发布纪律不回放历史版本，请等待下一次发布或刷新重试。（演示模式：云端 RunBundle 待发布；上方成片与指标为本地预生成实测产物）</span>';
 }
 async function loadRunBundle(){
   rbPointer = null;
