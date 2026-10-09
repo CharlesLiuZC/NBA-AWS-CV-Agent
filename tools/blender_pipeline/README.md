@@ -1,6 +1,6 @@
 # Blender HQ 资产管线
 
-这里保存赛前的 Blender 建模、骨骼和 GLB 导出脚手架。当前环境没有安装 Blender，因此脚本只做 Python 语法检查，未声称已经生成 `.blend` 或高保真球员资产。
+这里保存赛前的 Blender 建模、骨骼、GLB 导出和 `freeze_scene.v1` 渲染流程；当前运行方式与验收边界见下方各节。脚本生成的程序化代理用于验证资产和渲染管线，不是高保真真人球员资产。
 
 ## 运行
 
@@ -35,3 +35,54 @@ python validate_asset_pack.py ..\hero_scene\asset_manifest.json --glb ..\..\arti
 ```
 
 它会检查 manifest 必填字段、GLB glTF 2.0 头、长度、JSON chunk 和外部 URI；完整的骨架权重和材质视觉检查仍要在 Blender/Three.js 中完成。
+
+## freeze_scene.v1 定格渲染
+
+`render_freeze.py` 只消费已经由上游从 WorldState 编译出的
+`freeze_scene.v1` JSON 与本地资产包，不读取 tracks、CSV 或原始视频。先在普通
+Python 环境执行无 Blender 依赖的合同门：
+
+```powershell
+python validate_freeze_scene.py ..\..\tests\fixtures\freeze_scene_smoke.json
+```
+
+然后用 Blender 4.2+ 渲染：
+
+```powershell
+blender -b --python render_freeze.py -- `
+  --scene ..\..\tests\fixtures\freeze_scene_smoke.json `
+  --out ..\..\artifacts\freeze_smoke `
+  --assets exports\courtside_proxy `
+  --engine EEVEE `
+  --res 1920x1080
+```
+
+资产目录是 `build_courtside_asset.py` 的完整输出目录；渲染器从
+`asset_manifest.json` 读取单个 `courtside_proxy.glb`，不会寻找不存在的独立
+`court.glb`。输出为 30 fps H.264/AAC `freeze.mp4` 与
+`freeze_manifest.json`。
+
+### 坐标合同
+
+- `freeze_scene` 的 `court_xy=[x,y]` 使用全场米制角点原点：`x` 沿 15.24 m
+  球场宽，`y` 沿 28.6512 m 球场长，并直接映射到地面 `Z=0` 的 Blender
+  世界坐标。相机 `pos/look_at` 使用同一个角点原点坐标系。
+- 当前程序化 proxy 虽由 Blender 生成，几何实际按 Y-up 编写：宽沿 X、身高沿
+  Y、球场长沿 Z。GLB 导入后渲染器给整个资产根绕 X 轴 `+90` 度，明确执行
+  `(x,y,z) -> (x,-z,y)`，再将资产根平移 `(7.62,14.3256,0)`，把原本居中的
+  GLB 对齐到 spec 的角点原点。因此 `retarget_map.json` 的局部
+  `forward_axis=-Z` 映射到世界 `+Y`，`yaw_deg=0` 面向世界 `+Y`。
+- 玩家 armature 在应用 spec 前会清除 builder 的演示位置，再写入转换后的
+  位置，避免旧位置与 `court_xy` 或资产根发生双重平移。
+
+球轨迹每项的 `t` 是渲染片段内的 presentation-relative 秒，范围为
+`[0,camera.total_sec]`，不是 source `t0`。非定格球在每个真实输出帧用相邻三个
+时间样本做二次 Lagrange 插值，再写入 LINEAR 位置关键帧；轨迹时间范围外夹持到
+首尾位置，不把已有样本拉伸到整段视频。`camera.total_sec*30` 必须为整数，确保
+manifest 时长、帧数与 30 fps 输出一致。
+
+程序化 proxy 不含动作 clip。请求不存在的 `animation_clip`，或 v1 尚未实现的
+`retarget_per_frame` 时，渲染器保持 `nba_humanoid_v1` rest pose，并在画面上
+显示球员短标签与 `ILLUSTRATIVE / 示意`，具体 fallback 原因写入 stdout；
+`illustrative_parts` 也会得到半透明发光标记和同样的可见标签。证据牌始终显示
+O/D/S/F 类型与短 `evidence_ref`，并按 spec 顺序点亮。
