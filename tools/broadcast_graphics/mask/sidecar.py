@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 from typing import Any, Mapping
 
@@ -69,7 +69,10 @@ def _safe_path(artifact_root: Path, value: Any) -> Path:
     if not isinstance(value, str) or not value:
         raise MaskSidecarError("alpha_path must be a non-empty relative path")
     relative = Path(value)
-    if relative.is_absolute() or relative.drive or ".." in relative.parts:
+    # Sidecars must reject Windows escapes even when read by a Linux worker.
+    windows = PureWindowsPath(value)
+    if (relative.is_absolute() or relative.drive or ".." in relative.parts
+            or windows.drive or windows.root or ".." in windows.parts):
         raise MaskSidecarError(f"alpha_path escapes artifact root: {value!r}")
     root = artifact_root.resolve()
     target = (root / relative).resolve()

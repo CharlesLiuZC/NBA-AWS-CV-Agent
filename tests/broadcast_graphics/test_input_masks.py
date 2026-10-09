@@ -50,7 +50,11 @@ def test_wrong_source_frame_and_media_fail_closed(mask, field, bad, issue):
     assert issue in validate_mask_sidecar(item, root, expected_source_media_sha256="a" * 64, expected_source_frame_sha256="b" * 64, expected_source_frame_index=435, expected_source_pts_seconds=14.5)
 
 
-@pytest.mark.parametrize("bad", ["../alpha.png", "../../alpha.png", "C:/untrusted/alpha.png"])
+@pytest.mark.parametrize("bad", [
+    "../alpha.png", "../../alpha.png", "C:/untrusted/alpha.png", "/untrusted/alpha.png",
+    r"C:\untrusted\alpha.png", "C:alpha.png", r"\untrusted\alpha.png",
+    r"\\server\share\alpha.png", r"..\alpha.png", r"folder\..\alpha.png",
+])
 def test_mask_path_cannot_escape_artifact_root(mask, bad):
     item, root, _ = mask; item["masks"][0]["alpha_path"] = bad
     assert "ALPHA_PATH_INVALID" in validate_mask_sidecar(item, root)
