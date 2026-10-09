@@ -12,7 +12,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import pytest
-from playwright.sync_api import sync_playwright
+
+# CI 环境不装 playwright（无浏览器二进制）：收集期跳过本模块（tests-env-convention，同 9200caf14 先例）。
+pytest.importorskip("playwright", reason="playwright 环境专属测试:本地产品页 Chromium 契约,CI 无浏览器依赖")
+from playwright.sync_api import sync_playwright  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
