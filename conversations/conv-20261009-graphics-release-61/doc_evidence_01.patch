@@ -1,0 +1,53 @@
+diff --git "a/docs/specs/2026-10-09-\345\271\277\346\222\255\347\272\247\346\210\230\346\234\257\345\217\257\350\247\206\345\214\226\345\274\225\346\223\216\345\256\214\346\225\264\346\212\200\346\234\257\345\256\236\347\216\260.md" "b/docs/specs/2026-10-09-\345\271\277\346\222\255\347\272\247\346\210\230\346\234\257\345\217\257\350\247\206\345\214\226\345\274\225\346\223\216\345\256\214\346\225\264\346\212\200\346\234\257\345\256\236\347\216\260.md"
+index a41f60244..b57937b89 100644
+--- "a/docs/specs/2026-10-09-\345\271\277\346\222\255\347\272\247\346\210\230\346\234\257\345\217\257\350\247\206\345\214\226\345\274\225\346\223\216\345\256\214\346\225\264\346\212\200\346\234\257\345\256\236\347\216\260.md"
++++ "b/docs/specs/2026-10-09-\345\271\277\346\222\255\347\272\247\346\210\230\346\234\257\345\217\257\350\247\206\345\214\226\345\274\225\346\223\216\345\256\214\346\225\264\346\212\200\346\234\257\345\256\236\347\216\260.md"
+@@ -516,7 +516,7 @@ python tools/broadcast_graphics/prepare_golden_inputs.py `
+ 
+ 已有Root指定组合回归为 **201 passed、2 existing xfailed、46.13s**，范围是 `tests/broadcast_graphics`和 `tests/test_claim_graph.py`、`tests/test_visual_spec.py`、`tests/test_tactical_board_tool.py`。两个xfail来自既有上游半批产物同步标记，本轮未用新增xfail掩盖图形失败。这是此前本地验收快照，不能当最终发布树全仓测试或GitHubCI；发布方将依据最新main重新运行并记录§17。
+ 
+-最终隔离发布树的 `tests + cv/tests` 本地复验报告为 **590 passed、47 existing skipped、2 existing XPASS，66.87s**。47个skip包括缺少本地GOLD/input/artifacts及BasketJEV环境等既有fixture条件；真实MOV探测以 `NBAWS_BROADCAST_LOCAL_MEDIA` 显式opt-in，源素材依赖的6项skip不代表原MOV在GitHub已验证。两个XPASS分别为 `tests/quality/test_behavior_contracts.py::test_run_executes_bound_nodes_and_keeps_evidence`（实际BDD执行通过）和 `tests/quality/test_quality_tooling.py::test_commentary_agent_sources_do_not_import_repository_tools`（adapter惰性import符合检查）；它们与旧Root两项ClaimGraph xfail是不同测试，旧冻结bundle测试在clean release属于既有fixture skips。
++隔离发布树full4历史报告为 **590 passed、47 existing skipped、2 existing XPASS，66.87s**；CI暴露跨平台路径问题后，full5最终本地复验为 **597 passed、47 existing skipped、2 existing XPASS，47.70s**（增加7项路径负例，保留原断言）。47个skip包括缺少本地GOLD/input/artifacts及BasketJEV环境等既有fixture条件；真实MOV探测以 `NBAWS_BROADCAST_LOCAL_MEDIA` 显式opt-in，源素材依赖的6项skip不代表原MOV在GitHub已验证。两个XPASS分别为 `tests/quality/test_behavior_contracts.py::test_run_executes_bound_nodes_and_keeps_evidence`（实际BDD执行通过）和 `tests/quality/test_quality_tooling.py::test_commentary_agent_sources_do_not_import_repository_tools`（adapter惰性import符合检查）；它们与旧Root两项ClaimGraph xfail是不同测试，旧冻结bundle测试在clean release属于既有fixture skips。
+ 
+ 发布方另实际运行 `tests/quality/test_product_web.py` 整文件，**17项浏览器测试PASS**。原main存在多个summary的strict selector歧义，Root独立核对DOM后批准只将点击定位为 `#rbBody details summary`；没有删断言或跳过该浏览器行为。当前CI缺Playwright时既有fixture会跳过，因此本地17项实际浏览器PASS不能称GitHub完整浏览器验证。发布本地环境使用仓外唯一basetemp，设置 `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`、显式 `PYTEST_PLUGINS=pytest_bdd.plugin`，排除本机全局插件导入超时；BDD四项实际PASS，没有为此改CI配置。
+ 
+@@ -526,27 +526,29 @@ python tools/broadcast_graphics/prepare_golden_inputs.py `
+ 
+ ## 17. GitHub发布与CI最终记录
+ 
+-本段专门保留发布证据，文档先交付，发布再补结果；没有最终run证据前不写“工程CI成功”。用户本轮已授权安全工程推送；旧Root report里的commit/push=false只描述此前验收轮次，不能变成本轮禁止授权。
++文档已先交付并经审核；本段补记真实发布证据。下列成功run验证源码提交 `da4c6d4dcfc0a95acb0ba9939302256ec9aa293e`，不把该run头当作后续文档提交或最终main HEAD。用户本轮已授权安全工程推送；旧Root report里的commit/push=false只描述此前验收轮次，不能变成本轮禁止授权。
+ 
+ | 项目 | 当前记录 |
+ | --- | --- |
+ | 初次同步基线 | `7a1c604177fbbbd15bedb3a8f69adbdedb673029`；当时主树与远程0/0，隔离树从该点建立 |
+-| 发布前最新main与并发继承 | fresh fetch `dc40b9f8ea0396e7f9bce2510e2a92bbbe6aa945`；新增独立3D方案文档与65个候选文件不重叠。完整候选checkpoint后，隔离树安全fast-forward继承；源码和测试字节未改变 |
++| 首工程发布前main与并发继承 | fresh fetch `dc40b9f8ea0396e7f9bce2510e2a92bbbe6aa945`；新增独立3D方案文档与65个候选文件不重叠。完整候选checkpoint后，隔离树安全fast-forward继承；源码和测试字节未改变 |
+ | 基线GitHubCI | run `37931973798`成功；仅证明基线，不包含本图形发布 |
+-| 工程发布提交SHA | **待发布执行方填写** |
+-| GitHub分支/PR或main URL | **待发布执行方填写** |
+-| 新工程GitHub Actions run URL与head SHA | **待发布执行方填写** |
+-| 新工程CI结论/检查范围/skip与xfail | **待发布执行方填写** |
+-| 最终发布树本地测试与日志 | `tests + cv/tests`：590passed / 47existing skipped / 2existing XPASS，66.87s；发布执行方保留实际full4日志，结论范围见§16 |
++| 工程源码提交SHA | 初始 `ef7024608a6960eb9741779112bc389ea480e7f5`；CI修复 `da4c6d4dcfc0a95acb0ba9939302256ec9aa293e` |
++| GitHub分支/PR或main URL | [工程PR #1](https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent/pull/1)，`codex/broadcast-graphics-release-61` → [main](https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent/tree/main) |
++| 工程源码GitHub Actions run与head SHA | [run 37940240303](https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent/actions/runs/37940240303)：`da4c6d4dcfc0a95acb0ba9939302256ec9aa293e`，completed/success；validate job `113852466134` |
++| 工程源码CI结论/检查范围/skip与xfail | 579passed / 49existing skipped / 2existing XPASS，13.66s；compile/test、Agent offline、AWS unittest17/17、两Docker镜像build、CDK synth、模板/workflow校验全部success；不是AWS部署或云native invoke |
++| 后续main并发继承 | `bfe2ab3103bdd6a68cd96267ca7161c5172c4834`仅修改产品页4行；普通merge `f2e9f431f7d95f57679fb623e988aca173723316`继承，不rebase/force。继承后实际product_web整文件17PASS，图形源码保持与上述成功run一致 |
++| 本段补证据与最终head的关系 | 后续文档提交仅补§16/§17证据；最终PR/main HEAD必须另跑真实CI。此表保留已验证源码的run，最终head结果以对应Actions run和发布交付记录为准，不复用旧head冒充 |
++| 最终发布树本地测试与日志 | `tests + cv/tests` full5：597passed / 47existing skipped / 2existing XPASS，47.70s；full4及失败日志均保留，结论范围见§16；后续仅网页并发变更另以17项实际浏览器回归覆盖 |
+ | 实际本地浏览器 | `tests/quality/test_product_web.py`整文件17PASS；精准点击证据抽屉，保留全部断言；不冒充CI浏览器证据 |
+ | 本地工程检查 | `aws/sync-code.ps1`及`-Check`、凭据扫描、compileall通过；AWS unittest17/17、Agent offline PASS |
+-| 本地container build | 本机Docker daemon未运行，未验证；等待真实GitHubCI，不写本地成功 |
++| 本地container build | 本机Docker daemon未运行，未验证；上列真实GitHubCI已完成两镜像build，不写本地成功 |
+ | 三件证据的字节保存 | `.gitattributes`精确将QA JSON设为`-text`，避免原CRLF被text auto转LF；三件SHA见§19.3 |
+ | 审核后的源文件与附件/大文件边界 | 只发布获准工程源码/测试/文档与三件成品证据；真实MOV/模型/大量ignored产物不作为Git复现依赖 |
+ 
+-CI使用当前workflow真实依赖、compile/tests、agent offline、AWS unit tests、container build、CDK synth与workflow/template验证。synth和容器build是代码与构建证据，不是云deploy/invoke。CI中执行portable合成媒体tests，未分发本地gold assets时应如实报告专属skip；不能把GitHub绿灯写成真实黄金视频再验一次。
++CI使用当前workflow真实依赖、compile/tests、agent offline、AWS unit tests、container build、CDK synth与workflow/template验证。synth和容器build是代码与构建证据，不是云deploy/invoke。CI实际执行portable合成媒体tests。三件成品虽随仓库分发，原MOV和ignored producer fixtures仍未提供，因此真实GOLD管线专属tests如实skip；不能把GitHub绿灯写成真实黄金视频再验一次。
+ 
+-本次发布兼容修复还包括测试包`__init__.py`避免同名`test_contracts`与CV测试import碰撞、adapter惰性降级、真实合成compiler/native确定性测试、原MOV显式opt-in及上述精确浏览器selector。它们没有把automatic分支质量FAIL改成PASS，也没有执行AWS部署。后续工程提交SHA、分支/PR/main和真正Actions run由发布执行方在冻结文档副本中唯一填写。
++本次发布兼容修复还包括测试包`__init__.py`避免同名`test_contracts`与CV测试import碰撞、adapter惰性降级、真实合成compiler/native确定性测试、原MOV显式opt-in及上述精确浏览器selector。它们没有把automatic分支质量FAIL改成PASS，也没有执行AWS部署。首run [37938985735](https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent/actions/runs/37938985735)保留真实FAIL（3failed/567passed/51skipped/2XPASS）：Linux runner没有FFmpeg，且Windows绝对alpha路径在Posix主机未被正确识别。修复仅在验证workflow安装FFmpeg/ffprobe并检查二进制，sidecar同时用PureWindowsPath拒drive/root/..，原ALPHA_PATH_INVALID断言保留，escape负例由3项扩为10项。成功CI的49项skip仍是既有本地素材/fixture及缺Playwright、BasketJEV/jsonschema等环境条件；FFmpeg合成decode/export/determinism实际执行，没有新增skip/xfail。发布代码与证据的唯一填写方保留全部失败与最终head的独立验证记录。
+ 
+ ## 18. 当前缺口与后续PROPOSED接入顺序
+ 

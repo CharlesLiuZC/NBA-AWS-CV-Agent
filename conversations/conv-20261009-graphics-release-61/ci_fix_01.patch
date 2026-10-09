@@ -1,0 +1,59 @@
+diff --git a/.github/workflows/aws-ci.yml b/.github/workflows/aws-ci.yml
+index 1dfefbc08..7c2f4acb8 100644
+--- a/.github/workflows/aws-ci.yml
++++ b/.github/workflows/aws-ci.yml
+@@ -33,6 +33,12 @@ jobs:
+         with:
+           node-version: '24'
+           package-manager-cache: false
++      - name: Install native media tools
++        run: |
++          sudo apt-get update
++          sudo apt-get install --no-install-recommends -y ffmpeg
++          ffmpeg -version
++          ffprobe -version
+       - name: Install validation dependencies
+         run: >-
+           python -m pip install
+diff --git a/tests/broadcast_graphics/test_input_masks.py b/tests/broadcast_graphics/test_input_masks.py
+index 263b15045..da8c40f8d 100644
+--- a/tests/broadcast_graphics/test_input_masks.py
++++ b/tests/broadcast_graphics/test_input_masks.py
+@@ -50,7 +50,11 @@ def test_wrong_source_frame_and_media_fail_closed(mask, field, bad, issue):
+     assert issue in validate_mask_sidecar(item, root, expected_source_media_sha256="a" * 64, expected_source_frame_sha256="b" * 64, expected_source_frame_index=435, expected_source_pts_seconds=14.5)
+ 
+ 
+-@pytest.mark.parametrize("bad", ["../alpha.png", "../../alpha.png", "C:/untrusted/alpha.png"])
++@pytest.mark.parametrize("bad", [
++    "../alpha.png", "../../alpha.png", "C:/untrusted/alpha.png", "/untrusted/alpha.png",
++    r"C:\untrusted\alpha.png", "C:alpha.png", r"\untrusted\alpha.png",
++    r"\\server\share\alpha.png", r"..\alpha.png", r"folder\..\alpha.png",
++])
+ def test_mask_path_cannot_escape_artifact_root(mask, bad):
+     item, root, _ = mask; item["masks"][0]["alpha_path"] = bad
+     assert "ALPHA_PATH_INVALID" in validate_mask_sidecar(item, root)
+diff --git a/tools/broadcast_graphics/mask/sidecar.py b/tools/broadcast_graphics/mask/sidecar.py
+index e12f42274..408fb9a2f 100644
+--- a/tools/broadcast_graphics/mask/sidecar.py
++++ b/tools/broadcast_graphics/mask/sidecar.py
+@@ -10,7 +10,7 @@ from __future__ import annotations
+ import hashlib
+ import json
+ import math
+-from pathlib import Path
++from pathlib import Path, PureWindowsPath
+ import re
+ from typing import Any, Mapping
+ 
+@@ -69,7 +69,10 @@ def _safe_path(artifact_root: Path, value: Any) -> Path:
+     if not isinstance(value, str) or not value:
+         raise MaskSidecarError("alpha_path must be a non-empty relative path")
+     relative = Path(value)
+-    if relative.is_absolute() or relative.drive or ".." in relative.parts:
++    # Sidecars must reject Windows escapes even when read by a Linux worker.
++    windows = PureWindowsPath(value)
++    if (relative.is_absolute() or relative.drive or ".." in relative.parts
++            or windows.drive or windows.root or ".." in windows.parts):
+         raise MaskSidecarError(f"alpha_path escapes artifact root: {value!r}")
+     root = artifact_root.resolve()
+     target = (root / relative).resolve()

@@ -2510,3 +2510,10 @@
 - 交付: docs/specs/2026-10-09-CI半批闭环任务书-给GPT6Astra工作树.md — 自包含七节: ①前置对齐(fetch/rebase 到 f9a44c717+, 禁 revert 止血批) ②gold artifacts 入库闭环(.gitignore 白名单 !artifacts/gold/episode_houdal_0201, 再生优先/体积≤10M/帧图不入) ③untracked tests/broadcast_graphics 处置 ④4 xfail 精确移除清单 ⑤CI 收集面本地模拟命令序列(untracked 污染教训固化) ⑥验收六硬标准(含 REPORT_BOARD 回板) ⑦边界(产品链冻结域零触碰/删除禁令)。
 - 根因结构项已写明: artifacts/* gitignore 挡住了 GPT6Astra 上次推送=半批的结构性原因; 白名单显式化为正解。
 - 用户把该文档带去另一台电脑即可执行。
+
+## 第377轮(2026-10-09 22:0x-22:3x,用户实时指令·分支保护+FFmpeg分支合并)
+- **main 分支保护生效(用户网页操作)**: Block force pushes+Restrict deletions 轻量版(不开require PR——比赛日hotfix直推不能堵); API路径403(gho_ OAuth无administration权限)证据留存
+- **FFmpeg 分支(codex/broadcast-graphics-release-61)已合并进 main(8f2ea6e5d)**: PR#1 auto-merged; 内容=tools/broadcast_graphics 66文件/+12861行(证据绑定native转播渲染器:native_backend/video_export/FFmpeg probe/segmenter/mask sidecar/ledger/quality/time_map/render worker/prepare_golden_inputs 1776行); 它自开PR#1+CI双绿(da4c6d4dc run 37940240303+579ad098f run 37941904110 全 success,579p/49s/2x); 首跑FAIL诚实保留(Linux无FFmpeg→修workflow装FFmpeg/ffprobe+PureWindowsPath路径守卫,escape负例3→10)
+- **合并工程细节**: 共享工作树并发场景——本地untracked中间版+__init__工具注册改动→git stash -u 收走(可恢复)→merge --no-ff零冲突(分支已自行merge main bfe2ab310)→合并后__init__自带注册4处/收集面600项零error(589→600,+11图形测试); push直连三连掐→HTTPS_PROXY=7897代理通道一推即过(10-08模板复验)
+- **main最终头CI**: run 37942972300 in_progress(后台轮询挂起)
+- **资产提醒**: 分支在docs/assets/broadcast_graphics/放了16.9MB成片mp4(与aws/web/assets字节同)——仓库双份34MB,GitHub限内可接受,待其去重(不阻塞)
