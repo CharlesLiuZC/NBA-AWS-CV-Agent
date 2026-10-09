@@ -2488,3 +2488,9 @@
 - **samples v2 判读材料就绪**(训练一致解码): v9b 生成'他投进了10个三分球'肉眼贴解说语义, v5 有基座噪声尾巴——人工判读可开展; v9 三条待拉回。
 - referee 清洗组装子代理完成: 219帧/2115框(DEL1047/KEEP1338/FIX461/ADD297 全回灌), train197/valid22 9:1, tar 58.9MB(artifacts/audits/referee_clean/), 1 mismatch 留痕, 脚本可复现——待上传 H800 重训(基线 0.723 待刷)。
 - GPU 轴: 全链作业完成转待命; J2 大规模对照下轮(需 processor 修复或纯文本路径)。
+## 2026-10-09 13:4x 第370轮(H800转无卡+损失超平面可视化交付)
+- 用户报: H800 显卡已释放, 无卡模式开机。实测: nvidia-smi Permission denied=无卡确认; 全部报告/数据盘无损。
+- GPU 轴影响: J2/roster crop/courtkey pose 管线全部顺延至有卡恢复(无卡 cgroup 2G 只能跑 IO/CPU 类)。
+- 用户令可视化+梯度下降超平面: 交付 artifacts/h800_night/viz/loss_landscape_v3b_1315.png — 240 实测点(20 runs×12 步)双曲面(v2 蓝带 vs V3-B 红带)+等高线投影(v2 蓝虚 vs v3B 红填充)——V3-B 等 loss 线整体左移=收敛更快, 末端收敛带 0.194~0.206 清晰; 与 test 端显著性(t=+2.51/+4.03)互证。
+- 数据源: loss_curves_all.json 已拉回本地留档。
+- 下轮: 有卡恢复即接 J2/roster/referee 重训; 门户催办继续。
