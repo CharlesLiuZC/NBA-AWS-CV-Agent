@@ -2483,3 +2483,8 @@
 - H800续排(已发车): samples v2(修f-string, Write+scp)+**J1完整冒烟**(jevomni env双件齐: transformers4.57.6+torch2.14.1, 加载12B+首次生成)双作业并行; 主素材2.36G落地✓(roster T1/T3可发)。
 - 后续排程: J1后→J2大规模对照(2000+条, 需BasketJEV test样本转JevOmni输入, CPU组装30min+GPU2-4h); roster T1 crop+T3 det转储(GPU≤1h, 派工单); referee清洗重训(等本地组装tar); v9b-en补充版(可选)。
 - H800 keep-alive: 不关机到比赛结束(用户令), 任务间歇自动接续。
+## 2026-10-09 13:4x 第369轮(J1 加载成功+samples v2 判读材料就绪)
+- **JevOmni J1 核心达成**: 12B 加载成功(23.9G VRAM/14.4s)——可训可推实锤; 两次依赖补课(transformers 4.57→5.17 识别 gemma4_unified+pillow/accelerate); processor 类缺依赖(纯文本路径可绕, 下轮 tokenizer 直推试)。
+- **samples v2 判读材料就绪**(训练一致解码): v9b 生成'他投进了10个三分球'肉眼贴解说语义, v5 有基座噪声尾巴——人工判读可开展; v9 三条待拉回。
+- referee 清洗组装子代理完成: 219帧/2115框(DEL1047/KEEP1338/FIX461/ADD297 全回灌), train197/valid22 9:1, tar 58.9MB(artifacts/audits/referee_clean/), 1 mismatch 留痕, 脚本可复现——待上传 H800 重训(基线 0.723 待刷)。
+- GPU 轴: 全链作业完成转待命; J2 大规模对照下轮(需 processor 修复或纯文本路径)。
