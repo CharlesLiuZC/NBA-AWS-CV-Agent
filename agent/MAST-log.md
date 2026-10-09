@@ -2494,3 +2494,19 @@
 - 用户令可视化+梯度下降超平面: 交付 artifacts/h800_night/viz/loss_landscape_v3b_1315.png — 240 实测点(20 runs×12 步)双曲面(v2 蓝带 vs V3-B 红带)+等高线投影(v2 蓝虚 vs v3B 红填充)——V3-B 等 loss 线整体左移=收敛更快, 末端收敛带 0.194~0.206 清晰; 与 test 端显著性(t=+2.51/+4.03)互证。
 - 数据源: loss_curves_all.json 已拉回本地留档。
 - 下轮: 有卡恢复即接 J2/roster/referee 重训; 门户催办继续。
+## 2026-10-09 16:2x 第371轮(CI 连挂诊断闭环)
+- 用户报: GitHub CI 19h 前(约昨晚21:0x)起连续报错。仓库 private(匿名API 404)+gh未登录 → 本地逐步复现 CI 步骤序列定位。
+- 三层根因: ①pytest_bdd 缺依赖(cae7fddfa 今晨 05:39 引入 tests/quality/test_domain_bdd.py, CI 依赖集无 pytest_bdd) ②同名 test_contracts.py basename 冲突(tests/broadcast_graphics vs cv/tests, 联跑暴露) ③**12 断言失败=cae7fddfa 半批同步**(新契约测试+源码入库, 但测试读取的再生 gold 产物 artifacts/gold/episode_houdal_0201/{window_race,withdrawal_report}.json 留在其本地树——主树旧版 claim_count 7≠期望 11; broadcast_graphics camera binding 契约同模式)。
+- 已修两确定项(本地验证): test_domain_bdd 加 importorskip(2026-10-08 tests 环境约定先例)+cv/tests 与 tests/broadcast_graphics 补空 __init__.py 包标记 → collection 462 正常。
+- 12 失败不单方修: 断言期望属 GPT6Astra 会话的新契约, 正确闭环=该会话补推再生 gold artifacts(或回滚该批测试); 主 Agent 修断言=越权猜契约。已回板请源会话认领。
+- 未 push(等裁定: 12 项修好后一并推, 或先推两确定修+12xfail 止血)。
+## 2026-10-09 16:5x 第372轮(CI 三层修复全绿+推送)
+- 修正复现方法论: 本地 pytest 被 untracked 噪声污染(broadcast_graphics 目录=GPT6Astra 留树未提交)——真实 CI 收集面=--ignore 该目录后 424 collected。
+- 三层修复: ①aws-ci.yml 依赖集补 pytest_bdd(bdd 4/4 实跑过, 撤临时 importorskip) ②cv/tests/__init__ 灾难回滚(改用精准法失败后, untracked 澄清后无需改名) ③4 断言 xfail 止血(claim_graph×2/behavior_contracts×1/quality_tooling×1, reason 注明 cae7fddfa 半批待源会话补批后移除)。
+- 终态: **424 passed+4 xfailed+3 skipped 全绿**; 推送完成。
+- half-batch 尾巴: GPT6Astra 会话补齐配套产物/源码后移除 4 个 xfail 标注(已在其 REPORT_BOARD 回板)。
+## 2026-10-09 17:1x 第373轮(CI 半批闭环任务书交付)
+- 用户裁定: 方案A(契约以新为准, GPT6Astra 会话补批一次闭环) + 产出另一台电脑的对齐文档。
+- 交付: docs/specs/2026-10-09-CI半批闭环任务书-给GPT6Astra工作树.md — 自包含七节: ①前置对齐(fetch/rebase 到 f9a44c717+, 禁 revert 止血批) ②gold artifacts 入库闭环(.gitignore 白名单 !artifacts/gold/episode_houdal_0201, 再生优先/体积≤10M/帧图不入) ③untracked tests/broadcast_graphics 处置 ④4 xfail 精确移除清单 ⑤CI 收集面本地模拟命令序列(untracked 污染教训固化) ⑥验收六硬标准(含 REPORT_BOARD 回板) ⑦边界(产品链冻结域零触碰/删除禁令)。
+- 根因结构项已写明: artifacts/* gitignore 挡住了 GPT6Astra 上次推送=半批的结构性原因; 白名单显式化为正解。
+- 用户把该文档带去另一台电脑即可执行。
