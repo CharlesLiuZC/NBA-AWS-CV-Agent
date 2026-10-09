@@ -2462,3 +2462,13 @@
 - court48_rerun 已发车(screen): court48(修正 yaml)+courtkey(修 train/images 子层 yaml)串行重训, 各~5-15min。
 - 教训: ①roboflow 各集布局不一(images 子层有无)必须逐集探测再写 yaml ②COCO json 先探字段(seg/keypoints/bbox)再选转换路 ③跨机脚本用 Write+scp 禁 heredoc 长内嵌。
 - 下轮: 两集重训收账+指标; v9 样例重做(训练一致解码); referee 清洗组装。
+## 2026-10-09 11:5x 第364轮(court48 复现超旧资产+courtkey cache 坑)
+- **court48_v2 复现成功且超旧**: P=0.9995/R=1.0/mAP50=0.995/50-95=0.954(vs 旧 0.986)——bbox 检测式转换器闭环。
+- courtkey 失败根因=首次失败跑的空 labels.cache 陈旧缓存(valid 实际 303/303 正常)——mv 隔离至 .quarantine_caches+重发 courtkey_v3(screen, ~10-20min)。
+- m7 累计: referee 0.9877/nbaball 0.9092/shottype_cls 0.9958/court48 0.995✅ + courtkey 跑中 = 4绿1跑。
+- 下轮: courtkey 收账; v9 样例重做; referee 清洗组装; 门户轮询。
+## 2026-10-09 12:2x 第365轮(courtkey 止损: DATA_FORMAT_BLOCKED; m7 终态 4绿+1BLOCKED)
+- courtkey_v3 再崩(expected 3 got 0=label 行解析失败)——结合字段判断 courtkey 为 **48 关键点 pose 格式**数据集, detect 链不适用。止损裁定: 标记 DATA_FORMAT_BLOCKED, 不再烧轮次; 重跑留 pose 管线(重训价值=历史最弱集 0.696, 低优先)或赛后。
+- **m7 终态: 4 绿 1 BLOCKED** — referee 0.9877/nbaball 0.9092/shottype_cls 0.9958/court48 0.995 全复现或超旧; courtkey=pose 格式待专用管线。丢失资产恢复率 4/5 且全达旧水位。
+- 待办转存: courtkey pose 管线重训(赛后); v9 样例重做; referee 清洗组装。
+- 下轮: referee 清洗组装启动(本地); v9 样例重做; 门户轮询。
