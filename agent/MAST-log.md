@@ -2472,3 +2472,8 @@
 - **m7 终态: 4 绿 1 BLOCKED** — referee 0.9877/nbaball 0.9092/shottype_cls 0.9958/court48 0.995 全复现或超旧; courtkey=pose 格式待专用管线。丢失资产恢复率 4/5 且全达旧水位。
 - 待办转存: courtkey pose 管线重训(赛后); v9 样例重做; referee 清洗组装。
 - 下轮: referee 清洗组装启动(本地); v9 样例重做; 门户轮询。
+## 2026-10-09 12:5x 第367轮(referee清洗组装启动+v9样例重做发车)
+- referee 清洗组装: 子代理(后台)启动——219帧/3143决策回灌(KEEP保留/DEL剔除/FIX替换/ADD新增, 非复核帧原样), 输出 YOLO 数据集+dataset.yaml+manifest+5帧QC渲染+tar; 修改域限 tools/ab/+artifacts/audits/referee_clean/。
+- v9 样例重做发车(screen v9s2): 训练一致解码(纯prompt拼接对齐train_omni_lora.py)×三adapter(v5/v9b/v9)×3句——修正首版 chat template 漂移。
+- 门户: 三区原样(AWS 仍待配给)——**配给=唯一外部卡点, 已请用户渠道重点催办**。
+- 下轮: 样例v2收账+人工判读材料整理; referee组装验收+上传H800重训排程; 门户轮询。
