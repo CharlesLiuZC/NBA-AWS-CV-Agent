@@ -2477,3 +2477,9 @@
 - v9 样例重做发车(screen v9s2): 训练一致解码(纯prompt拼接对齐train_omni_lora.py)×三adapter(v5/v9b/v9)×3句——修正首版 chat template 漂移。
 - 门户: 三区原样(AWS 仍待配给)——**配给=唯一外部卡点, 已请用户渠道重点催办**。
 - 下轮: 样例v2收账+人工判读材料整理; referee组装验收+上传H800重训排程; 门户轮询。
+## 2026-10-09 13:2x 第368轮(训练进度大盘v4+H800后续排程)
+- 用户两令: 训练进度可视化+H800继续安排训练。
+- 大盘v4: artifacts/h800_night/viz/final_dashboard_v4_1310.png — 四格(显著性四口径/v9判定矩阵/7模型链复现对比/GPU轴实录时间线)。
+- H800续排(已发车): samples v2(修f-string, Write+scp)+**J1完整冒烟**(jevomni env双件齐: transformers4.57.6+torch2.14.1, 加载12B+首次生成)双作业并行; 主素材2.36G落地✓(roster T1/T3可发)。
+- 后续排程: J1后→J2大规模对照(2000+条, 需BasketJEV test样本转JevOmni输入, CPU组装30min+GPU2-4h); roster T1 crop+T3 det转储(GPU≤1h, 派工单); referee清洗重训(等本地组装tar); v9b-en补充版(可选)。
+- H800 keep-alive: 不关机到比赛结束(用户令), 任务间歇自动接续。
