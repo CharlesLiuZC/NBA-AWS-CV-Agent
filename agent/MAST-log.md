@@ -2429,3 +2429,8 @@
 - 推进①本地彩排复验(零漂移实证): 本树重跑 p0_local_rehearsal 两次→14文件哈希全等/0 mismatch/四负例全 REJECT/P0-0/1/2 PASS+P0-3~8 ENV_BLOCKED+P0-9 DEGRADED——与计划 §9.2 完全一致(gate_report 存 artifacts/audits/p0_synccheck/)。
 - 推进②部署前置缺口确认: sync-code.ps1 -Check 在本树同样 7 项不一致(tactical_board*.py missing×2+hash mismatch×3+broadcast_graphics/repo_cognition missing)——配给到位后部署前必须修复(登记待办, 冻结期不动产品链)。
 - 影响: 不影响进程——训练/标注/数据线照跑; 部署块 runbook 正式升级为 P0 gate 序列; 云端门仍 ENV_BLOCKED 等主办方配给(同一外部卡点)。
+## 2026-10-09 08:5x 第356轮(v9 完训+shottype 复现+种子覆盖事故双轨处置)
+- 两完成: **v9 训练 RC=0**(adapter final 齐); **shottype 分类复现成功 top1=99.58%/top5=1.0**(vs 旧 99.6%)。
+- **种子覆盖事故实锤**: mig1 的 `cp -r v5/final v1/final _mig/` 同名覆盖→_mig/final md5==v1(8176c452)≠v5(ad0f0dea)→v9 热启动种子实为 v1! 处置双轨: ①v9(v1种子版)照常评估做对照 ②拉真 v5 final(md5 验明 ad0f0dea)→**v9b 重训已发车**(screen, init=v5, out=omni_lora_v9b)。教训: cp -r 同名目标必须显式命名(mig 类脚本新铁律)。
+- 评估方案: eval_lora.py 同款(40 句 val 采样, 基线 vs adapter 平均 loss), H800 跑 base/v9/v5 三方对比。
+- 下轮: v9b 完训(~30-40min)→三方评估判定矩阵(守 v5 -44.1% 底线)→8点验收主线恢复。
