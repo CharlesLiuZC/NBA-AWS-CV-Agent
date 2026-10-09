@@ -1446,3 +1446,4 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-43 审计Round49（10-09 05:5x，见证⑨）⚠️彩排日产品链测试红**：pytest 6 FAILED 全在 tests/broadcast_graphics/（untracked 在途线 04:16 落盘：NaN守门/mask绑定/遮挡ledger/渲染器撤回）——T5/T6 图形层在途 P0 补缺，属主活跃开发中，非冻结违规；**但今日彩排/提交若含此模块须先转绿**（V8/V4 撤回依赖面）。已 DEGRADED 记录，处置归图形线。
 **§43-44 审计Round50（10-09 07:5x，见证⑩）⚠️测试阻断第3次复发**：tests/quality/test_domain_bdd.py（在途 07:48）裸 import botocore+pytest_bdd → collection error 中断全套件（第3次同类；修复模式先例=9200caf14 importorskip）。**上轮 broadcast_graphics 6 红被遮蔽，待收集错误清除后重测**。push 闭环 aba53a4f7。
 **§43-45 审计Round51（10-09 09:5x，见证⑪）**：收集阻断持续（quality 线未接 importorskip，第3天）；broadcast_graphics 直跑 7红/43绿（测试50）。547a28986 audit(p0) 他线并行审计注册（本树零漂移/四负例 REJECT/sync-code 7 缺口）。v9 判定矩阵定论入账。
+**§43-46 审计Round52（10-09 11:5x，见证⑫）**：稳态——收集阻断第3天/图形 7f43g/t0+守卫绿；m7 训练 4绿1跑（court48 0.995 复现）；8点验收补完。门户配给仍未到（彩排唯一等待）。
