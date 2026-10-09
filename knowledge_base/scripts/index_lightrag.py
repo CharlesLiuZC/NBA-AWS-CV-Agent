@@ -10,9 +10,9 @@ os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 os.environ.setdefault("HF_HOME", str(ROOT / "models" / "hf"))
 os.environ["EMBEDDING_TIMEOUT"] = "600"  # LightRAG 默认 30s, bge-m3 首批不够
 os.environ["LLM_TIMEOUT"] = "120"        # flash 正常几秒, 120s 不回就快失败重试
-RAG_PKGS = "D:/Tools/py_pkgs/rag_pkgs"
+RAG_PKGS = "D:/Tools/py_pkgs/rag_pkgs"  # 2026-10-09: rag_pkgs 版本链断裂(hub/tokenizers ABI), 主环境已装 lightrag-hku+st6.1.0; rag_pkgs 降为末位兜底
 if RAG_PKGS not in sys.path:
-    sys.path.insert(0, RAG_PKGS)
+    sys.path.append(RAG_PKGS)
 
 env = load_env()
 GRAPH_CAP = 300
@@ -52,13 +52,16 @@ def collect():
         pri = 0
         if grp in ("seed", "nba_cn"):
             pri = 0
+        elif grp in ("tactics_glossary", "enwiki", "bili_tactics", "bing_tactics"):
+            pri = 0  # 技战术基础知识优先入图(2026-10-09: 术语表+enwiki战术词条+B站UP战术)
         elif grp == "wikipedia_zh" and any(k in title for k in PATTERNS):
             pri = 1
         elif grp in ("arxiv", "openalex", "doaj", "gutenberg"):
             pri = 2
         else:
             continue
-        docs.append((pri, -len(body), rel, f"# {title}\n\n{body[:6000]}"))  # 截断表格区, 只留叙述
+        cap = 20000 if grp == "tactics_glossary" else 6000
+        docs.append((pri, -len(body), rel, f"# {title}\n\n{body[:cap]}"))  # 截断表格区, 只留叙述
     docs.sort()
     docs = docs[:GRAPH_CAP]
     log(f"graph tier docs={len(docs)}")
