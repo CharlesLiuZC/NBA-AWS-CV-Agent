@@ -39,3 +39,15 @@
   - adapter 新增 `put_kb_vectors`/`query_kb_vectors`（aws/optional_services/service_adapter.py，含 allowlist 阻塞注释）；import+py_compile 全绿；顺带修复编辑中误伤的 scale_eks_nodegroup maxSize
 - AgentCore 侧接线点已确认：`aws/agent-runtime/commentator/tools/similar_plays.py` 的 `settings.KB_API_URL` 钩子（当前退化=字符重叠本地版）
 
+
+### R3 收官
+- 索引满员 85,730/85,730（首轮 14 批失败=metadata filterable≤2048B 超限+RequestTimeout；repair 轮 list_vectors 对账证实零缺失）
+- 检索实测（bge-m3 本地 embed + query_vectors）：
+  - 中文「火箭队对阵独行侠的比赛中防守策略是什么」→ #1/#2/#4 虎扑「30天30队·火箭：乌度卡的控制欲」+ #3 直播吧火独交锋 = 命中质量高
+  - 「申京 策应 传球」#1=申京 wiki；"pick and roll defense coverage" #1=Pick and roll 词条
+  - 热延迟 450-750ms；query_vectors 响应无 distance 字段（只有 key+metadata，排序有效）
+- 交付：knowledge_base/scripts/s3vectors_kb.py（upload/repair/query）；service_adapter.py 增 query_kb_vectors/put_kb_vectors（含 allowlist 阻塞注释）
+- 文档同步：AWS_SERVICE_PROOF.md（S3 Vectors runtime proof ✅ 行 + Bedrock KB BLOCKED 行 + 裁定节改写）；AWS_FULL_MIGRATION_PLAN.md #26 实况标注；Handoff §65；REPORT_BOARD 报告行
+- commit 299ae6c0a + push
+- 坑：heredoc 路径含 & 必须加引号（本次被劈成两条命令，R3 首写丢失）
+- 待办（决赛今晚，用户点头后）：similar_plays.py KB_API_URL 接线（bge-m3 查询侧 embedding 服务：Lambda ONNX 或 Hermes 中转）
