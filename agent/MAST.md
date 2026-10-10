@@ -87,3 +87,4 @@
 - scp 反斜杠路径坑;HEVC 须先 ffmpeg 抽 16k wav;状态 json 无结尾换行(粘标记)
 - Hermes 微信:`~/.hermes/hermes-agent/venv/bin/python -m hermes_cli.main send -t weixin '...'`
 - Python 用 `C:\Users\Charles\AppData\Local\Programs\Python\Python312\python.exe`
+- 共享工作树 git 四坑(2026-10-10 实证,详见 `docs/PITFALLS_GIT_SHARED_WORKTREE.md`):①冲突解决后必验 `grep -c '^<<<<<<<'` 为 0 再 continue(标记随提交推送事故)②commit 一律 pathspec 限定(无 pathspec 吞并行会话暂存件)③中文路径清点走 `git -c core.quotepath=false ls-files | grep`,不信 pathspec 参数④pull --rebase 带 --autostash,pop 冲突手工联合合并
