@@ -61,7 +61,8 @@
 | `多平台采集_20261009/` | 多平台集锦采集 |
 | `培训视频/` | 官方培训材料 |
 | `_corpus/ _annot/ _crawl/ _pack/ _staging/ _tmp_court/` | 过程数据区（语料/标注/爬取/打包/暂存/临时） |
-| `data/` | 数据杂项（draft_repo/nba_official） |
+| `data/teammate_cv/` | **队友四仓整合数据（72 文件 ~13MB，✅入库零权重）**：pose17 骨骼三视图/球 GT 2,150 条/LLM gold50/court_v8s 基线/38 人 HOU-DAL roster/smoke fixture——逐文件清单与六条引用红线见 `data/teammate_cv/_INTEGRATION.md` |
+| `data/` | 数据杂项（draft_repo/nba_official，本地不入库；teammate_cv 除外） |
 | `artifacts/` | 运行产物（审计/benchmarks 入库，其余本地） |
 | `out/ work/ wasm/ Codex/ _skills_inspect/` | 输出/工作区/逆向产物/历史会话物 |
 

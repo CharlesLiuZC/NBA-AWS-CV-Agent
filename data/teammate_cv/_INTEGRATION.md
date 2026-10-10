@@ -1,6 +1,7 @@
 # 队友 unknowfish-azy 四仓库 · 数据整合清单（2026-10-10）
 
 > 扫描方式:ZCode flash 子代理×3 并行(只读盘点)+ NBA-ASSIST 主窗直接核验。
+> v1.1(2026-10-10 二轮):sentry roster 38条 source 字段原含队友微信wxid本地路径,已脱敏为 teammate-wechat-handoff/<文件名> 后重推(数据语义零变化,JSON结构校验通过);全树+双zip密钥/wxid扫描零残留。
 > 整合纪律(用户裁定 2026-10-10):**只上传数据;禁止模型权重与过大的源码数据**。
 > 本目录共 72 文件 / ~13MB,零权重零二进制(已 find 验证);9张smoke复核jpg+2个数据包zip+2个decode.log经 .gitignore 末尾精确白名单放行(全局*.zip/*.jpg/*.log默认拦截)。
 
