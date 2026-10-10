@@ -43,6 +43,8 @@ Competition-day workers -> SageMaker Endpoint/EC2/EKS/Aurora/MediaLive (on deman
 | ECR + CodeBuild | agent/worker 镜像 | **core/adapter wired** | 本地 push 或显式 CodeBuild 构建 | image digest、build log | 镜像 tag 应固定到 code_sha |
 | AgentCore Runtime/Gateway/Memory | 解说 Agent 与 MCP 工具 | **core wired** | `/api/chat` 或 AgentCore invoke | runtime log、tool trace、output | AgentCore 不阻塞基线 |
 | Bedrock | AgentCore 模型调用 | **core wired** | 解说与结构化计划 | model invocation log | 模型以账号实际开通为准 |
+| Bedrock Knowledge Bases（原生托管 KB） | — | **BLOCKED（IAM，非 FAIL）** | 不可用：托管 ingestion/查询 embedding 必须调用 Titan/Cohere embedding 模型，而账号 Participant/Workload 两角色的 `BedrockModelAllowlist` inline Deny 只放行 `claude-sonnet-4-6` 与 `qwen.qwen3-vl-235b-a22b`（2026-10-10 实测 `InvokeModel amazon.titan-embed-text-v2:0` 被 explicit deny）；解绑需主办方扩白名单 embedding 模型 | BLOCKED: deny 实测记录 | 知识库检索改由 S3 Vectors 行承载（同迁移方案目标架构"Bedrock Knowledge Base / S3 Vectors"的 S3 Vectors 半边） |
+| S3 Vectors（知识库/向量库） | `service_adapter.query_kb_vectors`/`put_kb_vectors` + `knowledge_base/scripts/s3vectors_kb.py` | **runtime proof ✅ 2026-10-10** | 本地 bge-m3 预计算向量直推 + 查询向量本地计算后调用 `query_vectors`（全程零 Bedrock 模型调用） | ✅ runtime proof: `arn:aws:s3vectors:us-east-1:489230204058:bucket/nba-basketball-kb-489230204058/index/basketball-corpus-v1`（2026-10-10T18:01Z 建，1024d cosine）承载篮球知识库全量 **85,730/85,730** 条 bge-m3 向量（92 源 6,837 篇中文/英文语料，元数据 doc/title/line/text，全文本底座 `s3://nba-hackathon-489230204058-team41/kb/chunks.jsonl` 82.6MB）；实测检索：中文「火箭队对阵独行侠的比赛中防守策略」命中虎扑战术「30天30队·火箭：乌度卡的控制欲」#1，「申京 策应 传球」命中申京 wiki #1，英文 "pick and roll defense coverage" 命中 Pick and roll 词条 #1；热延迟 ~450-750ms | 元数据 filterable ≤2048B 约束→text 截断（首轮 79k 条带原截断文本、补传 6,730 条 400 字符截断），全文按 `line` 指针从 S3 取；上传工具 `s3vectors_kb.py upload/repair/query` |
 | Bedrock Guardrails | `NBAWS_BEDROCK_GUARDRAIL_ID/VERSION` 运行时配置钩子 | **adapter wired** | 现场注入已审核 Guardrail | guardrail id/version + response log | 未配置时不伪称启用 |
 | CloudWatch + X-Ray | Lambda、SFN、Agent 工具 tracing；结构化 `nbaws.v1` 日志 | **core wired** | 按 run_id 查询全链路 | log group、trace id、metrics | 保留期一周（可调） |
 | Secrets Manager + SSM | GLM 兜底密钥、bucket/runtime ARN、配置 | **core wired** | 运行时读取 | IAM policy、无明文 key | 密钥不入库 |
@@ -69,8 +71,10 @@ Competition-day workers -> SageMaker Endpoint/EC2/EKS/Aurora/MediaLive (on deman
   追加 Textract、SNS、SageMaker Runtime Endpoint 和 EKS node group 的统一入口。
 - **已有主链能力：** SQS/DLQ、Secrets Manager、CloudWatch/X-Ray、SageMaker
   Training/Batch，继续按当前 RunManifest 和七步顺序使用。
-- **暂不新增 OpenSearch Serverless：** 现有知识检索路线是 Bedrock Knowledge
-  Bases + S3 Vectors，避免重复索引和常驻控制面；只有出现明确检索瓶颈才重新评估。
+- **暂不新增 OpenSearch Serverless：** 知识检索路线是 S3 Vectors（85,730 条
+  向量已 runtime proof，见矩阵），避免重复索引和常驻控制面；原生 Bedrock
+  Knowledge Bases 因账号模型白名单无 embedding 模型被 IAM 阻塞（BLOCKED 行），
+  只有主办方扩白名单后才重新评估。
 - **不把服务数量当作完成度：** 只有现场拿到 ARN/MessageId/JobId、CloudWatch
   日志、输出 SHA 和同一 `run_id` 的 RunBundle，才把矩阵状态推进到 runtime proof。
 

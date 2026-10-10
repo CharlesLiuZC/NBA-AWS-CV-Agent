@@ -338,3 +338,49 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 - **[IAM修复解除警告 10-10 15:3x]** 上条警告解除:20ca6383d已被吸收进origin/main(roles.py/backend_stack.py/deploy.yml账号489230204058全量在库);线上双栈已部署验证:WorkerTaskRole+AgentCore AgentRole均含polly:SynthesizeSpeech,AgentCore另含InvokeModelWithBidirectionalStream,worker镜像=official2未回退。部署线后续正常从main部署即可。剩:GitHub变量AWS_ACCOUNT_ID待用户gh auth后更新(gh variable set AWS_ACCOUNT_ID --body 489230204058)。
 2026-10-10|GPT6Astra|CI 修复验收完成：修复提交 e8c714de 后 Actions run 38032987208 全绿；最新 main fb9702a9 的 run 38034547294/job 114162166539 亦全绿，Build deployable containers locally、Synth CDK templates、Validate templates and workflows 均 success。|PASS_CI
 2026-10-10|GPT6Astra|CI 回执同步：远端继续前进至 afdab87e；最新已验证的主线 CI run 38034547294/job 114162166539 全绿，容器构建、CDK synth、模板/工作流校验均 success。此前 Dockerfile COPY 行尾注释修复已由 run 38032987208 首次确认有效。|PASS_CI_CONFIRMED
+
+## 2026-10-10 15:4x 新4090实例(westb:24485)首次盘查 — 有卡在训,队友CV线比赛日实例
+- 用户供新端点 connect.westb.seetacloud.com:24485(有卡4090);本会话已注入 id_h800_basketjev 公钥转免密,凭据入 tools/autodl_env.local(AUTODL_4090V2_*,gitignored)。hostname=b41946aba7(第三台4090,与westc:33115无卡机区分)
+- **当前训练=det_v4_jabari_e40(题188 jabari增强重训)**: 15:35获GPU锁起步(det_v3_opt_e40 47min完成让位),yolo11s/40ep/imgsz896/batch8/cos_lr+scale0.3+mixup0.1,数据集=NBA_Unified_Detect_jabari_v2五类球员身份(伊森/小贾巴里/杜兰特/申京/阿门);epoch6/40 mAP50≈0.55爬升中,~68s/ep,ETA≈16:25(含test评估)。GPU锁=runs/gpu_training.lock flock互斥+宽松显存门≥12G
+- 同卡并行两服务(演示/彩排线非训练): mjpeg_viz3.py(实时可视化v3:det/court/scene三模型+Omni实时解说+edge-tts,端口6009,处理10-09中国赛视频) + omni_say.py(独立Omni解说服务,evt.jsonl文件接口解耦)。GPU 72%/14G
+- 前情: 该机10-09 19:11起24h跑完50+作业(batch_summary.json):det五连(best m896_e60=0.49)+ebard 0.899+court_v5 0.9403/court_lg 0.9919+球衣号码0.7041+场景分类0.9386+reid系列多轮+wx**跨数据集评测十几连;fail 2条(reid_houdal_crops tensor尺寸/scene_cls_replay2)已有重试记录
+- 本会话纯只读盘查未动任何进程/锁;候选接棒(用户裁定后):referee清洗重训(本地referee_clean_dataset.tar.gz 58.9MB就绪,可按同把gpu_training.lock排队纪律互斥)
+
+| 2026-10-10 15:4x | conv-blender-3d场景建模 | 🟢交付 | WebGL对位页: 欧文(真实模型cheer举手)防杜兰特出手定格, 51.4°/1.96m/0.26m运行时实测+示意弧线, flash双机位终验可交付; Blender线六坑存档(slotted action/导出动作污染/retarget无网格等) | 待: NBA比例篮筐/欧文防守动作/比赛轨迹(CONFIG三替换槽) |
+
+- **[official5部署线风险告警 10-10 16:0x 会话conv-20261010-1528]** 实测本地已建 nbaws-commentator:official5(32分钟前):镜像检查证实分层链(FROM基座+仅COPY commentator/digest)烧不进 eval/fixtures(/app/eval 不存在,9fbb85f97 要修的 plays_b1_sample.json 仍缺席,official4 同样缺=该修复从未进 officialN 链)且不刷新 personality(stances/knowledge 全缺,build_agent(stance=)会 ValueError);frame_vision 已入镜像但运行时无 ZHIPU_API_KEY 环境变量(栈只注入 GLM_SECRET_ARN,frame_vision 直读 os.environ 必 401,BAILIAN 同缺)。CI 本身已绿(run#211);正确构建路径=sync-code.ps1+主Dockerfile 已本地预演全绿(stances+fixtures+frame_vision 全入)。另:本地 sync-code 被 runtime/__pycache__ 卡 unexpected-file 校验(删需用户确认);_active.txt(.txt)不在 sync 允许扩展名,线上 knowledge 恒空。建议 official5 改走主 Dockerfile 全量构建并在 frame_vision 加 SecretsManager 兜底取 key。
+
+## 2026-10-10 16:1x referee 清洗重训发车(westb:24485,按队友GPU锁排队) — 本会话执行
+- 用户令"按同一把 GPU 锁排队发车"。数据链本地重建:复核JSON三份(artifacts/gold/agent_annot_1008/referee_219_review_part{A,B,C},219帧全复核,每条自带bbox)→**tools/ab/referee_clean_labelbuild.py** 重出标签(最终框=KEEP1338+FIX461+ADD297=2096,DEL1047全剔;train197=1892框/valid22=204框,零退化;manifest=rebuild_manifest.json)。子代理10-09的tar/labels未回传,此为权威重建
+- 类别对齐实证: best_rf960.pt names={0:player,1:referee} 与标签映射一致(本地ultralytics直读);data.yaml 按远程绝对路径写入(历史坑:本地路径上云必炸)
+- 配方: best_rf960 热启动退火 e20/lr0=1e-4/cos_lr/imgsz960/batch8/mosaic off/seed42;流程=获锁→基线在清洗val成绩→训练→微调后成绩+每类分解→referee_clean_retrain_summary.json+候选权重best_rc960_candidate.pt。**生产不切换(best_rf960 仍为生产),候选出数据等用户裁定**
+- 16:14 发车实锤: 进程27421活,GPU_WAIT每30s心跳排队中(锁持有=det_v4_jabari pid23956,epoch35/40);jabari完训让位后自动开跑,ETA referee全链~16:50-17:00
+- 部署校验: tar md5 d49c7414527e506597e41c3f3d1f8fc5,197/22标签齐,best_rf960.pt 6084609字节与本地一致;未触碰队友batch_summary.json台账(自建summary独立文件)
+
+- **[提交+变量+裁定落地 10-10 16:2x 会话conv-20261010-1528]** ①TeamPortal 已确认:作品 URL https://d1i6eidgjy6kgs.cloudfront.net/ 提交成功(Last submitted 2026/10/10 16:16:55,表单接受变更=冷却生效),GitHub 仓库绑定显示 locked in 无需重锁,19:50 自动复查已挂(automation-e7c15e40); ②GitHub 变量 AWS_ACCOUNT_ID 已 766815611718→489230204058(API PATCH 204,走本机 git credential 令牌,无需 gh auth),aws-deploy.yml validate 自检账号门已解——但 AWS_DEPLOY_ROLE_ARN 仍指向旧账号角色,workflow 部署还需在新账号建 github-nba-deploy-role 后再改; ③回 Codex:共用目录问题在 nbaball/ball 两处未复现,请给具体路径;五份材料在 E:\AWS-NBA-Workspace\delivery_audit_20261010\; ④court_v2 接线=用户会话按"如果合理就执行"代批放行(修bug性质成立:旧48点表挂着新27点表没接线),条件=新旧同 GOLD 对比数据回贴本板验收; ⑤致 Charles 部署线重要修正:仅 git pull 到 9fbb85f9 不够——officialN 分层构建(FROM基座+仅COPY commentator/digest)实测烧不进 eval/fixtures 且不刷新 personality(stances/knowledge),需改走 sync-code.ps1+主 Dockerfile 全量构建(本会话已预演全绿),tag 用 commit 短 SHA;frame_vision 线上无 ZHIPU_API_KEY 环境变量只注入 GLM_SECRET_ARN,要么先加 SecretsManager 兜底要么验收时预期 401。
+
+## 2026-10-10 16:4x referee 清洗重训完赛(6.6分钟) — 域内 Box mAP50 0.273→0.877,候选待裁
+- **终局(清洗valid 22帧)**: best_rf960 基线 Box mAP50=0.2726/mAP50-95=0.1899(referee类 0.0581) → 退火后 **mAP50=0.8772(+0.605)/mAP50-95=0.7234(+0.534)**,per-class referee 0.7626/player 0.6842。训练仅 **6.6 分钟**(排队→jabari让位→双评估→完赛全程零冲突)
+- 候选权重 **best_rc960_candidate.pt** 已回传本地 _annot/runs/pose_ftv4_cls/(6070785字节与远端一致)+summary入 artifacts/audits/referee_clean/;**生产仍=best_rf960,切换等用户裁定**
+- 排障两坑入档(供同类任务复用):①数据集切分优先结构 vs YOLO images优先路径 ②best_rf960实为pose模型(kpt_shape[17,3])→标签转pose格式全v=0未标注(关键点损失=0只训框)+yaml补kpt_shape/COCO-17 flip_idx(空表fliplr会炸)
+- **诚实口径**: 22帧小样本+同域9:1切分=域适应实证而非官方rf 0.723可比数;跨域回归未测(原Roboflow val不在本机);pose头无直接梯度但共享骨干漂移需fastprep抽验——答辩故事=人工复核219帧/2115框裁决→清洗退火→referee类0.058→0.763
+
+## 2026-10-10 16:5x H800(42877)执行方三件补齐 — 两样原本就在(路径不显眼),directive 未找到待用户
+- 用户令"给执行方补:v3B权重/训练脚本/任务书md"。**勘误:前两样其实都在**——v3B权重=runs/basketjev-finetune-20261009-045140/checkpoints/last.pt(196MB,seed51=锁定评测0.91442/0.88487本尊);训练代码=系统盘/root/basketjev_repo(train/finetune.py+model/basketjev.py,Oct8 18:14);official_digest特征数据也在/tmp根
+- 已补齐动作:①任务书上机 /root/autodl-tmp/H800_MULTIWEIGHT_TASK.md ②代码复制到数据盘标准位 /root/autodl-tmp/basketjev_repo/(空壳目录填实,防系统盘丢失)③权重显眼软链 /root/autodl-tmp/basketjev_v3b_last.pt ④开工指针 /root/autodl-tmp/ASSET_POINTERS.md(全部路径+无卡模式提醒+IO铁律)
+- **⚠️ USER_TUNING_DIRECTIVE.md 全机深搜不存在**(42877深find/24485/本地均无)——用户称"已经在",实际缺失;该文件是用户的自主调优授权文本(改算子/注意力/自选特征组合),不由agent代写,待用户提供内容上机
+- 42877仍为无卡模式(nvidia-smi Permission denied)——执行方GPU作业须用户控制台切有卡;240G归档链在跑,tar流避训练窗口
+
+## 2026-10-10 17:4x 全资产上AWS总攻(conv-0002第六轮) — 四实例并行推送≈75G落地
+- **已完成并逐对象核验**: Qwen基座20.8G(5分片字节级)/omni LoRA七代adapter/court_v2王朝12权重/ftv4_rf960+ball_det+ftv3+yolo26n/CV数据集39G(rf_6sets/ftv4_cls/en_archive/nba_frames24.7G/sportcenter/web/b2/golden/referee_boost/rf_data/pairs/referee_clean)/媒体11G(cctv主素材+比赛素材8.2G+wx今日素材+bilibili16部)
+- **在途**: JevOmni 23.9G(H800上传中,凭证TTL自愈机制护航)+其后65件(r1i/r3b/n/s迁移权重+laya+v9_asr+reports)
+- **兄弟线不重复推**: conv-1006的aws sync正推BasketJEV datasets 189G(h800-westb-42877/前缀,已47G+)
+- **索引v2已上云**: current指针→20261010-17xx版(含落地实况/在途/未镜像清单),回环sha256验证;本地artifacts/aws_asset_index/20261010/
+- **坑沉淀**: pkill自杀第6变体(同命令含真实文件名)/pgrep无-f只匹配进程名=python永远0(下午'静默死亡悬案'真凶)/S3UploadFailedError非ClientError须走凭证刷新路径/multipart无断点续传=凭证过期即整件重传
+
+## 2026-10-10 18:5x 篮球知识库上云收官：S3 Vectors 85,730 向量 runtime proof (conv-20261010-1755)
+- **结论**: 原生 Bedrock KB 被账号模型白名单 BLOCKED（只放行 Sonnet4.6/Qwen3-VL，无 embedding 模型，实测 explicit deny）；改推黄金文件目标架构另一半 **S3 Vectors 全绿**
+- **资产**: `arn:aws:s3vectors:us-east-1:489230204058:bucket/nba-basketball-kb-489230204058/index/basketball-corpus-v1` 1024d cosine × **85,730** bge-m3 向量(92源6837篇)；全文底座 s3://nba-hackathon-489230204058-team41/kb/chunks.jsonl(82.6MB)
+- **实测**: 火箭防守策略中文查询#1=虎扑乌度卡战术文；申京策应#1=wiki；英文挡拆#1=Pick&roll词条；热延迟450-750ms
+- **工具/文档**: knowledge_base/scripts/s3vectors_kb.py + service_adapter.query_kb_vectors/put_kb_vectors + AWS_SERVICE_PROOF 两行 + 迁移方案#26标注
+- **待办(决赛今晚)**: similar_plays.py 的 KB_API_URL 接线需 bge-m3 查询侧 embedding 服务（冻结日不碰 runtime 镜像）

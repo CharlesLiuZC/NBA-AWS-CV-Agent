@@ -51,7 +51,7 @@
 | 23 | **SQS** | 失败隔离+重试队列 | 低(CDK 声明) | **P1** — 架构加分 |
 | 24 | **SNS** | 训练完成通知(邮件/短信) | 低 | **P0** — 替代 Hermes 微信 |
 | 25 | **Kinesis** | 实时帧流(如果做准实时) | 高 | **P2** — 不建议赛前引入 |
-| 26 | **Bedrock KB + S3 Vectors** | 知识库检索 | 中 | **P1** — 现有 RAG 后端；OpenSearch 暂缓 |
+| 26 | **Bedrock KB + S3 Vectors** | 知识库检索 | 中 | **P1** — 现有 RAG 后端；OpenSearch 暂缓。**2026-10-10 实况：S3 Vectors 半边已 runtime proof（85,730 条向量，见证据矩阵）；原生 Bedrock KB 被账号模型白名单阻塞（无 embedding 模型 Invoke 权限，BLOCKED）** |
 | 27 | **EFS** | GPU 作业间共享存储 | 低 | **P2** — S3 已够用 |
 | 28 | **KMS** | 数据加密 | 低 | **P2** — 合规加分 |
 | 29 | **Secrets Manager** | 密钥管理 | 低 | **P1** — 安全加分 |

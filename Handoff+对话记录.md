@@ -1503,3 +1503,16 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - **narrate四项收官(10-10 15:5x,用户令①②③④)**:②出口守门(bus伪claim白名单+中文X号补拦+事件类型降级句)+③时长预算(serialize_by_budget两阶段,E2E裁2条叠音0)+④身份层(make_fixture接team_map,球队级标签;实测本run事件actors全REF/无效=瓶颈在上游L3演员归属)+①生产评测改道实测:本地ParticipantRole对Claude全拒(qwen235b可用),走线上/api/chat(AgentCore+Sonnet4.6)——**dev/prod漂移实锤:首跑7.7(Sonnet编57比分/两分/5号/Leverage键名),守门加持8.8,本地对照10.0**;评测口径修复(judge只对上屏narration计分)。commit dd329a167(推送遇GitHub间歇断, cherry-pick push-tmp分支重试中)。剩余风险:运行时镜像(official1)未含今日SOUL/gate改动,下次部署自然吸收;Sonnet漂移根治需runtime侧重prompt或换模型。
 
 - **§64追补(篮筐三轮修复)**: 用户反馈 歪→太高→滚轮着地; 根因链=①烘焙缺朝向对齐 ②"环"误探为篮板瞄准方框(59%实心区, 真环=75.7%空心带) ③rotation_euler.rotate()静默失效 → 终局 v9 顶点级矩阵直烘(mesh.transform, 含SVD校平+朝向+定标+环心枢轴, 断言横向对称/底座底线后/总高4.03m); 备用视觉通道验收三问题全解。**教训: 对象级欧拉角旋转在转换管线里不可信, 一律顶点级烘焙+导出后GLB accessor min/max断言**; "玩具比例篮筐"结论撤回(系误探)
+
+## §65 Bedrock KB 探查与 S3 Vectors 篮球知识库上云 (2026-10-10 conv-20261010-1755-bedrock-kb-push)
+
+- **用户问**：AWS 账户没有 Bedrock Knowledge Base 吗？篮球知识库/向量库能否全推上去。插话裁定：**只调 Sonnet 4.6 和 Qwen3-VL**。
+- **核心发现（实测）**：账户 489230204058 us-east-1 无任何 KB；Participant/Workload 两角色 inline `BedrockModelAllowlist` 只放行 `claude-sonnet-4-6`+`qwen.qwen3-vl-235b-a22b`，`InvokeModel amazon.titan-embed-text-v2` 被 explicit deny → **原生 Bedrock KB（托管 ingestion 必须用 Titan/Cohere embedding）永久 BLOCKED（IAM，非 FAIL）**，解锁需主办方扩 embedding 白名单。
+- **已交付 S3 Vectors runtime proof（黄金文件目标架构另一半）**：
+  - 索引 `arn:aws:s3vectors:us-east-1:489230204058:bucket/nba-basketball-kb-489230204058/index/basketball-corpus-v1`（1024d cosine，2026-10-10T18:01Z）
+  - 篮球知识库全量 **85,730/85,730** 条 bge-m3 向量（92 源 6,837 篇；新浪 2200/中文维基 1063/ESPN 900/虎扑战术/直播吧/arXiv…）；metadata doc/title/line/text（filterable ≤2048B → text 截断，全文按 line 指针从 `s3://nba-hackathon-489230204058-team41/kb/chunks.jsonl`（82.6MB 已传）取）
+  - 实测检索：中文「火箭队对阵独行侠的比赛中防守策略」#1=虎扑「乌度卡的控制欲」；「申京 策应 传球」#1=申京 wiki；"pick and roll defense coverage" #1=Pick and roll 词条；热延迟 450-750ms
+  - 工具：`knowledge_base/scripts/s3vectors_kb.py`（upload/repair/query）；adapter 新增 `query_kb_vectors`/`put_kb_vectors`
+  - 文档同步：AWS_SERVICE_PROOF.md 两行（S3 Vectors runtime proof ✅ + Bedrock KB BLOCKED）+ 迁移方案 §服务矩阵 #26 实况标注
+- **接线点（决赛今晚可做，未动）**：AgentCore `commentator/tools/similar_plays.py` 的 `settings.KB_API_URL` 钩子——需要 bge-m3 查询侧 embedding 服务（Lambda 打包 ONNX bge-m3 或 Hermes 中转）；今天冻结日不碰 runtime 镜像。
+- **坑**：S3 Vectors metadata 默认全 filterable（≤2048B/条，超限整批拒）；query_vectors 响应无 distance 字段（只有 key+metadata，排序有效）；大批量 put_vectors 有 RequestTimeout 需重试+对账补传。

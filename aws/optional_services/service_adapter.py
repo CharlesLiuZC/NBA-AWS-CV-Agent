@@ -207,3 +207,75 @@ def scale_eks_nodegroup(*, cluster_name: str, nodegroup_name: str, desired_size:
         scalingConfig=scaling,
     )
     return response["update"]["id"]
+
+
+KB_VECTOR_BUCKET = os.environ.get("NBAWS_KB_VECTOR_BUCKET", "nba-basketball-kb-489230204058")
+KB_VECTOR_INDEX = os.environ.get("NBAWS_KB_VECTOR_INDEX", "basketball-corpus-v1")
+
+# 原生 Bedrock Knowledge Base 在本账号不可用：托管 ingestion 必须调用
+# Titan/Cohere embedding 模型，而 Participant/Workload 两个角色的
+# BedrockModelAllowlist 只放行 claude-sonnet-4-6 与 qwen.qwen3-vl（实测
+# InvokeModel titan-embed-text-v2 被 explicit deny）。知识库/向量库走
+# S3 Vectors：85,730 条 bge-m3(1024d, cosine) 向量预计算后直推，
+# 查询向量同样由调用方在本地计算后传入。
+
+
+def _kb_index_arn() -> str:
+    region = os.environ.get("AWS_REGION", "us-east-1")
+    return f"arn:aws:s3vectors:{region}:bucket/{KB_VECTOR_BUCKET}/index/{KB_VECTOR_INDEX}"
+
+
+def put_kb_vectors(manifest: dict[str, Any], records: list[dict[str, Any]]) -> int:
+    """Incrementally add run-scoped knowledge to the KB vector index.
+
+    Each record: {"key": str, "vector": [float], "metadata": {...}}.
+    Vectors must already be bge-m3 1024d embeddings (cosine, normalized).
+    """
+    _manifest(manifest)
+    if not records:
+        return 0
+    vectors = [
+        {
+            "key": r["key"],
+            "data": {"float32": [float(x) for x in r["vector"]]},
+            "metadata": r.get("metadata", {}),
+        }
+        for r in records
+    ]
+    client = _client("s3vectors")
+    for i in range(0, len(vectors), 500):
+        client.put_vectors(vectorBucketName=KB_VECTOR_BUCKET, indexName=KB_VECTOR_INDEX,
+                           vectors=vectors[i:i + 500])
+    return len(vectors)
+
+
+def query_kb_vectors(manifest: dict[str, Any], query_vector: list[float], *,
+                     top_k: int = 5) -> dict[str, Any]:
+    """Query the basketball KB index with a caller-computed embedding.
+
+    Returns ranked hits (doc/title/text/line) for ClaimGate consumption;
+    this is retrieval only — it never publishes or mutates RunBundle state.
+    """
+    _manifest(manifest)
+    resp = _client("s3vectors").query_vectors(
+        vectorBucketName=KB_VECTOR_BUCKET,
+        indexName=KB_VECTOR_INDEX,
+        queryVector={"float32": [float(x) for x in query_vector]},
+        topK=top_k,
+        returnMetadata=True,
+    )
+    return {
+        "run_id": manifest["run_id"],
+        "index_arn": _kb_index_arn(),
+        "matches": [
+            {
+                "key": h.get("key"),
+                "distance": h.get("distance"),
+                "doc": h.get("metadata", {}).get("doc"),
+                "title": h.get("metadata", {}).get("title"),
+                "line": h.get("metadata", {}).get("line"),
+                "text": h.get("metadata", {}).get("text"),
+            }
+            for h in resp.get("vectors", [])
+        ],
+    }
