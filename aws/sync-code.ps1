@@ -70,6 +70,9 @@ Sync-Tree `
 Sync-Tree `
     (Join-Path $repoRoot "agent\personality") `
     (Join-Path $runtimeRoot "personality")
+Sync-Tree `
+    (Join-Path $repoRoot "agent\eval\fixtures") `
+    (Join-Path $runtimeRoot "eval\fixtures")
 
 $mode = if ($Check) { "check" } else { "sync" }
 Write-Host "[$mode] reviewed source allowlist staged with exact file-set/hash checks; high-signal credential scan passed"
