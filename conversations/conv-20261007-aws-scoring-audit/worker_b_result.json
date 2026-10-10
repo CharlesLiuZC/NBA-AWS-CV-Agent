@@ -1,0 +1,651 @@
+{
+  "worker": "B",
+  "ok": true,
+  "attempt": 1,
+  "request_id": "fe7a6aa2-caa2-43fc-852c-33f4a58933cc",
+  "response_id": "fe7a6aa2-caa2-43fc-852c-33f4a58933cc",
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 34038,
+    "completion_tokens": 18047,
+    "total_tokens": 52085,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10968
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 34038
+  },
+  "prompt_sha256": "38de9fbad79818b6ea3117b3032e70f92df2b7f1ec474595443ef04ce84ce005",
+  "prompt_chars": 105345,
+  "parse_error": null,
+  "answer": {
+    "worker": "B",
+    "commit": "1b46901e23e82199006818465867e3bbad2bbb69",
+    "scope_coverage": [
+      {
+        "area": "submit/raw-event/status/finalize API path",
+        "paths": [
+          "aws/api-lambdas/contracts.py",
+          "aws/api-lambdas/submit.py",
+          "aws/api-lambdas/raw_event.py",
+          "aws/api-lambdas/finalize.py",
+          "aws/api-lambdas/status.py",
+          "aws/api-lambdas/observability.py"
+        ]
+      },
+      {
+        "area": "Fargate worker render path",
+        "paths": [
+          "aws/pipeline-worker/worker.py"
+        ]
+      },
+      {
+        "area": "Viewer/RunBundle UI data sources",
+        "paths": [
+          "aws/web/index.html"
+        ]
+      },
+      {
+        "area": "AgentCore chat and tool Lambdas",
+        "paths": [
+          "aws/api-lambdas/chat.py",
+          "aws/tool-lambdas/_common.py"
+        ]
+      },
+      {
+        "area": "RunBundle assembly and conditional pointer",
+        "paths": [
+          "publish/assemble.py",
+          "publish/pointer.py"
+        ]
+      },
+      {
+        "area": "Optional service adapter boundary",
+        "paths": [
+          "aws/optional_services/service_adapter.py",
+          "aws/tests/test_optional_services.py"
+        ]
+      },
+      {
+        "area": "Tactical board renderer/viewer seam",
+        "paths": [
+          "tools/tactical_board/README.md",
+          "tools/tactical_board/contracts.py",
+          "tools/tactical_board/build_viewer.py"
+        ]
+      }
+    ],
+    "flow_trace": [
+      {
+        "stage": "submit",
+        "input": "POST body with optional job_id/config hashes; /upload returns presigned PUT for raw/{job}.mp4",
+        "output": "DynamoDB QUEUED item plus SFN execution input {run envelope + input_key}",
+        "run_binding": "run_id defaults to job_id (contracts.py L0097); DDB run_id set via if_not_exists; SFN execution name = job_id",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/submit.py",
+            "lines": "0049-0058",
+            "quote": "body.get(\"job_id\") or f\"job-{int(time.time())}-{uuid.uuid4().hex[:6]}\""
+          },
+          {
+            "path": "aws/api-lambdas/submit.py",
+            "lines": "0114-0117",
+            "quote": "input=json.dumps({**run, \"input_key\": input_key}),"
+          },
+          {
+            "path": "aws/api-lambdas/contracts.py",
+            "lines": "0097-0109",
+            "quote": "resolved_run_id = run_id or job_id"
+          }
+        ]
+      },
+      {
+        "stage": "raw_event",
+        "input": "S3 EventBridge/SQS detail for canonical raw/{job}.mp4",
+        "output": "DDB QUEUED (if_not_exists) + SFN execution; non-canonical keys ignored; batch failures reported",
+        "run_binding": "job_id parsed from key regex; run_id defaults to job_id",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/raw_event.py",
+            "lines": "0025-0036",
+            "quote": "job_id = job_id_from_raw_key(key)"
+          },
+          {
+            "path": "aws/api-lambdas/raw_event.py",
+            "lines": "0032",
+            "quote": "payload.setdefault(\"input_sha256\", obj.get(\"checksum\") or obj.get(\"input_sha256\"))"
+          }
+        ]
+      },
+      {
+        "stage": "Fargate worker (cloud-demo)",
+        "input": "env JOB_ID/RUN_ID/INPUT_KEY/TASK_TOKEN, raw video, optional bus/default/events.json",
+        "output": "staging/{job}/output.mp4 + events.json + manifest.json, task success/failure token",
+        "run_binding": "env-scoped; staging keys job-scoped; manifest body carries RUN_ID",
+        "evidence": [
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0049-0056",
+            "quote": "s3.get_object(Bucket=bucket, Key=\"bus/default/events.json\")[\"Body\"].read()"
+          },
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0062-0067",
+            "quote": "drawtext=text='Broadcast Code 12 · cloud pipeline ({MODE})':"
+          },
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0109-0110",
+            "quote": "sfn.send_task_success(taskToken=TASK_TOKEN, output=json.dumps({\"job_id\": JOB_ID, \"run_id\": RUN_ID, \"mode\": MODE}))"
+          }
+        ]
+      },
+      {
+        "stage": "finalize",
+        "input": "SFN event with job_id/run_id/hashes",
+        "output": "media/{job}.mp4, media/{job}.json, published/runs/{run_id}/manifest.json, DDB DONE or FAILED",
+        "run_binding": "run_id from event or job_id; manifest_url is run-scoped",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/finalize.py",
+            "lines": "0029-0032",
+            "quote": "Key=f\"media/{job_id}.mp4\""
+          },
+          {
+            "path": "aws/api-lambdas/finalize.py",
+            "lines": "0050-0052",
+            "quote": "Key=f\"published/runs/{run_id}/manifest.json\", Body=manifest_raw"
+          }
+        ]
+      },
+      {
+        "stage": "status",
+        "input": "GET /api/jobs/{job_id}",
+        "output": "DDB status, hashes, video/events/manifest URLs and events list",
+        "run_binding": "item run_id or job_id fallback",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/status.py",
+            "lines": "0022-0034",
+            "quote": "\"run_id\": item.get(\"run_id\") or job_id"
+          }
+        ]
+      },
+      {
+        "stage": "Viewer RunBundle panel",
+        "input": "published/current.json then artifact_prefix release/claims/window_race JSON",
+        "output": "published run id/revision, ClaimGate badges, window-race table, forbidden claims",
+        "run_binding": "pointer run_id + artifact_prefix; manifest_sha256 cross-check pointer vs release",
+        "evidence": [
+          {
+            "path": "aws/web/index.html",
+            "lines": "0174-0183",
+            "quote": "const ptr = await fetchJson('published/current.json?t=' + Date.now());"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0169-0173",
+            "quote": "NOT_AVAILABLE</span> RunBundle 不可用"
+          }
+        ]
+      },
+      {
+        "stage": "Viewer job/video/timeline",
+        "input": "/api/jobs/{job_id}",
+        "output": "video src, status line, clickable event timeline; chat posts prompt only",
+        "run_binding": "localStorage jobId only; separate from pointer run_id",
+        "evidence": [
+          {
+            "path": "aws/web/index.html",
+            "lines": "0222-0239",
+            "quote": "if(j.video_url){ $('vsrc').src = j.video_url;"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0280-0281",
+            "quote": "body:JSON.stringify({prompt:q, session_id:'web-demo'})"
+          }
+        ]
+      },
+      {
+        "stage": "Chat/AgentCore + tools",
+        "input": "prompt string, session_id default web-demo; tool lambdas read bus/default",
+        "output": "runtime text; tool JSON from events/moments/official/similar with empty defaults",
+        "run_binding": "none: no run_id/job_id/manifest/RunBundle passed to runtime or tools",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/chat.py",
+            "lines": "0050-0056",
+            "quote": "session = body.get(\"session_id\") or \"web-demo\""
+          },
+          {
+            "path": "aws/tool-lambdas/_common.py",
+            "lines": "0015-0016",
+            "quote": "_prefix = os.environ.get(\"EVENT_BUS_PREFIX\", \"bus/default\")"
+          },
+          {
+            "path": "aws/tool-lambdas/_common.py",
+            "lines": "0030-0031",
+            "quote": "return _load(\"events.json\", [])"
+          }
+        ]
+      },
+      {
+        "stage": "assemble + pointer publish",
+        "input": "hardcoded gold episode dir + claims/claim_graph.json; CLI args",
+        "output": "immutable bundle objects + release.json, then conditional published/current.json create/update",
+        "run_binding": "run_id/revision CLI defaults ep_houdal_0201/r0001; not connected to worker runs",
+        "evidence": [
+          {
+            "path": "publish/assemble.py",
+            "lines": "0032-0041",
+            "quote": "EPISODE_DIR = REPO_ROOT / \"artifacts\" / \"gold\" / \"episode_houdal_0201\""
+          },
+          {
+            "path": "publish/pointer.py",
+            "lines": "0025",
+            "quote": "POINTER_KEY = \"published/current.json\""
+          },
+          {
+            "path": "publish/pointer.py",
+            "lines": "0190",
+            "quote": "put_pointer(s3, args.bucket, POINTER_KEY, body, if_none_match=\"*\")"
+          }
+        ]
+      },
+      {
+        "stage": "optional service adapter",
+        "input": "minimal dict run_id/input_s3_uri/output_prefix (or bare IDs for some helpers)",
+        "output": "AWS job/resource identifier only; caller must persist and poll",
+        "run_binding": "partial: run_id in job names/tags/UserMetadata; several helpers take no manifest",
+        "evidence": [
+          {
+            "path": "aws/optional_services/service_adapter.py",
+            "lines": "0028-0031",
+            "quote": "required = (\"run_id\", \"input_s3_uri\", \"output_prefix\")"
+          },
+          {
+            "path": "aws/optional_services/service_adapter.py",
+            "lines": "0167-0171",
+            "quote": "def start_ec2_worker(instance_ids: list[str]) -> list[str]:"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "id": "B-01",
+        "severity": "critical",
+        "claim": "Two disjoint run universes: the job pipeline finalizes to published/runs/{run_id}/manifest.json, while the Viewer reads current.json -> artifact_prefix release/claims/window_race assembled from hardcoded gold artifacts under artifacts/gold/episode_houdal_0201. No code path links finalize output to the pointer bundle, so the displayed RunBundle cannot be the same run as the uploaded video.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/finalize.py",
+            "lines": "0050-0052",
+            "quote": "Key=f\"published/runs/{run_id}/manifest.json\", Body=manifest_raw"
+          },
+          {
+            "path": "publish/assemble.py",
+            "lines": "0032-0041",
+            "quote": "EPISODE_DIR = REPO_ROOT / \"artifacts\" / \"gold\" / \"episode_houdal_0201\""
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0176-0181",
+            "quote": "fetchJson(pre+'release.json'), fetchJson(pre+'claims.json'), fetchJson(pre+'window_race.json')"
+          }
+        ],
+        "arena_exposure": "Judge-visible RunBundle, ClaimGate and WindowRace evidence cannot be attributed to the submitted raw run; same-run input->analyze->visualize->narrate chain is unproven and risks being scored as static/fixture demo.",
+        "minimal_fix": "Have finalize (or a downstream Step Functions state) emit a run-scoped bundle with release.json/claims/window_race, then conditionally switch published/current.json to that run's prefix.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-02",
+        "severity": "critical",
+        "claim": "published/current.json is written only by the manual publish/pointer.py CLI; neither the worker nor finalize writes it. A deployed-only demo therefore shows NOT_AVAILABLE for the RunBundle card unless an operator runs assemble/pointer out of band.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "publish/pointer.py",
+            "lines": "0025",
+            "quote": "POINTER_KEY = \"published/current.json\""
+          },
+          {
+            "path": "publish/pointer.py",
+            "lines": "0185-0199",
+            "quote": "cmd_create ... put_pointer(... if_none_match=\"*\")"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0176-0177",
+            "quote": "fetchJson('published/current.json?t=' + Date.now())"
+          }
+        ],
+        "arena_exposure": "Freshly deployed AWS run produces a working video card but an unavailable bundle card; release discipline exists but the release is never triggered by the pipeline.",
+        "minimal_fix": "Add a publish state after finalize that runs assemble+pointer update for the completed run, or expose a run-scoped bundle endpoint written by finalize.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-03",
+        "severity": "critical",
+        "claim": "The Fargate cloud-demo worker performs no computer vision or analysis: it downloads the real raw video, optionally overlays a global bus/default/events.json, otherwise burns a fixed 'cloud pipeline' banner plus timecode, then re-encodes. Events are not derived from the submitted input; the 'full' quality path is described as an off-AWS local 4070 upload.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0003-0011",
+            "quote": "cloud-demo ... 若无 → 只烧\"云端管线演示\"横幅与时间码，绝不编造事件"
+          },
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0052-0059",
+            "quote": "no events.json — demo banner only"
+          },
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0062-0078",
+            "quote": "drawtext=text='Broadcast Code 12 · cloud pipeline ({MODE})'"
+          }
+        ],
+        "arena_exposure": "Satisfies 'avoid CV' but leaves 'analyze' unimplemented in AWS; timeline events are shared default data, so real input->analysis evidence is absent and may be judged as banner rendering.",
+        "minimal_fix": "Have the worker derive run-scoped events from the input (or clearly label cloud-demo as render-only) and write them under staging/{job}/ with provenance.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-04",
+        "severity": "high",
+        "claim": "Chat/AgentCore is not run-bound: the API forwards only {prompt} and a session id defaulting to 'web-demo'; tool Lambdas read global bus/default JSON with empty defaults and container-level caching, exposing no RunBundle/claim or run_id parameter.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/chat.py",
+            "lines": "0047-0056",
+            "quote": "payload=json.dumps({\"prompt\": prompt}).encode()"
+          },
+          {
+            "path": "aws/tool-lambdas/_common.py",
+            "lines": "0015-0016",
+            "quote": "_prefix = os.environ.get(\"EVENT_BUS_PREFIX\", \"bus/default\")"
+          },
+          {
+            "path": "aws/tool-lambdas/_common.py",
+            "lines": "0020-0027",
+            "quote": "_cache[name] = default"
+          }
+        ],
+        "arena_exposure": "Narration can answer from evergreen defaults unrelated to the submitted run, and all users share session 'web-demo'; agent answers risk being scored as fixture output rather than evidence-backed commentary.",
+        "minimal_fix": "Pass run_id/revision (and current.json identity) through chat into gateway tools; scope tool reads to the published run prefix and return NOT_AVAILABLE instead of empty defaults.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-05",
+        "severity": "high",
+        "claim": "Input hash provenance is unverified: submit trusts a client-supplied input_hash, the worker copies env INPUT_SHA256 without hashing the downloaded bytes, and raw_event only uses an S3 object checksum if present. The browser upload posts an empty body, so input_sha256 is typically null through the upload path.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/submit.py",
+            "lines": "0055",
+            "quote": "payload.setdefault(\"input_sha256\", body.get(\"input_hash\"))"
+          },
+          {
+            "path": "aws/pipeline-worker/worker.py",
+            "lines": "0034-0035",
+            "quote": "INPUT_SHA256 = os.environ.get(\"INPUT_SHA256\") or None"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0248",
+            "quote": "body:JSON.stringify({})"
+          }
+        ],
+        "arena_exposure": "The RunManifest cannot prove which bytes were analyzed; hash mismatch or absent hash weakens reproducibility and tamper-evidence scoring.",
+        "minimal_fix": "Compute SHA-256 of the downloaded input in the worker and compare against submit/raw-event hashes; reject or flag mismatch before rendering.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-06",
+        "severity": "high",
+        "claim": "Viewer mixes data sources while claiming one authority: the RunBundle panel reads published/current.json, but video, status and timeline come from /api/jobs/{job_id} and narration from AgentCore; the success text asserts all page data come from that RunBundle.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/web/index.html",
+            "lines": "0212",
+            "quote": "本页面全部数据来自该 RunBundle（hash 路径只读）"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0222-0239",
+            "quote": "if(j.video_url){ $('vsrc').src = j.video_url;"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0280-0286",
+            "quote": "src.textContent = 'AgentCore · Bedrock · Memory'"
+          }
+        ],
+        "arena_exposure": "A judge sees a published bundle and a job video that may belong to different runs or environments, making the end-to-end claim internally inconsistent.",
+        "minimal_fix": "Bind the job/status and chat payloads to pointer run_id/revision, or scope the RunBundle wording to the evidence drawer only.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-07",
+        "severity": "medium",
+        "claim": "Duplicate submit can drift run_id: DDB fields use if_not_exists(run_id), while the HTTP response and SFN input carry the new envelope run_id; ExecutionAlreadyExists returns ALREADY_STARTED, so the reported run_id may differ from the stored/executed one.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/submit.py",
+            "lines": "0088",
+            "quote": "run_id = if_not_exists(run_id, :run)"
+          },
+          {
+            "path": "aws/api-lambdas/submit.py",
+            "lines": "0114-0126",
+            "quote": "name=job_id ... duplicate = True"
+          },
+          {
+            "path": "aws/api-lambdas/status.py",
+            "lines": "0022",
+            "quote": "\"run_id\": item.get(\"run_id\") or job_id"
+          }
+        ],
+        "arena_exposure": "Logs, DDB and responses can disagree on run_id, breaking correlation and same-run evidence claims under repeated submissions.",
+        "minimal_fix": "Always return/execute the persisted run_id (read back the DDB item) and reject or record conflicting run_id reuse.",
+        "confidence": "medium"
+      },
+      {
+        "id": "B-08",
+        "severity": "medium",
+        "claim": "Media artifacts are not immutable and not hash-bound: finalize copy_object overwrites media/{job}.mp4, the run manifest lists artifact keys only, and manifest_sha256 covers the manifest JSON, not video/events bytes.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/api-lambdas/finalize.py",
+            "lines": "0029-0032",
+            "quote": "CopySource={\"Bucket\": bucket, \"Key\": f\"staging/{job_id}/output.mp4\"}"
+          },
+          {
+            "path": "aws/api-lambdas/finalize.py",
+            "lines": "0042-0045",
+            "quote": "\"video\": f\"media/{job_id}.mp4\""
+          },
+          {
+            "path": "aws/api-lambdas/finalize.py",
+            "lines": "0065",
+            "quote": "sha256(manifest_raw).hexdigest(),"
+          }
+        ],
+        "arena_exposure": "A published-looking result cannot be proven to match the reviewed render; re-runs overwrite prior evidence in place.",
+        "minimal_fix": "Publish media under run/revision prefixes with immutable keys and record per-object sha256 in the release manifest.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-09",
+        "severity": "medium",
+        "claim": "ClaimGate is structural-only: the 'claim_graph_state' check compares the claims document's self-declared state to PASS, and the module explicitly does not recompute semantics; it also requires all claims to be active, so any non-active claim aborts publishing.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "publish/assemble.py",
+            "lines": "0082",
+            "quote": "add_check(\"claim_graph_state\", \"PASS\", claims_doc.get(\"state\"))"
+          },
+          {
+            "path": "publish/assemble.py",
+            "lines": "0060-0064",
+            "quote": "只核验已声明引用,不重算任何语义"
+          },
+          {
+            "path": "publish/assemble.py",
+            "lines": "0214-0215",
+            "quote": "raise RuntimeError(f\"ClaimGate FAIL({gate_state}): 按 §11 发布顺序中止"
+          }
+        ],
+        "arena_exposure": "A PASS badge can be driven by the artifact's own state field with no independent validation, and legitimately withheld claims can block publication, distorting evidence quality signals.",
+        "minimal_fix": "Derive state from validated claim records and allow reviewed non-active claims while keeping display-policy enforcement.",
+        "confidence": "medium"
+      },
+      {
+        "id": "B-10",
+        "severity": "medium",
+        "claim": "Optional adapter is fire-and-forget: it returns only AWS identifiers, has no idempotency guard, no polling/result collection, no output-hash persistence and no ClaimGate call; several helpers (EC2, RDS, MediaLive, EKS) take no RunManifest, and tests mock only 4 of ~13 helpers.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "aws/optional_services/service_adapter.py",
+            "lines": "0004-0012",
+            "quote": "does not download video, write WorldState, or publish published/current.json"
+          },
+          {
+            "path": "aws/optional_services/service_adapter.py",
+            "lines": "0167-0175",
+            "quote": "def start_ec2_worker(instance_ids: list[str]) -> list[str]:"
+          },
+          {
+            "path": "aws/tests/test_optional_services.py",
+            "lines": "0019-0074",
+            "quote": "test_textract_reads_manifest_object ... test_eks_scaling_and_validation"
+          }
+        ],
+        "arena_exposure": "AWS-service breadth appears as code surface rather than a closed same-run loop; unbound resources cannot be attributed to a run or validated as evidence.",
+        "minimal_fix": "Require RunManifest for all start/stop helpers, add idempotency tokens and run-scoped output hashes recorded in GateReport, plus mocked tests for every helper.",
+        "confidence": "high"
+      },
+      {
+        "id": "B-11",
+        "severity": "low",
+        "claim": "Fixture/demo surfaces can look authoritative: build_viewer embeds a deterministic demo scene when no SVG is supplied, and the chat panel ships a canned greeting plus an unconditional 'AgentCore · Bedrock · Memory' source label even for error/empty responses.",
+        "evidence_strength": "static-source",
+        "evidence": [
+          {
+            "path": "tools/tactical_board/build_viewer.py",
+            "lines": "0081",
+            "quote": "embedded = svg if svg is not None else render_svg(demo_scene())"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0124",
+            "quote": "我是本场解说员。可以问我：这个回合发生了什么？"
+          },
+          {
+            "path": "aws/web/index.html",
+            "lines": "0284-0286",
+            "quote": "src.textContent = 'AgentCore · Bedrock · Memory'"
+          }
+        ],
+        "arena_exposure": "Reviewers may read demo/default output as pipeline output, weakening the distinction between fixture and runtime evidence.",
+        "minimal_fix": "Require explicit SVG/run input in review builds and render the chat source label only on successful model responses.",
+        "confidence": "medium"
+      }
+    ],
+    "closed_loop_matrix": [
+      {
+        "capability": "input",
+        "source_recognizable": "yes",
+        "same_run_business_io": "partial",
+        "runtime_proof_in_bundle": "no",
+        "notes": "Real browser PUT to raw/{job}.mp4; worker downloads that key. input_sha256 usually null and not recomputed."
+      },
+      {
+        "capability": "analyze",
+        "source_recognizable": "partial",
+        "same_run_business_io": "no",
+        "runtime_proof_in_bundle": "no",
+        "notes": "No CV in Fargate; events come from global bus/default/events.json or nothing; full mode is off-AWS local upload."
+      },
+      {
+        "capability": "visualize",
+        "source_recognizable": "partial",
+        "same_run_business_io": "partial",
+        "runtime_proof_in_bundle": "no",
+        "notes": "Real input re-encoded with banner/timecode overlay to media/{job}.mp4; overlays not derived from input analysis."
+      },
+      {
+        "capability": "narrate",
+        "source_recognizable": "partial",
+        "same_run_business_io": "no",
+        "runtime_proof_in_bundle": "no",
+        "notes": "AgentCore call exists, but prompt-only, shared 'web-demo' session, tools read global bus/default with empty defaults."
+      },
+      {
+        "capability": "publish",
+        "source_recognizable": "partial",
+        "same_run_business_io": "no",
+        "runtime_proof_in_bundle": "no",
+        "notes": "finalize writes run-scoped manifest under published/runs/{run_id}/ but never current.json; pointer/assemble are manual and use gold artifacts."
+      },
+      {
+        "capability": "agent",
+        "source_recognizable": "partial",
+        "same_run_business_io": "no",
+        "runtime_proof_in_bundle": "no",
+        "notes": "Gateway tool contract in _common.py accepts arguments but no run identity; no RunBundle/claim evidence path; tactical-board tool implementation absent from bundle."
+      }
+    ],
+    "fallback_and_fixture_risks": [
+      "Worker burns a fixed 'Broadcast Code 12 · cloud pipeline (cloud-demo)' banner and timecode when bus/default/events.json is missing (worker.py L0058-0068).",
+      "Tool Lambdas silently substitute {} / [] on NoSuchKey from a global bus/default prefix shared by all runs (_common.py L0015-0043).",
+      "publish/assemble.py sources the RunBundle from hardcoded gold artifacts/claims with default run_id ep_houdal_0201 / r0001, so a published 'run' may be pure fixture data (assemble.py L0032-0043, L0240-0242).",
+      "build_viewer.py embeds render_svg(demo_scene()) when no SVG is supplied (build_viewer.py L0081), while the tactical-board README promises no demo fallback for the resolver (README L0136-0143).",
+      "index.html ships a canned narrator greeting and a fixed chat source label regardless of actual response provenance (index.html L0124, L0284-0286).",
+      "Empty events/forbidden lists render as clean-looking panels (0 forbidden claims, empty timeline), which can be mistaken for a verified-clean result rather than missing data (index.html L0208-0211, L0116)."
+    ],
+    "optional_adapter_gaps": [
+      "No helper accepts the finalize/worker RunManifest shape; _manifest requires only run_id/input_s3_uri/output_prefix (service_adapter.py L0027-0032).",
+      "start_ec2_worker/stop_ec2_worker, start_aurora_cluster/stop_aurora_cluster, start_media_live/stop_media_live and scale_eks_nodegroup take bare resource IDs and carry no run identity (service_adapter.py L0167-0209).",
+      "No idempotency guards: transcribe job name is deterministic per run while batch/transform names are caller-supplied, with no AlreadyExists handling (service_adapter.py L0035-0047, L0148-0164).",
+      "No polling, result collection, or output-hash persistence; persistence is delegated to an unspecified caller/GateReport (service_adapter.py L0004-0012).",
+      "No ClaimGate invocation anywhere in the adapter; Textract provenance is only described in a docstring (service_adapter.py L0081-0096).",
+      "Tests use mocks for only 4 helpers and no integration/deployment evidence (test_optional_services.py L0019-0074)."
+    ],
+    "unsupported_or_conflicting_claims": [
+      "index.html asserts all page data come from the RunBundle while video/timeline/chat are served from /api/jobs and AgentCore (index.html L0212 vs L0222-0239, L0280-0286).",
+      "Service badges/header text (CloudFront, AgentCore, Bedrock, ECS, etc.) are static labels, not deployability or runtime evidence (index.html L0075, L0139-0143).",
+      "README claims the tactical-board resolver never falls back to demo/fixtures, but build_viewer defaults to demo_scene and the resolver file itself is not in the bundle (README L0136-0143; build_viewer.py L0081).",
+      "service_adapter docstring says 'Each call accepts a RunManifest', contradicted by the ID-only helpers (service_adapter.py L0004-0012 vs L0167-0192).",
+      "ClaimGate PASS is presented as a gate result, but its state check reads a self-declared field from the claims artifact (assemble.py L0060-0082)."
+    ],
+    "unverified": [
+      "Step Functions state machine definition, WAIT_FOR_TASK_TOKEN wiring, retry/catch behavior and ECS task environment variables (no CDK/stack files in bundle).",
+      "S3 EventBridge notification configuration that would invoke raw_event for raw/ uploads.",
+      "AgentCore Runtime/Gateway/Memory deployment, model IDs, system prompt, and whether tool Lambdas are wired to the agent.",
+      "Whether bus/default/events.json, official.json, moments.json, published/current.json and media objects exist in the deployed environment.",
+      "Runtime presence and correlation of CloudWatch structured logs (log_event/worker log) for any actual run.",
+      "Whether raw_event receives a checksum value so input_sha256 is non-null in real events.",
+      "Contents of artifacts/gold/episode_houdal_0201 and claims/claim_graph.json used by assemble and ClaimGate.",
+      "Whether the finalize-written published/runs/{run_id}/manifest.json is consumed by any viewer or agent tool."
+    ],
+    "top5_finding_ids": [
+      "B-01",
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-06"
+    ]
+  }
+}

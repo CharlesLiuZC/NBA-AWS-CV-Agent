@@ -1,0 +1,176 @@
+{
+  "action": "pass",
+  "algorithm_version": "window-race-v1",
+  "as_of": {
+    "builder_version": null,
+    "note": "seg_id/pts/builder_version 不在 worldstate_ball.jsonl 行内,如实置 null",
+    "pts": null,
+    "run_id": null,
+    "seg_id": null,
+    "source_frame_index": 110,
+    "source_t_s": 2.0
+  },
+  "assumption_derivation": "court_xy 全 null + homography_confidence null → 无米制几何;全部距离为广播像素平面。pass_speed_px_s=[500,2000]=观测冲刺上界 624px/s 的 0.8~3.2 倍(直接传球快于任何人跑动);defender_vmax_px_s=[220,700]=窗口位移速度 p95=222 到 max=624 放宽到 700;catch_zone_radius_px=40≈0.44×中位腿长91px≈0.4m 接球半径;corridor_half_width 同源;release/receiver/catch/reaction 为宽区间先验,无小数点后两位伪精度",
+  "assumption_ranges": {
+    "catch_control_delay_s": [
+      0.1,
+      0.35
+    ],
+    "defender_reaction_s": [
+      0.15,
+      0.45
+    ],
+    "defender_vmax_px_s": [
+      220.0,
+      700.0
+    ],
+    "pass_speed_px_s": [
+      500.0,
+      2000.0
+    ],
+    "receiver_move_time_s": [
+      0.2,
+      0.6
+    ],
+    "release_delay_s": [
+      0.2,
+      0.6
+    ]
+  },
+  "assumption_spec_id": "pixel-broadcast-v1",
+  "best_route_declared": false,
+  "calibrated_probability": null,
+  "candidate_id": "pass@t0=2.0:HOU_1->HOU_2",
+  "defender_motion_limits": "omnidirectional-v1",
+  "envelope_id": "wr-cb6892cb6bef",
+  "evidence_refs": [
+    {
+      "id": "pixel-broadcast-v1",
+      "type": "assumption_spec"
+    },
+    {
+      "track_ids": [
+        "DAL_1"
+      ],
+      "type": "defender_set"
+    },
+    {
+      "holder": "HOU_1",
+      "points": [
+        [
+          100.0,
+          100.0
+        ],
+        [
+          150.0,
+          100.0
+        ],
+        [
+          200.0,
+          100.0
+        ],
+        [
+          250.0,
+          100.0
+        ],
+        [
+          300.0,
+          100.0
+        ],
+        [
+          350.0,
+          100.0
+        ],
+        [
+          400.0,
+          100.0
+        ],
+        [
+          450.0,
+          100.0
+        ],
+        [
+          500.0,
+          100.0
+        ],
+        [
+          550.0,
+          100.0
+        ],
+        [
+          600.0,
+          100.0
+        ],
+        [
+          650.0,
+          100.0
+        ],
+        [
+          700.0,
+          100.0
+        ]
+      ],
+      "target": "HOU_2",
+      "type": "corridor"
+    }
+  ],
+  "geometry_basis": "pixel_no_homography",
+  "guard_band_s": 0.05,
+  "missing_reasons": [
+    "budget_margin_s=null:shot_clock_missing",
+    "finish_margin_s=null:P0 pass-only(出手 claim 不启用)"
+  ],
+  "notes": [
+    "target_selection_rule=nearest_teammate(distance=600.0px)",
+    "shot_clock_unavailable(budget claim disabled)",
+    "mixed_feasibility(可行/接球晚到情景并存)"
+  ],
+  "outputs": {
+    "budget_margin_s": null,
+    "catch_control_delay_s": [
+      0.1,
+      0.35
+    ],
+    "corridor_margin_s": [
+      -1.1188,
+      1.4953
+    ],
+    "finish_margin_s": null,
+    "finish_s": [
+      0.6,
+      2.15
+    ],
+    "flight_s": [
+      0.3,
+      1.2
+    ],
+    "receive_margin_s": [
+      -1.4688,
+      1.5401
+    ],
+    "receiver_arrival_s": [
+      0.2,
+      0.6
+    ],
+    "receiver_sync_margin_s": [
+      -0.06,
+      0.16
+    ],
+    "release_s": [
+      0.2,
+      0.6
+    ]
+  },
+  "prefix_window_s": 2.0,
+  "relative_score": null,
+  "scenario_counts": {
+    "feasible": 15500,
+    "receiver_late": 125,
+    "total": 15625
+  },
+  "schema": "window_race_envelope/v1",
+  "stable_under": null,
+  "unclassified_visible": [],
+  "unit": "px",
+  "verdict": "indeterminate"
+}

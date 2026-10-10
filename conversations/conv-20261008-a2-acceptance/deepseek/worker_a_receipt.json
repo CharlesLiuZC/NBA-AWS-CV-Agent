@@ -1,0 +1,76 @@
+{
+  "worker": "A_guard",
+  "request_model": "deepseek-flash",
+  "request_reasoning_effort": "max",
+  "prompt_chars": 3579,
+  "attempts": 1,
+  "response_id": "fc3f1846-fd1b-496c-80c9-e163b861e040",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1075,
+    "completion_tokens": 4846,
+    "total_tokens": 5921,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4110
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1075
+  },
+  "finish_reason": "stop",
+  "provider_limit": false,
+  "structured_validation": {
+    "valid": true,
+    "errors": []
+  },
+  "visible_result": {
+    "facts": [
+      {
+        "path": "world_model/no_bypass_guard.py",
+        "line": "50",
+        "claim": "PAT is the literal regex tracks\\.jsonl|events\\.json, so events.json is covered beside tracks.jsonl.",
+        "concern": "This is literal-name guard coverage only; it cannot by itself establish semantic no-bypass or detect other access forms."
+      },
+      {
+        "path": "world_model/no_bypass_guard.py",
+        "line": "33-36",
+        "claim": "CONSUMERS includes world_model/gate6_preview.py, world_model/space_control.py, world_model/fullgame_adapter.py, and world_model/teacher.py.",
+        "concern": "fullgame_adapter.py is listed as a consumer but the supplied actual HEAD inventory says the file is missing with no git history, so this listed path is not scannable."
+      },
+      {
+        "path": "world_model/no_bypass_guard.py",
+        "line": "41-44",
+        "claim": "KNOWN_GAPS includes entries for cv/render/overlay.py, teacher.py L145 direct events.json read, and fullgame_adapter.py described as only a docstring L14 mention of tracks.jsonl.",
+        "concern": "The fullgame entry describes a docstring-only match in a file that is missing at the actual HEAD; teacher and overlay known gaps are warnings, not failures."
+      },
+      {
+        "path": "world_model/no_bypass_guard.py",
+        "line": "57-58",
+        "claim": "A CONSUMERS path that does not exist is appended to ok with 文件不存在,跳过 and is skipped before PAT scanning or known-gap/new-violation classification.",
+        "concern": "Fail-open: the supplied production run counts missing fullgame_adapter.py in ok and exits 0; the fixture omitting non-known gate6_preview.py also reports 8/2/0 exit 0. The ok count therefore is not a clean-file count."
+      },
+      {
+        "path": "world_model/no_bypass_guard.py",
+        "line": "60-68, 80",
+        "claim": "PAT hits in an existing consumer not in KNOWN_GAPS go to fail, and any fail triggers sys.exit(1); the injected events.json in gate6_preview.py produced 7/2/1 exit 1.",
+        "concern": "This covers only literal PAT hits in existing non-known consumers; missing files bypass this failure path entirely."
+      },
+      {
+        "path": "world_model/teacher.py",
+        "line": "145",
+        "claim": "Actual HEAD teacher.py line 145 reads (rd / \"events.json\").read_text(...), and the three-literal-hit teacher fixture produced 8/2/0 exit 0 with one WARN.",
+        "concern": "Exit 0 plus warnings does not mean zero bypass: the real teacher read remains as a known-gap warning, and the supplied inventory also reports actual raw reads in cv/render/overlay.py lines 87 and 90 under a known gap."
+      }
+    ],
+    "limits": [
+      "Only the supplied guard excerpt, HEAD occurrence inventory, commit description, and fixture execution results were reviewed; no repository files or full commit diff were independently opened.",
+      "No tests were run by this reviewer; all execution counts and exit statuses are quoted from coordinator-supplied runs.",
+      "Semantic no-bypass cannot be established from the literal PAT regex, and no search for non-literal access patterns is shown.",
+      "The claim that fullgame_adapter.py is missing with no git history is accepted only from the supplied HEAD inventory and git log summary.",
+      "The fixture executions redirected only ROOT in the production guard; no other fixture isolation properties were verified."
+    ],
+    "verdict": "candidate_only"
+  }
+}

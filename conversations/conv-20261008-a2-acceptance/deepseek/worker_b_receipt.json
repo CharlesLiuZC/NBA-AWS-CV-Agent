@@ -1,0 +1,75 @@
+{
+  "worker": "B_aws_surface",
+  "request_model": "deepseek-flash",
+  "request_reasoning_effort": "max",
+  "prompt_chars": 3678,
+  "attempts": 1,
+  "response_id": "8c33c6d3-3c9c-4944-9beb-7b64fe533131",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 984,
+    "completion_tokens": 8816,
+    "total_tokens": 9800,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7876
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 984
+  },
+  "finish_reason": "stop",
+  "provider_limit": false,
+  "structured_validation": {
+    "valid": true,
+    "errors": []
+  },
+  "visible_result": {
+    "facts": [
+      {
+        "path": ".github/workflows/aws-deploy.yml",
+        "line": "31-132",
+        "claim": "Workflow default NBAWS_IMAGE_SOURCE changes to ecr (31); validate job overrides NBAWS_IMAGE_SOURCE=codebuild (44-49); deploy maps inputs.image_source and inputs.nbaws_image_tag to NBAWS_IMAGE_SOURCE/NBAWS_IMAGE_TAG (89-95); and when image_source=ecr, aws ecr describe-images checks nbaws-commentator and nbaws-pipeline-worker at that tag before deploy (115-132).",
+        "concern": "Static surface only: the ECR branch is a tag-existence precheck, and the excerpt shows no digest/output SHA binding or proof that deployed images match the tag; the validate job forces codebuild so it does not exercise the ecr source."
+      },
+      {
+        "path": "aws/cdk/nbaws/infra.py",
+        "line": "48-169",
+        "claim": "image_tag() reads NBAWS_IMAGE_TAG, warns on stderr and falls back to manual-v1 when missing, and raises ValueError on unsupported characters (48-66); CodeBuild IMAGE_TAG now consumes image_tag() instead of hard-coded latest (162-169).",
+        "concern": "The manual-v1 fallback can silently diverge from the workflow-supplied tag, and CDK synth-time tag wiring is not runtime image proof."
+      },
+      {
+        "path": "aws/pipeline-worker/worker.py",
+        "line": "31-179",
+        "claim": "RUN_ID_EXPLICIT is true only when RUN_ID env is set, otherwise RUN_ID falls back to JOB_ID; legacy global bus/default/events.json remains compatible when RUN_ID is not explicit; resolver uses explicit revision or lexicographically latest CommonPrefix, tries events.json then any JSON basename containing events, re-raises on explicit RUN_ID resolution failure, and staging events.json/manifest persist events_source.",
+        "concern": "Run-scoped enforcement is conditional on explicit RUN_ID; JOB_ID fallback plus legacy global compatibility can still read non-run-scoped events, and lexicographic/'contains events' selection is not tied to a digest."
+      },
+      {
+        "path": "aws/api-lambdas/submit.py",
+        "line": "50-146",
+        "claim": "Client input_hash is validated as expected_input_sha256 and input_hash/input_sha256 are removed from payload, so context input_sha256 is not client-authoritative (50-63); expected_input_sha256 is stored separately (98-106); response reports input_sha256 and expected_input_sha256 separately (140-146).",
+        "concern": "expected_input_sha256 is a client-supplied expectation, not a server-derived digest; the excerpt shows no manifest digest path."
+      },
+      {
+        "path": "aws/api-lambdas/raw_event.py",
+        "line": "23-143",
+        "claim": "_sha256_from_value accepts base64 32-byte digest or 64-char hex; _server_input_digest checks event object fields then s3.head_object(...).ChecksumSHA256 and returns None on failure (23-64); payload input_sha256 is replaced with that server digest (74-80); DynamoDB digest_pending is true iff input_sha256 is None (100-106); state-machine input carries input_sha256 and digest_pending (137-143).",
+        "concern": "S3 ChecksumSHA256 is only available when the object has that checksum; otherwise digest_pending stays true, and the excerpt does not establish provenance of the fallback event-object digest."
+      },
+      {
+        "path": "aws/cdk/nbaws/backend_stack.py",
+        "line": "275-286",
+        "claim": "raw_upload_handler policy statement uses actions=[\"s3:HeadObject\"] and resources=[\"arn:aws:s3:::*/raw/*\"], stated to permit raw_event head_object.",
+        "concern": "Identifier/action mismatch: S3 HeadObject is authorized by s3:GetObject; s3:HeadObject is not a standard IAM action, so the static policy may not grant the intended call."
+      }
+    ],
+    "limits": [
+      "Excerpts are static; no AWS runtime state, deployed image digests, IAM policy evaluation, Lambda execution, or test/deployment results were supplied.",
+      "Only the bounded excerpts were reviewed; files and lines outside them were not inferred.",
+      "CDK synth/deploy behavior and workflow execution are not proven by these excerpts.",
+      "Line ranges are review coordinates for the supplied excerpts, not full-file content."
+    ],
+    "verdict": "candidate_only"
+  }
+}
