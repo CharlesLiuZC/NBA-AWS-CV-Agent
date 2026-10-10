@@ -44,8 +44,8 @@ def parse_narration(text: str) -> list:
         return []
 
 
-def commentate(bus_or_path, style: str | None = None) -> dict:
-    """端到端：总线（dict 或 json 路径）→ 解说 narration。style=personality/styles/ 包名。
+def commentate(bus_or_path, style: str | None = None, stance: str | None = None) -> dict:
+    """端到端：总线（dict 或 json 路径）→ 解说 narration。style=styles/ 包名，stance=stances/ 包名。
 
     批量路径优先直连快车道（同 SOUL system + openai 兼容客户端）：
     弱模型（glm-4-flash 等）在 strands 长 system+tools 下注意力塌缩会输出罐头解说，
@@ -56,7 +56,7 @@ def commentate(bus_or_path, style: str | None = None) -> dict:
     else:
         bus = json.loads(Path(bus_or_path).read_text(encoding="utf-8"))
     prompt = build_commentary_prompt(bus)
-    system = personality.compose_system(style)
+    system = personality.compose_system(style, stance=stance)
     raw = ""
     try:
         from .models import direct_client

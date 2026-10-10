@@ -17,10 +17,18 @@ class PollyFallback:
     def synth(self, text: str) -> bytes:
         """文本 → MP3 字节。比赛日在 us-east-1 调用；开发期抛错提示未配置。"""
         try:
-            resp = self._boto().synthesize_speech(
-                VoiceId=self.conf.get("voiceId", "Zhiyu"),
-                Engine=self.conf.get("engine", "standard"),
-                OutputFormat="mp3", Text=text, TextType="text")
+            rate = self.conf.get("rate")
+            if rate:  # 风格包带 rate 时用 SSML 生效（如 passionate 115%）
+                ssml = f'<speak><prosody rate="{rate}">{text}</prosody></speak>'
+                resp = self._boto().synthesize_speech(
+                    VoiceId=self.conf.get("voiceId", "Zhiyu"),
+                    Engine=self.conf.get("engine", "standard"),
+                    OutputFormat="mp3", Text=ssml, TextType="ssml")
+            else:
+                resp = self._boto().synthesize_speech(
+                    VoiceId=self.conf.get("voiceId", "Zhiyu"),
+                    Engine=self.conf.get("engine", "standard"),
+                    OutputFormat="mp3", Text=text, TextType="text")
             return resp["AudioStream"].read()
         except Exception as e:
             raise RuntimeError(f"Polly 不可用（走字幕保底）: {e}") from e
