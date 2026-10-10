@@ -53,11 +53,27 @@ def log(msg):
 
 
 def events_from_doc(raw):
-    """事件产物形状归一：list 或 {"events": [...]} 两种都接受。"""
+    """事件产物形状归一：list 或 {"events": [...]} 两种都接受。
+
+    CV 管线事件(detect_events 产物)的 t 是时间窗 [start, end] 而非标量;
+    渲染层只需要起点与持续时长,在此统一转平(float(t[0]) / dur=t[-1]-t[0]),
+    并给 label 补 type 兜底(make/block/... 也可入字幕)。2026-10-10 smoke 实测。
+    """
     doc = json.loads(raw)
-    if isinstance(doc, dict):
-        return list(doc.get("events") or [])
-    return list(doc or [])
+    evs = list(doc.get("events") or []) if isinstance(doc, dict) else list(doc or [])
+    out = []
+    for ev in evs:
+        if not isinstance(ev, dict):
+            continue
+        t = ev.get("t", 0)
+        if isinstance(t, (list, tuple)) and t:
+            start = float(t[0])
+            dur = max(0.1, float(t[-1]) - start) if len(t) > 1 else 2.0
+            ev = {**ev, "t": start, "dur": dur}
+        elif isinstance(t, (int, float)):
+            ev = {**ev, "t": float(t)}
+        out.append(ev)
+    return out
 
 
 def _is_events_artifact(key):
@@ -142,7 +158,7 @@ def main():
     ]
     for ev in events[:40]:
         t = float(ev.get("t", 0))
-        label = str(ev.get("label") or ev.get("kind", ""))[:38]
+        label = str(ev.get("label") or ev.get("kind") or ev.get("type") or "")[:38]
         if not label:
             continue
         filters.append(

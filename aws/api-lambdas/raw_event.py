@@ -118,11 +118,19 @@ def _handle_one(event, ctx):
         existing = ddb.Table(TABLE).get_item(Key={"job_id": job_id}).get("Item") or {}
         if existing.get("input_key") != key:
             raise RuntimeError("job_id already bound to another input_key") from exc
+    # ECS RunTask 的环境变量值必须是字符串;None 会被 States.Runtime 拒绝(The value for
+    # the field 'Value' must be a STRING)。摘要缺失时以空串启动并保留 digest_pending
+    # 标记,由下游 worker 回填(P0-3 设计缺口的启动侧兜底,2026-10-10 smoke1010 实测)。
+    _launch = {**run, "input_key": key}
+    for _f in ("config_sha256", "code_sha", "input_sha256"):
+        if not _launch.get(_f):
+            _launch[_f] = "pending"  # ECS RunTask 环境变量值必须为非空字符串(None/空串均被 States.Runtime 拒绝)
+    _launch["expires_at"] = str(_launch["expires_at"])  # ASL 的 .$ 取值不转型,数字直穿 RunTask 序列化即报 must be a STRING
     try:
         execution = sfn.start_execution(
             stateMachineArn=SFN_ARN,
             name=job_id,
-            input=json.dumps({**run, "input_key": key}),
+            input=json.dumps(_launch),
         )
         execution_arn = execution["executionArn"]
         duplicate = False
