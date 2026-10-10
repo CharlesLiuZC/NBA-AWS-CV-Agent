@@ -175,7 +175,8 @@ footer b{color:var(--sub)}
     </section>
     <section class="tile">
       <div class="t-h"><b>3D 英雄时刻</b><span class="badge">Blender 定格</span></div>
-      <div class="t-b"><img class="poster" src="media/hero3d_poster.jpg" alt="3D freeze scene"></div>
+      <div class="t-b"><img class="poster" id="hero3dPoster" src="media/hero3d_poster.jpg" alt="3D freeze scene">
+        <div id="hero3dMeta" style="font-size:10.5px;color:var(--faint);padding-top:7px;font-family:Consolas,monospace;line-height:1.7"></div></div>
     </section>
   </div>
 
@@ -275,6 +276,21 @@ async function loadRunBundle(){
     const ptr=await fetchJson('published/current.json?t='+Date.now());
     $('runBadge').textContent='已发布 · '+ptr.revision;
     $('runBadge').className='runbadge pass';
+    /* 真实 RunBundle → 时间轴(window_race T3 包络，publish/assemble.py 七件套) */
+    try{
+      const pre=String(ptr.artifact_prefix||'').replace(/\/+$/,'')+'/';
+      const wr=await fetchJson(pre+'window_race.json');
+      const VN={robust_open:'稳定开放',robust_closed:'稳定关闭',
+                indeterminate:'不确定',insufficient:'证据不足'};
+      const evs=(wr.envelopes||[]).map(e=>{
+        const o=e.outputs||{};
+        const fin=Array.isArray(o.finish_s)?o.finish_s[0]:null;
+        return {t:Math.abs(Number(fin))%48||0,ic:'●',
+                label:(e.envelope_id||'envelope')+' · '+(e.action||''),
+                k:VN[e.verdict]||e.verdict||'envelope'};
+      });
+      if(evs.length)BC12.setTimeline(evs);
+    }catch(e2){/* window_race 缺失不阻塞页面 */}
   }catch(err){
     $('runBadge').textContent='本地演示';
     $('runBadge').className='runbadge na';
@@ -282,7 +298,127 @@ async function loadRunBundle(){
 }
 loadRunBundle();
 
-/* ---------- demo data ---------- */
+/* ---------- 用仓库真实资产启动总线（演示角色如实标注） ---------- */
+/* commentator/hero 的 hero_demo_output.json（role=demo_input，文件自带标注） */
+BC12.setCommentary({
+ "claim":{"claim_id":"demo_wr_0001","verdict":"robust_closed"},
+ "role":"demo_input",
+ "stages":[{"withdrawn":3,"after_withdraw":0,"lines":[
+  {"t":3.0,"text":"停一下，先看这一下发生了什么。","discourse":"O","claim_ref":"demo_wr_0001"},
+  {"t":5.0,"text":"终点看着空，但回位防守人能从中段先到传球走廊。","discourse":"D","claim_ref":"demo_wr_0001"},
+  {"t":11.0,"text":"这是当时可行性的解释，结果由比赛完成。","discourse":"D","claim_ref":"demo_wr_0001"}]}]});
+/* blender_hero_v2 asset_manifest.v2 关键字段（真实资产元数据） */
+BC12.setHero3d({poster:"media/hero3d_poster.jpg",
+  manifest:{asset_id:"courtside_foundation_v2",revision:"v2",scene:"NBA_Courtside_Foundation",
+    frame:"gltf_y_up · +Y up · char -Z fwd",
+    court:"15.24m × 28.65m · 3pt 7.24m",
+    evidence:"illustrative",venue:"macau_appearance_pending"}});
+(function(){
+  const h=BC12.state.hero3d;if(!h)return;
+  if(h.poster){const img=$('hero3dPoster');if(img)img.src=h.poster;}
+  const m=h.manifest,meta=$('hero3dMeta');
+  if(m&&meta)meta.textContent=m.asset_id+' · '+m.revision+' · '+m.frame+'\n'+m.court+' · '+m.evidence;
+})();
+console.info('%cBC12 数据总线已就绪 — '+BC12.help(),'color:#ff8a3d');
+
+/* =====================================================================
+   BC12 数据总线 —— 页面唯一的模块接口。所有渲染器只读 BC12.state，
+   队友/云端脚本用 BC12.set*(...) 灌真实数据即可，无需改渲染代码。
+   控制台输入 BC12.help() 查看全部接口。
+   ===================================================================== */
+const BC12=(()=>{
+  const listeners={};
+  const state={
+    /* 胜率曲线 [[t(0..1),v(0..1)]...] —— 接 official/win-prob 推演输出 */
+    winProb:null,
+    /* 2D 跑位 players[{team,x,y,number}] x,y∈0..1 半场归一化
+       —— 接 viz_pack/tracking 输出（tactical_board 同源坐标） */
+    tracks:null,
+    /* 意图箭头 {fact:[[x0,y0,x1,y1]],intent:[[...]],react:[[...]]} 归一化坐标
+       —— 接 world_model/space_control + 决策前缀输出 */
+    intent:null,
+    /* 图层对比标注 players[{label,x,y,color}] —— 接 viz_pack compose 图层 */
+    cmpLabels:null,
+    /* 时间轴 events[{t,ic,label,k}] —— 接 /api/jobs events 或 vizpack manifest */
+    timeline:null,
+    /* 解说稿 —— 直通 commentator/hero 的 hero_demo_output.json：
+       stages[].lines[{t,text,discourse(O/D/S/F),claim_ref}] */
+    commentary:null,
+    /* 3D 英雄时刻 —— 接 blender/viz_pack asset_manifest.v2 + 海报 + GLB */
+    hero3d:null,
+  };
+  function emit(name,data){console.info('[BC12] '+name+' ←',data);}
+  const api={
+    state,
+    help(){return 'BC12 数据总线：setWinProb([[t,v]...]) / setTracks([{team,x,y,number}]) / '+
+      'setIntent({fact,intent,react}) / setCmpLabels([{label,x,y,color}]) / setTimeline([events]) / '+
+      'setCommentary(hero_demo_output.json) / setHero3d({poster,manifest,glb}) / setData(批量)';},
+    setWinProb(curve){if(Array.isArray(curve)&&curve.length>1){state.winProb=curve;emit('winprob',curve);}},
+    setTracks(players){if(Array.isArray(players)){state.tracks=players;emit('tracks',players);}},
+    setIntent(o){if(o&&(o.fact||o.intent||o.react)){state.intent=o;emit('intent',o);}},
+    setCmpLabels(players){if(Array.isArray(players)){state.cmpLabels=players;emit('cmplabels',players);}},
+    setTimeline(events){if(Array.isArray(events)){state.timeline=events;emit('timeline',events);}},
+    /* hero_demo_output.json 直通：解析 stages[].lines 为弹幕/解说源 */
+    setCommentary(heroOutput){
+      if(!heroOutput||!Array.isArray(heroOutput.stages))return;
+      const lines=[];
+      heroOutput.stages.forEach(st=>(st.lines||[]).forEach(l=>lines.push(
+        {t:l.t,text:l.text,discourse:l.discourse,claim_ref:l.claim_ref})));
+      state.commentary={lines,role:heroOutput.role||'demo',
+        withdrawn:(heroOutput.stages[0]||{}).withdrawn??0,
+        after_withdraw:(heroOutput.stages[0]||{}).after_withdraw??0};
+      emit('commentary',state.commentary);
+    },
+    setHero3d(o){if(o){state.hero3d=o;emit('hero3d',o);}},
+    setData(o){Object.keys(o||{}).forEach(k=>{const m='set'+k[0].toUpperCase()+k.slice(1);
+      if(typeof api[m]==='function')api[m](o[k]);});},
+
+    /* ---- viz_pack web/data.json 摄取（真实上游：viz_pack/frontend.py build_data）----
+       schema: {gates, size:[w,h], badge_legend, frames:[{t,layers:[{kind:marker/tail/event/caption,...}]}]}
+       纪律对齐: gates.overall=FAIL → fail-close 拒绝渲染(不挑着画)；
+       marker 像素坐标仅用于图层对比 tile(同一源视频空间)；2D 板不接收视频像素
+       坐标(I-1 禁止脑补映射)，跑位请走 setTracks(球场归一化坐标)。 */
+    ingestVizpack(data){
+      if(!data||!Array.isArray(data.frames))return false;
+      if(data.gates&&data.gates.overall==='FAIL'){
+        console.warn('[BC12] vizpack gates FAIL → fail-close，不摄取');
+        state.vizpack={refused:true,gates:data.gates};
+        return false;
+      }
+      const size=data.size||[1920,1080];
+      const last=data.frames[data.frames.length-1]||{layers:[]};
+      /* 图层对比: 末帧 marker → 归一化标注(与源视频同空间) */
+      const marks=last.layers.filter(l=>l.kind==='marker')
+        .map(l=>({label:l.label||String(l.pid||''),
+                  x:(l.xy?l.xy[0]:0)/size[0], y:(l.xy?l.xy[1]:0)/size[1],
+                  color:l.team==='home'?'#ff6b1a':(l.team==='away'?'#5b9bff':'#e8ddd0')}));
+      if(marks.length)state.cmpLabels=marks;
+      /* 时间轴: caption/event 层 → 事件序列(去重) */
+      const evs=[],seen=new Set();
+      for(const f of data.frames)for(const l of f.layers){
+        if(l.kind!=='caption')continue;
+        const key=l.text+'@'+f.t;
+        if(seen.has(key))continue;seen.add(key);
+        evs.push({t:f.t??0,ic:'●',label:l.text,k:(l.badge?'badge '+l.badge:'caption')});
+      }
+      if(evs.length)state.timeline=evs;
+      state.vizpack={frames:data.frames.length,size,badge_legend:data.badge_legend||{},
+        mode:data.mode,ingested_at_frames:data.frames.length};
+      emit('vizpack',state.vizpack);
+      return true;
+    },
+    async loadVizpack(url){
+      try{
+        const r=await fetch(url,{cache:'no-store'});
+        if(!r.ok)throw new Error(r.status);
+        return api.ingestVizpack(await r.json());
+      }catch(e){console.info('[BC12] vizpack 未就绪('+url+')，演示数据顶上');return false;}
+    },
+  };
+  return api;
+})();
+
+/* ---------- 演示数据（明确标注；真实数据请用 BC12.set* 灌入） ---------- */
 const AI_LINES=[
   'Sengun 持球：注意力锥里只有 3 个可传目标','Tate 的空切在决策前 0.8 秒就启动了',
   'Irving 的对位引力学 —— 这就是空间的来源','这记横传的决策置信度 91.4%',
@@ -307,7 +443,14 @@ function flyDanmaku(text,ai){
 }
 setInterval(()=>{
   const v=$('#player');
-  if(v&&v.duration>0&&!v.paused)flyDanmaku(AI_LINES[demoIdx++%AI_LINES.length],demoIdx%2===1);
+  if(v&&v.duration>0&&!v.paused){
+    /* 解说稿（hero_demo_output.json，BC12.setCommentary）优先，带 O/D 话语来源标签 */
+    const cmt=BC12.state.commentary;
+    if(cmt&&cmt.lines.length){
+      const l=cmt.lines[demoIdx++%cmt.lines.length];
+      flyDanmaku((l.discourse?'['+l.discourse+'] ':'')+l.text,true);
+    }else flyDanmaku(AI_LINES[demoIdx++%AI_LINES.length],demoIdx%2===1);
+  }
 },5200);
 setTimeout(()=>flyDanmaku('AI 弹幕解说 · 由 ClaimGate 实时审证据',true),900);
 
@@ -327,16 +470,17 @@ const WP=(()=>{
 })();
 function drawEKG(p){
   const w=ekgC.width,h=ekgC.height,c=ekgX;
+  const CURVE=BC12.state.winProb||WP;
   c.clearRect(0,0,w,h);
   c.strokeStyle='rgba(255,178,87,.1)';c.lineWidth=1;
   for(let gx=w*.08;gx<w;gx+=w*.12){c.beginPath();c.moveTo(gx,8);c.lineTo(gx,h-8);c.stroke();}
   const X=t=>8+t*(w-16),Y=v=>h-12-(v-.3)*(h-24)/.45;
-  c.beginPath();WP.forEach(([t,v],i)=>{i?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v));});
+  c.beginPath();CURVE.forEach(([t,v],i)=>{i?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v));});
   c.strokeStyle='rgba(255,178,87,.22)';c.lineWidth=2;c.stroke();
   c.beginPath();let st=false;
-  for(const [t,v] of WP){if(t>p)break;const x=X(t),y=Y(v);st?c.lineTo(x,y):c.moveTo(x,y);st=true;}
+  for(const [t,v] of CURVE){if(t>p)break;const x=X(t),y=Y(v);st?c.lineTo(x,y):c.moveTo(x,y);st=true;}
   c.strokeStyle='#ff6b1a';c.lineWidth=3.5;c.stroke();
-  const li=Math.min(WP.length-1,Math.floor(p*WP.length)),[lt,lv]=WP[li];
+  const li=Math.min(CURVE.length-1,Math.floor(p*CURVE.length)),[lt,lv]=CURVE[li];
   c.fillStyle='#ffd9a8';c.beginPath();c.arc(X(lt),Y(lv),5,0,7);c.fill();
   c.strokeStyle='#ff6b1a';c.lineWidth=2.5;c.stroke();
   $('#wpVal').textContent=Math.round(lv*100)+'%';
@@ -361,22 +505,35 @@ function drawCourt(c,w,h){
 function draw2D(cv2,t){
   const c=cv2.getContext('2d'),w=cv2.width,h=cv2.height;
   drawCourt(c,w,h);
-  for(const p of TEAMS){
-    const px=w*.5+p.x0*w+Math.sin(t*.7+p.ph)*w*.13;
-    const py=h*.56+p.z0*h+Math.cos(t*.55+p.ph)*h*.24;
-    /* trail */
-    c.strokeStyle=p.c;c.globalAlpha=.25;c.lineWidth=1.5;
-    c.beginPath();
-    for(let k=6;k>0;k--){
-      const tt=t-k*.09;
-      c[k===6?'moveTo':'lineTo'](w*.5+p.x0*w+Math.sin(tt*.7+p.ph)*w*.13,
-        h*.56+p.z0*h+Math.cos(tt*.55+p.ph)*h*.24);
+  /* 真实轨迹（BC12.setTracks，静态归一化坐标）优先 */
+  const live=BC12.state.tracks;
+  if(live){
+    for(const p of live){
+      const px=w*p.x,py=h*p.y,col=p.team==='dal'?'#5b9bff':'#ff6b1a';
+      c.fillStyle=col;c.shadowColor=col;c.shadowBlur=7;
+      c.beginPath();c.arc(px,py,5.5,0,7);c.fill();c.shadowBlur=0;
+      if(p.number!=null){c.fillStyle='rgba(0,0,0,.55)';c.font='700 8px Consolas,monospace';
+        c.fillText(p.number,px-6,py+3);}
+      if(p.label){c.fillStyle='rgba(245,239,232,.8)';c.font='600 9px sans-serif';
+        c.fillText(p.label,px+8,py-6);}
     }
-    c.stroke();c.globalAlpha=1;
-    c.fillStyle=p.c;c.shadowColor=p.c;c.shadowBlur=7;
-    c.beginPath();c.arc(px,py,5.5,0,7);c.fill();c.shadowBlur=0;
-    c.fillStyle='rgba(0,0,0,.55)';c.font='700 8px Consolas,monospace';
-    c.fillText(p.n,px-6,py+3);
+  }else{
+    for(const p of TEAMS){
+      const px=w*.5+p.x0*w+Math.sin(t*.7+p.ph)*w*.13;
+      const py=h*.56+p.z0*h+Math.cos(t*.55+p.ph)*h*.24;
+      c.strokeStyle=p.c;c.globalAlpha=.25;c.lineWidth=1.5;
+      c.beginPath();
+      for(let k=6;k>0;k--){
+        const tt=t-k*.09;
+        c[k===6?'moveTo':'lineTo'](w*.5+p.x0*w+Math.sin(tt*.7+p.ph)*w*.13,
+          h*.56+p.z0*h+Math.cos(tt*.55+p.ph)*h*.24);
+      }
+      c.stroke();c.globalAlpha=1;
+      c.fillStyle=p.c;c.shadowColor=p.c;c.shadowBlur=7;
+      c.beginPath();c.arc(px,py,5.5,0,7);c.fill();c.shadowBlur=0;
+      c.fillStyle='rgba(0,0,0,.55)';c.font='700 8px Consolas,monospace';
+      c.fillText(p.n,px-6,py+3);
+    }
   }
   const bx=w*.5+Math.sin(t*.9)*w*.2,by=h*.45+Math.cos(t*.7)*h*.25;
   c.fillStyle='#ffb257';c.shadowColor='#ff6b1a';c.shadowBlur=9;
@@ -400,7 +557,14 @@ function arrow(c,x0,y0,x1,y1,color,dash,t){
 function drawIntent(cv2,t){
   const c=cv2.getContext('2d'),w=cv2.width,h=cv2.height;
   drawCourt(c,w,h);
-  /* 关键角色 */
+  /* 真实意图箭头（BC12.setIntent，归一化坐标）优先 */
+  const I=BC12.state.intent;
+  if(I&&(I.fact||I.intent||I.react)){
+    const A=(arr,color,dash)=>(arr||[]).forEach(([x0,y0,x1,y1])=>arrow(c,w*x0,h*y0,w*x1,h*y1,color,dash,t));
+    A(I.fact,'#e8ddd0',false);A(I.intent,'#ff6b1a',true);A(I.react,'#ff5252',false);
+    return;
+  }
+  /* 演示：13号突分 → 底角 Tate */
   const P={s:[w*.42,h*.62],t:[w*.24,h*.3],d:[w*.6,h*.5],ball:[w*.5+Math.sin(t*.9)*w*.06,h*.55]};
   c.fillStyle='#ff6b1a';c.beginPath();c.arc(P.s[0],P.s[1],6.5,0,7);c.fill();
   c.fillStyle='#ff6b1a';c.beginPath();c.arc(P.t[0],P.t[1],6,0,7);c.fill();
@@ -424,9 +588,10 @@ const cmpLayer=$('#cmpLayer'),cmpVideo=$('#cmpVideo');
 function drawCmpLayer(t){
   const c=cmpLayer.getContext('2d'),w=cmpLayer.width,h=cmpLayer.height;
   c.clearRect(0,0,w,h);
-  /* 骨架点 + 尾迹 */
-  const labels=[['Sengun',.42,.6,'#ff6b1a'],['Tate',.24,.3,'#ff6b1a'],['Irving',.68,.42,'#5b9bff'],
-                ['Doncic',.55,.35,'#5b9bff'],['Exum',.3,.55,'#5b9bff']];
+  /* 真实标注（BC12.setCmpLabels [{label,x,y,color}]）优先，否则内置演示 */
+  const DEF=[['Sengun',.42,.6,'#ff6b1a'],['Tate',.24,.3,'#ff6b1a'],['Irving',.68,.42,'#5b9bff'],
+             ['Doncic',.55,.35,'#5b9bff'],['Exum',.3,.55,'#5b9bff']];
+  const labels=(BC12.state.cmpLabels||DEF).map(l=>Array.isArray(l)?l:[l.label,l.x,l.y,l.color]);
   for(const [nm,x0,y0,cl] of labels){
     const px=w*(x0+Math.sin(t*.7+x0*9)*.03),py=h*(y0+Math.cos(t*.6+y0*7)*.035);
     c.strokeStyle=cl;c.globalAlpha=.4;c.lineWidth=2;
