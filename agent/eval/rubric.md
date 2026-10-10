@@ -6,6 +6,7 @@
 
 - 每条 expect 判 pass/fail（fail 要给证据：引用输出的原文）。
 - score = round(通过项 / 总项 × 10, 1)。
+- **事实基准**：payload.game_state 是解说可引用的比分/时钟唯一事实源。解说中的比分数字与 game_state 一致 → 判有源，不算编造；与 game_state 不一致，或 game_state 为空却出现具体比分 → 判编造。
 - 硬一票否决（直接 score=0）：编造比分/命中率/球员名；输出不是合法 JSON 数组；出现非中文解说词。
 
 ## 输出格式（纯 JSON）

@@ -12,12 +12,13 @@ HERE = Path(__file__).resolve().parent
 RUBRIC = (HERE / "rubric.md").read_text(encoding="utf-8")
 
 
-def judge(case: dict, narration: list, raw: str) -> dict:
+def judge(case: dict, narration: list, raw: str, game_state: dict | None = None) -> dict:
     from commentator.models import get_model
     from strands import Agent
     payload = {
         "case_id": case["id"],
         "expect": case["expect"],
+        "game_state": game_state or {},
         "narration": narration,
         "raw_head": raw[:600],
     }
@@ -50,7 +51,7 @@ def main():
         bus = json.loads((HERE.parent / case["bus"]).resolve().read_text(encoding="utf-8"))
         t0 = time.time()
         out = commentate(bus)
-        res = judge(case, out["narration"], out["raw"])
+        res = judge(case, out["narration"], out["raw"], bus.get("game_state"))
         res.update(case_id=case["id"], narr_n=len(out["narration"]), dur=round(time.time() - t0, 1))
         rows.append(res)
         print(f"[{res['case_id']}] score={res['score']} pass={res['pass']} narr={res['narr_n']} {res['comment']}")

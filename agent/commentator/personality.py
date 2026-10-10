@@ -10,14 +10,40 @@ def list_styles() -> list:
     return sorted(p.stem for p in (_P / "styles").glob("*.md"))
 
 
-def compose_system(style: str | None = None) -> str:
-    """组装 system prompt：SOUL + 可选风格包（引用 knowledge 文件按需并入）。"""
+def list_stances() -> list:
+    d = _P / "stances"
+    return sorted(p.stem for p in d.glob("*.md")) if d.is_dir() else []
+
+
+def compose_system(style: str | None = None, knowledge: list | None = None,
+                   stance: str | None = None) -> str:
+    """组装 system prompt：SOUL + 风格包 + 立场 + knowledge 知识文件。
+
+    组装顺序不能乱：语言标准（knowledge）→ 风格 → 立场。
+    反过来（先情绪后语言）会产出"很激动但什么也没说"的解说。
+    """
     parts = [_P.joinpath("SOUL.md").read_text(encoding="utf-8")]
     if style:
         f = _P / "styles" / f"{style}.md"
         if not f.exists():
             raise ValueError(f"未知风格包: {style}（可用 {list_styles()}）")
         parts.append(f.read_text(encoding="utf-8"))
+
+    if stance:
+        f = _P / "stances" / f"{stance}.md"
+        if not f.exists():
+            raise ValueError(f"未知立场: {stance}（可用 {list_stances()}）")
+        parts.append(f.read_text(encoding="utf-8"))
+
+    names = knowledge
+    if names is None:
+        man = _P / "knowledge" / "_active.txt"
+        names = ([l.strip() for l in man.read_text(encoding="utf-8").splitlines()
+                  if l.strip() and not l.startswith("#")] if man.exists() else [])
+    for n in names:
+        f = _P / "knowledge" / n
+        if f.exists():
+            parts.append(f.read_text(encoding="utf-8"))
     return "\n\n".join(parts)
 
 
