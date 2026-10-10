@@ -6,7 +6,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY commentator/ commentator/
 COPY personality/ personality/
-COPY digest/ digest/  # NBA官方档案层(2026-10-07全量版,official_digest工具直读)
+# NBA官方档案层(2026-10-07全量版,official_digest工具直读)
+COPY digest/ digest/
 ENV MODEL_PROVIDER=bedrock \
     PYTHONUNBUFFERED=1
 EXPOSE 8080
