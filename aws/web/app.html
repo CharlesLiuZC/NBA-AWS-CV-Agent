@@ -224,7 +224,7 @@ footer b{color:var(--sub)}
           <rect class="tnode on" x="26" y="224" width="140" height="44" rx="9"/>
           <text class="tlab" x="96" y="243" text-anchor="middle">Tate 空切得分</text>
           <text class="tsub" x="96" y="259" text-anchor="middle">结果 · 回放确认</text>
-          <text class="tsub" x="230" y="288" text-anchor="middle">决策预测 acc 91.4% · Welch t=+2.34σ（16 连全量）</text>
+          <text class="tsub" id="treeOfficial" x="230" y="288" text-anchor="middle">决策预测 acc 91.4% · Welch t=+2.34σ（16 连全量）· 档案层接入位 official_digest</text>
         </svg>
       </div>
     </section>
@@ -253,7 +253,9 @@ footer b{color:var(--sub)}
 
 <script>
 "use strict";
-const $=s=>document.querySelector(s);
+window.__errs=[];window.addEventListener('error',e=>window.__errs.push(String(e.message||e)+' @'+e.lineno));
+/* 双模式选择器：'#id'/'.cls' 原样，裸 id 自动补 #（页面两种历史风格并存） */
+const $=s=>document.querySelector(s[0]==='#'||s[0]==='.'?s:'#'+s);
 const api=(p,opt)=>fetch('/api'+p,opt).then(r=>r.json());
 let jobId=localStorage.getItem('jobId')||'';
 let demoIdx=0;
@@ -298,29 +300,6 @@ async function loadRunBundle(){
 }
 loadRunBundle();
 
-/* ---------- 用仓库真实资产启动总线（演示角色如实标注） ---------- */
-/* commentator/hero 的 hero_demo_output.json（role=demo_input，文件自带标注） */
-BC12.setCommentary({
- "claim":{"claim_id":"demo_wr_0001","verdict":"robust_closed"},
- "role":"demo_input",
- "stages":[{"withdrawn":3,"after_withdraw":0,"lines":[
-  {"t":3.0,"text":"停一下，先看这一下发生了什么。","discourse":"O","claim_ref":"demo_wr_0001"},
-  {"t":5.0,"text":"终点看着空，但回位防守人能从中段先到传球走廊。","discourse":"D","claim_ref":"demo_wr_0001"},
-  {"t":11.0,"text":"这是当时可行性的解释，结果由比赛完成。","discourse":"D","claim_ref":"demo_wr_0001"}]}]});
-/* blender_hero_v2 asset_manifest.v2 关键字段（真实资产元数据） */
-BC12.setHero3d({poster:"media/hero3d_poster.jpg",
-  manifest:{asset_id:"courtside_foundation_v2",revision:"v2",scene:"NBA_Courtside_Foundation",
-    frame:"gltf_y_up · +Y up · char -Z fwd",
-    court:"15.24m × 28.65m · 3pt 7.24m",
-    evidence:"illustrative",venue:"macau_appearance_pending"}});
-(function(){
-  const h=BC12.state.hero3d;if(!h)return;
-  if(h.poster){const img=$('hero3dPoster');if(img)img.src=h.poster;}
-  const m=h.manifest,meta=$('hero3dMeta');
-  if(m&&meta)meta.textContent=m.asset_id+' · '+m.revision+' · '+m.frame+'\n'+m.court+' · '+m.evidence;
-})();
-console.info('%cBC12 数据总线已就绪 — '+BC12.help(),'color:#ff8a3d');
-
 /* =====================================================================
    BC12 数据总线 —— 页面唯一的模块接口。所有渲染器只读 BC12.state，
    队友/云端脚本用 BC12.set*(...) 灌真实数据即可，无需改渲染代码。
@@ -344,8 +323,11 @@ const BC12=(()=>{
     /* 解说稿 —— 直通 commentator/hero 的 hero_demo_output.json：
        stages[].lines[{t,text,discourse(O/D/S/F),claim_ref}] */
     commentary:null,
-    /* 3D 英雄时刻 —— 接 blender/viz_pack asset_manifest.v2 + 海报 + GLB */
+    /* 3D 英雄时刻 —— 接 blender asset_manifest.v2 + durant_timeline.v1 + 海报 + GLB */
     hero3d:null,
+    /* 官方档案层 —— 接 agent/commentator/tools/official_digest.py（O 层，赛季口径）
+       digest 形如 {metric:"gravity",rows:[{player,team,gravity,...}]} */
+    official:null,
   };
   function emit(name,data){console.info('[BC12] '+name+' ←',data);}
   const api={
@@ -370,6 +352,14 @@ const BC12=(()=>{
       emit('commentary',state.commentary);
     },
     setHero3d(o){if(o){state.hero3d=o;emit('hero3d',o);}},
+    /* official_digest(name) 的返回直通（O 层官方档案，赛季口径≠本回合实测） */
+    setOfficial(digest){if(digest&&digest.metric){state.official=digest;emit('official',digest);
+      const el=$('treeOfficial');
+      if(el){const rows=digest.rows||[];
+        el.textContent=digest.metric+' 档案层: '+rows.slice(0,2)
+          .map(r=>(r.player||'?')+' '+(r[digest.metric]??'')).join(' · ')
+          +(rows.length?'（O 层 · 赛季口径）':'');}
+    }},
     setData(o){Object.keys(o||{}).forEach(k=>{const m='set'+k[0].toUpperCase()+k.slice(1);
       if(typeof api[m]==='function')api[m](o[k]);});},
 
@@ -676,6 +666,55 @@ addEventListener('keydown',e=>{
   if(e.code==='ArrowLeft'&&v&&v.duration>0)v.currentTime=Math.max(0,v.currentTime-5);
   if(e.code==='ArrowRight'&&v&&v.duration>0)v.currentTime=Math.min(v.duration,v.currentTime+5);
 });
+
+/* =====================================================================
+   启动：用仓库真实接口文件灌总线（404/缺失时演示数据兜底，如实标注）
+   ===================================================================== */
+/* commentator/hero 的 hero_demo_output.json（role=demo_input，文件自带标注） */
+BC12.setCommentary({
+ "claim":{"claim_id":"demo_wr_0001","verdict":"robust_closed"},
+ "role":"demo_input",
+ "stages":[{"withdrawn":3,"after_withdraw":0,"lines":[
+  {"t":3.0,"text":"停一下，先看这一下发生了什么。","discourse":"O","claim_ref":"demo_wr_0001"},
+  {"t":5.0,"text":"终点看着空，但回位防守人能从中段先到传球走廊。","discourse":"D","claim_ref":"demo_wr_0001"},
+  {"t":11.0,"text":"这是当时可行性的解释，结果由比赛完成。","discourse":"D","claim_ref":"demo_wr_0001"}]}]});
+
+/* blender_hero_v2 asset_manifest.v2 全量真实清单 */
+(async()=>{
+  try{
+    const m=await fetchJson('data/hero_manifest.json');
+    const gltf=m.coordinate_frames?.glb||m.export_coordinate_frame||{};
+    BC12.setHero3d({poster:"media/hero3d_poster.jpg",manifest:{
+      asset_id:m.asset_id,revision:m.asset_revision,scene:m.scene,
+      frame:(gltf.name||'')+(gltf.up_axis?' · '+gltf.up_axis+' up':''),
+      court:m.court?`${m.court.width_m}m × ${m.court.length_m}m · 3pt ${m.court.three_point_radius_m}m`:'',
+      evidence:m.evidence_kind,venue:m.venue_status,raw:m}});
+    const meta=$('hero3dMeta');
+    if(meta)meta.textContent=
+      `${m.asset_id} · ${m.asset_revision} · ${m.scene}\n`+
+      `${m.court?m.court.width_m+'m × '+m.court.length_m+'m · ':''}3pt ${m.court?m.court.three_point_radius_m:''}m\n`+
+      `${gltf.name||''} · ${m.evidence_kind} · ${m.venue_status}`;
+  }catch(e){console.info('[BC12] hero_manifest 未就绪，使用内联摘要');}
+})();
+
+/* durant_timeline.v1（3D↔视频时间同步接口模板，tools/durant_player 同源） */
+(async()=>{
+  try{
+    const r=await fetch('data/durant_timeline.json',{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const tl=await r.json();
+    BC12.state.hero3d=BC12.state.hero3d||{};
+    BC12.state.hero3d.timeline=tl;
+    const meta=$('hero3dMeta');
+    if(meta&&tl.schema)meta.textContent+='\n'+(tl.schema||'timeline')+' · 同步接口就绪';
+  }catch(e){console.info('[BC12] durant_timeline 未就绪');}
+})();
+
+/* viz_pack web/data.json（真实运行时产物，构建后出现在同目录） */
+BC12.loadVizpack('data/vizpack.json');
+
+console.info('%cBC12 数据总线已就绪 — '+BC12.help(),'color:#ff8a3d');
+
 </script>
 </body>
 </html>
