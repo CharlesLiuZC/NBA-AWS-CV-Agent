@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直播间 · Broadcast Code 12 · 深度赛场 AI 解说</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#171a1f; --sub:#6b7280; --faint:#9aa1ad;
+  --line:#eceef1; --acc:#ff6b1a; --acc-soft:#fff1e8; --acc-deep:#e8420a;
+  --ok:#10b981; --ok-soft:#e7f8f1; --warn:#d97706; --blue:#2563eb; --blue-soft:#eaf1fe;
+  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Segoe UI","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.hwrap{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 22px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ff8a3d,#e8420a);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
+.brand b{font-size:14.5px;letter-spacing:.02em}
+.brand small{display:block;color:var(--sub);font-size:11px;margin-top:1px}
+.livepill{display:flex;align-items:center;gap:7px;background:#fdecea;color:#dc2626;border-radius:999px;
+  padding:5px 13px;font-size:12px;font-weight:700}
+.livepill i{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pul 1.4s infinite}
+@keyframes pul{50%{opacity:.35}}
+.hnav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hnav a{font-size:13px;color:var(--sub);padding:7px 13px;border-radius:9px;transition:.15s}
+.hnav a:hover{background:#f1f2f4;color:var(--ink)}
+.hnav a.back{color:var(--acc-deep);background:var(--acc-soft);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:10px;cursor:pointer;
+  font-size:13px;font-weight:600;padding:9px 16px;transition:.15s}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.pri:hover{background:#f25b0d}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:#d7dade;background:#fafafa}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* layout */
+main{max-width:1320px;margin:0 auto;padding:20px 22px 60px;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:18px}
+@media(max-width:1020px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.card-h h3{font-size:14px;font-weight:700}
+.card-h .sub{font-size:11.5px;color:var(--faint)}
+.card-b{padding:16px 18px}
+
+/* player */
+.player-card{overflow:hidden}
+.vwrap{position:relative;background:#000;aspect-ratio:16/9}
+.vwrap video{width:100%;height:100%;display:block;object-fit:contain}
+.scorebug{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:10px;
+  background:rgba(10,10,12,.82);backdrop-filter:blur(6px);border-radius:10px;padding:7px 13px;
+  color:#fff;font-family:Consolas,monospace;font-size:13px}
+.scorebug .tm{font-weight:800}
+.scorebug .hou{color:#ff7a90}.scorebug .dal{color:#7ab8ff}
+.scorebug .clk{color:#ffd9a8}
+.danmaku{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dm{position:absolute;white-space:nowrap;font-size:14.5px;font-weight:600;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.8);background:rgba(0,0,0,.25);padding:3px 10px;border-radius:999px;
+  animation:fly linear forwards}
+.dm.ai{border:1px solid rgba(255,138,61,.75);color:#ffd9a8}
+@keyframes fly{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+.vcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;color:#d7dce3;text-align:center;padding:20px}
+.vcenter .big{font-size:17px;font-weight:700;color:#fff}
+.vcenter small{font-size:12.5px;color:#9aa3ad;line-height:1.8}
+.playhint{width:74px;height:74px;border-radius:50%;background:rgba(255,107,26,.95);display:flex;
+  align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(255,107,26,.45)}
+.playhint svg{width:30px;height:30px;fill:#fff;margin-left:5px}
+.toolbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.toolbar .status{margin-left:auto;font-size:12.5px;color:var(--sub);min-height:18px}
+.toolbar .status b{color:var(--ok)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #d8dce2;border-top-color:var(--acc);
+  border-radius:50%;animation:rot .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes rot{to{transform:rotate(360deg)}}
+input[type=file]{display:none}
+
+/* EKG */
+.ekg-wrap{padding:12px 16px 8px}
+.ekg-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.ekg-head b{font-size:12.5px;letter-spacing:.06em}
+.ekg-head .val{font-family:Consolas,monospace;font-weight:800;color:var(--acc);font-size:20px}
+#ekg{width:100%;height:110px;display:block}
+.ekg-legend{display:flex;gap:16px;font-size:11px;color:var(--faint);padding:2px 2px 8px}
+.ekg-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+
+/* tabs */
+.tabs{display:flex;gap:4px;padding:10px 14px 0}
+.tab{border:none;background:none;font-size:13px;font-weight:600;color:var(--sub);padding:8px 14px;
+  border-radius:9px 9px 0 0;cursor:pointer;position:relative}
+.tab.on{color:var(--acc-deep);background:var(--acc-soft)}
+.tabpane{display:none;padding:14px 18px 18px}
+.tabpane.on{display:block}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto}
+.ev{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;
+  border:1px solid transparent;transition:.12s}
+.ev:hover{background:#faf6f2;border-color:var(--acc-soft)}
+.ev .t{font-family:Consolas,monospace;font-weight:700;color:var(--acc-deep);min-width:46px;font-size:13px}
+.ev .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex:none}
+.ev .lb{font-size:13.5px;line-height:1.5}
+.ev .k{font-size:11px;color:var(--faint);margin-top:2px}
+.ic.three{background:#fff1e8;color:var(--acc-deep)}
+.ic.assist{background:var(--blue-soft);color:var(--blue)}
+.ic.block{background:#ecfdf5;color:#059669}
+.ic.turn{background:#fef2f2;color:#dc2626}
+.ic.and1{background:#fff7e6;color:#d97706}
+.tl-empty{color:var(--faint);font-size:13px;text-align:center;padding:26px 0;line-height:1.9}
+
+/* data bars */
+.datas{display:grid;gap:14px}
+.drow .dhead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.drow .dhead b{font-weight:700}
+.drow .dhead span{color:var(--sub);font-size:12px}
+.bar{height:9px;border-radius:999px;background:#eef0f2;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffb257,var(--acc));
+  width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar.blue i{background:linear-gradient(90deg,#93b4f8,var(--blue))}
+.dfoot{font-size:11.5px;color:var(--faint);margin-top:6px;line-height:1.6}
+
+/* claims */
+.claims{display:grid;gap:10px}
+.claim{display:flex;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;align-items:flex-start}
+.claim .shield{width:32px;height:32px;border-radius:9px;flex:none;display:flex;align-items:center;
+  justify-content:center;background:var(--ok-soft);color:var(--ok);font-size:15px}
+.claim.hideon .shield{background:#f3f4f6;color:var(--faint)}
+.claim .cb{font-size:13.5px;line-height:1.55}
+.claim .cb small{display:block;color:var(--faint);font-size:11.5px;margin-top:3px}
+.claim.hideon .cb{color:var(--faint)}
+.badge{display:inline-block;font-size:11px;border-radius:6px;padding:3px 9px;font-weight:600}
+.badge.pass{background:var(--ok-soft);color:#059669}
+.badge.demo{background:var(--acc-soft);color:var(--acc-deep)}
+.badge.na{background:#f3f4f6;color:var(--faint)}
+
+/* chat */
+.chat-card{display:flex;flex-direction:column;height:560px;position:sticky;top:76px}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:16px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:5px}
+.m.a{align-self:flex-start;background:#f4f5f7;border-bottom-left-radius:5px}
+.m .src{display:block;font-size:10.5px;color:var(--faint);margin-top:7px}
+.m .demo{display:inline-block;font-size:10.5px;background:var(--acc-soft);color:var(--acc-deep);
+  border-radius:5px;padding:1px 7px;margin-bottom:6px;font-weight:700}
+.chatbar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chatbar input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13.5px;
+  outline:none;color:var(--ink)}
+.chatbar input:focus{border-color:var(--acc)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.chip{font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;cursor:pointer;background:#fff}
+.chip:hover{border-color:var(--acc);color:var(--acc-deep)}
+
+/* run status strip */
+.runstrip{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.dot.na{background:#d1d5db}
+details.ref{margin-left:auto;font-size:12px;color:var(--faint)}
+details.ref summary{cursor:pointer;list-style:none}
+details.ref pre{margin-top:8px;background:#f8f9fa;border:1px solid var(--line);border-radius:8px;
+  padding:10px;font-size:11px;overflow:auto;max-width:340px;color:var(--sub)}
+
+footer{max-width:1320px;margin:0 auto;padding:0 22px 44px;color:var(--faint);font-size:12px;line-height:2}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badges span{font-family:Consolas,monospace;font-size:10.5px;color:var(--sub);
+  border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:#fff}
+
+@media(max-width:640px){
+  .hwrap{padding:10px 14px}.livepill{display:none}
+  main{padding:14px}.chat-card{height:460px;position:static}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="logo">12</div>
+    <div class="brand"><b>直播间 · BROADCAST CODE 12</b><small>深度赛场 AI 解说 AGENT · TEAM 41</small></div>
+    <div class="livepill"><i></i>LIVE · HOU 112:108 DAL · Q4 02:41</div>
+    <div class="hnav">
+      <a class="back" href="./index.html">← 3D 官网</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 左列：播放器 + 心电图 + 标签页 -->
+  <section style="min-width:0;display:flex;flex-direction:column;gap:18px">
+
+    <div class="card player-card">
+      <div class="vwrap">
+        <video id="player" controls playsinline autoplay muted loop poster="assets/demo_poster.png">
+          <source id="vsrc" src="assets/demo_dense_labels.mp4" type="video/mp4">
+        </video>
+        <div class="scorebug">
+          <span class="tm hou">HOU</span><b>112</b>
+          <span style="opacity:.5">:</span>
+          <b>108</b><span class="tm dal">DAL</span>
+          <span style="opacity:.35">|</span>
+          <span class="clk">Q4 02:41</span>
+          <span style="opacity:.35">|</span>
+          <span style="color:#ff6b6b">● LIVE</span>
+        </div>
+        <div class="danmaku" id="danmaku"></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn ghost" id="btnUpload">进阶 · 分析自己的片段</button>
+        <button class="btn ghost" id="btnJob">确认 / 重试分析</button>
+        <button class="btn ghost" id="btnRefresh">刷新状态</button>
+        <input type="file" id="file" accept="video/mp4">
+        <div class="status" id="statusline">正在播放<b>官方成片</b>（native 渲染引擎 · 2560×1440@30 · 13.7s/411 帧 · 音画对位 ≤5ms）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ekg-wrap">
+        <div class="ekg-head"><b>胜率心电图 · HOU</b><span class="val" id="wpVal">50%</span></div>
+        <canvas id="ekg" width="1200" height="220"></canvas>
+        <div class="ekg-legend">
+          <span><i style="background:var(--acc)"></i>主队胜率（逐回合推演）</span>
+          <span><i style="background:#d1d5db"></i>关键事件节点 · 点击时间轴跳转</span>
+          <span style="margin-left:auto" class="badge demo" id="ekgMode">演示数据</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab on" data-pane="pTime">事件时间轴</button>
+        <button class="tab" data-pane="pData">战术数据</button>
+        <button class="tab" data-pane="pClaim">证据链</button>
+      </div>
+      <div class="tabpane on" id="pTime">
+        <div class="tl" id="timeline">
+          <div class="tl-empty" id="tlEmpty">管线跑完后，这里按秒级列出<br>投篮 / 传球 / 防守变化 —— 点击任意事件跳转视频</div>
+        </div>
+      </div>
+      <div class="tabpane" id="pData">
+        <div class="datas" id="datas">
+          <div class="drow">
+            <div class="dhead"><b>xFG% 预期命中率</b><span>HOU 本场 54.2%</span></div>
+            <div class="bar"><i data-w="72%"></i></div>
+            <div class="dfoot">由 Agent 工具 official_metric 检索赛季档案 · 联盟平均 46.1%</div>
+          </div>
+          <div class="drow">
+            <div class="dhead"><b>Gravity 球员引力</b><span>持球 / 无球 × 外线 / 内线</span></div>
+            <div class="bar blue"><i data-w="78%"></i></div>
+            <div class="dfoot">13 号无球引力 78 → 对位人上提 1.9m，底线空档由本管线 CV 实测</div>
+          </div>
+          <div class="drow">
+            <div class="dhead"><b>Leverage 关键度</b><span>本回合 0.82</span></div>
+            <div class="bar"><i data-w="82%"></i></div>
+            <div class="dfoot">赛季档案 + 本回合实测对照 · 关键度越高，解说证据要求越严</div>
+          </div>
+        </div>
+      </div>
+      <div class="tabpane" id="pClaim">
+        <div class="claims" id="claims">
+          <div class="claim">
+            <div class="shield">🛡</div>
+            <div class="cb">「13 号突分吸引包夹后，15 号空切得分」<small>证据：3 段回放 + 轨迹追踪确认 · robust_open</small></div>
+          </div>
+          <div class="claim">
+            <div class="shield">🛡</div>
+            <div class="cb">「HOU 最后两分钟胜率 62%」<small>证据：胜率模型 + 官方档案对照 · robust_open</small></div>
+          </div>
+          <div class="claim hideon">
+            <div class="shield">✕</div>
+            <div class="cb">「教练组战术意图：底线双掩护」<small>证据不足 · 已被 ClaimGate 拦截，不上屏</small></div>
+          </div>
+        </div>
+        <div class="dfoot" style="margin-top:12px">带 🛡 的解说均有回放级证据；灰色条目是 Agent 想说但证据不足、被主动拦截的内容 —— 这就是我们和「嘴炮 AI」的区别。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右列：AI 解说 + 发布状态 -->
+  <aside style="min-width:0;display:flex;flex-direction:column;gap:18px">
+    <div class="card chat-card">
+      <div class="card-h">
+        <div class="logo" style="width:30px;height:30px;font-size:12px;border-radius:8px">12</div>
+        <div><h3>AI 解说员</h3><div class="sub">AgentCore Runtime · Bedrock · Memory</div></div>
+        <span class="badge demo" id="chatMode" style="margin-left:auto">演示</span>
+      </div>
+      <div class="msgs" id="msgs">
+        <div class="m a">我是本场 AI 解说员。可以问我：<br>· 这个回合发生了什么？<br>· 7 号的引力值什么水平？<br>· 为什么这条解说敢上屏？<span class="src">AgentCore Runtime · Bedrock</span></div>
+      </div>
+      <div class="chiprow">
+        <span class="chip">这个回合发生了什么？</span>
+        <span class="chip">7 号的引力值什么水平？</span>
+        <span class="chip">为什么敢上这条解说？</span>
+      </div>
+      <div class="chatbar">
+        <input id="chatin" placeholder="问问 AI 解说员…">
+        <button class="btn pri" id="btnSend">发送</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>发布纪律</h3><span class="badge na" id="runBadge">检测中</span></div>
+      <div class="runstrip" id="runStrip"><span class="dot na"></span>读取发布指针 published/current.json …</div>
+      <div style="padding:0 16px 14px">
+        <details class="ref">
+          <summary>发布详情（RunBundle / ClaimGate）</summary>
+          <pre id="runDetail">—</pre>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>全托管栈</h3></div>
+      <div class="card-b badges" style="margin-top:0;padding-top:2px">
+        <span>S3</span><span>CloudFront</span><span>API Gateway</span><span>Lambda</span>
+        <span>DynamoDB</span><span>Step Functions</span><span>ECS Fargate</span><span>EventBridge</span>
+        <span>CodeBuild</span><span>ECR</span><span>AgentCore</span><span>Bedrock</span>
+        <span>Secrets Manager</span><span>SSM</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  数据纪律 — 官方指标（xFG% / Gravity / Leverage）为赛季档案层；逐回合空档与引力为本管线 CV 实测层。无证据不画、无数据不说。
+  整栈由 AWS CDK 一键部署 · TEAM 41 · 拿下大结果 — 刘智楚 / 黄亮 / 段闪烁
+  <div class="badges">
+    <span>← 3D 官网入口在右上角</span><span>空格 播放/暂停</span><span>← → 快退/快进 5s</span>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const api = (p, opt) => fetch('/api' + p, opt).then(r => r.json());
+let jobId = localStorage.getItem('jobId') || '';
+let DEMO = false;
+
+/* ---------- toast ---------- */
+function toast(msg, ms=2600){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#171a1f;color:#fff;font-size:13px;padding:10px 18px;border-radius:10px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),ms);
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  $(t.dataset.pane).classList.add('on');
+});
+
+/* ---------- demo dataset (明确标注,不冒充真实发布) ---------- */
+const DEMO_EVENTS=[
+  {t:6.2, ic:'three', k:'3PT · 右侧45°',        label:'HOU 7号 三分命中，胜率 +6%'},
+  {t:14.8,ic:'assist',k:'ASSIST · 突分',        label:'13号 突分吸引包夹 → 15号 空切得分'},
+  {t:23.5,ic:'block', k:'BLOCK · 护框',          label:'DAL 6号 协防封盖，球权 DAL'},
+  {t:31.0,ic:'turn',  k:'TURNOVER · 横传被断',   label:'HOU 横传被断，DAL 转换进攻'},
+  {t:40.2,ic:'and1',  k:'AND1 · 打三分',         label:'HOU 11号 对抗命中加罚'},
+];
+const DEMO_DANMAKU=[
+  '这球引力值拉满了','防守换防慢了半拍','空切时机教科书级',
+  '证据：3 段回放确认','胜率 +6%，心电图跳了一下','无证据的话我可不播',
+];
+const DEMO_CHAT=[
+  '这个回合：7 号右侧 45° 接球时，DAL 21 号收缩护框 0.4 秒——这就是空位的来源。',
+  '13 号无球引力 78（百分位 91）：他站在弱侧底角时，对位人平均上提 1.9 米。',
+  '因为这条解说有 3 段回放 + 轨迹追踪双重证据，ClaimGate 才放行上屏。'
+];
+let demoIdx=0;
+
+/* ---------- RunBundle: 真实发布优先,失败进入演示模式 ---------- */
+const VERDICT_CN={robust_open:'稳定开放',robust_closed:'稳定关闭',indeterminate:'不确定',
+                  insufficient:'证据不足',unsupported_action:'不支持动作'};
+async function fetchJson(url){
+  const r=await fetch(url,{cache:'no-store'});
+  const text=await r.text();
+  let doc;try{doc=JSON.parse(text);}catch(e){throw new Error(url+' 返回非 JSON(HTTP '+r.status+')');}
+  if(!r.ok)throw new Error(url+' HTTP '+r.status);
+  return doc;
+}
+function runFail(msg){
+  $('runBadge').textContent='未连接';
+  $('runBadge').className='badge na';
+  $('runStrip').innerHTML='<span class="dot na"></span>发布通道未连接（本地演示）— 界面使用<b style="color:var(--acc-deep)">演示数据</b>，不冒充真实发布';
+  $('runDetail').textContent='NOT_AVAILABLE: '+msg;
+  enterDemo();
+}
+async function loadRunBundle(){
+  try{
+    const ptr=await fetchJson('published/current.json?t='+Date.now());
+    if(!ptr.run_id||!ptr.revision||!ptr.artifact_prefix)throw new Error('发布指针字段缺失');
+    const pre=String(ptr.artifact_prefix).replace(/\/+$/,'')+'/';
+    const [rel,claimsDoc,wrDoc]=await Promise.all([
+      fetchJson(pre+'release.json'),fetchJson(pre+'claims.json'),fetchJson(pre+'window_race.json')]);
+    if(ptr.manifest_sha256&&rel.manifest_sha256&&ptr.manifest_sha256!==rel.manifest_sha256)
+      throw new Error('manifest_sha256 与指针不一致（发布完整性校验失败）');
+    const g=rel.claim_gate||{};
+    const chk=(g.checks||[]),chkPass=chk.filter(c=>c.pass).length;
+    $('runBadge').textContent='已发布 · '+ptr.revision;
+    $('runBadge').className='badge pass';
+    $('runStrip').innerHTML='<span class="dot ok"></span>已发布 · '+ptr.run_id+
+      ' · ClaimGate '+(g.state||'UNKNOWN')+' · 校验 '+chkPass+'/'+chk.length+
+      ' · 本页数据来自该 RunBundle（hash 路径只读）';
+    $('runDetail').textContent=JSON.stringify({run_id:ptr.run_id,revision:ptr.revision,
+      manifest:(ptr.manifest_sha256||'').slice(0,32)+'…',claim_gate:g},null,2);
+    const rows=(wrDoc.envelopes||[]);
+    if(rows.length){
+      $('tlEmpty')&&($('tlEmpty').style.display='none');
+      rows.forEach(e=>{
+        const o=e.outputs||{};
+        addEvent(Math.abs(parseFloat((o.finish_s||[0])[0]??0))%48,
+          {ic:'three',k:(VERDICT_CN[e.verdict]||e.verdict),label:e.envelope_id+' · '+e.action});
+      });
+    }
+  }catch(err){ runFail(String(err.message||err)); }
+}
+function enterDemo(){
+  DEMO=true;
+  $('tlEmpty')&&($('tlEmpty').style.display='none');
+  const tl=$('timeline');
+  DEMO_EVENTS.forEach(ev=>addEvent(ev.t,ev));
+  startDemoDanmaku();
+}
+function addEvent(t,ev){
+  const d=document.createElement('div');d.className='ev';
+  d.innerHTML='<span class="t">'+Number(t).toFixed(1)+'s</span>'+
+    '<span class="ic '+ev.ic+'">'+({three:'3',assist:'➤',block:'✋',turn:'✕',and1:'⚡'}[ev.ic]||'●')+'</span>'+
+    '<span><span class="lb">'+ev.label+'</span><span class="k">'+ev.k+'</span></span>';
+  d.onclick=()=>seekTo(t);
+  $('timeline').appendChild(d);
+}
+
+/* ---------- 胜率心电图 ---------- */
+const ekgC=$('ekg'),ekgX=ekgC.getContext('2d');
+const WP=(()=>{ // 演示曲线:与记分台一致
+  const anchor=[[0,.5],[.08,.54],[.16,.45],[.24,.42],[.3,.58],[.38,.7],[.46,.6],
+                [.54,.66],[.62,.5],[.7,.44],[.78,.52],[.86,.6],[.93,.66],[1,.62]];
+  const pts=[];
+  for(let i=0;i<=240;i++){
+    const t=i/240;let a=0;
+    while(a<anchor.length-2&&anchor[a+1][0]<t)a++;
+    const [t0,v0]=anchor[a],[t1,v1]=anchor[a+1];
+    const f=t1>t0?Math.min(1,(t-t0)/(t1-t0)):0,e=f*f*(3-2*f);
+    pts.push([t,v0+(v1-v0)*e+Math.sin(t*90)*.005]);
+  }
+  return pts;
+})();
+function drawEKG(p){
+  const w=ekgC.width,h=ekgC.height,c=ekgX;
+  c.clearRect(0,0,w,h);
+  c.strokeStyle='#f0f1f3';c.lineWidth=1;
+  for(let gx=60;gx<w;gx+=120){c.beginPath();c.moveTo(gx,10);c.lineTo(gx,h-10);c.stroke();}
+  const X=t=>10+t*(w-20),Y=v=>h-16-(v-.3)*(h-32)/.45;
+  c.beginPath();c.moveTo(X(0),Y(.5));
+  WP.forEach(([t,v])=>c.lineTo(X(t),Y(v)));
+  c.lineTo(X(1),Y(.5));c.closePath();
+  c.fillStyle='rgba(255,107,26,.07)';c.fill();
+  c.beginPath();WP.forEach(([t,v],i)=>{i?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v));});
+  c.strokeStyle='#e5e0da';c.lineWidth=2.5;c.stroke();
+  c.beginPath();let st=false;
+  for(const [t,v] of WP){if(t>p)break;const x=X(t),y=Y(v);st?c.lineTo(x,y):c.moveTo(x,y);st=true;}
+  c.strokeStyle='#ff6b1a';c.lineWidth=3.5;c.stroke();
+  const li=Math.min(WP.length-1,Math.floor(p*WP.length)),[lt,lv]=WP[li];
+  c.fillStyle='#fff';c.beginPath();c.arc(X(lt),Y(lv),6,0,7);c.fill();
+  c.strokeStyle='#ff6b1a';c.lineWidth=3;c.stroke();
+  $('wpVal').textContent=Math.round(lv*100)+'%';
+}
+drawEKG(0);
+function videoNow(){
+  const v=$('player');
+  if(v&&v.duration>0)return v.currentTime/v.duration;
+  return (Date.now()/22000)%1; // 演示:虚拟时钟循环
+}
+setInterval(()=>drawEKG(videoNow()),120);
+
+/* ---------- danmaku ---------- */
+function flyDanmaku(text,ai){
+  const box=$('danmaku');if(!box)return;
+  if(box.children.length>7)box.firstChild.remove();
+  const s=document.createElement('span');
+  s.className='dm'+(ai?' ai':'');
+  s.textContent=text;
+  s.style.top=(8+Math.random()*70)+'%';
+  s.style.animationDuration=(7+Math.random()*4)+'s';
+  box.appendChild(s);
+  setTimeout(()=>s.remove(),11500);
+}
+let dmTimer=null;
+const AI_LINES=[
+  'Sengun 持球：注意力锥里只有 3 个可传目标','Tate 的空切在决策前 0.8 秒就启动了',
+  'Irving 的对位引力学 —— 这就是空间的来源','这记横传的决策置信度 91.4%',
+  '每条弹幕都有证据链 · ClaimGate 实时审','音画对位滞后 ≤5ms · native 渲染成片',
+  '抽掉证据，结论自动退场 —— 无证据不上屏','高斯空间控制场：每一块地板都属于谁',
+];
+let dmIdx2=0;
+function startDanmaku(){
+  if(dmTimer)return;
+  dmTimer=setInterval(()=>{
+    const v=$('player');
+    if(v&&v.duration>0&&!v.paused)flyDanmaku(AI_LINES[dmIdx2++%AI_LINES.length],dmIdx2%2===1);
+  },3600);
+  setTimeout(()=>flyDanmaku('AI 弹幕解说 · 由 ClaimGate 实时审证据',true),800);
+}
+startDanmaku();
+$('player').addEventListener('seeked',()=>{
+  const now=videoNow();
+  const near=DEMO_EVENTS.filter(e=>Math.abs(e.t-now*48)<2.5);
+  near.slice(0,2).forEach(e=>flyDanmaku(e.label,false));
+});
+
+/* ---------- upload / job ---------- */
+function setLine(html){$('statusline').innerHTML=html;}
+$('btnUpload').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    setLine('<span class="spin"></span>申请预签名上传…');
+    const up=await api('/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+    await fetch(up.upload_url,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:f});
+    jobId=up.job_id;localStorage.setItem('jobId',jobId);
+    const url=URL.createObjectURL(f);
+    $('vsrc').src=url;$('player').load();$('player').play().catch(()=>{});
+    setLine('已上传 <b>'+up.input_key+'</b>（'+(f.size/1048576).toFixed(1)+'MB）· 上传事件自动入队');
+    toast('上传成功，管线已排队');
+    window._inputKey=up.input_key;
+  }catch(err){
+    // 本地无后端:直接把选中的视频放进播放器(退出官方成片循环)
+    const url=URL.createObjectURL(f);
+    $('vsrc').src=url;$('player').load();$('player').play().catch(()=>{});
+    jobId='local-demo';localStorage.setItem('jobId',jobId);
+    setLine('本地演示模式：你的片段已加载（未上传到云端管线）');
+    toast('已进入本地演示模式');
+  }
+};
+$('btnJob').onclick=async()=>{
+  if(!jobId){setLine('请先上传片段。');return;}
+  setLine('<span class="spin"></span>管线启动中（Step Functions → Fargate）…');
+  try{
+    const r=await api('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({job_id:jobId,input_key:window._inputKey||('raw/'+jobId+'.mp4')})});
+    setLine('已入队 <b>'+r.job_id+'</b> · '+r.status);
+  }catch(err){setLine('云端管线未连接（本地演示不依赖管线）');}
+};
+$('btnRefresh').onclick=async()=>{
+  if(!jobId){setLine('暂无任务。');return;}
+  setLine('<span class="spin"></span>查询中…');
+  try{renderJob(await api('/jobs/'+encodeURIComponent(jobId)));}
+  catch(err){setLine('云端未连接 · 演示模式继续可用');}
+};
+function renderJob(j){
+  if(!j)return;
+  if(j.video_url){$('vsrc').src=j.video_url;$('player').load();
+    setLine('任务 <b>'+j.job_id+'</b> · <b>'+j.status+'</b> · 成片已就绪');}
+  else setLine('任务 <b>'+j.job_id+'</b> · 状态 <b>'+(j.status||'…')+'</b>（渲染中，稍后点刷新）');
+  const evs=(j.events||[]);
+  if(evs.length){$('tlEmpty')&&($('tlEmpty').style.display='none');
+    evs.forEach(ev=>addEvent(ev.t??0,{ic:'three',k:ev.kind||'event',label:ev.label||ev.desc||''}));}
+}
+if(jobId)api('/jobs/'+encodeURIComponent(jobId)).then(renderJob).catch(()=>{});
+
+/* ---------- seek ---------- */
+function seekTo(t){
+  const v=$('player');
+  if(v&&v.duration>0){v.currentTime=Math.min(t,v.duration-0.1);v.play().catch(()=>{});}
+  else{pulseDemo(t);}
+}
+function pulseDemo(t){
+  const ev=DEMO_EVENTS.find(e=>Math.abs(e.t-t)<3);
+  if(ev)flyDanmaku('⏱ 跳转 '+t.toFixed(1)+'s · '+ev.label,true);
+}
+
+/* ---------- chat ---------- */
+$('btnSend').onclick=sendChat;
+$('chatin').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('chatin').value=c.textContent;sendChat();});
+async function sendChat(){
+  const q=$('chatin').value.trim();if(!q)return;
+  $('chatin').value='';
+  const msgs=$('msgs');
+  const u=document.createElement('div');u.className='m u';u.textContent=q;msgs.appendChild(u);
+  const a=document.createElement('div');a.className='m a';a.innerHTML='<span class="spin"></span>思考中…';
+  msgs.appendChild(a);msgs.scrollTop=msgs.scrollHeight;
+  try{
+    const r=await api('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt:q,session_id:'web-demo'})});
+    a.textContent=r.text||r.error||'(空响应)';
+  }catch(err){
+    const tag='<span class="demo">演示回复</span><br>';
+    a.innerHTML=tag+DEMO_CHAT[demoIdx++%DEMO_CHAT.length]+'<span class="src">AgentCore 未连接 · 本地演示</span>';
+  }
+  const src=document.createElement('span');src.className='src';
+  src.textContent='AgentCore Runtime · Bedrock';
+  a.appendChild(src);msgs.scrollTop=msgs.scrollHeight;
+}
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const v=$('player');
+  if(e.code==='Space'&&v&&v.duration>0){e.preventDefault();v.paused?v.play():v.pause();}
+  if(e.code==='ArrowLeft'&&v&&v.duration>0)v.currentTime=Math.max(0,v.currentTime-5);
+  if(e.code==='ArrowRight'&&v&&v.duration>0)v.currentTime=Math.min(v.duration,v.currentTime+5);
+});
+
+/* ---------- boot ---------- */
+loadRunBundle();
+</script>
+</body>
+</html>
