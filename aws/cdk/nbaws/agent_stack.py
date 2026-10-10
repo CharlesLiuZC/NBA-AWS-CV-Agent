@@ -198,7 +198,7 @@ class AgentStack(Stack):
                 "AWS_DEFAULT_REGION": self.region,
                 "BEDROCK_REGION": self.region,
                 "BEDROCK_MODEL_ID": os.environ.get(
-                    "NBAWS_BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-4-6"
+                    "NBAWS_BEDROCK_MODEL_ID", "global.anthropic.claude-sonnet-4-6"
                 ),
                 "EVENT_BUS_BUCKET": site_bucket.bucket_name,
                 "EVENT_BUS_PREFIX": "bus/default",

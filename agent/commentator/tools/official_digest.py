@@ -40,6 +40,7 @@ NAME_MAP = {
     "clutch": "clutch_player_L5.json", "关键球": "clutch_player_L5.json",
     "shot_zones": "shot_zones.json", "投篮分区": "shot_zones.json", "分区": "shot_zones.json",
     "rim": "defend_rim.json", "护框": "defend_rim.json",
+    "本场": "game_20261009_china.json", "boxscore": "game_20261009_china.json", "pbp": "game_20261009_china.json", "赛果": "game_20261009_china.json",
 }
 
 
@@ -82,7 +83,17 @@ def official_digest(name: str, scope: str = "") -> str:
         return json.dumps({"metric": name, "value": None,
                            "note": f"digest 文件缺失: {fname}"}, ensure_ascii=False)
     doc = json.loads(fp.read_text(encoding="utf-8"))
-    rows = doc.get("rows") or (doc if isinstance(doc, list) else [])
+    rows = doc.get("rows")
+    if rows is None:
+        # game_20261009_china.json 单场结构: teams[].players[] 展平为行(附队名)
+        rows = []
+        for _t in doc.get("teams") or []:
+            for _p in _t.get("players") or []:
+                rows.append({"team": _t.get("team"), **_p})
+        if not rows and doc.get("key_plays"):
+            rows = doc["key_plays"]
+    if rows is None:
+        rows = doc if isinstance(doc, list) else []
     meta = doc.get("meta", {}) if isinstance(doc, dict) else {}
     if scope:
         s = scope.strip().lower()
