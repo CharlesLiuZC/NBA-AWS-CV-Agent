@@ -2551,3 +2551,11 @@
   ⑤run_id被job_id覆盖(resolved_run_id以job_id为准)+no-bypass防线正确工作(拒绝全局事件冒充)+CV事件t=[start,end]区间vs worker期望标量→events_from_doc归一层修复(转平+label兜底type)
 - **smoke-final3 已到 render 层**(events 4条加载成功),fix1镜像(events归一修复)构建推送中→deploy NBAWS_IMAGE_TAG=fix1→smoke-final4 预期 SUCCEEDED
 - 坑档新增: ECS RunTask env值必须非空字符串(None/空串/数字全拒); 预签名URL对附加头敏感(checksum头未入签名=403)
+
+## 第383轮(2026-10-10 18:1x-19:0x,用户指令·五屏展厅上CloudFront)
+- **🟢 五屏展厅上线: https://d1i6eidgjy6kgs.cloudfront.net/china/index.html** — 队友UI包 NBA-CHINA-GAMES-UI-v1.3(金色大厅舞台+五屏: 中央视频/2D跑位/3D英雄时刻/胜率心电图/意图决策树)+双视频切换改造
+- **双视频槽**: 附件1=用户微信30s比赛素材(attach1_clip)/附件2=我们的AI解说渲染版final_narrated_v2(25.4MB压缩版); setVideo绝对路径修复(../相对解析在CloudFront子路径越界)+按钮轮询绑定(stage时序)+缓存失效(旧index被CFN缓存,max-age=0破)
+- **线上终验全通**(截图存证): 默认附件1→点附件2→src切换attach2_narrated→playing=true t=2.9; 五屏全渲染
+- **git mp4 拦截**: 提交混入3个mp4(50MB)→rm --cached撤出+gitignore补aws/web/china_ui/public/*.mp4; amend后0 mp4
+- 推送2笔待对齐(Clash连掐,后台续推中)
+- 遗留说明: 用户此前'绘制人物跑通'诉求的OnceSport战术板视频(tactics_split.mp4)因Windows ffmpeg drawtext access violation战役中断,已被本展厅的主线(叠加成片+解说+五屏)实质覆盖; OnceSport C#/ONNX零集成(版权),解说知识7件已收编
