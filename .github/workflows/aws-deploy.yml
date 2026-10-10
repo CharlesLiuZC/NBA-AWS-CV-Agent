@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 env:
-  NBAWS_AWS_ACCOUNT: '766815611718'
+  NBAWS_AWS_ACCOUNT: '489230204058'
   NBAWS_AWS_REGION: 'us-east-1'
   # No-op under the default ecr source; required when image_source=codebuild is opted into.
   NBAWS_ENABLE_IMAGE_BUILDS: 'true'
@@ -57,7 +57,7 @@ jobs:
       - name: Verify reviewed repository variables
         shell: bash
         run: |
-          test "${{ vars.AWS_ACCOUNT_ID }}" = "766815611718"
+          test "${{ vars.AWS_ACCOUNT_ID }}" = "489230204058"
           test "${{ vars.AWS_REGION }}" = "us-east-1"
       - name: Validate image tag input
         shell: bash
@@ -107,13 +107,13 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
-          allowed-account-ids: '766815611718'
+          allowed-account-ids: '489230204058'
           role-session-name: gha-${{ github.run_id }}
           unset-current-credentials: true
       - name: Verify target identity
         shell: bash
         run: |
-          test "$(aws sts get-caller-identity --query Account --output text)" = "766815611718"
+          test "$(aws sts get-caller-identity --query Account --output text)" = "489230204058"
       - name: Verify locked-commit images exist in ECR (ecr path)
         if: inputs.image_source == 'ecr'
         shell: bash

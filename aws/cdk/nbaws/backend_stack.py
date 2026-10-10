@@ -142,6 +142,13 @@ class BackendStack(Stack):
                 resources=["*"],
             )
         )
+        # 解说语音三级降级链②：worker 成片内 Polly 句级合成（tts_fallback.py）。
+        # SynthesizeSpeech 不支持资源级授权（必须 *）；缺授权则线上语音直接落字幕保底③。
+        worker_task.task_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["polly:SynthesizeSpeech"], resources=["*"]
+            )
+        )
 
         # ---------- finalize Lambda（staging→media + DDB 收口） ----------
         finalize_fn = lambda_.Function(

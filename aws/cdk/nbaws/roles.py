@@ -68,8 +68,20 @@ def make_agentcore_role(
         ),
         iam.PolicyStatement(
             sid="BedrockModelInvocation",
-            actions=["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+            actions=[
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream",
+                # Nova Sonic 双向流语音（voice/bridge.py 比赛日协议）需要独立 action
+                "bedrock:InvokeModelWithBidirectionalStream",
+            ],
             resources=["*"],  # 比赛提供的两个模型（千问235B 等）+ Claude；按账号实际开通收敛
+        ),
+        iam.PolicyStatement(
+            sid="PollyVoiceFallback",
+            # 解说语音三级降级链②：Nova Sonic 不可用时的 Polly 兜底（Zhiyu）。
+            # SynthesizeSpeech 不支持资源级授权（必须 *）。
+            actions=["polly:SynthesizeSpeech"],
+            resources=["*"],
         ),
     ]
     if secret_arns:
