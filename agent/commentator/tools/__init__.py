@@ -6,6 +6,7 @@ from .replay_moment import replay_moment
 from .similar_plays import similar_plays
 from .repo_cognition import repo_cognition
 from .official_digest import official_digest
+from .frame_vision import frame_vision
 from .broadcast_graphics import (
     inspect_render_report,
     list_visualizable_claims,
@@ -28,6 +29,7 @@ TOOLS = [
     similar_plays,
     repo_cognition,
     official_digest,
+    frame_vision,
     # Tactical-board tools are read-only and require run_id + revision.  Keeping
     # them in the same registry makes the local Strands fallback and AgentCore
     # deployment expose the same tool surface.

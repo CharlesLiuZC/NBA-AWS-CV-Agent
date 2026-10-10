@@ -71,3 +71,49 @@
 - 磁盘虽释放(57G),但本会话 aoci MCP server(pid 52996, 02:53 起)仍陷死——70min 自旋 503 CPU 秒未完成 22s 级扫描,已 Stop-Process 处决(本会话 aoci 工具随之下线);杀后 CLI verify 仍 >4min 无果→TaskStop 止损
 - 推测:19k tracked + 13 万 exclude 路径的全树扫描在本机(Windows/Defender/多进程)存在病态慢路径,与 rc18 inventory 优化点相关;非本次代码问题
 - **索引漂移(本会话 8+2 文件)第三次顺延**:Baseline 已如实记录,无损;下一会话 aoci_maintain 即补(与 state_builder 修复一样,不阻塞任何下游)
+
+## Round 5（2026-10-10 比赛日，用户令：AOCI 出 BUG，从 GitHub 拉取修复）
+
+### 诊断链
+1. git pull 已最新；**官方发了 rc19(10-08)/rc20(10-09)**（我们 rc18 是 10-05）
+2. 楔死复现：rc18 verify 150s 跑不完，进程观测=CPU 满载自旋（非阻塞等待）→ 扫描病态膨胀
+3. git 本身飞快（ignored 全量枚举 0.47s/31,919 行）→ 排除 git
+4. 真凶两层：①rc18 扫描算法在大规模上病态 ②**index 角色爆炸 394→5,143**——比赛日 data/(4,455 文件官方数据知识库+队友包)、多平台采集_20261009/(Chrome profile 垃圾~110)、tools/rf_det_pk/venv_rfdetr(整个 venv)、tools/rag-frameworks(第三方框架) 被并行会话 commit 入库且无排除规则
+5. baseline 核查：data 类文件 0 入册（纯增量，非覆盖收窄）
+
+### 修复动作
+- **rc20 热替换**：SHA256SUMS 校验 OK → D:\tools\aoci\aoci.exe（rc18 备份为 aoci-rc18-backup.exe）；**verify 59.5s 完成**（rc18 永不完成）——用户报告的 BUG 本体治愈
+- 5 条排除规则尝试（data/videos_gameday/多平台采集/venv_rfdetr/rag-frameworks）→ **rc20 缺陷实锤**：scope activate 报 observed_evidence_review_required 而 scope acknowledge 报 not_pending——两个视角死锁；三种候选集（3835 enters/62 变更/0）全部同样失败 → **回滚全部 5 条规则**，policy_identity_aligned=True 恢复常态
+- observe 188 待办 ack 持续 replay_mismatch：定性为**比赛日 churn 竞速**（5 会话实时跑测试，observe 证据持续变化，事务 preimage 必被顶掉）——与 10-06 深夜同病症，安静窗口即可清
+
+### 终态
+- ✅ rc20 就位（5 个在跑的 rc18 MCP server 需会话重启才换新字节）
+- ✅ 政策对齐、verify/check/搜索全部可用（60s 级）
+- ⏸ 赛后待办：①安静窗 `verify && scope acknowledge` 清 188 ②TTY 路线激活 5 条排除规则（或向上游报 rc20 activate↔acknowledge 观察复核视角断裂缺陷）③~280 条真实代码漂移 authoring（basketjev/quality/viz_pack/claims/narration/publish/visual_spec/tools/aws/agent）④31 孤儿处置 ⑤建议 git rm --cached 垃圾（多平台采集 profile/venv_rfdetr/rag-frameworks——占索引噪音大头）
+
+## Round 6（2026-10-10 比赛日，用户令：对误入库垃圾目录 git rm --cached）
+
+### 重要修正
+清点发现 Round 5 诊断有误：多平台采集/venv_rfdetr/rag-frameworks **从未入库**（0-1 个 tracked 文件）——它们是磁盘垃圾污染 AOCI observe，不是 git 负担。全量扫描找到真正误入库的：
+- tools/ext/ 三个 tgz 源码包（136.8MB：xany/AI_BasketBall_Analysis/Basketball-Scoring-Analysis）
+- conversations/conv-20261008-shared-overlay-reference/.deps/ 整个 vendored Python 环境（255 文件：PIL 全源码+cairosvg+cffi+2 个 Windows exe）
+
+### 执行
+- git rm --cached 258 件（磁盘不动）+ .gitignore 补 `*.tgz` 和 `conversations/**/.deps/` 防复发
+- **AOCI 零漂移**（tgz 在 ex-tools-ext 规则内、.deps 在 ex-conversations 规则内）
+- 提交 155e668a2；rebase 遇 .gitignore 冲突（并行会话同时加了 `_incoming/`）——**第一版解决脚本没命中（resolved:False 被忽视）导致冲突标记随提交推送**，fb9702a9e 补正清除（双方条目全保留）
+- autostash pop 在 REPORT_BOARD 冲突→手工联合合并（上游 CI 行+stash 内 T5/T6/资产索引/IAM 记录双保留）；一次 commit 误吞并行会话已暂存的 3 文件→软回退拆分只提交自己的 2 文件，并行文件还回暂存区
+- 终态：fb9702a9e 已推 main；工作树并行改动完整恢复（81 新+11 改+暂存区文件归各会话）
+
+### 教训（当场吃两记）
+- ①冲突解决后必须验证标记清零再 rebase --continue（resolved:False 不该被无视）
+- ②共享工作树 commit 前必查 `git status` 暂存区是否混有并行会话的 add（用 pathspec 限定提交）
+
+### 未动的候选（留给用户裁定）
+- conversations 内 10.1MB 字体/24.9MB staged.patch、tools/ext 两个 demo.gif、data/ 两个 zip（其中一个 8.1MB csv）、aws_kb 两个大 PDF（76+30MB，知识库源件）、两个 16MB demo mp4（产品网站资产，可能有意入库）、data/ 整目录 4,455 文件（官方数据知识库=有意入库的判断待用户确认）
+
+## Round 6 补（用户令：教训写入 md）
+
+- 新建 `docs/PITFALLS_GIT_SHARED_WORKTREE.md`：共享工作树 git 四坑手册（冲突标记清零铁律/pathspec 提交铁律/中文路径清点/autostash 处置 + git 卫生规约），全部当日实证
+- `agent/MAST.md` §6 排障知识库追加一行索引（增量维护惯例）
+- commit afdab87e0 pathspec 限定提交+推送成功（坑2铁律的第一次实践）

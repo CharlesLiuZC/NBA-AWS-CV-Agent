@@ -1447,3 +1447,59 @@ HEAD 已核对为 3829e7f67ba14446c950ea312201a43c52b45b10，git ls-remote origi
 **§43-44 审计Round50（10-09 07:5x，见证⑩）⚠️测试阻断第3次复发**：tests/quality/test_domain_bdd.py（在途 07:48）裸 import botocore+pytest_bdd → collection error 中断全套件（第3次同类；修复模式先例=9200caf14 importorskip）。**上轮 broadcast_graphics 6 红被遮蔽，待收集错误清除后重测**。push 闭环 aba53a4f7。
 **§43-45 审计Round51（10-09 09:5x，见证⑪）**：收集阻断持续（quality 线未接 importorskip，第3天）；broadcast_graphics 直跑 7红/43绿（测试50）。547a28986 audit(p0) 他线并行审计注册（本树零漂移/四负例 REJECT/sync-code 7 缺口）。v9 判定矩阵定论入账。
 **§43-46 审计Round52（10-09 11:5x，见证⑫）**：稳态——收集阻断第3天/图形 7f43g/t0+守卫绿；m7 训练 4绿1跑（court48 0.995 复现）；8点验收补完。门户配给仍未到（彩排唯一等待）。
+
+## 2026-10-10 广播图形工程发布收尾（Root，latest main 实际验收）
+
+- 用户续令“先从Github拉最新的，然后继续完成任务”：GPT6.1Sol/xhigh release_finish_61 snapshot后normal fetch成功，D:/Desktop/NBA AWS HEAD=origin/main=15ec4a3d9c7429d380f9e706b85826db2e98d53d，ahead/behind0/0，无需fast-forward。Git index未动；personality.py和SOUL.md的foreign dirty原字节哈希匹配pre-fetch snapshot；新增knowledge/stances/data/.cursor等保留。
+- 本工程已通过PR1合入main，66个既有工程文件匹配最新Git blobs，MP4/PNG/QA三个批准SHA均匹配。完整技术文档 docs/specs/2026-10-09-广播级战术可视化引擎完整技术实现.md SHA256 d76d79134ab773148fc67d30eaa36375b4259464e7bc967e6a9dcc64ec0f09fd，原生实现事实仍正确。最新独立Blender模块未接入native五工具，本轮无实拍3D/云native proof，不据新增任务书扩任务。
+- 最新main真实CI：https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent/actions/runs/37971781618，eventpush/head15ec/completed/success。Root独立GET顶层和job113959948374验证；实际594passed/49existingSKIP/2existingXPASS16.73s，AWS17/17、OFFLINE TESTS、FFmpeg/ffprobe、两个Dockerbuild、CDKsynth、template/workflow全部成功。旧审计中的graphics失败与collect阻断是历史在途状态，不能代替本次真实最新head结果；49专属fixture/environment skip不等于GOLD实拍/所有V0-V10已验证。
+- 本轮无需代码修复、新commit/push或测试重跑。完整MD/源码/三件proof已在GitHub；不混入foreign edits、raw视频、模型、SDK、token。未delete/clean/reset-hard/stash/pop/drop/force/deploy。此前22:12的stash ce859a59e6deacd92789d68b96659e7ebd147f07由另一执行方创建并保留，Root/Luna/Sol仅missing-only恢复各自审计日志；旧WIP不可整包覆盖新main。
+- 新收尾证据：conversations/conv-20261010-release-finish-61/latest_ci_evidence.json（SHA bb72919f5568ef2be46a64bc4f6f949f0f91b3f38040f2117a9d3f89a5fa4168）、final_acceptance.json；Luna conversations/conv-20261010-resume-batch-luna/batch_report.md、inventory.json。Retained C release worktree保持clean/0f3e历史审计点，latest CI依据GitHub精确15ec，不冒称在那里跑了latest本机test。
+- AOCI规则已读，全量overview约60秒无正文后有界终止，当前source-bound；本业务最终稳定后Root仅尝试一次maintenance，结果另见Root ownlog。操作性交接/本轮日志本地留存，不将整份共享记录纳入本工程提交。
+
+## 2026-10-10 · 广播图形发布与AOCI对齐续接（Root节点）
+
+- Git发布树 C:/Users/Charles/.codex/worktrees/broadcast-graphics-release-61/NBA AWS，分支codex/aoci-aligned-publish-1010，已正常ff到最新origin/main ae9e44bbc6449e746b83544555e15ec7e9159c14；tracked/staged干净。新增仅2个对话报告，业务/AOCI源码未变。本地D其他会话未提交改动保留，不能整文件混入提交。
+- 19/19广播图形Observed测试已完成真实源码复核和manifestSHA匹配，报告在 conversations/conv-20261010-graphics-index-resume-sol/observed_tests_source_notes.md；native源完成14/39。余43 Observed未完成审核。完整mechanical manifest先前已覆盖62present+4779removed，不重做、不把机械清单当语义复核。
+- AOCI正式ack/remove/apply以及索引stage/commit/push仍为0；用户要求“对齐后推送”的新commit尚未产生。既有完整实现MD、MP4/对照PNG/QA和业务PR#1已发布，原main15ec CI成功不等于未来索引commit CI证据。
+- 三个gpt-5.6-sol/max执行任务均因账号usage limit退出；DeepSeek Flash此前4请求均HTTP402余额不足。未Luna fallback。usage_limits当前工具不可读，不能承诺恢复时间。配额恢复后通过followup_task续原aoci_align_resume_sol/aoci_publish_resume_sol/graphics_index_resume_sol任务，不要重建与丢checkpoint。
+- Root本轮新C full Overview实际4/4、host confirmed、Challenge10/10，治理仍dirty_or_stale。本记录不保存WholeIndex语义；真实compaction须按AGENTS新event ordinaryfull刷新。
+- 下一步：合并19+43真实Observed审证据→primary currentGuide治理到aligned→Root精确diff验收→Gitwriter正常commit/push+PRattach→新exacthead及mainCI核验；保留D foreign和所有本地文件，禁删除/清理/stashdrop/forcepush。
+
+## 2026-10-10 · 队友unknowfish-azy四仓数据扫描与整合（ZCode窗口，用户直令）
+
+- **用户裁定**：本对话窗口不入库不推送（日志仅本地 conversations/conv-20261010-0935-队友四仓数据扫描整合/）；扫描四仓→flash子代理批量扫→纯数据整合入主仓 GitHub（CharlesLiuZC/NBA-AWS-CV-Agent）；**禁止模型权重与过大源码**；不进行训练。
+- **已push**：main **97ae50953**（rebase于另一窗口官网批0412b4d1e之上），`data/teammate_cv/` **72文件~13MB纯数据零权重**，逐文件清单+六条红线见 `data/teammate_cv/_INTEGRATION.md`。gitignore末尾精确白名单放行9张smoke复核jpg+2数据包zip+2 decode.log（全局*.zip/*.jpg/*.log误伤）。
+- **四仓定性**：dataChanges=数据总账仓（pose17三视图586帧/球GT2150条/手动上传包含gold50+split_audit court划分泄漏FAIL实锤/court_v8s基线 Box mAP50-95 0.894/60GB数据字典）；py-tools=审计工具仓（smoke-ocr/video真实CCTV fixture/521场景门控合同；**顶层代码是v012旧版,最新代码只在v032 zip**）；sentry=监督工具仓（38人HOU/DAL roster特征卡KD#7在HOU/杜兰特YOLO-seg训练交接三维验收框架/硬编码E盘必坏）；**NBA-ASSIST=纯代码训练服务壳（零数据零权重），只收2份接口文档**。
+- **关键情报**：①真数据在队友E盘60GB+149,770标注（含600张复核human_review.csv），GitHub只有字典+小证据，回溯按 local_file_manifest.csv 索引索取；②三数据合同不可混用（pose_subcoco/court_v3/ball_foot_player_v7）；③场景标签是Qwen弱标签非金标（replay仅22条）；④任何评测集split必须按game_id先分组再切（队友split_audit FAIL实锤）；⑤py-tools的pose17_normalized.json 21.8MB=主仓pred_pose17数据的规范化回声，未收。
+- 本轮未动：对话日志不入库；未跑任何训练；工具克隆仍在tools/ext/（gitignore覆盖）。
+
+## 2026-10-10 · 17–18时完整链路用户裁定（Root协调）
+
+用户要求今日下午17:00–18:00前跑通上传素材后的Agent解说与真实可视化链路；抽签方向火箭进攻，全部选HOUoffense。正式素材尚未到手，明确授权先用C:/Users/Charles/Desktop/10月8日五视频作训练测试，标REHEARSAL/TEST。
+
+BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画面动态、空间变化、战术KB、HOU/DAL球队与球员特点和可用JEV，讲清谁做了什么及影响。强调得分前组织/调度/转移/牵制创造的空间，用通俗话语与对应图层解释；反事实是带假设的情景，不把命中结果倒灌决策、不无证据归因。
+
+完整验收合同暂在干净发布工作树：C:/Users/Charles/.codex/worktrees/broadcast-graphics-release-61/NBA AWS/docs/specs/2026-10-10-火箭进攻多路证据解说交付合同.md。当前状态待实际验收，不宣称链路完成。旧make_demo批量事件fixture与末端overlay未证明多源Agent/新语音字幕合流，是主执行优先修复点。
+
+最新分工：aoci_publish_resume_sol负责主code/Git；graphics_index_resume_sol负责真实HOU素材/四层视觉QA（不改业务）；aoci_align_resume_sol改只读RAG/Agent/API独立验收，旧纯AOCI积压后置、formal写仍0。模型保持gpt-5.6-sol/max、DeepSeek402阻断不Luna回退。稳定后仍需currentGuide维护，不假aligned。保护D foreign字节和全部本地文件，Git只有单writer。
+- **二轮收口(10-10 11:4x,用户令"安全+干净+索引")**:安全审计发现 roster 38条 source 含队友微信 wxid 已上云→**f4e7c1397 脱敏重推**(fast-forward,CI 97ae50953=success/新CI在跑,仓库private);索引三层=STRUCTURE.md data/teammate_cv 专属行+DATA_MAP v4节+_INTEGRATION v1.1;AOCI maintain 二连超时欠账登记;注:git历史里97ae50953仍含原wxid blob(私有仓风险可控,若转公开需history rewrite,留用户裁决)。
+- **playnet.pt 登记补口(10-10,用户令)**:experiments/basketevent/README.md 落库登记(main 0f9c7c87f)——sha256/HF revision 85aaa3ce/P0六候选未入选结论/license红线;**同时实锤该线轻量产物(adapter/outputs/logs/conv-0213日志/specs两文档)随消失的sync副本丢失且从未入库**,Handoff conv-20261009-0213 三节为唯一存档;权重本体1.81G留存本地可按revision重下。
+- **解说能力评估(10-10 13:3x,用户问"agent解说能力如何")**:GitHub最新=0f9c7c87f盘点结论——解说链五层齐(生成直连快车道/数字守门v2/撤回联动/语音三级降级/直播间成片卖点化),实测hero 19/19+冻结集24/24+桶评测avg9.5(10-04);**三个风险**:①解说人格v2批(SOUL升级+knowledge三件+stances HOU/DAL+personality.py stance支持,~65K)仍在本地未推送,GitHub上是10-04版v1 ②v2升级后c1-c5未回归+LP-20261004-01提案A(narrate=false战术注脚,c3唯一扣分)未拍板固化 ③Nova Sonic语音桥仍NotImplementedError(设计完备含barge-in),比赛日前需接线或确认Polly端到端。详见conv-20261010-1324。
+- **解说三件事收官(10-10 14:0x,用户令①②③)**:①人格v2批+LP-A固化推GitHub(bef8aeec0,13文件)②评测三轮迭代至c1-c5全10.0三连绿——坑=本地env DEEPSEEK_MODEL=deepseek-flash思考型content空须显式deepseek-chat;c2编造分差/c4 track id当号码由SOUL规则1/2加固关闭;judge喂game_state修有源比分盲判③语音链E2E真跑(16fd829a5)=voice_e2e.py全链:真实run→style+stance解说→Polly合成→字幕→133s成片+30s高光段视觉验证;**⚠️比赛日必核:CDK零polly授权+Team41实测拒Polly(nba profile可用),runtime角色不核polly:SynthesizeSpeech则线上语音落字幕保底**;Nova Sonic裁定不接线。AOCI maintain三连超时欠账延续。
+- **Polly授权问题收官(10-10 15:3x,用户令"先解决这个")**:①根因修正=nba-sso是IC hub身份拒Polly属预期,nba profile=部署账号ParticipantRole(实测能Polly);真缺口=CDK双runtime角色零polly授权+AgentCore缺InvokeModelWithBidirectionalStream(Nova Sonic所需,未爆雷)。②修复=20ca6383d(worker+agentcore角色补polly,deploy.yml账号换代489230204058×4)已被部署线吸收推上origin/main;③线上验证=IAM ground truth双角色polly=True,worker镜像official2未回退;④踩坑记录=部署账号已于10-09换代766815611718→489230204058(workflow/env/记忆全过期),多线并发cdk deploy互相覆盖两次才收敛+cdk.out锁用--output独立目录绕开,Clash关闭后AWS直连恢复,凭证1h TTL链式刷新;⑤待用户=gh auth后 gh variable set AWS_ACCOUNT_ID --body 489230204058(+核AWS_DEPLOY_ROLE_ARN新账号OIDC角色是否存在)。
+
+**§42 AOCI 修复（2026-10-10 比赛日，conv-20261006-aoci-code-install）**：用户令修复 AOCI。①**根因两层**：rc18 扫描在大规模上病态自旋（150s+ 跑不完）+ 比赛日 data/（4,455 官方数据文件）等多目录被 commit 入库致 index 角色爆炸 394→5,143；②**修复=升级 rc20**（官方 10-09 发布，SHA256 校验，D:\tools\aoci\aoci.exe，rc18 备份 aoci-rc18-backup.exe）——**verify 59.5s 恢复完成，BUG 本体治愈**；在跑的 5 个 rc18 MCP server 需会话重启换新；③**rc20 新缺陷登记**：scope activate(observed_evidence_review_required) 与 scope acknowledge(not_pending) 视角死锁，三种候选集全败，5 条 data 排除规则已回滚（policy_identity_aligned=True 常态恢复）；④observe 188 待办=比赛日 churn 竞速（同 10-06 病症），安静窗 `verify→scope acknowledge` 即清；⑤**赛后待办**：安静窗清 observe→TTY 激活排除规则（或报上游）→~280 条真实代码漂移 authoring（basketjev/claims/narration/publish/visual_spec/viz_pack/quality/tools/aws/agent）→31 孤儿→建议 git rm --cached 多平台采集 profile/venv_rfdetr/rag-frameworks 垃圾。
+
+
+## §64 WebGL对位页交付 · 欧文防杜兰特出手定格 (2026-10-10 conv-20261010-blender-3d场景建模)
+- **用户三令**: ①先只做欧文vs杜兰特对位(杜兰特进攻/用户欧文防守/要起跳高度+出手角度画面) ②球场用NBA-WebGL-Complete包 ③最终=网页WebGL非Blender; 后续补令: 欧文模型/动作+篮筐三件套接入; GLM-5.3-flash做视觉识别+GLM-5.3做编程
+- **交付**: 仓库 `tools/webgl_matchup/`(镜像+README) <- 运行主体在 `C:/Users/Charles/Desktop/NBA-WebGL-Complete-20261010/tools/hero_scene/irving_vs_durant.html`(包根起 `python -m http.server 8890`); GLM-5.3-flash 双机位终验"可交付"
+- **核心资产**: `artifacts/irving_v1/`(rest+7动作GLB, Mixamo65骨1.88m归一, 欧文独行侠配色贴图) + `artifacts/hoop_v1/hoop_web.glb`(环高3.048m锚定 S=5.27)
+- **实测指标**(运行时扫帧, D派生示意): 出手1.96m/51.4°/起跳0.26m/离手速度1.5m/s(演示动作未达真实投篮动力学的诚实披露)/示意弧顶4.33m
+- **Blender线六坑存档**: ①v1地基blend人偶部件parent=null(无绑骨,pose无效) ②Blender5.x slotted action: action赋值后必须再绑action_slot否则T-pose ③glTF导出器带走bpy.data.actions全部累积动作(须逐次清库) ④retarget FBX只含骨架0网格(rigging FBX作载体绑动作再导出) ⑤MCP timer上下文FBX导入mode_set崩→GUI挂死(用户已重启); headless `blender -b --python`稳定 ⑥GLM flash视觉: thinking吃token, max_tokens须>=4096
+- **已知缺口**: 篮筐玩具比例(环径1.9m偏大待NBA比例资产)/欧文无真防守动作(cheer举手最近似)/角度弧标签避让已修
+- **Blender GUI状态**: 用户已重启=默认空场景; 本会话验证图序列在 C:/Users/Charles/Desktop/nba_freeze_renders/ 未清理
+- **narrate四项收官(10-10 15:5x,用户令①②③④)**:②出口守门(bus伪claim白名单+中文X号补拦+事件类型降级句)+③时长预算(serialize_by_budget两阶段,E2E裁2条叠音0)+④身份层(make_fixture接team_map,球队级标签;实测本run事件actors全REF/无效=瓶颈在上游L3演员归属)+①生产评测改道实测:本地ParticipantRole对Claude全拒(qwen235b可用),走线上/api/chat(AgentCore+Sonnet4.6)——**dev/prod漂移实锤:首跑7.7(Sonnet编57比分/两分/5号/Leverage键名),守门加持8.8,本地对照10.0**;评测口径修复(judge只对上屏narration计分)。commit dd329a167(推送遇GitHub间歇断, cherry-pick push-tmp分支重试中)。剩余风险:运行时镜像(official1)未含今日SOUL/gate改动,下次部署自然吸收;Sonnet漂移根治需runtime侧重prompt或换模型。
+
+- **§64追补(篮筐三轮修复)**: 用户反馈 歪→太高→滚轮着地; 根因链=①烘焙缺朝向对齐 ②"环"误探为篮板瞄准方框(59%实心区, 真环=75.7%空心带) ③rotation_euler.rotate()静默失效 → 终局 v9 顶点级矩阵直烘(mesh.transform, 含SVD校平+朝向+定标+环心枢轴, 断言横向对称/底座底线后/总高4.03m); 备用视觉通道验收三问题全解。**教训: 对象级欧拉角旋转在转换管线里不可信, 一律顶点级烘焙+导出后GLB accessor min/max断言**; "玩具比例篮筐"结论撤回(系误探)

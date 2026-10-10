@@ -181,3 +181,56 @@ ffmpeg 切块 → 逐块转写 → 时间戳平移回全局 → 按 `start` 排�
 - 虎扑 bbs 已上阿里云 WAF（curl/Playwright 均被拦）；
 - B站 1080p 需登录 cookie（现有已过期，`login_qr.py` 待用户扫码）；
 - D 盘 13.8GB：原始视频不复制，只做音频/帧/转写衍生物。
+
+---
+
+## 轮 3 · 收官（03:40-04:10）
+
+### (16) 腾讯回放批次跑完（19/19 支，ok=19 fail=0，用时 9068s）
+全部 19 支回放（中文各节+英文原声+全场合计约 7.2 小时音频）完成音频抽取 / 关键帧 / ASR / 训练对。
+最长一支（英文原声全场 2h20m）ASR 分 10 块、1997 段、用时 1494s。
+
+### (17) manifest 加固：去重 + 质量标签
+`build_multimodal.py` 改为按 `platform:video_id` **去重写回**（重复构建只保留最新一行），
+并给每条加：
+- `segs_per_min`（语音密度）、`usable_pairs`（有无图文对）、
+- `flags`：`no_speech`（无解说）/`low_speech`（<1 段/分钟）/`low_res`（≤480p）/`vertical`（竖屏）/`no_audio`。
+清理脚本 `tools/clean_manifest.py`（幂等）。
+最终 manifest **61 条**（bilibili 13 / douyin 28 / tencent_replay 19 / demo 1），
+标签分布：`no_speech` 6、`vertical` 18、`low_res` 11、`low_speech` 1；**有可用图文对 55/61**。
+
+### (18) 导出训练就绪数据集 `dataset/`
+`pipelines/export_dataset.py`：按**视频**切分（防同源泄漏）+ 去重 + 幻觉/低置信过滤。
+| 文件 | 行数 |
+|---|---:|
+| `train.jsonl` / `val.jsonl` / `test.jsonl` | **15398 / 463 / 505** |
+| `av_train.jsonl` / `av_val.jsonl` / `av_test.jsonl` | 15398 / 463 / 505 |
+过滤统计（可审计，写在 `split_stats.json`）：
+raw 20405 → 丢弃 过短/纯标点 1648、**ASR 幻觉重复句 1356**（同句出现在 ≥2 个视频且 ≤24 字）、
+重复文本 276、低置信 759 → **保留 16366**。
+语言分布按**段文本**判定（修正了"英文原声回放标题是中文→整条被判 zh"的 bug）：**zh 13489 / en 2877**。
+
+### (19) 最终规模
+| 指标 | 数值 |
+|---|---:|
+| 入库视频 | 61 条（55 条有可用图文对） |
+| 覆盖时长 | **19.88 小时** |
+| 关键帧 | **21,595** 张 |
+| 转写段 | **20,405** |
+| 训练对（去重过滤后） | **16,366** 对 |
+| 文本 | **224,695** 字 |
+| 采集落盘视频 | B站 12 / 抖音 29 / YouTube 1 支（1.71 GB）+ 腾讯回放 19 支只读引用 |
+
+### (20) 交付物
+- 代码：`pipelines/` 14 个 + `tools/` 11 个（含 `final_check.py` 一键自检、`export_dataset.py`、`clean_manifest.py`）
+- 文档：`docs/{README,TRAINING_USAGE,PLATFORM_STATUS,LEDGER,PROGRESS_SNAPSHOT}.md`、
+  `manifests/{DATASET_CARD.md,dataset_stats.json}`、`dataset/README.md`
+- 数据：`videos/`、`media/`、`pairs/`、`dataset/`、`manifests/`、`state/`
+
+### 未完成 / 待用户决策
+1. **B站 1080p**：需用户扫一次码（`tools/login_qr.py --platform bilibili`）→ 可批量重下高清；
+2. **快手/微博/小红书**：未跑通（登录态+签名+风控），已给出替代路线与证据；
+3. **虎扑自有视频**：bbs WAF 需人工过滑块一次；
+4. **YouTube 英文侧**：代理节点不稳（6/6 SSL EOF），仅 1 支成功 + 80 条候选元数据；
+5. **质量增强**：可用项目既有 `pre-annotate`（ZHIPU_API_KEY）对 20,405 段转写做繁简/人名/幻觉修复，
+   或换 `medium`/`large-v3` 重跑 ASR。**用户未表态是否执行**。

@@ -2517,3 +2517,37 @@
 - **合并工程细节**: 共享工作树并发场景——本地untracked中间版+__init__工具注册改动→git stash -u 收走(可恢复)→merge --no-ff零冲突(分支已自行merge main bfe2ab310)→合并后__init__自带注册4处/收集面600项零error(589→600,+11图形测试); push直连三连掐→HTTPS_PROXY=7897代理通道一推即过(10-08模板复验)
 - **main最终头CI**: run 37942972300 in_progress(后台轮询挂起)
 - **资产提醒**: 分支在docs/assets/broadcast_graphics/放了16.9MB成片mp4(与aws/web/assets字节同)——仓库双份34MB,GitHub限内可接受,待其去重(不阻塞)
+
+## 第378轮(2026-10-10 01:4x-02:3x,用户实时指令·部署块发车)
+- **🟢🟢 配给到位+部署链贯通**: TeamPortal AWS区出Step1/Step2链接——**新部署账号489230204058**(NBAHackathonParticipantRole,us-east-1唯一); 门户内置官方CLI双profile文档(与我们config逐字一致); 组织方预置CDKToolkit栈+bootstrap桶+队桶nba-hackathon-489230204058-team41+ECR资产仓
+- **SSO复活**: 用户浏览器授权(KFDK-QSCM)→链式身份assumed-role/NBAHackathonParticipantRole@489230204058验证通过; ECR get-login-password+docker login成功
+- **GitHub连接锁定**: 门户'Your repository is locked in: CharlesLiuZC/NBA-AWS-CV-Agent'——配给重建连记录恢复,评分器可见仓库闭环(无需点Connect)
+- **部署执行**: sync-code✓→ECR双仓预建✓→双镜像构建✓(commentator ARM64 87MB/worker x86_64 1.12GB,tag=ae9e44bbc)→commentator推✓→worker 4连卡(577MB apt合并层撞Docker代理2-3min长流超时,与家宽ssh大文件坑同族)→**拆层根治**(Dockerfile ffmpeg/fonts两步)→一次推过✓; 本地synth绿(jsii asset-awscli force-reinstall修好旧环境病)
+- **cdk deploy --all三栈进行中**(后台)
+- 坑档: Docker Desktop代理(http.docker.internal:3128)与系统代理无关,settings键名修改无效——单层≤350MB纪律是正解; 前一版sso login重试脚本的|head截断会SIGPIPE杀登录进程(修)
+
+## 第379轮(2026-10-10 上午,部署块完成·Portal v2 提交)
+- **🎉 三栈全部 CREATE_COMPLETE(总耗时1086s≈18分钟)**: NbawsBackend✓+NbawsFrontend✓+NbawsAgent✓(AgentCore Runtime+GatewayEndpoint+Memory 17类服务成型)
+- **新 CloudFront 域名: https://d1i6eidgjy6kgs.cloudfront.net/**; SiteBucket=nbawsfrontend-sitebucket397a1860-tiv7zizewukj
+- **作品页上线**: aws/web/ 22.8MB 上传 SiteBucket(mp4/poster/训练图主件一次过,readme.html+training.jpg 被 Clash 掐后补传OK)
+- **canary 全绿**: 主页 200+/readme 200
+- **🟢 Portal v2 提交成功(Last submitted 回执)**: 新 CloudFront 域名替换 Hermes 兜底(v1 已完成占位使命)
+- Agent 栈产物: RuntimeArn=nbaws_commentator-uN0Ix27ZGq/GatewayEndpoint=nbaws-tool-gateway-b0xqypft6.../MemoryId=nbaws_commentator_mem-3sR1laDc5x
+- 部署战役全程: 配给探测→SSO链式→ECR双仓→双镜像(拆层根治577MB卡流)→synth(jsii修复)→deploy三栈→SiteBucket→canary→Portal v2
+- 待办: 彩排(素材切片)/AgentCore 同run闭环验证/终版v3窗口
+
+## 第380轮(2026-10-10 11:1x-11:3x,彩排全链贯通)
+- **三段彩排感知全过**: 集锦_17(25s,5.8s墙钟,state234ms)/08(22s,250ms)/16(14s,慢镜头段墙钟偏慢无碍)——10-09中国赛新素材域内感知零适配直接跑
+- **集锦17全链贯通到成片**: events(make t=15.36s scoreboard验证)→worldstate(144帧)→attention_cone(341锥)→viz_pack facts(五不变量全过+SRT/VTT)→compose(jj17_composed.mp4 24.76s/619帧/54MB badge=REHEARSAL)
+- **接口坑档案(明天复刻不重踩)**: ①run_pipeline 产物只有tracks,events/worldstate/锥各是独立一步 ②facts要worldstate.jsonl ③compose --pack=pack目录(viz/),--out必须完整文件路径(传目录=WinError5)
+- 复刻流程=六步命令序列已实战,官方24/48s片段到手照跑
+
+## 第381轮(2026-10-10 12:0x-13:0x,用户指令·全链闭环+AgentCore验证)
+- **🟢 AgentCore 真实 invoke 闭环 PASS**: invoke 500→CloudWatch定位(us.前缀模型被boundary显式拒)→CDK env切global.anthropic.claude-sonnet-4-6→重部署145s→invoke PASS(11.7s含冷启动,回复=球场之声人格+sessionId); Gateway MCP端点活(Bearer鉴权=设计内)
+- **Backend 管线 smoke 五连修(全在云上闭环)**:
+  ①submit路由=/api/upload(非/submit) ②预签名PUT必须带Content-Type: video/mp4
+  ③ECS env三摘要null→pending占位(raw_event.py启动侧兜底)
+  ④EXPIRES_AT数字直穿RunTask报must be STRING→str化(ASL 的.$取值不转型,经典坑)
+  ⑤run_id被job_id覆盖(resolved_run_id以job_id为准)+no-bypass防线正确工作(拒绝全局事件冒充)+CV事件t=[start,end]区间vs worker期望标量→events_from_doc归一层修复(转平+label兜底type)
+- **smoke-final3 已到 render 层**(events 4条加载成功),fix1镜像(events归一修复)构建推送中→deploy NBAWS_IMAGE_TAG=fix1→smoke-final4 预期 SUCCEEDED
+- 坑档新增: ECS RunTask env值必须非空字符串(None/空串/数字全拒); 预签名URL对附加头敏感(checksum头未入签名=403)
