@@ -14,6 +14,28 @@ import argparse
 import json
 from pathlib import Path
 
+# ── 身份层（球队级）：team_map.json(HSV 三聚类) → 显示名 ──
+# 规则: HOU/DAL→「火箭球员/独行侠球员」; REF/未知→不贴标签(保持泛称)。
+# 球衣号/人名解析(FTv4 号码头+roster)未建前只到球队级; 绝不把 track id 当号码。
+# REF 不贴"球员"标签同时防住事件层 actors 噪声(防"裁判进球"类荒谬解说)。
+_TEAM_LABEL = {"HOU": "火箭球员", "DAL": "独行侠球员"}
+
+
+def _load_teams(run: Path) -> dict:
+    p = run / "team_map.json"
+    if not p.exists():
+        return {}
+    tm = json.loads(p.read_text(encoding="utf-8"))
+    return {str(k): (v or {}).get("team") for k, v in (tm.get("tracks") or {}).items()
+            if isinstance(v, dict)}
+
+
+def _enrich_display(events: list, teams: dict) -> list:
+    for e in events:
+        disp = [_TEAM_LABEL.get(teams.get(str(a))) for a in (e.get("actors") or [])]
+        e["actors_display"] = disp if any(disp) else None
+    return events
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -57,6 +79,12 @@ def main():
             "conf": e.get("conf"),
             "narrate": pick_narrate(e),
         })
+
+    teams = _load_teams(run)
+    if teams:
+        _enrich_display(events, teams)
+        n_lab = sum(1 for e in events if e.get("actors_display"))
+        print(f"  identity: team_map {len(teams)} tracks → {n_lab} 事件带球队级显示名")
 
     tracks = []
     with open(run / "tracks.jsonl", encoding="utf-8") as f:

@@ -45,10 +45,10 @@ def build_ass(lines, t0: float) -> str:
 
     evs = []
     for i, l in enumerate(lines):
-        start = max(l["t"] - t0, 0.0)
+        start = max(l.get("start_t", l["t"]) - t0, 0.0)  # 调度起点(排队后), 原t保留回链
         end = start + l["dur_s"] + 0.4
         if i + 1 < len(lines):
-            end = min(end, lines[i + 1]["t"] - t0)
+            end = min(end, max(lines[i + 1].get("start_t", lines[i + 1]["t"]) - t0, start + 1.0))
         end = max(end, start + 1.0)
         evs.append(f"Dialogue: 0,{ts(start)},{ts(end)},Def,{l['text']}")
     return header + "\n".join(evs) + "\n"
@@ -67,7 +67,7 @@ def render_clip(run_dir: Path, lines, t0: float, span: float):
            f"channel_layouts=stereo[bg]")]
     mix_labels = "[bg]"
     for i, l in enumerate(lines):
-        ms = int(max(l["t"] - t0, 0.0) * 1000)
+        ms = int(max(l.get("start_t", l["t"]) - t0, 0.0) * 1000)  # 排队后的调度起点
         fc.append(f"[{i+1}:a]aformat=sample_fmts=fltp:sample_rates=44100:"
                   f"channel_layouts=stereo,adelay={ms}:all=1,volume=1.7[a{i}]")
         mix_labels += f"[a{i}]"
@@ -88,6 +88,7 @@ def main():
     args = ap.parse_args()
 
     from commentator.agent import commentate
+    from commentator.hero.duration import serialize_by_budget
     from commentator.voice.caption import CaptionSink
     from commentator.voice.tts_fallback import PollyFallback
 
@@ -101,28 +102,38 @@ def main():
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "narration.json").write_text(
         json.dumps({"style": args.style, "stance": args.stance, "bus": args.bus,
+                    "gate_blocked": out.get("gate_blocked", 0),
                     "narration": narration}, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # 密集段预算①: 字率估时 → 窗口裁句(合成前); ②: 合成实测 → 排队调度(消灭叠音)
+    sched = serialize_by_budget(narration)
+    n_trimmed = sum(1 for s in sched if s.get("trimmed"))
     pf = PollyFallback(args.style)
     sink = CaptionSink()
     lines = []
-    for i, n in enumerate(narration):
+    for i, n in enumerate(sched):
         mp3 = run_dir / f"tts_{i:02d}.mp3"
         mp3.write_bytes(pf.synth(n["text"]))
         d = ffprobe_dur(mp3)
-        lines.append({"t": n["t"], "dur_s": round(d, 2), "text": n["text"], "mp3": mp3.name})
+        lines.append({"t": n["t"], "text": n["text"], "trimmed": bool(n.get("trimmed")),
+                      "dur_s": round(d, 2), "mp3": mp3.name})
         sink.push(n["t"], n["text"])
-        print(f"[tts {i:02d}] t={n['t']:.1f}s dur={d:.2f}s {n['text'][:26]}")
+        print(f"[tts {i:02d}] t={n['t']:.1f}s dur={d:.2f}s{' [裁]' if n.get('trimmed') else ''} {n['text'][:24]}")
+    final = serialize_by_budget(lines, durs=[l["dur_s"] for l in lines], trim=False)
+    overlap = sum(1 for i in range(len(final) - 1)
+                  if final[i]["start_t"] + final[i]["dur_s"] > final[i + 1]["start_t"] + 1e-6)
+    print(f"[budget] 裁句 {n_trimmed} 条; 实测排队后叠音对数={overlap}(应为0)")
     sink.dump(run_dir / "captions.json")
     (run_dir / "durations.json").write_text(
-        json.dumps(lines, ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(final, ensure_ascii=False, indent=1), encoding="utf-8")
+    lines = final
 
     if not args.no_clip:
         if not VIDEO.exists():
             print(f"[clip] 源视频不存在，跳过: {VIDEO}")
             return
-        t0 = min(l["t"] for l in lines) - 3.0
-        span = max(l["t"] + l["dur_s"] for l in lines) - t0 + 2.0
+        t0 = min(l.get("start_t", l["t"]) for l in lines) - 3.0
+        span = max(l.get("start_t", l["t"]) + l["dur_s"] for l in lines) - t0 + 2.0
         render_clip(run_dir, lines, t0, span)
         clip = run_dir / "clip.mp4"
         print(f"[clip] {clip.name} dur={ffprobe_dur(clip):.1f}s size={clip.stat().st_size/1e6:.1f}MB")

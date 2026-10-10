@@ -57,6 +57,13 @@ def _evidence_numbers(claim: dict) -> set:
                 add(y)
         else:
             add(x)
+    # 可选扩展白名单(batch 总线用: 官方 metric 值等), 只进白名单不参与方向校验
+    for x in (ev.get("extra") or []):
+        if isinstance(x, (list, tuple)):
+            for y in x:
+                add(y)
+        else:
+            add(x)
     return nums
 
 

@@ -66,3 +66,57 @@ def pick_by_budget(verdict: str, budget_s: float, prefer: str = "longest") -> in
         return min(rows, key=lambda r: r["dur_s"])["idx"] if rows else 0
     key = (lambda r: r["dur_s"]) if prefer == "shortest" else (lambda r: -r["dur_s"])
     return max(fits, key=key)["idx"]
+
+
+CPS_ZHIYU = 5.8  # 字/s: Polly Zhiyu standard @115% E2E 实测(43字/7.5s); edge-tts 中位 4.5 见上
+
+
+def _fit_text(text: str, budget_chars: int) -> str:
+    """超预算时按分句边界截断（保标点收尾；≥12 字保底防语义粉碎）。"""
+    if len(text) <= budget_chars:
+        return text
+    cut = max(text.rfind(p, 0, budget_chars) for p in ("。", "！", "？", "；", "，"))
+    if cut < 8:
+        cut = budget_chars - 1
+    out = text[: cut + 1].rstrip("，；")
+    return out if out.endswith(("。", "！", "？")) else out + "。"
+
+
+def _est_chars(text: str) -> int:
+    han = len(re.findall(r"[\u4e00-\u9fff]", text))
+    return han or len(text) or 1
+
+
+def serialize_by_budget(lines, durs=None, cps: float = CPS_ZHIYU, min_gap: float = 0.4,
+                        tail_window: float = 12.0, trim: bool = True):
+    """批量解说密集段时长预算（presentation 秒；复用 Hero 预算思路）。
+
+    窗口=到下一条 t 的间隔(末条=tail_window)。两规则：
+      1. 裁句(trim=True 且时长按字率估): est > 窗口 → 截断到 窗口×cps 字;
+         已给实测 durs 时(trim=False)不裁(音频已合成, 裁字需重合成)。
+      2. 排队: start = max(t, 上一条结束+min_gap) —— 消灭叠音, 顺序不乱。
+    极端密集段(窗口连 12 字都放不下)排队仍会漂移, 根治需事件层并句(生成期), 见 SOUL。
+    返回新 list: 带 start_t/est_dur_s/trimmed, 原 t 保留供证据回链。"""
+    out, prev_end = [], None
+    for i, ln in enumerate(lines):
+        t = float(ln["t"])
+        text = str(ln.get("text", ""))
+        window = (float(lines[i + 1]["t"]) - t) if i + 1 < len(lines) else tail_window
+        window = max(window, 0.8)
+        measured = bool(durs) and durs[i] and durs[i] > 0
+        est = float(durs[i]) if measured else _est_chars(text) / cps
+        trimmed = False
+        if trim and not measured and est > window:
+            text2 = _fit_text(text, max(int(window * cps), 12))
+            if len(text2) < len(text):
+                text, est, trimmed = text2, _est_chars(text2) / cps, True
+        start = t if prev_end is None else max(t, prev_end + min_gap)
+        n2 = dict(ln)
+        n2["text"] = text
+        n2["start_t"] = round(start, 3)
+        n2["est_dur_s"] = round(est, 2)
+        if trimmed:
+            n2["trimmed"] = True
+        out.append(n2)
+        prev_end = start + est
+    return out

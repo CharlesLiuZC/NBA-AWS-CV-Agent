@@ -55,6 +55,38 @@ def main():
     vc = personality.voice_config("passionate.zh")
     assert "polly" in vc, "风格应有声音参数"
 
+    # ── commentate 出口守门（gate_bus_narration）──
+    from commentator.agent import gate_bus_narration
+    ok_narr = [{"t": 41.0, "text": "火箭把比分拉开到54比51，格林这球提气！"},
+               {"t": 41.6, "text": "申京这一挡卡得实，防守人绕不过来。"}]
+    out, blocked = gate_bus_narration(ok_narr, bus)
+    assert blocked == 0, f"有源比分不应拦截: {[o.get('_gate_reason') for o in out]}"
+    no_jersey = [{"t": 41.6, "text": "火箭7号这一挡卡得实。"}]
+    out, blocked = gate_bus_narration(no_jersey, bus)
+    assert blocked == 1, "bus 无球衣号字段时『7号』必须拦截（X号须有源）"
+    bus_with_jersey = json.loads(json.dumps(bus))
+    bus_with_jersey["events"][0]["actors"] = ["火箭7"]
+    out, blocked = gate_bus_narration(no_jersey, bus_with_jersey)
+    assert blocked == 0, "actors 带球衣号字段时『7号』应放行"
+    bad_narr = [{"t": 42.0, "text": "分差来到99比88，彻底打花了！"},
+                {"t": 42.5, "text": "独行侠51比54还落后3分。"}]
+    out, blocked = gate_bus_narration(bad_narr, bus)
+    assert blocked >= 1, "无源比分必须拦截"
+    assert any("_gate_reason" in o for o in out), "被拦句子应带原因痕迹"
+    assert all(o["text"] for o in out), "降级句不得为空"
+    rev_narr = [{"t": 43.0, "text": "火箭51比54还落后，得抓紧。"}]
+    out, blocked = gate_bus_narration(rev_narr, bus)
+    assert blocked == 1, "比分归属颠倒（火箭实为54）必须拦截"
+    cn_jersey = [{"t": 3351.4, "text": "五号球员这一球也进！"}]
+    out, blocked = gate_bus_narration(cn_jersey, bus)
+    assert blocked == 1, "中文数字『五号』必须拦截（_NUM_PAT 盲区补拦）"
+    real_bus = json.loads(Path(settings.ANNOT_BUS.replace("plays_b1_sample", "plays_0362da728ad6_real")).read_text(encoding="utf-8")) if Path(settings.ANNOT_BUS.replace("plays_b1_sample", "plays_0362da728ad6_real")).exists() else None
+    if real_bus:
+        conf_line = [{"t": 3352.637, "text": "这一投判定置信度 0.45，进没进再看。"}]
+        out, blocked = gate_bus_narration(conf_line, real_bus)
+        assert blocked == 1, "真实 run bus 无源 conf 数字必须拦截"
+        assert out[0]["text"] == "出手了——看这球的弧线。", "拦截后应降级为事件类型句(shot)而非占位句"
+
     print("OFFLINE TESTS: all pass")
 
 
