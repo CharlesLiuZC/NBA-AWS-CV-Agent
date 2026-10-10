@@ -1,0 +1,65 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { openPage } = require('../qa/browser-client.cjs');
+
+(async () => {
+  const p = await openPage();
+  const url = process.env.COURTSIDE_TEST_URL || 'http://127.0.0.1:4176/replica/index.html';
+  const artifacts = path.join(__dirname, 'artifacts');
+  const results = { url };
+  try {
+    await p.viewport(1440, 900);
+    await p.command('Page.navigate', { url });
+    await p.waitFor('Boolean(window.courtsideStage)');
+    await p.evaluate(`window.testVideo=document.getElementById('matchVideo');testVideo.muted=true;testVideo.load();`);
+    await p.waitFor('testVideo.readyState>=2');
+    await p.evaluate('testVideo.pause();testVideo.currentTime=4.7;');
+    await p.waitFor('!testVideo.seeking && Math.abs(testVideo.currentTime-4.7)<0.1');
+    const originalWidth = await p.evaluate('testVideo.getBoundingClientRect().width');
+    await p.evaluate(`document.getElementById('expandVideoButton').click()`);
+    await p.waitFor(`document.getElementById('videoDialog').open`);
+    results.expanded = await p.evaluate(`({sameVideo:testVideo===document.getElementById('matchVideo'),sameSlot:courtsideStage.slots.video===testVideo.closest('[data-slot]'),videoCount:document.querySelectorAll('video').length,width:testVideo.getBoundingClientRect().width,time:testVideo.currentTime,paused:testVideo.paused})`);
+    assert.equal(results.expanded.sameVideo, true);
+    assert.equal(results.expanded.sameSlot, true);
+    assert.equal(results.expanded.videoCount, 1);
+    assert.ok(results.expanded.width > originalWidth * 2);
+    assert.ok(Math.abs(results.expanded.time - 4.7) < 0.1);
+    assert.equal(results.expanded.paused, true);
+    await p.screenshot(path.join(artifacts, 'video-expanded-1440.png'));
+    await p.evaluate(`document.getElementById('timeline').value=6;document.getElementById('timeline').dispatchEvent(new Event('input'));`);
+    await p.waitFor('!testVideo.seeking && Math.abs(testVideo.currentTime-6)<0.1');
+    await p.evaluate(`document.getElementById('transportButton').click()`);
+    await p.waitFor('!testVideo.paused && testVideo.currentTime>6.1');
+    await p.evaluate(`document.getElementById('transportButton').click()`);
+    const beforeClose = await p.evaluate('testVideo.currentTime');
+    await p.evaluate(`document.getElementById('closeVideoDialog').click()`);
+    await p.waitFor(`!document.getElementById('videoDialog').open && !!testVideo.closest('.video-screen')`);
+    assert.ok(Math.abs(await p.evaluate('testVideo.currentTime') - beforeClose) < 0.1);
+    assert.equal(await p.evaluate(`document.activeElement.id`), 'expandVideoButton');
+    results.seekPlayPauseAndReturn = true;
+    await p.evaluate(`testVideo.play()`);
+    await p.waitFor('!testVideo.paused');
+    await p.evaluate('courtsideStage.openVideo()');
+    await p.waitFor('!testVideo.paused');
+    await p.evaluate('courtsideStage.closeVideo()');
+    await p.waitFor(`!document.getElementById('videoDialog').open && !testVideo.paused`);
+    await p.evaluate('testVideo.pause();courtsideStage.openVideo()');
+    await p.command('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await p.command('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await p.waitFor(`!document.getElementById('videoDialog').open && !!testVideo.closest('.video-screen')`);
+    results.playbackContinuityAndEscape = true;
+    await p.viewport(390, 844);
+    await p.evaluate('courtsideStage.openVideo()');
+    results.mobile = await p.evaluate(`(()=>{const b=document.getElementById('videoDialog').getBoundingClientRect();return {width:b.width,height:b.height,fits:b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight};})()`);
+    assert.equal(results.mobile.fits, true);
+    await p.screenshot(path.join(artifacts, 'video-expanded-390.png'));
+    await p.evaluate('courtsideStage.closeVideo()');
+    assert.deepEqual(p.exceptions, []);
+    results.runtimeErrors = 0;
+    await fs.writeFile(path.join(artifacts, 'video-verification.json'), JSON.stringify(results, null, 2) + '\n');
+    console.log(JSON.stringify(results, null, 2));
+  } finally {
+    await p.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
