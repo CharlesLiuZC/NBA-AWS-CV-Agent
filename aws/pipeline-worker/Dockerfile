@@ -4,8 +4,13 @@
 FROM python:3.11-slim-bookworm
 
 RUN apt-get -o Acquire::Retries=3 update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+# 分层纪律:单层≤~350MB — Docker Desktop 代理对>2-3min 的长上传流掐断,577MB 合并层必死(2026-10-10 实测)
+RUN apt-get -o Acquire::Retries=3 update \
     && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
-    ffmpeg fonts-noto-cjk fontconfig
+    fonts-noto-cjk fontconfig \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY requirements.txt .
