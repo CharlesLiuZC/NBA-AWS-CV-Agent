@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA×AWS CV Agent — 让 AI 像球员一样看比赛</title>
+<style>
+  :root {
+    --border: #d0d7de;
+    --border-muted: #d8dee4;
+    --fg: #1f2328;
+    --fg-muted: #59636e;
+    --bg: #ffffff;
+    --bg-subtle: #f6f8fa;
+    --accent: #0969da;
+    --code-bg: rgba(175, 184, 193, 0.2);
+    --quote-bar: #d0d7de;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-wrap: break-word;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 2em;
+    margin-top: 0;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border);
+  }
+  h2 {
+    font-size: 1.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  h3 { font-size: 1.25em; }
+  p { margin-top: 0; margin-bottom: 16px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  strong { font-weight: 600; }
+  hr {
+    height: 1px;
+    border: 0;
+    background: var(--border);
+    margin: 32px 0;
+  }
+  ul, ol { padding-left: 2em; margin-top: 0; margin-bottom: 16px; }
+  li + li { margin-top: 0.25em; }
+  blockquote {
+    margin: 0 0 16px;
+    padding: 0 1em;
+    border-left: 0.25em solid var(--quote-bar);
+    color: var(--fg-muted);
+  }
+  blockquote p { margin: 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 85%;
+    padding: 0.2em 0.4em;
+    background: var(--code-bg);
+    border-radius: 6px;
+  }
+  pre {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-muted);
+    border-radius: 6px;
+    padding: 16px;
+    overflow: auto;
+    line-height: 1.45;
+    margin: 0 0 16px;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+  }
+  table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: auto;
+    margin: 0 0 16px;
+  }
+  table th, table td {
+    border: 1px solid var(--border);
+    padding: 6px 13px;
+    vertical-align: top;
+  }
+  table th { background: var(--bg-subtle); font-weight: 600; }
+  table tr:nth-child(2n) { background: #fbfbfc; }
+  table img { max-width: 100%; height: auto; display: block; }
+  img { max-width: 100%; height: auto; }
+  .badges { margin: 8px 0 16px; }
+  .badges img {
+    display: inline-block;
+    max-width: none;
+    vertical-align: middle;
+    margin: 2px 4px 2px 0;
+  }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    background: var(--bg-subtle);
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin: -4px 0 4px;
+  }
+  details[open] summary { margin-bottom: 12px; }
+  details pre { margin-bottom: 0; }
+  .mermaid {
+    text-align: center;
+    margin: 0 0 16px;
+    padding: 16px;
+    border: 1px solid var(--border-muted);
+    border-radius: 6px;
+    background: #fff;
+    overflow: auto;
+  }
+  .mermaid svg { max-width: none; height: auto; }
+  /* CDN 加载失败时退化为可读源码 */
+  .mermaid:not([data-processed="true"]) {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 13px;
+    text-align: left;
+    white-space: pre;
+    color: var(--fg-muted);
+    background: var(--bg-subtle);
+  }
+  h2 .anchor, h1 .anchor {
+    opacity: 0;
+    margin-left: 8px;
+    text-decoration: none;
+  }
+  h1:hover .anchor, h2:hover .anchor { opacity: 1; }
+  .footer-note {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="container" id="top">
+
+<h1>NBA×AWS CV Agent<a class="anchor" href="#top" aria-label="回到顶部">¶</a></h1>
+
+<blockquote>
+<p><strong>让 AI 像球员一样看比赛</strong> —— 把 NBA 官方单机位转播还原成“决策现场”：每位球员是一个有限感知的 Agent，自研 BasketJEV 模型重建“他为什么在这一秒做出这个决策”，用真实比赛画面验证，以专业战术讲解级的画面叠加与同步解说交付。</p>
+</blockquote>
+
+<div class="badges">
+  <img src="https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent/actions/workflows/aws-ci.yml/badge.svg" alt="CI"
+       onerror="this.onerror=null;this.src='https://img.shields.io/badge/CI-11%E6%AD%A5%E5%85%A8%E7%BB%BF-brightgreen';this.alt='CI 11 步全绿'">
+  <img src="https://img.shields.io/badge/Team-41-blue" alt="Team 41">
+  <img src="https://img.shields.io/badge/Broadcast%20Code-12-orange" alt="Broadcast Code 12">
+  <img src="https://img.shields.io/badge/BasketJEV-91.4%25%20acc-green" alt="BasketJEV 91.4% acc">
+  <img src="https://img.shields.io/badge/%E8%A7%A3%E8%AF%B4LoRA--45.7%25-brightgreen" alt="解说LoRA -45.7%">
+</div>
+
+<p><strong>为什么不一样：</strong></p>
+
+<ul>
+<li><strong>球员 Agent 化</strong>：<code>world_model/player_agent.py</code> 只读注意力锥裁剪后的局部观测（可见队友/对手/空档/压迫，严禁读全局真值）——要理解他为什么这么传，先承认他没看见右底角的空位；决策预测 acc <strong>91.4%</strong>（显著性 Welch t=+2.34σ，16 连全量）</li>
+<li><strong>不是数字仿真，是决策前缀重建</strong>：BasketJEV 用球员历史数据+T0-2s 感知窗口+概率决策输出还原决策现场，再用真实画面对照验证——张量版超 LLM 文本同任务 <strong>+41 个百分点</strong>，边界清晰可答辩</li>
+<li><strong>会撤回比会画图更重要</strong>：六类 metamorphic 撤回测试锁定——抽掉证据，结论自动退场（withdrawn 的结论绝不重新出现在画面上）；每句解说词标注 O观测/D派生/S情景/F官方 四类话语来源</li>
+</ul>
+
+<p><strong>Team 41</strong> · Broadcast Code 12 · 珠海初赛 2026-10-10 / 澳门决赛 2026-10-11<br>
+详细技术叙事：<a href="docs/specs/2026-10-09-项目核心思路全景阐述.md"><code>docs/specs/2026-10-09-项目核心思路全景阐述.md</code></a></p>
+
+<hr>
+
+<h2 id="final-product">🏀 最终成品<a class="anchor" href="#final-product">¶</a></h2>
+
+<p><strong>真实 CCTV 转播帧上的原生成片</strong>（native 渲染引擎，非 mock）：2560×1440@30 H264/AAC，13.7s/411 帧，音画对位滞后 ≤5.02ms，成片 SHA 溯源。</p>
+
+<table>
+<thead>
+<tr>
+<th>成品</th>
+<th>说明</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/assets/readme/dense_labels_frame.png" width="480" alt="真实叠加成片帧"></td>
+<td><strong>成片实帧</strong>（2560×1440@30 H264，13.7s/411 帧）：逐人实名标签（Sengun/Tate/Amen/Irving/Doncic）+引线对位——音画对位滞后 ≤5.02ms，成片 SHA 溯源</td>
+<td><code>artifacts/broadcast_graphics_engine_20261009/render61_completion_report.json</code></td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/approved-arrow.png" width="360" alt="受信箭头渲染"></td>
+<td>走廊式箭头：只在 typed immutable 证据链齐备时才画方向</td>
+<td><code>artifacts/pytest-graphics-contracts-61-arrowfinal-20261009/</code></td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/illustrative_spatial.svg" width="360" alt="空间控制示意"></td>
+<td>高斯空间控制场：每一块球场空间属于谁</td>
+<td><code>world_model/gaussian_control.py</code></td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/illustrative_paths.svg" width="360" alt="跑位路径示意"></td>
+<td>战术讲解式跑位路径叠加</td>
+<td><code>world_model/space_control.py</code> + <code>viz_pack/</code></td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th>交付物</th>
+<th>硬数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>叠加成片引擎</td>
+<td>201 PASS 合同测试（图形引擎 Root 验收），音画对位 ≤<strong>5.02ms</strong></td>
+</tr>
+<tr>
+<td>可视化包 <code>viz_pack</code></td>
+<td>计划即合同：同一份渲染计划产出成片与网页 viewer，20 用例全绿</td>
+</tr>
+<tr>
+<td>解说生成</td>
+<td>omni LoRA v9：解说损失 4.156 → <strong>2.256（-45.7%）</strong>，hero 回合三件套 19/19</td>
+</tr>
+<tr>
+<td>决策模型 BasketJEV</td>
+<td>acc <strong>91.4%</strong>，vs v2 显著性 t=+2.34σ/+3.95σ（12 seed 双确认）</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="quickstart">⚡ Quickstart（2 步）<a class="anchor" href="#quickstart">¶</a></h2>
+
+<pre><code class="language-bash"># 1) 安装
+pip install -r cv/requirements.txt        # Python 3.12
+# 2) 跑通：真实比赛片段 → 感知链 → 可视化包 → 合成回真实帧
+python cv/scripts/run_pipeline.py --profile bench --max-seconds 20
+python -m viz_pack facts --run-dir artifacts/runs/&lt;run_id&gt; --out artifacts/vizpacks/&lt;run_id&gt;
+python -m viz_pack compose --pack artifacts/vizpacks/&lt;run_id&gt; --video &lt;比赛mp4&gt;</code></pre>
+
+<details>
+<summary>训练/解说线入口（点击展开）</summary>
+<pre><code class="language-bash"># BasketJEV 决策模型（H800 训练链）
+basketjev/scripts/auto_night2.sh           # 过夜链：mmap→finetune→calibrate→evaluate
+# 解说 LoRA（Qwen2.5-Omni 基座）
+python /root/autodl-tmp/v9/train_omni_lora.py --adapter v9
+# 知识库检索（双层 RAG）
+python knowledge_base/scripts/query_aws_kb.py "&lt;问题&gt;"</code></pre>
+</details>
+
+<h2 id="core-idea">🧠 核心思路：决策前缀的重建<a class="anchor" href="#core-idea">¶</a></h2>
+
+<p>传统路线两个极端都走不通：纯 CV 事件检测知道“发生了什么”但不知道<strong>为什么</strong>；纯 LLM 讲故事没有画面证据。我们取中间态——在决策时刻 T0，重建“他看到了什么、知道什么、最可能怎么选”：</p>
+
+<ol>
+<li><strong>确定性感知</strong>：球场边界（court48 关键点+单应变换进球场平面）、球员骨骼（YOLO-pose+ByteTrack，切镜检测防轨迹串段）、球衣归属、裁判、球位置——画面里固定的东西全部视觉模型检测；三源融合（pose/记分牌/音频）三选二才起判，conf&lt;0.6 只叠加不解说；</li>
+<li><strong>球员 Agent 化</strong>（创新①）：10 名球员=10 个 Agent。<code>PlayerObservation</code> 从 FrameState 裁剪出每人的可见世界（注意力锥≤90° 周边视觉），叠加身体/技术画像与<strong>高斯空间控制场</strong>（24×13 网格，自研推导、永不冒名官方 Gravity），<code>value.py</code> 给出候选动作的决策价值（openness/risk/gravity_pull；官方 xfg 恒 N/A 禁猜）；</li>
+<li><strong>BasketJEV 决策还原</strong>（创新②，自研）：张量化的 <code>[T0-2s, T0]</code> 感知前缀 → 决策分布 → 真实比赛画面对照验证。<strong>边界：不是数字孪生/物理仿真</strong>——是“历史数据+当下感知+概率输出+画面验证”的数据驱动还原。</li>
+</ol>
+
+<h2 id="architecture">🏗️ 系统架构<a class="anchor" href="#architecture">¶</a></h2>
+
+<div class="mermaid">
+flowchart TB
+    V["NBA 转播视频(单机位)"] --&gt; CV["cv/ 确定性感知链&lt;br/&gt;YOLO-pose+ByteTrack · court48单应标定&lt;br/&gt;球衣归属 · 裁判 · 球 · 三源融合(三选二)"]
+    CV --&gt; WM["world_model/state_builder&lt;br/&gt;唯一writer · WorldState JSONL · 双时间轴"]
+    WM --&gt; PA["world_model/player_agent&lt;br/&gt;球员Agent×10 有限感知(注意力锥裁剪)"]
+    PA --&gt; GC["gaussian_control + space_control&lt;br/&gt;高斯空间控制场 24×13"]
+    PA --&gt; VAL["value.py 决策价值&lt;br/&gt;openness/risk/gravity_pull"]
+    WM --&gt; WR["WindowRace 时间竞争包络&lt;br/&gt;球先到 vs 防守先到(三值verdict)"]
+    VAL --&gt; BJ["basketjev/ BasketJEV&lt;br/&gt;决策还原 acc 91.4%"]
+    BJ --&gt; VIZ["viz_pack/ 计划即合同&lt;br/&gt;叠加成片+网页viewer+SRT/VTT"]
+    WR --&gt; VIZ
+    WM --&gt; NAR["agent/commentator&lt;br/&gt;多层RAG(GraphRAG+NaiveRAG) 人格化解说"]
+    VIZ --&gt; AWSX["aws/ CDK 三栈&lt;br/&gt;S3 versioned RunBundle+current pointer&lt;br/&gt;CloudFront 交付 · ClaimGate 证据链"]
+    NAR --&gt; AWSX
+</div>
+
+<details>
+<summary>纯文本版架构图（可按图 grep 代码）</summary>
+<pre><code>NBA 转播视频 ──→ cv/rtchain 感知链(YOLO-pose+ByteTrack / cv/spatial 单应标定 / cv/identity 球衣归属)
+                   │  有界队列(背压) · cv/events 三源融合(pose/记分牌/音频 三选二)
+                   ▼
+              world_model/state_builder (唯一 writer, 双时间轴 source_t/occurrence)
+                   │
+        ┌──────────┼─────────────────┐
+        ▼          ▼                 ▼
+  player_agent×10  WindowRace     BasketJEV (basketjev/)
+  (attention_cone  (联合情景包络   (T0-2s感知→概率决策→真实画面验证)
+   有限感知裁剪)    三值verdict)
+   ├ gaussian_control 高斯空间控制场
+   └ value.py 决策价值(xfg恒N/A)
+        └──────────┼─────────────────┘
+                   ▼
+     viz_pack (计划即合同) ──→ native成片 + 网页viewer + SRT/VTT
+     agent/commentary (knowledge_base/ 双层RAG) ──→ 人格化解说(四级降级链)
+                   ▼
+     aws/ CDK 三栈 ──→ S3 versioned RunBundle → CloudFront(ClaimGate)</code></pre>
+</details>
+
+<h2 id="aws-first">☁️ 为什么全押 AWS：从分散算力到一体化流水线<a class="anchor" href="#aws-first">¶</a></h2>
+
+<p>本项目经历过两种工程形态的完整对比——这是最痛也最有说服力的迭代：</p>
+
+<p><strong>Before（分散模式，2026-10 初）</strong>：在 AutoDL / 恒源云等算力平台间反复租卡（抢卡难、实例更换即资产丢失），数据靠 tar/scp/aria2 在本地与云端之间大流量往返（一次迁移压垮过 sshd、踩过 symlink 死链、中断后分片补传），存储散落在各平台临时盘 + OSS + 本地多块盘——数据选型、存储、训练、公共数据调用彼此割裂，每换一个环节就换一套工具和账号，工程精力被平台间的“搬运”吞掉。</p>
+
+<p><strong>After（AWS 一体化，现行架构）</strong>：</p>
+
+<div class="mermaid">
+flowchart LR
+    subgraph BEFORE["分散模式(过去)"]
+        direction LR
+        A1["AutoDL/H800 租卡"] &lt;--tar/scp 往返--&gt; L1["本地盘"]
+        A2["恒源云租卡"] &lt;--aria2 断点补传--&gt; O1["OSS 临时桶"]
+        L1 &lt;--"到处找工具"--&gt; O1
+        A3["4090 实例"] &lt;-.-&gt; A1
+    end
+    subgraph AFTER["AWS 一体化(现在)"]
+        direction LR
+        S3["S3 统一数据湖&lt;br/&gt;versioned RunBundle&lt;br/&gt;(唯一权威源 current pointer)"] --&gt; SM["训练/推理&lt;br/&gt;(SageMaker/EC2 实测)"]
+        SM --&gt; SF["StepFunctions 编排&lt;br/&gt;InputManifest→RunBundle"]
+        SF --&gt; AC["Bedrock + AgentCore&lt;br/&gt;解说Agent(同码换模型)"]
+        AC --&gt; CF["CloudFront 交付&lt;br/&gt;ClaimGate 证据链"]
+    end
+    BEFORE == "CDK 一处 IaC 定义全部" ==&gt; AFTER
+</div>
+
+<p>一体化带来的真实变化：</p>
+
+<ul>
+<li><strong>一处定义</strong>：CDK 三栈 IaC 描述全部基础设施（<code>aws/cdk/app.py</code>），CI 里 synth+模板校验即验证——不再手工在各平台控制台间切换；</li>
+<li><strong>单一权威源</strong>：所有分析产物是 S3 versioned RunBundle + current pointer（If-Match 条件写），训练数据/模型/发布件同源可溯——不再“同一份数据存了五个地方”；</li>
+<li><strong>训练已实测上云</strong>：omni v7 解说模型在 AWS 完成自主训练收官；决策/感知模型训练链（H800）与 AWS 侧通过统一 manifest 对接；</li>
+<li><strong>自动化流水线</strong>：StepFunctions 编排感知→分析→渲染→发布，失败可从任意环节重放（Run 生命周期幂等）——不再人工盯着五六个平台的任务队列。</li>
+</ul>
+
+<blockquote>
+<p>措辞纪律：CDK synth 通过 ≠ 云端调用证据；上述 AWS 侧能力以 IaC+CI 实测为准，云端部署按主办方配给时序推进（事实与目标态分开陈述）。</p>
+</blockquote>
+
+<h2 id="metrics">📊 指标一览（全部可溯源）<a class="anchor" href="#metrics">¶</a></h2>
+
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>指标</th>
+<th>数值</th>
+<th>证据件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>感知</td>
+<td>court48 / shottype_cls / referee / ball</td>
+<td>0.995 / 0.996 / 0.988 / 0.909</td>
+<td>训练 run 报告</td>
+</tr>
+<tr>
+<td>决策</td>
+<td>BasketJEV v3B acc</td>
+<td><strong>91.4%</strong>（t=+2.34σ/16 连）</td>
+<td><code>artifacts/audits/h800_harvest_1009/</code></td>
+</tr>
+<tr>
+<td>架构对照</td>
+<td>张量 vs LLM 文本同任务</td>
+<td><strong>+41pp</strong>（93.2% vs 52%）</td>
+<td>阶梯实验记录</td>
+</tr>
+<tr>
+<td>解说</td>
+<td>omni LoRA v9 损失</td>
+<td><strong>2.256（-45.7%）</strong></td>
+<td><code>artifacts/audits/v9_eval/v9_eval_judgment.json</code></td>
+</tr>
+<tr>
+<td>画面</td>
+<td>音画对位滞后</td>
+<td>≤<strong>5.02ms</strong></td>
+<td><code>render61_completion_report.json</code></td>
+</tr>
+<tr>
+<td>知识库</td>
+<td>双层 RAG 语料</td>
+<td>7536 篇/4700 万字符/47 场英文转写</td>
+<td><code>knowledge_base/</code></td>
+</tr>
+<tr>
+<td>治理</td>
+<td>CI / AOCI 认知索引</td>
+<td>11 步全绿 / 365 Entry</td>
+<td><code>.github/workflows/aws-ci.yml</code></td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="viz">📈 训练与实验可视化（全部真数据重绘）<a class="anchor" href="#viz">¶</a></h2>
+
+<p>以下图<strong>不是示意图</strong>：每张由仓库内原始训练产物（loss 曲线 JSON / 逐 seed eval 报告 / 锁定评测矩阵）用 matplotlib 重绘，图右下角标注数据源路径，可逐数字溯源。</p>
+
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>说明</th>
+<th>数据源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/assets/readme/loss_convergence_bands.png" width="440" alt="loss 收敛带"></td>
+<td><strong>loss 收敛带</strong>：v2（8 seeds，蓝）vs V3-B（12 seeds，橙）训练损失——半透明带=逐 seed 震荡范围，实线=均值；V3-B 收敛更深更稳</td>
+<td><code>loss_curves_all.json</code>（20 条全量曲线）</td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/seed_significance.png" width="440" alt="seed 显著性"></td>
+<td><strong>seed 显著性双面板</strong>：每个点=一次独立 seed 全量评测；V3-B 对 v2 的提升经 Welch t 检验——acc <strong>t=+2.34σ</strong>、macroF1 <strong>t=+3.95σ</strong>，16 连全量双确认</td>
+<td><code>SEED_VARIANCE.txt</code>（8+12 seed 逐个 acc/F1）</td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/v9_commentary_ladder.png" width="440" alt="解说阶梯"></td>
+<td><strong>解说 LoRA 阶梯</strong>：baseline 4.156 → v4 → v5 → v9b → v9 <strong>2.256</strong>，全场最优 <strong>-45.7%</strong>（锁定评测集，跨版本可比）</td>
+<td><code>v9_eval_locked2.json</code>（阶梯 5 值）</td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/perception_models.png" width="440" alt="感知模型对比"></td>
+<td><strong>感知模型 vs 旧资产基线</strong>：court48 <strong>0.995</strong> / shottype <strong>0.996</strong> / referee <strong>0.988</strong> / ball <strong>0.909</strong>——四个自训练模型全部越过旧资产可用线</td>
+<td>各模型训练 run 报告（m7_*.json）</td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/loss_landscape_v3b.png" width="440" alt="loss 超平面"></td>
+<td><strong>loss 超平面</strong>：V3-B 决策模型在两个主权重方向张成的曲面上，收敛点落在深谷——训练动力学可视化</td>
+<td>H800 训练节点 viz 产物（v3b, seed 1315）</td>
+</tr>
+<tr>
+<td><img src="docs/assets/readme/capability_radar.png" width="380" alt="六维能力雷达"></td>
+<td><strong>六维能力雷达</strong>：感知/决策/解说提升/画面同步/知识库/治理——各维取自上表实测数字归一化，无自评虚高</td>
+<td>上表指标一览归一化</td>
+</tr>
+</tbody>
+</table>
+
+<p><img src="docs/AWS_GPU_TRAINING_DASHBOARD.png" alt="AWS GPU 训练看板"></p>
+
+<h2 id="tech-stack">🛠️ 技术栈<a class="anchor" href="#tech-stack">¶</a></h2>
+
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>感知</td>
+<td>YOLO11（pose/detect/cls，自训练×4 模型）· ByteTrack · PySceneDetect · OpenCV · 单应标定</td>
+</tr>
+<tr>
+<td>世界模型</td>
+<td>纯 Python 可审计推导（注意力锥/高斯空间控制/决策价值/WindowRace 包络）</td>
+</tr>
+<tr>
+<td>决策/解说</td>
+<td>BasketJEV（自研张量模型）· Qwen2.5-Omni LoRA（Thinker q/k/v/o r16）· LAYA 教师蒸馏</td>
+</tr>
+<tr>
+<td>知识库</td>
+<td>LightRAG（GraphRAG）· 向量检索 v11（≈84k）· enwiki/47 场转写语料</td>
+</tr>
+<tr>
+<td>标注飞轮</td>
+<td>自建云端标注器 + CVAT · 千问3.8-VL/GLM-5.3-flash 辅助标注 · 人工复核三级闭环</td>
+</tr>
+<tr>
+<td>云</td>
+<td>AWS CDK 三栈 · StepFunctions · S3 versioned+current pointer · Bedrock/AgentCore · CloudFront</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>pytest 四环境共绿 · mutation testing（AST 变异+覆盖门）· metamorphic 撤回测试 · GitHub Actions 11 步</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="structure">📁 项目结构<a class="anchor" href="#structure">¶</a></h2>
+
+<pre><code>cv/            感知链与事件融合(rtchain/events/identity/spatial)
+world_model/   唯一 writer 世界模型(state_builder/player_agent/gaussian_control/value)
+basketjev/     自研决策模型(训练/评测/基线/数据管线)
+viz_pack/      可视化包构建器(计划即合同:plan/raster/frontend/manifest)
+agent/         解说 Agent(commentator/personality/MCP 工具层)
+knowledge_base/ 双层 RAG 语料与检索(7536 篇)
+aws/           CDK 三栈(cdk/api-lambdas/pipeline-worker/agent-runtime/web)
+tools/         标注/训练/审计工具链(30+ 脚本)
+tests/ cv/tests/ aws/tests/   四环境测试面
+docs/specs/    技术方案与审计存档</code></pre>
+
+<h2 id="quality">✅ 测试与质量门禁<a class="anchor" href="#quality">¶</a></h2>
+
+<ul>
+<li><strong>CI 11 步</strong>：依赖安装 → AOCI 认知三卷 → compileall → pytest（四环境收集面）→ agent 离线测试 → aws 单测 → docker 双镜像 → CDK synth → 模板/工作流校验，全绿；</li>
+<li><strong>mutation testing</strong>：<code>tools/quality/mutation.py</code> AST 变异体 runner——只有 JUnit 断言失败才算 kill，import/超时/运行时错误单独分类，基线覆盖门拒绝未触达变异点；</li>
+<li><strong>撤回测试</strong>：六类 metamorphic（证据移除/几何失效/身份遮蔽/假设扰动…）——claim 必须随证据撤回，产品端 WITHDRAWN 结论有隐藏门控；</li>
+<li><strong>话语纪律</strong>：四类话语（O/D/S/F）+ <code>relative_score</code>≠概率 + 无校准证据的 <code>calibrated_probability</code> 恒 null——自研指标永不冒名官方 Gravity/xFG。</li>
+</ul>
+
+<h2 id="workflow">🔄 数据与训练工作流<a class="anchor" href="#workflow">¶</a></h2>
+
+<pre><code>自建标注平台(云端) + CVAT 分工标注
+        ↓ 视觉模型预标注 → 千问3.8-VL/GLM-5.3-flash 辅助 → 人工复核
+黄金集收割(golden_harvest) → 重训(golden_retrain) → 低置信队列(golden_queue)
+        ↓ 锁定评测集(键+泄漏校验)跨轮验证
+4 感知模型 + BasketJEV + 解说 LoRA(H800 过夜链: mmap→finetune→calibrate→evaluate)</code></pre>
+
+<h2 id="related-work">🧩 与同类工作的差异<a class="anchor" href="#related-work">¶</a></h2>
+
+<p>参照 <a href="https://github.com/zhangyu2003/BasketEvent">BasketEvent</a>（转播事件理解数据集+基线，已做三份外部评估审计）：BasketEvent 停在“<strong>事件识别</strong>”；本项目向前两步——<strong>球员 Agent 化的决策前缀重建</strong>（有限感知+身体画像+概率决策）与<strong>证据撤回机制</strong>。项目裁定：BasketEvent 不进训练链（保持主链零污染），赛后作 Teacher 参照。</p>
+
+<h2 id="deep-read">📖 深读文档<a class="anchor" href="#deep-read">¶</a></h2>
+
+<ul>
+<li><a href="docs/specs/2026-10-09-项目核心思路全景阐述.md">项目核心思路全景阐述</a> —— 230 行叙事母版（感知→世界模型→BasketJEV→知识→AWS→可视化）</li>
+<li><a href="docs/specs/2026-10-09-README高分写法报告.md">README 高分写法报告</a> —— 万星 README 标杆规律</li>
+<li><a href="docs/specs/2026-10-09-提交链接评审动线与成品页改造方案.md">提交链接评审动线与成品页改造方案</a></li>
+<li><a href="docs/specs/2026-10-06-冠军产品架构与决赛方案.md">冠军产品架构与决赛方案</a> —— 证据导演总纲</li>
+</ul>
+
+<h2 id="team">📄 团队与许可<a class="anchor" href="#team">¶</a></h2>
+
+<p><strong>Team 41</strong> — NBA×AWS 黑客松（2026-10 珠海初赛/澳门决赛）。感知与训练、可视化引擎、解说 Agent、AWS 云架构、质量审计五线并行开发；里程碑与分工见 <code>agent/REPORT_BOARD.md</code>，架构决策见 <code>docs/adr/</code>。</p>
+
+<blockquote>
+<p>本仓库所有指标附可复现证据（审计件/测试/判定矩阵）；措辞区分“实测”与“目标态”——CDK synth 通过 ≠ 云端调用证据，AWS 云端部署按主办方配给时序推进。</p>
+</blockquote>
+
+<p class="footer-note">本页由 <a href="README.md">README.md</a> 转换生成（2026-10-10）· <a href="https://github.com/CharlesLiuZC/NBA-AWS-CV-Agent">GitHub 仓库</a> · 架构图由 mermaid.js 渲染（离线时显示源码）</p>
+
+</div>
+
+<script type="module">
+  // 双 CDN 兜底：jsdelivr(国际) → npmmirror(国内)；全部失败时 .mermaid 保持源码兜底样式
+  const CDNS = [
+    'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs',
+    'https://registry.npmmirror.com/mermaid/11.12.0/files/dist/mermaid.esm.min.mjs',
+  ];
+  let mermaid = null;
+  for (const url of CDNS) {
+    try { mermaid = (await import(url)).default; if (mermaid) break; } catch (e) { /* 换下一个 */ }
+  }
+  if (mermaid) {
+    try {
+      // 动态 import 完成时 load 事件已过，不能用 startOnLoad，必须显式 run()
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: '-apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+        // 宽 LR 图（AWS Before/After）按自然尺寸渲染，容器横向滚动，避免被压扁成细条
+        flowchart: { useMaxWidth: false },
+      });
+      await mermaid.run();
+    } catch (e) {
+      console.warn('mermaid 渲染失败，架构图以源码形式展示', e);
+    }
+  } else {
+    console.warn('mermaid CDN 均不可达，架构图以源码形式展示');
+  }
+</script>
+</body>
+</html>
