@@ -110,3 +110,21 @@
 
 **产物清单（本目录）：** omni_gen_result.json（逐步 instruction/raw/耗时）/ omni_v4_20s_commentary.wav / omni_gen_run.py / omni_tts_render.py / omni_watcher_20261011.py / omni_progress.txt / omni_run.log
 **可复用资产：** D:/models/omni7b-thinker-local（thinker 专用仓）+ D:/models/Qwen2.5-Omni-7B（4 分片+全部小文件，分片 5 未下）
+
+## Round 8（10-12 0:5x）S3 核验批本地副本删除
+
+**用户输入原文：**
+
+> 再删除这些：模型 ~21G Qwen 基座 5 分片 / omni LoRA 七代 / court_v2 王朝 12 权重 / ftv4_rf960+ball_det+ftv3+yolo26n / BasketJEV best.pt ✅ head 逐对象核验；数据集 39G …；媒体 11G …
+
+**重要自首**：artifacts/aws_recovery_1007/awsbatch/model/qwen25_omni_7b/ 里本来就有完整 Qwen2.5-Omni-7B 五分片（20.83G，与 S3"20.8G 5 分片"逐字节同尺寸=同一套）——昨晚 19.9G 下载属重复劳动，未先查本地档案。
+
+**执行（本地实际存在的映射项）：**
+1. D:/models 三目录：Qwen2.5-Omni-7B(19.9G 下载件)+omni7b-thinker-local(硬链仓,同 inode)+空 Thinker 目录 — 档案+S3 双冗余
+2. _annot/runs/omni_lora v1-v4 四代 156M — S3 七代覆盖(v4 几乎必在其列)
+3. videos_2026-10-09_火箭vs独行侠 423M — S3 比赛素材 8.2G 核验；入库白名单三件随删入册(4c9f885e2)
+**D 盘 16G→35G(+19G)**。
+
+**表内但本地不存在（无可删）**：court 12 权重/BasketJEV best.pt（在实例/档案内）、数据集 39G 各项（在实例）、CCTV 主素材（10-07 已删）、B 站 16 部/wx 素材（在实例）。
+**守住未删（不在本令覆盖面）**：_annot/dataset 5.1G（本地标注血统，≠S3 ftv4_cls 映射不确定）；videos/bili_up_tmp 1.8G（UP主战术素材≠B站16部比赛）；pose_ftv4_cls 30M（best_rc960 候选未确认在 S3）。
+**可选大项（留用户裁决）**：aws_recovery 档案内 omni 基座 20.8G 现已三重冗余，可再省 20G——但会破坏 recovery manifest 完整性，建议 AWS 恢复读取后统一修剪。
