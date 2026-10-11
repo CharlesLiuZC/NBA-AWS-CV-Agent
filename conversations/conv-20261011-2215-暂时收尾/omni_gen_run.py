@@ -11,16 +11,19 @@ ADAPTER = r"D:/Desktop/NBA AWS/_annot/runs/omni_lora_v4_final"
 OUT = Path(r"D:/Desktop/NBA AWS/conversations/conv-20261011-2215-暂时收尾")
 
 import torch
-torch.set_num_threads(14)
-from transformers import AutoTokenizer, Qwen2_5OmniThinkerForConditionalGeneration
+torch.set_num_threads(8)
+from transformers import AutoTokenizer, Qwen2_5OmniThinkerForConditionalGeneration, BitsAndBytesConfig
 from peft import PeftModel
 
 t0 = time.time()
-print("[1] 加载 thinker (CPU bf16) …", flush=True)
+print("[1] 加载 thinker (GPU 4bit nf4, 与v4 QLoRA训练量化对齐) …", flush=True)
 tok = AutoTokenizer.from_pretrained(MINI)
+qcfg = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                          bnb_4bit_use_double_quant=True,
+                          bnb_4bit_compute_dtype=torch.bfloat16)
 model = Qwen2_5OmniThinkerForConditionalGeneration.from_pretrained(
-    MINI, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
-print(f"    完成 {time.time()-t0:.0f}s, {sum(p.numel() for p in model.parameters())/1e9:.2f}B 参数", flush=True)
+    MINI, quantization_config=qcfg, device_map={"": 0})
+print(f"    完成 {time.time()-t0:.0f}s, 显存 {torch.cuda.memory_allocated()/2**30:.1f}G", flush=True)
 
 print("[2] 挂载 v4 LoRA …", flush=True)
 model = PeftModel.from_pretrained(model, ADAPTER)
@@ -42,12 +45,16 @@ STEPS = [
 def gen_one(prev, clock, scene):
     instr = (f"比赛解说任务。比赛时间 {clock}，前文:({prev})。画面:{scene}. "
              f"按副语言条件 [emotion=neutral] 生成下一句中文篮球解说(输出以条件标签开头):")
-    ids = tok.apply_chat_template([{"role": "user", "content": instr}],
-                                  add_generation_prompt=True, return_tensors="pt")
+    enc = tok.apply_chat_template([{"role": "user", "content": instr}],
+                                  add_generation_prompt=True, return_tensors="pt",
+                                  return_dict=True)
+    ids = enc["input_ids"].cuda()
+    mask = enc.get("attention_mask")
+    mask = mask.cuda() if mask is not None else None
     with torch.no_grad():
         out = model.generate(
-            ids, max_new_tokens=32, do_sample=True, temperature=0.7,
-            top_p=0.8, repetition_penalty=1.05,
+            ids, attention_mask=mask, max_new_tokens=32, do_sample=True,
+            temperature=0.7, top_p=0.8, repetition_penalty=1.05,
             pad_token_id=tok.pad_token_id or tok.eos_token_id)
     return instr, tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip()
 

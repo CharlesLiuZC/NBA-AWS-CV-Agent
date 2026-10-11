@@ -96,3 +96,17 @@
 - **链路诊断链**：modelscope.cn 被 Clash TUN fake-ip 劫持（198.18.0.121）；DoH(120.53.53.53) 拿真实 IP（API=39.99.133.195/47.92.141.220；文件CDN=cdn-lfs-cn-1.modelscope.cn 12 IP）；三次 UAC（用户批准）加 /32 路由+hosts 后——**速率纹丝不动 2560KB/s**；物理直连 4 边缘全部 ~0.41MB/s/连接 → 结论=本机出口今晚就是 ~2.5MB/s（20Mbps 档）天花板，TUN 与物理殊途同归
 - **省量打法**：读 safetensors 索引发现分片5=纯 talker（875 张量零 thinker）→ 跳过整片；只下分片1-4（~17.2G，thinker 张量 1348 全覆盖含视觉塔）；看门狗（omni_watcher_20261011.py）脱离生命周期运行=轮询分片→os.link 硬链组装 thinker 专用仓（过滤索引+thinker_config 落地）→自动跑 omni_gen_run.py→DONE/FAIL 旗标
 - 遗留：分片5 .incomplete 644MB 留盘（无 worker，将来要么删要么补）；路由+hosts 改动登记在 Temp 三个 ps1（可逆：route delete 39.99.133.195/47.92.141.220/112.95.x + 删 hosts 两行）
+
+## Round 7（0:1x-2:4x）omni LoRA 本地生成闭环成功
+
+**用户输入原文：**（接续上轮令"尝试调用本地的Omini LoRA模型，生成一段20s关于NBA解说的内容"）
+
+**执行结果：**
+1. **下载收官**：4 分片全落地（各 ~5.0G，共 19.9G，纯 talker 分片 5 跳过省 4.5G）；watcher 硬链组装 thinker 专用仓（1346 张量+thinker_config 顶层化）
+2. **两次排障**：①CPU bf16 加载 59% 处 OOM 崩（0xC0000409，31G 内存装不下 15.5G+系统占用）→ 改 GPU nf4 4-bit（与 v4 QLoRA 训练量化对齐）：19s 加载/5.8G 显存/LoRA 224 对挂载成功 ②transformers 5.x apply_chat_template 返回 dict 非 tensor（return_dict=True 修复）
+3. **生成成功**（4070 4bit，0.5-1.9s/句）：素材=digest game_20261009_china.json 真实开局攻击波（范弗利特 25/24/32 英尺三连击+申京四助攻+阿门暴扣）；8 句链式生成（instruction 与 tools/mm/v3_train.jsonl 逐字同构）
+4. **TTS 成片**：qwen3-omni-flash 流式渲染（坑：音频在 delta.audio.data 非 content 数组/裸 PCM 无 RIFF 头/24kHz）→ `omni_v4_20s_commentary.wav` **17.5s**
+5. **诚实评估**：风格命中（短口语句式+从画面标签说出"阿门"）；但"现在是8比2"=编造比分（真实 3-11）+末句重复——正是 v4 代的已知短板，也是生产链后来加"数字守门v2"的原因；v5/v7/v9 更优版不在本地（AWS S3 权限封+AutoDL 实例不可达）
+
+**产物清单（本目录）：** omni_gen_result.json（逐步 instruction/raw/耗时）/ omni_v4_20s_commentary.wav / omni_gen_run.py / omni_tts_render.py / omni_watcher_20261011.py / omni_progress.txt / omni_run.log
+**可复用资产：** D:/models/omni7b-thinker-local（thinker 专用仓）+ D:/models/Qwen2.5-Omni-7B（4 分片+全部小文件，分片 5 未下）
