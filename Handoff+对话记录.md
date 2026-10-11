@@ -1537,3 +1537,9 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - **外部状态快照**：AWS 主办方边界 10-10 20:53 起全封（ParticipantRole 仅 STS，S3/SageMaker/CloudWatch 全拒；CloudFront 公网交付不受影响）；H800 42877 SSH 连接关闭（198.18 假 IP 段；归档守护 automation-0a67f25d 也已 paused，第 24 轮后停止监视，S3 端停在最后已知进度）；4090 westb:24485 同样拒连；本地 4 个自动化全部 paused/completed。四画面版线上入口=https://buge.charlesliuzc.cloud/console/games/（零 AWS 依赖）。
 - **AOCI 服务超时**：本会话 aoci_overview（含 check_only）3 连 30s 超时，完整认知未加载（不声称系统全貌）；与 rc20 扫描病态 + 大规模未跟踪目录并存的既往病症吻合。收尾按合同再试一次 maintain，结果记本会话日志。
 - **恢复锚点**：决赛新权限到手→按桌面 NBA-GAMES-UI-4quadrant-20261011.zip 内 DEPLOY.md 推 CloudFront（invalidation E1L9R0NIH5WWT3）；referee 候选权重 best_rc960_candidate.pt 切换待用户裁定（生产仍=best_rf960）；Polly 线上角色授权待核（CDK 20ca6383d 已补双角色）。
+
+## 2026-10-12 0:2x omni LoRA v4 本地生成闭环（conv-20261011-2215 续，用户令"尝试调用本地 Omni LoRA 生成 20s 解说"）
+- **删批核销**：A 级 11 项用户确认后执行，D 盘 +9.82G（24.45→34.27GB）；意外=tools/ext 下 1102 个早期误跟踪文件随删入册（f652b820c）；⚠️排障中误删 ~/.cache/huggingface/token（当时已失效 401，需 HF 登录时重新 login）。
+- **omni 链**（全程 2.5MB/s 链路天花板下 100 分钟下载 4/5 分片，**分片5纯 talker 875 张量零 thinker 跳过省 4.5G**）：thinker 专用仓（硬链+索引过滤+thinker_config 顶层化）→ 4070 nf4 4bit（与 QLoRA 训练量化对齐）19s 加载/5.8G 显存/**LoRA 224 对挂载** → v3 同构 instruction 链式 8 句（素材=10-09 中国赛真实开局攻击波 key_plays）→ qwen3-omni-flash TTS（音频在 delta.audio.data/裸 PCM 24k 两坑）→ **`conversations/conv-20261011-2215-暂时收尾/omni_v4_20s_commentary.wav` 17.5s**。
+- **诚实评估**：句式风格命中+画面标签正确触发"阿门"；但编造比分"8比2"（真实 3-11）+末句重复=v4 代已知短板（生产链数字守门 v2 正为此而生）；v5/v7/v9 更优版在 AWS S3（权限封）与不可达 AutoDL 实例上。
+- **可复用**：D:/models/omni7b-thinker-local（换 adapter 即跑 v1-v4 任一代）；环境修复链（sklearn ABI/transformers 5.17 类名/bnb Windows）已沉淀 memory。
