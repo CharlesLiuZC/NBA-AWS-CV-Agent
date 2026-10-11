@@ -89,3 +89,10 @@
 - 下载：ModelScope 无 Thinker 分体版(record not found)；hf-mirror 对该仓库 308 回源 HF 不可达 → **改下全量 Qwen/Qwen2.5-Omni-7B 21.7G**（D:/models/，加载后抽 thinker 挂 adapter，提取后参数名与正则对齐）
 - 素材：digest game_20261009_china.json key_plays 真实开局攻击波（范弗利特 25/24/32 英尺三连击+申京四助攻+阿门暴扣，Q1 10:07-8:35）
 - 生成脚本：omni_gen_demo.py（CPU bf16，链式 8 句 ≈20s）
+
+## Round 6 续（0:0x-0:2x）下载链路攻坚战
+
+- hf-mirror 对 Qwen 仓库一律 308 回源 HF（HF CDN 实测 124KB/s 废）；ModelScope 有全量无 Thinker 分体（4 org 全查 record not found）
+- **链路诊断链**：modelscope.cn 被 Clash TUN fake-ip 劫持（198.18.0.121）；DoH(120.53.53.53) 拿真实 IP（API=39.99.133.195/47.92.141.220；文件CDN=cdn-lfs-cn-1.modelscope.cn 12 IP）；三次 UAC（用户批准）加 /32 路由+hosts 后——**速率纹丝不动 2560KB/s**；物理直连 4 边缘全部 ~0.41MB/s/连接 → 结论=本机出口今晚就是 ~2.5MB/s（20Mbps 档）天花板，TUN 与物理殊途同归
+- **省量打法**：读 safetensors 索引发现分片5=纯 talker（875 张量零 thinker）→ 跳过整片；只下分片1-4（~17.2G，thinker 张量 1348 全覆盖含视觉塔）；看门狗（omni_watcher_20261011.py）脱离生命周期运行=轮询分片→os.link 硬链组装 thinker 专用仓（过滤索引+thinker_config 落地）→自动跑 omni_gen_run.py→DONE/FAIL 旗标
+- 遗留：分片5 .incomplete 644MB 留盘（无 worker，将来要么删要么补）；路由+hosts 改动登记在 Temp 三个 ps1（可逆：route delete 39.99.133.195/47.92.141.220/112.95.x + 删 hosts 两行）
