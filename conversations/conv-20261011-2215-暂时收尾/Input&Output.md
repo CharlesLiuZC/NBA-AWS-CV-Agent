@@ -44,3 +44,10 @@
 
 **排除项：** conv-20261010-0935（用户裁定仅本地）；conv-20261011-2215 本目录随收尾批提交。
 **AOCI：** overview/check_only 3 连 30s 超时，完整认知未加载（不声称系统全貌）；收尾 maintain 再试一次，结果见下。
+
+## 收尾终态（Round 3）
+
+- **push 成功**：main 98f00177e→fe623048e（10 提交），远端=本地 0/0 同步。
+- **AOCI 欠账**：aoci_overview（普通×2 + check_only）+ aoci_maintain 共 4 连 30s 超时——完整认知未加载、收尾维护未完成，按项目惯例登记欠账（与 rc20 扫描病态 + 大规模未跟踪目录并存的既往病症吻合；建议安静窗重试 verify）。
+- **memory 更新**：repo-unpushed-gaps-20261010（收尾批闭环）、aws-workload-channel（AWS 边界全封前置）、MEMORY.md 三行索引同步。
+- **终态 git status**：见最终提交后的 clean 度核对（应仅剩 0935 会话目录/draft_repo/personality.bak 等登记件）。
