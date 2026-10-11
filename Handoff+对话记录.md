@@ -1543,3 +1543,8 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - **omni 链**（全程 2.5MB/s 链路天花板下 100 分钟下载 4/5 分片，**分片5纯 talker 875 张量零 thinker 跳过省 4.5G**）：thinker 专用仓（硬链+索引过滤+thinker_config 顶层化）→ 4070 nf4 4bit（与 QLoRA 训练量化对齐）19s 加载/5.8G 显存/**LoRA 224 对挂载** → v3 同构 instruction 链式 8 句（素材=10-09 中国赛真实开局攻击波 key_plays）→ qwen3-omni-flash TTS（音频在 delta.audio.data/裸 PCM 24k 两坑）→ **`conversations/conv-20261011-2215-暂时收尾/omni_v4_20s_commentary.wav` 17.5s**。
 - **诚实评估**：句式风格命中+画面标签正确触发"阿门"；但编造比分"8比2"（真实 3-11）+末句重复=v4 代已知短板（生产链数字守门 v2 正为此而生）；v5/v7/v9 更优版在 AWS S3（权限封）与不可达 AutoDL 实例上。
 - **可复用**：D:/models/omni7b-thinker-local（换 adapter 即跑 v1-v4 任一代）；环境修复链（sklearn ABI/transformers 5.17 类名/bnb Windows）已沉淀 memory。
+
+## 2026-10-12 0:5x 删除批2：S3 核验批本地副本（conv-20261011-2215 R8）
+- 用户确认删"S3 已 head 核验的模型/数据集/媒体"对应的本地副本。实际执行：D:/models 基座 19.9G（**自首：aws_recovery 档案内本就有同套五分片 20.83G 逐字节同尺寸，昨晚下载属重复劳动**）+ omni LoRA v1-v4 本地四代 156M（S3 七代覆盖）+ 正式抽签素材本地目录 423M（S3 8.2G 核验，入库白名单件随删入册 4c9f885e2）。**D 盘 16G→35G**。
+- 表内项多数在 AutoDL 实例上本地不存在；守住：_annot/dataset 5.1G（血统映射不确定）/bili_up_tmp 1.8G（UP主素材≠B站16部）/pose_ftv4_cls（best_rc960 候选 S3 未确认）。
+- **可选再省 20G（留用户）**：aws_recovery 档案内 omni 基座现已三重冗余（档案+S3+公共可重下），删除会破 recovery manifest 完整性，建议 AWS 权限恢复核验后统一修剪档案冗余段。
