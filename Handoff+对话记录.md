@@ -1529,3 +1529,11 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 ## 2026-10-11 18:3x 四画面版上线 buge 服务器（conv-20261010-1942 终）
 - **线上入口：https://buge.charlesliuzc.cloud/console/games/**（左上SVG战术板/中央输出画面.mp4/右上3D还原.mp4/右下视频产出.mp4，点击播放三路互斥，IAB 真机点击全绿）。零改动复用 buge-caddy /console 静态路由(文件=/opt/buge/web/console/games/)，未动任何容器配置。
 - 网络坑三层：Clash TUN 半死(fake-ip+载荷丢弃)→UAC route add /32 绕行两腾讯 IP；系统代理例外 HKCU ProxyOverride 加 IP+域名；hosts 加 buge→1.14.209.83。AWS 权限仍锁，DEPLOY.md 包在桌面待新权限。
+
+## 2026-10-11 22:2x 暂时收尾批（conv-20261011-2215，用户令"阅读整个项目，准备先暂时收尾"）
+- **收尾入库 9 提交**（76b98dff7..556ff61c4）：①gitignore 收尾规则 ②china_ui 双浮层补交+中国赛场景页 ③agent-runtime eval fixtures+official1 Dockerfile+评测jsonl ④referee 清洗重训工具链+manifest/summary 证据 ⑤omni TTS 选型样本 ⑥sonnet_viz 代码(92M work/ 本地保留) ⑦NBA官方数据知识库轻量层(digest 31件 F官方源；103M stats_local 本地保留) ⑧README.html+.cursor 规则 ⑨会话日志 ~24 目录 129 件。**conv-20261010-0935 按用户裁定仅本地不入库**；本会话日志随后补提交。
+- **不入库登记（全部本地保留，未删任何文件，删除禁令遵守）**：.tmp_video_embed 410M / referee_clean dataset+src_referee_boost+tar.gz（264M，S3 已归档）/ nba_stats_local 103M + nba_cn 9M / data/draft_repo 8.1M（外部 clone，留用户处置）/ agent/commentator/personality.py.bak_20261010 / aoci-align-sol scope_status 28M / sonnet_viz work/ 92M。新增 gitignore 规则防止后续误 add。
+- **⚠️隐私口径**：conv-20261008-2218 日志含本机微信路径 wxid（与 f4e7c1397 已脱敏批次同类问题；沿用"私有仓风险可控"口径入库，**转公开前需与历史 blob 一并 history rewrite**，留用户裁决）。
+- **外部状态快照**：AWS 主办方边界 10-10 20:53 起全封（ParticipantRole 仅 STS，S3/SageMaker/CloudWatch 全拒；CloudFront 公网交付不受影响）；H800 42877 SSH 连接关闭（198.18 假 IP 段；归档守护 automation-0a67f25d 也已 paused，第 24 轮后停止监视，S3 端停在最后已知进度）；4090 westb:24485 同样拒连；本地 4 个自动化全部 paused/completed。四画面版线上入口=https://buge.charlesliuzc.cloud/console/games/（零 AWS 依赖）。
+- **AOCI 服务超时**：本会话 aoci_overview（含 check_only）3 连 30s 超时，完整认知未加载（不声称系统全貌）；与 rc20 扫描病态 + 大规模未跟踪目录并存的既往病症吻合。收尾按合同再试一次 maintain，结果记本会话日志。
+- **恢复锚点**：决赛新权限到手→按桌面 NBA-GAMES-UI-4quadrant-20261011.zip 内 DEPLOY.md 推 CloudFront（invalidation E1L9R0NIH5WWT3）；referee 候选权重 best_rc960_candidate.pt 切换待用户裁定（生产仍=best_rf960）；Polly 线上角色授权待核（CDK 20ca6383d 已补双角色）。

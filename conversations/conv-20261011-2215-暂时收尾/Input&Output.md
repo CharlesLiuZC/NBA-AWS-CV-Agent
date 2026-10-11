@@ -1,0 +1,46 @@
+# conv-20261011-2215-暂时收尾 · Input&Output
+
+> 会话主题：阅读整个项目，准备先暂时收尾
+> 开局时间：2026-10-11 22:15
+> 开局动作：按 AGENTS.md 纪律创建本日志；git status 全量盘点；aoci_rules 会话合同加载；CronList 检查在跑自动化。
+
+---
+
+## Round 1
+
+**用户输入原文：**
+
+> 阅读整个项目，准备先暂时收尾
+
+**助手动作摘要：**
+
+1. 创建本会话日志目录 `conversations/conv-20261011-2215-暂时收尾/`。
+2. `git status --porcelain -b`：main 分支；已修改 7 文件（Handoff+对话记录.md、agent/REPORT_BOARD.md、aws/web/china_ui/index.html、aws/web/china_ui/replica/index.html、3 个 conversations 日志）；未跟踪：10-10/10-11 约 20 个会话日志目录、data/nba_official/NBA官方数据知识库_2026-10-07/（digest 30+ JSON）、china_ui/public/、artifacts/audits/referee_clean/、aws/agent-runtime/{Dockerfile.official1,eval/}、agent/eval/results/*.jsonl×6、tools/{ab/referee_clean_*.py, china_games_scene/, omni_tts_hero_20261010/, sonnet_viz/, probe_4090v2.py}、.tmp_kb/ .tmp_secaudit/ .tmp_video_embed/ .cursor/ README.html 等。
+3. `git log -10`：最新 98f00177e（china_ui 双浮层上线）。
+4. `aoci_rules`：会话合同加载成功（cognition_refresh_threshold=30, chunk_tokens=7000）。
+5. `CronList`：4 个自动化全部 enabled=false（19:50 提交复查=completed；H800 归档守护=paused 已跑24轮；审计线自迭代=paused 已跑41轮；主Agent 30min=paused 已跑262轮）。
+
+**计划：** aoci_overview 完整认知加载 → Handoff/REPORT_BOARD 尾部 + 修改文件 diff + 未跟踪件体检 → 未入库工作分组提交 push → Handoff 收尾章节 → 收尾汇报。
+
+---
+
+## Round 1 续 + Round 2（收尾执行记录）
+
+**盘点发现：**
+- 项目最新状态（Handoff 尾部）：初赛已提交（10-10 16:16:55 TeamPortal）；10-10 20:53 起主办方收紧 AWS 边界（ParticipantRole 仅 STS）；四画面版 10-11 18:3x 上线 buge 服务器（/console/games/，零 AWS 依赖）；H800/4090 实例 SSH 均不可达。
+- 未跟踪件体检：总垃圾大件=.tmp_video_embed 410M/referee_clean 264M/sonnet_viz work 92M/nba_stats_local 103M；密钥扫描仅 conv-20261008 日志含本机 wxid 路径（私有仓既有口径）。
+
+**收尾执行（9+1 提交，未删任何文件）：**
+1. `chore(gitignore)` 76b98dff7：*.tar.gz/.tmp_*/referee_clean 大件/nba_stats_local/nba_cn/28M scope dump 不入库
+2. `feat(viz)` 043c3d1c6：china_ui 双浮层补交+中国赛场景页
+3. `feat(agent)` 39c8bf439：eval fixtures+official1 Dockerfile+评测 jsonl
+4. `feat(train)` 1d6fa6a2：referee 清洗重训工具链+证据
+5. `feat(tts)` 5a73b88b3：omni TTS 选型样本
+6. `feat(viz)` c6292f0c7：sonnet_viz 代码
+7. `data(kb)` 10fec3c83：NBA 官方数据知识库轻量层
+8. `docs` 37e29f8d8：README.html+.cursor 规则
+9. `docs(conv)` 556ff61c4：会话日志 ~24 目录 129 件+Handoff 三节+REPORT_BOARD 告警（0935 排除）
+10. `docs(conv)` 收尾批：Handoff 收尾章节+本日志（见最终 commit）
+
+**排除项：** conv-20261010-0935（用户裁定仅本地）；conv-20261011-2215 本目录随收尾批提交。
+**AOCI：** overview/check_only 3 连 30s 超时，完整认知未加载（不声称系统全貌）；收尾 maintain 再试一次，结果见下。
