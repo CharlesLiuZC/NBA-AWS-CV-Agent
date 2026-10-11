@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NBA China Games 2026 · 数字展厅</title>
+<meta name="description" content="NBA 中国赛数字展厅 — WebGL 沉浸式漫游。三翼屏幕墙：概览 · 赛程 · 直播主屏 · 球队 · 城市巡游，终点三屏任选。">
+<style>
+:root{
+  --ink:#f7f1e6; --ink-dim:#c2b39a; --ink-faint:#83745e;
+  --acc:#e2a94f; --acc2:#f6d9a0; --rose:#c8102e;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:Consolas,"Cascadia Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:#0a0812;color:var(--ink);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased;cursor:none}
+a{color:inherit;text-decoration:none}
+@media (pointer:coarse){body{cursor:auto}}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#veil{position:fixed;inset:0;z-index:2;pointer-events:none;
+      background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.28) 100%)}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;
+       padding:26px 38px;transition:color .5s ease}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#241a06;letter-spacing:.5px;
+  background:linear-gradient(135deg,#f4cf7a,#c8871c);
+  box-shadow:0 4px 22px rgba(226,169,79,.45)}
+.brand .bt{font-size:13px;font-weight:700;letter-spacing:.14em}
+.brand .bs{font-size:10px;color:var(--ink-dim);letter-spacing:.2em;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:34px}
+nav a,nav button{font-size:12px;letter-spacing:.22em;color:var(--ink-dim);
+  background:none;border:none;font-family:var(--sans);cursor:none;
+  transition:color .25s;padding:4px 0;position:relative}
+@media (pointer:coarse){nav a,nav button{cursor:pointer}}
+nav a::after,nav button::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;
+  background:currentColor;transition:width .3s}
+nav a:hover::after,nav button:hover::after{width:100%}
+nav a:hover,nav button:hover{color:var(--ink)}
+
+/* ---------- overlay sections ---------- */
+.ov{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:0 7vw;pointer-events:none;visibility:hidden;opacity:0}
+#ov0::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(64% 54% at 50% 52%,rgba(8,5,2,.6),rgba(8,5,2,0) 74%)}
+#ov0>*{position:relative}
+.teamchip{display:inline-block;margin-bottom:2.6vh;padding:9px 24px;border-radius:999px;
+  border:1px solid rgba(226,169,79,.55);background:rgba(24,16,7,.55);backdrop-filter:blur(6px);
+  color:var(--acc2);font-weight:700;font-size:13px;letter-spacing:.2em}
+.teamchip span{color:var(--ink-dim);font-weight:400;letter-spacing:.14em;margin-left:10px}
+.ov .eyebrow,.ov .display-en,.ov .display-cn,.ov .sub{text-shadow:0 2px 28px rgba(0,0,0,.65)}
+
+/* ---------- detail modal ---------- */
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:rgba(4,3,2,.74);backdrop-filter:blur(10px)}
+#modal.open{display:flex}
+.m-card{position:relative;width:min(940px,94vw);max-height:90vh;overflow:auto;border-radius:18px;
+  background:#151009;border:1px solid rgba(226,169,79,.6);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.m-card canvas{width:100%;display:block;max-height:46vh;object-fit:cover;background:#000}
+.m-body{padding:26px 34px 32px}
+.m-en{font-family:var(--serif);font-style:italic;color:var(--acc);font-size:18px;letter-spacing:.04em}
+.m-body h3{font-weight:650;font-size:30px;letter-spacing:.06em;margin:8px 0 10px;color:var(--ink)}
+.m-body>p{color:var(--ink-dim);font-size:14.5px;line-height:1.9;letter-spacing:.04em}
+.m-body ul{list-style:none;margin:16px 0 22px;display:grid;gap:10px}
+.m-body li{position:relative;padding-left:26px;color:var(--ink);font-size:14.5px;line-height:1.7;letter-spacing:.03em}
+.m-body li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px rgba(226,169,79,.8)}
+.m-close{position:absolute;top:14px;right:16px;z-index:2;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(10,7,5,.7);color:#fff;font-size:20px;cursor:none}
+.m-close:hover{border-color:var(--acc);color:var(--acc)}
+@media (pointer:coarse){.m-close{cursor:pointer}}
+.eyebrow{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.6vw,21px);
+         letter-spacing:.04em;opacity:.82;margin-bottom:2.2vh}
+.display-en{font-family:var(--serif);font-style:italic;font-weight:400;
+            font-size:clamp(34px,5.6vw,84px);line-height:1.04;letter-spacing:.005em}
+.display-cn{font-weight:250;font-size:clamp(30px,4.6vw,70px);line-height:1.28;letter-spacing:.12em;margin-top:1.4vh}
+.display-cn b{font-weight:650}
+.sub{margin-top:3vh;font-size:clamp(12px,1.15vw,15px);color:var(--ink-dim);letter-spacing:.28em}
+.ctas{margin-top:4.6vh;display:flex;gap:18px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;
+     font-size:13px;letter-spacing:.2em;border:1px solid rgba(255,255,255,.28);
+     background:rgba(255,255,255,.06);backdrop-filter:blur(6px);transition:.3s;cursor:none;
+     color:var(--ink);font-family:var(--sans)}
+@media (pointer:coarse){.btn{cursor:pointer}}
+.btn.pri{background:linear-gradient(135deg,#f2c76c,#c8871c);border-color:#b5791c;color:#241a06;font-weight:800;
+         box-shadow:0 8px 30px rgba(226,169,79,.4)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(242,199,108,.5)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.7);transform:translateY(-2px)}
+
+.ov h2{font-weight:250;font-size:clamp(28px,3.8vw,56px);letter-spacing:.18em}
+.ov h2 b{font-weight:650}
+.note{margin-top:2vh;font-size:12px;letter-spacing:.3em;color:var(--ink-dim)}
+.ov.side{align-items:flex-start;justify-content:flex-start;text-align:left;padding:12vh 5vw}
+.ov.side.r{align-items:flex-end;text-align:right}
+.ov.side .eyebrow{margin-bottom:1.2vh}
+.ov.side .note{margin-top:1.4vh}
+
+/* ---------- HUD ---------- */
+#rail{position:fixed;right:34px;top:50%;transform:translateY(-50%);z-index:20;
+      display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+#rail button{width:26px;height:2px;border:none;background:rgba(255,255,255,.22);cursor:none;
+             transition:.35s;position:relative}
+@media (pointer:coarse){#rail button{cursor:pointer}}
+#rail button.on{width:44px;background:var(--acc)}
+#rail button i{position:absolute;right:34px;top:50%;transform:translateY(-50%);
+  font-style:normal;font-size:10px;letter-spacing:.25em;color:var(--ink-dim);
+  opacity:0;transition:.3s;white-space:nowrap}
+#rail button:hover i{opacity:1}
+#score{position:fixed;left:38px;bottom:32px;z-index:20;font-family:var(--mono);font-size:11px;
+       letter-spacing:.14em;color:var(--ink-dim);display:flex;align-items:center;gap:10px;
+       background:rgba(10,7,4,.5);padding:8px 16px;border-radius:999px;backdrop-filter:blur(5px)}
+#score .live{width:7px;height:7px;border-radius:50%;background:#34d399;
+             box-shadow:0 0 12px #34d399;animation:pul 1.6s infinite}
+@keyframes pul{50%{opacity:.35}}
+#hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:20;
+      font-size:10px;letter-spacing:.4em;color:var(--ink-dim);display:flex;flex-direction:column;
+      align-items:center;gap:10px;transition:opacity .6s;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+#hint .line{width:1px;height:34px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.5));
+            animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}
+                56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- cursor ---------- */
+#cursor{position:fixed;z-index:60;pointer-events:none;left:0;top:0}
+#cursor .dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc);
+             transform:translate(-50%,-50%)}
+#cursor .ring{position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
+              transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+#cursor.hot .ring{width:56px;height:56px;border-color:var(--acc)}
+@media (pointer:coarse){#cursor{display:none}}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:80;background:#0a0810;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:26px;transition:clip-path 1s cubic-bezier(.7,0,.2,1);
+        clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#loader .mark{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:22px;color:#241a06;background:linear-gradient(135deg,#f4cf7a,#c8871c)}
+#loader .t{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.06em;color:var(--ink-dim)}
+#loader .bar{width:180px;height:1px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+#loader .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--acc),var(--acc2));
+               transform-origin:left;transform:scaleX(0)}
+#loader .num{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--ink-faint)}
+
+/* hero reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+body.ready .rv{opacity:1;transform:none}
+body.ready .rv.d1{transition-delay:.15s}body.ready .rv.d2{transition-delay:.3s}
+body.ready .rv.d3{transition-delay:.45s}body.ready .rv.d4{transition-delay:.6s}
+
+#nogl{display:none;position:fixed;inset:0;z-index:5;background:
+      linear-gradient(160deg,#1a1420,#0a0812 60%);padding:16vh 8vw;text-align:center}
+#nogl h1{font-weight:250;font-size:34px;letter-spacing:.1em}
+#nogl p{margin-top:18px;color:var(--ink-dim);font-size:13px;letter-spacing:.1em;line-height:2}
+
+@media (max-width:760px){
+  header{padding:18px 20px}nav{gap:18px}
+  #rail{right:14px}#score{left:20px;bottom:20px}
+}
+</style>
+</head>
+<body data-theme="dark">
+<canvas id="gl"></canvas>
+<div id="veil"></div>
+
+<header>
+  <a class="brand" href="./" data-hover>
+    <div class="mark">26</div>
+    <div><div class="bt">CHINA GAMES 2026</div><div class="bs">数字展厅 · BASKETBALL UNITES CULTURES</div></div>
+  </a>
+  <nav>
+    <button data-goto="1" data-hover>左 翼</button>
+    <button data-goto="2" data-hover>主 屏</button>
+    <button data-goto="3" data-hover>右 翼</button>
+    <button data-goto="4" data-hover>三屏厅</button>
+  </nav>
+</header>
+
+<!-- S0 HERO -->
+<section class="ov" id="ov0">
+  <div class="teamchip rv d1">NBA CHINA GAMES 2026<span>上海 · 北京 · 深圳 · 澳门</span></div>
+  <div class="eyebrow rv d1">数字展厅 DIGITAL SHOWROOM — 篮球联结文化</div>
+  <div class="display-en rv d2">Basketball <span style="color:var(--acc)">unites</span> cultures.</div>
+  <div class="display-cn rv d3">走进中国赛的<b>数字大厅</b></div>
+  <div class="sub rv d4">滚动向前 · 三翼屏幕墙 · 点击任意屏幕查看详情</div>
+  <div class="ctas rv d4">
+    <button class="btn pri" data-goto="4" data-hover>直达三屏厅 <span>&rarr;</span></button>
+    <button class="btn ghost" data-goto="1" data-hover>开始参观</button>
+  </div>
+</section>
+
+<!-- S1 WEST WING -->
+<section class="ov side" id="ov1">
+  <div class="eyebrow">west wing · overview &amp; schedule</div>
+  <h2>左翼 · <b>概览与赛程</b></h2>
+  <div class="note">EVENT OVERVIEW × SCHEDULE — 点击任一屏幕查看四城赛程</div>
+</section>
+
+<!-- S2 CENTERPIECE -->
+<section class="ov side" id="ov2">
+  <div class="eyebrow">the centerpiece · live</div>
+  <h2>主屏 · <b>整届赛事</b></h2>
+  <div class="note">LIVE / GAME STATS / SHOT CHART — 点击主屏幕查看数据</div>
+</section>
+
+<!-- S3 EAST WING -->
+<section class="ov side r" id="ov3">
+  <div class="eyebrow">east wing · teams &amp; city tour</div>
+  <h2>右翼 · <b>球队与城市</b></h2>
+  <div class="note">TEAMS × CITY TOUR — 点击屏幕查看球星与四城地标</div>
+</section>
+
+<!-- S4 THE LOUNGE -->
+<section class="ov" id="ov4">
+  <div class="eyebrow">the lounge · pick one</div>
+  <div class="display-en" style="font-size:clamp(30px,4.6vw,64px)">Three screens. <span style="color:var(--acc2)">Pick any.</span></div>
+  <div class="display-cn">三块屏幕，<b>任选其一</b>。</div>
+  <div class="sub" style="margin-top:2.4vh">赛程 · 直播 · 球队 — 点击选择你的屏幕</div>
+  <div class="badges" style="margin-top:4.6vh;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:760px">
+    <span style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-dim);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:4px 9px">JAN 14 SHANGHAI</span>
+    <span style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-dim);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:4px 9px">JAN 17 BEIJING</span>
+    <span style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-dim);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:4px 9px">JAN 20 SHENZHEN</span>
+    <span style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-dim);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:4px 9px">JAN 23 MACAO</span>
+  </div>
+  <div class="foot" style="margin-top:3.4vh;font-size:11px;color:var(--ink-faint);letter-spacing:.12em;max-width:640px;line-height:2">
+    BASKETBALL UNITES CULTURES · 数字展厅概念稿<br>交互引擎复刻自 BROADCAST CODE 12 官网（WebGL 滚动推进）
+  </div>
+</section>
+
+<div id="modal">
+  <div class="m-card">
+    <button class="m-close" id="mClose" data-hover>&times;</button>
+    <canvas id="mCnv" width="940" height="470"></canvas>
+    <div class="m-body">
+      <div class="m-en" id="mEn"></div>
+      <h3 id="mCn"></h3>
+      <p id="mDesc"></p>
+      <ul id="mUl"></ul>
+    </div>
+  </div>
+</div>
+
+<div id="rail"></div>
+<div id="score"><span class="live"></span>CHINA GAMES 2026 · 112 : 108 · MACAO JAN 23</div>
+<div id="hint"><span>滚 动 向 前</span><div class="line"></div></div>
+<div id="cursor"><div class="ring"></div><div class="dot"></div></div>
+
+<div id="loader">
+  <div class="mark">26</div>
+  <div class="t">Basketball unites cultures …</div>
+  <div class="bar"><i id="ldBar"></i></div>
+  <div class="num" id="ldNum">000</div>
+</div>
+
+<div id="nogl">
+  <h1>China Games 2026</h1>
+  <p>你的浏览器不支持 WebGL2，无法进入 3D 展厅。<br>请使用最新版 Chrome / Edge 访问。</p>
+</div>
+
+<noscript><div style="position:fixed;inset:0;z-index:99;background:#0a0812;color:#f7f1e6;display:flex;align-items:center;justify-content:center">需要启用 JavaScript</div></noscript>
+
+<script>
+"use strict";
+/* ============================================================
+   NBA China Games 2026 数字展厅
+   — 交互引擎复刻自 aws/web/index.html（Broadcast Code 12）：
+     WebGL2 滚动驱动 · 相机沿轨道向纵深推进 · 飘浮面板点击
+     · 导航轨 · 自定义光标 · 粒子 · 模态详情 · 加载器
+   — 画面内容 = 附件1（中国赛展厅三重分布屏幕墙）：
+     左翼 EVENT OVERVIEW / SCHEDULE · 中央灯箱+主屏 ·
+     右翼 TEAMS / CITY TOUR · 终点三屏任选
+   — 全部纹理程序化生成，无外部媒体依赖
+   ============================================================ */
+
+/* ================= utils ================= */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+
+/* ================= shaders ================= */
+const VS_FULL=`#version 300 es
+layout(location=0) in vec2 aP;out vec2 vUv;
+void main(){vUv=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}`;
+
+const FS_BG=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 O;
+uniform vec2 uRes;uniform float uTime,uMist,uFlow;
+uniform vec3 uTop,uBot,uGlow;uniform vec2 uGlowPos;
+float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p*=2.07;a*=.5;}return v;}
+void main(){
+  vec2 uv=vUv; float ar=uRes.x/uRes.y; vec2 p=uv*vec2(ar,1.);
+  vec3 col=mix(uBot,uTop,pow(uv.y,1.3));
+  float m=fbm(p*1.7+vec2(uTime*.018+uFlow*.05,-uFlow*.045));
+  float m2=fbm(p*3.1-vec2(uTime*.012,uFlow*.02));
+  col+=uGlow*pow(max(0.,1.-length((uv-uGlowPos)*vec2(ar,1.))),2.4)*.6;
+  col=mix(col,col*(m*.75+.45)+m2*.015,uMist);
+  float vg=1.-.34*pow(length(uv-.5)*1.32,2.1);
+  col*=vg;
+  float g=h21(uv*uRes+fract(uTime)*7.31);
+  col+= (g-.5)*.045;
+  O=vec4(col,1.);
+}`;
+
+const VS_TEX=`#version 300 es
+layout(location=0) in vec2 aC;layout(location=1) in vec2 aT;
+out vec2 vT;void main(){vT=aT;gl_Position=vec4(aC,0.,1.);}`;
+const FS_TEX=`#version 300 es
+precision mediump float;in vec2 vT;out vec4 O;
+uniform sampler2D uTex;uniform float uA;
+void main(){vec4 c=texture(uTex,vT);O=vec4(c.rgb*c.a,c.a*uA);}`;
+
+const VS_PTS=`#version 300 es
+layout(location=0) in vec3 aP;layout(location=1) in float aS;
+uniform mat4 uV,uP;uniform float uPx,uTime;
+out float vS;out float vF;
+void main(){
+  vec3 p=aP;
+  p.y+=sin(uTime*.4+aS*17.) *.5;
+  p.x+=cos(uTime*.3+aS*23.) *.4;
+  vec4 mv=uV*vec4(p,1.);
+  gl_Position=uP*mv;
+  gl_PointSize=clamp(120./max(1.,-mv.z),1.,13.)*uPx;
+  vS=aS;
+  vF=smoothstep(2.,10.,-mv.z)*smoothstep(120.,60.,-mv.z);
+}`;
+const FS_PTS=`#version 300 es
+precision mediump float;in float vS;in float vF;out vec4 O;
+void main(){
+  float d=length(gl_PointCoord-.5);
+  float a=smoothstep(.5,.08,d)*vF*(.25+.35*vS);
+  vec3 c=mix(vec3(1.,.78,.42),vec3(.45,.7,1.),step(.82,vS));
+  O=vec4(c*a,a);
+}`;
+
+const VS_MES=`#version 300 es
+layout(location=0) in vec3 aP;layout(location=1) in vec2 aT;
+uniform mat4 uV,uP,uM;
+out vec3 vN;out float vZ;out vec2 vT;
+void main(){vec4 wp=uM*vec4(aP,1.);vec4 mv=uV*wp;
+  vN=mat3(uV)*mat3(uM)*vec3(0.,0.,1.);vZ=-mv.z;vT=aT;gl_Position=uP*mv;}`;
+const FS_MES=`#version 300 es
+precision mediump float;in vec3 vN;in float vZ;in vec2 vT;out vec4 O;
+uniform sampler2D uTex;uniform vec3 uGlow;uniform float uGlowAmt;
+void main(){
+  vec3 N=normalize(vN);
+  float d=max(dot(N,normalize(vec3(.3,.8,.5))),0.);
+  vec3 c=texture(uTex,vT).rgb*(.45+.75*d);
+  float fr=pow(1.-max(dot(N,vec3(0.,0.,1.)),0.),2.);
+  c+=uGlow*uGlowAmt*(fr*.9+.22);
+  c=mix(c,vec3(.01,.007,.006),smoothstep(40.,130.,vZ));
+  O=vec4(c,1.);
+}`;
+
+/* ================= gl setup ================= */
+const cv=$("#gl");
+const gl=cv.getContext("webgl2",{antialias:true,alpha:false});
+function fatal(){ $("#nogl").style.display="block"; $("#loader").style.display="none";
+  document.body.classList.add("ready"); document.body.style.cursor="auto"; }
+if(!gl){ fatal(); throw new Error("no webgl2"); }
+
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+function prog(vs,fs){const p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
+const pBG=prog(VS_FULL,FS_BG), pTEX=prog(VS_TEX,FS_TEX), pPTS=prog(VS_PTS,FS_PTS), pMEST=prog(VS_MES,FS_MES);
+const U=(p,n)=>gl.getUniformLocation(p,n);
+
+const vaoTri=gl.createVertexArray();gl.bindVertexArray(vaoTri);
+const triBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,triBuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+
+const vaoQuad=gl.createVertexArray();gl.bindVertexArray(vaoQuad);
+const quadVbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quadVbo);
+gl.bufferData(gl.ARRAY_BUFFER,16*4,gl.DYNAMIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,16,0);
+gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,16,8);
+const quadIbo=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,quadIbo);
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),gl.STATIC_DRAW);
+
+/* particles — golden hall dust */
+const PN=reduceMotion?160:340;
+const pdata=new Float32Array(PN*4);
+for(let i=0;i<PN;i++){
+  pdata[i*4]= (Math.random()*2-1)*15;
+  pdata[i*4+1]=(Math.random()*2-1)*8;
+  pdata[i*4+2]= 8-Math.random()*200;
+  pdata[i*4+3]=Math.random();
+}
+const vaoPts=gl.createVertexArray();gl.bindVertexArray(vaoPts);
+const ptsBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ptsBuf);
+gl.bufferData(gl.ARRAY_BUFFER,pdata,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,16,0);
+gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,1,gl.FLOAT,false,16,12);
+gl.bindVertexArray(null);
+
+/* ================= texture helpers ================= */
+function setStore(flip,premul){
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,flip);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,premul);
+}
+function texParams(){
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+}
+function uploadCanvas(cnv,flip=true){
+  setStore(flip,true);
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cnv);
+  texParams();gl.generateMipmap(gl.TEXTURE_2D);
+  return t;
+}
+function reupload(t,cnv,flip=true){
+  setStore(flip,true);
+  gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cnv);
+  gl.generateMipmap(gl.TEXTURE_2D);
+}
+function makeTex(w,h,draw){ /* returns {tex,cnv} — canvas kept for modal previews */
+  const cnv=document.createElement("canvas");cnv.width=w;cnv.height=h;
+  draw(cnv.getContext("2d"),w,h);
+  return {tex:uploadCanvas(cnv,true),cnv};
+}
+
+/* ================= texture painters ================= */
+
+/* polished cream marble floor with red-gold veins */
+const tMarble=makeTex(2048,2048,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#efe5d3");g.addColorStop(.5,"#e7dbc6");g.addColorStop(1,"#e9ddc9");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<26;i++){ /* soft blotches */
+    const x=Math.random()*w,y=Math.random()*h,r=180+Math.random()*420;
+    const rg=c.createRadialGradient(x,y,0,x,y,r);
+    const warm=Math.random()<.5;
+    rg.addColorStop(0,warm?"rgba(196,148,92,.10)":"rgba(160,120,70,.09)");
+    rg.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=rg;c.fillRect(x-r,y-r,r*2,r*2);
+  }
+  for(let i=0;i<90;i++){ /* veins */
+    const x0=Math.random()*w,y0=Math.random()*h;
+    c.strokeStyle=Math.random()<.3
+      ?`rgba(190,140,64,${(.04+Math.random()*.07).toFixed(3)})`
+      :`rgba(150,80,52,${(.04+Math.random()*.08).toFixed(3)})`;
+    c.lineWidth=.8+Math.random()*2.4;
+    c.beginPath();c.moveTo(x0,y0);
+    let x=x0,y=y0;
+    for(let k=0;k<5;k++){
+      x+=(Math.random()-.5)*420;y+=(Math.random()-.5)*420;
+      c.quadraticCurveTo(x+(Math.random()-.5)*160,y+(Math.random()-.5)*160,x,y);
+    }
+    c.stroke();
+  }
+  c.strokeStyle="rgba(120,98,74,.22)";c.lineWidth=3;
+  for(let k=0;k<=4;k++){
+    c.beginPath();c.moveTo(k*w/4,0);c.lineTo(k*w/4,h);c.stroke();
+    c.beginPath();c.moveTo(0,k*h/4);c.lineTo(w,k*h/4);c.stroke();
+  }
+  const vg=c.createRadialGradient(w/2,h/2,w*.2,w/2,h/2,w*.75);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(60,40,20,.10)");
+  c.fillStyle=vg;c.fillRect(0,0,w,h);
+});
+
+/* gilded ceiling with chandelier rings */
+const tCeil=makeTex(1024,1024,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#2e2009");g.addColorStop(1,"#241806");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  const rg=c.createRadialGradient(w/2,h/2,0,w/2,h/2,430);
+  rg.addColorStop(0,"rgba(255,196,96,.42)");rg.addColorStop(.4,"rgba(255,180,80,.14)");
+  rg.addColorStop(1,"rgba(0,0,0,0)");
+  c.fillStyle=rg;c.fillRect(0,0,w,h);
+  c.strokeStyle="rgba(240,190,100,.30)";c.lineWidth=4;
+  [130,210,290].forEach(r=>{c.beginPath();c.arc(w/2,h/2,r,0,7);c.stroke();});
+  for(let k=0;k<26;k++){
+    const a=k/26*Math.PI*2,r=250;
+    c.fillStyle=k%3?"rgba(255,214,130,.9)":"rgba(255,244,220,.95)";
+    c.beginPath();c.arc(w/2+Math.cos(a)*r,h/2+Math.sin(a)*r,5,0,7);c.fill();
+  }
+  c.strokeStyle="rgba(226,169,79,.14)";c.lineWidth=2;
+  for(let k=0;k<8;k++){
+    c.beginPath();c.moveTo(w/2,h/2);
+    c.lineTo(w/2+Math.cos(k/8*6.283)*520,h/2+Math.sin(k/8*6.283)*520);c.stroke();
+  }
+  const vg=c.createRadialGradient(w/2,h/2,w*.25,w/2,h/2,w*.75);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.4)");
+  c.fillStyle=vg;c.fillRect(0,0,w,h);
+});
+
+/* champagne metal column with baked LED strip */
+const tColumn=makeTex(256,1024,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,w,0);
+  g.addColorStop(0,"#6e5b3c");g.addColorStop(.28,"#d9c391");
+  g.addColorStop(.5,"#b09a68");g.addColorStop(.75,"#e6d2a2");g.addColorStop(1,"#5c4b30");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let x=0;x<w;x+=7){ /* brushed streaks */
+    c.fillStyle=`rgba(255,240,210,${(Math.random()*.05).toFixed(3)})`;
+    c.fillRect(x,0,2,h);
+  }
+  c.fillStyle="#1a1408";c.fillRect(w-40,0,26,h); /* LED channel */
+  for(let y=14;y<h;y+=26){
+    const on=Math.random()<.8;
+    c.fillStyle=on?(y%52<26?"rgba(255,214,130,.98)":"rgba(255,248,230,.95)"):"rgba(120,90,40,.5)";
+    c.beginPath();c.arc(w-27,y,5.5,0,7);c.fill();
+    if(on){c.fillStyle="rgba(255,200,90,.22)";c.beginPath();c.arc(w-27,y,11,0,7);c.fill();}
+  }
+  c.fillStyle="rgba(30,22,10,.85)";c.fillRect(0,0,w,26);c.fillRect(0,h-26,w,26); /* cap & base */
+});
+
+/* warm radial glow backdrop */
+const tGlow=makeTex(512,512,(c,w,h)=>{
+  const rg=c.createRadialGradient(w/2,h*.44,0,w/2,h*.44,w*.52);
+  rg.addColorStop(0,"rgba(255,196,102,.95)");
+  rg.addColorStop(.45,"rgba(255,170,80,.42)");
+  rg.addColorStop(1,"rgba(255,150,60,0)");
+  c.fillStyle=rg;c.fillRect(0,0,w,h);
+});
+
+/* ---------- screen painters (the showroom wall) ---------- */
+const TEAMC={
+  LAL:["#552583","#fdb927"], GSW:["#1d428a","#ffd100"], MIL:["#00471b","#eee1c6"],
+  NYK:["#006bb6","#f58426"], LAC:["#c8102e","#1d428a"], DAL:["#00538c","#b8c4ca"],
+  MIA:["#98002e","#f9a01b"], PHI:["#006bb6","#ed174c"]
+};
+function teamBadge(c,x,y,r,ab){
+  const [c1,c2]=TEAMC[ab];
+  c.fillStyle=c1;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  c.strokeStyle=c2;c.lineWidth=r*.16;c.beginPath();c.arc(x,y,r*.8,0,7);c.stroke();
+  c.fillStyle="#fff";c.font=`800 ${Math.round(r*.62)}px Consolas,monospace`;
+  c.textAlign="center";c.textBaseline="middle";c.fillText(ab,x,y+1);
+  c.textAlign="left";c.textBaseline="alphabetic";
+}
+
+/* banner lightbox above the main screen */
+const tBanner=makeTex(2048,360,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#101736");g.addColorStop(.5,"#0a0f26");g.addColorStop(1,"#080b1c");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  const rg=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.4);
+  rg.addColorStop(0,"rgba(90,120,220,.16)");rg.addColorStop(1,"rgba(0,0,0,0)");
+  c.fillStyle=rg;c.fillRect(0,0,w,h);
+  c.strokeStyle="rgba(226,169,79,.9)";c.lineWidth=6;c.strokeRect(10,10,w-20,h-20);
+  c.strokeStyle="rgba(255,255,255,.14)";c.lineWidth=2;c.strokeRect(22,22,w-44,h-44);
+  for(let x=48;x<w-48;x+=34){ /* LED dot rows */
+    c.fillStyle=Math.random()<.5?"rgba(255,214,130,.9)":"rgba(255,244,220,.4)";
+    c.beginPath();c.arc(x,32,5,0,7);c.fill();
+    c.beginPath();c.arc(w-x,h-32,5,0,7);c.fill();
+  }
+  c.textAlign="center";
+  c.fillStyle="#c8102e";rr(c,w/2-700,h/2-74,96,86,12);c.fill();
+  c.fillStyle="#fff";
+  c.beginPath();c.arc(w/2-652,h/2-38,11,0,7);c.fill();
+  c.beginPath();c.moveTo(w/2-678,h/2+2);c.quadraticCurveTo(w/2-652,h/2-32,w/2-626,h/2+2);c.closePath();c.fill();
+  c.font="900 54px Consolas,monospace";c.fillText("NBA",w/2-688,h/2+56);
+  c.fillStyle="#fff";c.font="900 118px 'Segoe UI',sans-serif";
+  c.fillText("CHINA GAMES 2026",w/2+96,h/2+22);
+  c.fillStyle="#f6d9a0";c.font="italic 600 38px Georgia,serif";
+  c.fillText("Presented by Taobao 88VIP",w/2+70,h/2+84);
+  c.textAlign="left";
+});
+
+/* EVENT OVERVIEW — night skyline over the Huangpu */
+const tEvent=makeTex(1024,1280,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#131c44");g.addColorStop(.55,"#0b1230");g.addColorStop(1,"#070a1c");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<150;i++){ /* stars */
+    c.fillStyle=`rgba(255,255,255,${(.15+Math.random()*.6).toFixed(2)})`;
+    c.fillRect(Math.random()*w,Math.random()*h*.55,1.6,1.6);
+  }
+  const mg=c.createRadialGradient(830,150,0,830,150,220);
+  mg.addColorStop(0,"rgba(246,217,160,.35)");mg.addColorStop(1,"rgba(0,0,0,0)");
+  c.fillStyle=mg;c.fillRect(0,0,w,h);
+  c.fillStyle="#0c1430"; /* back skyline */
+  let x=0;const seed=[.3,.5,.35,.6,.4,.55,.3,.5,.45,.35,.5,.4];
+  seed.forEach((s,i)=>{const bw=60+((i*37)%50),bh=120+s*260;
+    c.fillRect(x,h*.62-bh,bw,bh);x+=bw+14;});
+  c.save(); /* Oriental Pearl tower */
+  c.strokeStyle="#28407e";c.lineWidth=10;
+  c.beginPath();c.moveTo(660,900);c.lineTo(686,320);c.stroke();
+  const spheres=[[672,400,46],[672,520,34],[672,640,24]];
+  spheres.forEach(([sx,sy,sr])=>{
+    const sg=c.createRadialGradient(sx-8,sy-8,2,sx,sy,sr);
+    sg.addColorStop(0,"#ffd9ec");sg.addColorStop(.6,"#e88ab8");sg.addColorStop(1,"#9a5a8e");
+    c.fillStyle=sg;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();
+  });
+  c.strokeStyle="#c8102e";c.lineWidth=5;
+  c.beginPath();c.moveTo(686,320);c.lineTo(686,240);c.stroke();
+  c.fillStyle="#ff5a5a";c.beginPath();c.arc(686,232,7,0,7);c.fill();
+  c.restore();
+  c.fillStyle="#080d20"; /* front blocks with lit windows */
+  [[0,560,150,340],[190,600,120,300],[760,580,130,320],[920,620,104,280],[340,640,90,260]].forEach(([bx,by,bw,bh])=>{
+    c.fillRect(bx,by,bw,bh);
+    for(let yy=by+18;yy<by+bh-14;yy+=26)for(let xx=bx+14;xx<bx+bw-12;xx+=24)
+      if(Math.random()<.34){c.fillStyle="rgba(255,208,120,.75)";c.fillRect(xx,yy,8,10);c.fillStyle="#080d20";}
+  });
+  const sg2=c.createLinearGradient(0,h*.66,0,h); /* text scrim */
+  sg2.addColorStop(0,"rgba(7,10,26,0)");sg2.addColorStop(1,"rgba(5,7,18,.96)");
+  c.fillStyle=sg2;c.fillRect(0,h*.66,w,h*.34);
+  c.textAlign="center";
+  c.fillStyle="#e2a94f";c.font="700 34px Consolas,monospace";
+  c.fillText("E V E N T   O V E R V I E W",w/2,h-386);
+  c.fillStyle="#fff";c.font="900 78px 'Segoe UI',sans-serif";
+  c.fillText("CHINA GAMES 2026",w/2,h-300);
+  c.fillStyle="rgba(246,217,160,.85)";c.font="600 30px 'Segoe UI',sans-serif";
+  c.fillText("B A S K E T B A L L   U N I T E S   C U L T U R E S",w/2,h-240);
+  c.fillStyle="#c8102e";rr(c,w/2-160,h-190,320,8,4);c.fill();
+  c.fillStyle="rgba(255,255,255,.55)";c.font="600 26px 'Microsoft YaHei',sans-serif";
+  c.fillText("四 城 四 战 · 一 展 尽 览",w/2,h-130);
+  c.textAlign="left";
+  c.strokeStyle="rgba(226,169,79,.85)";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+});
+
+/* SCHEDULE — four cities, four games */
+const GAMES=[
+  ["JAN 14","SHANGHAI","上海 · 梅赛德斯-奔驰文化中心","LAL","GSW"],
+  ["JAN 17","BEIJING","北京 · 凯迪拉克中心","MIL","NYK"],
+  ["JAN 20","SHENZHEN","深圳 · 大运中心","LAC","DAL"],
+  ["JAN 23","MACAO","澳门 · 金光综艺馆","MIA","PHI"]
+];
+const tSched=makeTex(1280,800,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#0d1534");g.addColorStop(1,"#070b1e");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle="#e2a94f";c.font="700 26px Consolas,monospace";
+  c.fillText("FOUR CITIES · FOUR GAMES",60,88);
+  c.fillStyle="#fff";c.font="900 76px 'Segoe UI',sans-serif";
+  c.fillText("SCHEDULE",58,164);
+  c.fillStyle="rgba(246,217,160,.8)";c.font="600 30px 'Microsoft YaHei',sans-serif";
+  c.fillText("赛 程",62,206);
+  c.textAlign="right";c.fillStyle="rgba(246,217,160,.75)";c.font="700 30px Consolas,monospace";
+  c.fillText("2026 · JAN",w-58,90);c.textAlign="left";
+  GAMES.forEach((row,k)=>{
+    const y=248+k*134;
+    c.fillStyle=k===3?"rgba(200,16,46,.14)":"rgba(255,255,255,.05)";
+    rr(c,50,y,1180,116,16);c.fill();
+    c.strokeStyle=k===3?"rgba(200,16,46,.65)":"rgba(246,217,164,.2)";
+    c.lineWidth=2;rr(c,50,y,1180,116,16);c.stroke();
+    c.fillStyle="#c8102e";rr(c,78,y+34,110,48,10);c.fill();
+    c.fillStyle="#fff";c.font="800 26px Consolas,monospace";
+    c.fillText(row[0],92,y+66);
+    c.fillStyle="#fff";c.font="800 44px 'Segoe UI',sans-serif";
+    c.fillText(row[1],220,y+62);
+    c.fillStyle="rgba(194,179,154,.8)";c.font="300 22px 'Microsoft YaHei',sans-serif";
+    c.fillText(row[2],222,y+94);
+    teamBadge(c,920,y+58,36,row[3]);
+    c.fillStyle="#f6d9a0";c.font="italic 700 30px Georgia,serif";
+    c.fillText("vs",972,y+70);
+    teamBadge(c,1050,y+58,36,row[4]);
+    if(k===3){
+      c.fillStyle="rgba(200,16,46,.9)";c.font="800 20px Consolas,monospace";
+      c.fillText("FINAL · 决赛日",1120,y+36);
+    }
+  });
+  c.strokeStyle="rgba(226,169,79,.85)";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+});
+
+/* precomputed randoms for the live main screen (stable across redraws) */
+const MAIN_R=(()=>{let s=42;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  return {crowd:Array.from({length:560},()=>[r(),r(),r()]),
+          shotsM:Array.from({length:16},()=>[.34+r()*.56,r()]),
+          shotsX:Array.from({length:12},()=>[.34+r()*.5,r()]),
+          players:Array.from({length:10},()=>[r(),r()])};})();
+function drawMain(c,w,h,t){
+  const HB=96;
+  let g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#0e1738");g.addColorStop(1,"#070b1e");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  /* header */
+  c.fillStyle="rgba(6,9,24,.92)";c.fillRect(0,0,w,HB);
+  c.fillStyle="#c8102e";rr(c,36,20,64,52,10);c.fill();
+  c.fillStyle="#fff";
+  c.beginPath();c.arc(68,40,8,0,7);c.fill();
+  c.beginPath();c.moveTo(55,66);c.quadraticCurveTo(68,42,81,66);c.closePath();c.fill();
+  c.font="900 40px Consolas,monospace";c.fillText("NBA",116,60);
+  c.fillStyle="#fff";c.font="800 42px 'Segoe UI',sans-serif";
+  c.fillText("CHINA GAMES 2026",246,60);
+  const liveA=.5+.5*Math.sin(t*3.4);
+  c.fillStyle=`rgba(200,16,46,${(.55+.45*liveA).toFixed(3)})`;
+  rr(c,w-580,26,118,42,21);c.fill();
+  c.fillStyle="#fff";c.font="800 26px Consolas,monospace";c.fillText("LIVE",w-548,55);
+  const secs=161-Math.floor(t%150);
+  c.fillStyle="rgba(246,217,160,.92)";c.font="700 28px Consolas,monospace";
+  c.fillText(`Q4 0${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} · MACAO JAN 23`,w-436,55);
+  /* left menu */
+  c.fillStyle="rgba(8,12,30,.78)";c.fillRect(0,HB,300,h-HB);
+  const items=[["LIVE",true],["SCHEDULE",false],["TEAMS",false],["ANALYTICS",false],["HIGHLIGHTS",false]];
+  items.forEach((it,i)=>{
+    const y=170+i*86;
+    if(it[1]){
+      c.fillStyle="rgba(200,16,46,.9)";c.fillRect(0,y-40,6,52);
+      c.fillStyle="rgba(200,16,46,.2)";rr(c,26,y-44,248,60,12);c.fill();
+      c.fillStyle="#fff";
+      c.beginPath();c.arc(58,y-14,7,0,7);
+      c.fillStyle=`rgba(255,110,110,${(.5+.5*liveA).toFixed(2)})`;c.fill();
+      c.fillStyle="#fff";
+    } else c.fillStyle="#7d8db5";
+    c.font="700 30px 'Segoe UI',sans-serif";
+    c.fillText(it[0],86,y-14);
+  });
+  c.fillStyle="rgba(125,141,181,.6)";c.font="600 20px Consolas,monospace";
+  c.fillText("CHINA GAMES 2026",34,h-40);
+  /* center arena view */
+  const AX=300,AW=1148,AY=HB,AH=770;
+  g=c.createLinearGradient(0,AY,0,AY+AH);
+  g.addColorStop(0,"#050814");g.addColorStop(.4,"#0a1226");g.addColorStop(1,"#060a18");
+  c.fillStyle=g;c.fillRect(AX,AY,AW,AH);
+  c.fillStyle="#0c1226";c.fillRect(AX,AY,AW,190); /* stands */
+  MAIN_R.crowd.forEach(p=>{
+    const px=AX+p[0]*AW,py=AY+8+p[1]*172;
+    c.fillStyle=`rgba(${180+Math.floor(p[2]*70)},${150+Math.floor(p[2]*60)},210,.28)`;
+    c.fillRect(px,py,2.4,2.4);
+  });
+  for(let i=0;i<6;i++){ /* floodlights */
+    const fg=c.createRadialGradient(AX+AW*(.12+i*.15),AY+30,0,AX+AW*(.12+i*.15),AY+30,240);
+    fg.addColorStop(0,"rgba(255,240,200,.14)");fg.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=fg;c.fillRect(AX,AY,AW,300);
+  }
+  const FY=AY+250,FH=AH-250-24; /* court trapezoid */
+  const fg2=c.createLinearGradient(0,FY,0,FY+FH);
+  fg2.addColorStop(0,"#8a5a2a");fg2.addColorStop(.5,"#a06a34");fg2.addColorStop(1,"#7a4e24");
+  c.fillStyle=fg2;
+  c.beginPath();
+  c.moveTo(AX+180,FY);c.lineTo(AX+AW-180,FY);
+  c.lineTo(AX+AW-40,FY+FH);c.lineTo(AX+40,FY+FH);c.closePath();c.fill();
+  c.strokeStyle="rgba(245,239,232,.85)";c.lineWidth=4;
+  c.beginPath();c.ellipse(AX+AW/2,FY+FH/2,AW*.3,FH*.34,0,0,7);c.stroke();
+  c.beginPath();c.ellipse(AX+AW/2,FY+FH/2,AW*.12,FH*.14,0,0,7);c.stroke();
+  const shg=c.createRadialGradient(AX+AW/2,FY+FH/2,0,AX+AW/2,FY+FH/2,AW*.5);
+  shg.addColorStop(0,"rgba(255,220,150,.25)");shg.addColorStop(1,"rgba(0,0,0,.3)");
+  c.fillStyle=shg;c.beginPath();
+  c.moveTo(AX+180,FY);c.lineTo(AX+AW-180,FY);
+  c.lineTo(AX+AW-40,FY+FH);c.lineTo(AX+40,FY+FH);c.closePath();c.fill();
+  MAIN_R.players.forEach((p,i)=>{ /* 10 players */
+    const px=AX+240+p[0]*(AW-480),py=FY+26+p[1]*(FH-52);
+    c.fillStyle=i<5?"rgba(90,140,255,.35)":"rgba(242,199,108,.35)";
+    c.beginPath();c.arc(px,py,17,0,7);c.fill();
+    c.fillStyle=i<5?"#5b8cff":"#f2c76c";
+    c.beginPath();c.arc(px,py,10,0,7);c.fill();
+  });
+  const bx=AX+AW/2+Math.sin(t*.7)*AW*.3,by=FY+FH*.42+Math.cos(t*1.1)*FH*.2;
+  c.fillStyle="rgba(255,140,60,.3)";c.beginPath();c.arc(bx,by,13,0,7);c.fill();
+  c.fillStyle="#ff8a3d";c.beginPath();c.arc(bx,by,7,0,7);c.fill();
+  c.fillStyle="rgba(8,5,4,.8)";rr(c,AX+AW-330,AY+16,300,54,10);c.fill(); /* mini scoreboard */
+  c.strokeStyle="rgba(226,169,79,.7)";c.lineWidth=2;rr(c,AX+AW-330,AY+16,300,54,10);c.stroke();
+  c.fillStyle="#fff";c.font="800 30px Consolas,monospace";
+  c.fillText("112 : 108",AX+AW-306,AY+54);
+  c.fillStyle="#34d399";c.font="700 22px Consolas,monospace";
+  c.fillText("Q4",AX+AW-126,AY+52);
+  /* right stats panel */
+  const RX=AX+AW,RW=w-RX;
+  c.fillStyle="rgba(10,14,34,.92)";c.fillRect(RX,HB,RW,770);
+  c.fillStyle="#e2a94f";c.font="700 30px Consolas,monospace";
+  c.fillText("GAME STATS",RX+44,166);
+  teamBadge(c,RX+86,262,44,"GSW");
+  teamBadge(c,RX+RW-86,262,44,"LAL");
+  c.textAlign="center";
+  c.fillStyle="#fff";c.font="900 84px Consolas,monospace";
+  c.fillText("112 : 108",RX+RW/2,290);
+  c.fillStyle="rgba(246,217,160,.6)";c.font="600 24px Consolas,monospace";
+  c.fillText("GSW  vs  LAL",RX+RW/2,330);
+  c.textAlign="left";
+  const stats=[["FG %",48,45],["REB",42,38],["AST",26,23],["PTS IN PAINT",56,50]];
+  stats.forEach((s,i)=>{
+    const y=400+i*96;
+    c.fillStyle="rgba(255,255,255,.06)";rr(c,RX+34,y-26,RW-68,72,10);c.fill();
+    c.fillStyle="#fff";c.font="700 22px 'Segoe UI',sans-serif";
+    c.fillText(String(s[1]),RX+52,y+18);
+    c.textAlign="right";c.fillText(String(s[2]),RX+RW-52,y+18);c.textAlign="left";
+    c.fillStyle="rgba(246,217,160,.85)";c.font="600 19px 'Segoe UI',sans-serif";
+    c.textAlign="center";c.fillText(s[0],RX+RW/2,y+16);c.textAlign="left";
+    const bw=170;
+    c.fillStyle="rgba(91,140,255,.85)";rr(c,RX+RW/2-40-bw*s[1]/60,y+32,bw*s[1]/60,9,4);c.fill();
+    c.fillStyle="rgba(226,169,79,.9)";rr(c,RX+RW/2+40,y+32,bw*s[2]/60,9,4);c.fill();
+  });
+  /* bottom shot chart */
+  const SY=HB+770,SH=h-SY-14;
+  c.fillStyle="rgba(6,9,22,.95)";c.fillRect(AX,SY,AW,SH);
+  c.fillStyle="#e2a94f";c.font="700 30px Consolas,monospace";
+  c.fillText("SHOT CHART",AX+44,SY+52);
+  const cx0=AX+90,cy0=SY+SH/2+8;
+  c.strokeStyle="rgba(245,239,232,.6)";c.lineWidth=3;
+  c.strokeRect(cx0,cy0-150,520,300);
+  c.beginPath();c.arc(cx0+40,cy0,90,Math.PI*.5,Math.PI*1.5);c.stroke();
+  c.beginPath();c.arc(cx0+40,cy0,24,0,7);c.stroke();
+  c.fillStyle="#ff8a3d";c.beginPath();c.arc(cx0+40,cy0,9,0,7);c.fill();
+  MAIN_R.shotsM.forEach(p=>{
+    c.fillStyle="rgba(91,140,255,.92)";
+    c.beginPath();c.arc(cx0+80+p[0]*430,cy0-140+p[1]*280,8,0,7);c.fill();
+  });
+  MAIN_R.shotsX.forEach(p=>{
+    c.strokeStyle="rgba(255,77,77,.9)";c.lineWidth=3;
+    c.beginPath();c.arc(cx0+80+p[0]*430,cy0-140+p[1]*280,8,0,7);c.stroke();
+  });
+  c.fillStyle="#5b8cff";c.font="600 24px Consolas,monospace";
+  c.fillText("● MADE",AX+700,SY+SH-58);
+  c.strokeStyle="rgba(255,77,77,.9)";c.lineWidth=3;
+  c.beginPath();c.arc(AX+724,SY+SH-96,9,0,7);c.stroke();
+  c.fillStyle="rgba(255,120,120,.95)";c.font="600 24px Consolas,monospace";
+  c.fillText("MISS",AX+744,SY+SH-88);
+  c.fillStyle="rgba(194,179,154,.75)";c.font="300 26px 'Microsoft YaHei',sans-serif";
+  c.fillText("投篮分布 — 蓝为命中，红为打铁",AX+44,SY+SH-16);
+  /* frame + gloss */
+  c.strokeStyle="rgba(226,169,79,.9)";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+  c.strokeStyle="rgba(255,255,255,.12)";c.lineWidth=2;c.strokeRect(14,14,w-28,h-28);
+}
+const tMain=makeTex(2048,1152,(c,w,h)=>drawMain(c,w,h,0));
+
+/* TEAMS — jersey cards */
+const tTeams=makeTex(1280,800,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#0d1534");g.addColorStop(1,"#070b1e");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle="#e2a94f";c.font="700 26px Consolas,monospace";
+  c.fillText("ALL-STAR GALLERY",60,88);
+  c.fillStyle="#fff";c.font="900 76px 'Segoe UI',sans-serif";
+  c.fillText("TEAMS",58,164);
+  c.fillStyle="rgba(246,217,160,.8)";c.font="600 30px 'Microsoft YaHei',sans-serif";
+  c.fillText("球 星 巡 礼",62,206);
+  const teams=[["LAL","LAKERS",23],["GSW","WARRIORS",30],["MIL","BUCKS",34],["NYK","KNICKS",11]];
+  teams.forEach((tm,k)=>{
+    const x=48+k*306,y=248,cw2=272,ch2=486;
+    const [c1,c2]=TEAMC[tm[0]];
+    const cg=c.createLinearGradient(0,y,0,y+ch2);
+    cg.addColorStop(0,c1);cg.addColorStop(1,"rgba(4,6,16,.94)");
+    c.fillStyle=cg;rr(c,x,y,cw2,ch2,18);c.fill();
+    c.strokeStyle="rgba(255,255,255,.22)";c.lineWidth=2;rr(c,x,y,cw2,ch2,18);c.stroke();
+    c.fillStyle="#fff";c.font="900 46px Consolas,monospace";
+    c.fillText(tm[0],x+24,y+62);
+    c.fillStyle="rgba(255,255,255,.6)";c.font="700 22px 'Segoe UI',sans-serif";
+    c.fillText(tm[1],x+25,y+94);
+    const jx=x+cw2/2,jy=y+132; /* jersey */
+    c.fillStyle=c2;
+    c.beginPath();
+    c.moveTo(jx-86,jy);
+    c.quadraticCurveTo(jx-58,jy-26,jx-30,jy-24);
+    c.lineTo(jx+30,jy-24);
+    c.quadraticCurveTo(jx+58,jy-26,jx+86,jy);
+    c.lineTo(jx+96,jy+66);
+    c.lineTo(jx+70,jy+84);
+    c.lineTo(jx+70,jy+270);
+    c.lineTo(jx-70,jy+270);
+    c.lineTo(jx-70,jy+84);
+    c.lineTo(jx-96,jy+66);
+    c.closePath();c.fill();
+    c.strokeStyle="rgba(0,0,0,.3)";c.lineWidth=4;
+    c.beginPath();c.arc(jx,jy-18,26,Math.PI,0);c.stroke();
+    c.fillStyle=tm[0]==="GSW"?"#ffd100":"#fff";
+    c.font="900 118px 'Segoe UI',sans-serif";c.textAlign="center";
+    c.fillText(String(tm[2]),jx,jy+218);
+    c.textAlign="left";
+    c.fillStyle="rgba(255,255,255,.55)";c.font="600 18px 'Microsoft YaHei',sans-serif";
+    c.fillText("CHINA GAMES 2026",x+24,y+ch2-20);
+  });
+  c.strokeStyle="rgba(226,169,79,.85)";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+});
+
+/* CITY TOUR — four landmark cards */
+const tCity=makeTex(1280,800,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#101736");g.addColorStop(1,"#070b1e");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle="#e2a94f";c.font="700 26px Consolas,monospace";
+  c.fillText("FOUR CITIES · ONE GAME",60,88);
+  c.fillStyle="#fff";c.font="900 76px 'Segoe UI',sans-serif";
+  c.fillText("CITY TOUR",58,164);
+  c.fillStyle="rgba(246,217,160,.8)";c.font="600 30px 'Microsoft YaHei',sans-serif";
+  c.fillText("城 市 巡 游",62,206);
+  const cards=[["SHANGHAI","上海",0],["BEIJING","北京",1],["SHENZHEN","深圳",2],["MACAO","澳门",3]];
+  cards.forEach((cd,k)=>{
+    const x=48+k*306,y=248,cw2=272,ch2=486;
+    const skies=[["#101c3e","#0a1230"],["#26132a","#120a18"],["#0a1e2e","#061220"],["#2c1a10","#160c06"]];
+    const sg=c.createLinearGradient(0,y,0,y+ch2);
+    sg.addColorStop(0,skies[k][0]);sg.addColorStop(1,skies[k][1]);
+    c.fillStyle=sg;rr(c,x,y,cw2,ch2,18);c.fill();
+    c.save();rr(c,x,y,cw2,ch2,18);c.clip();
+    const cx0=x+cw2/2;
+    if(k===0){ /* Shanghai */
+      c.fillStyle="#0a1228";
+      [[20,300,40,186],[240,330,34,156],[210,290,44,196]].forEach(b=>c.fillRect(x+b[0],y+b[1],b[2],b[3]));
+      c.fillStyle="#1b2c58";c.fillRect(cx0-14,y+240,28,246);
+      [[y+300,44],[y+390,34],[y+470,24]].forEach(s=>{
+        c.fillStyle="#e88ab8";c.beginPath();c.arc(cx0,s[0],s[1],0,7);c.fill();
+      });
+      c.strokeStyle="#c8102e";c.lineWidth=4;
+      c.beginPath();c.moveTo(cx0,y+236);c.lineTo(cx0,y+196);c.stroke();
+      c.fillStyle="#ff5a5a";c.beginPath();c.arc(cx0,y+190,6,0,7);c.fill();
+      for(let i=0;i<26;i++){c.fillStyle="rgba(255,214,130,.5)";
+        c.fillRect(x+10+Math.random()*(cw2-20),y+380+Math.random()*90,3,4);}
+    }else if(k===1){ /* Beijing — temple */
+      c.fillStyle="#3a2412";c.fillRect(cx0-90,y+420,180,66);
+      for(let tier=0;tier<3;tier++){
+        const ty=y+180+tier*88,tw=200-tier*44;
+        c.fillStyle="#1d3a6e";
+        c.beginPath();
+        c.moveTo(cx0-tw/2-18,ty+40);
+        c.quadraticCurveTo(cx0-tw*.2,ty-26,cx0,ty-30);
+        c.quadraticCurveTo(cx0+tw*.2,ty-26,cx0+tw/2+18,ty+40);
+        c.closePath();c.fill();
+        c.strokeStyle="#e2a94f";c.lineWidth=4;
+        c.beginPath();c.moveTo(cx0-tw/2-18,ty+40);c.lineTo(cx0+tw/2+18,ty+40);c.stroke();
+        c.fillStyle="#26182a";c.fillRect(cx0-tw*.36,ty+40,tw*.72,50);
+      }
+      c.strokeStyle="#c8102e";c.lineWidth=6;
+      for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(cx0+i*30,y+428);c.lineTo(cx0+i*30,y+486);c.stroke();}
+    }else if(k===2){ /* Shenzhen */
+      const towers=[[60,250,44,236,1],[120,290,54,196,0],[186,230,40,256,0],[226,310,30,176,0]];
+      towers.forEach(tw2=>{
+        const tg=c.createLinearGradient(0,y+tw2[1],0,y+tw2[1]+tw2[3]);
+        tg.addColorStop(0,"#12324a");tg.addColorStop(1,"#0a1e30");
+        c.fillStyle=tg;c.fillRect(x+tw2[0],y+tw2[1],tw2[2],tw2[3]);
+        for(let yy=y+tw2[1]+10;yy<y+tw2[1]+tw2[3]-8;yy+=14)
+          for(let xx=x+tw2[0]+6;xx<x+tw2[0]+tw2[2]-6;xx+=12)
+            if(Math.random()<.4){c.fillStyle="rgba(140,230,220,.55)";c.fillRect(xx,yy,5,6);}
+        if(tw2[4]){c.strokeStyle="#8ce6dc";c.lineWidth=3;
+          c.beginPath();c.moveTo(x+tw2[0]+tw2[2]/2,y+tw2[1]);c.lineTo(x+tw2[0]+tw2[2]/2,y+tw2[1]-46);c.stroke();
+          c.fillStyle="#8ce6dc";c.beginPath();c.arc(x+tw2[0]+tw2[2]/2,y+tw2[1]-50,5,0,7);c.fill();}
+      });
+    }else{ /* Macao — ruins facade */
+      c.fillStyle="#e8d9b8";
+      c.fillRect(cx0-84,y+230,168,256);
+      c.fillStyle="#c9b48c";
+      for(let tier=0;tier<4;tier++){
+        const ty=y+250+tier*58,tw=150-tier*30;
+        c.fillStyle="#8a744e";
+        c.fillRect(cx0-tw/2,ty,tw,10);
+        for(let i=0;i<3+tier;i++){
+          const dx=cx0-tw/2+((i+.5)*tw/(3+tier));
+          c.fillRect(dx-6,ty+14,12,32);
+        }
+      }
+      c.fillStyle="#d9c9a4";
+      for(let s2=0;s2<4;s2++)c.fillRect(cx0-70-s2*16,y+486,140+s2*32,12);
+    }
+    const lg=c.createLinearGradient(0,y+ch2-120,0,y+ch2);
+    lg.addColorStop(0,"rgba(5,7,18,0)");lg.addColorStop(1,"rgba(5,7,18,.94)");
+    c.fillStyle=lg;c.fillRect(x,y+ch2-120,cw2,120);
+    c.restore();
+    c.fillStyle="#fff";c.font="800 34px 'Segoe UI',sans-serif";
+    c.fillText(cd[0],x+22,y+ch2-58);
+    c.fillStyle="rgba(246,217,160,.85)";c.font="600 24px 'Microsoft YaHei',sans-serif";
+    c.fillText(cd[1],x+24,y+ch2-24);
+    c.strokeStyle="rgba(226,169,79,.5)";c.lineWidth=2;rr(c,x,y,cw2,ch2,18);c.stroke();
+  });
+  c.strokeStyle="rgba(226,169,79,.85)";c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);
+});
+
+/* basketball skin for the floating golden balls */
+const tBall=makeTex(1024,512,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,"#e8611c");g.addColorStop(.5,"#d34e10");g.addColorStop(1,"#a83a08");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle="rgba(0,0,0,.09)";
+  for(let i=0;i<900;i++){c.beginPath();c.arc(Math.random()*w,Math.random()*h,1.5,0,7);c.fill();}
+  c.strokeStyle="rgba(22,10,3,.9)";c.lineWidth=9;
+  c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
+  c.beginPath();c.moveTo(w*.25,0);c.lineTo(w*.25,h);c.stroke();
+  c.beginPath();c.moveTo(w*.75,0);c.lineTo(w*.75,h);c.stroke();
+  c.lineWidth=7;
+  c.beginPath();c.moveTo(0,h*.1);
+  c.bezierCurveTo(w*.2,h*.34,w*.3,h*.34,w*.5,h*.5);
+  c.bezierCurveTo(w*.7,h*.66,w*.8,h*.66,w,h*.9);
+  c.stroke();
+  c.beginPath();c.moveTo(0,h*.9);
+  c.bezierCurveTo(w*.2,h*.66,w*.3,h*.66,w*.5,h*.5);
+  c.bezierCurveTo(w*.7,h*.34,w*.8,h*.34,w,h*.1);
+  c.stroke();
+});
+
+/* ================= scene assembly ================= */
+const arenaQuads=[]; /* env: floor / ceiling / columns / glow — corners format */
+const panels=[];     /* screens — panel format (pos/size/ry) */
+function worldQuad(corners,tex,fade,o){
+  const pos=[(corners[0][0]+corners[2][0])/2,(corners[0][1]+corners[2][1])/2,(corners[0][2]+corners[2][2])/2];
+  return Object.assign({corners,tex,fade:fade||[2,6,400,300],link:false,pos},o||{});
+}
+function floorGrid(y,z0,z1,tex,cols,rows,fade){
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const x0=-15.5+31*i/cols, x1=-15.5+31*(i+1)/cols;
+    const za=z1+(z0-z1)*j/rows, zb=z1+(z0-z1)*(j+1)/rows;
+    const u0=i/cols,u1=(i+1)/cols,v0=1-j/rows,v1=1-(j+1)/rows;
+    arenaQuads.push(Object.assign(worldQuad(
+      [[x0,y,za],[x1,y,za],[x1,y,zb],[x0,y,zb]],tex,fade),
+      {floor:true,uv:[u0,v0,u1,v1]}));
+  }
+}
+/* marble floor + gilded ceiling */
+floorGrid(0,14,-152,tMarble.tex,4,9,[1,2,120,80]);
+floorGrid(7.55,12,-150,tCeil.tex,3,7,[2,5,90,55]);
+/* metal columns with LED strips, both sides */
+for(let z=2;z>=-138;z-=22){
+  arenaQuads.push(worldQuad([[-11.2,0,z],[-11.2,0,z-1.7],[-11.2,7.5,z-1.7],[-11.2,7.5,z]],tColumn.tex,[2,5,70,42]));
+  arenaQuads.push(worldQuad([[11.2,0,z],[11.2,0,z-1.7],[11.2,7.5,z-1.7],[11.2,7.5,z]],tColumn.tex,[2,5,70,42]));
+}
+/* warm glow backdrop behind the lounge screens */
+arenaQuads.push(worldQuad([[-16,0,-158],[16,0,-158],[16,9,-158],[-16,9,-158]],tGlow.tex,[2,6,130,100],{alphaMul:.9}));
+
+/* detail content for the modal */
+const DET={
+  event:{en:"event overview",cn:"活动概览",cnv:tEvent.cnv,
+    desc:"西翼上屏 —— 一届赛事的城市叙事，夜色里的四城天际线。",
+    bullets:["CHINA GAMES 2026 · BASKETBALL UNITES CULTURES","上海 · 北京 · 深圳 · 澳门，四城四战","夜景点亮城市轮廓，展厅即赛场序章"]},
+  sched:{en:"schedule",cn:"赛程 · 四城四战",cnv:tSched.cnv,
+    desc:"西翼下屏 —— 一月四城，从上海到澳门的完整赛程。",
+    bullets:["JAN 14 · 上海 · 梅赛德斯-奔驰文化中心","JAN 17 · 北京 · 凯迪拉克中心","JAN 20 · 深圳 · 大运中心","JAN 23 · 澳门 · 金光综艺馆 · 决赛日"]},
+  main:{en:"game center",cn:"主屏 · 直播与数据",cnv:tMain.cnv,
+    desc:"中央主屏 —— LIVE 直播、实时数据与投篮分布，一块屏看完整场比赛。",
+    bullets:["LIVE · 球馆全景 · 五项菜单导航","GAME STATS — 112 : 108 · FG% / 篮板 / 助攻 / 油漆区得分","SHOT CHART — 蓝为命中，红为打铁"]},
+  teams:{en:"teams",cn:"球队巡礼",cnv:tTeams.cnv,
+    desc:"东翼上屏 —— 球星球衣墙，号码与队色一眼可辨。",
+    bullets:["湖人 23 · 紫金军团","勇士 30 · 蓝金王朝","雄鹿 34 · 绿色风暴","尼克斯 11 · 大苹果之城"]},
+  city:{en:"city tour",cn:"城市巡游",cnv:tCity.cnv,
+    desc:"东翼下屏 —— 四城地标，比赛之外的巡游路线。",
+    bullets:["上海 · 东方明珠与陆家嘴","北京 · 天坛祈年殿","深圳 · 湾区天际线","澳门 · 大三巴牌坊"]}
+};
+function mkScreen(tex,pos,size,o){
+  return Object.assign({tex,pos,size,ry:0,rx:0,link:false},o||{});
+}
+function mkMirror(p,fade){ /* fake marble reflection under a screen */
+  return {tex:p.tex,pos:[p.pos[0],-p.pos[1],p.pos[2]],size:[...p.size],
+          ry:p.ry,rx:p.rx,vflip:true,alphaMul:.16,link:false,fade};
+}
+/* west wing — stacked pair */
+const pEvent=mkScreen(tEvent.tex,[-6.9,5.05,-43],[3.9,4.875],
+        {ry:.45,link:true,detail:DET.event,fade:[3,7,100,75]});
+const pSched=mkScreen(tSched.tex,[-6.7,1.5,-41.2],[4.7,2.94],
+        {ry:.42,link:true,detail:DET.sched,fade:[3,7,100,75]});
+/* centerpiece — banner + main screen */
+const pBanner=mkScreen(tBanner.tex,[0,7.02,-79.4],[8.8,1.55],{fade:[3,7,140,110]});
+const pMain=mkScreen(tMain.tex,[0,3.35,-80],[11.4,6.41],
+        {link:true,detail:DET.main,fade:[3,7,150,120],live:true});
+/* east wing — stacked pair */
+const pTeams=mkScreen(tTeams.tex,[6.7,5.0,-115],[5.2,3.25],
+        {ry:-.45,link:true,detail:DET.teams,fade:[3,7,100,75]});
+const pCity=mkScreen(tCity.tex,[6.8,1.6,-113.8],[5.2,3.25],
+        {ry:-.42,link:true,detail:DET.city,fade:[3,7,100,75]});
+/* the lounge — three pickable screens */
+const pPickA=mkScreen(tSched.tex,[-7.3,2.85,-151],[6.1,3.81],
+        {ry:.2,link:true,detail:DET.sched,fade:[3,7,120,95],float:[.6,0,.09]});
+const pPickB=mkScreen(tMain.tex,[0,2.95,-151.5],[7.2,4.05],
+        {link:true,detail:DET.main,fade:[3,7,120,95],float:[.6,2.1,.09],live:true});
+const pPickC=mkScreen(tTeams.tex,[7.3,2.85,-151],[6.1,3.81],
+        {ry:-.2,link:true,detail:DET.teams,fade:[3,7,120,95],float:[.6,4.2,.09]});
+const screens=[pEvent,pSched,pBanner,pMain,pTeams,pCity,pPickA,pPickB,pPickC];
+/* reflections first (painter's order: under their screens) */
+screens.forEach(p=>panels.push(mkMirror(p,p.fade)));
+screens.forEach(p=>panels.push(p));
+
+/* floating golden basketballs — hall centrepieces */
+const ballGeo=(()=>{
+  const seg=28,pos=[],nor=[],uv=[],idx=[];
+  for(let i=0;i<=seg;i++){
+    const v=i/seg,phi=v*Math.PI;
+    for(let j=0;j<=seg*2;j++){
+      const u=j/(seg*2),th=u*Math.PI*2;
+      const nx=Math.sin(phi)*Math.cos(th),ny=Math.cos(phi),nz=Math.sin(phi)*Math.sin(th);
+      pos.push(nx,ny,nz);nor.push(nx,ny,nz);uv.push(u,1-v);
+    }
+  }
+  for(let i=0;i<seg;i++)for(let j=0;j<seg*2;j++){
+    const a=i*(seg*2+1)+j,b=a+seg*2+1;
+    idx.push(a,b,a+1,b,b+1,a+1);
+  }
+  return {pos:new Float32Array(pos),nor:new Float32Array(nor),uv:new Float32Array(uv),idx:new Uint16Array(idx)};
+})();
+const vaoBall=gl.createVertexArray();gl.bindVertexArray(vaoBall);
+const ballP=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ballP);
+gl.bufferData(gl.ARRAY_BUFFER,ballGeo.pos,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+gl.bindVertexArray(null);
+function m4mul(a,b){const o=new Array(16);
+  for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;
+    for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
+function m4trans(x,y,z){return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1];}
+function m4rotY(a){const c=Math.cos(a),s=Math.sin(a);return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1];}
+function m4rotX(a){const c=Math.cos(a),s=Math.sin(a);return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1];}
+function m4scale(s){return [s,0,0,0, 0,s,0,0, 0,0,s,0, 0,0,0,1];}
+const themeBalls=[
+  {pos:[-3.6,4.6,-58],r:1.05,spin:.3,ph:0},
+  {pos:[2.9,4.3,-142],r:.78,spin:-.26,ph:2.4},
+];
+
+/* ================= math ================= */
+function persp(fov,asp,n,f){const t=1/Math.tan(fov/2),d=1/(n-f);
+  return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*d,-1, 0,0,2*f*n*d,0];}
+function viewMat(px,py,pz,yaw,pitch){
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+  const m00=cy,      m01=sx*sy,  m02=-cx*sy,
+        m10=0,       m11=cx,     m12=sx,
+        m20=sy,      m21=-sx*cy, m22=cx*cy;
+  const tx=-(m00*px+m01*py+m02*pz),
+        ty=-(m10*px+m11*py+m12*pz),
+        tz=-(m20*px+m21*py+m22*pz);
+  return [m00,m10,m20,0, m01,m11,m21,0, m02,m12,m22,0, tx,ty,tz,1];
+}
+function xf(v,p){
+  return [v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12],
+          v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13],
+          v[2]*p[0]+v[6]*p[1]+v[10]*p[2]+v[14]];
+}
+function proj(P,v){return [P[0]*v[0],P[5]*v[1],P[10]*v[2]+P[14]*v[3],-v[2]];}
+
+/* ================= state ================= */
+const SEC=5;
+let W=0,H=0,DPR=1;
+let prog_target=0,prog_cur=0,sf=0;
+let mx=0,my=0,tmx=0,tmy=0;
+let mSpeed=0,lastMX=0,lastMY=0;
+let pulse=0;
+const tints=[
+  {top:[.040,.032,.026],bot:[.013,.010,.008],glow:[1.00,.72,.26],glowPos:[.50,.72],mist:.48},
+  {top:[.048,.038,.030],bot:[.015,.011,.009],glow:[.98,.70,.24],glowPos:[.20,.62],mist:.44},
+  {top:[.036,.036,.052],bot:[.012,.010,.014],glow:[1.00,.76,.30],glowPos:[.50,.40],mist:.50},
+  {top:[.050,.040,.028],bot:[.015,.011,.008],glow:[.98,.72,.26],glowPos:[.80,.62],mist:.44},
+  {top:[.056,.044,.030],bot:[.016,.011,.008],glow:[1.00,.80,.34],glowPos:[.50,.46],mist:.46},
+];
+const SEC_NAMES=["序厅","左翼","主屏","右翼","三屏厅"];
+const rail=$("#rail");
+SEC_NAMES.forEach((n,i)=>{
+  const b=document.createElement("button");
+  b.innerHTML=`<i>${n}</i>`;b.dataset.hover="";
+  b.onclick=()=>{prog_target=i/(SEC-1);bump();};
+  rail.appendChild(b);
+});
+const railBtns=[...rail.children];
+
+/* ================= resize ================= */
+function resize(){
+  DPR=Math.min(devicePixelRatio||1,1.8);
+  W=innerWidth;H=innerHeight;
+  cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);
+}
+addEventListener("resize",resize);resize();
+
+/* ================= input ================= */
+let lastInput=0;
+function bump(){lastInput=performance.now();$("#hint").style.opacity=0;}
+addEventListener("wheel",e=>{
+  e.preventDefault();
+  prog_target=clamp(prog_target+e.deltaY*.00042,0,1);bump();
+},{passive:false});
+let touchY=null;
+addEventListener("touchstart",e=>{touchY=e.touches[0].clientY;},{passive:true});
+addEventListener("touchmove",e=>{
+  if(touchY==null)return;
+  const dy=touchY-e.touches[0].clientY;touchY=e.touches[0].clientY;
+  prog_target=clamp(prog_target+dy/innerHeight*.55,0,1);bump();
+},{passive:true});
+addEventListener("touchend",()=>touchY=null);
+addEventListener("keydown",e=>{
+  const k=e.key;
+  if(k==="ArrowDown"||k==="PageDown"){prog_target=clamp(Math.floor(prog_cur*(SEC-1)+1.001)/(SEC-1),0,1);bump();}
+  else if(k==="ArrowUp"||k==="PageUp"){prog_target=clamp(Math.ceil(prog_cur*(SEC-1)-1.001)/(SEC-1),0,1);bump();}
+  else if(k==="Home"){prog_target=0;bump();}
+  else if(k==="End"){prog_target=1;bump();}
+});
+$$("nav button").forEach(b=>b.onclick=()=>{prog_target=+b.dataset.goto/(SEC-1);bump();});
+$$("[data-goto]:not(nav button)").forEach(b=>b.addEventListener("click",()=>{prog_target=+b.dataset.goto/(SEC-1);bump();}));
+addEventListener("mousemove",e=>{
+  tmx=(e.clientX/W)*2-1;tmy=-((e.clientY/H)*2-1);
+  const dx=tmx-lastMX,dy=tmy-lastMY;
+  mSpeed=clamp(mSpeed+Math.hypot(dx,dy)*1.6,0,1.6);
+  lastMX=tmx;lastMY=tmy;
+  cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";
+});
+addEventListener("mousedown",()=>{pulse=1;});
+const cur=$("#cursor");
+$$("[data-hover]").forEach(el=>{
+  el.addEventListener("mouseenter",()=>cur.classList.add("hot"));
+  el.addEventListener("mouseleave",()=>cur.classList.remove("hot"));
+});
+/* screen click zones via projected rects */
+let panelRects=[];
+let panelHits=[];
+cv.addEventListener("click",e=>{
+  for(let i=0;i<panelRects.length;i++){
+    const r=panelRects[i];
+    if(e.clientX>=r[0]&&e.clientX<=r[2]&&e.clientY>=r[1]&&e.clientY<=r[3]){
+      if(panelHits[i]&&panelHits[i].detail)openModal(panelHits[i]);
+      return;
+    }
+  }
+});
+cv.addEventListener("mousemove",e=>{
+  let hot=false;
+  for(const r of panelRects)
+    if(e.clientX>=r[0]&&e.clientX<=r[2]&&e.clientY>=r[1]&&e.clientY<=r[3]){hot=true;break;}
+  cur.classList.toggle("hot",hot);
+});
+
+/* ---------- detail modal ---------- */
+const modal=$("#modal");
+function openModal(q){
+  const d=q.detail;
+  const mc=$("#mCnv"),ctx=mc.getContext("2d"),mw=mc.width,mh=mc.height;
+  ctx.clearRect(0,0,mw,mh);
+  ctx.fillStyle="#05070f";ctx.fillRect(0,0,mw,mh);
+  if(d.cnv){ /* cover-fit the source canvas */
+    const tw=d.cnv.width,th=d.cnv.height,tg=mw/mh;
+    let sw=tw,sh=th,sx=0,sy=0;
+    if(tw/th>tg){sw=th*tg;sx=(tw-sw)/2;}else{sh=tw/tg;sy=(th-sh)/2;}
+    ctx.drawImage(d.cnv,sx,sy,sw,sh,0,0,mw,mh);
+  }
+  $("#mEn").textContent=d.en;
+  $("#mCn").textContent=d.cn;
+  $("#mDesc").textContent=d.desc||"";
+  $("#mUl").innerHTML=(d.bullets||[]).map(b=>"<li>"+b+"</li>").join("");
+  modal.classList.add("open");
+}
+function closeModal(){modal.classList.remove("open");}
+$("#mClose").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+/* ================= draw helpers ================= */
+let quadData=new Float32Array(16);
+function drawQuadRaw(vs,alpha,q){
+  gl.useProgram(pTEX);
+  gl.bindVertexArray(vaoQuad);
+  gl.bindBuffer(gl.ARRAY_BUFFER,quadVbo);
+  quadData.set([vs[0][0],vs[0][1],vs[0][2],vs[0][3],
+                vs[1][0],vs[1][1],vs[1][2],vs[1][3],
+                vs[2][0],vs[2][1],vs[2][2],vs[2][3],
+                vs[3][0],vs[3][1],vs[3][2],vs[3][3]]);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,quadData);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,q.tex);
+  gl.uniform1i(U(pTEX,"uTex"),0);
+  gl.uniform1f(U(pTEX,"uA"),alpha);
+  gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+}
+
+/* ================= loader ================= */
+let loaded=false,loadStart=performance.now();
+function runLoader(){
+  const el=$("#ldNum"),bar=$("#ldBar");
+  const tick=()=>{
+    const el2=Math.min(1,(performance.now()-loadStart)/1700);
+    const n=Math.floor(el2*100);
+    el.textContent=String(n).padStart(3,"0");
+    bar.style.transform=`scaleX(${el2})`;
+    if(el2<1)requestAnimationFrame(tick);
+    else{
+      $("#loader").classList.add("done");
+      document.body.classList.add("ready");
+      setTimeout(()=>{$("#loader").style.display="none";loaded=true;},1000);
+    }
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ================= frame ================= */
+let t0=performance.now(),frames=0;
+function frame(){
+  const now=performance.now(),dt=Math.min(.05,(now-t0)/1000);t0=now;
+  const time=now/1000;
+  /* idle snap to nearest act */
+  if(loaded&&performance.now()-lastInput>1100){
+    const near=Math.round(prog_target*(SEC-1))/(SEC-1);
+    prog_target=lerp(prog_target,near,.12);
+  }
+  prog_cur=lerp(prog_cur,prog_target,reduceMotion?.2:.075);
+  sf=prog_cur*(SEC-1);
+  mx=lerp(mx,tmx,.06);my=lerp(my,tmy,.06);
+  mSpeed*=.93;
+  pulse*=.94;
+
+  const i0=clamp(Math.floor(sf),0,SEC-1),i1=clamp(i0+1,0,SEC-1),f=clamp(sf-i0,0,1);
+  const mixv=(a,b)=>a.map((v,k)=>lerp(v,b[k],f));
+  const top=mixv(tints[i0].top,tints[i1].top),
+        bot=mixv(tints[i0].bot,tints[i1].bot),
+        gln=mixv(tints[i0].glow,tints[i1].glow),
+        gpos=mixv(tints[i0].glowPos,tints[i1].glowPos),
+        mist=lerp(tints[i0].mist,tints[i1].mist,f);
+
+  /* DOM sections */
+  for(let i=0;i<SEC;i++){
+    const el=$("#ov"+i);
+    const wv=1-clamp(Math.abs(sf-i)*1.75,0,1);
+    const a=Math.pow(wv,1.25);
+    el.style.visibility=wv>.02?"visible":"hidden";
+    el.style.opacity=a;
+    el.style.transform=`translateY(${(1-wv)*38}px)`;
+  }
+  const active=Math.round(sf);
+  railBtns.forEach((b,k)=>b.classList.toggle("on",k===active));
+
+  /* live screens refresh at ~5fps while near act 2 / lounge */
+  if(frames%12===0&&(Math.abs(sf-2)<1.4||sf>3.6)){
+    drawMain(tMain.cnv.getContext("2d"),2048,1152,time);
+    reupload(tMain.tex,tMain.cnv,true);
+  }
+
+  /* camera — dolly forward through the hall, one pose per act */
+  const POSES=[
+    {p:[0,6.8,13.2], y:0,   t:-.37},
+    {p:[-3.3,3.0,-26.5], y:.24, t:-.02},
+    {p:[0,2.95,-63.5],  y:0,   t:.03},
+    {p:[3.3,3.0,-100.5], y:-.24,t:-.02},
+    {p:[0,2.75,-131],   y:0,   t:.05},
+  ];
+  const A=POSES[i0],B=POSES[i1],ee=f*f*(3-2*f);
+  const px=lerp(A.p[0],B.p[0],ee),py=lerp(A.p[1],B.p[1],ee),pz=lerp(A.p[2],B.p[2],ee);
+  const yaw=lerp(A.y,B.y,ee)-mx*.06,pitch=lerp(A.t,B.t,ee)+my*.05;
+  const V=viewMat(px+mx*.5,py-my*.3+Math.sin(time*.5)*.1,pz,yaw,pitch);
+  const P=persp(62*Math.PI/180,W/H,.1,520);
+
+  gl.viewport(0,0,cv.width,cv.height);
+  /* background */
+  gl.disable(gl.BLEND);
+  gl.useProgram(pBG);gl.bindVertexArray(vaoTri);
+  gl.uniform2f(U(pBG,"uRes"),cv.width,cv.height);
+  gl.uniform1f(U(pBG,"uTime"),time);
+  gl.uniform1f(U(pBG,"uMist"),mist);
+  gl.uniform1f(U(pBG,"uFlow"),prog_cur*40);
+  gl.uniform3f(U(pBG,"uTop"),top[0],top[1],top[2]);
+  gl.uniform3f(U(pBG,"uBot"),bot[0],bot[1],bot[2]);
+  gl.uniform3f(U(pBG,"uGlow"),gln[0],gln[1],gln[2]);
+  gl.uniform2f(U(pBG,"uGlowPos"),gpos[0],gpos[1]);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+
+  /* quads — floor group first, then everything far-to-near */
+  panelRects=[];
+  panelHits=[];
+  const all=[...arenaQuads,...panels].sort((a,b)=>xf(V,b.pos)[2]-xf(V,a.pos)[2]);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const drawQ=(q)=>{
+    let vs,pArr;
+    if(q.corners){
+      const uvs=q.uv?[ [q.uv[0],q.uv[1]],[q.uv[2],q.uv[1]],[q.uv[2],q.uv[3]],[q.uv[0],q.uv[3]] ]
+                    :[[0,0],[1,0],[1,1],[0,1]];
+      const cps=[];
+      for(let i=0;i<4;i++){
+        const v=xf(V,q.corners[i]);const c4=proj(P,v);
+        cps.push([c4[0],c4[1],c4[3],uvs[i][0],uvs[i][1]]);
+      }
+      if(cps.some(cc=>cc[2]<.01))return;
+      vs=cps.map(cc=>[cc[0]/cc[2],cc[1]/cc[2],cc[3],cc[4]]);
+      pArr=q.pos;
+    }else{
+      const rx=q.rx||0, ry=q.ry||0;
+      const py2=q.float?q.pos[1]+Math.sin(time*q.float[0]+q.float[1])*q.float[2]:q.pos[1];
+      const cy_=Math.cos(ry),sy_=Math.sin(ry),cx_=Math.cos(rx),sx_=Math.sin(rx);
+      const hw=q.size[0]/2,hh=q.size[1]/2;
+      pArr=[q.pos[0],py2,q.pos[2]];
+      const uvs=q.vflip?[[0,1],[1,1],[1,0],[0,0]]:[[0,0],[1,0],[1,1],[0,1]];
+      const cs=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]];
+      vs=[];
+      for(let i=0;i<4;i++){
+        const c0=cs[i][0],c1=cs[i][1];
+        const x1=c0*cy_, z1=-c0*sy_;
+        const y1=c1*cx_-z1*sx_, z2=c1*sx_+z1*cx_;
+        const v=xf(V,[q.pos[0]+x1,py2+y1,q.pos[2]+z2]);
+        const c4=proj(P,v);
+        if(c4[3]<=.01)return;
+        vs.push([c4[0]/c4[3],c4[1]/c4[3],uvs[i][0],uvs[i][1]]);
+      }
+    }
+    const dist=-xf(V,pArr)[2];
+    const fd=q.fade||[2.5,8,80,45];
+    const a=smooth(fd[0],fd[1],dist)*smooth(fd[2],fd[3],dist)*(q.alphaMul||1);
+    if(a<=.012)return;
+    drawQuadRaw(vs,a,q);
+    if(q.link&&a>.35){
+      const xs=vs.map(v=>v[0]),ys=vs.map(v=>v[1]);
+      panelRects.push([(xs[0]*.5+.5)*W,(-ys[0]*.5+.5)*H,(xs[2]*.5+.5)*W,(-ys[2]*.5+.5)*H]);
+      panelHits.push(q);
+    }
+  };
+  for(const q of all)if(q.floor)drawQ(q);
+  for(const q of all)if(!q.floor)drawQ(q);
+
+  /* golden dust particles */
+  gl.useProgram(pPTS);gl.bindVertexArray(vaoPts);
+  gl.blendFunc(gl.ONE,gl.ONE);
+  gl.uniformMatrix4fv(U(pPTS,"uV"),false,new Float32Array(V));
+  gl.uniformMatrix4fv(U(pPTS,"uP"),false,new Float32Array(P));
+  gl.uniform1f(U(pPTS,"uPx"),DPR);
+  gl.uniform1f(U(pPTS,"uTime"),time);
+  gl.drawArrays(gl.POINTS,0,PN);
+
+  /* floating basketballs */
+  gl.disable(gl.BLEND);
+  gl.useProgram(pMEST);gl.bindVertexArray(vaoBall);
+  gl.uniformMatrix4fv(U(pMEST,"uV"),false,new Float32Array(V));
+  gl.uniformMatrix4fv(U(pMEST,"uP"),false,new Float32Array(P));
+  gl.uniform1i(U(pMEST,"uTex"),0);
+  gl.uniform3f(U(pMEST,"uGlow"),1,.72,.28);
+  gl.uniform1f(U(pMEST,"uGlowAmt"),.5);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,tBall.tex);
+  for(const b of themeBalls){
+    const view=xf(V,b.pos);
+    if(-view[2]<8)continue;
+    const M=m4mul(m4trans(b.pos[0],b.pos[1]+Math.sin(time*.8+b.ph)*.3,b.pos[2]),
+              m4mul(m4rotY(time*b.spin+b.ph),m4mul(m4rotX(.32),m4scale(b.r))));
+    gl.uniformMatrix4fv(U(pMEST,"uM"),false,new Float32Array(M));
+    gl.drawElements(gl.TRIANGLES,ballGeo.idx.length,gl.UNSIGNED_SHORT,0);
+  }
+  gl.enable(gl.BLEND);
+
+  frames++;
+  requestAnimationFrame(frame);
+}
+runLoader();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
