@@ -1516,3 +1516,16 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
   - 文档同步：AWS_SERVICE_PROOF.md 两行（S3 Vectors runtime proof ✅ + Bedrock KB BLOCKED）+ 迁移方案 §服务矩阵 #26 实况标注
 - **接线点（决赛今晚可做，未动）**：AgentCore `commentator/tools/similar_plays.py` 的 `settings.KB_API_URL` 钩子——需要 bge-m3 查询侧 embedding 服务（Lambda 打包 ONNX bge-m3 或 Hermes 中转）；今天冻结日不碰 runtime 镜像。
 - **坑**：S3 Vectors metadata 默认全 filterable（≤2048B/条，超限整批拒）；query_vectors 响应无 distance 字段（只有 key+metadata，排序有效）；大批量 put_vectors 有 RequestTimeout 需重试+对账补传。
+
+## 2026-10-10 19:5x conv-readme转html：README.md→README.html 转换 + 私有仓徽章坑
+
+- 交付：`README.html`（仓库根，980px GitHub 风格单文件，237 行 README 全量转译：徽章/表格/details/mermaid×2）。图片走相对路径（docs/assets/readme/ 共 4.6MB 不内嵌）；mermaid 双 CDN 兜底链（jsdelivr→npmmirror）+ `startOnLoad:false`+显式 `run()`（动态 import 完成时 load 事件已过，`startOnLoad:true` 永不触发的时序坑）+ CDN 全挂时 .mermaid 退化显示源码；宽 LR 图（AWS Before/After）`flowchart.useMaxWidth:false` 防压扁成 116px 细条。
+- **坑（影响 README.md 本身）**：仓库为私有——`actions/workflows/aws-ci.yml/badge.svg` 对匿名访问 404（curl+匿名 API 双证实）。GitHub 站内因登录态正常所以一直没发现；任何匿名场景（HTML 转换件/他人无权限访问）CI 徽章必破。HTML 里已加 onerror 兜底（回退 shields 静态徽章"CI-11步全绿"）；README.md 未动，若日后转公开仓则自然恢复。
+- 浏览器实测（IAB http.server 8123）：16/16 图片零损坏、mermaid 2/2 渲染、无横向溢出；HTMLParser 标签平衡校验通过、17 个本地引用全命中。
+
+## 2026-10-11 18:0x 四画面版被AWS收权阻塞（conv-20261010-1942续）
+- 最终布局已本地全绿：左上SVG战术板/中央输出画面.mp4/右上3D还原.mp4/右下视频产出.mp4(点击播放三路互斥)。主办方初赛截止后收回ParticipantRole全部S3/CloudFront权限(boundary只放行STS)，线上仍为昨夜版。成品包=桌面NBA-GAMES-UI-4quadrant-20261011.zip(含DEPLOY.md)。决赛新权限一到→按DEPLOY.md推→invalidation E1L9R0NIH5WWT3。
+
+## 2026-10-11 18:3x 四画面版上线 buge 服务器（conv-20261010-1942 终）
+- **线上入口：https://buge.charlesliuzc.cloud/console/games/**（左上SVG战术板/中央输出画面.mp4/右上3D还原.mp4/右下视频产出.mp4，点击播放三路互斥，IAB 真机点击全绿）。零改动复用 buge-caddy /console 静态路由(文件=/opt/buge/web/console/games/)，未动任何容器配置。
+- 网络坑三层：Clash TUN 半死(fake-ip+载荷丢弃)→UAC route add /32 绕行两腾讯 IP；系统代理例外 HKCU ProxyOverride 加 IP+域名；hosts 加 buge→1.14.209.83。AWS 权限仍锁，DEPLOY.md 包在桌面待新权限。

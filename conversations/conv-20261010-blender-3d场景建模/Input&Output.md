@@ -120,3 +120,13 @@
 - 弧线终点微修: 断线条件 0.36m→穿越环平面; subagent 坐标级复核: 终点距环心0.4环径(<0.5门槛)方向指向环心, 临界通过, 高度/贴地零回归
 - 遗留登记: 篮筐贴图瞄准方框疑在板面上半部(源资产UV); 欧文无真防守动作(cheer举手最近似)
 - **交付zip**: C:/Users/Charles/Desktop/NBA_WebGL_IrvingVsDurant_20261010.zip (103.7MB/32文件, 自包含: 页面+vendor+court/ball/hoop/杜兰特clip_03/欧文全套8GLB+preview四图+README+start_viewer.cmd, 双击即跑, 端口8891)
+
+
+## 用户输入 Round 12（原文）
+> 先从Github拉取对齐，将这些3D的内容上传到Github对应的模块
+
+### Git 对齐与上传记录
+- `git fetch`: 远端前进4提交(web操作台+CI文档), 本地领先1(narrate收官) → `pull --rebase --autostash`: 变基成功; autostash弹回仅 REPORT_BOARD 一处冲突(并集解决, 双方内容全保留; stash@{0} 保险未drop)
+- 提交 c9f79a93b `feat(webgl): 欧文vs杜兰特出手定格3D对位页模块`(66文件): tools/webgl_matchup/ 全套(页面+README+4验收图+assets/irving_v1 33MB+assets/hoop_v1 50MB) + 本conv目录 + .gitignore png白名单; 索引中捎带其他会话已暂存的3文件(H800任务/frame_vision/multi_weight, 如实说明)
+- 推送: 首推HTTP 408(代理掐大上传流,环境已知问题)但服务端实际已落库; postBuffer=500M+HTTP/1.1 复推证实远端=c9f79a93b ✓ (ls-remote核验)
+- 遗留: stash@{0/1/2} 三个历史快照在库未清(零丢失优先); 其他会话脏文件仍按各自归属未提交

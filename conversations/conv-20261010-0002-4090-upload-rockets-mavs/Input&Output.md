@@ -1,5 +1,14 @@
 # conv-20261010-0002-4090-upload-rockets-mavs
 
+## 第六轮（13:0x-18:0x 用户令：缺什么推什么→跨会话同步→四实例并行上AWS）
+- **跨会话同步（用户中途令）**：REPORT_BOARD发现conv-1006已打通BasketJEV→S3→SageMaker线（basketjev/+perception/前缀+评测job全绿），其aws sync正推189G数据集——不重复推。
+- **推送器**（s3_push_remote.py：head-skip幂等+multipart+凭证文件过期自愈wait_fresh_creds）；四实例并行：4090(模型+数据集+媒体)/42877(JevOmni+迁移件)/35048(court王朝+sportcenter/web/b2 tar)/24485(比赛素材+wx素材)+本地(referee_clean)。
+- **落地核验**（逐对象head ContentLength）：Qwen基座5分片20.8G✅/LoRA七代✅/court12件✅/CV权重✅/数据集39G含帧库24.7G✅/媒体11G✅；索引v2（含镜像实况）上云+回环sha256✅。
+- **在途**：JevOmni 23.9G（凭证窗口第三次重传中，机制自愈）+65件尾单（r1i 2.55G/pose_subcoco n-s/laya/v9_asr/reports）。
+- **未推清单**（如实）：BasketJEV datasets剩余~140G（conv-1006线在推）/4090旧桶恢复镜像nba_aws 60G（media 39G唯一副本=下批候选）/venv×3 25G可再生/35048 nba仓库克隆（GitHub为源）/24485活跃工作区。
+- **四坑入档**：①pkill自杀第6变体（同命令行含真实文件名，括号只保模式串）②pgrep无-f只匹配进程名——下午"推送器静默死亡"悬案真凶=假阴性+我误杀复活制造竞态 ③S3UploadFailedError非ClientError，凭证过期须泛化捕获'Expir'走wait_fresh_creds ④multipart无断点续传，凭证过期=整件重传（24G级单文件>45min TTL窗口时需多次重传）。
+- 凭证节奏：aws configure export-credentials --profile nba（默认format即可，--format json无效）≈45-60min TTL，周期刷+远端文件变更探测续命。
+
 ## 第五轮（10:5x-13:0x 用户令：三实例盘点→数据/权重索引→推AWS）
 输入：三实例凭据（4090无卡 westc:33115 / H800无卡 westb:42877 / H800有卡 westb:35048，密码本轮口头给，已脱敏）+ 附件 D:\下载\AWS服务详情.zip（47份主办方CloudFront服务参考文档）。
 - **扫描**：三台部署只读扫描器（TOPDIRS/WEIGHTS+逐文件SHA256/DATADIRS画像，nohup自持）；4090=174G(nba_aws 60G+runs 30G+帧库25G+Qwen基座22G)、42877=259G(datasets 189G+JevOmni 23.92G+v9 31G+微调链36runs)、35048=37G(court_v2王朝runs+SportCenter 7.1G+Qwen基座在途4/5分片)。

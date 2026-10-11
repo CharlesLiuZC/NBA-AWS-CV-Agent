@@ -33,3 +33,16 @@
 6. 🛑 **保留**: broadcast-graphics-release-61 worktree + codex/aoci-aligned-publish-1010 分支 —— 有活跃会话正在其中工作(17:39 conv-runtime-acceptance-sol 日志 + 未提交的 team_assign.py/game_day_compile.py)
 
 **终态**: 本地分支仅 main + codex/aoci-aligned-publish-1010(活跃);远端仅 main;worktree 仅主目录 + broadcast 活跃工位;main 与远端 0/0 同步。
+
+## Round 3
+
+**用户输入:**
+> 1.dac6 / p0 worktree 并非空壳，先抢救
+
+**执行记录(抢救做完整):**
+1. 血缘核验: detached 提交 1febbb3e0 / 85305a963 均为 main 祖先,0 独有提交,跟踪内容无缺失
+2. 完整性校验: 14 目录 376 文件;conv-20261006-fresh-workmap 仅 module-map.md(30KB 工作产物)非日志,正常
+3. gitignore 拦截核查: 20 个被拦文件全为 pytest-basetemp 里的 src.mp4 测试夹具(mp4 铁律不入库,磁盘保留)
+4. ✅ 提交 d79875036: 363 文件入库(14 会话目录+5 spec+dac6 Handoff 快照+本会话日志),推送成功 c9f79a93b..d79875036,main 与远端 0/0 同步
+
+**终态**: 抢救闭环 —— 磁盘副本 + git 历史双保险;worktree 已删但全部独有内容已固化进 main。

@@ -384,3 +384,4 @@ BP5 解卡条件已上浮用户:攒批=gate6 v2 五文件+T2切片1 四文件+�
 - **实测**: 火箭防守策略中文查询#1=虎扑乌度卡战术文；申京策应#1=wiki；英文挡拆#1=Pick&roll词条；热延迟450-750ms
 - **工具/文档**: knowledge_base/scripts/s3vectors_kb.py + service_adapter.query_kb_vectors/put_kb_vectors + AWS_SERVICE_PROOF 两行 + 迁移方案#26标注
 - **待办(决赛今晚)**: similar_plays.py 的 KB_API_URL 接线需 bge-m3 查询侧 embedding 服务（冻结日不碰 runtime 镜像）
+- **[🔴AWS账号边界20:53起全封 conv-20261010-qwen-omni-tts-rerender]** 实测 ParticipantRole 对 sagemaker(Describe/List)、S3(ListBucket/GetObject 双桶)、CloudWatch Logs(Describe/Filter) 全部 AccessDenied(no permissions boundary allows),时间线=20:52同命令尚成功→20:53新STS session全拒——判定=提交截止(20:00)后主办方收紧IAM/权限集,非凭证问题;CloudFront公网交付不受影响(v2 URL 200)。影响:所有AWS读写/发车线暂停,omni TTS上云任务(SageMaker nbaws-omni-tts-hero-v1-203745)已发但失败且日志不可读。另:第三台4090 westb:24485 21:10起SSH服务端拒连(Hermes干净网络同证),本地渲染臂待其恢复。
