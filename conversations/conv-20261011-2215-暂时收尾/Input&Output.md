@@ -257,3 +257,13 @@
 **登记未竟小项**：4090 源分卷全量 md5 终比对（vs 远端）因 SSH 进 Clash 抖动窗口暂缓——证据链 1+2 已足高置信，此项列为 SSH 恢复后的可选加强（非必需）。
 
 **结论：确认已完全上传 ✅**
+
+## Round 20（10-13 23:3x）第三/四台实例归档发车（用户提供 westc:33115 与 westb:35048 凭据）
+
+**盘点结果：**
+- **4090 westc:33115**（无卡，203G）：nba_aws 56G（recovery_1007 镜像——**media 39G 实锤在此机**，47场mp4 等含内）/runs 28G（omni lora v1/v2/v5+sweep 训练史）/nba_frames.tar.gz 24G+解压目录 24G（同物双份）/models 21G（公共）/data 11G/venv×3 22G/nba_dl 5.8G/en_archive 5.9G/rf 876M
+- **H800 westb:35048**（34G 小盘）：nba 11G/sportcenter 6.7G/datasets 6.6G/web/runs/rf/referee/b2/pose_v4/ball 等全量
+
+**归档决策**：westc 传 ~132G（剔 venv×3 22G/models 21G 公共/nba_frames 解压目录 24G=只传 tar 包）；35048 全盘 34G（仅剔 torch wheel）。
+**执行**：paramiko 密码认证（凭证入 tools/autodl_env.local gitignored）→ 两台装 BPCS v4.0.2+注入完整登录态 → v9(westc)/v10(35048) 脚本 screen 发车（v7/v8 成熟模式：流式 tar|split 3900M+无 -proc+DONE flag）。
+**预计**：35048 ~1h（9卷）/ westc ~4h（34卷）。完成后四台全绿灯。
