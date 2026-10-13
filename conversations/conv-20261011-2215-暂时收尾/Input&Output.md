@@ -181,3 +181,15 @@
 2. **BaiduPCS-Go v4.0.2 三端部署完成**：本地 D:\tools\baidupcs\（exe 解压 OK）+ 4090 /root/baidupcs/（--version 过）+ H800 /root/baidupcs/（--version 过）。坑两个：v3.9.7 路径全 404（最新=v4.0.2，命名 windows-x64 非 x86_64）；ghproxy 系镜像全失效（9 字节 Not Found），本地走 Clash 直连 GitHub、实例走 /etc/network_turbo 学术加速。
 3. 本机百度网盘客户端在跑（D:\BaiduNetdisk\，无官方 CLI——命令行自动化走 BaiduPCS-Go）。
 4. **唯一缺口=BDUSS 登录态**（等用户提供；凭证将入 tools/baidu_env.local gitignored，严禁入库/入日志）。拿到后一键跑：4090 侧 33G（match_videos+houdal+v3b+referee_clean）直传百度网盘；本地侧 aws_recovery 37G 过夜传。
+
+## Round 13（10-13 16:0x）BDUSS 登录与 STOKEN 卡点
+
+**用户输入原文：**
+
+> （BDUSS 凭证串，已按纪律写入 gitignored tools/baidu_env.local，本文档永不记录值）
+
+**执行：**
+1. 双端登录成功（账号 yabimozhi，6TB 空间已用 28.5%）；4090 凭证注入改用 ssh 管道（scp 连续两次被 Clash 抖动掐，SSH 本体通）。
+2. **卡点实锤**：whoami/quota（信息类接口）双端全过；但列目录/上传预检 -6"请重新登录"双端同症状——百度风控要求操作类接口 BDUSS+STOKEN 双 cookie。UA 伪装 netdisk 已设置但不解决此问题。
+3. **一键执行清单已备**：baidu_upload_after_stoken.md（P0 4090 33G 直传/P1 本地 44G 过夜/P2 H800 可选），STOKEN 到位即发车。
+4. 本地 MSYS 路径改写坑再+1：BaiduPCS-Go 远端路径 /NBA-AWS-Archive 被 Git Bash 改写成本地 C:/Program Files/Git/...——上传命令必须 MSYS_NO_PATHCONV=1。
