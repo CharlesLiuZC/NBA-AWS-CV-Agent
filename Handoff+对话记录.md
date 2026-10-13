@@ -1563,3 +1563,9 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - **8 坑全录**（详见 conv 日志 R14/R15）：4G 单文件限→tar|split 3900M；小文件海频控→整目录打包；MSYS 双刃剑→本地路径写 D:/ 形态+NO_PATHCONV=1；ssh 杀后台→screen -dmS+SCREENDIR；系统盘 30G 打满→分卷落数据盘；cd $BPC/.. bug；**-proc y 真凶**（v4 不认此参，真目标被当本地文件 lstat）；train_omni 20 小件→补打包。
 - **P2 留决**：4090 nba 91G（**media 41.9G 47场mp4 疑似唯一副本**，传≈3h）与 models 21G（公共可重下）；H800 datasets 缺段 80-90G（建议弃，SportVU 源可重取）。
 - 恢复锚点：`docs/FINAL_ASSET_REGISTRY.md` E 节（分卷重组命令在内）。
+
+## 2026-10-13 21:2x 百度网盘归档全剧终（R17-R18，用户拍板 P2"传"）
+- **P2 收官**：4090 nba 91G 剔除 soccernet_reid 28G（SoccerNet 公开）+ext_repos 7.8G（GitHub）后 15 分卷 ~48G 全落盘 `/NBA-AWS-Archive/4090_24485_nba/`（15/15 对账）。**勘误实锤：media 41.9G 不在此机**（10-08 回收时 OSS/本地有原件），"唯一副本"警报解除。
+- **三批合计 ~97G 落百度**：P0 32.58G（比赛素材+权重）/P1 16.7G（本地档案+数据集）/P2 48G。全部带 DONE flag+卷数对账。
+- **🟢🟢 两台 AutoDL 实例释放全绿灯**（4090 westb:24485 / H800 westb:42877）——已无任何唯一副本，控制台直接释放。
+- 终局文档：`docs/FINAL_ASSET_REGISTRY.md`（A-E 全节，含分卷重组命令）；本会话日志 R12-R18 全程 8 坑记录。
