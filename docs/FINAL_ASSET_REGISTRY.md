@@ -53,5 +53,5 @@
 | P1-本地 | g2-other / proof / bili_up_tmp / model_small / recovery_manifest / train_omni.tar(472M) | ✅ | `/NBA-AWS-Archive/local/` |
 
 **分卷重组说明**：`cat match_videos.tar.part-* > match_videos.tar && tar -xf match_videos.tar`（houdal 同理；datasets/annot 同理）。
-**未归档（裁决项）**：4090 `/root/autodl-tmp/nba` 91G（旧账号回收镜像，含 media 41.9G 47场mp4 疑似唯一副本）与 models 21G（公共模型可重下）——传/弃待用户拍板；H800 datasets 缺段 80-90G（建议弃，源可重取）。
+**P2 v8 在跑（用户拍板"传"）**：4090 `/root/autodl-tmp/nba` 91G 剔除 soccernet_reid 28G（公开数据集）+ ext_repos 7.8G（GitHub）后 ~48G → `/NBA-AWS-Archive/4090_24485_nba/`；**勘误：media 41.9G 不在此机**（10-08 回收时"有本地/OSS原件不拉"，CCTV 全场 OSS 双备份），"唯一副本"警报解除；models 21G 公共可重下不传。H800 datasets 缺段 80-90G 建议弃（SportVU 源可重取）。
 **实例状态**：P0 唯一副本已双保险 → **两台 AutoDL 实例可放心释放**（控制台操作）。

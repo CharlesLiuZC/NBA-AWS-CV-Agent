@@ -230,3 +230,13 @@
 - **登记表 E 节落库**（百度归档终态+分卷重组命令+未归档裁决项）。
 - **绿灯：两台 AutoDL 实例可释放**（唯一副本已双保险）。
 - P2 留决：4090 nba 91G（media 41.9G 疑唯一副本）/models 21G（可重下）；H800 datasets 缺段（建议弃）。
+
+## Round 17（10-13 18:3x）P2 v8 发车 + media 警报解除
+
+**用户输入原文：**
+
+> 传
+
+- **勘误（重要）**：4090 的 nba 91G 里**没有 media 41.9G**（一级实查：soccernet_reid 28G/uploads 22G/ext_repos 7.8G/china_game 4.7G/标注与数据段）——10-08 回收时 media"有本地/OSS 原件不拉"，CCTV 全场 OSS 双备份。"唯一副本"警报解除。
+- **v8 发车**（screen upv8）：nba 剔除 soccernet_reid（公开）+ext_repos（GitHub）后 ~48G → 流式 tar|split 3900M → `/NBA-AWS-Archive/4090_24485_nba/`。预计 1.5h（打包 8min+上传 75min @11MB/s）。
+- 完成判据：/root/autodl-tmp/bpc_parts/P0V8_DONE.flag + 远端卷数对账 nba_split_manifest.txt。
