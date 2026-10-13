@@ -1555,3 +1555,11 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - **AWS SSO 过期**：补传线阻塞在 `aws sso login --profile nba-sso`（用户浏览器一次授权）；授权后还要验证主办方边界是否仍封（写探针 1 字节即可判）。
 - **两份收尾文档落库**：`docs/FINAL_ASSET_REGISTRY.md`（A 本地 md5 实算指纹/B S3 核验批/C 实例快照/D 六项裁决单）+ `docs/2026-10-13-项目复盘.md`（六项做对/五项做错/决赛结果留空待补）。
 - 本地权重指纹：court_v2 ef137ee2…/best_rf960 6248c839…/rc960 候选 fc7a8669…/playnet 67bcdf97…（比赛结束，rc960 候选裁定=存档不转正）。
+
+## 2026-10-13 18:2x 百度网盘归档收官（conv-20261011-2215 R12-R16，AWS S3 死讯后改道）
+- **S3 正式死亡**（用户确认无权限）→ 归档全量改道百度网盘（账号 yabimozhi，BaiduPCS-Go v4.0.2，BDUSS+STOKEN 在 tools/baidu_env.local gitignored）。
+- **✅P0 收官**：4090 的 match_videos+houdal 33G（tar 10 分卷）+v3b 权重+referee_clean → `/NBA-AWS-Archive/4090_24485_tars|4090_24485/`，32.58G 全落盘（10-12MB/s）。**唯一副本双保险达成 → 两台 AutoDL 实例可释放**。
+- **✅P1 收官**：本地 aws_recovery 关键段+标注数据集+bili 素材 16.7G → `/NBA-AWS-Archive/local/`。
+- **8 坑全录**（详见 conv 日志 R14/R15）：4G 单文件限→tar|split 3900M；小文件海频控→整目录打包；MSYS 双刃剑→本地路径写 D:/ 形态+NO_PATHCONV=1；ssh 杀后台→screen -dmS+SCREENDIR；系统盘 30G 打满→分卷落数据盘；cd $BPC/.. bug；**-proc y 真凶**（v4 不认此参，真目标被当本地文件 lstat）；train_omni 20 小件→补打包。
+- **P2 留决**：4090 nba 91G（**media 41.9G 47场mp4 疑似唯一副本**，传≈3h）与 models 21G（公共可重下）；H800 datasets 缺段 80-90G（建议弃，SportVU 源可重取）。
+- 恢复锚点：`docs/FINAL_ASSET_REGISTRY.md` E 节（分卷重组命令在内）。
