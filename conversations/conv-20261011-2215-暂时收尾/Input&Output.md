@@ -222,3 +222,11 @@
 - **本地 P1 100% 收官**（P1V4_DONE.flag）：datasets 3卷+annot 2卷 16.25GB + g2-other/proof/bili_up_tmp/model_small/manifest + train_omni 补打包 472MB（20 小文件频控失败→打包重传 1m07s 解决）→ /NBA-AWS-Archive/local/
 - **4090 P0 v7 在跑**（screen upv7）：10 分卷(match+houdal) 33G @~4MB/s 逐卷直传 → /NBA-AWS-Archive/4090_24485_tars/，第一卷已落盘，预计 ~19:30 完成
 - 百度网盘实测上传速率 7-8MB/s（本地）——不吃本地 2.5MB/s 下载天花板（上行通道 QoS 不同）
+
+## Round 16（10-13 18:2x）百度网盘归档全部收官
+
+- **P0 收官**：4090 10 分卷 32.58GB 全落盘（houdal 5卷 15.8G @17:46 + match 5卷 16.8G @18:17），P0V7_DONE.flag 确认。全程速率 10-12MB/s。
+- **P1 收官**：本地 16.25G 分卷 + 直传项 + train_omni 补包全落盘（P1V4_DONE.flag）。
+- **登记表 E 节落库**（百度归档终态+分卷重组命令+未归档裁决项）。
+- **绿灯：两台 AutoDL 实例可释放**（唯一副本已双保险）。
+- P2 留决：4090 nba 91G（media 41.9G 疑唯一副本）/models 21G（可重下）；H800 datasets 缺段（建议弃）。

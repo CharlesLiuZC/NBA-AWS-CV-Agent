@@ -42,3 +42,16 @@
 5. **aws_recovery_1007 档案 ~37G**：含 omni 基座 20.8G 三重冗余可修剪（会破 recovery manifest 完整性）——建议上百度网盘后本地释放（本地上传受 2.5MB/s 出口天花板，37G≈4h 过夜跑）。
 6. **腾讯云 buge/Hermes**：buge 挂着作品最终入口(/console/games/ 200)，Hermes 200——不再演示即可下线。
 7. **工具就绪状态（2026-10-13）**：BaiduPCS-Go v4.0.2 三端部署完成=本地 `D:\tools\baidupcs\`（exe 已解压）+4090 `/root/baidupcs/`（--version 过）+H800 `/root/baidupcs/`；唯一缺口=BDUSS 登录态（等用户提供，凭证入 tools/baidu_env.local gitignored，不入库不入日志）。
+
+## E. 百度网盘归档终态（2026-10-13 18:2x 完成 · 账号 yabimozhi · 6TB）
+
+| 批次 | 内容 | 状态 | 远端位置 |
+|---|---|---|---|
+| P0-4090 | match_videos_20261009 + houdal_20261009（tar 分卷 10 卷） | ✅ 32.58GB 全落盘 | `/NBA-AWS-Archive/4090_24485_tars/` |
+| P0-4090 直传 | basketjev_v3b_last.pt 187M + referee_clean.tar 155M | ✅ | `/NBA-AWS-Archive/4090_24485/` |
+| P1-本地 | datasets_bundle 3卷 + annot_dataset_bundle 2卷 | ✅ 16.25GB | `/NBA-AWS-Archive/local/` |
+| P1-本地 | g2-other / proof / bili_up_tmp / model_small / recovery_manifest / train_omni.tar(472M) | ✅ | `/NBA-AWS-Archive/local/` |
+
+**分卷重组说明**：`cat match_videos.tar.part-* > match_videos.tar && tar -xf match_videos.tar`（houdal 同理；datasets/annot 同理）。
+**未归档（裁决项）**：4090 `/root/autodl-tmp/nba` 91G（旧账号回收镜像，含 media 41.9G 47场mp4 疑似唯一副本）与 models 21G（公共模型可重下）——传/弃待用户拍板；H800 datasets 缺段 80-90G（建议弃，源可重取）。
+**实例状态**：P0 唯一副本已双保险 → **两台 AutoDL 实例可放心释放**（控制台操作）。
