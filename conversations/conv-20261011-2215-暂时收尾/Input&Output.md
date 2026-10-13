@@ -153,3 +153,19 @@
 > 考虑项目如何收尾
 
 **输出：** 收尾方案（止损/保全/沉淀三线）：止损=AutoDL两实例停机释放(唯一真实在跑费用,datasets缺段先抢救决策)+腾讯云两台去留+OSS清理；保全=权重终版登记表/aws_recovery长期存放/H800未归档80-90G决策(BasketJEV源可重爬则可弃)；沉淀=半小时复盘文档+可复用资产提炼(22坑/手册/self-loop/omni本地链)+安全轮换终局(CVAT口令/密钥/history rewrite)。详细方案见本轮对话输出。
+
+## Round 11（10-13 15:0x-15:2x）收尾产线执行
+
+**用户输入原文：**
+
+> go on
+
+**执行（不需要用户输入的部分全部完成）：**
+1. **实例复活实锤**：H800 42877 + 4090 24485 双双 SSH 可达（此前"不可达"=Clash TUN 假象）——**均为无卡模式+零任务**（只跑系统 jupyter/tensorboard）=纯烧无卡费率，建议释放（等用户控制台拍板）。
+2. **实例资产快照拉回**：artifacts/registry_20261013/{h800_42877,gpu2_24485}_snapshot.txt（H800: datasets 177G/v9 30G/basketjev 24G…；4090: nba 91G/models 21G/match_videos 17G/houdal 16G/v3b_last.pt 188M…）。关键对账：4090 比赛素材 17G > S3 8.2G（释放前值得补传）。
+3. **本地权重指纹实算**：court_v2/best_rf960/rc960候选/playnet 四件 md5 入表；**rc960 候选裁定=存档不转正**（比赛已结束）。
+4. **两份收尾文档落库**：docs/FINAL_ASSET_REGISTRY.md（A 本地指纹/B S3 核验批/C 实例快照/D 六项裁决单）+ docs/2026-10-13-项目复盘.md（六对五错，决赛结果留空待补）。
+5. **AWS SSO 过期**：补传线阻塞在 aws sso login --profile nba-sso（用户浏览器授权）；授权后先写探针验证主办方边界。
+6. gitignore 补 artifacts/registry_20261013 白名单例外；全部推送 8fa76ab57；autodl-training-node memory 已修正（终局态）。
+
+**留给用户的三个动作**：①AutoDL 控制台释放两实例（释放前若想保 match_videos 33G→先 SSO 登录+边界验证）；②`aws sso login --profile nba-sso` 一次授权；③复盘文档决赛结果栏补充。
