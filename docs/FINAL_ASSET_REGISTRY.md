@@ -55,3 +55,16 @@
 **分卷重组说明**：`cat match_videos.tar.part-* > match_videos.tar && tar -xf match_videos.tar`（houdal 同理；datasets/annot 同理）。
 **P2 v8 ✅完成（18:45-21:2x）**：4090 nba 剔除 soccernet_reid 28G（公开）+ ext_repos 7.8G（GitHub）后 15 分卷 ~48G 全落盘 `/NBA-AWS-Archive/4090_24485_nba/`（15/15 对账 DONE flag）；**勘误：media 41.9G 不在此机**（10-08 回收时"有本地/OSS原件不拉"，CCTV 全场 OSS 双备份），"唯一副本"警报解除；models 21G 公共可重下不传。H800 datasets 缺段 80-90G 建议弃（SportVU 源可重取）。
 **实例状态：🟢🟢 全绿灯——P0/P1/P2 全部落盘百度（合计 ~97G），4090/H800 已无任何唯一副本，两台 AutoDL 实例可立即释放（控制台操作）。**
+
+## F. 四台 AutoDL 实例归档全终态（2026-10-14 03:1x 全部完成 · 百度网盘合计 ~253GB）
+
+| 实例 | 批次 | 内容 | 落盘 | 远端位置 |
+|---|---|---|---|---|
+| 24485(队友4090) | P0+P2 | 比赛素材+v3B权重+referee_clean+nba镜像 | 32.58G+54.45G | `/NBA-AWS-Archive/4090_24485_tars|4090_24485|4090_24485_nba/` |
+| westb:35048(H800) | v10 | 全盘(court/sportcenter/datasets/web/referee/b2等) | 16.79G(5卷) | `/NBA-AWS-Archive/h800_35048/` |
+| westc:33115(旧4090) | v9b | recovery_1007镜像(**media 39G**)+runs训练史+frames+data等 | **133.27G(35卷)** | `/NBA-AWS-Archive/westc_33115/` |
+| 本地 | P1 | aws_recovery段+标注数据集+bili素材 | 16.7G | `/NBA-AWS-Archive/local/` |
+
+**未传（有意剔除，均可重下/冗余）**：venv×3 22G / models 21G / nba_frames 解压目录 24G（tar 包已传）/ soccernet_reid 28G（公开）/ ext_repos 7.8G（GitHub）/ torch wheel。
+**westc 特记**：132G 打包遇盘满（92G 余量），救援 v9b=已有 24 完整卷直传+传后删卷腾空间+剩余源二批重打（截断卷 part-ae 跳过，其内容=nba_frames.tar.gz 前缀，二批以解压目录整体重打覆盖）；media 39G 实锤在 westc recovery_1007 内已归档。
+**🟢🟢🟢🟢 四台全绿灯：AutoDL 全部实例（24485/42877/33115/35048）均可立即释放。**
