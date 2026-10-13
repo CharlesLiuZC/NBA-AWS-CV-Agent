@@ -267,3 +267,9 @@
 **归档决策**：westc 传 ~132G（剔 venv×3 22G/models 21G 公共/nba_frames 解压目录 24G=只传 tar 包）；35048 全盘 34G（仅剔 torch wheel）。
 **执行**：paramiko 密码认证（凭证入 tools/autodl_env.local gitignored）→ 两台装 BPCS v4.0.2+注入完整登录态 → v9(westc)/v10(35048) 脚本 screen 发车（v7/v8 成熟模式：流式 tar|split 3900M+无 -proc+DONE flag）。
 **预计**：35048 ~1h（9卷）/ westc ~4h（34卷）。完成后四台全绿灯。
+
+## Round 21（10-14 0:0x）35048 收官 + westc 盘满救援
+
+- **35048 ✅ 完成**：5/5 卷 16.79GB 远端对账一致（4×3.81G+1.56G 尾）。插曲：34G 小盘被源+分卷占满 → V10_DONE.flag 写失败（No space left）但上传循环已全部跑完——flag≠完成的又一例，远端对账才是真理。
+- **westc 盘满实锤**：132G 分卷需求 > 92G 余量，打满 24 卷（95.6G）后 tar 流断、盘 100%。**救援 v9b**：杀流（pkill 自匹配第 7 变体再+1：复合命令行含 upload_v9b 被自己杀——拆三条独立命令解）→ 24 完整卷直接上传（逐卷传后即删腾空间）→ 二批重打剩余源（nba_frames 解压目录 24G 替代被截断的 tar 包 + data/nba_dl/en_archive/rf ≈ 48G）。part-ae 截断卷跳过不传（tar 尾卷内容在二批重打覆盖）。
+- 状态：35048 ✅ / westc 跑中（预计 04:3x）/ 24485+本地 完成。
