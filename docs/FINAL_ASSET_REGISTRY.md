@@ -33,11 +33,12 @@
 **H800 westb:42877**（数据盘 261G 用 82%）：datasets 177G / v9 30G / basketjev 24G / runs 8.7G / mig4090 4G / laya 1.6G / bj_aws_migrate.tgz 1.6G
 **4090 westb:24485**（数据盘 145G 用 58%）：nba(回收镜像) 91G / models 21G / **match_videos_20261009 17G** / **houdal_20261009 16G** / basketjev_v3b_last.pt 188M / referee_clean 156M
 
-## D. 裁决单（等用户拍板）
+## D. 裁决单（等用户拍板）——⭐2026-10-13 更新：AWS S3 权限确认失效，归档目的地改道百度网盘
 
 1. **两台实例释放**：两台均无卡+零任务，纯烧无卡费率——**建议全部关机/释放**（控制台操作，不可逆）。
-2. **4090 match_videos_20261009 17G + houdal_20261009 16G**：S3 媒体批只有 8.2G 比赛素材——实例版可能更全。**释放前建议补传**（实例→S3 12-14MB/s，33G≈45min）。⚠️当前阻塞：本地 SSO 过期（`aws sso login --profile nba-sso`）+ AWS 边界是否仍封未验证。
-3. **H800 datasets 缺段 80-90G**：BasketJEV 线已收官（AWS job8 acc 0.9150↔H800 0.9151 全绿），SportVU linouk23 源可重取——**建议弃**；若要保：无卡模式下可传，≈2h+守护。
+2. **4090 match_videos_20261009 17G + houdal_20261009 16G**：S3 媒体批只有 8.2G——实例版可能更全。~~S3 补传~~ → **改道：实例装 BaiduPCS-Go（已就绪）直传百度网盘**，等用户 BDUSS 登录态后一键跑（实例→百度国内骨干通常 5-20MB/s，33G≈0.5-2h）。
+3. **H800 datasets 缺段 80-90G**：BasketJEV 线已收官（AWS job8 acc 0.9150↔H800 0.9151 全绿），SportVU linouk23 源可重取——**建议弃**；若要保：BaiduPCS-Go 同法可传（H800 侧工具已装）。
 4. **OSS nba-aws 76.3G**：nba-frames/b1/b2/kb/train_data 活体验证在。KB 底座若长期保留→留（月费低）；否则清空。
-5. **aws_recovery_1007 档案 ~37G**：含 omni 基座 20.8G 三重冗余可修剪（会破 recovery manifest 完整性）——建议整体迁外置盘后本地释放。
+5. **aws_recovery_1007 档案 ~37G**：含 omni 基座 20.8G 三重冗余可修剪（会破 recovery manifest 完整性）——建议上百度网盘后本地释放（本地上传受 2.5MB/s 出口天花板，37G≈4h 过夜跑）。
 6. **腾讯云 buge/Hermes**：buge 挂着作品最终入口(/console/games/ 200)，Hermes 200——不再演示即可下线。
+7. **工具就绪状态（2026-10-13）**：BaiduPCS-Go v4.0.2 三端部署完成=本地 `D:\tools\baidupcs\`（exe 已解压）+4090 `/root/baidupcs/`（--version 过）+H800 `/root/baidupcs/`；唯一缺口=BDUSS 登录态（等用户提供，凭证入 tools/baidu_env.local gitignored，不入库不入日志）。

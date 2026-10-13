@@ -169,3 +169,15 @@
 6. gitignore 补 artifacts/registry_20261013 白名单例外；全部推送 8fa76ab57；autodl-training-node memory 已修正（终局态）。
 
 **留给用户的三个动作**：①AutoDL 控制台释放两实例（释放前若想保 match_videos 33G→先 SSO 登录+边界验证）；②`aws sso login --profile nba-sso` 一次授权；③复盘文档决赛结果栏补充。
+
+## Round 12（10-13 15:4x）归档改道百度网盘
+
+**用户输入原文：**
+
+> AWS账号已经没有权限，我考虑把目前的这些内容上传到百度网盘
+
+**执行：**
+1. AWS S3 死讯确认（用户口径），登记表 D 项全面改道百度网盘。
+2. **BaiduPCS-Go v4.0.2 三端部署完成**：本地 D:\tools\baidupcs\（exe 解压 OK）+ 4090 /root/baidupcs/（--version 过）+ H800 /root/baidupcs/（--version 过）。坑两个：v3.9.7 路径全 404（最新=v4.0.2，命名 windows-x64 非 x86_64）；ghproxy 系镜像全失效（9 字节 Not Found），本地走 Clash 直连 GitHub、实例走 /etc/network_turbo 学术加速。
+3. 本机百度网盘客户端在跑（D:\BaiduNetdisk\，无官方 CLI——命令行自动化走 BaiduPCS-Go）。
+4. **唯一缺口=BDUSS 登录态**（等用户提供；凭证将入 tools/baidu_env.local gitignored，严禁入库/入日志）。拿到后一键跑：4090 侧 33G（match_videos+houdal+v3b+referee_clean）直传百度网盘；本地侧 aws_recovery 37G 过夜传。
