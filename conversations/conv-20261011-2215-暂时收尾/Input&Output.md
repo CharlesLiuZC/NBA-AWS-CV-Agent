@@ -240,3 +240,9 @@
 - **勘误（重要）**：4090 的 nba 91G 里**没有 media 41.9G**（一级实查：soccernet_reid 28G/uploads 22G/ext_repos 7.8G/china_game 4.7G/标注与数据段）——10-08 回收时 media"有本地/OSS 原件不拉"，CCTV 全场 OSS 双备份。"唯一副本"警报解除。
 - **v8 发车**（screen upv8）：nba 剔除 soccernet_reid（公开）+ext_repos（GitHub）后 ~48G → 流式 tar|split 3900M → `/NBA-AWS-Archive/4090_24485_nba/`。预计 1.5h（打包 8min+上传 75min @11MB/s）。
 - 完成判据：/root/autodl-tmp/bpc_parts/P0V8_DONE.flag + 远端卷数对账 nba_split_manifest.txt。
+
+## Round 18（10-13 21:2x）P2 收官 · 归档全剧终
+
+- **P2 v8 完成**：15/15 分卷 ~48G 对账一致（nba 剔除 soccernet_reid/ext_repos 后全量），P0V8_DONE.flag。单卷 ~6.5 分钟 @10-12MB/s。
+- **三批合计 ~97G 落百度网盘**：P0 32.58G（比赛素材+权重）/ P1 16.7G（本地档案+数据集）/ P2 48G（nba 镜像）。
+- **🟢🟢 实例释放全绿灯**：4090/H800 已无任何唯一副本，用户可在控制台释放。
