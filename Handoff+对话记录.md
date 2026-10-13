@@ -1569,3 +1569,10 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - **三批合计 ~97G 落百度**：P0 32.58G（比赛素材+权重）/P1 16.7G（本地档案+数据集）/P2 48G。全部带 DONE flag+卷数对账。
 - **🟢🟢 两台 AutoDL 实例释放全绿灯**（4090 westb:24485 / H800 westb:42877）——已无任何唯一副本，控制台直接释放。
 - 终局文档：`docs/FINAL_ASSET_REGISTRY.md`（A-E 全节，含分卷重组命令）；本会话日志 R12-R18 全程 8 坑记录。
+
+## 2026-10-14 03:1x 百度网盘归档全剧终（四台 AutoDL 全清，R20-R22）
+- **用户提供 westc:33115 与 westb:35048 凭据**（密码认证走 paramiko，凭据入 tools/autodl_env.local gitignored）→ 盘点 → 归档 → **四台全绿灯**。
+- **westc 33115（203G 数据盘）**：传 133.27G/35 卷（nba_aws 56G 含 **media 39G 实锤**/runs 28G 训练史/frames tar 24G/data/nba_dl/en_archive/rf；剔 venv×3 22G/models 21G/frames 解压目录）。救援战：132G 打包撞 92G 盘满 → v9b=已有 24 完整卷直传+传后删卷+剩余源二批重打（截断卷跳过）。
+- **35048（34G）**：16.79G/5 卷全盘归档（flag 因盘满写失败但上传完成——远端对账为准）。
+- **百度网盘四台总账 ~253GB**：24485(87G)/35048(16.79G)/westc(133.27G)/本地 P1(16.7G)。`docs/FINAL_ASSET_REGISTRY.md` F 节终态。
+- **🟢🟢🟢🟢 全部 AutoDL 实例（24485/42877/33115/35048）可立即释放**。项目资产归档线就此收官。
