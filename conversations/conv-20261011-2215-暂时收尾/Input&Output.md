@@ -193,3 +193,23 @@
 2. **卡点实锤**：whoami/quota（信息类接口）双端全过；但列目录/上传预检 -6"请重新登录"双端同症状——百度风控要求操作类接口 BDUSS+STOKEN 双 cookie。UA 伪装 netdisk 已设置但不解决此问题。
 3. **一键执行清单已备**：baidu_upload_after_stoken.md（P0 4090 33G 直传/P1 本地 44G 过夜/P2 H800 可选），STOKEN 到位即发车。
 4. 本地 MSYS 路径改写坑再+1：BaiduPCS-Go 远端路径 /NBA-AWS-Archive 被 Git Bash 改写成本地 C:/Program Files/Git/...——上传命令必须 MSYS_NO_PATHCONV=1。
+
+## Round 14（10-13 16:0x-17:0x）百度网盘上传连环坑攻坚战
+
+**用户输入原文：**
+
+> （STOKEN 凭证，已写入 gitignored 凭证文件，本文档零记录值）
+
+**结果：双端上传全部健康在跑**——本地 v4（45G @7.6MB/s，实测百度上传通道不吃本地 2.5MB/s 天花板）；4090 v5（33G tar 分卷直传）。STOKEN 解锁操作接口后连环踩了 7 个坑：
+
+1. **百度非会员单文件 4G 上限**：回放_04 全场回放 4.47G 直传失败（其他 <1G mp4 也全灭的表象掩盖了这一条）→ 对策=tar|split 3900M 分卷
+2. **小文件海触发频控**：referee_clean 数千 txt 一次 v1 全灭 851 个（每文件 3 次 API）→ 对策=整目录打包单文件
+3. **MSYS 路径转换双刃剑**：不设 NO_PATHCONV 远端路径 `/NBA-AWS-Archive` 被改写成 `C:/Program Files/Git/...`；设了之后本地 `/d/tools/...` 又原样传给 Windows 程序不认 → **终解=本地路径全写 `D:/` 形态 + NO_PATHCONV=1**
+4. **ssh 退出杀后台子进程**：nohup & / setsid 双 fork 都被容器 sshd 清掉（tmux 不存在）→ **终解=screen -dmS（4090 有 screen）+ SCREENDIR=/run/screen/S-root**
+5. **系统盘 30G 打满**：分卷落点 /root/baidupcs 在 overlay 系统盘！match 8.6G 写满 → split 死 → 脚本死（无声，日志走 screen pty 没落文件）→ 对策=分卷落 /root/autodl-tmp/bpc_parts（数据盘）+ 关键节点落 DONE.flag 文件
+6. **脚本 cd "$BPC/.." bug**（文件路径后跟 /..）本地/4090 双中 → cd 直接写目录字面量
+7. **本地 aws_recovery 实况修正**：media 39G/repo_snapshot/frames 不在本地镜像（10-08 回收时走了 4090）——本地只有 autodl_archive/datasets/g2-other/model/proof/train_omni；**media 41.9G 唯一副本疑在 4090 nba 91G 内=P2 决策项**
+
+**在跑任务与完成判据：**
+- 4090 v5（screen upv5）：match_videos(5卷)+houdal(4卷)+referee_clean.tar → /NBA-AWS-Archive/4090_24485_tars/，完成旗标 /root/autodl-tmp/bpc_parts/../P0V5_DONE.flag（脚本 echo P0V5_DONE.flag 到 $W）
+- 本地 v4（PID 7297）：5 分卷+g2-other/proof/train_omni/bili_up_tmp/model_small/manifest → /NBA-AWS-Archive/local/，完成旗标 D:/tools/baidupcs/P1V4_DONE.flag
