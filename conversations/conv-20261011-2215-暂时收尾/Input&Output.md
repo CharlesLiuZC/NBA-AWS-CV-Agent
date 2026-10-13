@@ -213,3 +213,12 @@
 **在跑任务与完成判据：**
 - 4090 v5（screen upv5）：match_videos(5卷)+houdal(4卷)+referee_clean.tar → /NBA-AWS-Archive/4090_24485_tars/，完成旗标 /root/autodl-tmp/bpc_parts/../P0V5_DONE.flag（脚本 echo P0V5_DONE.flag 到 $W）
 - 本地 v4（PID 7297）：5 分卷+g2-other/proof/train_omni/bili_up_tmp/model_small/manifest → /NBA-AWS-Archive/local/，完成旗标 D:/tools/baidupcs/P1V4_DONE.flag
+
+## Round 15（10-13 17:0x-17:3x）本地批次收官 + 4090 v7 修复起飞
+
+**第 8 坑（真凶级）**：`-proc y` 参数——BaiduPCS-Go v4 不认，把它当目标目录、真远端路径被当第二个本地文件 lstat 报错。v5/v6 全灭、本地成功命令全不带 -proc——对照实验一锤定音。v7 去参后第一卷 3.81G 即成功落盘。
+
+**终态：**
+- **本地 P1 100% 收官**（P1V4_DONE.flag）：datasets 3卷+annot 2卷 16.25GB + g2-other/proof/bili_up_tmp/model_small/manifest + train_omni 补打包 472MB（20 小文件频控失败→打包重传 1m07s 解决）→ /NBA-AWS-Archive/local/
+- **4090 P0 v7 在跑**（screen upv7）：10 分卷(match+houdal) 33G @~4MB/s 逐卷直传 → /NBA-AWS-Archive/4090_24485_tars/，第一卷已落盘，预计 ~19:30 完成
+- 百度网盘实测上传速率 7-8MB/s（本地）——不吃本地 2.5MB/s 下载天花板（上行通道 QoS 不同）
