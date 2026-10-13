@@ -1,0 +1,43 @@
+# 最终资产登记表（FINAL_ASSET_REGISTRY）
+
+> 2026-10-13 收尾产线产物 · conv-20261011-2215 R11 · 用途：项目封存后唯一资产索引
+> 快照目录：`artifacts/registry_20261013/`（含 H800/4090 实例资产清单快照，实例释放后即唯一索引）
+
+## A. 本地已核指纹权重（md5 实算 2026-10-13）
+
+| 资产 | 本地路径 | 字节 | md5 | 云副本 | 裁决 |
+|---|---|---|---|---|---|
+| court_v2.pt（初赛主马，GOLD-200 p50=54.2） | `_annot/spatial/court_v2.pt` | 20,988,417 | `ef137ee2ef746327a52ae5a37396755e` | S3 court 王朝 12 权重批 | **存档保留** |
+| best_rf960.pt（生产 referee） | `_annot/runs/pose_ftv4_cls/best_rf960.pt` | 6,084,609 | `6248c8393b79d04eb5972acf192a140f` | S3 CV 权重批 | 存档保留 |
+| best_rc960_candidate.pt（清洗退火候选，域内 mAP50 0.877） | `_annot/runs/pose_ftv4_cls/best_rc960_candidate.pt` | 6,070,785 | `fc7a8669ca5a79e6b67653b3f8512fa9` | 未确认在 S3 ⚠️ | **比赛已结束，候选永不转正→存档** |
+| playnet.pt（外部权重登记防丢，sha256=179adc63… 见 experiments/basketevent/README.md） | `experiments/basketevent/checkpoints/playnet.pt` | 1,813,273,995 | md5 `67bcdf9749dfc5456d23e5d4244e5417` | HF 可按 revision 重下 | 可弃（登记即保命） |
+| omni LoRA v1-v4 本地四代 | （已删） | — | — | S3 七代覆盖 | 已随删批2 处置 |
+
+## B. S3 已核验资产（10-10 四实例推送批 head 逐对象核验）
+
+桶：`s3://nba-hackathon-489230204058-team41/`（us-east-1，主办方账号，何时失效听主办方）
+
+| 前缀/类目 | 规模 | 备注 |
+|---|---|---|
+| Qwen2.5-Omni-7B 基座 5 分片 | 20.8G | 与本地 aws_recovery 档案 20.83G 逐字节同尺寸 |
+| omni LoRA 七代 adapter | ~40MB/代 | v5/v7/v9 最优代只在此处 |
+| court_v2 王朝 12 权重 + CV 权重批 | — | ftv4_rf960/ball_det/ftv3/yolo26n |
+| BasketJEV best.pt | 196,267,775B | = v3B seed51（acc 0.91442 锁定评测本尊）；4090 上 188M 副本一致 |
+| 数据集 39G 批 | 39G | rf_6sets/ftv4_cls/en_archive/nba_frames24.7G/referee_clean 等 |
+| 媒体 11G | 11G | CCTV/比赛素材 8.2G/ wx/B站16部 |
+| kb/chunks.jsonl + S3 Vectors | 82.6MB + 85,730 向量 | 检索实测过的 KB 底座 |
+| h800-westb-42877/ 归档 | 123.1G（8/10 段） | **datasets 段缺 80-90G（见 D-3）** |
+
+## C. 实例资产（快照在 artifacts/registry_20261013/，2026-10-13 实测两台均为无卡模式+零任务）
+
+**H800 westb:42877**（数据盘 261G 用 82%）：datasets 177G / v9 30G / basketjev 24G / runs 8.7G / mig4090 4G / laya 1.6G / bj_aws_migrate.tgz 1.6G
+**4090 westb:24485**（数据盘 145G 用 58%）：nba(回收镜像) 91G / models 21G / **match_videos_20261009 17G** / **houdal_20261009 16G** / basketjev_v3b_last.pt 188M / referee_clean 156M
+
+## D. 裁决单（等用户拍板）
+
+1. **两台实例释放**：两台均无卡+零任务，纯烧无卡费率——**建议全部关机/释放**（控制台操作，不可逆）。
+2. **4090 match_videos_20261009 17G + houdal_20261009 16G**：S3 媒体批只有 8.2G 比赛素材——实例版可能更全。**释放前建议补传**（实例→S3 12-14MB/s，33G≈45min）。⚠️当前阻塞：本地 SSO 过期（`aws sso login --profile nba-sso`）+ AWS 边界是否仍封未验证。
+3. **H800 datasets 缺段 80-90G**：BasketJEV 线已收官（AWS job8 acc 0.9150↔H800 0.9151 全绿），SportVU linouk23 源可重取——**建议弃**；若要保：无卡模式下可传，≈2h+守护。
+4. **OSS nba-aws 76.3G**：nba-frames/b1/b2/kb/train_data 活体验证在。KB 底座若长期保留→留（月费低）；否则清空。
+5. **aws_recovery_1007 档案 ~37G**：含 omni 基座 20.8G 三重冗余可修剪（会破 recovery manifest 完整性）——建议整体迁外置盘后本地释放。
+6. **腾讯云 buge/Hermes**：buge 挂着作品最终入口(/console/games/ 200)，Hermes 200——不再演示即可下线。

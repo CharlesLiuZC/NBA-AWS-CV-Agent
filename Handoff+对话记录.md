@@ -1548,3 +1548,10 @@ BasketJEV为球员决策的optional evidence，Agent不能依赖它；综合画�
 - 用户确认删"S3 已 head 核验的模型/数据集/媒体"对应的本地副本。实际执行：D:/models 基座 19.9G（**自首：aws_recovery 档案内本就有同套五分片 20.83G 逐字节同尺寸，昨晚下载属重复劳动**）+ omni LoRA v1-v4 本地四代 156M（S3 七代覆盖）+ 正式抽签素材本地目录 423M（S3 8.2G 核验，入库白名单件随删入册 4c9f885e2）。**D 盘 16G→35G**。
 - 表内项多数在 AutoDL 实例上本地不存在；守住：_annot/dataset 5.1G（血统映射不确定）/bili_up_tmp 1.8G（UP主素材≠B站16部）/pose_ftv4_cls（best_rc960 候选 S3 未确认）。
 - **可选再省 20G（留用户）**：aws_recovery 档案内 omni 基座现已三重冗余（档案+S3+公共可重下），删除会破 recovery manifest 完整性，建议 AWS 权限恢复核验后统一修剪档案冗余段。
+
+## 2026-10-13 收尾产线：实例复活实锤 + 登记表/复盘落库（conv-20261011-2215 R11，用户令"go on"）
+- **两台 AutoDL 实测全部 SSH 可达**（10-11/10-12 的"不可达"=Clash TUN 网络假象，实例一直活着）：H800 42877 与 4090 24485 **均为无卡模式+零任务**（只跑系统 jupyter/tensorboard）——持续烧无卡费率无产出，**建议释放**（控制台操作，等用户拍板）。
+- 实例资产快照已拉回：artifacts/registry_20261013/{h800_42877,gpu2_24485}_snapshot.txt（释放后即唯一索引）。关键对账点：4090 上 match_videos_20261009 17G + houdal_20261009 16G **大于** S3 媒体批 8.2G——释放前值得补传；H800 datasets 缺段 80-90G 建议弃（BasketJEV 已收官+源可重取）。
+- **AWS SSO 过期**：补传线阻塞在 `aws sso login --profile nba-sso`（用户浏览器一次授权）；授权后还要验证主办方边界是否仍封（写探针 1 字节即可判）。
+- **两份收尾文档落库**：`docs/FINAL_ASSET_REGISTRY.md`（A 本地 md5 实算指纹/B S3 核验批/C 实例快照/D 六项裁决单）+ `docs/2026-10-13-项目复盘.md`（六项做对/五项做错/决赛结果留空待补）。
+- 本地权重指纹：court_v2 ef137ee2…/best_rf960 6248c839…/rc960 候选 fc7a8669…/playnet 67bcdf97…（比赛结束，rc960 候选裁定=存档不转正）。
